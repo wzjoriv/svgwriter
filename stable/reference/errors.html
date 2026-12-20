@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -267,7 +267,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -540,6 +541,56 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.FollowCycleError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowCycleError</span></span><a class="headerlink" href="#svgwriter.errors.FollowCycleError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Elements set to follow each other in a loop (a kept placement or connector that ends up following itself).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"center_right"</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"center_right"</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">FollowCycleError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">&lt;rect&gt; follows itself through &lt;rect&gt;; drop keep=True on one of them</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-errors-4-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-4-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.FollowWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowWarning</span></span><a class="headerlink" href="#svgwriter.errors.FollowWarning" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
+<p>Something an element follows (a connector’s end, a kept placement’s target) left its document.</p>
+<p>The follower stays where it was drawn last; give it a new end or place it again.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'FollowWarning'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-errors-5-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-5-0-1.svg" />
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.HostError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HostError</span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_errors.html#HostError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.errors.HostError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
@@ -582,9 +633,9 @@ drawn element lives in one place.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-errors-5-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-5-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-7-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-7-0-0.svg" style="width: 60px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-errors-5-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-5-0-1.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-7-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-7-0-1.svg" style="width: 60px;" />
 </a>
 </figcaption>
 </figure>
@@ -833,6 +884,8 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FollowCycleError"><code class="docutils literal notranslate"><span class="pre">FollowCycleError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FollowWarning"><code class="docutils literal notranslate"><span class="pre">FollowWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.HostError"><code class="docutils literal notranslate"><span class="pre">HostError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.OfficeExtraError"><code class="docutils literal notranslate"><span class="pre">OfficeExtraError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.OtherDocumentError"><code class="docutils literal notranslate"><span class="pre">OtherDocumentError</span></code></a></li>
@@ -856,7 +909,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

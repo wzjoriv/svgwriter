@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1">
+  <circle cx="5" cy="5" r="2">
+    <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0s" dur="0.4s" fill="freeze" values="0;1"/>
+  </circle>
+</svg>

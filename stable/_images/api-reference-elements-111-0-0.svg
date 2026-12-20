@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="66.6667" viewBox="-2.5 -2.5 15 5" version="1.1">
-  <path d="M0 0 H10" stroke="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
+  <style id="sb92a96_svgwriter-theme" type="text/css">.sb92a96_role-ink { stroke:#1f2933 }</style>
+  <rect id="sb92a96_rect1" x="0" y="0" width="20" height="20"/>
+  <rect id="sb92a96_rect2" x="80" y="0" width="20" height="20"/>
+  <path d="M20 8.5714 L80 0" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sb92a96_rect1" inkscape:connection-end="#sb92a96_rect2" class="sb92a96_role-ink" stroke="#1f2933"/>
 </svg>

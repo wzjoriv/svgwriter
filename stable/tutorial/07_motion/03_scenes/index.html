@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -267,7 +267,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
@@ -480,7 +481,7 @@ python -m svgwriter animate scenes.py Orbit --format gif
 <span class="n">orbit</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-120.svg"><img alt="Figure 1 of Scenes" class="align-center" src="../../../_images/03-120.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../../../_images/03-121.svg"><img alt="Figure 1 of Scenes" class="align-center" src="../../../_images/03-121.svg" style="width: 160px;" />
 </a>
 <p>Shown in a notebook, a scene plays. <code class="docutils literal notranslate"><span class="pre">step(seconds)</span></code> moves things to one moment, and <code class="docutils literal notranslate"><span class="pre">scene.document</span></code> is
 the drawing as it is now: a quarter of the way through, the planet is a quarter round.</p>
@@ -488,7 +489,7 @@ the drawing as it is now: a quarter of the way through, the planet is a quarter 
 <span class="n">orbit</span><span class="o">.</span><span class="n">document</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-125.svg"><img alt="Figure 2 of Scenes" class="align-center" src="../../../_images/05-125.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../../../_images/05-126.svg"><img alt="Figure 2 of Scenes" class="align-center" src="../../../_images/05-126.svg" style="width: 160px;" />
 </a>
 <section id="several-scenes-in-one-file">
 <h2>Several scenes in one file<a class="headerlink" href="#several-scenes-in-one-file" title="Link to this heading">¶</a></h2>
@@ -519,7 +520,7 @@ the drawing as it is now: a quarter of the way through, the planet is a quarter 
 <span class="n">Title</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-120.svg"><img alt="Figure 3 of Scenes" class="align-center" src="../../../_images/09-120.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/09-121.svg"><img alt="Figure 3 of Scenes" class="align-center" src="../../../_images/09-121.svg" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">Bars</span></code> draws a ready-made chart, <code class="docutils literal notranslate"><span class="pre">svg.charts.Bar</span></code>, and animates its bars: they sit in the chart’s
 <code class="docutils literal notranslate"><span class="pre">series</span></code> part, and each wipes up from the baseline a little after the one before. These are the same
@@ -541,7 +542,7 @@ ready-made animations, so a saved SVG plays them with no Python.</p>
 <span class="n">bars</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-119.svg"><img alt="Figure 4 of Scenes" class="align-center" src="../../../_images/11-119.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/11-120.svg"><img alt="Figure 4 of Scenes" class="align-center" src="../../../_images/11-120.svg" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">scene.save(&quot;orbit.mp4&quot;)</span></code> makes a video (<code class="docutils literal notranslate"><span class="pre">.gif</span></code> and <code class="docutils literal notranslate"><span class="pre">.webm</span></code> too); <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span> <span class="pre">animate</span></code> does
 the same for every scene in the file. Here each scene is saved as an SVG still.
@@ -624,7 +625,7 @@ cuts it.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -266,7 +266,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -460,12 +461,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="nb">filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ALPHA_ROW</span><span class="p">,</span>
-    <span class="n">LUMA</span><span class="p">,</span>
     <span class="n">MOSAIC_DOT</span><span class="p">,</span>
     <span class="n">MOSAIC_SIZE</span><span class="p">,</span>
     <span class="n">NOISE_AMOUNT</span><span class="p">,</span>
     <span class="n">NOISE_FREQUENCY</span><span class="p">,</span>
     <span class="n">POSTERIZE_LEVELS</span><span class="p">,</span>
+    <span class="n">REC709_LUMA</span><span class="p">,</span>
     <span class="n">SHARPEN_AMOUNT</span><span class="p">,</span>
     <span class="n">STEP_SAMPLES</span><span class="p">,</span>
     <span class="n">THRESHOLD_LEVEL</span><span class="p">,</span>
@@ -587,7 +588,7 @@
 <span class="sd">    'matrix'</span>
 <span class="sd">    """</span>
     <span class="n">steep</span> <span class="o">=</span> <span class="mf">255.0</span>
-    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">weight</span> <span class="o">*</span> <span class="n">steep</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">LUMA</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">steep</span> <span class="o">*</span> <span class="n">level</span><span class="p">]</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">weight</span> <span class="o">*</span> <span class="n">steep</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">REC709_LUMA</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">steep</span> <span class="o">*</span> <span class="n">level</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">ALPHA_ROW</span><span class="p">)),</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span>
                   <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
@@ -768,7 +769,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -266,7 +266,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -438,6 +439,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">cast</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._follow</span><span class="w"> </span><span class="kn">import</span> <span class="n">follow</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">LAYOUT_PASS</span><span class="p">,</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen_rules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
@@ -514,7 +516,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">settle</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Arrange every layout group under *root* (included) now.</span>
 
-<span class="sd">    Output (strings, files, rendering and every exporter) calls this, and a group arranges itself</span>
+<span class="sd">    Connectors and kept placements whose targets moved are drawn again too. Output (strings, files, rendering</span>
+<span class="sd">    and every exporter) calls this, and a group arranges itself</span>
 <span class="sd">    whenever it or one of its children is measured, so calling it is only needed to read</span>
 <span class="sd">    children's transforms (``child.matrix``) directly.</span>
 
@@ -532,13 +535,20 @@
 <span class="sd">    &gt;&gt;&gt; b.matrix.map(0, 0)</span>
 <span class="sd">    Point(x=0.0, y=15.0)</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">MADE</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">MADE</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">_arrange</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
+    <span class="n">follow</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">MADE</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">generation</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">before</span><span class="p">:</span>
+        <span class="n">_arrange</span><span class="p">(</span><span class="n">root</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arrange</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">layout_pass</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
             <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="s2">"_arranges_children"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-                <span class="n">cast</span><span class="p">(</span><span class="s2">"Any"</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="n">settle</span><span class="p">()</span></div>
-
+                <span class="n">cast</span><span class="p">(</span><span class="s2">"Any"</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="n">settle</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="settled">
@@ -612,7 +622,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

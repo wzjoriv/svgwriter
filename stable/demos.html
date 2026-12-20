@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -267,7 +267,8 @@
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -446,32 +447,32 @@ into <code class="docutils literal notranslate"><span class="pre">output/</span>
 cell. See <a class="reference internal" href="guides/projects.html"><span class="doc">Projects</span></a> for how projects work.</p>
 <div class="demo-grid docutils container">
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card">Animal card</a></strong></p>
+<p id="animal-card"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card">Animal card</a></strong></p>
 <p class="gallery-figure"><img class="gallery-svg" src="gallery/animal-card.svg" alt="An animal trading card" style="aspect-ratio:265/361;width:100%;max-width:400px"></p><p>A trading card drawn from flat shapes, with a menu of ten animals, accent swatches, stat bars and a fun fact.</p>
 <p>Outputs: SVG, PNG, PDF and a GIF sweep · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb">Notebook</a></p>
 </div>
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/keyboard-kit">Keyboard kit</a></strong></p>
+<p id="keyboard-kit"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/keyboard-kit">Keyboard kit</a></strong></p>
 <p class="gallery-figure"><img class="gallery-svg" src="gallery/keyboard-kit.svg" alt="A mechanical keyboard; its keys type the badge&#x27;s word" style="aspect-ratio:970.4/422.914;width:100%;max-width:800px"></p><p>A mechanical keyboard laid out with stacks and grids from CSV key layouts, in three themes, with controls for keycaps and backlight.</p>
 <p>Outputs: SVG (the keys type a word) and PNG · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/keyboard-kit/keyboard-kit.ipynb">Notebook</a></p>
 </div>
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen">Game title screen</a></strong></p>
-<p class="gallery-figure"><object class="gallery-svg" type="image/svg+xml" data="gallery/game-title-screen.svg" aria-label="A retro game title screen with fire and metal title words and glowing menu buttons" style="aspect-ratio:960/540;width:100%;max-width:800px"><img src="gallery/game-title-screen.svg" alt="A retro game title screen with fire and metal title words and glowing menu buttons"></object></p><p>A retro title screen with fire and metal title words that stay selectable text, a blinking “Press start” and menu buttons that glow on hover.</p>
+<p id="game-title-screen"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen">Game title screen</a></strong></p>
+<p class="gallery-figure"><object class="gallery-svg" type="image/svg+xml" data="gallery/game-title-screen.svg" aria-label="A retro knight adventure title screen: a moonlit castle, scrolling pines, a fire and metal title and a pixel knight beside the menu" style="aspect-ratio:960/540;width:100%;max-width:800px"><img src="gallery/game-title-screen.svg" alt="A retro knight adventure title screen: a moonlit castle, scrolling pines, a fire and metal title and a pixel knight beside the menu"></object></p><p>The title screen of a made-up knight adventure: a parallax night with a castle and scrolling pines, a fire and metal title that stays selectable text, a pixel knight with a banner beside the menu and a blinking “Press start”.</p>
 <p>Outputs: animated SVG and GIF · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb">Notebook</a></p>
 </div>
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson">Solar System lesson</a></strong></p>
+<p id="solar-system-lesson"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson">Solar System lesson</a></strong></p>
 <p class="gallery-figure"><img class="gallery-svg" src="gallery/solar-system-lesson-Planets.svg" alt="The eight planets with their orbits to scale" style="aspect-ratio:1280/720;width:100%;max-width:800px"></p><p>A four-slide classroom lesson written as scenes: goals, the orbits to scale, the Sun beside Betelgeuse, and a quiz answered on click.</p>
 <p>Outputs: animated SVG, GIF and PowerPoint · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb">Notebook</a></p>
 </div>
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner">Hero banner</a></strong></p>
+<p id="hero-banner"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner">Hero banner</a></strong></p>
 <p class="gallery-figure"><object class="gallery-svg" type="image/svg+xml" data="gallery/hero-banner.svg" aria-label="A website hero banner with gooey blobs" style="aspect-ratio:960/400;width:100%;max-width:800px"><img src="gallery/hero-banner.svg" alt="A website hero banner with gooey blobs"></object></p><p>A website banner with a headline and a button beside blobs that merge and split under a goo filter, on a seamless loop.</p>
 <p>Outputs: GIF and animated SVG · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb">Notebook</a></p>
 </div>
 <div class="demo-card docutils container">
-<p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster">Beach clean-up poster</a></strong></p>
+<p id="beach-cleanup-poster"><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster">Beach clean-up poster</a></strong></p>
 <p class="gallery-figure"><object class="gallery-svg" type="image/svg+xml" data="gallery/beach-cleanup-poster.svg" aria-label="An A4 poster inviting people to a beach clean-up" style="aspect-ratio:210/297;width:100%;max-width:400px"><img src="gallery/beach-cleanup-poster.svg" alt="An A4 poster inviting people to a beach clean-up"></object></p><p>An A4 print poster in millimeters with gradients, patterns, a marked route, drawn icons and a schedule read from CSV.</p>
 <p>Outputs: true-size PDF, 300 dpi PNG and SVG · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb">Notebook</a></p>
 </div>
@@ -529,7 +530,7 @@ The pictures on this page are built from the demos by <code class="docutils lite
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="_static/documentation_options.js?v=9f64a312"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

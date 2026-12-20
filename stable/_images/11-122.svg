@@ -1,3 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="13 13 94 94" version="1.1">
-  <circle cx="60" cy="60" r="45" fill="#0ea5e9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225" viewBox="0 0 400 225" version="1.1">
+  <style id="s56d778_svgwriter-theme" type="text/css">.s56d778_role-shape { fill:#0f766e;stroke:none }</style>
+  <defs>
+    <radialGradient id="s56d778_radialGradient1">
+      <stop offset="0.55" stop-color="#7c3aed" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s56d778_radialGradient2" cx="0.35" cy="0.3">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </radialGradient>
+    <radialGradient id="s56d778_radialGradient3" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="0.55" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#3b0764"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="400" height="225" fill="#0b1026"/>
+  <circle cx="0" cy="0" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="137" cy="78" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="274" cy="170" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="11" cy="51" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="148" cy="171" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="22" cy="3" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="159" cy="165" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="33" cy="81" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="170" cy="60" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="307" cy="53" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="44" cy="60" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="181" cy="81" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="55" cy="165" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="192" cy="3" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="66" cy="171" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="203" cy="51" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="340" cy="170" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="77" cy="78" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="214" cy="0" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="351" cy="161" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="88" cy="111" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="362" cy="53" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="99" cy="45" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="236" cy="51" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="110" cy="105" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="247" cy="153" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="384" cy="215" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="121" cy="66" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="258" cy="156" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="395" cy="35" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="132" cy="153" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="269" cy="60" r="1" fill="#f8fafc" opacity="0.55"/>
+  <circle cx="6" cy="206" r="1.4" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="143" cy="141" r="0.6" fill="#f8fafc" opacity="0.35"/>
+  <circle cx="102" cy="114" r="64" fill="url(#s56d778_radialGradient1) #7c3aed"/>
+  <path d="M34.08 130.93 A70 18.2 -14 0 1 169.92 97.07" fill="none" stroke="#b7954a" stroke-width="10" opacity="0.25" stroke-dasharray="150.5 150.5" stroke-dashoffset="150.5">
+    <animate attributeName="stroke-dashoffset" begin="0s" dur="0.7s" fill="freeze" values="150.5;0"/>
+  </path>
+  <path d="M34.08 130.93 A70 18.2 -14 0 1 169.92 97.07" fill="none" stroke="#b7954a" stroke-width="3" opacity="1" stroke-dasharray="150.5 150.5" stroke-dashoffset="150.5">
+    <animate attributeName="stroke-dashoffset" begin="0s" dur="0.7s" fill="freeze" values="150.5;0"/>
+  </path>
+  <circle cx="0" cy="0" r="7" fill="url(#s56d778_radialGradient2) #cad1dc" opacity="0" transform="translate(181.5642 94.1624)">
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.520833;1" begin="0s" dur="4s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="0 0;-0.00745848 2.86987;-1.37616 6.03006;-4.08267 9.42651;-8.0807 13.0011;-13.3018 16.6926;-19.6567 20.438;-27.0367 24.1731;-35.3154 27.834;-44.3512 31.3581;-53.9895 34.6851;-64.0654 37.758;-74.4065 40.5243;-84.8358 42.9366;-95.175 44.9538;-105.247 46.5411;-114.88 47.6716;-123.908 48.3258;-132.178 48.4926;-139.547 48.1691;-145.89 47.3608;-151.098 46.0816;-155.082 44.3534;-157.775 42.2056;-159.128 39.6752;-159.121 36.8053;-157.752 33.6451;-155.046 30.2487;-151.048 26.6741;-145.827 22.9826;-139.472 19.2372;-132.092 15.5021;-123.813 11.8412;-114.777 8.31709;-105.139 4.99012;-95.0631 1.91719;-84.722 -0.849109;-74.2927 -3.26146;-63.9535 -5.27857;-53.8815 -6.86595;-44.2489 -7.99641;-35.2205 -8.65063;-26.9509 -8.81741;-19.5815 -8.4939;-13.2385 -7.68562;-8.03026 -6.40641;-4.04602 -4.67816;-1.35391 -2.53044;0 0" keyTimes="0;0.0208333;0.0416667;0.0625;0.0833333;0.104167;0.125;0.145833;0.166667;0.1875;0.208333;0.229167;0.25;0.270833;0.291667;0.3125;0.333333;0.354167;0.375;0.395833;0.416667;0.4375;0.458333;0.479167;0.5;0.520833;0.541667;0.5625;0.583333;0.604167;0.625;0.645833;0.666667;0.6875;0.708333;0.729167;0.75;0.770833;0.791667;0.8125;0.833333;0.854167;0.875;0.895833;0.916667;0.9375;0.958333;0.979167;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>
+  </circle>
+  <circle cx="102" cy="114" r="40" fill="url(#s56d778_radialGradient3) #8150d3"/>
+  <path d="M169.92 97.07 A70 18.2 -14 0 1 34.08 130.93" fill="none" stroke="#fde68a" stroke-width="10" opacity="0.25" stroke-dasharray="150.5 150.5" stroke-dashoffset="150.5">
+    <animate attributeName="stroke-dashoffset" begin="0.7s" dur="0.7s" fill="freeze" values="150.5;0"/>
+  </path>
+  <path d="M169.92 97.07 A70 18.2 -14 0 1 34.08 130.93" fill="none" stroke="#fde68a" stroke-width="3" opacity="1" stroke-dasharray="150.5 150.5" stroke-dashoffset="150.5">
+    <animate attributeName="stroke-dashoffset" begin="0.7s" dur="0.7s" fill="freeze" values="150.5;0"/>
+  </path>
+  <circle cx="0" cy="0" r="7" fill="url(#s56d778_radialGradient2) #cad1dc" opacity="1" transform="translate(181.5642 94.1624)">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.520833;1" begin="0s" dur="4s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="0 0;-0.00745848 2.86987;-1.37616 6.03006;-4.08267 9.42651;-8.0807 13.0011;-13.3018 16.6926;-19.6567 20.438;-27.0367 24.1731;-35.3154 27.834;-44.3512 31.3581;-53.9895 34.6851;-64.0654 37.758;-74.4065 40.5243;-84.8358 42.9366;-95.175 44.9538;-105.247 46.5411;-114.88 47.6716;-123.908 48.3258;-132.178 48.4926;-139.547 48.1691;-145.89 47.3608;-151.098 46.0816;-155.082 44.3534;-157.775 42.2056;-159.128 39.6752;-159.121 36.8053;-157.752 33.6451;-155.046 30.2487;-151.048 26.6741;-145.827 22.9826;-139.472 19.2372;-132.092 15.5021;-123.813 11.8412;-114.777 8.31709;-105.139 4.99012;-95.0631 1.91719;-84.722 -0.849109;-74.2927 -3.26146;-63.9535 -5.27857;-53.8815 -6.86595;-44.2489 -7.99641;-35.2205 -8.65063;-26.9509 -8.81741;-19.5815 -8.4939;-13.2385 -7.68562;-8.03026 -6.40641;-4.04602 -4.67816;-1.35391 -2.53044;0 0" keyTimes="0;0.0208333;0.0416667;0.0625;0.0833333;0.104167;0.125;0.145833;0.166667;0.1875;0.208333;0.229167;0.25;0.270833;0.291667;0.3125;0.333333;0.354167;0.375;0.395833;0.416667;0.4375;0.458333;0.479167;0.5;0.520833;0.541667;0.5625;0.583333;0.604167;0.625;0.645833;0.666667;0.6875;0.708333;0.729167;0.75;0.770833;0.791667;0.8125;0.833333;0.854167;0.875;0.895833;0.916667;0.9375;0.958333;0.979167;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>
+  </circle>
+  <text fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" transform="translate(202.916 104.082)"><tspan visibility="hidden">S<set attributeName="visibility" begin="0.6s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">p<set attributeName="visibility" begin="0.709091s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">a<set attributeName="visibility" begin="0.818182s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">c<set attributeName="visibility" begin="0.927273s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">e<set attributeName="visibility" begin="1.03636s" fill="freeze" to="visible"/></tspan> <tspan visibility="hidden">N<set attributeName="visibility" begin="1.25455s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">o<set attributeName="visibility" begin="1.36364s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">t<set attributeName="visibility" begin="1.47273s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">e<set attributeName="visibility" begin="1.58182s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">s<set attributeName="visibility" begin="1.69091s" fill="freeze" to="visible"/></tspan></text>
+  <text letter-spacing="0.5" fill="#fde68a" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(203.4941 130.0215)" opacity="0">a weekly trip round the sky<animate attributeName="opacity" begin="1.9s" dur="0.6s" fill="freeze" values="0;1"/></text>
+  <polygon points="364,32 366.645,38.3594 373.5106,38.9098 368.2798,43.3906 369.8779,50.0902 364,46.5 358.1221,50.0902 359.7202,43.3906 354.4894,38.9098 361.355,38.3594" style="fill:#fde68a" class="s56d778_role-shape" fill="#fde68a" stroke="none">
+    <animateTransform attributeName="transform" values="364 41.0451;364 41.0451" keyTimes="0;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>
+    <animateTransform attributeName="transform" values="0;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;12.9904;12.9904;-12.9904;-12.9904;0" keyTimes="0;0.0208333;0.0416667;0.0833333;0.104167;0.145833;0.166667;0.208333;0.229167;0.270833;0.291667;0.333333;0.354167;0.395833;0.416667;0.458333;0.479167;0.520833;0.541667;0.583333;0.604167;0.645833;0.666667;0.708333;0.729167;0.770833;0.791667;0.833333;0.854167;0.895833;0.916667;0.958333;0.979167;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="rotate"/>
+    <animateTransform attributeName="transform" values="-364 -41.0451;-364 -41.0451" keyTimes="0;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>
+  </polygon>
 </svg>

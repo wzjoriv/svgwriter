@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -267,7 +267,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -458,7 +459,7 @@ when matplotlib is not installed.</p>
 <span class="n">bars</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-128.svg"><img alt="Figure 1 of Charts" class="align-center" src="../../../_images/03-128.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/03-129.svg"><img alt="Figure 1 of Charts" class="align-center" src="../../../_images/03-129.svg" style="width: 313px;" />
 </a>
 <p>A chart is a component: setting a parameter draws it again. Here new numbers arrive.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bars</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">"Q4"</span><span class="p">:</span> <span class="mi">19</span><span class="p">}</span>
@@ -466,7 +467,7 @@ when matplotlib is not installed.</p>
 <span class="n">bars</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-130.svg"><img alt="Figure 2 of Charts" class="align-center" src="../../../_images/05-130.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/05-131.svg"><img alt="Figure 2 of Charts" class="align-center" src="../../../_images/05-131.svg" style="width: 313px;" />
 </a>
 <p>Its pieces are named parts: <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code> and <code class="docutils literal notranslate"><span class="pre">series</span></code>. Edit one like any element and the edit stays
 through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.</p>
@@ -479,7 +480,7 @@ through every redraw, and in the saved file. Here the value axis fades back and 
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['x_axis', 'y_axis', 'series'] 0.45
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-134.svg"><img alt="Figure 3 of Charts" class="align-center" src="../../../_images/07-134.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/07-135.svg"><img alt="Figure 3 of Charts" class="align-center" src="../../../_images/07-135.svg" style="width: 313px;" />
 </a>
 <p>Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
 copy: ordinary shapes that no longer redraw.</p>
@@ -488,7 +489,7 @@ copy: ordinary shapes that no longer redraw.</p>
 <span class="n">flat</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-129.svg"><img alt="Figure 4 of Charts" class="align-center" src="../../../_images/09-129.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/09-130.svg"><img alt="Figure 4 of Charts" class="align-center" src="../../../_images/09-130.svg" style="width: 313px;" />
 </a>
 <p>A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.</p>
@@ -508,14 +509,14 @@ and a title, put together with the layouts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-126.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-126.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-127.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-127.svg" style="width: 480px;" />
 </a>
 <p>Colors come from the document’s theme, so one line switches the whole board to dark.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-116.svg"><img alt="Figure 6 of Charts" class="align-center" src="../../../_images/13-116.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-117.svg"><img alt="Figure 6 of Charts" class="align-center" src="../../../_images/13-117.svg" style="width: 480px;" />
 </a>
 <p>Charts with axes are also layers: <code class="docutils literal notranslate"><span class="pre">svg.charts.Plot</span></code> draws several on one pair of axes. Here daily orders
 as dots, their average over the last seven days as a line, and a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> marking the target. The layers stay
@@ -531,7 +532,7 @@ axes included, follows.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-16.svg"><img alt="Figure 7 of Charts" class="align-center" src="../../../_images/15-16.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-17.svg"><img alt="Figure 7 of Charts" class="align-center" src="../../../_images/15-17.svg" style="width: 480px;" />
 </a>
 <p>A matplotlib figure still goes straight into <code class="docutils literal notranslate"><span class="pre">add</span></code>, and becomes shapes and text like the rest of the
 drawing: handy for a plot type <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> does not draw.</p>
@@ -608,7 +609,7 @@ drawing: handy for a plot type <code class="docutils literal notranslate"><span 
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -267,7 +267,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -481,7 +482,7 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 <span class="n">preview</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-130.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-130.svg" style="width: 430px;" />
+<a class="reference internal image-reference" href="../../../_images/03-131.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-131.svg" style="width: 430px;" />
 </a>
 <p>The logo: a round loaf cut with three scores, drawn from the theme like the logo in lesson 2.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
@@ -500,7 +501,7 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 <span class="n">logo</span><span class="p">(</span><span class="n">brand</span><span class="p">(</span><span class="mi">40</span><span class="p">))</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-133.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-133.svg" style="width: 100px;" />
+<a class="reference internal image-reference" href="../../../_images/05-134.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-134.svg" style="width: 100px;" />
 </a>
 <p>The brand sheet: logo, palette swatches, a business card and a web banner, all from <code class="docutils literal notranslate"><span class="pre">brand(hue)</span></code>.
 <code class="docutils literal notranslate"><span class="pre">doc.add(logo(...))</span></code> puts a whole logo document on the sheet as a group, so it stays sharp vector art and
@@ -546,7 +547,7 @@ swatches under it, the business card under the swatches and the banner beside th
 <span class="n">sheet</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-138.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-138.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/07-139.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-139.svg" style="width: 480px;" />
 </a>
 <p>Explore other hues with the slider (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[widget]&quot;</span></code>), or try one directly.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">sheet</span><span class="p">)</span>
@@ -557,7 +558,7 @@ swatches under it, the business card under the swatches and the banner beside th
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Controls for hue; they appear while the notebook runs.
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-132.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-132.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-133.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-133.svg" style="width: 480px;" />
 </a>
 <p>Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
 This is the last lesson of the course: the <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos">demos</a> show
@@ -622,7 +623,7 @@ whole projects to explore next.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

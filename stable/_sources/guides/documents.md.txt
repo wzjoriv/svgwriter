@@ -33,6 +33,23 @@ doc.circle(8, fill="navy")                # centered at 0, 0
 doc.ellipse((60, 40), 12, 6)              # a point for the center
 ```
 
+### Shared attributes
+
+`doc.defaults(**attrs)` gives every element built through `doc` (or a group) inside the block those attributes,
+unless the call passes its own. Blocks nest and merge with the inner one winning, and leaving a block restores
+the outer ones. Groups, links, definitions (gradients, filters) and elements made with `svg.rect(...)` are left
+alone. `svg.types.StyleKeywords` types a shared style, so a checker verifies its keys:
+
+```python
+look: svg.types.StyleKeywords = {"stroke": "black", "stroke_width": 2}
+with doc.defaults(fill="tomato", **look):
+    doc.rect(10, 10, 30, 30)                        # tomato, black outline
+    with doc.defaults(fill="navy"):
+        doc.circle(80, 25, 15)                      # navy, black outline
+    doc.circle(120, 25, 15, stroke="none")          # tomato, no outline
+doc.rect(150, 10, 30, 30, **look)                   # the same dict works in any builder call
+```
+
 ## Access
 
 ```python
@@ -378,10 +395,20 @@ for x1, y1, x2, y2 in [(20, 0, 20, 100), (0, 50, 200, 50), (50, 0, 150, 100)]:  
 
 ## Connectors
 
-A {class}`~svgwriter.Connector` is a line that joins two objects and stays attached to them in editors.
-`doc.connector(a, b)` draws it from the edge of one object's box to the edge of the other's, straight or,
-with `kind="elbow"`, as horizontal and vertical runs; it takes every `Path` attribute (`stroke`,
-`marker_end`, ...). `start`, `end` and `kind` can be reassigned, and `redraw()` follows objects that moved.
+Give `doc.line` or `doc.path` two objects instead of coordinates and they join them with a
+{class}`~svgwriter.Connector`: a line that follows the objects when they move and stays attached to them in
+editors. `doc.line(a, b)` is straight; `doc.path(a, b, kind=...)` is `"elbow"` (horizontal and vertical runs,
+the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles and
+diamonds included), or a named point of its box with `start=` and `end=` (`"right"`, `"top"`,
+`"bottom_left"`, `"center"`, ... the names `place` and `align` take). `label="yes"` sets text beside the
+middle of the line; `wire.label` is that text element. Connectors take every `Path` attribute (`stroke`,
+`marker_end`, ...), and `source`, `target`, `start`, `end`, `kind` and `label` can be reassigned.
+
+Following is lazy: moving an object changes nothing until the document is saved, rendered or the connector
+measured, and then only connectors whose ends moved are drawn again. `wire.redraw()` does it at once, for
+reading `wire.d` straight after a move. Placements follow the same way with `keep=True`
+(`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~svgwriter.Callout` with
+`target=` points its tail at an object wherever it goes.
 
 SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
 with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
@@ -395,10 +422,9 @@ import svgwriter as svg
 doc = svg.Document(200, 100)
 a = doc.rect(10, 10, 50, 30, rx=4, fill="gold")
 b = doc.circle(160, 70, 20, fill="teal")
-wire = doc.connector(a, b, kind="elbow", stroke="crimson", stroke_width=3, fill="none")
-print(wire.start is a, wire.end is b, wire.d)
-b.translate(0, -30)
-wire.redraw()                            # follow the moved circle
+wire = doc.path(a, b, stroke="crimson", stroke_width=3, fill="none", label="next")
+print(wire.source is a, wire.target is b, wire.kind)
+b.translate(0, -30)                      # the wire follows when the document is saved or shown
 ```
 
 
@@ -418,6 +444,17 @@ target = doc.rect(120, 40, 40, 40, fill="teal")
 doc.link(svg.Text("Docs", x=10, y=30), href="https://example.com")
 doc.link(svg.Text("Jump", x=10, y=70), href=target)
 doc.save("links.pdf")
+```
+
+To link an element that is already drawn, call `el.link(href, target=None)`. It wraps the element in an
+`A` that takes its place and returns the element, so it chains. `href` is a URL, `"#id"` or another
+element (given an id if it has none), and `target="_blank"` opens a URL in a new browser tab. Linking again
+updates the same `A`, and `el.unlink()` puts the element back.
+
+```python
+button = doc.rect(10, 80, 60, 15, fill="gold").link("https://example.com", target="_blank")
+target.link("https://example.org")
+button.unlink()
 ```
 
 ## Attributes

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.42.0</span>
+  <span class="sidebar-versions-label">2.43.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -266,7 +266,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -453,6 +454,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Displayable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">_Shortcut</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._forward</span><span class="w"> </span><span class="kn">import</span> <span class="n">forward_common</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._linking</span><span class="w"> </span><span class="kn">import</span> <span class="n">Linking</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._order</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrawingOrder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._query</span><span class="w"> </span><span class="kn">import</span> <span class="n">Queryable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">TreeEditing</span>
@@ -493,12 +495,13 @@
     <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">_Shortcut</span><span class="p">)</span> <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>
 
 <span class="n">_RENAMED</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"append"</span><span class="p">:</span> <span class="s2">".add(child)"</span><span class="p">,</span> <span class="s2">"extend"</span><span class="p">:</span> <span class="s2">".add_all(children)"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="s2">".z_index for the drawing order"</span><span class="p">,</span>
-                   <span class="s2">"definitions"</span><span class="p">:</span> <span class="s2">".defs"</span><span class="p">,</span> <span class="s2">"rgba"</span><span class="p">:</span> <span class="s2">".to_array(alpha=True)"</span><span class="p">}</span>
+                   <span class="s2">"definitions"</span><span class="p">:</span> <span class="s2">".defs"</span><span class="p">,</span> <span class="s2">"rgba"</span><span class="p">:</span> <span class="s2">".to_array(alpha=True)"</span><span class="p">,</span>
+                   <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">".line(a, b) or .path(a, b, kind=) to join two elements"</span><span class="p">}</span>
 <span class="sd">"""Former element methods and properties, with what to write instead."""</span>
 
 <div class="viewcode-block" id="Element">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.Element">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">DrawingOrder</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Element</span><span class="p">(</span><span class="n">Construction</span><span class="p">,</span> <span class="n">AttributeAccess</span><span class="p">,</span> <span class="n">TreeEditing</span><span class="p">,</span> <span class="n">DrawingOrder</span><span class="p">,</span> <span class="n">Queryable</span><span class="p">,</span> <span class="n">Displayable</span><span class="p">,</span> <span class="n">Composable</span><span class="p">,</span> <span class="n">Linking</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base class for every SVG element.</span>
 
 <span class="sd">    Attributes are kept in ``attributes`` under their SVG names; keyword</span>
@@ -992,7 +995,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=fbab7356"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=9f64a312"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
