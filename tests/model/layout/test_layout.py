@@ -346,5 +346,7 @@ def test_animations_of_a_layout_take_no_slot():
     grid.animate.spin(1)
     grid.insert(0, svg.Animate(attribute_name="opacity", values="0;1", dur=1))
     late = grid.add(svg.rect(0, 0, 10, 10))
-    assert len(grid) == 3 and all(child.tag == "rect" for child in grid.slots)
+    assert [child.tag for child in grid.slots] == ["rect"] * 3
     assert corner(late) == (0, 12)
+    params = grid.to_params()
+    assert params is not None and {child.tag for child in params["children"][-2:]} == {"animate", "animateTransform"}

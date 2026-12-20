@@ -74,7 +74,7 @@ class LayoutChildren(LayoutBox):
     def _add(self, child: C) -> C:
         """Add one child, which takes the last layout slot, and return it."""
         child = super()._add(child)  # type: ignore[assignment, arg-type]
-        if isinstance(child, Element) and not self._is_frame(child):
+        if self._takes_slot(child):
             slots = self._slot_list()
             if slots.holds(child):
                 slots.remove(child)
@@ -105,7 +105,7 @@ class LayoutChildren(LayoutBox):
         2.0
         """
         child = super().insert(index, child)
-        if isinstance(child, Element) and not self._is_frame(child):
+        if self._takes_slot(child):
             slots = [item for item in self._slot_list() if item is not child]
             position = next(i for i, item in enumerate(self.children) if item is child)
             later = {id(item) for item in self.children[position + 1:]}
@@ -129,7 +129,7 @@ class LayoutChildren(LayoutBox):
         return (child for child in self.children if isinstance(child, Element) and not self._is_frame(child))
 
     def __len__(self) -> int:
-        return sum(1 for _ in self)
+        return len(self.children) - (self.box is not None) - (self._border is not None)
 
     def _slot_list(self) -> SlotList:
         slots: SlotList = vars(self).setdefault("_slots", SlotList())
@@ -152,7 +152,7 @@ class LayoutChildren(LayoutBox):
         >>> [child.tag for child in row], [child.tag for child in row.slots]
         (['circle', 'rect'], ['rect', 'circle'])
         """
-        current = [child for child in self.children if isinstance(child, Element) and not self._is_frame(child)]
+        current = [child for child in self.children if self._takes_slot(child)]
         present = {id(child) for child in current}
         slots = self._slot_list()
         known = {id(child) for child in slots}
