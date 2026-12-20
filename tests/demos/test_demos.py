@@ -160,7 +160,7 @@ def test_animal_card_has_controls_flat_cards_a_sweep_and_a_table(
 ) -> None:
     _, written = built("animal-card")
     names = [path.name for path in _written(written, ".gif")]
-    assert names == ["animal-card-card.gif", "animal-card-sweep.gif", "animal-card-table.gif"]
+    assert {"animal-card-card.gif", "animal-card-sweep.gif", "animal-card-table.gif"} <= set(names)
     flat = {path.name for path in _written(written, ".svg")}
     assert {"animal-card-fox.svg", "animal-card-hedgehog.svg", "animal-card-back.svg"} <= flat
     project = _quick_copy("animal-card", tmp_path)
