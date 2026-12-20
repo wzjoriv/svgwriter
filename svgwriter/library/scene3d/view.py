@@ -24,6 +24,8 @@ from ._constants import (
 from ._math import transform_points
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from ...model.transform import Point
     from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
@@ -68,13 +70,17 @@ class View3D(Group):
     seam : float, optional
         Width in user units of the same-color stroke around opaque faces that hides hairline gaps
         between neighbors; 0 for none. See-through faces never get it. Defaults to 0.25.
+    fit : bool, Node or list of Node, optional
+        Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
+        same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
+        Defaults to False.
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 
     Raises
     ------
     ValueError
-        If the size is not positive, the seam is negative or a mode is unknown.
+        If the size is not positive, the seam is negative, a mode is unknown, or `fit` finds nothing to frame.
 
     Examples
     --------
@@ -93,6 +99,13 @@ class View3D(Group):
     >>> filled.bbox
     BBox(x=0.0, y=0.0, width=200.0, height=150.0)
 
+    ``fit=True`` frames the world from the camera's direction, however far away it stood:
+
+    >>> far = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=40)
+    >>> framed = scene3d.View3D(world, far, width=200, height=150, fit=True)
+    >>> round(framed.bbox.height)   # 150 less the 5% margin above and below
+    135
+
     Notes
     -----
     A saved file keeps the world, the camera and the options next to the face paths, so opening it gives
@@ -109,7 +122,7 @@ class View3D(Group):
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
-                 **kwargs: Any) -> None:
+                 fit: bool | Node | Iterable[Node] = False, **kwargs: Any) -> None:
         from .render import check_modes, render
         from .render.emit import face_path
 
@@ -119,6 +132,8 @@ class View3D(Group):
         if not seam >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
         check_modes(visibility, hidden)
+        if fit is not False:
+            camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
         faces = render(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam))

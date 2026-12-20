@@ -16,7 +16,10 @@ COAST = 0.62
 """How far down the map the land meets the sea."""
 LAPSE = 22
 """Degrees colder at the top of the highest hill than at the sea."""
-VIEW = {"azimuth": -20, "elevation": 36, "fov": 23, "distance": 9.6}
+VIEW = {"azimuth": -20, "elevation": 36}
+"""The direction the region is seen from; the camera frames it from there."""
+FOV = 23
+"""Field of view of the camera, in degrees: narrow, so the far hills do not shrink much."""
 SEA = 0.04
 """Height of the sea; lower ground is under water."""
 RELIEF = 1.6
@@ -48,9 +51,8 @@ def terrain(towns: list[dict[str, str]], *, ramp: list[str], sea: svg.Color, coa
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),
                               face_colors=colors.reshape(-1, 3)))
     world.add(scene3d.plane(*SIZE, material=scene3d.Lambert(sea, ambient=0.8))).translate(0, SEA * RELIEF, 0)
-    camera = scene3d.PerspectiveCamera(fov=VIEW["fov"]).orbit(azimuth=VIEW["azimuth"], elevation=VIEW["elevation"],
-                                                              distance=VIEW["distance"], target=(0, 0.55, 0.0))
-    view = scene3d.View3D(world, camera, width=width, height=height)
+    camera = scene3d.PerspectiveCamera(fov=FOV).orbit(**VIEW)
+    view = scene3d.View3D(world, camera, width=width, height=height, fit=True)
     marks: list[svg.Element] = []
     for row in towns:
         x, z = float(row["x"]), float(row["z"])
