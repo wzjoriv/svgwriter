@@ -499,7 +499,8 @@
     <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">_Shortcut</span><span class="p">)</span> <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>
 
 <span class="n">_RENAMED</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"append"</span><span class="p">:</span> <span class="s2">".add(child)"</span><span class="p">,</span> <span class="s2">"extend"</span><span class="p">:</span> <span class="s2">".add_all(children)"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="s2">".z_index for the drawing order"</span><span class="p">,</span>
-                   <span class="s2">"definitions"</span><span class="p">:</span> <span class="s2">".defs"</span><span class="p">,</span> <span class="s2">"rgba"</span><span class="p">:</span> <span class="s2">".to_array(alpha=True)"</span><span class="p">}</span>
+                   <span class="s2">"definitions"</span><span class="p">:</span> <span class="s2">".defs"</span><span class="p">,</span> <span class="s2">"rgba"</span><span class="p">:</span> <span class="s2">".to_array(alpha=True)"</span><span class="p">,</span>
+                   <span class="s2">"connector"</span><span class="p">:</span> <span class="s2">".line(a, b) or .path(a, b, kind=) to join two elements"</span><span class="p">}</span>
 <span class="sd">"""Former element methods and properties, with what to write instead."""</span>
 
 <div class="viewcode-block" id="Element">

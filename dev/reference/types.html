@@ -1207,6 +1207,368 @@ for outlined text); the parts left out follow in their usual order.</p>
 </dl>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StyleKeywords</span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/_behavior/_presentation.html#StyleKeywords"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.types.StyleKeywords" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PresentationKeywords</span></code></p>
+<p>Every presentation keyword an element takes, for typing a shared style: <code class="docutils literal notranslate"><span class="pre">doc.defaults(**style)</span></code>.</p>
+<p>Annotate a dict of look-and-feel keywords with it and a type checker verifies the keys and values wherever it is
+unpacked into <code class="xref py py-meth docutils literal notranslate"><span class="pre">defaults()</span></code> or a builder call such as <code class="docutils literal notranslate"><span class="pre">doc.rect(...,</span> <span class="pre">**style)</span></code>. It
+holds the common presentation keywords (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke_width</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, <code class="docutils literal notranslate"><span class="pre">font_family</span></code>,
+<code class="docutils literal notranslate"><span class="pre">font_size</span></code>, …) and the rarer ones of <code class="xref py py-class docutils literal notranslate"><span class="pre">PresentationKeywords</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Document.defaults</span></code></dt><dd><p>Apply a style to every element built in a block.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Style</span></code></dt><dd><p>The inline CSS of one element.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">look</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StyleKeywords</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="o">**</span><span class="n">look</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+<span class="go">'tomato'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-types-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-types-3-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.PaintLike" title="svgwriter.types.PaintLike"><span class="pre">PaintLike</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.fill" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.fill_opacity">
+<span class="sig-name descname"><span class="pre">fill_opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Opacity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.fill_opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.fill_rule">
+<span class="sig-name descname"><span class="pre">fill_rule</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FillRule" title="svgwriter.types.FillRule"><span class="pre">FillRule</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.fill_rule" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke">
+<span class="sig-name descname"><span class="pre">stroke</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.PaintLike" title="svgwriter.types.PaintLike"><span class="pre">PaintLike</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_width">
+<span class="sig-name descname"><span class="pre">stroke_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_width" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_opacity">
+<span class="sig-name descname"><span class="pre">stroke_opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Opacity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_linecap">
+<span class="sig-name descname"><span class="pre">stroke_linecap</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LineCap</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_linecap" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_linejoin">
+<span class="sig-name descname"><span class="pre">stroke_linejoin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LineJoin</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_linejoin" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_miterlimit">
+<span class="sig-name descname"><span class="pre">stroke_miterlimit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_miterlimit" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_dasharray">
+<span class="sig-name descname"><span class="pre">stroke_dasharray</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_dasharray" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stroke_dashoffset">
+<span class="sig-name descname"><span class="pre">stroke_dashoffset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stroke_dashoffset" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.opacity">
+<span class="sig-name descname"><span class="pre">opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Opacity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.display">
+<span class="sig-name descname"><span class="pre">display</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.display" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.visibility">
+<span class="sig-name descname"><span class="pre">visibility</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.visibility" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.color">
+<span class="sig-name descname"><span class="pre">color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.clip_path">
+<span class="sig-name descname"><span class="pre">clip_path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.clip_path" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.mask">
+<span class="sig-name descname"><span class="pre">mask</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.mask" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.filter" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_family">
+<span class="sig-name descname"><span class="pre">font_family</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_family" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_size">
+<span class="sig-name descname"><span class="pre">font_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_size" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_weight">
+<span class="sig-name descname"><span class="pre">font_weight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_weight" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.text_anchor">
+<span class="sig-name descname"><span class="pre">text_anchor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.text_anchor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.alignment_baseline">
+<span class="sig-name descname"><span class="pre">alignment_baseline</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.alignment_baseline" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.baseline_shift">
+<span class="sig-name descname"><span class="pre">baseline_shift</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.baseline_shift" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.clip">
+<span class="sig-name descname"><span class="pre">clip</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.clip" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.clip_rule">
+<span class="sig-name descname"><span class="pre">clip_rule</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FillRule" title="svgwriter.types.FillRule"><span class="pre">FillRule</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.clip_rule" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.color_interpolation">
+<span class="sig-name descname"><span class="pre">color_interpolation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.color_interpolation" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.color_interpolation_filters">
+<span class="sig-name descname"><span class="pre">color_interpolation_filters</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.color_interpolation_filters" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.color_profile">
+<span class="sig-name descname"><span class="pre">color_profile</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.color_profile" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.color_rendering">
+<span class="sig-name descname"><span class="pre">color_rendering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.color_rendering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.cursor">
+<span class="sig-name descname"><span class="pre">cursor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.cursor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.direction" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.dominant_baseline">
+<span class="sig-name descname"><span class="pre">dominant_baseline</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.dominant_baseline" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.enable_background">
+<span class="sig-name descname"><span class="pre">enable_background</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.enable_background" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.flood_color">
+<span class="sig-name descname"><span class="pre">flood_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.flood_color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.flood_opacity">
+<span class="sig-name descname"><span class="pre">flood_opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Opacity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.flood_opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font">
+<span class="sig-name descname"><span class="pre">font</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_size_adjust">
+<span class="sig-name descname"><span class="pre">font_size_adjust</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_size_adjust" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_stretch">
+<span class="sig-name descname"><span class="pre">font_stretch</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_stretch" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_style">
+<span class="sig-name descname"><span class="pre">font_style</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_style" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_variant">
+<span class="sig-name descname"><span class="pre">font_variant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_variant" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_variation_settings">
+<span class="sig-name descname"><span class="pre">font_variation_settings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FontVariations" title="svgwriter.types.FontVariations"><span class="pre">FontVariations</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_variation_settings" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_optical_sizing">
+<span class="sig-name descname"><span class="pre">font_optical_sizing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.OpticalSizing" title="svgwriter.types.OpticalSizing"><span class="pre">OpticalSizing</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_optical_sizing" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_kerning">
+<span class="sig-name descname"><span class="pre">font_kerning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FontKerning" title="svgwriter.types.FontKerning"><span class="pre">FontKerning</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_kerning" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_variant_ligatures">
+<span class="sig-name descname"><span class="pre">font_variant_ligatures</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FontVariantLigatures" title="svgwriter.types.FontVariantLigatures"><span class="pre">FontVariantLigatures</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_variant_ligatures" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.paint_order">
+<span class="sig-name descname"><span class="pre">paint_order</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.PaintOrder" title="svgwriter.types.PaintOrder"><span class="pre">PaintOrder</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.paint_order" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.glyph_orientation_horizontal">
+<span class="sig-name descname"><span class="pre">glyph_orientation_horizontal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.glyph_orientation_horizontal" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.glyph_orientation_vertical">
+<span class="sig-name descname"><span class="pre">glyph_orientation_vertical</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.glyph_orientation_vertical" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.image_rendering">
+<span class="sig-name descname"><span class="pre">image_rendering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.image_rendering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.kerning">
+<span class="sig-name descname"><span class="pre">kerning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.kerning" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.letter_spacing">
+<span class="sig-name descname"><span class="pre">letter_spacing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.letter_spacing" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.lighting_color">
+<span class="sig-name descname"><span class="pre">lighting_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.lighting_color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.marker">
+<span class="sig-name descname"><span class="pre">marker</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.marker" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.marker_end">
+<span class="sig-name descname"><span class="pre">marker_end</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.marker_end" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.marker_mid">
+<span class="sig-name descname"><span class="pre">marker_mid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.marker_mid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.marker_start">
+<span class="sig-name descname"><span class="pre">marker_start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.marker_start" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.overflow">
+<span class="sig-name descname"><span class="pre">overflow</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.overflow" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.pointer_events">
+<span class="sig-name descname"><span class="pre">pointer_events</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.pointer_events" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.shape_rendering">
+<span class="sig-name descname"><span class="pre">shape_rendering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.shape_rendering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stop_color">
+<span class="sig-name descname"><span class="pre">stop_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stop_color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.stop_opacity">
+<span class="sig-name descname"><span class="pre">stop_opacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Opacity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.stop_opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.text_decoration">
+<span class="sig-name descname"><span class="pre">text_decoration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.text.TextDecoration" title="svgwriter.model.elements.text.TextDecoration"><span class="pre">TextDecoration</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.text_decoration" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.text_rendering">
+<span class="sig-name descname"><span class="pre">text_rendering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.text_rendering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.unicode_bidi">
+<span class="sig-name descname"><span class="pre">unicode_bidi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.unicode_bidi" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.word_spacing">
+<span class="sig-name descname"><span class="pre">word_spacing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.word_spacing" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.writing_mode">
+<span class="sig-name descname"><span class="pre">writing_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.writing_mode" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.StyleLike">
 <span class="sig-name descname"><span class="pre">StyleLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.attributes.style.Style</span> <span class="pre">|</span> <span class="pre">collections.abc.Mapping[str,</span> <span class="pre">object]</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.StyleLike" title="Link to this definition">¶</a></dt>
@@ -1433,6 +1795,75 @@ for outlined text); the parts left out follow in their usual order.</p>
 <li><a class="reference internal" href="#svgwriter.types.SpreadMethod"><code class="docutils literal notranslate"><span class="pre">SpreadMethod</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.StampOrient"><code class="docutils literal notranslate"><span class="pre">StampOrient</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.StopSpec"><code class="docutils literal notranslate"><span class="pre">StopSpec</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords"><code class="docutils literal notranslate"><span class="pre">StyleKeywords</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.fill"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.fill</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.fill_opacity"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.fill_opacity</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.fill_rule"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.fill_rule</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_width"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_width</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_opacity"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_opacity</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_linecap"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_linecap</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_linejoin"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_linejoin</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_miterlimit"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_miterlimit</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_dasharray"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_dasharray</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stroke_dashoffset"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stroke_dashoffset</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.opacity"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.opacity</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.display"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.display</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.visibility"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.visibility</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.color"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.color</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.clip_path"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.clip_path</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.mask"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.mask</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.filter"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.filter</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_family"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_family</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_size"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_size</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_weight"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_weight</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.text_anchor"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.text_anchor</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.alignment_baseline"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.alignment_baseline</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.baseline_shift"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.baseline_shift</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.clip"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.clip</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.clip_rule"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.clip_rule</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.color_interpolation"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.color_interpolation</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.color_interpolation_filters"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.color_interpolation_filters</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.color_profile"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.color_profile</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.color_rendering"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.color_rendering</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.cursor"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.cursor</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.direction"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.direction</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.dominant_baseline"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.dominant_baseline</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.enable_background"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.enable_background</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.flood_color"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.flood_color</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.flood_opacity"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.flood_opacity</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_size_adjust"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_size_adjust</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_stretch"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_stretch</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_style"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_style</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_variant"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_variant</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_variation_settings"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_variation_settings</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_optical_sizing"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_optical_sizing</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_kerning"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_kerning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.font_variant_ligatures"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.font_variant_ligatures</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.paint_order"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.paint_order</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.glyph_orientation_horizontal"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.glyph_orientation_horizontal</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.glyph_orientation_vertical"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.glyph_orientation_vertical</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.image_rendering"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.image_rendering</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.kerning"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.kerning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.letter_spacing"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.letter_spacing</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.lighting_color"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.lighting_color</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.marker"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.marker</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.marker_end"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.marker_end</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.marker_mid"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.marker_mid</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.marker_start"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.marker_start</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.overflow"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.overflow</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.pointer_events"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.pointer_events</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.shape_rendering"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.shape_rendering</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stop_color"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stop_color</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.stop_opacity"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.stop_opacity</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.text_decoration"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.text_decoration</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.text_rendering"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.text_rendering</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.unicode_bidi"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.unicode_bidi</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.word_spacing"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.word_spacing</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.StyleKeywords.writing_mode"><code class="docutils literal notranslate"><span class="pre">StyleKeywords.writing_mode</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.types.StyleLike"><code class="docutils literal notranslate"><span class="pre">StyleLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.StylerFunction"><code class="docutils literal notranslate"><span class="pre">StylerFunction</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TrackLike"><code class="docutils literal notranslate"><span class="pre">TrackLike</span></code></a></li>

@@ -456,7 +456,7 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Pivot</span><span class="p">,</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">StyleLike</span><span class="p">,</span> <span class="n">TransformLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelSpace</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelMode</span><span class="p">,</span> <span class="n">PixelSpace</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">np</span> <span class="o">=</span> <span class="n">lazy_numpy</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 
@@ -896,7 +896,7 @@
 <div class="viewcode-block" id="Image.to_array">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.to_array">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+                 <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">PixelMode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read the pixels back as an array in a color space.</span>
 
 <span class="sd">        Parameters</span>
@@ -911,6 +911,10 @@
 <span class="sd">        channel : str, optional</span>
 <span class="sd">            Return just this channel as an ``(H, W)`` plane, by name: ``"k"`` for CMYK, ``"lightness"`` for OKLCH,</span>
 <span class="sd">            an ink name for an nCLR `profile`. Defaults to None, all channels.</span>
+<span class="sd">        mode : {"rgba", "rgb", "la", "l"}, optional</span>
+<span class="sd">            Return sRGB in exactly these channels, in any case: ``"rgba"`` (straight RGBA, alpha 1 when opaque),</span>
+<span class="sd">            ``"rgb"``, ``"la"`` (grey and alpha) or ``"l"`` (grey). Grayscale repeats into color channels.</span>
+<span class="sd">            Defaults to None, the image's own channels. Excludes `space`, `alpha`, `profile` and `channel`.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -923,7 +927,7 @@
 <span class="sd">        TypeError</span>
 <span class="sd">            If the image links to a file rather than embedding pixels.</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the space or profile is unknown.</span>
+<span class="sd">            If the space, profile or mode is unknown, or `mode` is combined with another selector.</span>
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
@@ -941,8 +945,10 @@
 <span class="sd">        True</span>
 <span class="sd">        &gt;&gt;&gt; img.to_array("cmyk", channel="k").shape</span>
 <span class="sd">        (4, 4)</span>
+<span class="sd">        &gt;&gt;&gt; img.to_array(mode="rgba").shape, img.to_array(mode="l").shape</span>
+<span class="sd">        ((4, 4, 4), (4, 4, 1))</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Image.grayscale">
@@ -974,11 +980,6 @@
         <span class="n">copy</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">grey</span>
         <span class="k">return</span> <span class="n">copy</span></div>
 
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_rgba</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The embedded pixels as straight ``(H, W, 4)`` RGBA; raises for a linked file."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">rgba</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Image.encode">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.encode">[docs]</a>
