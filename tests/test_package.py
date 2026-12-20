@@ -231,7 +231,7 @@ TOP_LEVEL = """
     angle animate animate_motion animate_transform animations batch callouts capabilities charts circle
     clip_path clipboard cm colors component components control controls converters defs deg desc drawing
     effects elements ellipse em errors events explore filter filters fonts formats geo gradients graphs
-    group image inch interactions interpolators io latex length line linear_gradient marker markers mask
+    group icon icons image inch interactions interpolators io latex length line linear_gradient marker markers mask
     math mm ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
     rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
     themes title tspan turn types units use video widgets

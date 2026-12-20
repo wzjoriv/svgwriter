@@ -118,5 +118,5 @@ def test_plugins_load_from_entry_points(kind: str, entry_point: Callable[..., No
 def test_the_namespace_lists_only_the_registries() -> None:
     names = set(dir(svg.registry))
     assert names == {*KINDS, "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
-                     "profile", "ramp"}
+                     "profile", "ramp", "icon"}
     assert all(name.islower() for name in names)

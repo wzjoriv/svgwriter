@@ -1,0 +1,112 @@
+"""
+The icon registry: drawing functions by dotted name, a unique last part of the name finding one too.
+"""
+
+from __future__ import annotations
+
+import builtins
+import difflib
+from collections.abc import Callable
+from typing import Any
+
+from ..._internal._constants import SUGGESTIONS
+from ..._internal._registry import Registry
+from ._constants import PREVIEW_COLOR, PREVIEW_SIZE
+
+__all__ = ["ICONS", "IconDrawing", "IconRegistry"]
+
+IconDrawing = Callable[..., Any]
+"""What an icon is registered as: a function drawing it on the 24-unit grid (see :func:`svgwriter.icon`)."""
+
+
+def _builtins() -> None:
+    from . import _arrows, _ui, _weather  # noqa: F401
+
+
+class IconRegistry(Registry[IconDrawing]):
+    """Icons by dotted name (``weather.rain``); the last part alone finds one when no other icon ends with it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.icon.resolve("rain"), svg.registry.icon.group
+    ('weather.rain', 'svgwriter.icon')
+    """
+
+    def resolve(self, name: str) -> str | None:
+        """The full name *name* stands for: itself when registered, else the one icon whose last part it is.
+
+        Parameters
+        ----------
+        name : str
+            A full name (``"weather.rain"``) or the last part of one (``"rain"``).
+
+        Returns
+        -------
+        str or None
+            The full name, or None when no icon, or more than one, ends with *name*.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.icon.resolve("search"), svg.registry.icon.resolve("no-such-icon")
+        ('ui.search', None)
+        """
+        names = self.list()
+        if name in names:
+            return name
+        matches = self._endings(name, names)
+        return matches[0] if len(matches) == 1 else None
+
+    @staticmethod
+    def _endings(name: str, names: builtins.list[str]) -> builtins.list[str]:
+        """The names whose last dotted part is *name*."""
+        return [] if "." in name else [full for full in names if full.rsplit(".", 1)[-1] == name]
+
+    def preview(self, name: str) -> Any:
+        """A small picture of the icon *name* for the catalog sheet, drawn 48 units wide in slate gray.
+
+        Parameters
+        ----------
+        name : str
+            The icon's full name or the last part of it.
+
+        Returns
+        -------
+        Icon
+            The icon.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.icon.preview("sun").name
+        'weather.sun'
+        """
+        from ._icon import icon
+
+        return icon(name, PREVIEW_SIZE, color=PREVIEW_COLOR)
+
+    def find(self, name: str, *, plugins: bool = True) -> IconDrawing | None:
+        """The icon registered as *name*, or as the one full name ending with it; None when there is none."""
+        found = super().find(name, plugins=plugins)
+        if found is not None:
+            return found
+        full = self.resolve(name)
+        return None if full is None else super().find(full, plugins=False)
+
+    def _unknown(self, name: str) -> str:
+        """The message for an unknown or ambiguous *name*."""
+        names = self.list()
+        matches = self._endings(name, names)
+        if len(matches) > 1:
+            return f"icon {name!r} is ambiguous; it is one of {', '.join(map(repr, matches))}"
+        endings = {full.rsplit(".", 1)[-1]: full for full in names}
+        close = difflib.get_close_matches(name, [*names, *endings], n=SUGGESTIONS)
+        if not close:
+            return super()._unknown(name)
+        shown = dict.fromkeys(endings.get(found, found) for found in close)
+        return f"unknown icon {name!r}; did you mean {' or '.join(map(repr, shown))}? ({self.adds} adds one)"
+
+
+ICONS: IconRegistry = IconRegistry("icon", _builtins)
+"""Every icon by name (``svg.registry.icon``; browsed as ``svg.icons``)."""

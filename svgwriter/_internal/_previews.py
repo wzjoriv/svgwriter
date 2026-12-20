@@ -407,15 +407,17 @@ def definition_sample(definition: Any) -> Any:
     return group
 
 
-def registry_picture(registry: Any, *, names: list[str] | None = None, title: str | None = None) -> Any:
-    """A catalog sheet: each entry's name under a small sample of it (at most 36 entries).
+def registry_picture(registry: Any, *, names: list[str] | None = None, title: str | None = None,
+                     limit: int | None = SHEET_LIMIT) -> Any:
+    """A catalog sheet: each entry's name under a small sample of it (at most *limit* entries; None: all).
 
     *names* limits the sheet to some entries and *title* replaces the heading's kind name.
     """
+    shown = len(names if names is not None else registry.list()) if limit is None else limit
     group = _group()
     names = list(registry.list()) if names is None else names
     _label(group, f"{title or registry.kind} ({len(names)})", 0, 0, size=HEADING_SIZE)
-    for index, name in enumerate(names[:SHEET_LIMIT]):
+    for index, name in enumerate(names[:shown]):
         row, column = divmod(index, SHEET_COLUMNS)
         x, y = column * SHEET_CELL, HEADING_SIZE + row * SHEET_CELL
         cell = group.group()
@@ -435,9 +437,9 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
                                        y + (SHEET_SAMPLE - box.height * scale) / 2 - box.y * scale, scale)
         _label(cell, name, x + SHEET_CELL / 2, y + SHEET_SAMPLE + LABEL_SIZE * 1.3, size=LABEL_SIZE * 0.9,
                text_anchor="middle")
-    if len(names) > SHEET_LIMIT:
-        rows = math.ceil(SHEET_LIMIT / SHEET_COLUMNS)
-        _label(group, f"... and {len(names) - SHEET_LIMIT} more", 0, HEADING_SIZE + rows * SHEET_CELL + LABEL_SIZE,
+    if len(names) > shown:
+        rows = math.ceil(shown / SHEET_COLUMNS)
+        _label(group, f"... and {len(names) - shown} more", 0, HEADING_SIZE + rows * SHEET_CELL + LABEL_SIZE,
                fill=GHOST)
     return group
 
@@ -487,6 +489,8 @@ def _registry_sample(registry: Any, name: str) -> Any:
     if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
     if kind == "component":
+        return registry.preview(name)
+    if kind == "icon":
         return registry.preview(name)
     if kind == "callout":
         from ..model.layout import Callout
