@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..._internal._numbers import clamp01
 from ..._internal._typing import Opacity
 from ._constants import CONTRAST_OFFSET, DARK_LUMINANCE, DEGREES
 from ._spaces import oklab_to_srgb
@@ -50,7 +51,7 @@ class ColorAdjustments:
         from .color import Color
 
         hue, saturation, lightness = self.hsl  # type: ignore[attr-defined]
-        return Color.from_hsl(hue, min(max(saturation + amount, 0.0), 1.0), lightness, self.a)  # type: ignore[attr-defined]
+        return Color.from_hsl(hue, clamp01(saturation + amount), lightness, self.a)  # type: ignore[attr-defined]
 
     def desaturate(self, amount: Opacity) -> Color:
         """Lower HSL saturation by an amount.
@@ -130,7 +131,7 @@ class ColorAdjustments:
         from .color import Color
 
         lightness, _, _ = self._values("oklab")  # type: ignore[attr-defined]
-        r, g, b = (min(max(c, 0.0), 1.0) for c in oklab_to_srgb((lightness, 0.0, 0.0)))
+        r, g, b = (clamp01(c) for c in oklab_to_srgb((lightness, 0.0, 0.0)))
         return Color(r, g, b, self.a)  # type: ignore[attr-defined]
 
     def invert(self) -> Color:

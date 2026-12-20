@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ...._internal._numbers import format_number
+from ...._internal._numbers import clamp01, format_number
 from ._constants import (
     ADOBE_INVERTED_DECODE,
     CMYK_PRECISION,
@@ -264,7 +264,7 @@ def _cmyk_shading(objects: dict[int, Any], value: dict[str, Any], separation: _S
     converted = {**shading, "ColorSpace": _CMYK, "Function": function}
     background = shading.get("Background")
     if isinstance(background, list) and len(background) == 3:
-        red, green, blue = (min(max(float(v), 0.0), 1.0) for v in background)
+        red, green, blue = (clamp01(float(v)) for v in background)
         converted["Background"] = separation.numbers((red, green, blue))
     return {**value, "Shading": converted} if "Shading" in value else converted
 

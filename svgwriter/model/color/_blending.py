@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from numbers import Real
 from typing import TYPE_CHECKING, cast
 
+from ..._internal._numbers import clamp01
 from ..._internal._typing import Opacity
 from ._channels import ColorChannels
 from ._constants import DEGREES, HUE_METHODS
@@ -276,6 +277,6 @@ class ColorBlending(ColorChannels):
             channels[index] = (first + (second - first) * weight) % DEGREES
             mixed = (channels[0], channels[1], channels[2])
         if self._space == "srgb" and other._space == "srgb":
-            r, g, b = (min(max(c, 0.0), 1.0) for c in convert(mixed, target, "srgb"))
+            r, g, b = (clamp01(c) for c in convert(mixed, target, "srgb"))
             return Color(r, g, b, alpha)
         return Color._single(mixed, alpha, css_space(space))

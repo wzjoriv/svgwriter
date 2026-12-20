@@ -10,6 +10,7 @@ from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any, Literal, cast
 
 from ..._internal._constants import ANIMATED_DEFAULTS, EPSILON
+from ..._internal._numbers import clamp01
 from ...model.attributes.cascade import INHERITED
 from ...model.attributes.style import Style
 from ...model.elements.animation import Animate, AnimateTransform, AnimationElement, Set
@@ -35,7 +36,7 @@ def bake_times(fps: float, duration: float) -> list[float]:
 def _hex(rgb: Vector) -> str:
     from ...model.color.color import Color
 
-    red, green, blue = (min(max(channel, 0.0), 1.0) for channel in rgb)
+    red, green, blue = (clamp01(channel) for channel in rgb)
     return Color(red, green, blue).hex
 
 

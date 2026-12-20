@@ -8,6 +8,7 @@ import colorsys
 from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._lazy import lazy_numpy
+from ..._internal._numbers import clamp01
 from ._constants import (
     CHANNEL_MAX,
     COLOR_CHANNELS,
@@ -38,7 +39,7 @@ def _clipped(values: Any) -> tuple[float, float, float]:
     r, g, b = values
     if 0.0 <= r <= 1.0 and 0.0 <= g <= 1.0 and 0.0 <= b <= 1.0:
         return (r, g, b)
-    return (min(max(r, 0.0), 1.0), min(max(g, 0.0), 1.0), min(max(b, 0.0), 1.0))
+    return (clamp01(r), clamp01(g), clamp01(b))
 
 
 class ColorChannels:

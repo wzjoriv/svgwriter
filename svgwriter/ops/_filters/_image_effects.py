@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 import skia
 
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
-from ..._internal._numbers import number_values
+from ..._internal._numbers import clamp01, number_values
 from ...model.transform.matrix import Matrix
 from .._constants import (
     BLEND,
@@ -80,7 +80,7 @@ def _table_transfer(primitive: Element) -> Any:
     tables: dict[str, list[int] | None] = dict.fromkeys(("feFuncA", "feFuncR", "feFuncG", "feFuncB"))
     for func in primitive:
         if isinstance(func, FeFunc) and func.tag in tables:
-            tables[func.tag] = [round(min(max(func.evaluate(i / CHANNEL_MAX), 0.0), 1.0) * CHANNEL_MAX)
+            tables[func.tag] = [round(clamp01(func.evaluate(i / CHANNEL_MAX)) * CHANNEL_MAX)
                                 for i in range(int(CHANNEL_MAX) + 1)]
     return skia.TableColorFilter.MakeARGB(*tables.values())
 

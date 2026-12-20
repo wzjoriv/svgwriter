@@ -15,6 +15,7 @@ from .._constants import (
     SRGB_OFFSET,
     SRGB_THRESHOLD,
 )
+from .._numbers import clamp01
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
@@ -38,7 +39,7 @@ def stop_offset(stop: Element) -> float:
     """The ``offset`` of a gradient stop as a fraction clamped to ``0..1`` (``"50%"`` is 0.5)."""
     text = str(stop.get("offset", 0)).strip()
     value = float(text[:-1]) / PERCENT if text.endswith("%") else float(text)
-    return min(max(value, 0.0), 1.0)
+    return clamp01(value)
 
 
 def linear_rgb_stops(root: Element) -> None:

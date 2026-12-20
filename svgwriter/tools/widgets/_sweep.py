@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
-from ..._internal._numbers import is_real
+from ..._internal._numbers import clamp01, is_real
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
 from ...model.elements.animation import Ease
@@ -144,7 +144,7 @@ class Sweep(Scene):
         >>> fade.values_at(1.0)
         {'tone': '#808080'}
         """
-        progress = min(max(seconds / self.duration, 0.0), 1.0)  # type: ignore[operator]
+        progress = clamp01(seconds / self.duration)  # type: ignore[operator]
         if self.ease is not None:
             progress = self.ease(progress)
         return {**self.fixed, **{name: track(progress) for name, track in self.tracks.items()}}

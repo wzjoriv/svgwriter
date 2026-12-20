@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._numbers import clamp01
 from ...model.elements import (
     BlendMode,
     Channel,
@@ -371,7 +372,7 @@ def vintage(amount: float = VINTAGE_AMOUNT, **kwargs: Any) -> Filter:
     >>> [child.tag for child in svg.filters.vintage().children]
     ['feColorMatrix', 'feGaussianBlur', 'feColorMatrix', 'feComposite']
     """
-    amount = min(max(amount, 0.0), 1.0)
+    amount = clamp01(amount)
     sepia = ((0.393, 0.769, 0.189), (0.349, 0.686, 0.168), (0.272, 0.534, 0.131))
     scale, lift = 1 - 0.25 * amount, 0.08 * amount
     rows: list[float] = []

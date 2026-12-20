@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._numbers import clamp01
 from ...model.elements import (
     ColorMatrixType,
     FeColorMatrix,
@@ -73,7 +74,7 @@ def grayscale(amount: float = 1, **kwargs: Any) -> Filter:
     >>> list(svg.filters.grayscale().children[0].get("values")[:3])
     [0.2126, 0.7152, 0.0722]
     """
-    keep = 1 - min(max(amount, 0.0), 1.0)
+    keep = 1 - clamp01(amount)
     return _matrix([0.2126 + 0.7874 * keep, 0.7152 - 0.7152 * keep, 0.0722 - 0.0722 * keep, 0, 0,
                     0.2126 - 0.2126 * keep, 0.7152 + 0.2848 * keep, 0.0722 - 0.0722 * keep, 0, 0,
                     0.2126 - 0.2126 * keep, 0.7152 - 0.7152 * keep, 0.0722 + 0.9278 * keep, 0, 0], kwargs)
@@ -101,7 +102,7 @@ def sepia(amount: float = 1, **kwargs: Any) -> Filter:
     >>> list(svg.filters.sepia().children[0].get("values")[:3])
     [0.393, 0.769, 0.189]
     """
-    keep = 1 - min(max(amount, 0.0), 1.0)
+    keep = 1 - clamp01(amount)
     return _matrix([0.393 + 0.607 * keep, 0.769 - 0.769 * keep, 0.189 - 0.189 * keep, 0, 0,
                     0.349 - 0.349 * keep, 0.686 + 0.314 * keep, 0.168 - 0.168 * keep, 0, 0,
                     0.272 - 0.272 * keep, 0.534 - 0.534 * keep, 0.131 + 0.869 * keep, 0, 0], kwargs)
@@ -232,7 +233,7 @@ def invert(amount: float = 1, **kwargs: Any) -> Filter:
     >>> svg.filters.invert().children[0].children[0].get("slope")
     -1
     """
-    amount = min(max(amount, 0.0), 1.0)
+    amount = clamp01(amount)
     return _channels(kwargs, slope=1 - 2 * amount, intercept=amount)
 
 
@@ -259,5 +260,5 @@ def opacity(amount: float = OPACITY_AMOUNT, **kwargs: Any) -> Filter:
     >>> svg.filters.opacity(0.25).children[0].children[0].get("slope")
     0.25
     """
-    alpha = FeFuncA(TransferType.LINEAR, slope=min(max(amount, 0.0), 1.0))
+    alpha = FeFuncA(TransferType.LINEAR, slope=clamp01(amount))
     return region(FeComponentTransfer(alpha=alpha), margin="0%", extent="100%", **kwargs)

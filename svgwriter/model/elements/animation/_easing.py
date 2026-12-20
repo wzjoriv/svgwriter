@@ -19,6 +19,7 @@ from ...._internal._constants import (
     EPSILON,
 )
 from ...._internal._drawable import Drawable
+from ...._internal._numbers import clamp01
 
 if TYPE_CHECKING:
     from ....types import EaseLike
@@ -176,7 +177,7 @@ class Ease(Drawable):
 
     def __call__(self, t: float) -> float:
         """Progress at time *t* (both ``0..1``)."""
-        t = min(max(t, 0.0), 1.0)
+        t = clamp01(t)
         if self._function is not None:
             return float(self._function(t))
         if self._steps is not None:
