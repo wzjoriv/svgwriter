@@ -19,6 +19,7 @@ from ._constants import (
     P_NS,
     SLIDE_GUIDES_URI,
 )
+from ._drawingml import srgb_hex
 
 if TYPE_CHECKING:
     from ...._document.guides import Guide
@@ -98,8 +99,7 @@ def slide_guides(slide: Any, guides: list[SlideGuide], place: Place) -> None:
         name = f" name={quoteattr(guide.label)}" if guide.label else ""
         color = ""
         if guide.color is not None:
-            red, green, blue, _ = as_color(guide.color).uint8
-            color = f'<p15:clr><a:srgbClr val="{red:02X}{green:02X}{blue:02X}"/></p15:clr>'
+            color = f'<p15:clr><a:srgbClr val="{srgb_hex(as_color(guide.color))}"/></p15:clr>'
         entries.append(f'<p15:guide id="{number}"{name} orient="{orient}" '
                        f'pos="{round((position + offset) * place.scale / GUIDE_EMU)}" userDrawn="1">{color}</p15:guide>')
     root = slide._element

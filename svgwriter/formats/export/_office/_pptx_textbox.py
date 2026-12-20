@@ -31,7 +31,7 @@ from ._constants import (
     UNDERLINE_SINGLE,
     WIN_METRICS,
 )
-from ._drawingml import _a
+from ._drawingml import _a, srgb_hex
 
 if TYPE_CHECKING:
     from ...._internal._flat._text_runs import TextRun as PlacedRun
@@ -115,8 +115,7 @@ def _outline(properties: Any, run: Any, scale: float) -> None:
     """Give the run properties *properties* an ``<a:ln>`` in the stroke of *run*, before any fill as the schema orders."""
     line = properties.makeelement(_a("ln"), {"w": str(round(run.stroke_width * scale))})
     fill = line.makeelement(_a("solidFill"), {})
-    red, green, blue = run.stroke.uint8[:3]
-    color = fill.makeelement(_a("srgbClr"), {"val": f"{red:02X}{green:02X}{blue:02X}"})
+    color = fill.makeelement(_a("srgbClr"), {"val": srgb_hex(run.stroke)})
     if run.stroke_opacity < 1:
         color.append(color.makeelement(_a("alpha"), {"val": str(round(run.stroke_opacity * ALPHA_SCALE))}))
     fill.append(color)
@@ -217,9 +216,8 @@ def _run_xml(run: TextRun, points: Any) -> str:
         f' strike="{STRIKE_SINGLE}"' if "line-through" in run.decorations else "")
     inner = ""
     if run.fill is not None:
-        red, green, blue, _ = run.fill.uint8
         alpha = f'<a:alpha val="{round(run.fill.a * ALPHA_SCALE)}"/>' if run.fill.a < 1 else ""
-        inner += f'<a:solidFill><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}</a:srgbClr></a:solidFill>'
+        inner += f'<a:solidFill><a:srgbClr val="{srgb_hex(run.fill)}">{alpha}</a:srgbClr></a:solidFill>'
     if run.family:
         inner += f'<a:latin typeface="{escape(office_family(run.family), {chr(34): "&quot;"})}"/>'
     properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} kern="{KERN_ALL if run.kerning else KERN_NONE}" dirty="0">{inner}</a:rPr>'
