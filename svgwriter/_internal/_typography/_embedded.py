@@ -156,7 +156,8 @@ def document_fonts(root: Element) -> Iterator[None]:
 
     ``data:`` URLs, file paths relative to the document's file and ``file:`` URLs are read; other
     addresses are skipped. A document face wins over a registered or installed family of the same
-    name, and only while this document is drawn or measured.
+    name, and only while this document is drawn or measured. The faces are in effect even when there are
+    none, so the texts of a document being drawn do not each read its style sheets again.
 
     Parameters
     ----------
@@ -175,10 +176,8 @@ def document_fonts(root: Element) -> Iterator[None]:
     ...     document_faces().families
     {}
     """
-    faces = _faces(root)
-    token = DOCUMENT_FACES.set(faces) if faces.key else None
+    token = DOCUMENT_FACES.set(_faces(root))
     try:
         yield
     finally:
-        if token is not None:
-            DOCUMENT_FACES.reset(token)
+        DOCUMENT_FACES.reset(token)
