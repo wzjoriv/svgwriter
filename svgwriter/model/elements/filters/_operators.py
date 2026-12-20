@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, NoReturn
 
+from ...._internal._constants import SOURCE_GRAPHIC
 from ._constants import (
     ALPHA_ONLY,
     DEFAULT_BLEND_MODE,
@@ -13,7 +14,6 @@ from ._constants import (
     ELEMENT_HINT,
     OPERATOR_HINT,
     SOURCE_ALPHA,
-    SOURCE_GRAPHIC,
     SUBREGION,
 )
 

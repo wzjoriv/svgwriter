@@ -15,6 +15,7 @@ import math
 from collections.abc import Callable
 from typing import Any, Final
 
+from ..._internal._constants import SHOUT_SPIKES
 from ..._internal._registry import Registry
 from ...model.elements.shapes import Path
 from ...model.pathdata.data import BBox
@@ -23,7 +24,6 @@ from ._constants import (
     CLOUD_BUMP,
     ROUND_RADIUS,
     SAME_POINT,
-    SHOUT_SPIKES,
     THOUGHT_CLEARANCE,
     THOUGHT_DOTS,
 )

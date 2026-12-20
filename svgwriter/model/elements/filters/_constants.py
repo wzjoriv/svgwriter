@@ -17,7 +17,6 @@ __all__ = [
     "LUMA_RED",
     "OPERATOR_HINT",
     "SOURCE_ALPHA",
-    "SOURCE_GRAPHIC",
     "SUBREGION",
 ]
 
@@ -28,7 +27,6 @@ LUMA_BLUE: Final = 0.0722
 DEFAULT_BLEND_MODE: Final = "screen"
 OPERATOR_HINT: Final = "filters combine with >> (chain), + (layer) and | (blend; .blend(mode=) for other modes)"
 SUBREGION: Final = ("x", "y", "width", "height")
-SOURCE_GRAPHIC: Final = "SourceGraphic"
 SOURCE_ALPHA: Final = "SourceAlpha"
 ALPHA_ONLY: Final = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)
 """``feColorMatrix`` values keeping only the alpha channel, in black: ``SourceAlpha`` of any input."""

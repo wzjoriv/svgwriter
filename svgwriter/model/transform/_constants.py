@@ -11,13 +11,11 @@ __all__ = [
     "ARITY",
     "EPSILON",
     "FUNCTION_RE",
-    "NUMBER_RE",
 ]
 
 EPSILON: Final = 1e-12
 
 FUNCTION_RE: Final = re.compile(r"(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)")
-NUMBER_RE: Final = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 ARITY: Final = {
     "matrix": (6,),
     "translate": (1, 2),

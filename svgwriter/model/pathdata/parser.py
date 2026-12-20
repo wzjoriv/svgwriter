@@ -7,8 +7,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Final
 
+from ..._internal._constants import NUMBER_RE
 from ...errors import PathSyntaxError
-from ._constants import ARC_FLAG_POSITIONS, ARITY, NUMBER_RE, SEPARATORS
+from ._constants import ARC_FLAG_POSITIONS, ARITY, SEPARATORS
 from .commands import (
     ArcTo,
     ClosePath,

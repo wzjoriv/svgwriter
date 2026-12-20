@@ -7,6 +7,8 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Final
 
+from ..._internal._constants import XLINK_HREF
+
 if TYPE_CHECKING:
     from ..._internal._typing import TransformKind
 
@@ -44,7 +46,6 @@ __all__ = [
     "FRAME_PATTERN",
     "FRAME_SUFFIX",
     "GIF_FILTER",
-    "IMAGE_HREF",
     "VIDEO_FLAGS",
     "VIDEO_GEOMETRY",
     "VIDEO_FIT",
@@ -135,11 +136,9 @@ SCENE_RUN_NAME: Final = "__scene__"
 SCENE_SCRIPT: Final = ".py"
 SCENE_SVG: Final = ".svg"
 FRAME_SUFFIX: Final = ".png"
-IMAGE_HREF: Final = "xlink:href"
-"""The attribute key under which an ``<image>`` holds its embedded pixels."""
 VIDEO_FLAGS: Final = ("controls", "autoplay", "loop", "muted")
 """The playback switches of a video, in the order they are written."""
-VIDEO_GEOMETRY: Final = frozenset({"x", "y", "width", "height", "preserveAspectRatio", IMAGE_HREF})
+VIDEO_GEOMETRY: Final = frozenset({"x", "y", "width", "height", "preserveAspectRatio", XLINK_HREF})
 """The attributes of a video written on its poster and its frame rather than on the group around them."""
 VIDEO_FIT: Final = {"none": "fill", "slice": "cover"}
 """CSS ``object-fit`` for an image ``preserveAspectRatio`` (its last word, or ``none``); anything else contains."""

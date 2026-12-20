@@ -31,7 +31,6 @@ __all__ = [
     "DASH_INTERVALS",
     "DEFAULT_FAMILY",
     "DEFAULT_FONT_SIZE",
-    "DEFAULT_QUALITY",
     "DEFAULT_STROKE_WIDTH",
     "DISPLACEMENT",
     "DISPLAY",
@@ -52,7 +51,6 @@ __all__ = [
     "LIGATURE_FORMS",
     "LIGHTING",
     "LIGHT_SOURCES",
-    "LINEAR_RGB",
     "LUMA",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
@@ -71,7 +69,6 @@ __all__ = [
     "SEARCHABLE_ALPHA",
     "SERIAL_LIMIT",
     "SOURCE_ALPHA",
-    "SOURCE_GRAPHIC",
     "SPOT_CUTOFF",
     "STAMP_SPACING",
     "STAMP_STYLES",
@@ -88,7 +85,6 @@ __all__ = [
     "WIREFRAME_WIDTH_SHARE",
 ]
 
-SOURCE_GRAPHIC: Final = "SourceGraphic"
 SOURCE_ALPHA: Final = "SourceAlpha"
 BACKGROUND_IMAGE: Final = "BackgroundImage"
 BACKGROUND_ALPHA: Final = "BackgroundAlpha"
@@ -118,7 +114,6 @@ ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": skia.ColorChannel.kR, "G": skia.ColorChannel.kG, "B": skia.ColorChannel.kB,
                    "A": skia.ColorChannel.kA}
-LINEAR_RGB: Final = "linearRGB"
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
 BOX_BLUR_SIGMA: Final = 4.0
@@ -162,7 +157,6 @@ JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0
 
-DEFAULT_QUALITY: Final = 90
 DISPLAY: Final = "display"
 OPACITY: Final = "opacity"
 TRANSFER_CHANNELS: Final = (("feFuncR", "r"), ("feFuncG", "g"), ("feFuncB", "b"), ("feFuncA", "a"))

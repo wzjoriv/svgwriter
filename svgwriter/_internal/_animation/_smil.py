@@ -8,7 +8,8 @@ import math
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
-from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, NUMBER_RE, PLAY_HOOK
+from ..._internal._constants import NUMBER_RE
+from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, PLAY_HOOK
 from .._numbers import clamp01
 from ._easing import spline_progress
 from ._pointer import hit

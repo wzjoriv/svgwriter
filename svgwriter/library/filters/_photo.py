@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._constants import NEON_BLUR
 from ..._internal._numbers import clamp01
 from ...model.elements import (
     BlendMode,
@@ -34,7 +35,6 @@ from ._constants import (
     FADE_AMOUNT,
     FROST_AMOUNT,
     LUMA,
-    NEON_BLUR,
     SKETCH_STRENGTH,
     TINT_AMOUNT,
     VINTAGE_AMOUNT,

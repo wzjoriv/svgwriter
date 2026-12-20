@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import PX_PER_INCH
+from ...._internal._constants import DEFAULT_QUALITY, PX_PER_INCH
 from ...._internal._magic import BMP_MAGIC, PNG_SIGNATURE
 from ..._constants import (
     BMP_HEADER_SIZES,
@@ -23,7 +23,7 @@ from ..._constants import (
 from ..._format import Format
 from .._units import dpi_scale
 from . import _tiff  # noqa: F401
-from ._constants import DEFAULT_GIF_FPS, DEFAULT_QUALITY, ICC_FORMATS, RASTER_LIMITS
+from ._constants import DEFAULT_GIF_FPS, ICC_FORMATS, RASTER_LIMITS
 
 if TYPE_CHECKING:
     from collections.abc import Callable

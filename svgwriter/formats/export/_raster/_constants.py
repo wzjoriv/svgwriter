@@ -12,7 +12,6 @@ __all__ = [
     "QUALITY_RANGE",
     "RASTER_LIMITS",
     "CODE_SPAN",
-    "IMAGE_HREF",
     "IMAGE_RENDERING_NEAREST",
     "APNG_DELAY_DENOMINATOR",
     "BITS_PER_PIXEL",
@@ -21,7 +20,6 @@ __all__ = [
     "CHUNK_HEADER",
     "CRC_SIZE",
     "DEFAULT_GIF_FPS",
-    "DEFAULT_QUALITY",
     "DISPOSE_NONE",
     "ICNS_HEADER",
     "ICNS_SIZES",
@@ -40,7 +38,6 @@ __all__ = [
     "WEBP_NO_BLEND",
 ]
 
-DEFAULT_QUALITY: Final = 90
 ICC_FORMATS: Final = ("png", "jpeg")
 """Raster formats whose ``icc=`` option converts the pixels and embeds the profile."""
 DEFAULT_GIF_FPS: Final = 12.0
@@ -68,7 +65,6 @@ ICNS_TYPES: Final = {16: (b"icp4",), 32: (b"icp5", b"ic11"), 64: (b"icp6", b"ic1
 BITS_PER_PIXEL: Final = 32
 CODE_SPAN: Final = 1 << 24
 """How many image pixels 8-bit RGB codes can number, zero included."""
-IMAGE_HREF: Final = "xlink:href"
 IMAGE_RENDERING_NEAREST: Final = "pixelated"
 
 QUALITY_RANGE: Final = (0, 100)

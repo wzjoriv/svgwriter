@@ -5,7 +5,6 @@ Constants for ``svgwriter.model.pathdata``: defaults, tables and patterns.
 from __future__ import annotations
 
 import math
-import re
 from typing import Final
 
 __all__ = [
@@ -19,7 +18,6 @@ __all__ = [
     "FULL_CIRCLE",
     "FULL_TURN",
     "IMPLIED",
-    "NUMBER_RE",
     "QUARTER_TURN",
     "SEPARATORS",
 ]
@@ -60,7 +58,6 @@ def point_name(name: str) -> str:
     """
     return "_".join("center" if part in CENTER_SPELLINGS else part for part in name.split("_"))
 
-NUMBER_RE: Final = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 SEPARATORS: Final = " \t\r\n,"
 ARITY: Final = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
 ARC_FLAG_POSITIONS: Final = (3, 4)

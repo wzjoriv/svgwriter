@@ -10,7 +10,8 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ._constants import CODE_SPAN, IMAGE_HREF, IMAGE_RENDERING_NEAREST
+from ...._internal._constants import XLINK_HREF
+from ._constants import CODE_SPAN, IMAGE_RENDERING_NEAREST
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -37,7 +38,7 @@ def _coded(images: list[Image]) -> Iterator[None]:
     """Draw each image as opaque codes numbering its pixels from 1, sampled without blending."""
     from ....model.elements.structure import Pixels
 
-    saved = [(image.attributes.get(IMAGE_HREF), image.attributes.get("image-rendering")) for image in images]
+    saved = [(image.attributes.get(XLINK_HREF), image.attributes.get("image-rendering")) for image in images]
     start = 1
     try:
         for image in images:
@@ -45,12 +46,12 @@ def _coded(images: list[Image]) -> Iterator[None]:
             codes = np.arange(start, start + rows * columns, dtype=np.uint32).reshape(rows, columns)
             start += rows * columns
             channels = np.stack([codes >> 16, (codes >> 8) & 0xFF, codes & 0xFF], axis=-1) / 255.0
-            image.attributes[IMAGE_HREF] = Pixels(channels)
+            image.attributes[XLINK_HREF] = Pixels(channels)
             image.attributes["image-rendering"] = IMAGE_RENDERING_NEAREST
         yield
     finally:
         for image, (href, rendering) in zip(images, saved, strict=True):
-            image.attributes[IMAGE_HREF] = href
+            image.attributes[XLINK_HREF] = href
             if rendering is None:
                 image.attributes.pop("image-rendering", None)
             else:

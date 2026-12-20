@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..._internal._constants import NEON_BLUR
 from ..._internal._presets import FILTERS
 from ...model.color.color import as_color
 from ...model.elements import (
@@ -30,7 +31,6 @@ from ._constants import (
     METAL_ROUNDING,
     METAL_SHADOW,
     METAL_SWEEP,
-    NEON_BLUR,
     NEON_DURATION,
     NEON_FLICKER,
     NEON_STROKE,

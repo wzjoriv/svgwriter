@@ -7,11 +7,11 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._constants import FULL_TURN
 from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path
 from ..registry import shape
 from ._constants import (
-    FULL_TURN,
     ROUNDING_EPSILON,
     SINE_CONTROL_X,
     SINE_CONTROL_Y,

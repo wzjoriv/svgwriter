@@ -16,11 +16,9 @@ __all__ = [
     "ARC_TURN_PARTS",
     "ARROW_HEAD_ANGLE",
     "CALLOUT_RADIUS",
-    "CALLOUT_SHAPE",
     "CLOUD_BUMP",
     "ROUND_RADIUS",
     "SAME_POINT",
-    "SHOUT_SPIKES",
     "THOUGHT_DOTS",
     "THOUGHT_CLEARANCE",
     "CALLOUT_TAIL_RATIO",
@@ -32,7 +30,6 @@ __all__ = [
     "DEFAULT_TEETH",
     "DOT_RADIUS",
     "FALLBACK_INK",
-    "FULL_TURN",
     "HEART_CURVES",
     "HEART_MIDLINE",
     "HEART_NOTCH",
@@ -62,7 +59,6 @@ DASH_PATTERN: Final = (4, 2)
 DOT_RADIUS: Final = 2
 FALLBACK_INK: Final = "black"
 
-FULL_TURN: Final = 360.0
 
 QUARTER_TURN: Final = 90.0
 DEFAULT_STAR_POINTS: Final = 5
@@ -129,16 +125,12 @@ ARC_TURN_PARTS: Final = 4
 ARC_MAX_SEGMENTS: Final = 4
 ARC_MIN_RADIUS: Final = 1e-8
 
-CALLOUT_SHAPE: Final = "speech"
-"""The callout outline drawn without `shape=`: a rounded box with a pointed tail."""
 CLOUD_BUMP: Final = 14.0
 """About how far apart the bumps of a ``"thought"`` cloud are, in user units."""
 THOUGHT_DOTS: Final = (0.45, 0.3, 0.18)
 """The radii of a ``"thought"`` trail's circles, as fractions of the cloud bump, largest first."""
 THOUGHT_CLEARANCE: Final = 0.15
 """The gap between a ``"thought"`` cloud and its trail's first circle, as a fraction of the cloud bump."""
-SHOUT_SPIKES: Final = 16
-"""How many points a ``"shout"`` burst has around its box."""
 ROUND_RADIUS: Final = 0.4
 """A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
 SAME_POINT: Final = 1e-9

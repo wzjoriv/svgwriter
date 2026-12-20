@@ -11,13 +11,14 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._constants import FULL_TURN, HALF_TURN
 from ..._internal._numbers import clamp01
 from ..._internal._presets import INTERPOLATORS
 from ...model.color.color import Color, as_color
 from ...model.pathdata.data import PathData
 from ...model.transform.matrix import Matrix, Point
 from ...ops.interpolate import interpolate
-from ._constants import DISCRETE_SWITCH, FULL_TURN, GEOMETRY_SKIP, HALF_TURN
+from ._constants import DISCRETE_SWITCH, GEOMETRY_SKIP
 from ._morph import blend_outlines
 
 if TYPE_CHECKING:

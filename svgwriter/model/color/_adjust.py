@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..._internal._constants import HALF_TURN
 from ..._internal._numbers import clamp01
 from ..._internal._typing import Opacity
 from ._constants import CONTRAST_OFFSET, DARK_LUMINANCE, DEGREES
@@ -17,7 +18,6 @@ if TYPE_CHECKING:
 
 __all__ = ["ColorAdjustments"]
 
-HALF_TURN = DEGREES / 2
 
 
 class ColorAdjustments:

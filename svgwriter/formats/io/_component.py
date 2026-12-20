@@ -46,6 +46,7 @@ from ..._internal._constants import (
     DEFAULT_PRECISION,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
+    ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
     SVG_NS,
 )
@@ -159,7 +160,7 @@ def _released(node: Element) -> Element:
     """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
     copy = node.clone()
     for element in copy.iter():
-        if "filter" in element.attributes and any(name.startswith("role-") for name in element.classes):
+        if "filter" in element.attributes and any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
             del element.attributes["filter"]
     return copy
 
@@ -180,12 +181,12 @@ def _classes(node: ET.Element) -> tuple[list[str], bool]:
             filtered = True
         else:
             plain = NOTEBOOK_SCOPE_RE.sub("", name)
-            names.append(plain if plain.startswith("role-") else name)
+            names.append(plain if plain.startswith(ROLE_CLASS_PREFIX) else name)
     return [name for name in names if name != _INK_CLASS], filtered
 
 
 def _has_role(classes: list[str]) -> bool:
-    return any(name.startswith("role-") for name in classes)
+    return any(name.startswith(ROLE_CLASS_PREFIX) for name in classes)
 
 
 def _styled(node: ET.Element, classes: list[str]) -> set[str]:
