@@ -37,7 +37,7 @@
   <circle cx="640" cy="1160" r="700" fill="url(#linearGradient1)" filter="url(#filter1)" opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur="1.2s" fill="freeze"/>
   </circle>
-  <text x="640" y="660" style="font-size:26;text-anchor:middle" class="role-on_star">Betelgeuse: 700 Suns across, far wider than this slide</text>
+  <text x="640" y="660" style="font-size:26px;text-anchor:middle" class="role-on_star">Betelgeuse: 700 Suns across, far wider than this slide</text>
   <g class="role-sun">
     <circle cx="541" cy="420" r="1" visibility="hidden">
       <set attributeName="visibility" begin="1.53333s" to="visible"/>
@@ -346,45 +346,45 @@
   <g clip-path="url(#clipPath1)">
     <g>
       <animateTransform attributeName="transform" values="0 0;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 0" keyTimes="0;0.25;0.294444;0.3;0.344444;0.35;0.394444;0.4;0.444444;0.45;0.494444;0.5;0.544444;0.55;0.594444;0.6;0.644444;0.65;0.694444;0.7;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
-      <text x="1159.36" y="140" style="font-size:64" class="role-title">0</text>
-      <text x="1159.36" y="204" style="font-size:64" class="role-title">1</text>
-      <text x="1159.36" y="268" style="font-size:64" class="role-title">2</text>
-      <text x="1159.36" y="332" style="font-size:64" class="role-title">3</text>
-      <text x="1159.36" y="396" style="font-size:64" class="role-title">4</text>
-      <text x="1159.36" y="460" style="font-size:64" class="role-title">5</text>
-      <text x="1159.36" y="524" style="font-size:64" class="role-title">6</text>
-      <text x="1159.36" y="588" style="font-size:64" class="role-title">7</text>
-      <text x="1159.36" y="652" style="font-size:64" class="role-title">8</text>
-      <text x="1159.36" y="716" style="font-size:64" class="role-title">9</text>
-      <text x="1159.36" y="780" style="font-size:64" class="role-title">0</text>
+      <text x="1179.2" y="140" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      <text x="1179.2" y="204" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+      <text x="1179.2" y="268" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+      <text x="1179.2" y="332" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+      <text x="1179.2" y="396" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+      <text x="1179.2" y="460" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+      <text x="1179.2" y="524" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+      <text x="1179.2" y="588" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+      <text x="1179.2" y="652" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+      <text x="1179.2" y="716" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+      <text x="1179.2" y="780" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
     </g>
     <g>
       <animateTransform attributeName="transform" values="0 0;0 0;0 -64;0 -64;0 -128;0 -128;0 -192;0 -192;0 -256;0 -256;0 -320;0 -320;0 -384;0 -384;0 -448;0 -448;0 -512;0 -512;0 -576;0 -576;0 0;0 0" keyTimes="0;0.294444;0.3;0.344444;0.35;0.394444;0.4;0.444444;0.45;0.494444;0.5;0.544444;0.55;0.594444;0.6;0.644444;0.65;0.694444;0.7;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
-      <text x="1119.68" y="140" style="font-size:64" class="role-title">0</text>
-      <text x="1119.68" y="204" style="font-size:64" class="role-title">1</text>
-      <text x="1119.68" y="268" style="font-size:64" class="role-title">2</text>
-      <text x="1119.68" y="332" style="font-size:64" class="role-title">3</text>
-      <text x="1119.68" y="396" style="font-size:64" class="role-title">4</text>
-      <text x="1119.68" y="460" style="font-size:64" class="role-title">5</text>
-      <text x="1119.68" y="524" style="font-size:64" class="role-title">6</text>
-      <text x="1119.68" y="588" style="font-size:64" class="role-title">7</text>
-      <text x="1119.68" y="652" style="font-size:64" class="role-title">8</text>
-      <text x="1119.68" y="716" style="font-size:64" class="role-title">9</text>
-      <text x="1119.68" y="780" style="font-size:64" class="role-title">0</text>
+      <text x="1139.52" y="140" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      <text x="1139.52" y="204" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+      <text x="1139.52" y="268" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+      <text x="1139.52" y="332" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+      <text x="1139.52" y="396" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+      <text x="1139.52" y="460" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+      <text x="1139.52" y="524" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+      <text x="1139.52" y="588" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+      <text x="1139.52" y="652" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+      <text x="1139.52" y="716" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+      <text x="1139.52" y="780" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
     </g>
     <g>
       <animateTransform attributeName="transform" values="0 0;0 0;0 -64;0 -64" keyTimes="0;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
-      <text x="1080" y="140" style="font-size:64" class="role-title">0</text>
-      <text x="1080" y="204" style="font-size:64" class="role-title">1</text>
-      <text x="1080" y="268" style="font-size:64" class="role-title">2</text>
-      <text x="1080" y="332" style="font-size:64" class="role-title">3</text>
-      <text x="1080" y="396" style="font-size:64" class="role-title">4</text>
-      <text x="1080" y="460" style="font-size:64" class="role-title">5</text>
-      <text x="1080" y="524" style="font-size:64" class="role-title">6</text>
-      <text x="1080" y="588" style="font-size:64" class="role-title">7</text>
-      <text x="1080" y="652" style="font-size:64" class="role-title">8</text>
-      <text x="1080" y="716" style="font-size:64" class="role-title">9</text>
-      <text x="1080" y="780" style="font-size:64" class="role-title">0</text>
+      <text x="1099.84" y="140" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      <text x="1099.84" y="204" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+      <text x="1099.84" y="268" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+      <text x="1099.84" y="332" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+      <text x="1099.84" y="396" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+      <text x="1099.84" y="460" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+      <text x="1099.84" y="524" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+      <text x="1099.84" y="588" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+      <text x="1099.84" y="652" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+      <text x="1099.84" y="716" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+      <text x="1099.84" y="780" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
     </g>
   </g>
   <text x="1200" y="190" style="text-anchor:end" class="role-caption">Suns in a row</text>

@@ -19,8 +19,8 @@ class Counter:
         for place in range(places):
             wheel = svg.Group()
             for digit in range(11):
-                wheel += svg.text(str(digit % 10), x=x + width * (places - 1 - place), y=y + digit * size,
-                                  font_size=size).as_role("title")
+                wheel += svg.text(str(digit % 10), x=x + width * (places - 0.5 - place), y=y + digit * size,
+                                  font_size=size, text_anchor="middle").as_role("title")
             self.group += wheel
             self.wheels.append(wheel)
 

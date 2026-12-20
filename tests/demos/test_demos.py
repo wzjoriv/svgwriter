@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import importlib
 import io
 import re
 import shutil
 import struct
+import sys
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
@@ -148,7 +150,7 @@ def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
     (deck,) = _written(built("solar-system-lesson")[1], ".pptx")
     slides = sorted(name for name in zipfile.ZipFile(deck).namelist()
                     if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
-    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 4
+    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 5
     assert "interactiveSeq" in zipfile.ZipFile(deck).read(slides[-1]).decode()
 
 
@@ -182,7 +184,7 @@ KEYBOARD_LAYOUTS = ("60%", "65%", "75%", "TKL", "full-size", "numpad", "ortholin
 def test_keyboard_kit_has_every_layout_and_its_controls(tmp_path: Path) -> None:
     project = _quick_copy("keyboard-kit", tmp_path)
     controls = set(project.controls())
-    assert {"theme", "layout", "iso", "accent", "highlight", "brand", "typed", "backlight"} <= controls
+    assert {"theme", "layout", "iso", "accent", "highlight", "brand", "typed", "backlight", "shot"} <= controls
     assert len(controls) >= 15
     pictures = {layout: project.build(["svg"], values={"layout": layout})[0].read_text(encoding="utf-8")
                 for layout in KEYBOARD_LAYOUTS}
@@ -202,3 +204,26 @@ def test_keyboard_kit_iso_brand_and_theme_change_the_picture(tmp_path: Path) -> 
     assert drawn(iso=True) != plain
     assert "Acme" in drawn(brand="Acme") and "Acme" not in plain
     assert len({drawn(theme=theme) for theme in ("light", "dark", "retro")}) == 3
+
+
+@pytest.mark.parametrize("position", ["top-left", "center"])
+def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, position: str) -> None:
+    monkeypatch.syspath_prepend(str(DEMOS / "keyboard-kit"))
+    monkeypatch.delitem(sys.modules, "components", raising=False)
+    parts = importlib.import_module("components")
+    Style, keycap = parts.Style, parts.keycap
+    ink = svg.Color("black")
+    style = Style(size=54, radius=6, profile="high", font="sans-serif", weight=500, legend=24, position=position,
+                  shifted=True, glow=None)
+    for label, shift, width in (("1", "!", 1), ("Enter", "", 1), ("Backspace", "", 2), ("[", "{", 1)):
+        cap = keycap(label, shift, top=ink, side=ink, ink=ink, style=style, width=width)
+        cap.settle()
+        face = cap.children[-1]
+        frame = face.bbox
+        assert frame is not None and frame.height == pytest.approx(54 * (1 - 0.04 - 0.2))
+        for legend in (child for child in face.children if isinstance(child, svg.Text)):
+            box = legend.bbox
+            assert box is not None
+            assert box.x >= 0 and box.y >= 0, label
+            assert box.x + box.width <= frame.width and box.y + box.height <= frame.height, label
+    monkeypatch.delitem(sys.modules, "components", raising=False)

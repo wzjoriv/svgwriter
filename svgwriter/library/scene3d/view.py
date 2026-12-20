@@ -24,7 +24,8 @@ from ._constants import (
 from ._math import transform_points
 
 if TYPE_CHECKING:
-    from ...types import ColorLike, HiddenFaces, Visibility3D
+    from ...model.transform import Point
+    from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
     from .materials import Material
     from .world import Node
@@ -222,6 +223,45 @@ class View3D(Group):
         True
         """
         return [child for child in self.children if isinstance(child, Path)]
+
+    def project(self, point: Point3DLike) -> Point:
+        """Where a world point shows in the view, in the view's parent coordinates.
+
+        Use it to put flat elements (labels, callouts, shadows) on things in the world: the result
+        follows the camera and the view's own transform, as the faces do.
+
+        Parameters
+        ----------
+        point : (float, float, float)
+            A point in world coordinates.
+
+        Returns
+        -------
+        Point
+            The point on the page; inside the view's box when the camera sees it.
+
+        Raises
+        ------
+        ValueError
+            If *point* does not have three numbers.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> camera = scene3d.PerspectiveCamera().orbit(distance=5)
+        >>> view = scene3d.View3D(scene3d.box(), camera, width=200, height=100)
+        >>> view.project((0, 0, 0))
+        Point(x=100.0, y=50.0)
+        >>> view.translate(10, 0).project((0, 0, 0))
+        Point(x=110.0, y=50.0)
+        """
+        from ._math import as_point_3d
+        from .render import to_viewport
+
+        across, down = self._size
+        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
+        x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
+        return self.matrix.map(float(x), float(y))
 
 
 def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:

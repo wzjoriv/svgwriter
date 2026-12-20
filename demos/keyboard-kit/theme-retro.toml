@@ -1,5 +1,5 @@
 # The kit's retro look: beige caps and brown-grey modifiers in a yellowed case, like a 1980s terminal. It
-# extends the light look in `theme.toml`, so only the colours change; the font and roles come from there.
+# extends the light look in `theme.toml`, so only the colors change; the font and roles come from there.
 name = "keyboard-kit-retro"
 extends = "theme.toml"
 
