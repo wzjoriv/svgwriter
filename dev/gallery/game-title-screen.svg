@@ -846,7 +846,7 @@
     </g>
   </g>
   <text class="role-caption" transform="translate(39.7969 505.7969)">v0.9.3</text>
-  <a xlink:href="https://wzjoriv.github.io/svgwriter">
+  <a xlink:href="https://wzjoriv.github.io/svgwriter" target="_top">
     <text class="role-caption" transform="translate(778.4062 502.6328)">made with svgwriter</text>
   </a>
 </svg>
