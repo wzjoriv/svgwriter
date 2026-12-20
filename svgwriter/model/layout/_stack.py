@@ -11,9 +11,10 @@ from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import (
     ALIGN_SHARE,
-    ALIGNMENTS,
+    BASELINE,
     DISTRIBUTIONS,
     STACK_ALIGN,
+    STACK_ALIGNMENTS,
     START,
     STRETCH,
     VISUAL,
@@ -81,10 +82,12 @@ class Stack(Layout, StackFlow):
         The content, in order; :class:`Spacer` children take the free space.
     gap : length, optional
         Space between neighbors. Defaults to 0.
-    align : {"start", "center", "end", "stretch"}, optional
+    align : {"start", "center", "end", "stretch", "baseline"}, optional
         Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,
         images and layout groups to the stack's cross size; other children stay at the start.
-        Defaults to ``"start"``.
+        ``"baseline"`` (an :class:`HStack` only) lines the first baseline of text children up, so labels of
+        different sizes or with descenders sit on one line; children without text sit on that line with their
+        bottom edge. Defaults to ``"start"``.
     justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional
         Distribution of free space along the axis when the stack is larger than its content,
         like CSS ``justify-content``. Defaults to ``"start"``.
@@ -150,7 +153,7 @@ class Stack(Layout, StackFlow):
 
     @property
     def align_items(self) -> str:
-        """Placement across the axis (the `align` argument): start, center, end or stretch.
+        """Placement across the axis (the `align` argument): start, center, end, stretch or baseline.
 
         Examples
         --------
@@ -164,7 +167,10 @@ class Stack(Layout, StackFlow):
 
     @align_items.setter
     def align_items(self, value: str) -> None:
-        self._align = check_choice(value, ALIGNMENTS, "align")
+        choice = check_choice(value, STACK_ALIGNMENTS, "align")
+        if choice == BASELINE and self.axis != 0:
+            raise ValueError("align='baseline' lines up the text of a row: use it on an HStack")
+        self._align = choice
 
     @property
     def justify_content(self) -> str:
@@ -183,6 +189,23 @@ class Stack(Layout, StackFlow):
     @justify_content.setter
     def justify_content(self, value: str) -> None:
         self._justify = check_choice(value, DISTRIBUTIONS, "justify")
+
+    @staticmethod
+    def _baseline_drops(entries: list[list[Any]]) -> list[float]:
+        """How far each child sits below the top of the row so the first baselines line up.
+
+        A child without text counts its bottom edge as its baseline.
+        """
+        rises = []
+        for child, box, _ in entries:
+            if box is None or isinstance(child, Spacer):
+                rises.append(0.0)
+            elif child._has_baseline():  # type: ignore[attr-defined]
+                rises.append(child.matrix.map(*child._baseline_point()).y - box.y)  # type: ignore[attr-defined]
+            else:
+                rises.append(box.height)
+        line = max(rises, default=0.0)
+        return [line - rise for rise in rises]
 
     def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
         """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
@@ -217,7 +240,9 @@ class Stack(Layout, StackFlow):
         if given_along is not None:
             self._flex(entries, given_along - self._content(entries, gap), given, scale, measure)
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]
-        across = given_across if given_across is not None else max((size[cross] for size in sizes), default=0.0)
+        drops = self._baseline_drops(entries) if self._align == BASELINE else [0.0] * len(entries)
+        across = given_across if given_across is not None else max(
+            (size[cross] + drop for size, drop in zip(sizes, drops, strict=True)), default=0.0)
         for entry in entries:
             child, box = entry[0], entry[1]
             if box is None or self._align != STRETCH or isinstance(child, Spacer) or not resizable(child):
@@ -237,7 +262,7 @@ class Stack(Layout, StackFlow):
         lead, extra = (0.0, 0.0) if growth else distribution(self._justify, free, len(entries))
         origin = (pad.left, pad.top)
         cursor = origin[main] + lead
-        for (child, box, grow), size in zip(entries, sizes, strict=True):
+        for (child, box, grow), size, drop in zip(entries, sizes, drops, strict=True):
             length, thickness = size[main], size[cross]
             if isinstance(child, Spacer):
                 cursor += length + (max(free, 0.0) * grow / growth if grow else 0.0) + gap + extra
@@ -245,7 +270,7 @@ class Stack(Layout, StackFlow):
             if box is None:
                 continue
             share = ALIGN_SHARE[self._align]
-            offset = origin[cross] + (across - thickness) * share
+            offset = origin[cross] + (across - thickness) * share + drop
             move(child, box, *((cursor, offset) if main == 0 else (offset, cursor)))
             cursor += length + gap + extra + child.__dict__.get(SLOT_EXTRA, 0.0)
         return (along, across) if main == 0 else (across, along)
@@ -261,6 +286,13 @@ class HStack(Stack):
     >>> row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=4, padding=2)
     >>> row.bbox, row[1].bbox.x
     (BBox(x=0.0, y=0.0, width=28.0, height=14.0), 16.0)
+
+    Labels of different sizes share a baseline with ``align="baseline"``:
+
+    >>> small, large = svg.text("Pricing", font_size=12), svg.text("Plan", font_size=30)
+    >>> _ = svg.HStack(small, large, gap=4, align="baseline")
+    >>> small.baseline_left.y == large.baseline_left.y
+    True
     """
 
     axis: ClassVar[int] = 0

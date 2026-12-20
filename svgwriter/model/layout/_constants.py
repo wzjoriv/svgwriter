@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 
 __all__ = [
     "ALIGNMENTS",
+    "BASELINE",
+    "STACK_ALIGNMENTS",
     "ALIGN_SHARE",
     "AUTO",
     "CENTER",
@@ -61,16 +63,19 @@ START: Final = "start"
 CENTER: Final = "center"
 END: Final = "end"
 STRETCH: Final = "stretch"
+BASELINE: Final = "baseline"
 SPACE_BETWEEN: Final = "space_between"
 SPACE_AROUND: Final = "space_around"
 SPACE_EVENLY: Final = "space_evenly"
 
 ALIGNMENTS: Final = (START, CENTER, END, STRETCH)
 """Placement of a child across its slot (the cross axis of a stack, either axis of a grid cell)."""
+STACK_ALIGNMENTS: Final = (*ALIGNMENTS, BASELINE)
+"""The alignments a stack takes: those of a grid cell, and ``"baseline"`` (rows only)."""
 DISTRIBUTIONS: Final = (START, CENTER, END, SPACE_BETWEEN, SPACE_AROUND, SPACE_EVENLY)
 """Distribution of free space along a stack's main axis."""
 
-ALIGN_SHARE: Final = {START: 0.0, CENTER: 0.5, END: 1.0, STRETCH: 0.0}
+ALIGN_SHARE: Final = {START: 0.0, CENTER: 0.5, END: 1.0, STRETCH: 0.0, BASELINE: 0.0}
 """Fraction of the free space placed before a child for each alignment."""
 
 STACK_ALIGN: Final = START
