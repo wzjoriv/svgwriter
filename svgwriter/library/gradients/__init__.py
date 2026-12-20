@@ -22,10 +22,14 @@ from ..._internal._presets import GRADIENTS, browsing, catalog
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import LinearGradient, Pattern, RadialGradient
     from ._library import blend, iridescent, mesh, metallic, ocean, sunset, theme
 
 __all__ = ["get", "list", "swatches", "blend", "iridescent", "mesh", "metallic", "ocean", "sunset", "theme"]
 
 GRADIENTS.seal()
 __getattr__, __dir__ = catalog(GRADIENTS, __name__)
+get: Callable[[str], Callable[..., LinearGradient | RadialGradient | Pattern]]
 list, get, swatches = browsing(GRADIENTS, __name__)

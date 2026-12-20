@@ -19,6 +19,8 @@ from ....model.theme.theme import THEMES, active_theme
 from .._constants import AMBIENT, DEFAULT_COLOR
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ....types import ColorLike
 
 __all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
@@ -200,4 +202,5 @@ def as_material(value: Material | str | None) -> Material:
 
 from ...._internal._presets import browsing as _browsing  # noqa: E402
 
+get: Callable[[str], Callable[..., Material]]
 list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001
