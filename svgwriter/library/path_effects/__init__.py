@@ -17,6 +17,13 @@ True
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.pathdata import PathData
+
 from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
 from ..._internal._presets import browsing
 from ...ops import dash, roughen, stamp, taper
@@ -24,6 +31,7 @@ from ...ops import dash, roughen, stamp, taper
 __all__ = ["dash", "get", "list", "roughen", "stamp", "swatches", "taper"]
 
 
+get: Callable[[str], Callable[..., PathData]]
 list, get, swatches = browsing(_PATH_EFFECTS, __name__)
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

@@ -31,6 +31,9 @@ from ..._internal._presets import EFFECTS, browsing, catalog
 from . import _elements, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import Element
     from ._elements import fire, ice, smoke, snow
     from ._looks import embossed_metal, glass, retro_print, spotlight_sweep, sticker
     from ._materials import metal, neon, wind
@@ -55,4 +58,5 @@ __all__ = [
 
 EFFECTS.seal()
 __getattr__, __dir__ = catalog(EFFECTS, __name__)
+get: Callable[[str], Callable[..., Element]]
 list, get, swatches = browsing(EFFECTS, __name__)

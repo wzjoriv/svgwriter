@@ -226,3 +226,8 @@ class TwoInputs(SingleInput):
     def __init__(self, *args: Child, in2: FilterInput | None = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._input("in2", in2)
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

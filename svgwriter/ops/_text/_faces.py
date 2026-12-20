@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 import skia
 
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ..._internal._typography._font_constants import (
     AXIS_WEIGHT,
     FONT_MIME,
@@ -84,8 +84,8 @@ class FaceMetrics:
 
         return metrics_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def at(self, size: float) -> FaceMetrics:
         """The same metrics in user units for a font size; ``units_per_em`` is kept.
@@ -124,7 +124,7 @@ def _font_of(typeface: Any, size: float) -> Any:
 
 
 @dataclass(frozen=True)
-class Face(Drawable):
+class Face(Pictured):
     """One face of a :class:`~svgwriter.Typeface`: a font file and the styles it covers.
 
     Faces are made by :class:`~svgwriter.Typeface`; read them from

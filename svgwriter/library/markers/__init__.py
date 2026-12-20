@@ -22,10 +22,14 @@ from ..._internal._presets import MARKERS, browsing, catalog
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import Marker
     from ._library import arrow, bar, diamond, dot, open_arrow, square
 
 __all__ = ["get", "list", "swatches", "arrow", "bar", "diamond", "dot", "open_arrow", "square"]
 
 MARKERS.seal()
 __getattr__, __dir__ = catalog(MARKERS, __name__)
+get: Callable[[str], Callable[..., Marker]]
 list, get, swatches = browsing(MARKERS, __name__)

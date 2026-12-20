@@ -207,3 +207,8 @@ def normalize_choice(tag: str, key: str, value: str) -> str:
         listed = ", ".join(map(repr, choice.tokens))
         raise ValueError(f"{value!r} is not a valid {key} for <{tag}>; choose one of {listed}")
     return value
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -23,6 +23,9 @@ from ..._internal._presets import PATTERNS, browsing, catalog
 from . import _geometric, _organic  # noqa: F401
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import Pattern
     from ._geometric import checker, crosshatch, dots, grid, hatch, stripes
     from ._organic import noise, waves, zigzag
 
@@ -30,4 +33,5 @@ __all__ = ["get", "list", "swatches", "checker", "crosshatch", "dots", "grid", "
 
 PATTERNS.seal()
 __getattr__, __dir__ = catalog(PATTERNS, __name__)
+get: Callable[[str], Callable[..., Pattern]]
 list, get, swatches = browsing(PATTERNS, __name__)

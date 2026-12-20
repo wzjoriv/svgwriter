@@ -26,6 +26,9 @@ from ..._internal._presets import FILTERS, browsing, catalog
 from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _surface  # noqa: F401
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import Filter
     from ._css import brightness, contrast, grayscale, hue_rotate, invert, opacity, saturate, sepia
     from ._distortions import dilate, displace, erode, glitch, ripple, wave
     from ._edges import emboss, goo, outline
@@ -100,4 +103,5 @@ __all__ = [
 
 FILTERS.seal()
 __getattr__, __dir__ = catalog(FILTERS, __name__)
+get: Callable[[str], Callable[..., Filter]]
 list, get, swatches = browsing(FILTERS, __name__)

@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from .._internal._drawable import Drawable
+from .._internal._pictured import Pictured
 from ._constants import GUIDE_HORIZONTAL, GUIDE_VERTICAL
 
 __all__ = ["Guide"]
@@ -65,8 +65,8 @@ class Guide:
 
         return guide_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
 
     @classmethod

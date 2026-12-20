@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 
 import numpy as np
 
-from .._internal._drawable import Drawable
+from .._internal._pictured import Pictured
 from ..model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, PathCommand, QuadTo
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Point
@@ -55,8 +55,8 @@ class Corner(NamedTuple):
 
         return corner_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
 
 @dataclass
@@ -319,3 +319,8 @@ def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, 
             commands.append(ClosePath())
         offset += count
     return PathData(commands)
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

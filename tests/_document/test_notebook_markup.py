@@ -3,7 +3,7 @@ import re
 import numpy as np
 
 import svgwriter as svg
-from svgwriter._internal._drawable import notebook_markup
+from svgwriter._internal._pictured import notebook_markup
 
 
 def _drawing(color: str) -> svg.Document:

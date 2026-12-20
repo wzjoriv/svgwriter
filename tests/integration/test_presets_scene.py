@@ -21,7 +21,7 @@ def presets():
         return motion.fade_in(duration)
 
     @svg.registry.animation(per_frame=True)
-    def integration_slide(element: svg.Element, seconds: float, *, dx: float = SLIDE_PX) -> None:
+    def integration_slide(element: svg.types.Drawable, seconds: float, *, dx: float = SLIDE_PX) -> None:
         element.matrix = element.home.matrix
         element.translate(dx * seconds, 0)
 

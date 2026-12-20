@@ -167,15 +167,17 @@ class Band(Annotation):
         low, high = self._span()
         if self.y is not None:
             a, b = (frame.top + float(p) for p in locate(frame.y, [low, high]))
-            box = Rect(frame.left, min(a, b), frame.width, abs(b - a))
+            left, top = frame.left, min(a, b)
+            box = Rect(left, top, frame.width, abs(b - a))
         else:
             scale = frame.x
             a, b = (frame.left + float(p) for p in locate(scale, [low, high]))
             half = getattr(scale, "step", 0.0) / 2
-            box = Rect(min(a, b) - half, frame.top, abs(b - a) + 2 * half, frame.height)
+            left, top = min(a, b) - half, frame.top
+            box = Rect(left, top, abs(b - a) + 2 * half, frame.height)
         marks: list[Element] = [role(box, "chart.band")]
         if self.label:
-            marks.append(text(self.label, float(box.x) + AXIS_GAP / 2, float(box.y) + font_size("chart.note"),
+            marks.append(text(self.label, left + AXIS_GAP / 2, top + font_size("chart.note"),
                               "chart.note"))
         return marks
 

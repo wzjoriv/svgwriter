@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import builtins
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Final
+from typing import TYPE_CHECKING, Any, Final, TypeVar
 
 from .._registry import Registry
 
 if TYPE_CHECKING:
     from ...document import Document
+
+T = TypeVar("T")
 
 
 
@@ -52,8 +54,8 @@ def catalog_sheet(registry: Registry[Any]) -> Document:
     return doc
 
 
-def browsing(registry: Registry[Any], module: str, path: str | None = None) -> tuple[
-        Callable[[], list[str]], Callable[[str], Any], Callable[[], Document]]:
+def browsing(registry: Registry[T], module: str, path: str | None = None) -> tuple[
+        Callable[[], list[str]], Callable[[str], T], Callable[[], Document]]:
     """``list``, ``get`` and ``swatches`` for the catalog module *module* over *registry*.
 
     Every catalog module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
@@ -67,7 +69,7 @@ def browsing(registry: Registry[Any], module: str, path: str | None = None) -> t
     def list_() -> builtins.list[str]:
         return sorted(registry.list())
 
-    def get(name: str) -> Any:
+    def get(name: str) -> T:
         return registry.get(name)
 
     def swatches() -> Document:

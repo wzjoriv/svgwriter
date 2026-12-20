@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from typing import Any, TypeAlias
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
+from ..._internal._pictured import Pictured
 from ..attributes.reference import FuncIRI, parse_func_iri
 from .color import Color, parse_color
 
@@ -72,8 +72,8 @@ class PaintRef:
 
         return reference_picture(str(self), self.iri.element, self.fallback)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """Serialize the reference and its fallback.

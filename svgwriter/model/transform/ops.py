@@ -9,14 +9,14 @@ from dataclasses import dataclass
 from typing import Any, ClassVar
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 from .matrix import Matrix
 
 __all__ = ["MatrixOp", "Rotate", "Scale", "SkewX", "SkewY", "TransformOp", "Translate"]
 
 
-class TransformOp(ABC, Drawable):
+class TransformOp(ABC, Pictured):
     """One entry of a ``transform`` list.
 
     Base class of the six SVG transform functions. Each operation knows its

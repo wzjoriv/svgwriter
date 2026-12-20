@@ -8,8 +8,8 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._drawable import Drawable
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured
 from ..transform.matrix import Point
 from ._constants import FULL_TURN
 
@@ -22,7 +22,7 @@ __all__ = ["CenterArc", "endpoint_to_center"]
 
 
 @dataclass(frozen=True)
-class CenterArc(Drawable):
+class CenterArc(Pictured):
     """An elliptical arc in center parameterization.
 
     Describes the arc by the ellipse center, radii and rotation plus a start
@@ -206,3 +206,8 @@ def endpoint_to_center(
     if not sweep and delta > 0:
         delta -= FULL_TURN
     return CenterArc(cx, cy, rx, ry, rotation, theta, delta)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

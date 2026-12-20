@@ -713,6 +713,12 @@ def targets() -> list[type]:
     if Path(svgwriter.__file__).resolve().parent != PACKAGE:
         raise SystemExit(f"svgwriter is imported from {Path(svgwriter.__file__).parent}, not {PACKAGE}; set PYTHONPATH")
 
+    import pkgutil
+
+    import svgwriter.model.elements as elements
+
+    for info in pkgutil.walk_packages(elements.__path__, "svgwriter.model.elements."):
+        importlib.import_module(info.name)
     found = {cls for cls in Element._registry.values() if cls.__module__.startswith("svgwriter.model.elements.")}
     for module in ELEMENT_MODULES:
         loaded = importlib.import_module(module)

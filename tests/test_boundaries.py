@@ -99,7 +99,7 @@ def test_internal_imports_no_public_package_at_load() -> None:
 
 def test_rule_examples() -> None:
     assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._renderable.Renderable")
-    assert not _violates("svgwriter.formats.export._flatten", "svgwriter._internal._drawable.Drawable")
+    assert not _violates("svgwriter.formats.export._flatten", "svgwriter._internal._pictured.Pictured")
     assert not _violates("svgwriter.ops._render", "svgwriter.ops._fonts.load")
     assert not _violates("svgwriter.formats.export._flatten", "svgwriter.ops._render.page_size")
     assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._raster.paint_tree")

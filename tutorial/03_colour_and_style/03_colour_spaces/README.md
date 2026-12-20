@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#e64a22 icc-color(coated-cmyk-9877a7, 0, 0.8729, 1, 0)
+#e64a22 icc-color(coated-cmyk-b325c0, 0, 0.8729, 1, 0)
 ```
 
 ## A color space of your own

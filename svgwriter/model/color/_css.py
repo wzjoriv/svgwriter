@@ -134,7 +134,7 @@ class ColorText(ColorChannels):
         >>> Color(1, 0, 0, 0.5).svg_value()
         '#ff0000'
         >>> Color([0, 0.6, 0.9, 0], space="cmyk").svg_value()
-        '#ed862e device-cmyk(0 0.6 0.9 0)'
+        '#f68733 device-cmyk(0 0.6 0.9 0)'
         """
         if self._name and self._alpha is None:
             text = self._name

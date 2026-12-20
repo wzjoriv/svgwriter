@@ -305,3 +305,7 @@ def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
     root.__dict__.pop(ROOT_RULES, None)
     forget_rules(root)
 
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

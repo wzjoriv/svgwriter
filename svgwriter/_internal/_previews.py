@@ -1,7 +1,7 @@
 """
 Pictures of svgwriter's non-drawing objects (themes, easings, units, definitions, registries) for notebooks and ``doc.add``.
 
-Each function returns a fresh element; :class:`~svgwriter._internal._drawable.Drawable` turns it into notebook
+Each function returns a fresh element; :class:`~svgwriter._internal._pictured.Pictured` turns it into notebook
 output and ``Document.add`` places it.
 """
 
@@ -36,7 +36,7 @@ from ._constants import (
     STROKE,
     SWATCH,
 )
-from ._drawable import matrix_picture, path_picture
+from ._pictured import matrix_picture, path_picture
 
 __all__ = [
     "angle_picture",
@@ -123,7 +123,7 @@ def center_arc_picture(arc: Any) -> Any:
 def viewbox_picture(box: Any) -> Any:
     """The viewBox as a dashed rectangle with its origin marked and its numbers written above."""
     from ..model.pathdata.data import BBox
-    from ._drawable import box_picture
+    from ._pictured import box_picture
 
     group = box_picture(BBox(box.min_x, box.min_y, box.width, box.height))
     _label(group, f"viewBox {box.svg_value()}", box.min_x, box.min_y - LABEL_SIZE / 2,
@@ -205,7 +205,7 @@ def angle_picture(angle: Any) -> Any:
 
 def _swatches(group: Any, palette: Any, top: float, text_fill: str = OUTLINE, columns: int = 3) -> float:
     """Draw a chip and the name and hex of every palette color; return the bottom."""
-    from ._drawable import color_swatch
+    from ._pictured import color_swatch
 
     width = SHEET_CELL * 1.6
     row = 0

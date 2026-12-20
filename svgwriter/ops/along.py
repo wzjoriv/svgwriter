@@ -156,3 +156,8 @@ def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> 
         if orient and heading:
             shape.rotate(heading, about=(point.x, point.y))
     return list(shapes)
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

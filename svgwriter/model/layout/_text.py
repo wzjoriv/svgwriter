@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 from ..._internal._component import component
 from ..._internal._constants import DEFAULT_FONT_SIZE
@@ -121,7 +121,7 @@ class TextBlock(Layout, BaselinePoints):
         max_lines: int | None = None,
         ellipsis: str = ELLIPSIS,
         line_height: float = LINE_HEIGHT,
-        align: str = TEXT_ALIGN,
+        align: Literal["start", "center", "end"] = TEXT_ALIGN,
         text_fill: PaintLike = None,
         text_stroke: PaintLike = None,
         **kwargs: Any,

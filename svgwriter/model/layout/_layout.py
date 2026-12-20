@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
@@ -19,6 +19,7 @@ from ._lengths import edges
 from ._pass import MADE
 
 if TYPE_CHECKING:
+    from ...document import Document
     from ...types import Child, LayoutLength, PaddingLike, PaintLike, RadiusLike, SizingMode
 
 __all__ = ["Layout"]
@@ -128,7 +129,7 @@ class Layout(LayoutBounds):
 
     def __init__(
         self,
-        *children: Child,
+        *children: Child | Document,
         padding: PaddingLike = 0,
         width: LayoutLength | None = None,
         height: LayoutLength | None = None,
@@ -151,7 +152,7 @@ class Layout(LayoutBounds):
         self.sizing = sizing
         box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": check_widths(stroke_width),
                                "corner_radius": check_radius(corner_radius), "shadow": check_shadow(shadow)}
-        super().__init__(*children, **kwargs)
+        super().__init__(*cast("tuple[Child, ...]", children), **kwargs)
         edges(padding)
         self._padding = padding
         self._width = width

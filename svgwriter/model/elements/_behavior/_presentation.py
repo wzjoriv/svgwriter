@@ -12,14 +12,33 @@ if TYPE_CHECKING:
     from ...._internal._typing import FillRule, LineCap, LineJoin, Opacity
     from ....ops.typeface import Typeface
     from ....types import (
+        AlignmentBaseline,
+        ColorInterpolation,
         ColorLike,
+        Cursor,
+        Direction,
+        Display,
+        DominantBaseline,
         FontKerning,
+        FontStretch,
+        FontStyle,
+        FontVariant,
         FontVariantLigatures,
         FontVariations,
+        ImageRendering,
         LengthLike,
         OpticalSizing,
+        Overflow,
         PaintLike,
         PaintOrder,
+        PointerEvents,
+        RenderingHint,
+        ShapeRendering,
+        TextAnchor,
+        TextRendering,
+        UnicodeBidi,
+        Visibility,
+        WritingMode,
     )
     from ..core import Element
     from ..text import TextDecoration
@@ -49,25 +68,25 @@ class PresentationKeywords(TypedDict, total=False):
     True
     """
 
-    alignment_baseline: str | None
+    alignment_baseline: AlignmentBaseline | None
     baseline_shift: LengthLike | str | None
     clip: str | None
     clip_rule: FillRule | None
-    color_interpolation: str | None
-    color_interpolation_filters: str | None
+    color_interpolation: ColorInterpolation | None
+    color_interpolation_filters: ColorInterpolation | None
     color_profile: str | None
-    color_rendering: str | None
-    cursor: str | None
-    direction: str | None
-    dominant_baseline: str | None
+    color_rendering: RenderingHint | None
+    cursor: Cursor | None
+    direction: Direction | None
+    dominant_baseline: DominantBaseline | None
     enable_background: str | None
     flood_color: ColorLike | None
     flood_opacity: Opacity | None
     font: Typeface | str | None
     font_size_adjust: float | str | None
-    font_stretch: str | None
-    font_style: str | None
-    font_variant: str | None
+    font_stretch: FontStretch | None
+    font_style: FontStyle | None
+    font_variant: FontVariant | None
     font_variation_settings: FontVariations | None
     font_optical_sizing: OpticalSizing | None
     font_kerning: FontKerning | None
@@ -75,7 +94,7 @@ class PresentationKeywords(TypedDict, total=False):
     paint_order: PaintOrder | None
     glyph_orientation_horizontal: float | str | None
     glyph_orientation_vertical: float | str | None
-    image_rendering: str | None
+    image_rendering: ImageRendering | None
     kerning: LengthLike | str | None
     letter_spacing: LengthLike | str | None
     lighting_color: ColorLike | None
@@ -83,16 +102,16 @@ class PresentationKeywords(TypedDict, total=False):
     marker_end: str | Element | None
     marker_mid: str | Element | None
     marker_start: str | Element | None
-    overflow: str | None
-    pointer_events: str | None
-    shape_rendering: str | None
+    overflow: Overflow | None
+    pointer_events: PointerEvents | None
+    shape_rendering: ShapeRendering | None
     stop_color: ColorLike | None
     stop_opacity: Opacity | None
     text_decoration: TextDecoration | str | None
-    text_rendering: str | None
-    unicode_bidi: str | None
+    text_rendering: TextRendering | None
+    unicode_bidi: UnicodeBidi | None
     word_spacing: LengthLike | str | None
-    writing_mode: str | None
+    writing_mode: WritingMode | None
 
 
 class StyleKeywords(PresentationKeywords, total=False):
@@ -129,13 +148,13 @@ class StyleKeywords(PresentationKeywords, total=False):
     stroke_dasharray: Sequence[float] | str | None
     stroke_dashoffset: LengthLike | None
     opacity: Opacity | None
-    display: str | None
-    visibility: str | None
+    display: Display | None
+    visibility: Visibility | None
     color: str | None
     clip_path: str | Element | None
     mask: str | Element | None
     filter: str | Element | None
-    font_family: str | None
+    font_family: str | Typeface | None
     font_size: LengthLike | None
     font_weight: str | int | None
-    text_anchor: str | None
+    text_anchor: TextAnchor | None

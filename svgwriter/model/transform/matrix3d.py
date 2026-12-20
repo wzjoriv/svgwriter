@@ -8,8 +8,8 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast, overload
 
-from ..._internal._drawable import Drawable, matrix_picture
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured, matrix_picture
 from ._constants import EPSILON
 from .matrix import Matrix, Point
 
@@ -325,7 +325,7 @@ class Matrix3D:
         """A unit grid before and after this transform (``doc.add(matrix)``, notebook display)."""
         return matrix_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
+    _repr_svg_ = Pictured._repr_svg_
 
     def __str__(self) -> str:
         """CSS ``matrix3d(...)`` text (entries column by column, as CSS lists them)."""
@@ -509,3 +509,8 @@ def _sin(angle: float) -> float:
 def _clean(value: float) -> float:
     rounded = round(value, 12)
     return 0.0 if rounded == 0 else rounded
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())
