@@ -462,7 +462,7 @@ every side, slides, bounces, pulses and color cycles.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-119.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-119.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/03-119.svg"><img alt="Figure 1 of Animation" class="align-center" src="../../../_images/03-119.svg" style="width: 300px;" />
 </a>
 <p>Animations chain: the star fades in, <code class="docutils literal notranslate"><span class="pre">morph</span></code>s into a circle and <code class="docutils literal notranslate"><span class="pre">tween</span></code>s its color at the same time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Polygon</span><span class="o">.</span><span class="n">regular</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">CORAL</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
@@ -472,7 +472,7 @@ every side, slides, bounces, pulses and color cycles.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-123.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-123.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/05-123.svg"><img alt="Figure 2 of Animation" class="align-center" src="../../../_images/05-123.svg" style="width: 300px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">stagger</span></code> animates each shape of a group a little after the one before.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dots</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
@@ -482,7 +482,7 @@ every side, slides, bounces, pulses and color cycles.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-123.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-123.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/07-123.svg"><img alt="Figure 3 of Animation" class="align-center" src="../../../_images/07-123.svg" style="width: 300px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">spin</span></code> turns a shape forever, and <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> reveals text one letter at a time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spinner</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Polygon</span><span class="o">.</span><span class="n">regular</span><span class="p">(</span><span class="mi">244</span><span class="p">,</span> <span class="mi">122</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">GOLD</span><span class="p">))</span>
@@ -493,13 +493,13 @@ every side, slides, bounces, pulses and color cycles.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-119.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-119.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/09-119.svg"><img alt="Figure 4 of Animation" class="align-center" src="../../../_images/09-119.svg" style="width: 300px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">doc.snapshot(seconds)</span></code> is a still picture of any moment: here, after three seconds.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-118.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-118.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/11-118.svg"><img alt="Figure 5 of Animation" class="align-center" src="../../../_images/11-118.svg" style="width: 300px;" />
 </a>
 <section id="entrances-and-loops">
 <h2>Entrances and loops<a class="headerlink" href="#entrances-and-loops" title="Link to this heading">¶</a></h2>
@@ -545,7 +545,7 @@ playing. Each sample sits above its name in a <code class="docutils literal notr
 <span class="n">presets</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-111.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-111.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-111.svg"><img alt="Figure 6 of Animation" class="align-center" src="../../../_images/13-111.svg" style="width: 480px;" />
 </a>
 </section>
 <section id="building-blocks">
@@ -555,17 +555,17 @@ pulses and hides after a while.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SPEED</span> <span class="o">=</span> <span class="mf">1.0</span>
 <span class="n">blocks</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 <span class="n">blade</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">))</span>
-<span class="n">blade</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">AnimateTransform</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">SPEED</span><span class="p">))</span>
+<span class="n">blade</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">AnimateTransform</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">SPEED</span><span class="p">))</span>
 
 <span class="n">track</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">70</span><span class="p">))</span>
 <span class="n">dot</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">))</span>
-<span class="n">dot</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">AnimateMotion</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">MPath</span><span class="p">(</span><span class="n">track</span><span class="p">),</span> <span class="n">dur</span><span class="o">=</span><span class="n">SPEED</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
-<span class="n">dot</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
-<span class="n">dot</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">SPEED</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">AnimationFill</span><span class="o">.</span><span class="n">FREEZE</span><span class="p">))</span>
+<span class="n">dot</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">AnimateMotion</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">MPath</span><span class="p">(</span><span class="n">track</span><span class="p">),</span> <span class="n">dur</span><span class="o">=</span><span class="n">SPEED</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
+<span class="n">dot</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)))</span>
+<span class="n">dot</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">SPEED</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">AnimationFill</span><span class="o">.</span><span class="n">FREEZE</span><span class="p">))</span>
 <span class="n">blocks</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-15.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-15.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/15-15.svg"><img alt="Figure 7 of Animation" class="align-center" src="../../../_images/15-15.svg" style="width: 200px;" />
 </a>
 <p>Save the animated SVG and a small GIF (<code class="docutils literal notranslate"><span class="pre">fps</span></code> and <code class="docutils literal notranslate"><span class="pre">duration</span></code> keep it light).
 Next: <a class="reference internal" href="../02_per_frame/index.html"><span class="std std-doc">7.2 Per-frame animations</span></a> gives shapes motion written in Python.</p>

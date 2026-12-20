@@ -536,7 +536,7 @@ themselves at their <code class="docutils literal notranslate"><span class="pre"
 <p><code class="docutils literal notranslate"><span class="pre">step</span></code> is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
 it: the radius, the arc, the height and the wave so far. The groups and captions fade with <code class="docutils literal notranslate"><span class="pre">visible</span></code>, so
 each part crossfades into the next.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Explainer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Explainer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span>
     <span class="n">fps</span> <span class="o">=</span> <span class="mi">20</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="n">END</span>
@@ -657,7 +657,7 @@ its angle, its height, the wave half drawn and the finished curve.</p>
 </section>
 <section id="render-the-video">
 <h2>Render the video<a class="headerlink" href="#render-the-video" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and encodes them with ffmpeg. It gives back <code class="docutils literal notranslate"><span class="pre">svg.Footage</span></code>: the video,
+<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and encodes them with ffmpeg. It gives back <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code>: the video,
 frame by frame. Rendering is remembered, so asking again for the same scene returns at once; change a
 color or a caption and it renders anew. Shown on its own in a notebook, <code class="docutils literal notranslate"><span class="pre">video</span></code> plays.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">video</span> <span class="o">=</span> <span class="n">explainer</span><span class="o">.</span><span class="n">to_video</span><span class="p">()</span>

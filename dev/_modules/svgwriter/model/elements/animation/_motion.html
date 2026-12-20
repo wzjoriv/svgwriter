@@ -504,7 +504,7 @@
         <span class="n">xml_lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">xml_space</span><span class="p">:</span> <span class="n">XmlSpace</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"preserve"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">attrs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a ``&lt;mpath&gt;`` element.</span>
@@ -513,15 +513,15 @@
 <span class="sd">        ----------</span>
 <span class="sd">        href</span>
 <span class="sd">            See the class docstring.</span>
-<span class="sd">        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attrs</span>
+<span class="sd">        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attributes</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Any other SVG attribute in Python spelling, including namespaced and open ones</span>
 <span class="sd">            (``inkscape_label``, ``data_*``).</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward_common</span><span class="p">(</span>
-            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">external_resources_required</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">xlink_title</span><span class="p">,</span> <span class="n">xlink_show</span><span class="p">,</span> <span class="n">xlink_actuate</span><span class="p">,</span> <span class="n">xlink_role</span><span class="p">,</span> <span class="n">xlink_arcrole</span>
+            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">external_resources_required</span><span class="p">,</span>
+            <span class="kc">None</span><span class="p">,</span> <span class="n">xlink_title</span><span class="p">,</span> <span class="n">xlink_show</span><span class="p">,</span> <span class="n">xlink_actuate</span><span class="p">,</span> <span class="n">xlink_role</span><span class="p">,</span> <span class="n">xlink_arcrole</span>
         <span class="p">)</span>
         <span class="c1"># endregion</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">href</span><span class="o">=</span><span class="n">href</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -603,7 +603,7 @@
         <span class="n">xml_lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">xml_space</span><span class="p">:</span> <span class="n">XmlSpace</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"preserve"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">attrs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a ``&lt;animateMotion&gt;`` element.</span>
@@ -612,7 +612,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        *children, path, key_points, rotate, origin, ease, begin, dur, end, min, max, restart, repeat_count, repeat_dur, fill, values, from_, to, by, calc_mode, key_times, key_splines, additive, accumulate</span>
 <span class="sd">            See the class docstring.</span>
-<span class="sd">        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs</span>
+<span class="sd">        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Any other SVG attribute in Python spelling, including namespaced and open ones</span>
@@ -655,7 +655,7 @@
         <span class="k">if</span> <span class="n">accumulate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">kwargs</span><span class="p">[</span><span class="s2">"accumulate"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accumulate</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward_common</span><span class="p">(</span>
-            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span><span class="p">,</span> <span class="n">required_features</span><span class="p">,</span> <span class="n">required_extensions</span><span class="p">,</span>
+            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span><span class="p">,</span> <span class="n">required_features</span><span class="p">,</span> <span class="n">required_extensions</span><span class="p">,</span>
             <span class="n">system_language</span><span class="p">,</span> <span class="n">external_resources_required</span><span class="p">,</span> <span class="n">href</span><span class="p">,</span> <span class="n">xlink_title</span><span class="p">,</span> <span class="n">xlink_show</span><span class="p">,</span> <span class="n">xlink_actuate</span><span class="p">,</span> <span class="n">xlink_role</span><span class="p">,</span>
             <span class="n">xlink_arcrole</span>
         <span class="p">)</span>

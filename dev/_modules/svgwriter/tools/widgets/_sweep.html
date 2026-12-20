@@ -508,7 +508,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Sweep</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A drawing function called with parameters that change over time; :func:`sweep` makes one.</span>
 
-<span class="sd">    A :class:`~svgwriter.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and</span>
+<span class="sd">    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and</span>
 <span class="sd">    PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's</span>
 <span class="sd">    drawing, so elements that keep their place change attributes smoothly in the baked SVG.</span>
 
@@ -641,7 +641,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        path : str or path-like, optional</span>
-<span class="sd">            Output file; the extension picks the format as for :meth:`Scene.save &lt;svgwriter.Scene.save&gt;`.</span>
+<span class="sd">            Output file; the extension picks the format as for :meth:`Scene.save &lt;svgwriter.video.Scene.save&gt;`.</span>
 <span class="sd">            Defaults to ``&lt;name&gt;.mp4``.</span>
 <span class="sd">        fps : float, optional</span>
 <span class="sd">            Overrides the sweep's ``fps``.</span>

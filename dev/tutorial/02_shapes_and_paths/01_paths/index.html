@@ -462,7 +462,7 @@
 <span class="n">trail</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-13.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-13.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/03-13.svg"><img alt="Figure 1 of Paths" class="align-center" src="../../../_images/03-13.svg" style="width: 360px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">trail.path()</span></code> starts an empty path and each step adds to it. <code class="docutils literal notranslate"><span class="pre">move_to</span></code> puts the pen at the start;
 <code class="docutils literal notranslate"><span class="pre">curve_to(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2,</span> <span class="pre">x,</span> <span class="pre">y)</span></code> curves to <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, pulled towards the two control points before it; and
@@ -476,18 +476,18 @@
 <span class="n">trail</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-15.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-15.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/05-15.svg"><img alt="Figure 2 of Paths" class="align-center" src="../../../_images/05-15.svg" style="width: 360px;" />
 </a>
 <p>A marker puts a shape on the end of a line: <code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> adds an arrow head in the line’s color to
 show where the route goes.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path</span><span class="o">.</span><span class="n">marker_end</span> <span class="o">=</span> <span class="s2">"arrow"</span>
 <span class="n">trail</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#b45309"</span><span class="p">)</span>
-<span class="n">summit</span> <span class="o">=</span> <span class="n">trail</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">306</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">))</span>
+<span class="n">summit</span> <span class="o">=</span> <span class="n">trail</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">306</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">tips</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">))</span>
 <span class="n">trail</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Summit"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#7f1d1d"</span><span class="p">)</span><span class="o">.</span><span class="n">above</span><span class="p">(</span><span class="n">summit</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">trail</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-14.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-14.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/07-14.svg"><img alt="Figure 3 of Paths" class="align-center" src="../../../_images/07-14.svg" style="width: 360px;" />
 </a>
 <section id="a-pie-chart">
 <h2>A pie chart<a class="headerlink" href="#a-pie-chart" title="Link to this heading">¶</a></h2>
@@ -516,7 +516,7 @@ slice meets the rim.</p>
 <span class="n">pie</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-15.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-15.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/09-15.svg"><img alt="Figure 4 of Paths" class="align-center" src="../../../_images/09-15.svg" style="width: 360px;" />
 </a>
 <p>A legend finishes the chart, placed as you would describe it (lesson 1.4): a column of swatches 30 units right
 of the pie, each 18 units under the one before, with its name 8 units to its right.</p>
@@ -532,7 +532,7 @@ of the pie, each 18 units under the one before, with its name 8 units to its rig
 <span class="n">pie</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-14.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-14.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/11-14.svg"><img alt="Figure 5 of Paths" class="align-center" src="../../../_images/11-14.svg" style="width: 360px;" />
 </a>
 <p>Save both. Next: <a class="reference internal" href="../02_reuse/index.html"><span class="std std-doc">2.2 Reuse</span></a> draws a shape once and places copies of it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trail</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_trail.svg"</span><span class="p">)</span>

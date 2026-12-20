@@ -30,7 +30,7 @@ doc
 ```
 
 ```{image} outputs/03-1.png
-:alt: Output of cell 3
+:alt: Figure 1 of Pixels
 :width: 400px
 :align: center
 ```
@@ -44,7 +44,7 @@ doc
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Pixels
 :width: 400px
 :align: center
 ```
@@ -62,7 +62,7 @@ doc
 ```
 
 ```{image} outputs/07-1.png
-:alt: Output of cell 7
+:alt: Figure 3 of Pixels
 :width: 400px
 :align: center
 ```
@@ -78,7 +78,7 @@ TILE = 96
 tile = svg.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
 
 masked = tile & svg.circle(48, 48, 46)
-cut = tile - svg.paths.star(48, 48, 40, points=5)
+cut = tile - svg.paths.star(48, 48, 40, tips=5)
 label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
                  fill="white")
 label.center = (TILE / 2, TILE / 2)
@@ -106,7 +106,7 @@ board
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Pixels
 :width: 444px
 :align: center
 ```
@@ -123,7 +123,7 @@ blends
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 5 of Pixels
 :width: 228px
 :align: center
 ```

@@ -54,7 +54,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | — | ✓ | drawn by `d2` |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs ffmpeg: `doc.save("x.mp4")` and `to_video()` render the animation, `svg.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs ffmpeg: `doc.save("x.mp4")` and `to_video()` render the animation, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats, which
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
@@ -359,7 +359,7 @@ what it does. Creating the class registers it, so `doc.save`, `doc.export`, `svg
 `svg.Document.from_string` use it at once.
 
 ```python
-class Lines(svg.Format, name="lines", extensions=(".lines",), binary=False):
+class Lines(svg.formats.Format, name="lines", extensions=(".lines",), binary=False):
     """One polyline per text line of x,y pairs."""
 
     def write(self, document, **options):
@@ -399,7 +399,7 @@ parameters count, imported on the first check); `limits=` bounds values with a c
 choices. A method that takes `**options` and declares nothing accepts any option, as in the example above.
 
 ```python
-class Dots(svg.Format, name="dots", extensions=(".dots",), binary=False, limits={"radius": (0.5, 10)}):
+class Dots(svg.formats.Format, name="dots", extensions=(".dots",), binary=False, limits={"radius": (0.5, 10)}):
     def write(self, document, *, radius=1.0):
         return "\n".join(f"{x:g} {y:g} {radius:g}" for shape in document for x, y in shape.to_path().nodes)
 

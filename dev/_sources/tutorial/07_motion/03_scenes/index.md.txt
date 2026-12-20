@@ -22,7 +22,7 @@ A scene is a class: its settings give the size, frame rate and length, and `buil
 ORBIT = 50
 
 
-class Orbit(svg.Scene):
+class Orbit(svg.video.Scene):
     width = height = 160
     fps = 24
     duration = 2.0
@@ -47,7 +47,7 @@ orbit
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Scenes
 :width: 160px
 :align: center
 ```
@@ -61,7 +61,7 @@ orbit.document
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Scenes
 :width: 160px
 :align: center
 ```
@@ -76,7 +76,7 @@ PAPER = "#f8fafc"
 ACCENT = "#0ea5e9"
 
 
-class _Card(svg.Scene):
+class _Card(svg.video.Scene):
     width, height = 320, 180
     fps = 24
 
@@ -100,7 +100,7 @@ Title()
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Scenes
 :width: 320px
 :align: center
 ```
@@ -128,7 +128,7 @@ bars
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Scenes
 :width: 320px
 :align: center
 ```

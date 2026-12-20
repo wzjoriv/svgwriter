@@ -667,12 +667,12 @@ walk through writing entries of each kind; this page is the map.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Format</span></code> subclass (the class line registers it)</p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.formats.Format</span></code> subclass (the class line registers it)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.ext&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/formats.html"><span class="doc">Formats, converters and renderers</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass, for Python objects you don’t own</p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.formats.Converter</span></code> subclass, for Python objects you don’t own</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to_object(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.converters</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/formats.html"><span class="doc">Formats, converters and renderers</span></a></p></td>
 </tr>
@@ -725,8 +725,8 @@ walk through writing entries of each kind; this page is the map.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.project.Preset</span></code> starter folder</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project.presets</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Project.Preset</span></code> starter folder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Project.presets</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/project-presets.html"><span class="doc">Project presets</span></a></p></td>
 </tr>
 </tbody>

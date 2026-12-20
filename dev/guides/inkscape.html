@@ -529,14 +529,14 @@ file reads them as <code class="docutils literal notranslate"><span class="pre">
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 <span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span>                      <span class="c1"># a svg.paths.Star</span>
-<span class="n">star</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
+<span class="n">star</span><span class="o">.</span><span class="n">tips</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-inkscape-3-0.svg" />
 </figure>
-<p>A path that carries the parameters but was built some other way (<code class="docutils literal notranslate"><span class="pre">svg.Path(...,</span> <span class="pre">attrs={&quot;sodipodi:type&quot;:</span> <span class="pre">&quot;star&quot;,</span> <span class="pre">...})</span></code>, or parsed by another tool) becomes one with <code class="docutils literal notranslate"><span class="pre">svg.paths.parametric(path)</span></code>.</p>
+<p>A path that carries the parameters but was built some other way (<code class="docutils literal notranslate"><span class="pre">svg.Path(...,</span> <span class="pre">attributes={&quot;sodipodi:type&quot;:</span> <span class="pre">&quot;star&quot;,</span> <span class="pre">...})</span></code>, or parsed by another tool) becomes one with <code class="docutils literal notranslate"><span class="pre">svg.paths.parametric(path)</span></code>.</p>
 </section>
 <section id="export-hints">
 <h2>Export hints<a class="headerlink" href="#export-hints" title="Link to this heading">¶</a></h2>

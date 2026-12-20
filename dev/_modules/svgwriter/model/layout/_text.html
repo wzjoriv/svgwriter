@@ -697,7 +697,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; note = svg.TextBlock("centred", width=100, align="center")</span>
-<span class="sd">        &gt;&gt;&gt; svg.layout.settle(note)</span>
+<span class="sd">        &gt;&gt;&gt; svg.ops.settle(note)</span>
 <span class="sd">        &gt;&gt;&gt; note.text_align, note.slots[0].get("text-anchor")</span>
 <span class="sd">        ('center', 'middle')</span>
 <span class="sd">        """</span>
@@ -799,7 +799,7 @@
         <span class="k">if</span> <span class="n">drawn</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawn</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
             <span class="n">text</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
-                <span class="n">text</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">TSpan</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">first</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="n">DIGITS</span><span class="p">)))</span>
+                <span class="n">text</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">TSpan</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">first</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="n">DIGITS</span><span class="p">)))</span>
             <span class="n">anchor</span> <span class="o">=</span> <span class="n">ANCHORS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_text_align</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">text</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"text-anchor"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>

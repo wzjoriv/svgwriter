@@ -437,7 +437,6 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">enum</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
@@ -452,6 +451,7 @@
     <span class="n">XLINK_NS</span><span class="p">,</span>
     <span class="n">XML_NS</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SvgParseError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
@@ -493,37 +493,6 @@
         <span class="k">if</span> <span class="n">prefix</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span><span class="p">)</span>
 
-
-<div class="viewcode-block" id="Strictness">
-<a class="viewcode-back" href="../../../../reference/io.html#svgwriter.formats.io.Strictness">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Strictness</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">IntEnum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""How to treat unknown elements and unsupported attributes while parsing.</span>
-
-<span class="sd">    Members are ordered by severity, so they compare as integers.</span>
-
-<span class="sd">    Attributes</span>
-<span class="sd">    ----------</span>
-<span class="sd">    LENIENT : int</span>
-<span class="sd">        Accept everything silently; unknown elements become generic elements.</span>
-<span class="sd">    WARN : int</span>
-<span class="sd">        Accept everything but emit a warning for each problem.</span>
-<span class="sd">    STRICT : int</span>
-<span class="sd">        Raise :class:`SvgParseError` on the first problem.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    parse : Parse SVG text using one of these levels.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.formats.io import Strictness</span>
-<span class="sd">    &gt;&gt;&gt; Strictness.STRICT &gt; Strictness.LENIENT</span>
-<span class="sd">    True</span>
-<span class="sd">    """</span>
-
-    <span class="n">LENIENT</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">WARN</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="n">STRICT</span> <span class="o">=</span> <span class="mi">2</span></div>
 
 
 

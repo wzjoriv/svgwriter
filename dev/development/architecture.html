@@ -487,7 +487,7 @@ it: only that package and its descendants import it. <code class="docutils liter
 subpackage can then be reorganized without breaking another. <code class="docutils literal notranslate"><span class="pre">tests/test_boundaries.py</span></code> enforces it.</p>
 <p><strong>Lazy imports.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">svgwriter</span></code> loads the element model and the document only. Heavy namespaces
 (<code class="docutils literal notranslate"><span class="pre">svg.ops</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.geo</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.math</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.scene3d</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.video</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.widgets</span></code>) and a few names in them (<code class="docutils literal notranslate"><span class="pre">svg.Scene</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.video</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.project</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.widgets</span></code>) and a few names in them (<code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code>,
 <code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>) are imported on first use through the module <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> in
 <code class="docutils literal notranslate"><span class="pre">svgwriter/__init__.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_LAZY</span></code>); <code class="docutils literal notranslate"><span class="pre">svg.scene3d</span></code> does the same for its own modules. A new heavy namespace
 goes there, not in a top-level import.</p>
@@ -502,7 +502,7 @@ converter, format, theme, renderer, project_preset, component, callout, material
 profile, clipboard_format.</p>
 <p>A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogs (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, as
-<code class="docutils literal notranslate"><span class="pre">svg.Catalogue</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:
+<code class="docutils literal notranslate"><span class="pre">svg.Catalog</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:
 <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.path_effect.&lt;name&gt;</span></code>.</p>
 </section>
 <section id="components">
@@ -531,8 +531,8 @@ Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, 
 <p>Layout groups (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Overlay</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>) are plain <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> elements that move their
 children from measured boxes. Arranging is lazy: changing a child, the gap or the size means the group is
 laid out again the next time it is measured or written. The output is ordinary groups with transforms, so
-every exporter keeps the layout. <code class="docutils literal notranslate"><span class="pre">svg.layout.settle(root)</span></code> arranges once; the context manager
-<code class="docutils literal notranslate"><span class="pre">svg.layout.settled(root)</span></code> holds the arrangement while you read boxes.</p>
+every exporter keeps the layout. <code class="docutils literal notranslate"><span class="pre">svg.ops.settle(root)</span></code> arranges once; the context manager
+<code class="docutils literal notranslate"><span class="pre">svg.ops.settled(root)</span></code> holds the arrangement while you read boxes.</p>
 </section>
 <section id="themes-and-roles">
 <h2>Themes and roles<a class="headerlink" href="#themes-and-roles" title="Link to this heading">¶</a></h2>

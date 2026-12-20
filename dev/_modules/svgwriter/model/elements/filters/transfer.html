@@ -457,7 +457,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.TransferType.GAMMA.value</span>
+<span class="sd">    &gt;&gt;&gt; svg.types.TransferType.GAMMA.value</span>
 <span class="sd">    'gamma'</span>
 <span class="sd">    """</span>
 
@@ -494,7 +494,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeFuncR.linear(2, 0.1))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeFuncR.linear(2, 0.1))</span>
 <span class="sd">    '&lt;feFuncR type="linear" slope="2" intercept="0.1"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -544,7 +544,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; str(svg.FeFuncA.linear(0.5))</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.elements.FeFuncA.linear(0.5))</span>
 <span class="sd">        '&lt;feFuncA type="linear" slope="0.5" intercept="0"/&gt;'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">TransferType</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="n">intercept</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -575,7 +575,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; str(svg.FeFuncR.table(0, 1))</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.elements.FeFuncR.table(0, 1))</span>
 <span class="sd">        '&lt;feFuncR type="table" tableValues="0 1"/&gt;'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">TransferType</span><span class="o">.</span><span class="n">TABLE</span><span class="p">,</span> <span class="n">table_values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -606,7 +606,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FeFuncG.gamma(2, 3).evaluate(0.5)</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FeFuncG.gamma(2, 3).evaluate(0.5)</span>
 <span class="sd">        0.25</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">TransferType</span><span class="o">.</span><span class="n">GAMMA</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">exponent</span><span class="o">=</span><span class="n">exponent</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -630,7 +630,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FeFuncR.linear(2, 0.1).evaluate(0.5)</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FeFuncR.linear(2, 0.1).evaluate(0.5)</span>
 <span class="sd">        1.1</span>
 <span class="sd">        """</span>
         <span class="n">kind</span> <span class="o">=</span> <span class="n">TransferType</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">TransferType</span><span class="o">.</span><span class="n">IDENTITY</span><span class="p">))</span>

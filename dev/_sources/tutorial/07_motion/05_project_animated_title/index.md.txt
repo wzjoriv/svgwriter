@@ -65,7 +65,7 @@ themselves, one after the other, so the ring closes round the planet. The title 
 star wobbles with the built-in `wiggle`.
 
 ```python
-class Title(svg.Scene):
+class Title(svg.video.Scene):
     width, height, fps, duration = WIDTH, HEIGHT, 12, 4.0
 
     def build(self, doc: svg.Document) -> None:
@@ -107,7 +107,7 @@ title.snapshot(3.0)
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 1 of Project: an animated title
 :width: 400px
 :align: center
 ```
@@ -119,7 +119,7 @@ title.snapshot(0.5)
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 2 of Project: an animated title
 :width: 400px
 :align: center
 ```
@@ -132,7 +132,7 @@ baked
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 3 of Project: an animated title
 :width: 400px
 :align: center
 ```

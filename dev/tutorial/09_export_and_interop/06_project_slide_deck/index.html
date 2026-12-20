@@ -489,7 +489,7 @@ and near-black), one bright blue accent, a small label in capitals above each bo
 
 <span class="k">def</span><span class="w"> </span><span class="nf">photo</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">focus</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""</span>
-    <span class="n">pixels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">rgba</span><span class="p">()</span>
+    <span class="n">pixels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
     <span class="n">keep_rows</span><span class="p">,</span> <span class="n">keep_cols</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">cols</span> <span class="o">*</span> <span class="n">height</span> <span class="o">/</span> <span class="n">width</span><span class="p">)),</span> <span class="nb">min</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rows</span> <span class="o">*</span> <span class="n">width</span> <span class="o">/</span> <span class="n">height</span><span class="p">))</span>
     <span class="n">top</span><span class="p">,</span> <span class="n">left</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">rows</span> <span class="o">-</span> <span class="n">keep_rows</span><span class="p">)</span> <span class="o">*</span> <span class="n">focus</span><span class="p">),</span> <span class="p">(</span><span class="n">cols</span> <span class="o">-</span> <span class="n">keep_cols</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
@@ -508,7 +508,7 @@ headline reads well and the mountain stays bright. The label above it is a pale 
 <span class="n">cover</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-18.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-18.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/05-18.png"><img alt="Figure 1 of Project: a slide deck" class="align-center" src="../../../_images/05-18.png" style="width: 480px;" />
 </a>
 <p>A map slide drawn from GeoJSON, as in lesson 6. The island and its towns share one scale in one group,
 so placing the group keeps every town where it belongs.</p>
@@ -530,7 +530,7 @@ so placing the group keeps every town where it belongs.</p>
 <span class="n">where</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-132.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-132.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/07-132.svg"><img alt="Figure 2 of Project: a slide deck" class="align-center" src="../../../_images/07-132.svg" style="width: 480px;" />
 </a>
 <p>A big-number slide: one figure, as large as the slide allows, and one quiet line to explain it. The unit
 goes just after the number, wherever its <code class="docutils literal notranslate"><span class="pre">bbox</span></code> ends.</p>
@@ -544,7 +544,7 @@ goes just after the number, wherever its <code class="docutils literal notransla
 <span class="n">stat</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-128.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-128.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-128.svg"><img alt="Figure 3 of Project: a slide deck" class="align-center" src="../../../_images/09-128.svg" style="width: 480px;" />
 </a>
 <p>A chart slide: a matplotlib figure added like any shape. The bars are gray, with the biggest count in the
 accent color. Without matplotlib the slide draws its own bars.</p>
@@ -575,7 +575,7 @@ accent color. Without matplotlib the slide draws its own bars.</p>
 <span class="n">seen</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-125.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-125.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-125.svg"><img alt="Figure 4 of Project: a slide deck" class="align-center" src="../../../_images/11-125.svg" style="width: 480px;" />
 </a>
 <p>A formula slide: how fast we climbed. With LaTeX missing, the formula is written as plain text.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">speed</span> <span class="o">=</span> <span class="n">slide</span><span class="p">()</span>
@@ -588,7 +588,7 @@ accent color. Without matplotlib the slide draws its own bars.</p>
 <span class="n">speed</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-115.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-115.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-115.svg"><img alt="Figure 5 of Project: a slide deck" class="align-center" src="../../../_images/13-115.svg" style="width: 480px;" />
 </a>
 <p>A quote slide: a photo fills the left half, the quote sits on the dark right half, 28 units from the photo,
 each line under the one before.</p>
@@ -604,7 +604,7 @@ each line under the one before.</p>
 <span class="n">said</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-13.png"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-13.png"><img alt="Figure 6 of Project: a slide deck" class="align-center" src="../../../_images/15-13.png" style="width: 480px;" />
 </a>
 <p>A contact sheet of the six slides in a <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, to check the whole deck at a glance. Each slide is a whole
 document and goes into the grid as it is.</p>
@@ -614,7 +614,7 @@ document and goes into the grid as it is.</p>
 <span class="n">sheet</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-13.png"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/17-13.png"><img alt="Figure 7 of Project: a slide deck" class="align-center" src="../../../_images/17-13.png" style="width: 480px;" />
 </a>
 <p>Save the deck: one PDF page and one PowerPoint slide per document, every shape and line of text still
 editable. Next: <a class="reference internal" href="../../10_data_graphics/01_diagrams/index.html"><span class="std std-doc">10.1 Diagrams and graphs</span></a> opens

@@ -45,7 +45,7 @@ Meter(0.6)
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of Project: a dashboard card
 :width: 200px
 :align: center
 ```
@@ -68,7 +68,7 @@ tile(*READINGS[0])
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Project: a dashboard card
 :width: 200px
 :align: center
 ```
@@ -90,7 +90,7 @@ dashboard
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Project: a dashboard card
 :width: 350px
 :align: center
 ```
@@ -107,7 +107,7 @@ dashboard
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Project: a dashboard card
 :width: 359px
 :align: center
 ```
@@ -119,13 +119,13 @@ layout, so the tile keeps its size.
 alert = svg.Callout("Gusts!", tail="bottom-left", tail_offset=(10, 8), padding=(4, 8),
                     fill="#fee2e2", stroke="#dc2626", font_size=11, font_family=FONT)
 wind_tile = grid.slots[2]
-wind_tile.append(alert)
+wind_tile.add(alert)
 wind_tile.pin(alert, "top-right", offset=(-10, 10))
 dashboard
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 5 of Project: a dashboard card
 :width: 359px
 :align: center
 ```
@@ -146,7 +146,7 @@ again
 ```
 
 ```{image} outputs/15-1.svg
-:alt: Output of cell 15
+:alt: Figure 6 of Project: a dashboard card
 :width: 359px
 :align: center
 ```

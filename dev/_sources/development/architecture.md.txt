@@ -22,7 +22,7 @@ subpackage can then be reorganized without breaking another. `tests/test_boundar
 
 **Lazy imports.** `import svgwriter` loads the element model and the document only. Heavy namespaces
 (`svg.ops`, `svg.charts`, `svg.geo`, `svg.graphs`, `svg.math`, `svg.path_effects`, `svg.scene3d`,
-`svg.video`, `svg.clipboard`, `svg.project`, `svg.widgets`) and a few names in them (`svg.Scene`,
+`svg.video`, `svg.clipboard`, `svg.project`, `svg.widgets`) and a few names in them (`svg.video.Scene`,
 `svg.Typeface`, `svg.latex`) are imported on first use through the module `__getattr__` in
 `svgwriter/__init__.py` (`_LAZY`); `svg.scene3d` does the same for its own modules. A new heavy namespace
 goes there, not in a top-level import.
@@ -38,7 +38,7 @@ profile, clipboard_format.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are
 looked up identically. The plural catalogs (`svg.filters`, `svg.effects`, `svg.themes`, as
-`svg.Catalogue`) are for browsing what the registries hold. Presets appear on elements as namespaces:
+`svg.Catalog`) are for browsing what the registries hold. Presets appear on elements as namespaces:
 `el.animate.<name>`, `el.interact.<name>`, `el.effect.<name>`, `el.path_effect.<name>`.
 
 ## Components
@@ -67,8 +67,8 @@ Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, 
 Layout groups (`VStack`, `HStack`, `Grid`, `Overlay`, `TextBlock`) are plain `<g>` elements that move their
 children from measured boxes. Arranging is lazy: changing a child, the gap or the size means the group is
 laid out again the next time it is measured or written. The output is ordinary groups with transforms, so
-every exporter keeps the layout. `svg.layout.settle(root)` arranges once; the context manager
-`svg.layout.settled(root)` holds the arrangement while you read boxes.
+every exporter keeps the layout. `svg.ops.settle(root)` arranges once; the context manager
+`svg.ops.settled(root)` holds the arrangement while you read boxes.
 
 ## Themes and roles
 

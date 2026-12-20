@@ -478,7 +478,7 @@ shares one gradient definition.</p>
 <span class="n">Meter</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-122.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-122.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/05-122.svg"><img alt="Figure 1 of Project: a dashboard card" class="align-center" src="../../../_images/05-122.svg" style="width: 200px;" />
 </a>
 <p>One tile per reading: a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> of a label, a big value and a meter, on a rounded background.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tile</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">:</span>
@@ -495,7 +495,7 @@ shares one gradient definition.</p>
 <span class="n">tile</span><span class="p">(</span><span class="o">*</span><span class="n">READINGS</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-122.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-122.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/07-122.svg"><img alt="Figure 2 of Project: a dashboard card" class="align-center" src="../../../_images/07-122.svg" style="width: 200px;" />
 </a>
 <p>A <code class="docutils literal notranslate"><span class="pre">Grid</span></code> of two columns holds the tiles; a header <code class="docutils literal notranslate"><span class="pre">HStack</span></code> puts the title on the left and the time on the
 right with a <code class="docutils literal notranslate"><span class="pre">Spacer</span></code> between them.</p>
@@ -511,7 +511,7 @@ right with a <code class="docutils literal notranslate"><span class="pre">Spacer
 <span class="n">dashboard</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-118.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-118.svg" style="width: 350px;" />
+<a class="reference internal image-reference" href="../../../_images/09-118.svg"><img alt="Figure 3 of Project: a dashboard card" class="align-center" src="../../../_images/09-118.svg" style="width: 350px;" />
 </a>
 <p>One change re-lays out the card: a wider gap moves every tile and grows the card around them. A meter
 redraws when its value changes, and an edit to its <code class="docutils literal notranslate"><span class="pre">bar</span></code> part (a warning outline) stays.</p>
@@ -522,19 +522,19 @@ redraws when its value changes, and an edit to its <code class="docutils literal
 <span class="n">dashboard</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-117.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-117.svg" style="width: 359px;" />
+<a class="reference internal image-reference" href="../../../_images/11-117.svg"><img alt="Figure 4 of Project: a dashboard card" class="align-center" src="../../../_images/11-117.svg" style="width: 359px;" />
 </a>
 <p>A <code class="docutils literal notranslate"><span class="pre">Callout</span></code> pinned to the wind tile’s top-right corner flags the gusts. Pinned children float over the
 layout, so the tile keeps its size.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">alert</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Gusts!"</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="s2">"bottom-left"</span><span class="p">,</span> <span class="n">tail_offset</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
                     <span class="n">fill</span><span class="o">=</span><span class="s2">"#fee2e2"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
 <span class="n">wind_tile</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">slots</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-<span class="n">wind_tile</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">alert</span><span class="p">)</span>
+<span class="n">wind_tile</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">alert</span><span class="p">)</span>
 <span class="n">wind_tile</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">alert</span><span class="p">,</span> <span class="s2">"top-right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="n">dashboard</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-110.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-110.svg" style="width: 359px;" />
+<a class="reference internal image-reference" href="../../../_images/13-110.svg"><img alt="Figure 5 of Project: a dashboard card" class="align-center" src="../../../_images/13-110.svg" style="width: 359px;" />
 </a>
 <p>Save it, then open the file again: the meters come back as <code class="docutils literal notranslate"><span class="pre">Meter</span></code> objects, and the four meters share a
 single gradient in the file.</p>
@@ -548,7 +548,7 @@ single gradient in the file.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>4 meters; 1 gradient definition
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-14.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-14.svg" style="width: 359px;" />
+<a class="reference internal image-reference" href="../../../_images/15-14.svg"><img alt="Figure 6 of Project: a dashboard card" class="align-center" src="../../../_images/15-14.svg" style="width: 359px;" />
 </a>
 <p>Next: <a class="reference internal" href="../../07_motion/01_animation/index.html"><span class="std std-doc">7.1 Animation</span></a> makes things move.</p>
 </section>

@@ -463,7 +463,7 @@ first (see <a class="reference internal" href="#baking-python-animation-into-smi
 and <code class="docutils literal notranslate"><span class="pre">scene.snapshot(t)</span></code> returns the frame at <code class="docutils literal notranslate"><span class="pre">t</span></code> with per-frame animations, <code class="docutils literal notranslate"><span class="pre">step</span></code> and SMIL applied.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Drift</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Drift</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">24</span>     <span class="c1"># duration: 2 s, the last SMIL end</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
@@ -484,7 +484,7 @@ and <code class="docutils literal notranslate"><span class="pre">scene.snapshot(
 </section>
 <section id="video-through-ffmpeg">
 <h2>Video through ffmpeg<a class="headerlink" href="#video-through-ffmpeg" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and pipes it to ffmpeg, returning the video as <code class="docutils literal notranslate"><span class="pre">svg.Footage</span></code>;
+<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and pipes it to ffmpeg, returning the video as <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code>;
 <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> copies it out. A document plays its SMIL; a scene runs its Python too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -510,12 +510,12 @@ A stalled ffmpeg is stopped, with every process it started, after two minutes wi
 </section>
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
-<p>A <code class="docutils literal notranslate"><span class="pre">svg.Scene</span></code> subclass is one animation: class attributes set <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code> and
+<p>A <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code> subclass is one animation: class attributes set <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code> and
 <code class="docutils literal notranslate"><span class="pre">renderer</span></code> (defaults 640 by 360, 30 fps, the SMIL length, <code class="docutils literal notranslate"><span class="pre">&quot;raster&quot;</span></code>), and <code class="docutils literal notranslate"><span class="pre">theme</span></code> the document’s
 <a class="reference internal" href="themes.html"><span class="std std-doc">theme</span></a> (<code class="docutils literal notranslate"><span class="pre">theme</span> <span class="pre">=</span> <span class="pre">&quot;dark&quot;</span></code>; default the current one), <code class="docutils literal notranslate"><span class="pre">build(doc)</span></code> draws into an empty
 document of that size once, and <code class="docutils literal notranslate"><span class="pre">step(seconds)</span></code> sets the state for each frame. SMIL animations in
 the drawing play as well, so a scene can use presets, Python, or both.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pulse</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pulse</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mf">2.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
@@ -530,7 +530,7 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 <span class="n">still</span> <span class="o">=</span> <span class="n">pulse</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>  <span class="c1"># PNG bytes of the frame at 1 s</span>
 <span class="n">pulse</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                    <span class="c1"># the same frame as a Document</span>
 <span class="n">frames</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pulse</span><span class="o">.</span><span class="n">frames</span><span class="p">())</span>    <span class="c1"># 48 frames, not encoded</span>
-<span class="c1"># pulse.to_video()               # the video as svg.Footage, cached</span>
+<span class="c1"># pulse.to_video()               # the video as svg.video.Footage, cached</span>
 <span class="c1"># pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames</span>
 </pre></div>
 </div>
@@ -545,7 +545,7 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 attributes, and <code class="docutils literal notranslate"><span class="pre">build</span></code> holds only drawing code. It runs when the scene is created; keep the elements
 that <code class="docutils literal notranslate"><span class="pre">step</span></code> changes on <code class="docutils literal notranslate"><span class="pre">self</span></code>. <code class="docutils literal notranslate"><span class="pre">step</span></code> gets absolute time, so frames can be drawn in any order. In a
 notebook a scene displays as its animated SVG; once you move it yourself (<code class="docutils literal notranslate"><span class="pre">scene.step(t)</span></code>, <code class="docutils literal notranslate"><span class="pre">scene.snapshot(t)</span></code> or
-<code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">t</span></code>) it shows that moment as a still, and <code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">None</span></code> plays it again. <code class="docutils literal notranslate"><span class="pre">svg.Scene(doc)</span></code>
+<code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">t</span></code>) it shows that moment as a still, and <code class="docutils literal notranslate"><span class="pre">scene.time</span> <span class="pre">=</span> <span class="pre">None</span></code> plays it again. <code class="docutils literal notranslate"><span class="pre">svg.video.Scene(doc)</span></code>
 animates an existing document as it is.</p>
 <p>A file can hold any number of scenes. A class whose name starts with <code class="docutils literal notranslate"><span class="pre">_</span></code> is skipped, so a shared base
 class stays out of the list. <code class="docutils literal notranslate"><span class="pre">svg.video.load_scenes</span></code> returns them, and the command line renders them:</p>
@@ -575,7 +575,7 @@ keyword-only with a default (checked when the function is decorated):</p>
     <span class="n">element</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">angle</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="n">period</span><span class="p">))</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Garden</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Garden</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">2.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
@@ -614,7 +614,7 @@ call’s <code class="docutils literal notranslate"><span class="pre">duration=<
     <span class="n">element</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">distance</span> <span class="o">*</span> <span class="n">progress</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Slider</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Slider</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mf">4.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
@@ -690,10 +690,10 @@ last moment.</p>
 </section>
 <section id="video-in">
 <h2>Video in<a class="headerlink" href="#video-in" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.Footage(path)</span></code> reads a video lazily through ffmpeg: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>,
+<p><code class="docutils literal notranslate"><span class="pre">svg.video.Footage(path)</span></code> reads a video lazily through ffmpeg: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>,
 <code class="docutils literal notranslate"><span class="pre">footage.frame(seconds)</span></code> the frame shown at that time, and iterating streams every frame. Slices and
 <code class="docutils literal notranslate"><span class="pre">footage.trim(start,</span> <span class="pre">end)</span></code> (in seconds) are views of the same frames, so cutting costs nothing until a
-frame is used; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> writes a view as a new file. <code class="docutils literal notranslate"><span class="pre">svg.Footage.from_array(frames,</span> <span class="pre">fps=)</span></code>
+frame is used; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> writes a view as a new file. <code class="docutils literal notranslate"><span class="pre">svg.video.Footage.from_array(frames,</span> <span class="pre">fps=)</span></code>
 makes footage from a <code class="docutils literal notranslate"><span class="pre">(count,</span> <span class="pre">height,</span> <span class="pre">width[,</span> <span class="pre">channels])</span></code> array or a list of images.</p>
 </section>
 <section id="video-in-a-drawing">
@@ -742,7 +742,7 @@ such as a URL for a published page.</p>
 <p>A filter on the video applies to every frame in every output, browsers included. Footage made with
 <code class="docutils literal notranslate"><span class="pre">Footage.from_array</span></code> has no file to play, so it is written as its poster. With <code class="docutils literal notranslate"><span class="pre">autoplay=False</span></code> the
 poster stays until <code class="docutils literal notranslate"><span class="pre">video.time</span></code> changes, so a scene’s <code class="docutils literal notranslate"><span class="pre">step</span></code> can drive the footage by hand:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mf">3.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>

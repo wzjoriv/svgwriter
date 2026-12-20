@@ -486,7 +486,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.FeDistantLight(0, 0).directional</span>
+<span class="sd">    &gt;&gt;&gt; svg.elements.FeDistantLight(0, 0).directional</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -498,7 +498,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FePointLight().directional</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FePointLight().directional</span>
 <span class="sd">        False</span>
 <span class="sd">        """</span>
 
@@ -521,7 +521,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FePointLight(0, 0, 10).light_vector(0, 0, 0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FePointLight(0, 0, 10).light_vector(0, 0, 0)</span>
 <span class="sd">        (0.0, 0.0, 1.0)</span>
 <span class="sd">        """</span></div>
 </div>
@@ -545,7 +545,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeDistantLight(45, 60))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeDistantLight(45, 60))</span>
 <span class="sd">    '&lt;feDistantLight azimuth="45" elevation="60"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -559,7 +559,7 @@
         <span class="n">xml_lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">xml_space</span><span class="p">:</span> <span class="n">XmlSpace</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"preserve"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">attrs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a ``&lt;feDistantLight&gt;`` element.</span>
@@ -568,14 +568,14 @@
 <span class="sd">        ----------</span>
 <span class="sd">        azimuth, elevation</span>
 <span class="sd">            See the class docstring.</span>
-<span class="sd">        xml_base, xml_lang, xml_space, id, attrs</span>
+<span class="sd">        xml_base, xml_lang, xml_space, id, attributes</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Any other SVG attribute in Python spelling, including namespaced and open ones</span>
 <span class="sd">            (``inkscape_label``, ``data_*``).</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward_common</span><span class="p">(</span>
-            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
+            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
         <span class="p">)</span>
         <span class="c1"># endregion</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -593,7 +593,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FeDistantLight(45, 60).directional</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FeDistantLight(45, 60).directional</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">True</span>
@@ -616,7 +616,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FeDistantLight(0, 0).light_vector(5, 5, 0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FeDistantLight(0, 0).light_vector(5, 5, 0)</span>
 <span class="sd">        (1.0, 0.0, 0.0)</span>
 <span class="sd">        """</span>
         <span class="n">azimuth</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">_num</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">))</span>
@@ -645,7 +645,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FePointLight(1, 2, 3))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FePointLight(1, 2, 3))</span>
 <span class="sd">    '&lt;fePointLight x="1" y="2" z="3"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -662,7 +662,7 @@
         <span class="n">xml_lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">xml_space</span><span class="p">:</span> <span class="n">XmlSpace</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"preserve"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">attrs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a ``&lt;fePointLight&gt;`` element.</span>
@@ -671,14 +671,14 @@
 <span class="sd">        ----------</span>
 <span class="sd">        x, y, z</span>
 <span class="sd">            See the class docstring.</span>
-<span class="sd">        xml_base, xml_lang, xml_space, id, attrs</span>
+<span class="sd">        xml_base, xml_lang, xml_space, id, attributes</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Any other SVG attribute in Python spelling, including namespaced and open ones</span>
 <span class="sd">            (``inkscape_label``, ``data_*``).</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward_common</span><span class="p">(</span>
-            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
+            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
         <span class="p">)</span>
         <span class="c1"># endregion</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -691,7 +691,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; light = svg.FePointLight(1, 2, 3)</span>
+<span class="sd">        &gt;&gt;&gt; light = svg.elements.FePointLight(1, 2, 3)</span>
 <span class="sd">        &gt;&gt;&gt; light.z = 4</span>
 <span class="sd">        &gt;&gt;&gt; light.z, str(light)</span>
 <span class="sd">        (4, '&lt;fePointLight x="1" y="2" z="4"/&gt;')</span>
@@ -714,7 +714,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FePointLight(1, 2, 3).directional</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FePointLight(1, 2, 3).directional</span>
 <span class="sd">        False</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">False</span>
@@ -737,7 +737,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FePointLight(0, 10, 0).light_vector(0, 0, 0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FePointLight(0, 10, 0).light_vector(0, 0, 0)</span>
 <span class="sd">        (0.0, 1.0, 0.0)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">_num</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span><span class="p">,</span> <span class="n">_num</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span><span class="p">,</span> <span class="n">_num</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span></div>
@@ -766,7 +766,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeSpotLight(1, 2, 3, points_at_x=4))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeSpotLight(1, 2, 3, points_at_x=4))</span>
 <span class="sd">    '&lt;feSpotLight x="1" y="2" z="3" pointsAtX="4" pointsAtY="0" pointsAtZ="0"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -786,7 +786,7 @@
         <span class="n">xml_lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">xml_space</span><span class="p">:</span> <span class="n">XmlSpace</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"preserve"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">attrs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">attributes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a ``&lt;feSpotLight&gt;`` element.</span>
@@ -795,14 +795,14 @@
 <span class="sd">        ----------</span>
 <span class="sd">        x, y, z, points_at_x, points_at_y, points_at_z, specular_exponent, limiting_cone_angle</span>
 <span class="sd">            See the class docstring.</span>
-<span class="sd">        xml_base, xml_lang, xml_space, id, attrs</span>
+<span class="sd">        xml_base, xml_lang, xml_space, id, attributes</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Any other SVG attribute in Python spelling, including namespaced and open ones</span>
 <span class="sd">            (``inkscape_label``, ``data_*``).</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward_common</span><span class="p">(</span>
-            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
+            <span class="n">kwargs</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">xml_base</span><span class="p">,</span> <span class="n">xml_lang</span><span class="p">,</span> <span class="n">xml_space</span>
         <span class="p">)</span>
         <span class="c1"># endregion</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>

@@ -467,7 +467,7 @@ in the file, ready to copy; <code class="docutils literal notranslate"><span cla
 <span class="n">sky</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-14.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-14.svg" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/03-14.svg"><img alt="Figure 1 of Reuse" class="align-center" src="../../../_images/03-14.svg" style="width: 400px;" />
 </a>
 <p>A copy is an element like any other: it moves, scales, turns and takes its own style, while the sparkle it
 shows stays as it was.</p>
@@ -476,7 +476,7 @@ shows stays as it was.</p>
 <span class="n">sky</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-16.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-16.svg" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/05-16.svg"><img alt="Figure 2 of Reuse" class="align-center" src="../../../_images/05-16.svg" style="width: 400px;" />
 </a>
 <p>The file holds the sparkle’s outline once and each copy is one short line, so the file stays small. And
 since every copy shows the same shape, one edit changes them all: turn the sparkle and every copy turns.</p>
@@ -484,7 +484,7 @@ since every copy shows the same shape, one edit changes them all: turn the spark
 <span class="n">sky</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-15.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-15.svg" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/07-15.svg"><img alt="Figure 3 of Reuse" class="align-center" src="../../../_images/07-15.svg" style="width: 400px;" />
 </a>
 <p>For thousands of copies, <code class="docutils literal notranslate"><span class="pre">svg.batch.instances</span></code> places them all in one call from arrays of positions,
 sizes, turns and colors (lesson 9.5 covers batches in full). Fifteen hundred sparkles, from a seeded random
@@ -500,7 +500,7 @@ generator so the picture comes out the same every run. Pictures this busy are sh
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">rasterize</span><span class="p">())</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-1.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-1.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/09-1.png"><img alt="Figure 4 of Reuse" class="align-center" src="../../../_images/09-1.png" style="width: 404px;" />
 </a>
 <section id="choosing-a-way-to-copy">
 <h2>Choosing a way to copy<a class="headerlink" href="#choosing-a-way-to-copy" title="Link to this heading">¶</a></h2>
@@ -573,9 +573,9 @@ is thick in places and thin in others. One filter serves every cloud.</p>
                                        <span class="p">(</span><span class="mi">290</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"#0d9488"</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">),</span> <span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"#6366f1"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">)):</span>
     <span class="n">glow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="n">strength</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
     <span class="n">deep</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ry</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">glow</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">haze</span><span class="p">)</span>
-<span class="n">noise</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.011</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
-<span class="n">patches</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.75</span><span class="p">])</span>
-<span class="n">clouds</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">patches</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span>
+<span class="n">noise</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.011</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
+<span class="n">patches</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.75</span><span class="p">])</span>
+<span class="n">clouds</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">patches</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span>
                                                     <span class="n">in2</span><span class="o">=</span><span class="n">patches</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ry</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">450</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="s2">"#f472b6"</span><span class="p">),</span> <span class="p">(</span><span class="mi">540</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"#fb923c"</span><span class="p">),</span>
                             <span class="p">(</span><span class="mi">270</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="s2">"#2dd4bf"</span><span class="p">)):</span>
@@ -584,7 +584,7 @@ is thick in places and thin in others. One filter serves every cloud.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">deep</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/12-1.png"><img alt="Output of cell 12" class="align-center" src="../../../_images/12-1.png" style="width: 324px;" />
+<a class="reference internal image-reference" href="../../../_images/12-1.png"><img alt="Figure 5 of Reuse" class="align-center" src="../../../_images/12-1.png" style="width: 324px;" />
 </a>
 <p>Thousands of faint stars, each a copy of one small dot. Most are tiny, a few larger; their colors follow
 star temperatures, from hot blue-white to cool orange.</p>
@@ -598,7 +598,7 @@ star temperatures, from hot blue-white to cool orange.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">deep</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/14-1.png"><img alt="Output of cell 14" class="align-center" src="../../../_images/14-1.png" style="width: 324px;" />
+<a class="reference internal image-reference" href="../../../_images/14-1.png"><img alt="Figure 6 of Reuse" class="align-center" src="../../../_images/14-1.png" style="width: 324px;" />
 </a>
 <p>Bright stars in a big telescope show sharp spikes, made by its mirror and struts: six long ones and two short
 ones. One bright star, drawn once: a halo that takes its color from the copy, a white core and the spikes,
@@ -617,7 +617,7 @@ each a thin diamond that fades out along its length.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">deep</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/16-1.png"><img alt="Output of cell 16" class="align-center" src="../../../_images/16-1.png" style="width: 324px;" />
+<a class="reference internal image-reference" href="../../../_images/16-1.png"><img alt="Figure 7 of Reuse" class="align-center" src="../../../_images/16-1.png" style="width: 324px;" />
 </a>
 <p>Far behind the stars sit galaxies: a spiral with two arms round a warm core, and a plain glowing oval. Each
 is drawn once and reused at many sizes and angles, squashed to show it tilted away from us.</p>
@@ -635,7 +635,7 @@ is drawn once and reused at many sizes and angles, squashed to show it tilted aw
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">deep</span><span class="o">.</span><span class="n">rasterize</span><span class="p">())</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/18-1.png"><img alt="Output of cell 18" class="align-center" src="../../../_images/18-1.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/18-1.png"><img alt="Figure 8 of Reuse" class="align-center" src="../../../_images/18-1.png" style="width: 480px;" />
 </a>
 <p>Save it. Next: <a class="reference internal" href="../03_measuring/index.html"><span class="std std-doc">2.3 Measuring</span></a> measures paths and finds points on them.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sky</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_sparkles.svg"</span><span class="p">)</span>

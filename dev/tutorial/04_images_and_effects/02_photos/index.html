@@ -465,7 +465,7 @@ with an 800-unit document. An image shows itself, like any element.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(471, 800) (533, 800)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-13.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/03-13.png"><img alt="Figure 1 of Photos" class="align-center" src="../../../_images/03-13.png" style="width: 480px;" />
 </a>
 <section id="a-word-filled-with-a-photo">
 <h2>A word filled with a photo<a class="headerlink" href="#a-word-filled-with-a-photo" title="Link to this heading">¶</a></h2>
@@ -481,14 +481,14 @@ text, centered on the photo, so the city shows only through the letters.</p>
 <span class="n">filled</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-13.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/05-13.png"><img alt="Figure 2 of Photos" class="align-center" src="../../../_images/05-13.png" style="width: 480px;" />
 </a>
 </section>
 <section id="a-knockout-poster">
 <h2>A knockout poster<a class="headerlink" href="#a-knockout-poster" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">-</span></code> cuts the text out of the mountain, and <code class="docutils literal notranslate"><span class="pre">|</span></code> lays what is left over the city, so the city shows through
 the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">mountain</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[:</span><span class="n">ROWS</span><span class="p">])</span><span class="o">.</span><span class="n">pixels</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">mountain</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="n">ROWS</span><span class="p">])</span><span class="o">.</span><span class="n">pixels</span>
 <span class="n">title</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"FUJI"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">210</span><span class="p">,</span> <span class="o">**</span><span class="n">BOLD</span><span class="p">)</span>
 <span class="n">title</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">city</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>
 <span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">)</span>
@@ -496,7 +496,7 @@ the holes. The mountain photo is a little taller, so only its top rows, as many 
 <span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-12.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-12.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/07-12.png"><img alt="Figure 3 of Photos" class="align-center" src="../../../_images/07-12.png" style="width: 480px;" />
 </a>
 </section>
 <section id="duotone">
@@ -512,7 +512,7 @@ name or hex, and lies under every pixel.</p>
 <span class="n">print_</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-13.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-13.png"><img alt="Figure 4 of Photos" class="align-center" src="../../../_images/09-13.png" style="width: 480px;" />
 </a>
 </section>
 <section id="halftone">
@@ -538,7 +538,7 @@ single batch.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>6700 circles
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-110.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-110.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-110.svg"><img alt="Figure 5 of Photos" class="align-center" src="../../../_images/11-110.svg" style="width: 480px;" />
 </a>
 <p>Save them. Next: <a class="reference internal" href="../03_photo_colours/index.html"><span class="std std-doc">4.3 Photo colors</span></a> changes a photo’s colors in OKLCH.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">filled</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_filled.svg"</span><span class="p">)</span>

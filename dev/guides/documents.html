@@ -525,10 +525,10 @@ place in the other parent.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">group.sort(key=...,</span> <span class="pre">reverse=False)</span></code> (or <code class="docutils literal notranslate"><span class="pre">doc.sort(...)</span></code>) reorders every child, back to front. The key is a
 function or an attribute name, and the sort is stable.</p></li>
 </ul>
-<p>Each element also has a <code class="docutils literal notranslate"><span class="pre">z</span></code>: a depth that stays on the Python object and is never written to the SVG.
-It is 0 unless set, so <code class="docutils literal notranslate"><span class="pre">group.sort(key=&quot;z&quot;)</span></code> brings the higher values to the front and leaves the rest in
+<p>Each element also has a <code class="docutils literal notranslate"><span class="pre">z_index</span></code>: a depth that stays on the Python object and is never written to the SVG.
+It is 0 unless set, so <code class="docutils literal notranslate"><span class="pre">group.sort(key=&quot;z_index&quot;)</span></code> brings the higher values to the front and leaves the rest in
 their order. A batch takes one depth per item as a vectorized column, <code class="docutils literal notranslate"><span class="pre">batch.item_z</span></code>. Sorting a compact
-batch with <code class="docutils literal notranslate"><span class="pre">sort(key=&quot;z&quot;)</span></code> reorders its columns without expanding it.</p>
+batch with <code class="docutils literal notranslate"><span class="pre">sort(key=&quot;z_index&quot;)</span></code> reorders its columns without expanding it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
@@ -541,8 +541,8 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 <img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
 </figure>
 <p>Each new circle covers the one before it, and all three cover the label. Reorder them:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mi">1</span>                            <span class="c1"># the gold circle (doc[0] is the label): in front of the others</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z"</span><span class="p">)</span>                       <span class="c1"># gold moves to the front; the rest keep their order</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">z_index</span> <span class="o">=</span> <span class="mi">1</span>                         <span class="c1"># the gold circle (doc[0] is the label): in front of the others</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z_index"</span><span class="p">)</span>                       <span class="c1"># gold moves to the front; the rest keep their order</span>
 <span class="n">label</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>                        <span class="c1"># the text was drawn first; now it is on top of everything</span>
 </pre></div>
 </div>
@@ -735,7 +735,7 @@ in figure fractions, with no axes (<code class="docutils literal notranslate"><s
 picture of how they look (<code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> keeps them as plain shapes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the picture’s
 resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything matplotlib cannot show is
 named in one <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
-<p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
+<p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.formats.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
 <a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>); one that overrides <code class="docutils literal notranslate"><span class="pre">draws_on(target)</span></code> and <code class="docutils literal notranslate"><span class="pre">draw_on(document,</span> <span class="pre">target,</span> <span class="pre">**options)</span></code>
 adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to_object(&quot;pil&quot;)</span></code> makes a picture
 of just that element.</p>
@@ -937,7 +937,7 @@ Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps th
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
 <p>Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
-custom attributes go through <code class="docutils literal notranslate"><span class="pre">attrs={...}</span></code>, <code class="docutils literal notranslate"><span class="pre">data_*</span></code> keywords or <code class="docutils literal notranslate"><span class="pre">el.set(name,</span> <span class="pre">value)</span></code>.</p>
+custom attributes go through <code class="docutils literal notranslate"><span class="pre">attributes={...}</span></code>, <code class="docutils literal notranslate"><span class="pre">data_*</span></code> keywords or <code class="docutils literal notranslate"><span class="pre">el.set(name,</span> <span class="pre">value)</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">data_kind</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
 <span class="n">r</span><span class="o">.</span><span class="n">stroke_linejoin</span> <span class="o">=</span> <span class="s2">"round"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stroke_linejoin</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">computed</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"black"</span><span class="p">))</span>

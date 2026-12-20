@@ -463,7 +463,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.StandardInput.SOURCE_ALPHA.value</span>
+<span class="sd">    &gt;&gt;&gt; svg.types.StandardInput.SOURCE_ALPHA.value</span>
 <span class="sd">    'SourceAlpha'</span>
 <span class="sd">    """</span>
 
@@ -496,7 +496,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.elements.filters.base import _resolve_input</span>
-<span class="sd">    &gt;&gt;&gt; _resolve_input(svg.FeOffset(id="shift"))</span>
+<span class="sd">    &gt;&gt;&gt; _resolve_input(svg.elements.FeOffset(id="shift"))</span>
 <span class="sd">    'shift-out'</span>
 <span class="sd">    &gt;&gt;&gt; _resolve_input("SourceAlpha")</span>
 <span class="sd">    'SourceAlpha'</span>
@@ -529,7 +529,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeOffset(result="shifted"))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeOffset(result="shifted"))</span>
 <span class="sd">    '&lt;feOffset result="shifted" dx="0" dy="0"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -544,7 +544,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.FeOffset(id="shift").result</span>
+<span class="sd">        &gt;&gt;&gt; svg.elements.FeOffset(id="shift").result</span>
 <span class="sd">        'shift-out'</span>
 <span class="sd">        """</span>
         <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"result"</span><span class="p">)</span>
@@ -570,8 +570,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; blur = svg.FeGaussianBlur(2, in_="SourceAlpha")</span>
-<span class="sd">        &gt;&gt;&gt; shifted = svg.FeOffset(2, 2, in_=blur)</span>
+<span class="sd">        &gt;&gt;&gt; blur = svg.elements.FeGaussianBlur(2, in_="SourceAlpha")</span>
+<span class="sd">        &gt;&gt;&gt; shifted = svg.elements.FeOffset(2, 2, in_=blur)</span>
 <span class="sd">        &gt;&gt;&gt; shifted.sources() == [blur]</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
@@ -639,7 +639,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeOffset(in_="SourceAlpha"))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeOffset(in_="SourceAlpha"))</span>
 <span class="sd">    '&lt;feOffset in="SourceAlpha" dx="0" dy="0"/&gt;'</span>
 <span class="sd">    """</span>
 
@@ -666,7 +666,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.FeBlend(in_="SourceGraphic", in2="shade"))</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.elements.FeBlend(in_="SourceGraphic", in2="shade"))</span>
 <span class="sd">    '&lt;feBlend in="SourceGraphic" in2="shade"/&gt;'</span>
 <span class="sd">    """</span>
 

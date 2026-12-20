@@ -442,7 +442,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIZES</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BUILTIN_SIZES</span><span class="p">,</span> <span class="n">IDENTIFIER_SEPARATORS</span><span class="p">,</span> <span class="n">LANDSCAPE_SUFFIX</span><span class="p">,</span> <span class="n">PORTRAIT_SUFFIX</span>
 
@@ -558,7 +558,7 @@
 
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">_Sizes</span><span class="p">(</span><span class="n">Catalogue</span><span class="p">[</span><span class="n">PageSize</span><span class="p">]):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Sizes</span><span class="p">(</span><span class="n">Catalog</span><span class="p">[</span><span class="n">PageSize</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.&lt;your own&gt;``.</span>
 
 <span class="sd">    A catalog of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every</span>

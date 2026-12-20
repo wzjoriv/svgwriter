@@ -222,7 +222,7 @@ values that still fit the edited controls. See {doc}`projects`.
 `svg.sweep(fn, param=(start, end), duration=2)` calls the function with parameters that change over time. A
 pair of numbers, lengths or colors runs smoothly from one to the other, a list steps through its items,
 and a control runs through its range or options; anything else is passed unchanged. The result is a
-`svg.Scene`, so it saves like one:
+`svg.video.Scene`, so it saves like one:
 
 ```python
 import svgwriter as svg

@@ -5,6 +5,7 @@ Design projects: the manifest, building, previews and presets. See the {doc}`../
 ```{eval-rst}
 .. autoclass:: svgwriter.Project
    :members:
+   :exclude-members: Preset, presets
 .. autoclass:: svgwriter.tools.project.ProjectConfig
 .. autoclass:: svgwriter.tools.project.Preview
    :members: paths

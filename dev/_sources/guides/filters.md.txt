@@ -13,9 +13,9 @@ spelling or the SVG one, and the file gets the SVG keyword: `in_="source_alpha"`
 ```python
 import svgwriter as svg
 
-blur = svg.FeGaussianBlur(3, in_="SourceAlpha")
-shadow = svg.FeOffset(2, 2, in_=blur)
-drop = svg.Filter(svg.FeMerge(shadow, "SourceGraphic"))   # blur and offset come along
+blur = svg.elements.FeGaussianBlur(3, in_="SourceAlpha")
+shadow = svg.elements.FeOffset(2, 2, in_=blur)
+drop = svg.Filter(svg.elements.FeMerge(shadow, "SourceGraphic"))   # blur and offset come along
 print([p.tag for p in drop.primitives])
 
 doc = svg.Document(80, 60)
@@ -26,8 +26,8 @@ doc.rect(10, 10, 50, 30, fill="gold", filter=drop)       # the filter lands in <
 last step. `a >> b` wires `b` to read `a` and returns `b`, which reads left to right:
 
 ```python
-step = svg.FeGaussianBlur(2, in_="SourceAlpha") >> svg.FeOffset(3, 3)
-glow = svg.Filter(svg.FeMerge(step, "SourceGraphic"))
+step = svg.elements.FeGaussianBlur(2, in_="SourceAlpha") >> svg.elements.FeOffset(3, 3)
+glow = svg.Filter(svg.elements.FeMerge(step, "SourceGraphic"))
 
 lit = svg.Document(80, 60)
 lit.rect(0, 0, 80, 60, fill="#334155")
@@ -38,7 +38,7 @@ SVG 1.1 gives an element a single `filter`, so effects stack by chaining whole f
 one filter that applies `f1`, then `f2` to its result.
 
 ```python
-soft = svg.Filter(svg.FeGaussianBlur(1))
+soft = svg.Filter(svg.elements.FeGaussianBlur(1))
 stacked = soft >> drop
 print(len(stacked.primitives))
 
@@ -68,7 +68,7 @@ to the right goes under the crisp element with `ghost + element` and over it wit
 
 ```python
 element = svg.Filter()                       # an empty filter stands for the element itself
-ghost = svg.Filter(svg.FeGaussianBlur(3), svg.FeOffset(14, 0), x="-20%", y="-20%", width="200%", height="140%")
+ghost = svg.Filter(svg.elements.FeGaussianBlur(3), svg.elements.FeOffset(14, 0), x="-20%", y="-20%", width="200%", height="140%")
 layered = svg.Document(240, 60)
 layered.rect(0, 0, 240, 60, fill="#1e293b")
 layered.circle(30, 30, 16, fill="gold", filter=ghost + element)

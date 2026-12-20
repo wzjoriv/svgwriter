@@ -498,7 +498,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.cascade import matches</span>
 <span class="sd">    &gt;&gt;&gt; g = svg.Group(class_="icon")</span>
-<span class="sd">    &gt;&gt;&gt; rect = g.append(svg.Rect(width=1, height=1))</span>
+<span class="sd">    &gt;&gt;&gt; rect = g.add(svg.Rect(width=1, height=1))</span>
 <span class="sd">    &gt;&gt;&gt; matches(rect, "g.icon &gt; rect")</span>
 <span class="sd">    True</span>
 <span class="sd">    &gt;&gt;&gt; matches(rect, ".other rect")</span>
@@ -677,7 +677,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.cascade import computed</span>
 <span class="sd">    &gt;&gt;&gt; g = svg.Group(fill="green", opacity=0.5)</span>
-<span class="sd">    &gt;&gt;&gt; rect = g.append(svg.Rect(width=1, height=1))</span>
+<span class="sd">    &gt;&gt;&gt; rect = g.add(svg.Rect(width=1, height=1))</span>
 <span class="sd">    &gt;&gt;&gt; computed(rect, "fill")</span>
 <span class="sd">    'green'</span>
 <span class="sd">    &gt;&gt;&gt; computed(rect, "opacity", "1")</span>
