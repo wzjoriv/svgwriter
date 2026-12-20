@@ -7,8 +7,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._drawable import Drawable
 from ...._internal._numbers import format_number
+from ...._internal._pictured import Pictured
 from .._constants import SEAM_WIDTH
 
 if TYPE_CHECKING:
@@ -20,7 +20,7 @@ __all__ = ["Face", "face_path"]
 
 
 @dataclass(frozen=True, slots=True)
-class Face(Drawable):
+class Face(Pictured):
     """One visible face ready to paint: its pieces in viewport coordinates, a ``#rrggbb`` fill and an opacity.
 
     A face cut by other faces' planes keeps its pieces that paint together in one path, so the cuts

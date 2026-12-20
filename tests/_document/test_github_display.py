@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter._internal._drawable import shows_on_github
+from svgwriter._internal._pictured import shows_on_github
 from svgwriter._internal._presets import BROWSING
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"

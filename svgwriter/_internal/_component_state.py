@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
-from ._drawable import Drawable
+from ._pictured import Pictured
 from ._typing import P
 
 if TYPE_CHECKING:
@@ -57,7 +57,7 @@ def _load_builtins() -> None:
         importlib.import_module(module)
 
 
-class FunctionComponent(Generic[P, R], Drawable):
+class FunctionComponent(Generic[P, R], Pictured):
     """A function registered as a component: calling it returns its element and records the call.
 
     Made by :func:`component` on a function. Saving the element writes the call's arguments; opening the

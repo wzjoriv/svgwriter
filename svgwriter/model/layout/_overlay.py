@@ -17,6 +17,7 @@ from ._spacer import Spacer
 from ._stack import check_choice
 
 if TYPE_CHECKING:
+    from ...document import Document
     from ...types import Child
 
 __all__ = ["Overlay"]
@@ -70,7 +71,7 @@ class Overlay(Layout):
 
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {"align": ("align_items", BOX_ALIGN)}
 
-    def __init__(self, *children: Child, align: str = BOX_ALIGN, **kwargs: Any) -> None:
+    def __init__(self, *children: Child | Document, align: str = BOX_ALIGN, **kwargs: Any) -> None:
         self.align_items = align
         super().__init__(*children, **kwargs)
 

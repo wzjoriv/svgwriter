@@ -31,7 +31,7 @@ def test_morph_between_themed_shapes_keeps_the_role():
 
 def test_per_frame_and_smil_play_together():
     @svg.registry.animation(per_frame=True)
-    def integration_drift(element: svg.Element, seconds: float, *, speed: float = SPEED) -> None:
+    def integration_drift(element: svg.types.Drawable, seconds: float, *, speed: float = SPEED) -> None:
         element.matrix = element.home.matrix
         element.translate(speed * seconds, 0)
 

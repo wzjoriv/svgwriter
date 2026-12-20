@@ -8,6 +8,13 @@ saved file opens as the class again.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...model.elements import Element
+
 from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._component import describe_component as _describe_component
 from ..._internal._presets import SHAPES as _SHAPES
@@ -59,6 +66,7 @@ for _cls, _preview in (
     _describe_component(_cls, category="shapes", preview=_preview)
 _SHAPES.seal()
 _COMPONENTS.seal()
+get: Callable[[str], Callable[..., Element]]
 list, get, swatches = _browsing(_SHAPES, __name__)
 
 

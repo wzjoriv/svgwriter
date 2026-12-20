@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Final
 
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
 from ._constants import PLATFORMS
 
@@ -20,7 +20,7 @@ __all__ = ["CLIPBOARD_FORMATS", "ClipboardFormat", "ClipboardFormats"]
 
 
 @dataclass(frozen=True)
-class ClipboardFormat(Drawable):
+class ClipboardFormat(Pictured):
     """One clipboard format: its MIME type, its name on each system, its writer and what it converts to.
 
     Registered in ``svg.registry.clipboard_format`` and listed (read only) in ``svg.clipboard.known``.

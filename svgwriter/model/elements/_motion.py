@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import MOTION_HELPERS
-from ..._internal._drawable import Drawable
 from ..._internal._numbers import unit_fraction
+from ..._internal._pictured import Pictured
 from ..._internal._presets import ANIMATIONS, is_per_frame, takes_progress
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
@@ -109,8 +109,8 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
         return motion_picture([self.element], f"{self.element.tag}.animate")
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def on(self, event: EventLike, source: Element | None = None) -> Triggered:
         """The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import warnings
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Concatenate, TypeVar
+from typing import TYPE_CHECKING, Any, Concatenate, TypeVar, overload
 
 from ..._internal._numbers import clamp01
 from ..._internal._presets import takes_progress
@@ -18,6 +18,7 @@ from ._constants import BAKE_TOLERANCE, LOOP_SLACK
 if TYPE_CHECKING:
     from ...document import Document
     from ...model.elements.core import Element
+    from ...types import EaseLike
 
 __all__ = ["SceneMotion"]
 
@@ -37,8 +38,19 @@ class SceneMotion:
 
         def step(self, seconds: float) -> None: ...
 
+    @overload
     def attach(self, element: E, animation: Callable[Concatenate[E, float, P], None], *args: P.args,
-               **kwargs: P.kwargs) -> E:
+               **kwargs: P.kwargs) -> E: ...
+    @overload
+    def attach(self, element: E, animation: Callable[Concatenate[E, float, ...], None], *args: Any, begin: float,
+               duration: float | None = None, ease: EaseLike | None = None, **kwargs: Any) -> E: ...
+    @overload
+    def attach(self, element: E, animation: Callable[Concatenate[E, float, ...], None], *args: Any,
+               begin: float = 0.0, duration: float | None, ease: EaseLike | None = None, **kwargs: Any) -> E: ...
+    @overload
+    def attach(self, element: E, animation: Callable[Concatenate[E, float, ...], None], *args: Any,
+               begin: float = 0.0, duration: float | None = None, ease: EaseLike | None, **kwargs: Any) -> E: ...
+    def attach(self, element: E, animation: Callable[..., None], *args: Any, **kwargs: Any) -> E:
         """Run the per-frame *animation* on *element* before every frame: ``animation(element, seconds, *args, **kwargs)``.
 
         Typed with the animation's own options, so editors complete and check them. Per-frame animations run
@@ -73,7 +85,7 @@ class SceneMotion:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> def slide(element: svg.Element, seconds: float, *, speed: float = 10) -> None:
+        >>> def slide(element: svg.types.Drawable, seconds: float, *, speed: float = 10) -> None:
         ...     element.matrix = element.home.matrix
         ...     element.translate(speed * seconds)
         >>> class Train(svg.video.Scene):
@@ -88,7 +100,7 @@ class SceneMotion:
 
         With ``progress``, the animation is written once for any duration:
 
-        >>> def grow(element: svg.Element, progress: float, *, width: float = 40) -> None:
+        >>> def grow(element: svg.types.Drawable, progress: float, *, width: float = 40) -> None:
         ...     element.width = 10 + width * progress
         >>> class Bar(svg.video.Scene):
         ...     width, height, duration = 60, 20, 2.0

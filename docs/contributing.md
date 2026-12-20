@@ -26,6 +26,7 @@ $ python scripts/dev.py --help
 | `dev.py svgwriter typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
 | `dev.py svgwriter typing tests` | Pyright on the test files: no errors beyond `scripts/svgwriter_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
 | `dev.py stub generate` | Writes the `.pyi` stubs (git-ignored; the release workflow builds the shipped ones). `stub check` fails on stale stubs; `stub docstrings` syncs docstrings into hand-written stubs. |
+| `dev.py stub check` | Regenerates the stubs in memory and fails on any `.pyi` that differs (stale) or has no `.py` left (orphan). Run it when an editor shows types that do not match the code: old `.pyi` files beside the sources win over them, and `stub generate` rewrites the stale ones and deletes the orphans. |
 
 #### Test tiers
 

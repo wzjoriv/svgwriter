@@ -38,6 +38,7 @@ from .model.color import ColorSpaceDefinition
 from .model.color.color import Color as _Color
 from .model.color.paint import Paint as _Paint
 from .model.elements import StyleKeywords
+from .model.elements import Transformable as _Transformable
 from .model.elements.core import Element as _Element
 from .model.elements.filters import BlendMode as _BlendMode
 from .model.elements.filters import CompositeOperator as _CompositeOperator
@@ -88,6 +89,7 @@ __all__ = [
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
+    "Drawable",
     "EaseLike",
     "EaseName",
     "EffectFunction",
@@ -131,6 +133,8 @@ __all__ = [
     "PointsLike",
     "RadiusLike",
     "Renderer",
+    "RendererName",
+    "FormatName",
     "RepeatCount",
     "RoleSource",
     "SortKey",
@@ -148,6 +152,24 @@ __all__ = [
     "Update",
     "ViewBoxLike",
     "Visibility3D",
+    "TextAnchor",
+    "DominantBaseline",
+    "AlignmentBaseline",
+    "Display",
+    "Visibility",
+    "Overflow",
+    "PointerEvents",
+    "Direction",
+    "UnicodeBidi",
+    "WritingMode",
+    "FontVariant",
+    "FontStretch",
+    "ColorInterpolation",
+    "RenderingHint",
+    "ImageRendering",
+    "ShapeRendering",
+    "TextRendering",
+    "Cursor",
 ]
 
 PointLike: TypeAlias = tuple[float, float] | _Point
@@ -242,9 +264,9 @@ ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
+"""A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontStyle: TypeAlias = Literal["normal", "italic", "oblique"]
 """A font style: ``"italic"`` and ``"oblique"`` pick the slanted face."""
-"""A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontKerning: TypeAlias = Literal["auto", "normal", "none"]
 """``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""
 LigatureKeyword: TypeAlias = Literal[
@@ -257,6 +279,57 @@ PaintOrder: TypeAlias = Literal[
     "stroke markers fill", "markers fill stroke", "markers stroke fill"]
 """``paint-order``: which of fill, stroke and markers paints first (``"stroke"`` puts the outline under the fill,
 for outlined text); the parts left out follow in their usual order."""
+TextAnchor: TypeAlias = Literal["start", "middle", "end", "inherit"]
+"""``text-anchor``: which end of the text, or its middle, sits on ``x``."""
+DominantBaseline: TypeAlias = Literal[
+    "auto", "use-script", "no-change", "reset-size", "ideographic", "alphabetic", "hanging", "mathematical",
+    "central", "middle", "text-after-edge", "text-before-edge", "text-top", "text-bottom", "inherit"]
+"""``dominant-baseline``: the baseline text sits on (``"central"`` and ``"middle"`` center it on ``y``)."""
+AlignmentBaseline: TypeAlias = Literal[
+    "auto", "baseline", "before-edge", "text-before-edge", "middle", "central", "after-edge", "text-after-edge",
+    "ideographic", "alphabetic", "hanging", "mathematical", "top", "center", "bottom", "text-top", "text-bottom",
+    "inherit"]
+"""``alignment-baseline``: the baseline of a span aligned to its parent's."""
+Display: TypeAlias = Literal["inline", "block", "none", "inherit"] | str
+"""``display``: ``"none"`` leaves an element out of rendering; any CSS display value is written as given."""
+Visibility: TypeAlias = Literal["visible", "hidden", "collapse", "inherit"]
+"""``visibility``: a hidden element keeps its place and can still be shown by a child."""
+Overflow: TypeAlias = Literal["visible", "hidden", "scroll", "auto", "clip", "inherit"]
+"""``overflow``: whether a viewport, pattern or marker clips what is drawn outside it."""
+PointerEvents: TypeAlias = Literal[
+    "visiblePainted", "visibleFill", "visibleStroke", "visible", "painted", "fill", "stroke", "all", "none",
+    "bounding-box", "inherit"]
+"""``pointer-events``: which parts of an element take clicks and hovers."""
+Direction: TypeAlias = Literal["ltr", "rtl", "inherit"]
+"""``direction``: the inline direction of text."""
+UnicodeBidi: TypeAlias = Literal[
+    "normal", "embed", "isolate", "bidi-override", "isolate-override", "plaintext", "inherit"]
+"""``unicode-bidi``: how text of mixed direction is ordered."""
+WritingMode: TypeAlias = Literal[
+    "horizontal-tb", "vertical-rl", "vertical-lr", "lr-tb", "rl-tb", "tb-rl", "lr", "rl", "tb", "inherit"]
+"""``writing-mode``: horizontal lines, or vertical columns (``"vertical-rl"``, SVG 1.1 ``"tb"``)."""
+FontVariant: TypeAlias = Literal["normal", "small-caps", "inherit"] | str
+"""``font-variant``: ``"small-caps"``, or any CSS ``font-variant`` value as given."""
+FontStretch: TypeAlias = Literal[
+    "normal", "wider", "narrower", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed",
+    "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", "inherit"] | str
+"""``font-stretch``: a width keyword, or a percentage such as ``"75%"``."""
+ColorInterpolation: TypeAlias = Literal["auto", "sRGB", "linearRGB", "inherit"]
+"""``color-interpolation`` and ``color-interpolation-filters``: the space gradients, blends and filters work in."""
+RenderingHint: TypeAlias = Literal["auto", "optimizeSpeed", "optimizeQuality", "inherit"]
+"""``color-rendering``: speed or quality."""
+ImageRendering: TypeAlias = Literal["auto", "optimizeSpeed", "optimizeQuality", "pixelated", "crisp-edges",
+                                    "smooth", "high-quality", "inherit"]
+"""``image-rendering``: smooth scaling, or hard pixels (``"pixelated"``)."""
+ShapeRendering: TypeAlias = Literal["auto", "optimizeSpeed", "crispEdges", "geometricPrecision", "inherit"]
+"""``shape-rendering``: antialiased edges, or crisp ones (``"crispEdges"``)."""
+TextRendering: TypeAlias = Literal["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision", "inherit"]
+"""``text-rendering``: what the renderer favors when drawing text."""
+Cursor: TypeAlias = Literal[
+    "auto", "crosshair", "default", "pointer", "move", "e-resize", "ne-resize", "nw-resize", "n-resize",
+    "se-resize", "sw-resize", "s-resize", "w-resize", "text", "wait", "help", "grab", "grabbing", "not-allowed",
+    "inherit"] | str
+"""``cursor``: a cursor keyword, or a CSS cursor value such as ``"url(hand.svg), pointer"``."""
 FontVariantLigatures: TypeAlias = LigatureKeyword | Sequence[LigatureKeyword]
 """``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),
 ``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""
@@ -278,6 +351,11 @@ NumbersLike: TypeAlias = "float | npt.ArrayLike"
 
 Child: TypeAlias = _Element | str
 """A child of an element: another element or a text node."""
+Drawable: TypeAlias = _Transformable
+"""An element that moves and places: ``matrix``, ``translate``/``rotate``/``scale``, ``place``, ``align`` and the
+named points. Every drawn element is one (shapes, text, groups, images); annotate per-frame animations with it:
+``def drift(element: svg.types.Drawable, seconds: float) -> None``."""
+"""A child of an element: another element or a text node."""
 SortKey: TypeAlias = Callable[[_Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
@@ -295,6 +373,14 @@ FrameData: TypeAlias = "bytes | bytearray | memoryview | RGBAArray"
 """One rendered frame: PNG bytes or an ``(H, W, 4)`` RGBA array."""
 Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
 """A frame renderer: draws a document at a time in seconds."""
+RendererName: TypeAlias = Literal["raster"] | str
+"""A renderer by its name in ``svg.registry.renderer``: the built-in ``"raster"`` or one registered later."""
+FormatName: TypeAlias = Literal[
+    "bmp", "d2", "docx", "dot", "dxf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
+    "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",
+    "svgz", "text", "tiff", "tikz", "video", "webp", "wkt", "xlsx"] | str
+"""A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format
+registered later is named the same way."""
 Update: TypeAlias = "Callable[[Document, float], object]"
 """A per-frame callback: changes the document before the frame at a time in seconds is drawn."""
 AttributeType: TypeAlias = _AttributeType

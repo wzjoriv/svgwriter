@@ -154,3 +154,8 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
     vertices = np.array([[-half_x, 0, half_z], [half_x, 0, half_z], [half_x, 0, -half_z], [-half_x, 0, -half_z]])
     return Mesh(vertices, [[0, 1, 2, 3]], material=Lambert(double_sided=True) if material is None else material,
                 name=name)
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())
