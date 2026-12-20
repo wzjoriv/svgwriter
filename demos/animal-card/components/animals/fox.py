@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a fox's face: pointed ears, an orange head narrowing to the nose, white cheeks."""
     orange, dark = "#f97316", "#9a3412"
     doc.polygon([(20, 46), (28, 8), (54, 32)], fill=orange)
@@ -16,4 +16,4 @@ def draw(doc: svg.Document) -> None:
     doc.path("M16 44 Q36 74 60 80 Q84 74 104 44 L60 108 Z", fill=WHITE)
     for x in (44, 76):
         doc.circle(x, 58, 5, fill=INK)
-    doc.circle(60, 102, 6, fill=INK)
+    doc.circle(60, 98, 5, fill=INK)

@@ -7,7 +7,7 @@ import svgwriter as svg
 from ._colors import INK
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a hedgehog from the side: a spiky brown back, a pointed tan face and a dark nose."""
     spines, skin = "#78350f", "#e7c9a0"
     cx, cy = 54, 88

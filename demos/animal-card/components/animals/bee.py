@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a bee from the side: wings, a striped yellow body, a dark head with antennae and a stinger."""
     yellow = "#facc15"
     doc.ellipse(52, 38, 14, 22, fill=WHITE, stroke="#94a3b8", stroke_width=2, transform="rotate(-20 52 38)")

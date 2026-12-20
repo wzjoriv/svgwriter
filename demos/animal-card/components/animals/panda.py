@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a panda's face: black ears and eye patches on a white head, a small black nose."""
     for x in (26, 94):
         doc.circle(x, 30, 15, fill=INK)

@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw an owl: ear tufts, a round body with a pale belly, big eyes and a small beak."""
     brown, belly, beak = "#a16207", "#fde68a", "#f59e0b"
     doc.polygon([(26, 30), (30, 6), (48, 26)], fill=brown)

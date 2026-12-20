@@ -1,6 +1,6 @@
 """The animal drawings: one module per animal, each with ``draw(doc)`` that draws it in a 120 x 120 box.
 
-Adding an animal is one module here and one row in ``assets/data/animals.csv``; the module's name, capitalised,
+Adding an animal is one module here and one row in ``assets/data/animals.csv``; the module's name, capitalized,
 is the animal's name on the card.
 """
 
@@ -10,7 +10,7 @@ from collections.abc import Callable
 
 import svgwriter as svg
 
-Drawing = Callable[[svg.Document], None]
+Drawing = Callable[[svg.Group], None]
 
 
 def _drawings() -> dict[str, Drawing]:

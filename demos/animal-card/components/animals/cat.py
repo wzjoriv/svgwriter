@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a cat's face: a round grey head, pointed ears, green eyes with slit pupils and whiskers."""
     grey, pink, green = "#94a3b8", "#f9a8d4", "#84cc16"
     doc.polygon([(22, 50), (26, 8), (58, 32)], fill=grey)
