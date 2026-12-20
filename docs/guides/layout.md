@@ -109,6 +109,11 @@ A percentage (`width="50%"`, `max_width="25%"`) refers to the parent layout's in
 padding. Along a stack's direction the gaps come off first, so two `"50%"` children and a gap fill the row
 exactly. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
 
+Children that need more room than a fixed size (or a `max_width`/`max_height`) still draw, past the layout's
+edge, and the layout warns once with `svg.errors.LayoutOverflowWarning`, naming the size the children need and
+the size it has. Reaching into the padding is not overflow, and a layout with `clip=True` stays quiet. Shrink or
+wrap the children, lower the gap, or give the layout more room.
+
 ```python
 import svgwriter as svg
 

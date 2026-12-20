@@ -71,28 +71,9 @@ class SlotList(list[Element]):
 class LayoutChildren(LayoutBox):
     """The children of :class:`Layout`."""
 
-    def add(self, child: C) -> C:
-        """Add a child, which takes the last layout slot, and return it.
-
-        Parameters
-        ----------
-        child : Element or str
-            The child to append.
-
-        Returns
-        -------
-        Element or str
-            The appended child.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> row = svg.HStack(svg.rect(0, 0, 4, 4))
-        >>> late = row.add(svg.rect(0, 0, 4, 4))
-        >>> late.bbox.x
-        4.0
-        """
-        child = super().add(child)  # type: ignore[assignment, arg-type]
+    def _add(self, child: C) -> C:
+        """Add one child, which takes the last layout slot, and return it."""
+        child = super()._add(child)  # type: ignore[assignment, arg-type]
         if isinstance(child, Element) and not self._is_frame(child):
             slots = self._slot_list()
             if slots.holds(child):

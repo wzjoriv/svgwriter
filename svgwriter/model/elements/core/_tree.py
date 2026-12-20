@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from copy import deepcopy
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
@@ -327,8 +327,12 @@ class TreeEditing(_Host):
 
     __slots__ = ()
 
-    def add(self, child: C) -> C:
-        """Add a child element or text node at the end and return it.
+    @overload
+    def add(self, child: C, /) -> C: ...
+    @overload
+    def add(self, first: C, second: C, /, *more: C) -> list[C]: ...
+    def add(self, *children: Any) -> Any:
+        """Add child elements or text nodes at the end and return them.
 
         Anything :meth:`Document.add <svgwriter.Document.add>` accepts is converted the same way
         (documents, matplotlib figures, graphs, numpy arrays, PIL images, ``_repr_svg_`` objects; see
@@ -339,24 +343,26 @@ class TreeEditing(_Host):
 
         Parameters
         ----------
-        child : Element or str
-            The child to add.
+        *children : Element or str
+            The children to add, in order.
 
         Returns
         -------
-        Element or str
-            The added child (the converted element for a foreign object).
+        Element or str or list of Element or str
+            The added child for one child (the converted element for a foreign object), or a list
+            of the added children for several.
 
         Raises
         ------
         TypeError
-            If the content model forbids the child, or no converter reads it.
+            If no child is given, the content model forbids a child, or no converter reads it.
         OtherDocumentError
             If the child is already in another document; add a ``clone()`` instead.
 
         See Also
         --------
         insert : Add a child at a given position.
+        add_all : Add the children of an iterable.
 
         Examples
         --------
@@ -364,7 +370,17 @@ class TreeEditing(_Host):
         >>> g = svg.group()
         >>> g.add(svg.circle(0, 0, 1)).tag
         'circle'
+        >>> [child.tag for child in g.add(svg.rect(0, 0, 1, 1), svg.line(0, 0, 1, 1))]
+        ['rect', 'line']
         """
+        if len(children) == 1:
+            return self._add(children[0])
+        if not children:
+            raise TypeError("add() needs at least one child")
+        return [self._add(child) for child in children]
+
+    def _add(self, child: C) -> C:
+        """Add one child at the end and return it; subclasses extend this, not :meth:`add`."""
         from ._element import Element
 
         if not isinstance(child, (str, Element)):
@@ -432,7 +448,7 @@ class TreeEditing(_Host):
         >>> len(g.add_all([svg.circle(0, 0, 1), svg.circle(1, 1, 1)])), len(g)
         (2, 2)
         """
-        return [self.add(child) for child in children]
+        return [self._add(child) for child in children]
 
     def insert(self, index: int, child: C) -> C:
         """Insert a child at *index* and return it.

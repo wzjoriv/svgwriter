@@ -21,6 +21,7 @@ from ._constants import (
     LEGEND_GAP,
     LEGEND_LINE,
     LEGEND_SWATCH,
+    TICK_CLEARANCE,
     TICK_ROTATION,
     TICKS,
     TITLE_GAP,
@@ -28,7 +29,8 @@ from ._constants import (
 from ._scale import BandScale, Scale, ScaleName, make_scale
 from ._style import box, font_size, highlighted, role, series_role, text, text_width
 
-__all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "rotated_reach"]
+__all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "label_step",
+           "rotated_reach"]
 
 
 def axis_scale(scale: ScaleName, domain: Any, length: float, side: str, *, ticks: int = TICKS, nice: bool = True,
@@ -55,15 +57,37 @@ def rotated_reach(scale: Scale) -> float:
     return first - float(scale.map([0.0])[0]) + 2
 
 
-def _every(scale: Scale, side: str, rotated: bool) -> int:
-    """Label every n-th tick so labels side by side never overlap."""
+def label_step(every: int | None) -> int | None:
+    """*every* checked as a label step: None, or a whole number of 1 or more.
+
+    Examples
+    --------
+    >>> label_step(3)
+    3
+    >>> label_step(0)
+    Traceback (most recent call last):
+    ...
+    ValueError: label_every=0 must be a whole number of 1 or more, or None to thin labels automatically
+    """
+    if every is not None and (isinstance(every, bool) or not isinstance(every, int) or every < 1):
+        raise ValueError(f"label_every={every!r} must be a whole number of 1 or more, or None to thin labels "
+                         "automatically")
+    return every
+
+
+def _every(scale: Scale, side: str, rotated: bool, every: int | None = None) -> int:
+    """Label every n-th tick so labels never overlap, or every *every*-th when given."""
+    if label_step(every) is not None:
+        return every  # type: ignore[return-value]
     if len(scale.ticks) < 2:
         return 1
     positions = scale.map(scale.ticks)
     spacing = abs(float(positions[1] - positions[0])) or 1.0
     size = font_size("chart.tick")
-    if side in ("left", "right") or rotated:
-        need = size * 1.3
+    if side in ("left", "right"):
+        need = size * TICK_CLEARANCE
+    elif rotated:
+        need = size * TICK_CLEARANCE / math.sin(math.radians(abs(TICK_ROTATION)))
     else:
         need = max(text_width(label, "chart.tick") for label in scale.labels) + size
     return max(1, math.ceil(need / spacing))
@@ -87,8 +111,10 @@ def axis_space(scale: Scale, side: str, label: str | None = None) -> float:
 
 
 def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, label: str | None = None,
-              line: bool = True) -> list[Element]:
+              line: bool = True, every: int | None = None) -> list[Element]:
     """The marks of an axis along ``0 .. length`` from the origin: grid lines, the line, tick labels and title.
+
+    Tick labels are thinned to every n-th so they never overlap, or to every *every*-th when given.
 
     A title beside a vertical axis, left or right, reads bottom to top, so a reader turns the same way for both.
     """
@@ -105,7 +131,7 @@ def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, labe
         marks.append(role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
     size = font_size("chart.tick")
     rotated = _rotated(scale, side)
-    every = _every(scale, side, rotated)
+    every = _every(scale, side, rotated, every)
     for index, (p, words) in enumerate(zip(positions, scale.labels, strict=True)):
         if index % every:
             continue
@@ -169,6 +195,14 @@ class Axis(Group):
         Draw the axis line. Defaults to True.
     nice : bool, optional
         Round the ends of a value axis out to ticks. Defaults to True.
+    label_every : int, optional
+        Label every n-th tick only (``2`` labels every other one). Defaults to None (as often as the labels
+        fit without overlapping, slanted or not).
+
+    Raises
+    ------
+    ValueError
+        If `label_every` is not a whole number of 1 or more.
 
     Examples
     --------
@@ -178,6 +212,9 @@ class Axis(Group):
     ['0', '20', '40', '60', '80', '100']
     >>> [label.text_content for label in svg.charts.Axis((1, 5000), scale="log", side="left").find_all("text")]
     ['1', '10', '100', '1,000', '10k']
+    >>> hours = [f"{hour}:00" for hour in range(12)]
+    >>> [label.text_content for label in svg.charts.Axis(hours, size=400, label_every=3).find_all("text")]
+    ['0:00', '3:00', '6:00', '9:00']
     """
 
     domain: Any = (0.0, 1.0)
@@ -190,6 +227,7 @@ class Axis(Group):
     format: str | None = None
     baseline: bool = True
     nice: bool = True
+    label_every: int | None = None
 
     def draw(self) -> list[Element]:
         """The grid lines, axis line, tick labels and title.
@@ -207,7 +245,8 @@ class Axis(Group):
         """
         scale = axis_scale(domain_scale(self.domain, self.scale == "log"), self.domain, self.size, self.side, ticks=self.ticks,
                            nice=self.nice, format=self.format)
-        return draw_axis(scale, self.side, self.size, grid=self.grid, label=self.label, line=self.baseline)
+        return draw_axis(scale, self.side, self.size, grid=self.grid, label=self.label, line=self.baseline,
+                         every=self.label_every)
 
 
 def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> Element:

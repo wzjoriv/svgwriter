@@ -13,6 +13,9 @@ doc += svg.circle(170, 50, 10)                         # or add elements directl
 doc += [svg.line(0, 99, 200, 99, stroke="gray")]
 ```
 
+`add` takes one element or several: `doc.add(x)` returns `x`, `doc.add(a, b, c)` returns them as a list, and
+`add_all(items)` takes an iterable. Groups, layouts and `scene3d` nodes add the same way.
+
 `doc.width` and `doc.height` read and set the canvas size (a `viewBox` that matched the old size follows,
 so the drawing keeps its scale), and `doc.clone()` is an independent copy with its definitions, theme and
 metadata.

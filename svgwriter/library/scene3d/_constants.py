@@ -28,6 +28,9 @@ __all__ = [
     "DEFAULT_WIDTH",
     "END",
     "EPSILON",
+    "FIT_CENTERED",
+    "FIT_MARGIN",
+    "FIT_STEPS",
     "FULL_TURN",
     "GRID_PLANE",
     "GRID_PLANES",
@@ -71,6 +74,13 @@ DEFAULT_ORTHOGRAPHIC_HEIGHT: Final = 4.0
 """World units an orthographic camera shows from the bottom to the top of the view."""
 DEFAULT_UP: Final = (0.0, 1.0, 0.0)
 """The world's up direction: y up."""
+
+FIT_MARGIN: Final = 0.05
+"""Share of a view's width and height a framing camera keeps empty on each side."""
+FIT_STEPS: Final = 4
+"""Rounds a framing camera takes to center what it frames (perspective moves the middle a little each time)."""
+FIT_CENTERED: Final = 1e-4
+"""Offset of the framed picture's middle, in view units, small enough to count as centered."""
 
 DEFAULT_WIDTH: Final = 400.0
 """View width in user units."""

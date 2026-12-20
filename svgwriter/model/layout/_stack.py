@@ -23,6 +23,7 @@ from ._flow import SLOT_EXTRA, StackFlow, distribution
 from ._layout import Layout
 from ._lengths import resolve
 from ._measure import _child_bbox, move, resizable, resize
+from ._overflow import note_need
 from ._sizing import clamp, constrain, limits, prepare, wraps
 from ._spacer import Spacer
 
@@ -258,6 +259,11 @@ class Stack(Layout, StackFlow):
         sizes = [(box.width, box.height) if box is not None else (0.0, 0.0) for _, box, _ in entries]
         content = self._content(entries, gap)
         along = given_along if given_along is not None else content
+        if given_along is not None or given_across is not None:
+            thick = max((size[cross] + drop for size, drop in zip(sizes, drops, strict=True)), default=0.0)
+            note_need(self, (content, thick) if main == 0 else (thick, content), (width, height))
+        else:
+            note_need(self, (content, 0.0), (None, None))
         free = along - content
         growth = sum(grow for child, _, grow in entries if isinstance(child, Spacer))
         lead, extra = (0.0, 0.0) if growth else distribution(self._justify, free, len(entries))

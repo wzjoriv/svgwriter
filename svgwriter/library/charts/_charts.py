@@ -29,6 +29,7 @@ from ._constants import (
 )
 from ._data import Table, series_table, times_of, values_of
 from ._frame import Axes, Frame, locate
+from ._parts import label_step
 from ._plot import Chart, nan_range, paint, value_text
 from ._scale import BandScale, Scale, seconds
 from ._style import font_size, highlighted, role, text, text_width
@@ -97,6 +98,9 @@ class Bar(Chart):
         Axis titles. Defaults to None.
     ticks : int, optional
         About how many value ticks to show. Defaults to 5.
+    label_every : int, optional
+        Label every n-th category only (``2`` labels every other one). Defaults to None (as often as the labels
+        fit without overlapping, slanted or not).
     colors : list of color, optional
         Explicit series colors instead of the theme's. Defaults to None.
 
@@ -124,6 +128,7 @@ class Bar(Chart):
     x_label: str | None = None
     y_label: str | None = None
     ticks: int = TICKS
+    label_every: int | None = None
     colors: Any = None
 
     @property
@@ -174,7 +179,7 @@ class Bar(Chart):
         value = value_axes(self._log, low, high, self.x_label if self._horizontal else self.y_label, self.format,
                             self.ticks, labeled=self.values)
         category = Axes("category", table.categories, self.y_label if self._horizontal else self.x_label,
-                        gap=BAR_GAP)
+                        gap=BAR_GAP, every=label_step(self.label_every))
         return (value, category) if self._horizontal else (category, value)
 
     def _room(self) -> tuple[float, float]:
@@ -288,6 +293,9 @@ class Line(Chart):
         Axis titles. Defaults to None.
     ticks : int, optional
         About how many value ticks to show. Defaults to 5.
+    label_every : int, optional
+        Label every n-th category only (``2`` labels every other one). Defaults to None (as often as the labels
+        fit without overlapping, slanted or not).
     colors : list of color, optional
         Explicit series colors instead of the theme's. Defaults to None.
 
@@ -316,6 +324,7 @@ class Line(Chart):
     x_label: str | None = None
     y_label: str | None = None
     ticks: int = TICKS
+    label_every: int | None = None
     colors: Any = None
 
     legend_swatch: ClassVar[str] = "line"
@@ -363,7 +372,7 @@ class Line(Chart):
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         table = self._table()
         xs = self._positions(table)
-        x = (Axes("category", table.categories, self.x_label) if xs is None
+        x = (Axes("category", table.categories, self.x_label, every=label_step(self.label_every)) if xs is None
              else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
                        float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)

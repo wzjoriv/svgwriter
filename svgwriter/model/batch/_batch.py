@@ -304,33 +304,15 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                 self._kind.element.tag == match if isinstance(match, str) else issubclass(self._kind.element, match)):
             self.expand()
 
-    def add(self, child: Any) -> Any:
-        """Add a child after the items and return it, expanding the batch first.
+    def _add(self, child: Any) -> Any:
+        """Add one child after the items and return it, expanding the batch first.
 
         Titles, descriptions, definitions, style sheets and animations of the ``<g>`` keep the
         batch compact; anything drawn expands it, so the child draws above every item and
         ``len`` counts it.
-
-        Parameters
-        ----------
-        child : Element or str
-            The child to append.
-
-        Returns
-        -------
-        Element or str
-            The appended child.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> dots = svg.batch.circles([0, 10], 0, 2)
-        >>> _ = dots.add(svg.rect(0, 0, 1, 1))
-        >>> dots.compact, len(dots), [item.tag for item in dots]
-        (False, 3, ['circle', 'circle', 'rect'])
         """
         self._expand_for(child)
-        return super().add(child)
+        return super()._add(child)
 
     def insert(self, index: int, child: Any) -> Any:
         """Insert a child at *index* among the children and return it, expanding as :meth:`add` does.

@@ -8,6 +8,7 @@ import re
 import shutil
 import struct
 import sys
+import warnings
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
@@ -45,6 +46,10 @@ def _quick_copy(name: str, folder: Path) -> svg.Project:
     return svg.Project.load(root)
 
 
+OVERFLOWS: dict[str, list[str]] = {}
+"""The layout overflow warnings each demo's build gave."""
+
+
 @pytest.fixture(scope="session")
 def built(tmp_path_factory: pytest.TempPathFactory) -> Callable[[str], tuple[svg.Project, list[Path]]]:
     """Each demo's quick copy, built once with every format; the detail tests check these outputs."""
@@ -53,7 +58,13 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> Callable[[str], tuple[svg
     def build(name: str) -> tuple[svg.Project, list[Path]]:
         if name not in cache:
             project = _quick_copy(name, tmp_path_factory.mktemp("demos"))
-            cache[name] = project, project.build()
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always", svg.errors.LayoutOverflowWarning)
+                cache[name] = project, project.build()
+            OVERFLOWS[name] = [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning]
+            for other in caught:
+                if other.category is not svg.errors.LayoutOverflowWarning:
+                    warnings.warn_explicit(other.message, other.category, other.filename, other.lineno)
         return cache[name]
 
     return build
@@ -109,6 +120,13 @@ def test_demo_builds(name: str, built: Callable[[str], tuple[svg.Project, list[P
     assert {path.suffix.lstrip(".") for path in written} == expected
     for path in written:
         _check(path)
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("name", NAMES)
+def test_demo_layouts_fit(name: str, built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+    built(name)
+    assert OVERFLOWS[name] == []
 
 
 def test_every_demo_has_a_readme_and_the_project_layout() -> None:
