@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from typing import Any
-
 import io
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 from lxml import etree
