@@ -27,9 +27,9 @@ Lengths read as text build a length too: `svg.Length("10mm") == svg.mm(10)`, `sv
 
 A document sized in a physical unit with a matching `viewBox`, such as `svg.Document(size="a4")` or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
-everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, batch geometry (`svg.batch.circles(x, y, "2mm")`),
-layout gaps and path tools such as
-`round_corners(svg.mm(3))` all resolve against the page, so the rectangle is written as
+everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, batch geometry
+(`svg.batch.circles(x, y, "2mm")`), layout gaps and path tools such as `round_corners(svg.mm(3))` all
+resolve against the page, so the rectangle is written as
 `width="20"` and prints 20 mm wide in browsers and in every export (writing `20mm` there would make
 browsers scale the millimeters a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare
