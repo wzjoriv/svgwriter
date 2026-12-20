@@ -99,7 +99,7 @@ def test_pdf_export_keeps_the_links():
     page = pdfium.PdfDocument(data)[0]
     import ctypes
 
-    import pypdfium2.raw as raw
+    import pypdfium2.raw as raw  # type: ignore[import-not-found]
 
     position, link, count = ctypes.c_int(0), raw.FPDF_LINK(), 0
     while raw.FPDFLink_Enumerate(page.raw, ctypes.byref(position), ctypes.byref(link)):
