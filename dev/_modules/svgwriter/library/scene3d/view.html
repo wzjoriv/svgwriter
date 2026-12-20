@@ -478,8 +478,9 @@
 <span class="w">    </span><span class="sd">"""A 3D world rendered from a camera into a ``width`` by ``height`` box at the origin.</span>
 
 <span class="sd">    The view is a group: one ``&lt;path&gt;`` per visible face, painted back to front, over a rectangle the size</span>
-<span class="sd">    of the view (filled with the background, else unpainted), so it places, aligns, scales and exports like</span>
-<span class="sd">    any element. It renders once, when made; make a new view to see later changes to the world.</span>
+<span class="sd">    of the view when a background paints it (a view with nothing to draw keeps an unpainted one, so it still has</span>
+<span class="sd">    its size), so it places, aligns, scales and exports like any element; without a background it measures as the</span>
+<span class="sd">    faces it shows. It renders once, when made; make a new view to see later changes to the world.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -520,8 +521,13 @@
 <span class="sd">    &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(200, 150)</span>
 <span class="sd">    &gt;&gt;&gt; view = doc.add(scene3d.View3D(world, camera, width=200, height=150))</span>
-<span class="sd">    &gt;&gt;&gt; view.tag, len(view.faces), view.bbox</span>
-<span class="sd">    ('g', 3, BBox(x=0.0, y=0.0, width=200.0, height=150.0))</span>
+<span class="sd">    &gt;&gt;&gt; view.tag, len(view.faces)</span>
+<span class="sd">    ('g', 3)</span>
+<span class="sd">    &gt;&gt;&gt; view.bbox.width &lt; 200</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; filled = doc.add(scene3d.View3D(world, camera, width=200, height=150, background="white"))</span>
+<span class="sd">    &gt;&gt;&gt; filled.bbox</span>
+<span class="sd">    BBox(x=0.0, y=0.0, width=200.0, height=150.0)</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -551,8 +557,10 @@
         <span class="n">check_modes</span><span class="p">(</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">paint</span> <span class="o">=</span> <span class="n">background</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"background"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">render</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="n">hidden</span><span class="p">,</span> <span class="n">seam</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">seam</span><span class="p">)):</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="n">hidden</span><span class="p">,</span> <span class="n">seam</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">seam</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">faces</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">face_path</span><span class="p">(</span><span class="n">face</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_world</span> <span class="o">=</span> <span class="n">world</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span> <span class="o">=</span> <span class="n">camera</span>

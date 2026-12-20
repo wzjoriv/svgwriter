@@ -445,12 +445,13 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_CLASS_PREFIX</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">parse_color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DARK_HOSTS</span><span class="p">,</span>
     <span class="n">DARK_MEDIA</span><span class="p">,</span>
     <span class="n">LIGHT_HOSTS</span><span class="p">,</span>
     <span class="n">PAGE_UNIT_RE</span><span class="p">,</span>
+    <span class="n">PAINT_PROPERTIES</span><span class="p">,</span>
     <span class="n">ROLE_ATTRIBUTES</span><span class="p">,</span>
     <span class="n">SHEET_THEME_NAME</span><span class="p">,</span>
     <span class="n">STYLE_ID</span><span class="p">,</span>
@@ -514,13 +515,31 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_named_paint</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*value* as a ``{palette.x}`` reference when it names a palette color, or the paint of the role it names."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PAINT_PROPERTIES</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"url("</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"{"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">is_expression</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">parse_color</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">palette</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"{palette."</span> <span class="o">+</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">"}"</span>
+    <span class="n">paint</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span>
+
+
 <div class="viewcode-block" id="themed_properties">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.sheet.themed_properties">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">themed_properties</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">properties</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""CSS *properties* with ``{palette.name}`` references and ``=`` expressions resolved against *theme*.</span>
+<span class="w">    </span><span class="sd">"""CSS *properties* with palette names, role names, ``{palette.name}`` references and ``=`` expressions resolved against *theme*.</span>
 
-<span class="sd">    Values are checked like a role's; errors start with *where*. Properties without references come</span>
-<span class="sd">    back unchanged.</span>
+<span class="sd">    A paint property (``fill``, ``stroke``, ...) given a palette color's name takes that color; given a role's</span>
+<span class="sd">    name it takes the role's paint for that property. Values are checked like a role's; errors start with</span>
+<span class="sd">    *where*. Properties without references come back unchanged.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -528,7 +547,10 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.sheet import themed_properties</span>
 <span class="sd">    &gt;&gt;&gt; themed_properties(svg.themes.get("light"), "hover", {"fill": "{palette.accent}"})</span>
 <span class="sd">    {'fill': '#fbbf24'}</span>
+<span class="sd">    &gt;&gt;&gt; themed_properties(svg.themes.get("light"), "hover", {"fill": "foreground", "stroke": "outline"})</span>
+<span class="sd">    {'fill': '#1f2933', 'stroke': '#bcbfc2'}</span>
 <span class="sd">    """</span>
+    <span class="n">properties</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">_named_paint</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">properties</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="s2">"{"</span> <span class="ow">in</span> <span class="n">value</span> <span class="ow">or</span> <span class="n">is_expression</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">properties</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
         <span class="k">return</span> <span class="n">properties</span>
     <span class="n">resolved</span> <span class="o">=</span> <span class="n">resolve_role</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">properties</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
