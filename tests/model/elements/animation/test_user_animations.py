@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
@@ -68,13 +70,26 @@ class TestAnimationPreset:
     @pytest.mark.parametrize("function", [
         lambda: None,
         lambda motion, height=2: motion,
-        lambda motion, *, height: motion,
         lambda motion, *more: motion,
     ])
     def test_signature_checked(self, function) -> None:
         with pytest.raises(TypeError, match="animation 'bad'"):
             svg.registry.animation(name="bad")(function)
         assert "bad" not in svg.registry.animation.list()
+
+    def test_options_without_defaults_must_be_given(self) -> None:
+        @svg.registry.animation(name="flash")
+        def flash(motion: svg.types.Motion, *, color: str, **timing: Any) -> svg.types.Motion:
+            return motion.tween("fill", "black", color, **timing)
+
+        try:
+            dot = svg.circle(0, 0, 2)
+            dot.animate.flash(color="gold", begin=1)
+            assert (dot.children[0].get("to"), dot.children[0].get("begin")) == ("gold", "1s")
+            with pytest.raises(TypeError, match="color"):
+                dot.animate.flash()
+        finally:
+            svg.registry.animation.unregister("flash")
 
     def test_var_keyword_allowed(self) -> None:
         svg.registry.animation(name="forward")(lambda motion, **timing: motion.fade_in(**timing))
