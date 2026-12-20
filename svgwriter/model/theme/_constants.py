@@ -10,7 +10,6 @@ from typing import Final
 from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
 
 __all__ = [
-    "PAINT_PROPERTIES",
     "ROLE_ATTRIBUTES",
     "ABSOLUTE_UNITS",
     "ARRAY_CHANNELS",
@@ -108,8 +107,6 @@ __all__ = [
 DEFAULT_THEME: Final = "light"
 ROLE_ATTRIBUTES: Final = frozenset({"rx", "ry", "r"})
 """Role properties written as attributes, not CSS: geometry SVG 1.1 does not style (corner radii, radius)."""
-PAINT_PROPERTIES: Final = frozenset({"fill", "stroke", "color", "stop-color", "flood-color", "lighting-color"})
-"""CSS properties whose value may name a palette color or a role."""
 STYLE_ID: Final = "svgwriter-theme"
 DOCUMENT_THEME_KEY: Final = "_document_theme"
 SHEET_THEME_NAME: Final = "document"
