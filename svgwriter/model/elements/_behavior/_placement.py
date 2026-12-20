@@ -296,10 +296,6 @@ class Placement(Points, _Host):
             x, y = matrix.map(user_units(x, self, "x"), user_units(y, self, "y"))
             self._assign(**{x_name: x, y_name: y})  # type: ignore[attr-defined]
 
-    def _read_point(self, name: str) -> Point:
-        """A named point of :attr:`bbox`, marked with the parent space it is in (see :meth:`to_page`)."""
-        return spaced(self._named_point(name), self.parent)
-
     def _edge(self, side: str) -> float:
         box = self._named_point("top_left"), self._named_point("bottom_right")
         return {"left": box[0].x, "top": box[0].y, "right": box[1].x, "bottom": box[1].y}[side]

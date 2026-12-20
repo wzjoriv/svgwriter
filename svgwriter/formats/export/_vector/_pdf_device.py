@@ -10,9 +10,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._numbers import format_number
-from ._constants import CMYK_PRECISION, EXPONENTIAL, PROCESS_INKS, STITCHING
-from ._pdf_objects import Name, Ref, Stream, _decode, _objects
+from ._constants import EXPONENTIAL, PROCESS_INKS, STITCHING
+from ._pdf_objects import Name, Ref, Stream, _decode, _objects, number_operands
 
 if TYPE_CHECKING:
     from ...._internal._color._sentinels import DeviceTable
@@ -100,21 +99,17 @@ def spot_inks(color: Color) -> tuple[str, ...]:
     return tuple(inks)
 
 
-def _numbers(values: Any) -> bytes:
-    return " ".join(format_number(float(v), CMYK_PRECISION) for v in values).encode("ascii")
-
-
 def _screen_color(color: Color, stroke: bool, spaces: _Spaces, names: dict[str, Any]) -> bytes:
     """The operators that set *color* on a page."""
     if color.space.profile is None:
-        return _numbers(color._channels) + (b" K" if stroke else b" k")
+        return number_operands(color._channels) + (b" K" if stroke else b" k")
     found = spaces.space(color)
     if found is not None:
         name, space = found
         names[name] = space
-        return b"/%s %s %s %s" % (name.encode(), b"CS" if stroke else b"cs", _numbers(color._channels),
+        return b"/%s %s %s %s" % (name.encode(), b"CS" if stroke else b"cs", number_operands(color._channels),
                                   b"SCN" if stroke else b"scn")
-    return _numbers(color.rgb) + (b" RG" if stroke else b" rg")
+    return number_operands(color.rgb) + (b" RG" if stroke else b" rg")
 
 
 def shading_colors(objects: dict[int, Any], shading: dict[str, Any], table: DeviceTable,

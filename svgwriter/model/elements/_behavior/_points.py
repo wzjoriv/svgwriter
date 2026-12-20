@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._frames import spaced_edge
+from ...._internal._frames import spaced, spaced_edge
 from ...transform.matrix import Point
 from ._constants import ACROSS_COLUMNS, ACROSS_ROWS
 
@@ -34,19 +34,22 @@ else:
 class Points(_Host):
     """Readable and settable box points (``center``, ``top_left``, ...) and the relative placers.
 
-    The host provides ``_read_point``, ``_move_point``, ``_edge``, ``_move_edge`` and ``align``.
+    The host provides ``_named_point``, ``_move_point``, ``_edge``, ``_move_edge`` and ``align``.
     """
 
     __slots__ = ()
 
     if TYPE_CHECKING:
         def _named_point(self, name: str) -> Point: ...
-        def _read_point(self, name: str) -> Point: ...
         def _move_point(self, name: str, value: PointLike) -> None: ...
         def _edge(self, side: str) -> float: ...
         def _move_edge(self, side: str, value: Any) -> None: ...
         def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
                   offset: PointLike = (0.0, 0.0)) -> Self: ...
+
+    def _read_point(self, name: str) -> Point:
+        """A named point of :attr:`bbox`, marked with the parent space it is in (see :meth:`to_page`)."""
+        return spaced(self._named_point(name), self.parent)
 
     def below(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
         """Move the element under *target*, *gap* units below its bottom edge.
