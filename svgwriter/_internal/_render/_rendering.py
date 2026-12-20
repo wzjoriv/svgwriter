@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from .._color._profiles import resolve_profiles
 from .._constants import CONTAINERS, NO_DECORATION, NONE, PRIMITIVE_PREFIX, TEXT_EFFECTS, VISIBILITY
+from .._generation import frozen_rules
 from .._tree import replace_in_parent
 from ._conditions import apply_conditions
 from ._instances import expand_uses
@@ -257,7 +258,6 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     False
     """
     from ...model.attributes.cascade import resolve_styles
-    from ...model.attributes.rules import frozen_rules
     from ...model.elements import Text
     from ._perspective import bake_tree
 
