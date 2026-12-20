@@ -80,13 +80,15 @@ class Building:
         return element
 
     @overload
-    def add(self, element: E) -> E: ...
+    def add(self, element: E, /) -> E: ...
     @overload
-    def add(self, element: SupportsSVG) -> Group: ...
+    def add(self, element: SupportsSVG, /) -> Group: ...
     @overload
-    def add(self, element: object) -> Element: ...
-    def add(self, element: object) -> Element:
-        """Add *element* at the insertion point and return it.
+    def add(self, element: object, /) -> Element: ...
+    @overload
+    def add(self, first: object, second: object, /, *more: object) -> list[Element]: ...
+    def add(self, *elements: object) -> Element | list[Element]:
+        """Add elements at the insertion point and return them.
 
         Python objects go through ``svg.registry.converter``: matplotlib figures and objects with
         ``_repr_svg_`` (plots, diagrams, formulas) are parsed and added as a ``<g>`` holding their
@@ -96,22 +98,24 @@ class Building:
 
         Parameters
         ----------
-        element : Element or object
-            The element, or an object a converter reads.
+        *elements : Element or object
+            The elements, or objects a converter reads, in order.
 
         Returns
         -------
-        Element
-            The added element; a ``<g>`` when a foreign object was converted.
+        Element or list of Element
+            The added element for one (a ``<g>`` when a foreign object was converted), or a list
+            of the added elements for several.
 
         Raises
         ------
         TypeError
-            If a ``_repr_svg_`` object returns no SVG.
+            If no element is given, or a ``_repr_svg_`` object returns no SVG.
 
         See Also
         --------
         define : Add to ``<defs>`` instead.
+        add_all : Add the elements of an iterable.
 
         Examples
         --------
@@ -120,8 +124,14 @@ class Building:
         >>> rect = doc.add(svg.Rect(0, 0, 5, 5))
         >>> rect.parent is doc.root
         True
+        >>> len(doc.add(svg.circle(2, 2, 1), svg.circle(6, 6, 1)))
+        2
         """
-        return self._place(to_element(element))  # type: ignore[arg-type]
+        if len(elements) == 1:
+            return self._place(to_element(elements[0]))  # type: ignore[arg-type]
+        if not elements:
+            raise TypeError("add() needs at least one element")
+        return [self._place(to_element(element)) for element in elements]  # type: ignore[arg-type]
 
     def add_all(self, elements: Iterable[object]) -> list[Element]:
         """Add every item of *elements* at the insertion point and return them as a list.
@@ -147,7 +157,7 @@ class Building:
         >>> len(doc.add_all([svg.circle(2, 2, 1), svg.circle(6, 6, 1)])), len(doc.root)
         (2, 2)
         """
-        return [self.add(element) for element in elements]
+        return [self._place(to_element(element)) for element in elements]  # type: ignore[arg-type]
 
     def remove(self, element: Element) -> None:
         """Take *element* out of the document, wherever it is in the tree.

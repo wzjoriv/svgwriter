@@ -85,7 +85,9 @@ if importlib.util.find_spec("pandas"):
 Value axes put ticks on nice numbers: steps of 1, 2, 2.5 or 5 times a power of ten, about `ticks=` of them,
 with the ends rounded out to a tick. Bar and area charts always include zero; big numbers are written short
 (`25k`, `1.5M`). A log axis puts ticks on powers of ten. Category labels too wide to sit side by side
-slant, and the plot makes room for them.
+slant, and the plot makes room for them; labels too close to read, level or slanted, are thinned to every
+n-th category. `label_every=` sets the step yourself (`label_every=3` labels every third hour), on `Bar`,
+`Line`, `Area`, a category `Scatter`, a `Plot` and `svg.charts.Axis`.
 
 `svg.charts.Axis` draws an axis on its own, for diagrams of your own:
 

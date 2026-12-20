@@ -35,6 +35,8 @@ class Axes:
     grid: bool = False
     index: bool = False
     """Numbers that may also stand for category positions (an annotation at ``x=1``)."""
+    every: int | None = None
+    """Label every n-th tick only; None thins them so they never overlap."""
 
     def build(self, start: float, end: float) -> Scale:
         return make_scale(self.scale, self.domain, start, end, count=self.ticks, nice=self.nice, format=self.format,
@@ -42,11 +44,12 @@ class Axes:
 
 
 def merge_axes(items: Sequence[Axes | None], what: str, *, label: str | None = None, log: bool = False,
-               format: str | None = None, ticks: int | None = None, domain: Any = None) -> Axes | None:  # noqa: A002
+               format: str | None = None, ticks: int | None = None, domain: Any = None,  # noqa: A002
+               every: int | None = None) -> Axes | None:
     """One axis showing every layer's values: categories in first-seen order, or the widest value range.
 
-    The first title and format among *items* are used unless *label* or *format* is given; *domain* sets the
-    range outright.
+    The first title, format and label step among *items* are used unless *label*, *format* or *every* is
+    given (a label step only on a category axis); *domain* sets the range outright.
 
     Examples
     --------
@@ -76,7 +79,9 @@ def merge_axes(items: Sequence[Axes | None], what: str, *, label: str | None = N
                 nice=domain is None and any(item.nice for item in given),
                 format=format if format is not None else next((i.format for i in given if i.format), None),
                 ticks=ticks if ticks is not None else first.ticks, gap=max(item.gap for item in given),
-                grid=any(item.grid for item in given))
+                grid=any(item.grid for item in given),
+                every=None if scale != "category" else every if every is not None else next(
+                    (i.every for i in given if i.every is not None), None))
 
 
 def locate(scale: Scale, values: Any) -> np.ndarray:
@@ -149,9 +154,9 @@ class Frame:
     def axes(self, x: Axes, y: Axes, right: Axes | None = None) -> list[Element]:
         """The axes, placed on the area: grid lines first, then tick labels and titles."""
         bottom = Group(*draw_axis(self.x, "bottom", self.width, grid=self.height if x.grid else 0.0, label=x.label,
-                                  line=x.scale != "category"))
+                                  line=x.scale != "category", every=x.every))
         left = Group(*draw_axis(self.y, "left", self.height, grid=self.width if y.grid else 0.0, label=y.label,
-                                line=False))
+                                line=False, every=y.every))
         drawn: list[Element] = [bottom.translate(self.left, self.top + self.height),
                                 left.translate(self.left, self.top)]
         if right is not None and self.right_y is not None:

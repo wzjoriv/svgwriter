@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from numbers import Real
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 import numpy as np
 
@@ -25,6 +25,8 @@ if TYPE_CHECKING:
     from ...types import AngleLike, ArrayLike, ColorLike, Point3DLike
 
 __all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
+
+N = TypeVar("N", bound="Node")
 
 
 class Node(Pictured):
@@ -92,23 +94,29 @@ class Node(Pictured):
                 return node
         raise KeyError(f"no node named {name!r} below {self!r}")
 
-    def add(self, node: Node) -> Node:
-        """Make *node* a child of this one (moving it from any other parent) and return *node*.
+    @overload
+    def add(self, node: N, /) -> N: ...
+    @overload
+    def add(self, first: Node, second: Node, /, *more: Node) -> list[Node]: ...
+    def add(self, *nodes: Node) -> Node | list[Node]:
+        """Make *nodes* children of this one (moving them from any other parent) and return them.
 
         Parameters
         ----------
-        node : Node
-            The child.
+        *nodes : Node
+            The children, in order.
 
         Returns
         -------
-        Node
-            *node*, so calls can go on with it.
+        Node or list of Node
+            The node for one, so calls can go on with it, or a list of the nodes for several.
 
         Raises
         ------
+        TypeError
+            If no node is given.
         ValueError
-            If *node* is this node or one of its ancestors.
+            If a node is this node or one of its ancestors.
 
         Examples
         --------
@@ -116,7 +124,16 @@ class Node(Pictured):
         >>> world = scene3d.World()
         >>> world.add(scene3d.sphere()).translate(0, 1, 0).position
         (0.0, 1.0, 0.0)
+        >>> len(world.add(scene3d.box(), scene3d.sphere()))
+        2
         """
+        if len(nodes) == 1:
+            return self._add(nodes[0])
+        if not nodes:
+            raise TypeError("add() needs at least one node")
+        return [self._add(node) for node in nodes]
+
+    def _add(self, node: N) -> N:
         ancestor: Node | None = self
         while ancestor is not None:
             if ancestor is node:

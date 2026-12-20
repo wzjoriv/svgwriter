@@ -7,6 +7,7 @@ A camera is a :class:`~svgwriter.scene3d.Node` that looks down its own -z axis w
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -21,9 +22,12 @@ from ._constants import (
     DEFAULT_ORTHOGRAPHIC_HEIGHT,
     DEFAULT_UP,
     EPSILON,
+    FIT_CENTERED,
+    FIT_MARGIN,
+    FIT_STEPS,
 )
 from ._math import as_point_3d, frame_at
-from .world import Node
+from .world import Node, mesh_points
 
 if TYPE_CHECKING:
     from ...types import Point3DLike
@@ -154,6 +158,84 @@ class Camera(Node):
         self.t = Matrix3D.translate(*(float(v) for v in eye))
         self.look_at(center)
 
+    @chainable
+    def fit_to(self, nodes: Node | Iterable[Node], *, aspect: float = 1.0, margin: float = FIT_MARGIN) -> None:
+        """Frame *nodes*: keep the direction the camera looks and move it so they fill the view; return ``self``.
+
+        Looking the same way as before, the camera centers the nodes in the view: a perspective camera moves
+        as close as it can and an orthographic one takes the smallest :attr:`height` that shows every visible
+        mesh. :class:`~svgwriter.scene3d.View3D` does this before drawing with ``fit=True``.
+
+        Parameters
+        ----------
+        nodes : Node or iterable of Node
+            What to frame: a world, a group or several nodes.
+        aspect : float, optional
+            Width over height of the view the camera draws. Defaults to 1.
+        margin : float, optional
+            Share of the view's width and height left empty on each side, from 0 up to (not including) 0.5.
+            Defaults to 0.05.
+
+        Raises
+        ------
+        ValueError
+            If no node has a visible mesh, or *aspect* or *margin* is out of range.
+
+        See Also
+        --------
+        orbit : Pick the direction first.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> camera = scene3d.PerspectiveCamera(fov=90).fit_to(scene3d.box(2, 2, 2), margin=0)
+        >>> tuple(round(value, 6) for value in camera.position)   # the front face fills the view
+        (0.0, 0.0, 2.0)
+        >>> scene3d.OrthographicCamera().fit_to(scene3d.box(2, 2, 2), margin=0).height
+        2.0
+        """
+        if not aspect > 0:
+            raise ValueError(f"fit_to needs a positive aspect, got {aspect}")
+        if not 0 <= margin < 0.5:
+            raise ValueError(f"margin is a share of the view from 0 up to 0.5, got {margin}")
+        listed = [nodes] if isinstance(nodes, Node) else list(nodes)
+        into = np.eye(4) if self.parent is None else np.linalg.inv(np.asarray(self.parent.world_matrix))
+        clouds = []
+        for node in listed:
+            above = into @ np.asarray(node.world_matrix) @ np.linalg.inv(np.asarray(node.t))
+            cloud = mesh_points(node, above)
+            if cloud is not None:
+                clouds.append(cloud)
+        if not clouds:
+            raise ValueError("fit_to found no visible mesh to frame")
+        points = np.concatenate(clouds)
+        center = (points.min(axis=0) + points.max(axis=0)) / 2
+        turn = np.asarray(self.t)[:3, :3]
+        right, up, forward = turn[:, 0], turn[:, 1], -turn[:, 2]
+        room = 1.0 - 2.0 * margin
+        for _ in range(FIT_STEPS):
+            offsets = points - center
+            sideways, upward, ahead = offsets @ right, offsets @ up, offsets @ forward
+            distance = self._fit_distance(np.abs(sideways), np.abs(upward), ahead, aspect, room)
+            seen = self.project(np.stack([sideways, upward, -(distance + ahead)], axis=-1), aspect)
+            middle = (seen.min(axis=0) + seen.max(axis=0)) / 2
+            if float(np.abs(middle).max()) < FIT_CENTERED:
+                break
+            unit = self._view_unit(distance)
+            center = center + right * float(middle[0]) * unit * aspect + up * float(middle[1]) * unit
+        eye = center - forward * distance
+        self.t = Matrix3D.translate(*(float(v) for v in eye))
+        self.look_at(center)
+
+    def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,
+                      room: float) -> float:
+        """How far back from the middle the camera stands to show the points (subclasses set their size too)."""
+        raise NotImplementedError
+
+    def _view_unit(self, distance: float) -> float:
+        """World units from the middle to the top of the view at *distance* in front of the camera."""
+        raise NotImplementedError
+
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         """Camera-space points ``(N, 3)`` to normalized view coordinates ``(N, 2)``, -1..1 across the view.
 
@@ -219,6 +301,16 @@ class PerspectiveCamera(Camera):
         self.fov: float = float(fov)
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
+    def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,
+                      room: float) -> float:
+        focal = 1.0 / math.tan(math.radians(self.fov) / 2)
+        needed = np.maximum(focal * across / (aspect * room), focal * rise / room) - ahead
+        nearest = float((self.near - ahead).max()) + EPSILON
+        return max(float(needed.max()), nearest, EPSILON)
+
+    def _view_unit(self, distance: float) -> float:
+        return distance * math.tan(math.radians(self.fov) / 2)
+
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         focal = 1.0 / math.tan(math.radians(self.fov) / 2)
         depth = np.maximum(-points[:, 2], EPSILON)
@@ -264,6 +356,15 @@ class OrthographicCamera(Camera):
             raise ValueError(f"an orthographic camera needs a positive height, got {height}")
         self.height: float = float(height)
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
+
+    def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,
+                      room: float) -> float:
+        self.height = max(2.0 * float(across.max()) / aspect, 2.0 * float(rise.max())) / room or self.height
+        current = float(np.linalg.norm(np.asarray(self.position) - np.asarray(self.target)))
+        return max(current, float((self.near - ahead).max()) + EPSILON)
+
+    def _view_unit(self, distance: float) -> float:
+        return self.height / 2
 
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         half = self.height / 2

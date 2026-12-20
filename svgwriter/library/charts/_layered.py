@@ -13,7 +13,7 @@ from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ._constants import CHART_HEIGHT, CHART_WIDTH, HELD, PLOT
 from ._frame import Axes, Frame, merge_axes
-from ._parts import Legend
+from ._parts import Legend, label_step
 from ._plot import Chart, PlotLayer
 from ._style import highlighted
 
@@ -49,6 +49,9 @@ class Plot(Chart):
         Tick label formats. Defaults to None (the first format among the layers).
     ticks : int, optional
         About how many ticks each value axis shows. Defaults to None (the first layer's).
+    label_every : int, optional
+        Label every n-th category of the category axis only. Defaults to None (the first layer's, else as often
+        as the labels fit without overlapping).
 
     Examples
     --------
@@ -80,6 +83,7 @@ class Plot(Chart):
     y_format: str | None = None
     right_format: str | None = None
     ticks: int | None = None
+    label_every: int | None = None
 
     if TYPE_CHECKING:
         def __init__(self, *layers: PlotLayer, width: float = CHART_WIDTH, height: float = CHART_HEIGHT,
@@ -88,7 +92,7 @@ class Plot(Chart):
                      right_range: Any = None, x_scale: Literal["linear", "log"] = "linear",
                      y_scale: Literal["linear", "log"] = "linear", x_format: str | None = None,
                      y_format: str | None = None, right_format: str | None = None, ticks: int | None = None,
-                     **kwargs: Any) -> None: ...
+                     label_every: int | None = None, **kwargs: Any) -> None: ...
 
     def _layers(self) -> list[PlotLayer]:
         layers = list(self.layers)
@@ -121,9 +125,10 @@ class Plot(Chart):
         right = self._on_right()
         wanted = [layer._axes() for layer in layers]
         x = merge_axes([w[0] for w in wanted], "x", label=self.x_label, log=self.x_scale == "log", format=self.x_format,
-                       ticks=self.ticks, domain=self.x_range)
+                       ticks=self.ticks, domain=self.x_range, every=label_step(self.label_every))
         y = merge_axes([w[1] for i, w in enumerate(wanted) if i not in right], "y", label=self.y_label,
-                       log=self.y_scale == "log", format=self.y_format, ticks=self.ticks, domain=self.y_range)
+                       log=self.y_scale == "log", format=self.y_format, ticks=self.ticks, domain=self.y_range,
+                       every=label_step(self.label_every))
         side = merge_axes([w[1] for i, w in enumerate(wanted) if i in right], "right", label=self.right_label,
                           format=self.right_format, ticks=self.ticks, domain=self.right_range)
         if x is None or y is None:
