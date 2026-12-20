@@ -10,6 +10,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from ...._internal._magic import PNG_SIGNATURE
 from ._constants import (
     APNG_DELAY_DENOMINATOR,
     BLEND_SOURCE,
@@ -18,7 +19,6 @@ from ._constants import (
     DISPOSE_NONE,
     LOSSLESS,
     MILLISECONDS,
-    PNG_SIGNATURE,
     RIFF_HEADER,
     WEBP_ALPHA_FLAG,
     WEBP_ANIMATION_FLAG,

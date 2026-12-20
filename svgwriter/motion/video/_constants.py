@@ -54,7 +54,6 @@ __all__ = [
     "PARAMETER_FPS",
     "PARAMETER_RELEASE",
     "OUTPUTS",
-    "PNG_SIGNATURE",
     "PNG_SIZE_OFFSET",
     "RGBA_CHANNELS",
     "RGBA_DTYPE",
@@ -110,7 +109,6 @@ SECONDS_PER_MINUTE: Final = 60.0
 SECONDS_PER_HOUR: Final = 3600.0
 
 
-PNG_SIGNATURE: Final = b"\x89PNG\r\n\x1a\n"
 PNG_SIZE_OFFSET: Final = 16
 RGBA_CHANNELS: Final = 4
 RGBA_DTYPE: Final = "uint8"

@@ -9,6 +9,8 @@ from typing import Final
 
 import numpy as np
 
+from .._magic import BMP_MAGIC
+
 __all__ = [
     "BMP_BITS_PER_PIXEL",
     "BMP_BI_BITFIELDS",
@@ -96,7 +98,6 @@ BMP_BI_BITFIELDS: Final = 3
 BMP_BITS_PER_PIXEL: Final = 32
 BMP_FILE_HEADER_SIZE: Final = 14
 BMP_LCS_SRGB: Final = 0x73524742
-BMP_MAGIC: Final = b"BM"
 BMP_MASKS: Final = (0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000)
 BMP_PIXELS_PER_METER: Final = 2835
 BMP_V4_HEADER_SIZE: Final = 108

@@ -7,16 +7,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_INCH
+from ...._internal._magic import BMP_MAGIC, PNG_SIGNATURE
 from ..._constants import (
     BMP_HEADER_SIZES,
-    BMP_MAGIC,
     BMP_SNIFF_SIZE,
     GIF_MAGICS,
     ICNS_MAGIC,
     ICO_HEADER_SIZE,
     ICO_MAGIC,
     JPEG_MAGIC,
-    PNG_MAGIC,
     PNM_RE,
     PRIORITY_BINARY,
     WEBP_MAGIC,
@@ -421,7 +420,7 @@ class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".w
 
     def recognizes(self, data: bytes) -> bool:
         """The PNG, JPEG, GIF, WebP or BMP signature."""
-        if data.startswith((PNG_MAGIC, JPEG_MAGIC, *GIF_MAGICS)):
+        if data.startswith((PNG_SIGNATURE, JPEG_MAGIC, *GIF_MAGICS)):
             return True
         if data[:4] == WEBP_MAGIC[0] and data[8:12] == WEBP_MAGIC[1]:
             return True

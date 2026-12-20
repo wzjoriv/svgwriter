@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
+from ...._internal._magic import PNG_SIGNATURE
 from ._constants import (
     BITS_PER_PIXEL,
     ICNS_HEADER,
@@ -16,7 +17,6 @@ from ._constants import (
     ICO_HEADER,
     ICO_MAX,
     ICO_SIZES,
-    PNG_MAGIC,
 )
 
 if TYPE_CHECKING:
@@ -128,7 +128,7 @@ def _largest_png(data: bytes) -> bytes:
         while position + ICNS_HEADER.size <= len(data):
             _, length = ICNS_HEADER.unpack_from(data, position)
             payload = data[position + ICNS_HEADER.size:position + length]
-            if payload.startswith(PNG_MAGIC) and len(payload) > len(best):
+            if payload.startswith(PNG_SIGNATURE) and len(payload) > len(best):
                 best = payload
             position += max(length, ICNS_HEADER.size)
         return best
