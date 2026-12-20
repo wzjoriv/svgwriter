@@ -128,6 +128,9 @@ def flat(document: svg.Document, seconds: float) -> bytes:
 
 
 # svgwriter animate scene.py --renderer flat
+print("flat" in svg.renderers.list())
 svg.registry.renderer.unregister("flat")
 ```
+
+Packages ship renderers through the `svgwriter.renderer` entry-point group (see {doc}`packages`).
 

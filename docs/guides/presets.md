@@ -182,8 +182,16 @@ warning naming them.
 
 ## Presets of your own
 
-Add your own with the kind's registry decorator; it joins the catalog under its name. The rules (names, `replace=True`,
-`unregister`, entry points) are in [Extending svgwriter](extending/index.md).
+Add your own with the kind's registry decorator (`@svg.registry.pattern`, `.gradient`, `.marker`, `.filter`,
+`.effect`); it joins the catalog under its function's name, or under `name=`. The function takes keyword
+options with defaults, and the catalog calls it: `svg.patterns.bricks()` below runs your `bricks()`. Each catalog
+(`svg.patterns`, `svg.gradients`, `svg.markers`, `svg.filters`, `svg.effects`) lists what is there with
+`list()`, and `svg.registry.<kind>.unregister(name)` removes an entry again. A taken name raises `ValueError`
+unless you pass `replace=True`. The design is in {doc}`Registries <../development/registries>`, and a package
+ships presets through the `svgwriter.pattern`, `svgwriter.gradient`, `svgwriter.marker`, `svgwriter.filter`
+and `svgwriter.effect` entry-point groups (see [Write an extension](extending/packages.md)).
+
+### Your own pattern
 
 ```python
 @svg.registry.pattern
@@ -192,23 +200,63 @@ def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
+wall = svg.Document(120, 60)
+wall.rect(10, 10, 100, 40, fill=svg.patterns.bricks(color="slategray"))
+print("bricks" in svg.patterns.list())
+svg.registry.pattern.unregister("bricks")
+```
+
+### Your own effect
+
+An effect receives the element (for a range, the copy holding the range's characters) and styles it in
+place; registering it makes it work on every element and on ranges. An effect that only suits some
+elements raises `TypeError` for the others.
+
+```python
 @svg.registry.effect
 def ember(element: svg.Element, *, color: str = "#f97316") -> None:
     element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
     element.filter = svg.filters.glow(3, color=color)
 
 
-sheet = svg.Document(240, 140)
-wall = sheet.rect(10, 10, 220, 70, fill=svg.patterns.bricks())
-title = sheet.text("still warm", x=10, y=120, font_size=44)
+sheet = svg.Document(240, 70)
+title = sheet.text("still warm", x=10, y=50, font_size=44)
 title[6:].effect("ember")
-svg.registry.pattern.unregister("bricks")
+print("ember" in svg.effects.list())
 svg.registry.effect.unregister("ember")
 ```
 
+### Your own gradient
+
+```python
+@svg.registry.gradient
+def dusk(*, top: str = "#312e81", bottom: str = "#f97316") -> svg.LinearGradient:
+    return svg.LinearGradient(svg.Stop(0, top), svg.Stop(1, bottom), x1=0, y1=0, x2=0, y2=1)
+
+
+sky = svg.Document(60, 60)
+sky.rect(5, 5, 50, 50, fill=svg.gradients.dusk())
+print("dusk" in svg.gradients.list())
+svg.registry.gradient.unregister("dusk")
+```
+
+### Your own marker
+
+```python
+@svg.registry.marker
+def ring(*, color: str = "black") -> svg.Marker:
+    return svg.Marker(svg.circle(3, 3, 2, fill="white", stroke=color), ref_x=3, ref_y=3,
+                      marker_width=6, marker_height=6, marker_units="strokeWidth")
+
+
+link = svg.Document(120, 40)
+link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.ring(color="crimson"))
+print("ring" in svg.markers.list())
+svg.registry.marker.unregister("ring")
+```
+
+Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).
+
 Interactions (`@svg.registry.interaction`) are functions of an element too: they add hover styles and
-event-started animations, and answer as `el.interact.<name>()` (see the animation guide). An effect
-receives the element (for a range, the copy holding the range's characters) and styles it in
-place; registering it makes it work on every element and on ranges. An effect that only suits some
-elements raises `TypeError` for the others. `svg.registry.filter.list()` lists the filter names and `svg.registry.marker.get("arrow")` looks one up
-by name. The functions are documented in the [preset reference](../reference/presets.md).
+event-started animations, and answer as `el.interact.<name>()` (see the [animation guide](animation.md#started-by-a-click-or-hover)).
+`svg.registry.marker.get("arrow")` looks a marker up by name. The functions are documented in the [preset reference](../reference/presets.md).

@@ -407,9 +407,8 @@ stagger = 0.1
 
 Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both `background`
 and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns one;
-`svg.themes.list()` lists them, `svg.themes.swatches()` shows them side by side, `svg.registry.theme.register(theme)` registers your own under its name, and
-`svg.registry.theme.unregister(name)` removes it again. A package can ship themes through the `svgwriter.theme`
-entry-point group (see [Write an extension](extending/packages.md)).
+`svg.themes.list()` lists them and `svg.themes.swatches()` shows them side by side. Your own are in
+[Your own theme](#your-own-theme).
 
 `dracula` and `alucard` follow the Dracula palette (MIT licensed, draculatheme.com); `one-dark` and
 `one-light` follow Atom's One Dark and One Light themes (MIT licensed). Where an official comment gray is
@@ -667,6 +666,26 @@ with svg.themes.get("print"):
     figure.text("Figure 1", x=16, y=50).as_role("caption")
 print(figure.theme.name, svg.Theme.current().name)
 ```
+
+## Your own theme
+
+`svg.registry.theme(theme)` registers a theme under its own name, and it then works everywhere a built-in
+name does: `Document(theme="brand")`, `svg.themes.get("brand")`, `svg.themes.list()`.
+`svg.registry.theme.unregister(name)` removes it again, and a taken name raises `ValueError` unless you pass
+`replace=True`.
+
+```python
+brand = svg.themes.get("light").replace(name="brand", palette={"primary": "#ff6600"})
+svg.registry.theme(brand)
+doc = svg.Document(120, 60, theme="brand")
+doc.rect(10, 10, 100, 40, rx=6).as_role("box")
+print("brand" in svg.themes.list())
+svg.registry.theme.unregister("brand")
+```
+
+A package ships themes through the `svgwriter.theme` entry-point group (see
+[Write an extension](extending/packages.md)); a theme file in a project is picked up by the project itself
+([Theme files](#theme-files)).
 
 ## Theme files
 
