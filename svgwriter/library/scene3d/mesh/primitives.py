@@ -1,5 +1,6 @@
 """
-Built-in mesh primitives, centered on the origin: ``box``, ``sphere`` and ``plane`` (also ``svg.registry.shape3d``).
+Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism`` and ``extrude`` (also
+``svg.registry.shape3d``).
 """
 
 from __future__ import annotations
@@ -9,7 +10,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
-from .._constants import SPHERE_RINGS, SPHERE_SEGMENTS
+from .._constants import CURVE_STEPS, EPSILON, PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
 from .._math import face_normals
 from ..materials import Lambert, Material
 from . import Mesh, as_face_colors
@@ -17,9 +18,9 @@ from . import Mesh, as_face_colors
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ....types import ArrayLike, ColorLike
+    from ....types import ArrayLike, ColorLike, Geometry
 
-__all__ = ["box", "plane", "sphere", "surface"]
+__all__ = ["box", "extrude", "plane", "prism", "sphere", "surface"]
 
 _BOX_FACES = np.array([[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]])
 
@@ -38,14 +39,18 @@ def _outward(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
 
 
 @SHAPES3D.register
-def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
-        name: str | None = None) -> Mesh:
-    """A box with six square-cornered faces.
+def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, radius: float = 0.0,
+        segments: int = ROUND_SEGMENTS, material: Material | str | None = None, name: str | None = None) -> Mesh:
+    """A box: six square-cornered faces, or with its edges and corners rounded.
 
     Parameters
     ----------
     width, height, depth : float, optional
         Sizes along x, y and z. Default to 1.
+    radius : float, optional
+        Radius of the rounded edges and corners, at most half the smallest size. Defaults to 0, sharp.
+    segments : int, optional
+        Faces across each rounded edge (a quarter turn), at least 1. Defaults to 4.
     material : Material or str, optional
         A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
@@ -54,23 +59,65 @@ def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material
     Returns
     -------
     Mesh
-        Eight vertices and six quad faces.
+        Eight vertices and six quad faces; a rounded box has quads only, some with a repeated corner.
 
     Raises
     ------
     ValueError
-        If a size is not positive.
+        If a size is not positive, the radius is negative or larger than half the smallest size, or
+        *segments* is below 1.
+
+    See Also
+    --------
+    extrude : A block of any outline, such as a rectangle rounded only in plan.
 
     Examples
     --------
     >>> from svgwriter import scene3d
     >>> scene3d.box(2, 1, 1).vertices.max(axis=0).tolist()
     [1.0, 0.5, 0.5]
+    >>> soft = scene3d.box(2, 1, 1, radius=0.2, segments=3)
+    >>> soft.vertices.max(axis=0).tolist(), len(soft.faces)
+    ([1.0, 0.5, 0.5], 114)
     """
     _positive(width, height, depth)
+    if not 0 <= radius <= min(width, height, depth) / 2:
+        raise ValueError(f"radius is between 0 and half the smallest size, got {radius}")
+    if segments < 1:
+        raise ValueError(f"segments is at least 1, got {segments}")
+    if radius > 0:
+        return _rounded_box(width, height, depth, radius, segments, material, name)
     corners = np.array([[x, y, z] for z in (-0.5, 0.5) for y in (-0.5, 0.5) for x in (-0.5, 0.5)])
     vertices = corners * (width, height, depth)
     return Mesh(vertices, _outward(vertices, _BOX_FACES), material=material, name=name)
+
+
+def _rounded_box(width: float, height: float, depth: float, radius: float, segments: int,
+                 material: Material | str | None, name: str | None) -> Mesh:
+    """A box whose edges are quarter cylinders and corners eighth spheres: a sphere of *radius* split at its
+    equator and at four meridians, the pieces pushed out to the box's inner corners."""
+    turn = np.linspace(0.0, np.pi / 2, segments + 1)
+    longitude = np.concatenate([turn + quarter * np.pi / 2 for quarter in range(4)])
+    side_x = np.repeat([1.0, 1.0, -1.0, -1.0], segments + 1)
+    side_z = np.repeat([1.0, -1.0, -1.0, 1.0], segments + 1)
+    latitude = np.concatenate([turn - np.pi / 2, turn])
+    side_y = np.repeat([-1.0, 1.0], segments + 1)
+    inner = np.array([width, height, depth]) / 2 - radius
+    lat, lon = latitude[:, None], longitude[None, :]
+    direction = np.stack([np.cos(lat) * np.sin(lon), np.broadcast_to(np.sin(lat), (len(latitude), len(longitude))),
+                          np.cos(lat) * np.cos(lon)], axis=-1)
+    center = np.stack(np.broadcast_arrays(side_x[None, :] * inner[0], side_y[:, None] * inner[1],
+                                          side_z[None, :] * inner[2]), axis=-1)
+    vertices = np.round(center + radius * direction, 15).reshape(-1, 3) + 0.0
+    rows, columns = len(latitude), len(longitude)
+    ring, step = np.meshgrid(np.arange(rows - 1), np.arange(columns), indexing="ij")
+    following = (step + 1) % columns
+    bands = np.stack([ring * columns + step, ring * columns + following,
+                      (ring + 1) * columns + following, (ring + 1) * columns + step], axis=-1).reshape(-1, 4)
+    corners = np.arange(4) * (segments + 1)
+    caps = np.stack([corners, (rows - 1) * columns + corners])
+    faces = np.concatenate([bands, caps])
+    return Mesh(vertices, _outward(vertices, faces), material=material, name=name)
 
 
 @SHAPES3D.register
@@ -221,6 +268,175 @@ def surface(heights: ArrayLike, width: float = 1.0, depth: float = 1.0, *, mater
     tint = None if face_colors is None else np.repeat(as_face_colors(face_colors, len(here), "cell"), 2, axis=0)
     return Mesh(vertices, faces, material=Lambert(double_sided=True) if material is None else material,
                 face_colors=tint, name=name)
+
+
+@SHAPES3D.register
+def prism(sides: int = PRISM_SIDES, radius: float = 0.5, height: float = 1.0, *, material: Material | str | None = None,
+          name: str | None = None) -> Mesh:
+    """A column whose ends are regular polygons, standing along y: a triangular, square or hexagonal prism.
+
+    Parameters
+    ----------
+    sides : int, optional
+        Corners of the end polygons, at least 3. Defaults to 6.
+    radius : float, optional
+        Distance from the axis to each corner. Defaults to 0.5.
+    height : float, optional
+        Length along y. Defaults to 1.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        ``2 * sides`` vertices, a polygon at each end (facing up and down) and a quad per side; one side
+        faces the front (+z).
+
+    Raises
+    ------
+    ValueError
+        If the radius or the height is not positive or there are fewer than 3 sides.
+
+    See Also
+    --------
+    extrude : A prism of any outline.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> hexagon = scene3d.prism(6, radius=1, height=2)
+    >>> hexagon.face_sizes.tolist()
+    [6, 6, 4, 4, 4, 4, 4, 4]
+    >>> [round(value, 6) for value in hexagon.vertices[:, 1].tolist()][:2], round(float(hexagon.vertices[:, 0].max()), 6)
+    ([-1.0, -1.0], 1.0)
+    """
+    _positive(radius, height)
+    if sides < 3:
+        raise ValueError(f"a prism has at least 3 sides, got {sides}")
+    angle = 2 * np.pi * (np.arange(sides) + 0.5) / sides
+    ring = np.stack([radius * np.sin(angle), np.zeros(sides), radius * np.cos(angle)], axis=-1)
+    vertices = np.round(np.concatenate([ring - (0, height / 2, 0), ring + (0, height / 2, 0)]), 15) + 0.0
+    order = np.arange(sides)
+    following = (order + 1) % sides
+    faces = [order[::-1].tolist(), (order + sides).tolist(),
+             *np.stack([order, following, following + sides, order + sides], axis=-1).tolist()]
+    return Mesh(vertices, faces, material=material, name=name)
+
+
+@SHAPES3D.register
+def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Material | str | None = None,
+            name: str | None = None) -> Mesh:
+    """A solid made by pushing a flat outline back and front along z: a letter, a logo, a keycap in plan.
+
+    Parameters
+    ----------
+    outline : shape, PathData, str or array_like
+        One closed outline. Points ``(N, 2)`` lie in the world's xy plane, y up; a shape, path data or a
+        path string is read as drawn on the page, y down, so it stands upright facing the front, and its
+        curves become straight pieces.
+    depth : float, optional
+        Thickness along z, centered on ``z = 0``. Defaults to 1.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        A polygon facing the front (+z), one facing the back and a quad per edge of the outline; the
+        outline keeps its x and y.
+
+    Raises
+    ------
+    ValueError
+        If the depth is not positive, the outline has fewer than three distinct corners, encloses no area,
+        or has more than one piece (holes are not supported).
+
+    See Also
+    --------
+    prism : A regular polygon extruded along y.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter import scene3d
+    >>> wedge = scene3d.extrude([(0, 0), (2, 0), (0, 1)], depth=0.5)
+    >>> wedge.face_sizes.tolist(), wedge.vertices[:, 2].max().item()
+    ([3, 3, 4, 4, 4], 0.25)
+    >>> key = scene3d.extrude(svg.rect(0, 0, 1, 1, rx=0.2), depth=0.3)
+    >>> key.vertices[:, 1].min().item(), key.vertices[:, 1].max().item()
+    (-1.0, 0.0)
+    """
+    _positive(depth)
+    flat = _outline_points(outline)
+    flat = flat[np.any(np.abs(flat - np.roll(flat, 1, axis=0)) > EPSILON, axis=1)]
+    if len(flat) < 3:
+        raise ValueError(f"an outline to extrude has at least 3 distinct corners, got {len(flat)}")
+    x, y = flat[:, 0], flat[:, 1]
+    area = (x * np.roll(y, -1) - np.roll(x, -1) * y).sum() / 2
+    if abs(area) < EPSILON:
+        raise ValueError("the outline to extrude encloses no area")
+    if area < 0:
+        flat = flat[::-1]
+    count = len(flat)
+    front = np.column_stack([flat, np.full(count, depth / 2)])
+    back = np.column_stack([flat, np.full(count, -depth / 2)])
+    order = np.arange(count)
+    following = (order + 1) % count
+    faces = [(order + count).tolist(), order[::-1].tolist(),
+             *np.stack([order, following, following + count, order + count], axis=-1).tolist()]
+    return Mesh(np.concatenate([back, front]) + 0.0, faces, material=material, name=name)
+
+
+def _outline_points(outline: Geometry | ArrayLike) -> np.ndarray:
+    """The corners ``(N, 2)`` of one closed outline in the world's xy plane, curves cut into straight pieces."""
+    from ....model.pathdata import PathData
+
+    if not isinstance(outline, (str, PathData)) and not hasattr(outline, "outline"):
+        points = np.array(outline, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 2:
+            raise ValueError(f"outline points have shape (N, 2), got {points.shape}")
+        return points
+    from ....ops._skia import geometry_data
+
+    data = geometry_data(outline if not isinstance(outline, str) else PathData(outline))[0]  # type: ignore[arg-type]
+    pieces = [piece for piece in data.subpaths() if len(piece.normalize()) > 1]
+    if len(pieces) != 1:
+        raise ValueError(f"extrude takes one closed outline, got {len(pieces)} pieces")
+    return _flatten(pieces[0]) * (1.0, -1.0)
+
+
+def _flatten(data: object) -> np.ndarray:
+    """The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""
+    from ....model.pathdata import endpoint_to_center
+    from ....model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
+    from ....model.transform import Point
+
+    steps = np.linspace(0.0, 1.0, CURVE_STEPS + 1)[1:, None]
+    points: list[np.ndarray] = []
+    current = np.zeros(2)
+    for command in data.normalize():  # type: ignore[attr-defined]
+        if isinstance(command, ClosePath):
+            continue
+        end = np.array([command.x, command.y], dtype=float)  # type: ignore[attr-defined]
+        if isinstance(command, (MoveTo, LineTo)):
+            points.append(end[None])
+        elif isinstance(command, CurveTo):
+            one, two = np.array([command.x1, command.y1]), np.array([command.x2, command.y2])
+            t = steps
+            points.append((1 - t) ** 3 * current + 3 * (1 - t) ** 2 * t * one + 3 * (1 - t) * t ** 2 * two + t ** 3 * end)
+        elif isinstance(command, QuadTo):
+            one, t = np.array([command.x1, command.y1]), steps
+            points.append((1 - t) ** 2 * current + 2 * (1 - t) * t * one + t ** 2 * end)
+        elif isinstance(command, ArcTo):
+            arc = endpoint_to_center(Point(*current), Point(*end), command.rx, command.ry, command.rotation,
+                                     command.large_arc, command.sweep)
+            points.append(end[None] if arc is None else arc.sample(CURVE_STEPS)[1:])
+        current = end
+    return np.concatenate(points)
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402

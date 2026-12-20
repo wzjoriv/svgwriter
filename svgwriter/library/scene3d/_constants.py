@@ -17,6 +17,7 @@ __all__ = [
     "BSP_CANDIDATES",
     "BSP_SPLIT_COST",
     "CENTER",
+    "CURVE_STEPS",
     "DEFAULT_COLOR",
     "DEFAULT_DISTANCE",
     "DEFAULT_FAR",
@@ -46,6 +47,8 @@ __all__ = [
     "PREVIEW_FOV",
     "PREVIEW_MARGIN",
     "PREVIEW_SIZE",
+    "PRISM_SIDES",
+    "ROUND_SEGMENTS",
     "SAVED_COMPRESSION_LEVEL",
     "SAVED_INLINE_VALUES",
     "SEAM_WIDTH",
@@ -108,6 +111,12 @@ JOIN_CHECKS: Final = 16
 
 SPHERE_SEGMENTS: Final = 32
 """Segments around a sphere's equator."""
+ROUND_SEGMENTS: Final = 4
+"""Faces across each rounded edge of a box, a quarter turn."""
+PRISM_SIDES: Final = 6
+"""Sides of a prism: a hexagonal column."""
+CURVE_STEPS: Final = 8
+"""Straight pieces each curve of an extruded outline becomes."""
 SPHERE_RINGS: Final = 16
 """Rings from a sphere's south pole to its north pole."""
 

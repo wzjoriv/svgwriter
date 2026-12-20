@@ -31,7 +31,8 @@ scene3d.View3D(balls, front, width=480, height=180)
 # The houses need roofs, and there is no roof primitive, so we make one. A `Mesh` is a list of corners and
 # a list of faces, each face the indices of its corners in counter-clockwise order as seen from outside.
 # Faces may have any number of corners. A roof is a prism: a triangle at each end and a four-cornered slope on
-# each side.
+# each side. (`scene3d.extrude([(-x, 0), (x, 0), (0, rise)], depth)` makes the same shape from its end outline;
+# building it by hand shows what a mesh is.)
 
 # %%
 def roof(width: float, depth: float, rise: float, color: str) -> scene3d.Mesh:
