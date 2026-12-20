@@ -441,6 +441,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLOUT_SHAPE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pathbuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
@@ -449,7 +450,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._callouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Outline</span><span class="p">,</span> <span class="n">outline_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
-    <span class="n">CALLOUT_SHAPE</span><span class="p">,</span>
     <span class="n">CROSS_THICKNESS_RATIO</span><span class="p">,</span>
     <span class="n">HEART_CURVES</span><span class="p">,</span>
     <span class="n">HEART_MIDLINE</span><span class="p">,</span>

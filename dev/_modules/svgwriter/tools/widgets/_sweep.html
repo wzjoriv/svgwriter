@@ -444,7 +444,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._gif</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode_gif_animation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._rgba</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_uint8</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_real</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp01</span><span class="p">,</span> <span class="n">is_real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ease</span>
@@ -582,7 +582,7 @@
 <span class="sd">        &gt;&gt;&gt; fade.values_at(1.0)</span>
 <span class="sd">        {'tone': '#808080'}</span>
 <span class="sd">        """</span>
-        <span class="n">progress</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">seconds</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># type: ignore[operator]</span>
+        <span class="n">progress</span> <span class="o">=</span> <span class="n">clamp01</span><span class="p">(</span><span class="n">seconds</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>  <span class="c1"># type: ignore[operator]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ease</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">progress</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ease</span><span class="p">(</span><span class="n">progress</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">fixed</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">track</span><span class="p">(</span><span class="n">progress</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">track</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tracks</span><span class="o">.</span><span class="n">items</span><span class="p">()}}</span></div>

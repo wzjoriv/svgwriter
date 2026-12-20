@@ -465,12 +465,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="nb">filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ALPHA_ROW</span><span class="p">,</span>
-    <span class="n">LUMA</span><span class="p">,</span>
     <span class="n">MOSAIC_DOT</span><span class="p">,</span>
     <span class="n">MOSAIC_SIZE</span><span class="p">,</span>
     <span class="n">NOISE_AMOUNT</span><span class="p">,</span>
     <span class="n">NOISE_FREQUENCY</span><span class="p">,</span>
     <span class="n">POSTERIZE_LEVELS</span><span class="p">,</span>
+    <span class="n">REC709_LUMA</span><span class="p">,</span>
     <span class="n">SHARPEN_AMOUNT</span><span class="p">,</span>
     <span class="n">STEP_SAMPLES</span><span class="p">,</span>
     <span class="n">THRESHOLD_LEVEL</span><span class="p">,</span>
@@ -592,7 +592,7 @@
 <span class="sd">    'matrix'</span>
 <span class="sd">    """</span>
     <span class="n">steep</span> <span class="o">=</span> <span class="mf">255.0</span>
-    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">weight</span> <span class="o">*</span> <span class="n">steep</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">LUMA</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">steep</span> <span class="o">*</span> <span class="n">level</span><span class="p">]</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">weight</span> <span class="o">*</span> <span class="n">steep</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">REC709_LUMA</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">steep</span> <span class="o">*</span> <span class="n">level</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">ALPHA_ROW</span><span class="p">)),</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span>
                   <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
