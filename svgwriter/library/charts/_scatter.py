@@ -24,6 +24,7 @@ from ._constants import (
 )
 from ._data import plain, times_of, values_of
 from ._frame import Axes, Frame, locate
+from ._parts import label_step
 from ._plot import Chart, nan_range, value_text
 from ._scale import seconds
 from ._style import font_size, role, series_role, text
@@ -56,6 +57,8 @@ class Scatter(Chart):
         Tick label formats. Defaults to None.
     ticks : int, optional
         About how many ticks each axis shows. Defaults to 5.
+    label_every : int, optional
+        Label every n-th category of a category x axis only. Defaults to None (as often as the labels fit).
     name : str, optional
         Series name for a legend. Defaults to None.
 
@@ -83,6 +86,7 @@ class Scatter(Chart):
     x_format: str | None = None
     y_format: str | None = None
     ticks: int = TICKS
+    label_every: int | None = None
     name: str | None = None
 
     legend_swatch: ClassVar[str] = "dot"
@@ -120,7 +124,7 @@ class Scatter(Chart):
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         xs, ys, shown = self._points()
         if isinstance(xs, list):
-            x = Axes("category", list(dict.fromkeys(xs)), self.x_label)
+            x = Axes("category", list(dict.fromkeys(xs)), self.x_label, every=label_step(self.label_every))
         elif times_of(self.x) is not None:
             x = Axes("time", nan_range(xs[shown]), self.x_label, nice=False, format=self.x_format, grid=True)
         else:

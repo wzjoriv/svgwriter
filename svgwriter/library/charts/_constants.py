@@ -39,6 +39,7 @@ __all__ = [
     "STACKED_AREA_OPACITY",
     "TEXT_MIDDLE",
     "TICKS",
+    "TICK_CLEARANCE",
     "TICK_ROTATION",
     "TITLE_GAP",
     "VALUE_HEADROOM",
@@ -62,6 +63,8 @@ TEXT_MIDDLE: Final = 0.35
 """Baseline offset, as a fraction of the font size, that centers a line of text on a point."""
 TICK_ROTATION: Final = -40.0
 """Angle of category labels too wide to sit side by side."""
+TICK_CLEARANCE: Final = 1.3
+"""Room, in font sizes, between stacked or slanted tick labels; closer labels are thinned to every n-th."""
 BAR_GAP: Final = 0.25
 """Share of each category's band left empty between bars."""
 GROUP_GAP: Final = 0.06
