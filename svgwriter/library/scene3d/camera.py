@@ -64,9 +64,9 @@ class Camera(Node):
         super().__init__(name=name)
         if not 0 < near < far:
             raise ValueError(f"a camera needs 0 < near < far, got near={near}, far={far}")
-        self.near = float(near)
-        self.far = float(far)
-        self.up = tuple(float(v) for v in as_point_3d(up, "up direction"))
+        self.near: float = float(near)
+        self.far: float = float(far)
+        self.up: tuple[float, ...] = tuple(float(v) for v in as_point_3d(up, "up direction"))
         self.translate(*(float(v) for v in as_point_3d(position, "position")))
         self.look_at(target, up=self.up)
 
@@ -216,7 +216,7 @@ class PerspectiveCamera(Camera):
                  far: float = DEFAULT_FAR, name: str | None = None) -> None:
         if not 0 < fov < 180:
             raise ValueError(f"fov is in degrees between 0 and 180, got {fov}")
-        self.fov = float(fov)
+        self.fov: float = float(fov)
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
@@ -262,7 +262,7 @@ class OrthographicCamera(Camera):
                  far: float = DEFAULT_FAR, name: str | None = None) -> None:
         if not height > 0:
             raise ValueError(f"an orthographic camera needs a positive height, got {height}")
-        self.height = float(height)
+        self.height: float = float(height)
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:

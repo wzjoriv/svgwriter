@@ -130,16 +130,21 @@ def test_to_page_result_lands_where_assigned() -> None:
     assert _close(b.to_page(b.center), (50, 0))
 
 
+def _at(x: object, y: object) -> tuple[float, float]:
+    assert isinstance(x, float) and isinstance(y, float)
+    return x, y
+
+
 def test_line_between_groups_converts_when_added() -> None:
     doc, g1, g2 = _two_groups()
     a = g1.add(svg.rect(10, 10))
     c = g2.add(svg.circle(1)).translate(30, 0)
     link = doc.line(a.center_right, c.center_left)
-    assert _close(link.to_page((link.x1, link.y1)), (70, 10))
-    assert _close(link.to_page((link.x2, link.y2)), (29, 100))
+    assert _close(link.to_page(_at(link.x1, link.y1)), (70, 10))
+    assert _close(link.to_page(_at(link.x2, link.y2)), (29, 100))
     inside = g2.add(svg.line(a.center, a.center + (5, 0)))
-    assert _close(inside.to_page((inside.x1, inside.y1)), (60, 10))
-    assert _close(inside.to_page((inside.x2, inside.y2)), (70, 10))
+    assert _close(inside.to_page(_at(inside.x1, inside.y1)), (60, 10))
+    assert _close(inside.to_page(_at(inside.x2, inside.y2)), (70, 10))
 
 
 @pytest.mark.parametrize("make", [lambda p: svg.circle(p, 2), lambda p: svg.ellipse(p, 2, 1),
@@ -237,7 +242,7 @@ def test_polyline_shapes_text_and_functions_convert_when_added() -> None:
     params = arrow.to_params()
     assert _close(arrow.to_page((params["x2"], params["y2"])), (70, 20))
     dot = g2.add(svg.paths.dot(a.center))
-    assert _close(dot.to_page((dot.cx, dot.cy)), (60, 10))
+    assert _close(dot.to_page(_at(dot.cx, dot.cy)), (60, 10))
 
 
 def test_reopened_shape_component_keeps_converted_parameters() -> None:

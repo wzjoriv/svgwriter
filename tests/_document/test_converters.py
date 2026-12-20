@@ -34,7 +34,9 @@ class BoxConverter(svg.formats.Converter):
         return svg.rect(0, 0, item.width, 10, fill="navy")
 
     def to(self, document: svg.Document, *, scale: float = 1) -> Box:
-        return Box(document.root.width * scale)
+        width = document.root.width
+        assert isinstance(width, float)
+        return Box(width * scale)
 
 
 @pytest.fixture

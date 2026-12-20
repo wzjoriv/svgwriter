@@ -54,9 +54,9 @@ class Material(Pictured):
         if not 0 <= opacity <= 1:
             raise ValueError(f"opacity is between 0 and 1, got {opacity}")
         self.color = color
-        self.opacity = float(opacity)
+        self.opacity: float = float(opacity)
         self.double_sided = double_sided
-        self.render_order = int(render_order)
+        self.render_order: int = int(render_order)
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
@@ -169,7 +169,7 @@ class Lambert(Material):
         if not 0 <= ambient <= 1:
             raise ValueError(f"ambient is between 0 and 1, got {ambient}")
         super().__init__(color, opacity=opacity, double_sided=double_sided, render_order=render_order)
-        self.ambient = float(ambient)
+        self.ambient: float = float(ambient)
 
     def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
         lit = np.clip(normals @ light, 0.0, 1.0)

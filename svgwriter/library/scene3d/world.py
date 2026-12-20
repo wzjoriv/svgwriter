@@ -51,7 +51,7 @@ class Node(Pictured):
     def __init__(self, *, name: str | None = None, visible: bool = True) -> None:
         self.name = name
         self.visible = visible
-        self.t = Matrix3D()
+        self.t: Matrix3D = Matrix3D()
         self.parent: Node | None = None
         self.children: list[Node] = []
 

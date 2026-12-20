@@ -11,7 +11,7 @@ from .names import svg_name
 
 if TYPE_CHECKING:
     from ..elements.core import Element
-    from ..units.lengths import Length  # noqa: F401  (named in the string type argument below)
+    from ..units.lengths import Length
 
 __all__ = ["Attr", "LengthAttr"]
 
@@ -118,6 +118,10 @@ class LengthAttr(Attr["float | Length"]):
 
     __slots__ = ()
 
+    @overload
+    def __get__(self, obj: None, owner: type | None = None) -> LengthAttr: ...
+    @overload
+    def __get__(self, obj: Element, owner: type | None = None) -> float | Length | None: ...
     def __get__(self, obj: Element | None, owner: type | None = None) -> Any:
         if obj is None:
             return self
@@ -131,3 +135,6 @@ class LengthAttr(Attr["float | Length"]):
         except (TypeError, ValueError):
             return raw
         return length.value if length.unit is Unit.NONE else length
+
+    def __set__(self, obj: Element, value: float | Length | str | None) -> None:
+        obj.set(self.key, value)
