@@ -1,0 +1,14 @@
+# The poster as a blueprint.
+name = "beach-cleanup-blueprint"
+extends = "theme.toml"
+
+[palette]
+background = "#16397a"
+foreground = "#e8f0ff"
+muted = "#a9c1ee"
+border = "#4f78c4"
+primary = "#0b2a66"
+secondary = "#ffd166"
+accent = "#ffffff"
+sand = "#2f5aa6"
+trail = "#ffd166"

@@ -17,5 +17,5 @@ def route(stations: Sequence[tuple[str, float, float]], *, family: svg.Typeface)
                       marker_mid=svg.markers.dot(2.4, role="route.marker"),
                       marker_end=svg.markers.arrow(3, role="route.marker")).as_role("route")
     for name, x, y in stations:
-        group += svg.text(name, x=x, y=y - 3.5, text_anchor="middle", font_family=family).as_role("caption", "on_photo")
+        group += svg.text(name, x=x, y=y - 3.5, text_anchor="middle", font_family=family).as_role("caption")
     return group
