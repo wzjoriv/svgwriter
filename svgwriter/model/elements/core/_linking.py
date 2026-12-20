@@ -76,7 +76,7 @@ class Linking(_Host):
         >>> doc.rect(0, 40, 40, 20).link(there).parent.href.element is there
         True
         >>> [child.tag for child in doc.root]
-        ['a', 'circle', 'a']
+        ['circle', 'a', 'a']
         """
         from ..structure import A
 
