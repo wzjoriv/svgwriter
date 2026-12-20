@@ -101,7 +101,7 @@
   "reportReturnType": 1
  },
  "tests/formats/export/_office/test_pptx_connect.py": {
-  "reportArgumentType": 5,
+  "reportArgumentType": 4,
   "reportAttributeAccessIssue": 9
  },
  "tests/formats/export/_office/test_pptx_guides.py": {
