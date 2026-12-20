@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from .._color._profiles import resolve_profiles
 from .._constants import CONTAINERS, NO_DECORATION, NONE, PRIMITIVE_PREFIX, TEXT_EFFECTS, VISIBILITY
+from .._generation import frozen_rules
 from .._tree import replace_in_parent
 from ._conditions import apply_conditions
 from ._instances import expand_uses
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
+    from ...ops._text_ops import GlyphBox
 
 __all__ = [
     "drop_foreign",
@@ -192,11 +194,14 @@ def native_text(text: Text) -> bool:
     return True
 
 
-def outlined(text: Text) -> Element:
-    """*text* as a ``<g>`` of per-run outline paths (keeps its transform, clip and opacity)."""
+def outlined(text: Text, boxes: list[GlyphBox] | None = None) -> Element:
+    """*text* as a ``<g>`` of per-run outline paths (keeps its transform, clip and opacity).
+
+    *boxes* are its glyph boxes when they are laid out already.
+    """
     from ...model.elements.structure import Group
 
-    runs = text.run_outlines()
+    runs = text._run_outlines(text.glyph_boxes() if boxes is None else boxes)
     group = Group(*runs, id=text.id, transform=text.matrix)
     for name in ("clip-path", "mask", "filter", "opacity", "display", "visibility"):
         if text.has(name):
@@ -291,32 +296,35 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     if isinstance(copy, Text):
         if keep_text is not None and keep_text(copy):
             return copy
-        if color_glyphs and _has_color(copy):
+        boxes = copy.glyph_boxes()
+        if color_glyphs and _has_color(boxes):
             from ...model.elements.structure import Group
 
-            whole = Group(outlined(copy), _color_layer(copy))
+            whole = Group(outlined(copy, boxes), _color_layer(copy))
         else:
-            whole = outlined(copy)
+            whole = outlined(copy, boxes)
         stroke_under_fill(whole)
         return whole
     rendered = {id(e) for e in drawable_order(copy)} if color_glyphs else set()
-    for text in [e for e in copy.iter() if isinstance(e, Text)]:
-        if keep_text is not None and keep_text(text):
-            continue
-        parent = text.parent
-        assert parent is not None
-        outline = outlined(text)
-        index = parent.children.index(text)
-        parent.remove(text)
-        parent.insert(index, outline)
-        if id(text) in rendered and _has_color(text):
-            parent.insert(index + 1, _color_layer(text))
+    with frozen_rules():  # swapping a text for its outlines leaves the sheets the other texts match alone
+        for text in [e for e in copy.iter() if isinstance(e, Text)]:
+            if keep_text is not None and keep_text(text):
+                continue
+            parent = text.parent
+            assert parent is not None
+            boxes = text.glyph_boxes()
+            outline = outlined(text, boxes)
+            index = parent.children.index(text)
+            parent.remove(text)
+            parent.insert(index, outline)
+            if id(text) in rendered and _has_color(boxes):
+                parent.insert(index + 1, _color_layer(text))
     stroke_under_fill(copy)
     return copy
 
 
-def _has_color(text: Text) -> bool:
-    return any(box.color is not None for box in text.glyph_boxes())
+def _has_color(boxes: list[GlyphBox]) -> bool:
+    return any(box.color is not None for box in boxes)
 
 
 def _color_layer(text: Text) -> Text:

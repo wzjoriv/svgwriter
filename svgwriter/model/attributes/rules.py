@@ -5,14 +5,13 @@ Style rules: parsing CSS sheets and collecting the rules a tree's ``<style>`` el
 from __future__ import annotations
 
 import re
-from collections.abc import Generator, Iterable
-from contextlib import contextmanager
-from contextvars import ContextVar
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
-from ..._internal._generation import bump, generation
+from ..._internal._generation import FROZEN_RULES as _FROZEN
+from ..._internal._generation import bump, frozen_rules, generation
 from ._constants import (
     AT_BLOCK_RE,
     CLASS_KEY,
@@ -35,9 +34,6 @@ if TYPE_CHECKING:
     from ..elements.core import Element
 
 __all__ = ["Rule", "RuleSet", "forget_rules", "frozen_rules", "parse_css", "rule_set", "rules_of", "set_class_rules"]
-
-_FROZEN: ContextVar[dict[int, tuple[Element, RuleSet]] | None] = ContextVar("svgwriter_frozen_rules", default=None)
-"""Each tree's rules for the open block, by root id; the root is kept so a reused id never matches."""
 
 
 @dataclass(frozen=True)
@@ -232,35 +228,6 @@ def rule_set(rules: Iterable[Rule]) -> RuleSet:
     True
     """
     return rules if isinstance(rules, RuleSet) else _shared(tuple(rules))
-
-
-@contextmanager
-def frozen_rules() -> Generator[None, None, None]:
-    """Collect each tree's style rules once for the block, for many lookups while no ``<style>`` changes.
-
-    Joins an enclosing block, so nesting is free.
-
-    Yields
-    ------
-    None
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.model.attributes.rules import frozen_rules, rules_of
-    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
-    >>> with frozen_rules():
-    ...     rules_of(doc) is rules_of(doc)
-    True
-    """
-    if _FROZEN.get() is not None:
-        yield
-        return
-    token = _FROZEN.set({})
-    try:
-        yield
-    finally:
-        _FROZEN.reset(token)
 
 
 def forget_rules(root: Element) -> None:
