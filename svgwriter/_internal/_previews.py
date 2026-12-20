@@ -482,6 +482,8 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return ring.path_effect(name)
     if kind == "size":
         return page_picture(entry)
+    if kind == "ramp":
+        return entry.__svgwriter__()
     if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
     if kind == "component":

@@ -92,9 +92,22 @@ def test_one_value_for_all_sits_on_the_group_when_inherited():
 def test_colormaps():
     assert svg.batch.colormap("grays", [0, 1, 2]).tolist() == [[0, 0, 0], [0.5, 0.5, 0.5], [1, 1, 1]]
     assert svg.batch.colormap("magma", [5], vmin=0, vmax=1)[0] == pytest.approx(svg.Color.from_string("#fcfdbf").rgba[:3])
-    assert set(svg.batch.colormaps()) >= {"viridis", "plasma", "inferno", "magma", "cividis", "turbo"}
+    assert set(svg.colors.ramps.list()) >= {"viridis", "plasma", "inferno", "magma", "cividis", "turbo"}
     with pytest.raises(ValueError, match="viridis"):
         svg.batch.colormap("rainbow", [1])
+
+
+def test_the_colormap_list_moved_to_the_ramps_catalog():
+    with pytest.raises(AttributeError, match=r"svg\.colors\.ramps\.list\(\)"):
+        svg.batch.colormaps  # noqa: B018
+
+
+def test_a_colormap_takes_a_ramp_and_keeps_the_shape_of_the_values():
+    ramp = svg.colors.Ramp(["black", "white"], stops=[-10, 30], space="srgb")
+    colors = svg.batch.colormap(ramp, [[0, 5], [10, 15]], vmin=0, vmax=10)
+    assert colors.shape == (2, 2, 3)
+    assert colors[0, 1].tolist() == pytest.approx([0.5, 0.5, 0.5])
+    assert svg.batch.colormap("viridis", [4, 4, 4]).tolist() == [list(svg.colors.ramps.viridis.colors[0].rgb)] * 3
 
 
 def test_a_colormap_of_your_own_colors_spaces_them_evenly():

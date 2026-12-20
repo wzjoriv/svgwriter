@@ -21,8 +21,8 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 | Chart | Draws |
 | --- | --- |
 | `Bar(data, direction="vertical", stacked=False)` | bars on a zero baseline; several series side by side or stacked |
-| `Line(data, x=None, markers=False)` | one line per series, over categories or numeric `x`; NaN breaks a line |
-| `Area(data, stacked=False)` | lines with the space under them filled |
+| `Line(data, x=None, markers=False, curve="linear")` | one line per series, over categories or numeric `x`; NaN breaks a line; `curve="smooth"` curves it through the points |
+| `Area(data, stacked=False, curve="linear")` | lines with the space under them filled |
 | `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like |
 | `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges) |
 | `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from the top, named around the outside |
@@ -235,6 +235,29 @@ doc.add(board).translate(16, 16)
 ```
 
 `legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices.
+
+### Color bars
+
+`svg.charts.ColorBar` is the key of a [color ramp](colors-and-images.md#ramps): a bar of its colors with tick
+labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a ramp, a
+registered ramp's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the ramp's
+own stops by default); `direction="vertical"` stands it up with the labels to its right. A scatter colored by
+values gives its own bar with `chart.colorbar()`:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+heat = svg.colors.Ramp(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
+rng = np.random.default_rng(3)
+x, y = rng.normal(size=(2, 400))
+scatter = svg.charts.Scatter(x, y, color=10 + 8 * x, colormap=heat)
+board = svg.VStack(svg.HStack(scatter, scatter.colorbar(direction="vertical", size=160, format="{:.0f}°"),
+                              gap=12, align="center"),
+                   svg.charts.ColorBar(heat, size=260, label="Temperature (°C)"), gap=16)
+doc = svg.Document(480, 340)
+doc.add(board).translate(16, 16)
+```
 
 ## Editing a chart
 
