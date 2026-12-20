@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator, Mapping
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ...errors import ThemeError
 from ..color.color import Color, as_color
 from ._constants import MAX_REFERENCE_DEPTH, REFERENCE_RE
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 __all__ = ["Palette"]
 
 
-class Palette(Mapping[str, Color], Drawable):
+class Palette(Mapping[str, Color], Pictured):
     """Immutable color roles, resolved once from literals, references, expressions and functions.
 
     Parameters

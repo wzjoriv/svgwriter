@@ -111,3 +111,8 @@ _PAINTED = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon"
 _DEFINITIONS = frozenset({"defs", "pattern", "clipPath", "mask", "marker", "symbol", "linearGradient",
                           "radialGradient", "filter"})
 """Containers whose children are not drawn in place, so they get no bounding box."""
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Union
 
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ...errors import ThemeError
 from ._constants import FONT_FAMILY, FONT_SIZES, FONT_WEIGHTS, MONOSPACE_FAMILY, SCALE_KEYS, TYPE_SCALE
 
@@ -35,7 +35,7 @@ def family_data(value: Family) -> str | list[str]:
 
 
 @dataclass(frozen=True)
-class Fonts(Drawable):
+class Fonts(Pictured):
     """Font families, named sizes (user units) and named weights.
 
     Parameters

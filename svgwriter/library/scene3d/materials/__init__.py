@@ -12,19 +12,21 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ...._internal._drawable import Drawable
+from ...._internal._pictured import Pictured
 from ...._internal._presets import MATERIALS
 from ....model.color import Color
 from ....model.theme.theme import THEMES, active_theme
 from .._constants import AMBIENT, DEFAULT_COLOR
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ....types import ColorLike
 
 __all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
 
 
-class Material(Drawable):
+class Material(Pictured):
     """What every material has: a color, an opacity and whether back faces show.
 
     Subclasses decide the color of each face from its normal (:meth:`shade`).
@@ -54,9 +56,9 @@ class Material(Drawable):
         if not 0 <= opacity <= 1:
             raise ValueError(f"opacity is between 0 and 1, got {opacity}")
         self.color = color
-        self.opacity = float(opacity)
+        self.opacity: float = float(opacity)
         self.double_sided = double_sided
-        self.render_order = int(render_order)
+        self.render_order: int = int(render_order)
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
@@ -169,7 +171,7 @@ class Lambert(Material):
         if not 0 <= ambient <= 1:
             raise ValueError(f"ambient is between 0 and 1, got {ambient}")
         super().__init__(color, opacity=opacity, double_sided=double_sided, render_order=render_order)
-        self.ambient = float(ambient)
+        self.ambient: float = float(ambient)
 
     def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
         lit = np.clip(normals @ light, 0.0, 1.0)
@@ -200,4 +202,10 @@ def as_material(value: Material | str | None) -> Material:
 
 from ...._internal._presets import browsing as _browsing  # noqa: E402
 
+get: Callable[[str], Callable[..., Material]]
 list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

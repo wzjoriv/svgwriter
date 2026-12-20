@@ -16,8 +16,8 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._drawable import Drawable
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
 from ._constants import (
     BUILTIN_PROFILES,
@@ -45,7 +45,7 @@ Range = tuple[float | None, float | None]
 
 
 @dataclass(frozen=True)
-class ColorSpaceDefinition(Drawable):
+class ColorSpaceDefinition(Pictured):
     """A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
 
     Parameters

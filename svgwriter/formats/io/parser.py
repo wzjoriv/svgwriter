@@ -288,3 +288,8 @@ def parse_file(path: PathLike, *, strictness: Strictness = Strictness.LENIENT, p
     """
     with open(path, "rb") as handle:
         return parse(handle.read(), strictness=strictness, plain=plain)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

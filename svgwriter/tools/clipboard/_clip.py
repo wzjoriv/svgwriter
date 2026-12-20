@@ -8,8 +8,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, TypeVar
 
-from ..._internal._drawable import Drawable
 from ..._internal._errors import ClipboardError
+from ..._internal._pictured import Pictured
 
 if TYPE_CHECKING:
     from ._backends import Backend
@@ -21,7 +21,7 @@ T = TypeVar("T")
 
 
 @dataclass(frozen=True)
-class ClipItem(Drawable):
+class ClipItem(Pictured):
     """One format on the clipboard: its MIME type, the system's name for it and its size in bytes.
 
     Parameters
@@ -52,7 +52,7 @@ class ClipItem(Drawable):
         return items_picture([self])
 
 
-class Clip(Drawable):
+class Clip(Pictured):
     """The clipboard as :func:`~svgwriter.tools.clipboard.paste` found it: every format on offer, raw.
 
     Nothing is read or converted until asked for: ``clip[mime]`` reads one format (once; later reads

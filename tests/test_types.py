@@ -18,13 +18,16 @@ from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
     "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
-    "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
+    "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
+    "TextAnchor", "DominantBaseline", "AlignmentBaseline", "Display", "Visibility", "Overflow", "PointerEvents", "Direction", "UnicodeBidi",
+    "WritingMode", "FontVariant", "FontStretch", "ColorInterpolation", "RenderingHint", "ImageRendering", "ShapeRendering", "TextRendering", "Cursor",
+    "FormatName", "RendererName",
 }
 
 ANY_ALLOWED = {
@@ -281,3 +284,126 @@ def test_point_attributes_are_typed_properties():
         assert typing.get_type_hints(getattr(BBox, name).fget)["return"] is Point
     for name in ("left", "right", "top", "bottom"):
         assert typing.get_type_hints(getattr(Placement, name).fget)["return"] is float
+
+
+SWEEP_SETUP = """
+import typing
+import numpy as np
+import svgwriter as svg
+
+moving = typing.cast(svg.types.Drawable, svg.circle(0, 0, 5))
+line = svg.text("Hello world", x=0, y=30)
+dot = svg.circle(0, 0, 5)
+scene = typing.cast(svg.video.Scene, None)
+
+
+def grow(element: svg.types.Drawable, progress: float, *, width: float = 40) -> None: ...
+"""
+SWEEP = [
+    ('reveal_type(svg.Color("red"))', '"Color"'),
+    ("reveal_type(svg.Color(1, 0.5, 0))", '"Color"'),
+    ('reveal_type(svg.Color([0.7, 0.1, 30], "oklch"))', '"Color"'),
+    ('reveal_type(svg.Color(np.zeros((2, 4, 3)), "oklab", alpha=0.5))', '"Color"'),
+    ('reveal_type(svg.Color(["red"] * 3, space="oklch"))', '"Color"'),
+    ("svg.Color(1, 0)", None),
+    ('svg.Color("red", "srgb")', None),
+    ("reveal_type(svg.circle(0, 0, 5).home)", '"Circle"'),
+    ("reveal_type(moving.matrix)", '"Matrix"'),
+    ("reveal_type(moving.home.matrix)", '"Matrix"'),
+    ("reveal_type(moving.translate(1, 2))", '"Transformable"'),
+    ("reveal_type(moving.place(1, 2))", '"Transformable"'),
+    ("reveal_type(line[0:5])", '"CharacterRange"'),
+    ("reveal_type(line[:5].translate(1))", '"CharacterRange"'),
+    ("reveal_type(line[::2])", "CharacterSelection"),
+    ("reveal_type(line[[0, 2]].translate(1, 2))", '"CharacterSelection"'),
+    ("reveal_type(line[[0, 2]].bbox)", '"BBox | None"'),
+    ("reveal_type(line[[0, 2]].isolate())", '"list[Text]"'),
+    ("reveal_type(dot.cx)", '"float | Length | None"'),
+    ('dot.cx = "5mm"', ""),
+    ('svg.text("a", text_anchor="midle")', None),
+    ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
+    ('svg.text("a", font_family=svg.Document(1, 1).theme.fonts.family)', ""),
+    ('svg.rect(0, 0, 1, 1).below(dot, align="middle")', None),
+    ('svg.HStack(dot, justify="between")', None),
+    ('svg.Document(1, 1).export("png")', ""),
+    ('reveal_type(svg.filters.get("blur")())', '"Filter"'),
+    ('reveal_type(svg.markers.get("arrow")())', '"Marker"'),
+    ('reveal_type(svg.fonts.get("x"))', '"Typeface"'),
+    ("reveal_type(svg.patterns.list())", '"list[str]"'),
+    ("reveal_type(svg.gradients.swatches())", '"Document"'),
+    ("svg.VStack(svg.Document(10, 10), dot, gap=2)", ""),
+    ("svg.Image(svg.Pixels(np.zeros((2, 2, 3))))", ""),
+    ("reveal_type(svg.Document(10, 10).root)", '"Svg"'),
+    ("reveal_type(scene.attach(dot, grow, begin=1, duration=0.5, width=3))", '"Circle"'),
+    ("reveal_type(scene.attach(dot, grow, width=3))", '"Circle"'),
+    ("scene.attach(dot, grow, widht=3)", None),
+]
+"""Each line of the editor sweep and what its ``reveal_type`` shows; "" means it type-checks, None that it must not."""
+
+
+@pytest.mark.skipif(_pyright() is None, reason="pyright not installed")
+def test_editor_sweep(tmp_path):
+    lines = [line for line, _ in SWEEP]
+    check = tmp_path / "sweep.py"
+    setup = textwrap.dedent(SWEEP_SETUP).strip().splitlines()
+    check.write_text("\n".join([*setup, *lines]) + "\n", encoding="utf-8")
+    root = Path(svg.__file__).resolve().parent.parent
+    (tmp_path / "pyrightconfig.json").write_text(json.dumps({
+        "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
+    }), encoding="utf-8")
+    pyright = _pyright()
+    assert pyright is not None
+    result = subprocess.run(
+        [pyright, "--outputjson", "--pythonpath", sys.executable, str(check)],
+        capture_output=True, text=True, cwd=tmp_path, timeout=300,
+    )
+    found: dict[int, list[dict]] = {}
+    for diagnostic in json.loads(result.stdout)["generalDiagnostics"]:
+        found.setdefault(diagnostic["range"]["start"]["line"] - len(setup), []).append(diagnostic)
+    problems = []
+    for index, (line, expected) in enumerate(SWEEP):
+        seen = found.get(index, [])
+        errors = [d["message"] for d in seen if d["severity"] == "error"]
+        if expected is None:
+            if not errors:
+                problems.append(f"{line}: expected a type error")
+            continue
+        revealed = [d["message"] for d in seen if "Type of" in d["message"]]
+        if not expected:
+            if errors:
+                problems.append(f"{line}: {errors}")
+            continue
+        if errors or not revealed or expected not in revealed[0] or "Unknown" in revealed[0]:
+            problems.append(f"{line}: {errors or revealed}")
+    assert not problems, "\n".join(problems)
+
+
+def test_format_and_renderer_names_match_their_registries():
+    names = typing.get_args(typing.get_args(svg.types.FormatName)[0])
+    assert set(names) == set(svg.formats.list())
+    assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)
+
+
+@pytest.mark.parametrize("preset", ["filters.drop_shadow", "markers.arrow", "patterns.dots", "gradients.sunset"])
+def test_preset_runtime_signatures_spell_out_keywords(preset):
+    import inspect
+
+    module, name = preset.split(".")
+    parameters = inspect.signature(getattr(getattr(svg, module), name)).parameters
+    assert "stroke_width" in parameters and "id" in parameters
+    assert list(parameters.values())[-1].kind is inspect.Parameter.VAR_KEYWORD
+
+
+def test_public_modules_list_no_private_names():
+    import importlib
+    import pkgutil
+
+    modules = [importlib.import_module(info.name) for info in pkgutil.walk_packages(svg.__path__, "svgwriter.")]
+    leaks = {}
+    for module in modules:
+        if any(part.startswith("_") for part in module.__name__.split(".")):
+            continue
+        hidden = [name for name in dir(module) if name.startswith("_") and not name.startswith("__")]
+        if hidden:
+            leaks[module.__name__] = hidden
+    assert not leaks, leaks

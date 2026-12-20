@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -64,8 +64,8 @@ class EventStart:
 
         return reference_picture(f"begins on {self.svg_value()}", self.source)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
 
     @property

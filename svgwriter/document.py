@@ -128,7 +128,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
                 root = Svg(width=width, height=height, **kwargs)
         else:
             release_role_filters(root)
-        self.root = root
+        self.root: Svg = root
         chosen = Theme.of(theme) if theme is not None else sheet_theme(root)
         self.theme = chosen or Theme.current()
         if chosen is None:

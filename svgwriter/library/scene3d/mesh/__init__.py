@@ -62,7 +62,7 @@ class Mesh(Node):
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
                  name: str | None = None, visible: bool = True, render_order: int = 0) -> None:
         super().__init__(name=name, visible=visible)
-        self.render_order = int(render_order)
+        self.render_order: int = int(render_order)
         points = np.array(vertices, dtype=float)
         corners = np.array(faces, dtype=np.intp)
         if points.ndim != 2 or points.shape[1] != 3:
@@ -75,7 +75,7 @@ class Mesh(Node):
         corners.setflags(write=False)
         self._vertices = points
         self._faces = corners
-        self.material = as_material(material)
+        self.material: Material = as_material(material)
 
     def __repr__(self) -> str:
         label = f" {self.name!r}" if self.name else ""

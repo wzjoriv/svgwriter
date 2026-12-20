@@ -15,12 +15,20 @@ Examples
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...ops.typeface import Typeface
+
 from ..._internal._presets import FONTS as _FONTS
 from ..._internal._presets import browsing as _browsing
 from .builder import FontBuilder
 
 __all__ = ["FontBuilder", "get", "list", "swatches"]
 
+get: Callable[[str], Typeface]
 list, get, swatches = _browsing(_FONTS, __name__)  # noqa: A001
 
 

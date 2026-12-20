@@ -42,8 +42,9 @@ class View3D(Group):
     """A 3D world rendered from a camera into a ``width`` by ``height`` box at the origin.
 
     The view is a group: one ``<path>`` per visible face, painted back to front, over a rectangle the size
-    of the view (filled with the background, else unpainted), so it places, aligns, scales and exports like
-    any element. It renders once, when made; make a new view to see later changes to the world.
+    of the view when a background paints it (a view with nothing to draw keeps an unpainted one, so it still has
+    its size), so it places, aligns, scales and exports like any element; without a background it measures as the
+    faces it shows. It renders once, when made; make a new view to see later changes to the world.
 
     Parameters
     ----------
@@ -84,8 +85,13 @@ class View3D(Group):
     >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
     >>> doc = svg.Document(200, 150)
     >>> view = doc.add(scene3d.View3D(world, camera, width=200, height=150))
-    >>> view.tag, len(view.faces), view.bbox
-    ('g', 3, BBox(x=0.0, y=0.0, width=200.0, height=150.0))
+    >>> view.tag, len(view.faces)
+    ('g', 3)
+    >>> view.bbox.width < 200
+    True
+    >>> filled = doc.add(scene3d.View3D(world, camera, width=200, height=150, background="white"))
+    >>> filled.bbox
+    BBox(x=0.0, y=0.0, width=200.0, height=150.0)
 
     Notes
     -----
@@ -115,8 +121,10 @@ class View3D(Group):
         check_modes(visibility, hidden)
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
-        self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
-        for face in render(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam)):
+        faces = render(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam))
+        if paint is not None or not faces:
+            self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        for face in faces:
             self.add(face_path(face))
         self._world = world
         self._camera = camera
@@ -333,3 +341,8 @@ def material_preview(material: Material) -> View3D:
     pair.add(box(material=material)).translate(-0.7, 0, 0)
     pair.add(sphere(material=material)).translate(0.7, 0, 0)
     return _framing(pair)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

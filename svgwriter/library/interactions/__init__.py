@@ -16,6 +16,8 @@ from ..._internal._presets import browsing
 from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_SECONDS
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ...model.elements.core import Element
     from ...types import ColorLike, LengthLike
 
@@ -37,7 +39,8 @@ def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike 
     element : Element
         The element.
     fill, stroke : ColorLike, optional
-        Paint under the pointer: a color, a ``url(#id)`` reference to paint already in the document, or a gradient or
+        Paint under the pointer: a color, a theme palette name (``"foreground"``) or role name (``"outline"``), a
+        ``url(#id)`` reference to paint already in the document, or a gradient or
         pattern element, which joins ``<defs>``.
     stroke_width : LengthLike, optional
         Stroke width under the pointer.
@@ -117,6 +120,7 @@ def highlight(element: Element, *, stroke: ColorLike = "#f59e0b", stroke_width: 
     add_hover_style(element, stroke=stroke, stroke_width=stroke_width)
 
 
+get: Callable[[str], Callable[..., None]]
 list, get = browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

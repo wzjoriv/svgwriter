@@ -9,7 +9,7 @@ Matrices, transform lists, path data and bounding boxes.
 
 .. autoclass:: svgwriter.model.transform.Matrix
    :members:
-   :inherited-members: Drawable
+   :inherited-members: Pictured
 
 .. autoclass:: svgwriter.model.transform.Transform
    :members:
@@ -25,5 +25,5 @@ Matrices, transform lists, path data and bounding boxes.
 
 .. autoclass:: svgwriter.model.pathdata.PathData
    :members:
-   :inherited-members: Drawable
+   :inherited-members: Pictured
 ```

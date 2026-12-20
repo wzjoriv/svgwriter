@@ -6,7 +6,7 @@ Colors and paints. The named colors, `as_color` and `convert_array` live in
 ```{eval-rst}
 .. autoclass:: svgwriter.Color
    :members:
-   :inherited-members: Drawable
+   :inherited-members: Pictured
 
 .. autoclass:: svgwriter.types.PaintKeyword
    :members:

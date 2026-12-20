@@ -4,7 +4,10 @@ Constants for the Excalidraw exporter and reader.
 
 from __future__ import annotations
 
-from typing import Final
+from typing import TYPE_CHECKING, Final
+
+if TYPE_CHECKING:
+    from ....types import TextAnchor
 
 __all__ = [
     "ANCHORS", "ARROW_LENGTH", "ARROW_SPREAD", "ASCENT", "EXPORT_FAMILIES", "EXPORT_TOLERANCE", "FONTS",
@@ -17,7 +20,7 @@ FONTS: Final = {1: "Virgil, Segoe Print, cursive", 2: "Helvetica, Arial, sans-se
                 3: "Cascadia Code, Consolas, monospace", 5: "Excalifont, Segoe Print, cursive",
                 6: "Nunito, Arial, sans-serif", 7: "Lilita One, Arial, sans-serif",
                 8: "Comic Shanns, Comic Sans MS, cursive"}
-ANCHORS: Final = {"left": "start", "center": "middle", "right": "end"}
+ANCHORS: Final[dict[str, TextAnchor]] = {"left": "start", "center": "middle", "right": "end"}
 ROUND_RADIUS: Final = 32.0
 ROUND_FRACTION: Final = 0.25
 LINE_HEIGHT: Final = 1.25

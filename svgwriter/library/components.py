@@ -22,6 +22,9 @@ from .._internal._component import COMPONENTS, component
 from .._internal._presets import browsing
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from .._internal._component import FunctionComponent
     from ..document import Document
 
 # -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)
@@ -128,6 +131,7 @@ __all__ = ["categories", "component", "get", "list", "swatches"]
 _UNSORTED = "other"
 """The category of components that declare none."""
 
+get: Callable[[str], type | FunctionComponent[..., Any]]
 _all, get, _sheet = browsing(COMPONENTS, __name__)
 
 

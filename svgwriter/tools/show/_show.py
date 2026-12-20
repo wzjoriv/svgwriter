@@ -9,7 +9,7 @@ from collections.abc import Callable
 from typing import Any
 
 from ..._internal import _platform
-from ..._internal._drawable import VIEWERS
+from ..._internal._pictured import VIEWERS
 from ...document import Document
 from ._constants import TITLE, TK_HINT
 from ._pictures import document_of, side_by_side

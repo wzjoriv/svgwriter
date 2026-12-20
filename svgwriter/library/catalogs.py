@@ -34,3 +34,8 @@ interpolators: Final[Catalog[Any]] = Catalog(_presets.INTERPOLATORS)
 """Interpolators by name, as ``svg.ops.interpolate`` and tweens use them."""
 shapes3d: Final[Catalog[Any]] = Catalog(_presets.SHAPES3D)
 """3D meshes by name, as ``svg.scene3d.<name>()`` makes them."""
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

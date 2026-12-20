@@ -170,3 +170,8 @@ def py_name(name: str) -> str:
         return "".join("_" + c.lower() if c.isupper() else c for c in name)
     py = name.replace(":", "_").replace("-", "_")
     return py + "_" if py in ("class", "in", "from") else py
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

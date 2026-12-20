@@ -23,13 +23,13 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["VIEWERS", "Drawable", "inline_html", "notebook_markup", "shows_on_github"]
+__all__ = ["VIEWERS", "Pictured", "inline_html", "notebook_markup", "shows_on_github"]
 
 VIEWERS: Final[dict[str, Callable[..., Any]]] = {}
 """How drawings are shown, filled in by ``svgwriter.tools.show``: ``"show"`` is :func:`svgwriter.show`."""
 
 
-class Drawable:
+class Pictured:
     """Mixin: ``__svgwriter__`` builds an element picture; ``_repr_svg_``/``_repr_png_`` show it in notebooks."""
 
     __slots__ = ()
