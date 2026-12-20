@@ -93,7 +93,7 @@ ring.center = (190, 30)
 
 ## Tutorial
 
-The [`tutorial/`](https://wzjoriv.github.io/svgwriter/stable/tutorial/) is a course of eleven modules, from a first drawing to shapes, color, images, text, layout, animation, interactivity, export and data graphics, ending in a capstone, plus a short path for people in a hurry; each lesson is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see the [index](https://wzjoriv.github.io/svgwriter/stable/tutorial/), or read the course [on the docs site](https://wzjoriv.github.io/svgwriter/stable/tutorial/index.html)).
+The [`tutorial/`](https://wzjoriv.github.io/svgwriter/stable/tutorial/) is a course of twelve modules, from a first drawing to shapes, color, images, text, layout, animation, 3D, interactivity, export and data graphics, ending in a capstone, plus a short path for people in a hurry; each lesson is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see the [index](https://wzjoriv.github.io/svgwriter/stable/tutorial/), or read the course [on the docs site](https://wzjoriv.github.io/svgwriter/stable/tutorial/index.html)).
 
 | | | | |
 |:---:|:---:|:---:|:---:|

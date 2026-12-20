@@ -6,9 +6,9 @@ Draw pictures, diagrams, animations, slides and fonts with plain Python, one sma
 pip install pysvgwriter
 ```
 
-The course has eleven modules, from a first drawing to interactivity, export and data graphics, and ends
+The course has twelve modules, from a first drawing to 3D, interactivity, export and data graphics, and ends
 with a capstone. Most modules end with a small project that puts their skills together. Some lessons need an extra: `pip install "pysvgwriter[office]"` for
-PowerPoint, `[math]` for formulas, `[widget]` for notebook controls and `[fonts]` for making fonts.
+PowerPoint, `[math]` for formulas, `[3d]` for 3D, `[widget]` for notebook controls and `[fonts]` for making fonts.
 
 **Start here: [1.1 Your first drawing](01_basics/01_first_drawing/).** Each lesson folder holds a script, a
 notebook of the same name that shows every step as a picture, and an `assets/` folder for the photos and
@@ -82,6 +82,11 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 7.3 | [Scenes and video](07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
 | 7.4 | [Make a short explainer video](07_motion/04_explainer_video/) | A 30-second video on where sine waves come from, a cut of it and a thumbnail |
 | 7.5 | [Project: animated title](07_motion/05_project_animated_title/) | The opening title of a video channel |
+| **8** | **[3D](08_3d/)** | |
+| 8.1 | [Your first 3D scene](08_3d/01_first_scene/) | A still life of a table with a ball and a block, framed on a card |
+| 8.2 | [Cameras, materials and labels](08_3d/02_cameras_and_labels/) | A tiny town through three cameras, and an isometric map with labels on its houses |
+| 8.3 | [Layout in 3D](08_3d/03_layout_3d/) | A pile and a shelf of books, a 3D bar chart of a month of running and a hand of cards |
+| 8.4 | [Project: podium](08_3d/04_project_podium/) | A science fair podium with medals and names, circled by the camera |
 | **9** | **[Interactivity](09_interactivity/)** | |
 | 9.1 | [Live preview](09_interactivity/01_live_preview/) | A badge shown step by step, side by side, mid-animation and tuned with sliders |
 | 9.2 | [Events](09_interactivity/02_events/) | A control panel whose buttons switch a lamp on and off |
