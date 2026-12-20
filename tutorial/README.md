@@ -28,7 +28,7 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 7. [5.1 Typography](05_text/01_typography/)
 8. [6.1 Layout](06_layout/01_layout/)
 9. [7.1 Animation](07_motion/01_animation/)
-10. [9.1 Formats](09_export_and_interop/01_formats/)
+10. [10.1 Formats](10_export_and_interop/01_formats/)
 
 ## All lessons
 
@@ -82,22 +82,22 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 7.3 | [Scenes and video](07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
 | 7.4 | [Make a short explainer video](07_motion/04_explainer_video/) | A 30-second video on where sine waves come from, a cut of it and a thumbnail |
 | 7.5 | [Project: animated title](07_motion/05_project_animated_title/) | The opening title of a video channel |
-| **8** | **[Interactivity](08_interactivity/)** | |
-| 8.1 | [Live preview](08_interactivity/01_live_preview/) | A badge shown step by step, side by side, mid-animation and tuned with sliders |
-| 8.2 | [Events](08_interactivity/02_events/) | A control panel whose buttons switch a lamp on and off |
-| 8.3 | [Widgets and explore](08_interactivity/03_widgets/) | A playing card with sliders and buttons, and an animated sweep |
-| **9** | **[Export and interop](09_export_and_interop/)** | |
-| 9.1 | [Formats](09_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
-| 9.2 | [Print sizes and units](09_export_and_interop/02_print_sizes/) | An A6 postcard in millimeters, printed at 300 dpi |
-| 9.3 | [PowerPoint](09_export_and_interop/03_powerpoint/) | A quarterly review deck with an editable equation |
-| 9.4 | [Import](09_export_and_interop/04_import/) | A café sign made in Inkscape, edited by its names, with a pasted icon, printed to PDF and read back |
-| 9.5 | [Batches](09_export_and_interop/05_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
-| 9.6 | [Project: slide deck](09_export_and_interop/06_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
-| **10** | **[Data graphics](10_data_graphics/)** | |
-| 10.1 | [Diagrams and graphs](10_data_graphics/01_diagrams/) | A Mermaid flowchart, an Excalidraw sketch and a network graph |
-| 10.2 | [Charts](10_data_graphics/02_charts/) | A dashboard of native charts with a title and legend, and a matplotlib figure |
-| 10.3 | [Maps](10_data_graphics/03_maps/) | A map of a made-up island from GeoJSON |
-| **11** | **[Capstone](11_capstone/)** | |
-| 11.1 | [Project files](11_capstone/01_project_files/) | Social cards for a book club, from svgwriter new to build |
-| 11.2 | [Logo](11_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
-| 11.3 | [Project: brand kit](11_capstone/03_project_brand_kit/) | A bakery's logo, palette, business card and banner from one hue |
+| **9** | **[Interactivity](09_interactivity/)** | |
+| 9.1 | [Live preview](09_interactivity/01_live_preview/) | A badge shown step by step, side by side, mid-animation and tuned with sliders |
+| 9.2 | [Events](09_interactivity/02_events/) | A control panel whose buttons switch a lamp on and off |
+| 9.3 | [Widgets and explore](09_interactivity/03_widgets/) | A playing card with sliders and buttons, and an animated sweep |
+| **10** | **[Export and interop](10_export_and_interop/)** | |
+| 10.1 | [Formats](10_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
+| 10.2 | [Print sizes and units](10_export_and_interop/02_print_sizes/) | An A6 postcard in millimeters, printed at 300 dpi |
+| 10.3 | [PowerPoint](10_export_and_interop/03_powerpoint/) | A quarterly review deck with an editable equation |
+| 10.4 | [Import](10_export_and_interop/04_import/) | A café sign made in Inkscape, edited by its names, with a pasted icon, printed to PDF and read back |
+| 10.5 | [Batches](10_export_and_interop/05_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
+| 10.6 | [Project: slide deck](10_export_and_interop/06_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
+| **11** | **[Data graphics](11_data_graphics/)** | |
+| 11.1 | [Diagrams and graphs](11_data_graphics/01_diagrams/) | A Mermaid flowchart, an Excalidraw sketch and a network graph |
+| 11.2 | [Charts](11_data_graphics/02_charts/) | A dashboard of native charts with a title and legend, and a matplotlib figure |
+| 11.3 | [Maps](11_data_graphics/03_maps/) | A map of a made-up island from GeoJSON |
+| **12** | **[Capstone](12_capstone/)** | |
+| 12.1 | [Project files](12_capstone/01_project_files/) | Social cards for a book club, from svgwriter new to build |
+| 12.2 | [Logo](12_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
+| 12.3 | [Project: brand kit](12_capstone/03_project_brand_kit/) | A bakery's logo, palette, business card and banner from one hue |

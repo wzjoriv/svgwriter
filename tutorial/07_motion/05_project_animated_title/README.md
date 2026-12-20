@@ -123,7 +123,7 @@ baked
 
 <p align="center"><img src="outputs/11-1.svg" alt="Figure 3 of Project: an animated title" width="400"></p>
 
-Save an animated SVG and a small GIF. Next: [8.1 Live preview](../../08_interactivity/01_live_preview/)
+Save an animated SVG and a small GIF. Next: [9.1 Live preview](../../09_interactivity/01_live_preview/)
 redraws a picture every time you save.
 
 ```python

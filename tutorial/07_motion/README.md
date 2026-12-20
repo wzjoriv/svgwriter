@@ -16,6 +16,6 @@ After this module you can:
 
 **Needs:** Nothing extra; rendering video (lesson 4, and from the command line) needs ffmpeg. Builds on the modules before it.
 
-Next module: [8 Interactivity](../08_interactivity/).
+Next module: [9 Interactivity](../09_interactivity/).
 
 Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python animation.py`.
