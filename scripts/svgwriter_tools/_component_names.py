@@ -88,7 +88,7 @@ def block() -> str:
     """The generated block: built-in names with their types under ``if TYPE_CHECKING:``, nested groups for
     dotted prefixes. stubpy carries it into the stub."""
     groups = _groups()
-    body = ["if TYPE_CHECKING:", "    import svgwriter", ""]
+    body = []
     for prefix in sorted(p for p in groups if p):
         body += [f"    class {_group_class(prefix)}:", f'        """The built-in components under ``{prefix}.``."""', ""]
         body += _lines(groups[prefix], "        ")
@@ -97,7 +97,14 @@ def block() -> str:
         body.append("")
     body += _lines(groups.get("", []), "    ")
     body += [f"    {prefix}: {_group_class(prefix)}" for prefix in sorted(p for p in groups if p)]
-    return "\n".join([BEGIN, *body, END])
+    imports = [f"    import {name}" for name in _modules(body)]
+    return "\n".join([BEGIN, "if TYPE_CHECKING:", "    import svgwriter", *imports, "", *body, END])
+
+
+def _modules(lines: list[str]) -> list[str]:
+    """The ``svgwriter`` submodules the typed names refer to; each needs its own import for type checkers."""
+    found = {match.rsplit(".", 1)[0] for line in lines for match in re.findall(r"svgwriter(?:\.\w+)+", line)}
+    return sorted(found - {"svgwriter"})
 
 
 def _replaced(path: Path, text: str) -> str:
