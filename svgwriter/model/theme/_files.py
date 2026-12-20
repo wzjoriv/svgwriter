@@ -157,7 +157,7 @@ class ThemeFiles:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> text = '''# brand colours
+        >>> text = '''# brand colors
         ... extends = "paper"
         ...
         ... [palette]
@@ -165,7 +165,7 @@ class ThemeFiles:
         ... '''
         >>> theme = svg.Theme.from_toml(text).replace(palette={"accent": "{palette.primary}"})
         >>> print(theme.to_toml())
-        # brand colours
+        # brand colors
         extends = "paper"
         <BLANKLINE>
         [palette]

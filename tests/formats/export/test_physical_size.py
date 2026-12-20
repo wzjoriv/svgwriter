@@ -81,7 +81,7 @@ def test_a_foreign_eps_point_reads_as_four_thirds_of_a_user_unit():
     assert tuple(doc[0].bbox) == pytest.approx((0, 36, 24, 12))
 
 
-def test_a_foreign_tikz_centimetre_reads_as_its_user_units():
+def test_a_foreign_tikz_centimeter_reads_as_its_user_units():
     doc = formats.reader("tikz").read(rb"\begin{tikzpicture}\fill (0,0) rectangle (2.54,1);\end{tikzpicture}")
     assert doc[0].bbox.width == pytest.approx(96)
 

@@ -60,7 +60,7 @@ def value_data(value: Any) -> Any:
         return value
     if isinstance(value, Color):
         if value._icc is not None:
-            raise TypeError("ICC colours can't be saved in a 3D view")
+            raise TypeError("ICC colors can't be saved in a 3D view")
         return {"rgba": [float(value.r), float(value.g), float(value.b), float(value.a)]}
     if isinstance(value, tuple) and all(isinstance(item, (int, float)) for item in value):
         return {"tuple": list(value)}

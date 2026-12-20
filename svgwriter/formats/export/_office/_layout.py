@@ -224,10 +224,10 @@ def _text_box(document: Document, block: Any) -> TextBox | None:
         paragraphs, settings = _plain_block(block)
         fitted = (1.0, 0.0)
     settings = replace(settings, insets=tuple(side * stretch for side in settings.insets))
-    centre = matrix.map(local.x + local.width / 2, local.y + local.height / 2)
+    center = matrix.map(local.x + local.width / 2, local.y + local.height / 2)
     box_width, box_height = local.width * stretch, local.height * stretch
     return TextBox(tuple(scaled(paragraph, stretch) for paragraph in paragraphs), settings, fitted,
-                   centre.x - box_width / 2, centre.y - box_height / 2, box_width, box_height,
+                   center.x - box_width / 2, center.y - box_height / 2, box_width, box_height,
                    math.degrees(math.atan2(matrix.b, matrix.a)), block)
 
 

@@ -276,7 +276,7 @@ def colorant_names(source: Any) -> tuple[str, ...]:
     return tuple(name for name, _ in table) if table else ()
 
 
-def channel_index(names: Sequence[str], name: str, *, what: str = "this colour") -> int:
+def channel_index(names: Sequence[str], name: str, *, what: str = "this color") -> int:
     """The index of the channel called *name* among *names*, matched case-insensitively.
 
     Parameters
@@ -286,7 +286,7 @@ def channel_index(names: Sequence[str], name: str, *, what: str = "this colour")
     name : str
         The name to find, e.g. ``"k"`` or ``"PANTONE 185 C"``.
     what : str, optional
-        What the names belong to, for the error. Defaults to ``"this colour"``.
+        What the names belong to, for the error. Defaults to ``"this color"``.
 
     Returns
     -------

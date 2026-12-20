@@ -14,7 +14,7 @@ class TitleBlock(NamedTuple):
 
 
 def title_block(title: str, subtitle: str, *, x: float, y: float, gap: float = 36) -> TitleBlock:
-    """The title at (x, y) and the subtitle *gap* below it, left-aligned, coloured by the theme's roles."""
+    """The title at (x, y) and the subtitle *gap* below it, left-aligned, colored by the theme's roles."""
     heading = svg.text(title, x=x, y=y).as_role("title")
     caption = svg.text(subtitle, x=x, y=y + gap).as_role("subtitle")
     return TitleBlock(svg.Group(heading, caption), heading, caption)

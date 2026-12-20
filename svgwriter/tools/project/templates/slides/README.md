@@ -29,4 +29,4 @@ svgwriter build --format pdf   # one format only
 - A new slide: copy `scenes/closing.py`, rename the class, export it from `scenes/__init__.py` and add it to
   `slides` in `main.py`.
 - Something on every slide (a logo, a footer): draw it once in `Slide.build`.
-- Colours and fonts: edit `theme.toml`; the code only names roles.
+- Colors and fonts: edit `theme.toml`; the code only names roles.

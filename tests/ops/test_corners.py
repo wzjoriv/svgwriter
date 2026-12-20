@@ -40,7 +40,7 @@ class TestRounding:
         clipped = round_corners("M0 0 H2 V2 H0 Z", 5)
         assert str(clipped).count("A1 1") == 4
 
-    def test_lengths_and_curved_neighbours(self):
+    def test_lengths_and_curved_neighbors(self):
         assert str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corners(svg.px(2)).d).startswith("M0 0 L8 0 A2 2")
         bent = round_corners("M0 0 Q5 -5 10 0 L10 10", 1)
         assert "C" in str(bent) and corners(bent) == []

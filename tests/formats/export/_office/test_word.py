@@ -166,9 +166,9 @@ def _themed(fill="", line="", style="", color=None):
     paragraph._p.append(etree.fromstring(_SHAPE.format(fill=fill, line=line, style=style)))
     if color:
         run = paragraph.add_run("themed")
-        colour = etree.SubElement(run._r.get_or_add_rPr(), f"{{{docx.oxml.ns.nsmap['w']}}}color")
+        node = etree.SubElement(run._r.get_or_add_rPr(), f"{{{docx.oxml.ns.nsmap['w']}}}color")
         for name, value in color.items():
-            colour.set(f"{{{docx.oxml.ns.nsmap['w']}}}{name}", value)
+            node.set(f"{{{docx.oxml.ns.nsmap['w']}}}{name}", value)
     for rel in word.part.rels.values():
         if rel.reltype.endswith("/theme"):
             rel.target_part._blob = _THEME.encode()
@@ -183,14 +183,14 @@ def _fill(doc):
     return path.get("fill"), path.get("stroke")
 
 
-def test_shape_theme_colours_resolve_from_the_theme():
+def test_shape_theme_colors_resolve_from_the_theme():
     fill, stroke = _fill(_themed(
         fill='<a:solidFill><a:schemeClr val="accent2"/></a:solidFill>',
         line='<a:ln w="12700"><a:solidFill><a:schemeClr val="tx2"/></a:solidFill></a:ln>'))
     assert str(fill) == "#0000ff" and str(stroke) == "#102030"
 
 
-def test_shape_theme_colours_follow_luminance_tint_and_shade():
+def test_shape_theme_colors_follow_luminance_tint_and_shade():
     def fill_of(change):
         return svg.Color.from_string(str(_fill(_themed(
             fill=f'<a:solidFill><a:schemeClr val="accent1">{change}</a:schemeClr></a:solidFill>'))[0]))
@@ -212,7 +212,7 @@ def test_shape_style_references_use_the_theme():
     assert str(fill) == "#aa00aa" and str(stroke) == "#00aa00"
 
 
-def test_run_theme_colours_resolve_with_tint_and_shade():
+def test_run_theme_colors_resolve_with_tint_and_shade():
     def fill_of(**attributes):
         doc = _themed(color=attributes)
         return next(e for e in doc.root.iter() if e.tag == "tspan").get("fill")

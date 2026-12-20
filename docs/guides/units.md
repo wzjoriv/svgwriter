@@ -160,7 +160,7 @@ reference length. `dpi=` on raster exports sets pixels per inch (96 is `scale=1`
 
 ## Calculating with units
 
-Multiplying and dividing lengths and angles works like a maths problem: the dimensions travel with the
+Multiplying and dividing lengths and angles works like a math problem: the dimensions travel with the
 numbers as powers of length and angle. A length times a length is an area (a `Quantity`), dividing
 it by a length gives a length again, and a length over a length is a plain number. An attribute only
 accepts the dimension it needs, so mistakes surface where the value is used:

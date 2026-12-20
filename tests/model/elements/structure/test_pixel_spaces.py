@@ -82,11 +82,11 @@ def test_to_array_returns_a_copy():
 def test_shape_and_space_errors():
     with pytest.raises(ValueError, match=r"'cmyk' takes \(H, W, 4\) or \(H, W, 5\)"):
         svg.Image(np.zeros((1, 1, 3)), space="cmyk")
-    with pytest.raises(ValueError, match="unknown colour space 'rgb'"):
+    with pytest.raises(ValueError, match="unknown color space 'rgb'"):
         svg.Image(np.zeros((1, 1, 3)), space="rgb")
-    with pytest.raises(ValueError, match="unknown colour space"):
+    with pytest.raises(ValueError, match="unknown color space"):
         svg.Image(np.zeros((1, 1, 3))).to_array("nope")
-    with pytest.raises(ValueError, match="already have a colour space"):
+    with pytest.raises(ValueError, match="already have a color space"):
         Pixels.from_array(Pixels.from_array(np.zeros((1, 1, 3))), space="lab")
 
 
@@ -130,7 +130,7 @@ class TestUnboundedCore:
         result = vivid.pixels | np.array([[[0.0, 0.0, 0.0, 1.0]]])
         assert result.to_array("srgb")[0, 0] == pytest.approx([1.2, -0.1, 0.0])
 
-    def test_profiled_decoding_keeps_colours_outside_srgb(self):
+    def test_profiled_decoding_keeps_colors_outside_srgb(self):
         from svgwriter._internal._color._icc_embedded import embed_profile
 
         png = svg.Image(np.array([[[1.0, 0.0, 0.0]]])).encode()
@@ -154,10 +154,10 @@ class TestChannels:
 
     def test_grayscale_is_a_new_image_with_alpha_kept(self):
         img = svg.Image(np.full((2, 2, 3), [1.0, 1.0, 0.0]), 3, 4, alpha=np.array([[1.0, 0.5]]))
-        grey = img.grayscale()
-        assert grey is not img and img.channels == 3 and grey.channels == 1
-        assert grey.to_array()[0, 0, 0] == pytest.approx(svg.Color.from_string("yellow").grayscale().r, abs=3e-3)
-        assert grey.alpha.tolist() == img.alpha.tolist() and (grey.x, grey.y) == (3, 4)
+        gray = img.grayscale()
+        assert gray is not img and img.channels == 3 and gray.channels == 1
+        assert gray.to_array()[0, 0, 0] == pytest.approx(svg.Color.from_string("yellow").grayscale().r, abs=3e-3)
+        assert gray.alpha.tolist() == img.alpha.tolist() and (gray.x, gray.y) == (3, 4)
 
     def test_grayscale_keeps_the_jpeg_choice(self):
         img = svg.Image(np.full((8, 8, 3), 0.5), format="jpeg")
@@ -192,9 +192,9 @@ def test_cmyk_k_channel_by_name():
     assert pixels.to_array("oklch", channel="lightness") == pytest.approx(pixels.to_array("oklch")[..., 0])
 
 
-def test_rgb_channel_of_grey_pixels():
-    grey = svg.Pixels.from_array(np.full((2, 2), 0.5))
-    assert grey.to_array(channel="g").shape == (2, 2)
+def test_rgb_channel_of_gray_pixels():
+    gray = svg.Pixels.from_array(np.full((2, 2), 0.5))
+    assert gray.to_array(channel="g").shape == (2, 2)
 
 
 def test_unknown_channel_lists_the_names():
@@ -220,7 +220,7 @@ def test_wrong_channel_count_names_the_channels():
         svg.Pixels.from_array(np.zeros((1, 1, 6)), space="cmyk")
 
 
-def test_bound_colour_edits_plates_in_place():
+def test_bound_color_edits_plates_in_place():
     img = svg.Image(np.full((2, 2, 4), [0.1, 0.2, 0.3, 0.4]), space="cmyk")
     img.color["k"] *= 0.5
     assert img.to_array()[0, 0] == pytest.approx([0.1, 0.2, 0.3, 0.2])

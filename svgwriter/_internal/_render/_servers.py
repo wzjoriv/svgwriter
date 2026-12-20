@@ -58,16 +58,16 @@ def _fraction(value: object, default: float) -> tuple[float, bool]:
 
 def _clamp_focus(gradient: Element) -> None:
     """Move a focal point outside the end circle onto it, as SVG 1.1 asks."""
-    centre = [_fraction(gradient.get(name), 0.5) for name in ("cx", "cy")]
+    center = [_fraction(gradient.get(name), 0.5) for name in ("cx", "cy")]
     radius, _ = _fraction(gradient.get("r"), 0.5)
     focus = [_fraction(gradient.get(f), c[0]) if gradient.get(f) is not None else c
-             for f, c in zip(("fx", "fy"), centre, strict=True)]
-    dx, dy = focus[0][0] - centre[0][0], focus[1][0] - centre[1][0]
+             for f, c in zip(("fx", "fy"), center, strict=True)]
+    dx, dy = focus[0][0] - center[0][0], focus[1][0] - center[1][0]
     distance = math.hypot(dx, dy)
     if distance <= radius or not distance:
         return
     scale = radius / distance
-    for name, (value, percent), offset in zip(("fx", "fy"), centre, (dx, dy), strict=True):
+    for name, (value, percent), offset in zip(("fx", "fy"), center, (dx, dy), strict=True):
         moved = value + offset * scale
         gradient.attributes[name] = f"{moved * PERCENT}%" if percent else moved
 

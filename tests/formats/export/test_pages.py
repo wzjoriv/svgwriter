@@ -56,7 +56,7 @@ def test_registry_flags():
     assert svg.formats.get("svg").page_option is None
 
 
-def test_pptx_one_slide_per_document_centred_on_the_largest_size():
+def test_pptx_one_slide_per_document_centerd_on_the_largest_size():
     pptx = pytest.importorskip("pptx")
     data = svg.Document.export_all(_pages(), "pptx")
     deck = pptx.Presentation(io.BytesIO(data))

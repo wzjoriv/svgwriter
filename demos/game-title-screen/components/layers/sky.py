@@ -6,7 +6,7 @@ import svgwriter as svg
 
 from ..pixels import sprite
 
-MOON = (852, 82, 9)     # centre and radius in moon pixels
+MOON = (852, 82, 9)     # center and radius in moon pixels
 MOON_CELL = 4
 CRATERS = ((-3, -2, 2.2), (3, 3, 1.6), (2, -4, 1.1), (-2, 4, 1.2))   # offsets and radii in moon pixels
 STARS = 90

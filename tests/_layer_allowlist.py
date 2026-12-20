@@ -215,7 +215,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter.library.fonts._sheet", "svgwriter.document"): 1,
     ("svgwriter.library.math._glyphs", "svgwriter.formats.io.parser"): 1,
     ("svgwriter.model.batch._blend", "svgwriter.ops.interpolate"): 1,
-    ("svgwriter.model.color._vector_maths", "svgwriter.ops.composite"): 1,
+    ("svgwriter.model.color._vector_math", "svgwriter.ops.composite"): 1,
     ("svgwriter.model.elements._behavior._along", "svgwriter.ops"): 4,
     ("svgwriter.model.elements._behavior._along", "svgwriter.ops.along"): 1,
     ("svgwriter.model.elements._behavior._along", "svgwriter.ops.corners"): 2,

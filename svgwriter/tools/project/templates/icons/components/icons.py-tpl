@@ -1,5 +1,5 @@
 """The icon set. Each function draws one icon on the page's 24 x 24 grid, with 2-unit strokes and a 2-unit
-margin; the `icon` role (`theme.toml`) gives every stroke the same colour, width and round ends.
+margin; the `icon` role (`theme.toml`) gives every stroke the same color, width and round ends.
 """
 
 import svgwriter as svg

@@ -75,7 +75,7 @@ class TestPresets:
         written = project.build(["svg"])
         assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written)
 
-    def test_custom_palette_colours_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
+    def test_custom_palette_colors_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "custom")
         (project.root / "theme.toml").write_text('extends = "light"\n[palette]\nbar_track = "#123456"\n',
                                                  encoding="utf-8")
@@ -163,7 +163,7 @@ class TestConfig:
         ('[outputs]\npng = 2\n', r"outputs\.png is a table"),
         ('[project]\nsize = "a44"\n', "did you mean 'a4'"),
         ('[project]\nsize = 3\n', "project.size is a size name"),
-        ('[colours]\n', "unknown key 'colours'"),
+        ('[colors]\n', "unknown key 'colors'"),
         ('[project\n', "svgwriter.toml"),
     ])
     def test_bad_manifest_names_file_and_key(self, tmp_path: Path, text: str, message: str) -> None:

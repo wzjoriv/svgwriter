@@ -1,4 +1,4 @@
-# The logo's look: palette, fonts and role styles. The manifest takes its theme and background colours
+# The logo's look: palette, fonts and role styles. The manifest takes its theme and background colors
 # from `primary` and `background`.
 name = "{{ project_name }}"
 extends = "light"

@@ -62,8 +62,8 @@ def test_color_matrix_variants() -> None:
     assert FeColorMatrix.saturate(0.5).get("type") is ColorMatrixType.SATURATE
     assert 'type="hueRotate" values="90"' in str(FeColorMatrix.hue_rotate(90))
     assert 'type="luminanceToAlpha"' in str(FeColorMatrix.luminance_to_alpha())
-    grey = FeColorMatrix.grayscale()
-    assert len(grey.get("values")) == 20
+    gray = FeColorMatrix.grayscale()
+    assert len(gray.get("values")) == 20
     with pytest.raises(ValueError):
         FeColorMatrix(values=[1, 2, 3])
 

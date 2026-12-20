@@ -82,7 +82,7 @@ name = "night"  # shown in menus
 extends = "dark"
 
 [palette]
-# brand colours
+# brand colors
 primary = "#38bdf8"   # sky
 accent = "{palette.primary}"
 secondary = [255, 128, 0]

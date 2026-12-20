@@ -15,7 +15,7 @@ BOX = (170, 64)    # width and height of a step
 
 # %% [markdown]
 # The page arranges the pieces: `flow.py` reads the steps and links, `components/boxes.py` draws a box per
-# step and an arrow per link, and the grid's cells grow with the page. Each box keeps its centre and size,
+# step and an arrow per link, and the grid's cells grow with the page. Each box keeps its center and size,
 # so a link finds its ends without looking anything up in the drawing.
 
 # %%

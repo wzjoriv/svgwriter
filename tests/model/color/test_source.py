@@ -75,7 +75,7 @@ def test_to_css_writes_alpha_after_a_slash():
 def test_channels_in_a_space_are_kept_exactly():
     assert svg.Color([0.2, 0.4, 0.6], space="srgb") == svg.Color(0.2, 0.4, 0.6)
     assert svg.Color([1.2, 0.4, 0.6], space="srgb").channels.tolist() == [1.2, 0.4, 0.6]
-    with pytest.raises(ValueError, match="unknown colour space"):
+    with pytest.raises(ValueError, match="unknown color space"):
         svg.Color([0, 0, 0], space="xyz-d42")
 
 

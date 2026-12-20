@@ -5,7 +5,7 @@ name: Tests
 # full: every supported CPython on Linux plus the oldest and newest on Windows / macOS, and coverage;
 # runs when a maintainer adds the `full-tests` label to a pull request, when the workflow is started
 # by hand, and on pushes to main, except that a push is skipped (see the `decide` job) when it is a
-# merge commit of a pull request whose labelled full run already passed on a head that contained the
+# merge commit of a pull request whose labeled full run already passed on a head that contained the
 # previous main commit, since that run tested the same tree. skia-python ships no wheels for PyPy,
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
 # ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a

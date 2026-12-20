@@ -18,7 +18,7 @@ def test_a_paint_shared_by_two_documents_is_written_in_both():
         assert used and used <= defined
 
 
-def test_every_colour_keyword_renders_as_its_colour():
+def test_every_color_keyword_renders_as_its_color():
     import numpy as np
 
     for name, value in (("lightgray", 211), ("lightgrey", 211), ("darkslategray", 47), ("dimgray", 105)):

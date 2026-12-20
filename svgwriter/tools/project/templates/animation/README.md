@@ -27,4 +27,4 @@ svgwriter build --format mp4   # a video, when ffmpeg is installed
 - Length and frame rate: `duration` and `fps` on the scene; the GIF's own `fps` and `scale` in `svgwriter.toml`.
 - SMIL or Python: SMIL presets (`element.animate.<name>()`) stay in the SVG and play in a browser; what
   `step` changes is baked into SMIL for the SVG and drawn frame by frame for the GIF and video.
-- Colours and fonts: edit `theme.toml`; the code only names roles.
+- Colors and fonts: edit `theme.toml`; the code only names roles.

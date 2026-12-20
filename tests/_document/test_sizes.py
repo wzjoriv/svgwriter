@@ -13,7 +13,7 @@ from svgwriter._document.sizes import resolve_size
 
 
 class TestDocumentSize:
-    def test_paper_in_millimetres(self) -> None:
+    def test_paper_in_millimeters(self) -> None:
         doc = svg.Document(size="a4")
         assert str(doc.root.get("width")) == "210mm" and str(doc.root.get("height")) == "297mm"
         box = doc.root.get("viewBox")

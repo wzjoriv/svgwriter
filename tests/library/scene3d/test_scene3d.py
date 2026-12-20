@@ -92,8 +92,8 @@ def test_perspective_shrinks_with_distance_and_orthographic_does_not() -> None:
 @pytest.mark.parametrize("make", [scene3d.box, scene3d.sphere])
 def test_closed_primitives_face_outwards(make) -> None:
     mesh = make()
-    centres = mesh.vertices[mesh.faces].mean(axis=1)
-    assert ((mesh.face_normals * centres).sum(axis=1) > 0).all()
+    centers = mesh.vertices[mesh.faces].mean(axis=1)
+    assert ((mesh.face_normals * centers).sum(axis=1) > 0).all()
 
 
 def test_primitives_are_registered_and_check_sizes() -> None:
@@ -125,8 +125,8 @@ def test_mesh_checks_its_arrays_and_bakes_transforms() -> None:
     with pytest.raises(ValueError, match="name vertices"):
         scene3d.Mesh([[0, 0, 0]], [[0, 1, 2]])
     mirrored = scene3d.box().transformed(svg.Matrix3D.scale(-1, 1, 1))
-    centres = mirrored.vertices[mirrored.faces].mean(axis=1)
-    assert ((mirrored.face_normals * centres).sum(axis=1) > 0).all()
+    centers = mirrored.vertices[mirrored.faces].mean(axis=1)
+    assert ((mirrored.face_normals * centers).sum(axis=1) > 0).all()
 
 
 def test_back_faces_are_culled_unless_double_sided() -> None:

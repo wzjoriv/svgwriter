@@ -187,5 +187,5 @@ def test_a_color_array_previews_as_text_not_an_error() -> None:
     ramp = svg.Color(["red", "green", "blue"])
     assert ramp._repr_svg_() is None and ramp._repr_png_() is None
     assert ramp[0]._repr_svg_().startswith("<svg")
-    with pytest.raises(TypeError, match="index one colour first"):
+    with pytest.raises(TypeError, match="index one color first"):
         svg.Document(10, 10).add(ramp)

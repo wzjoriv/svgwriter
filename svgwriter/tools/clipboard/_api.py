@@ -35,7 +35,7 @@ def _source(item: Any) -> Any:
 
 
 def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
-    """Put *obj* on the system clipboard, in every format that fits so each application pastes its favourite.
+    """Put *obj* on the system clipboard, in every format that fits so each application pastes its favorite.
 
     A drawing goes on as SVG, Office drawing data (editable shapes in PowerPoint and Word, on Windows),
     PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a ``str`` as text. The Linux clipboard

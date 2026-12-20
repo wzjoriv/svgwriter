@@ -133,7 +133,7 @@ class TestTSpans:
         assert len(runs) == 2 and str(runs[1].get("fill")) == "red" and str(runs[0].get("fill")) == "black"
         assert str(t.glyphs()[3].get("fill")) == "red"
 
-    def test_tspan_colour_renders(self) -> None:
+    def test_tspan_color_renders(self) -> None:
         doc = svg.Document(120, 40)
         t = doc.text("aa", x=0, y=30, font_size=30, fill="black", font_family=FONT)
         t.span("WW", fill="red")

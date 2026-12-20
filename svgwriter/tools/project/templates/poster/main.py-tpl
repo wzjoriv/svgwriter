@@ -1,6 +1,6 @@
 """# {{ project_name }}
 
-An A4 poster drawn in millimetres: the page is `size = "a4"`, so every coordinate below is a millimetre.
+An A4 poster drawn in millimeters: the page is `size = "a4"`, so every coordinate below is a millimeter.
 The chart's numbers come from `assets/data/values.csv` through `data.py`.
 """
 
@@ -16,7 +16,7 @@ HEADER = 70
 
 # %% [markdown]
 # The page only arranges pieces: the header band, the title block, the chart (`components/bar_chart.py`)
-# and a badge. The chart returns its bars, so the tallest one can take the accent colour.
+# and a badge. The chart returns its bars, so the tallest one can take the accent color.
 
 # %%
 def build(doc: svg.Document) -> None:
@@ -25,7 +25,7 @@ def build(doc: svg.Document) -> None:
     rows = read_rows()
     doc.rect(0, 0, box.width, box.height).as_role("background")
     doc.rect(0, 0, box.width, HEADER).as_role("surface")
-    doc += title_block("{{ project_name }}", "A poster in millimetres", x=MARGIN, y=40, gap=14).group
+    doc += title_block("{{ project_name }}", "A poster in millimeters", x=MARGIN, y=40, gap=14).group
     chart = bar_chart(rows, x=MARGIN, y=HEADER + 30, width=box.width - 2 * MARGIN, height=120)
     doc += chart.group
     tallest = max(range(len(rows)), key=lambda index: rows[index].value)

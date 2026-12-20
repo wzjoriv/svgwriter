@@ -74,7 +74,7 @@ def test_pptx_vertical_and_partial_gradients_are_remapped_onto_the_box():
     assert stops == [(0, "FF0000"), (50000, "0000FF"), (100000, "0000FF")]
 
 
-def test_pptx_radial_gradient_is_a_path_gradient_centred_on_the_gradient():
+def test_pptx_radial_gradient_is_a_path_gradient_centerd_on_the_gradient():
     pytest.importorskip("pptx")
     doc = svg.Document(200, 100)
     doc.rect(0, 0, 100, 100, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "black")))
@@ -170,8 +170,8 @@ def test_markers_from_parsed_svg_and_every_vertex():
         '<polyline points="10,20 50,20 90,20" fill="none" stroke="black" marker-start="url(#dot)" '
         'marker-mid="url(#dot)" marker-end="url(#dot)"/></svg>')
     back = svg.formats.reader("eps").read(doc.export("eps"))
-    centres = sorted(round(e.bbox.x + 2) for e in back if str(e.get("fill")) == "#0000ff")
-    assert centres == [10, 50, 90]
+    centers = sorted(round(e.bbox.x + 2) for e in back if str(e.get("fill")) == "#0000ff")
+    assert centers == [10, 50, 90]
 
 
 def test_relative_paths_choose_the_format_by_extension():

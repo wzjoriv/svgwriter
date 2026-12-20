@@ -22,7 +22,7 @@ class TestLengthText:
 
 
 class TestQuantityUnits:
-    def test_power_is_in_the_labelled_unit(self):
+    def test_power_is_in_the_labeled_unit(self):
         area = svg.mm(2) ** 2
         assert area.value == pytest.approx(4) and str(area) == "4mm²"
         assert (svg.inch(2) ** 3).value == pytest.approx(8)
@@ -98,7 +98,7 @@ class TestRelativeMixing:
 
 
 class TestPointLengths:
-    def test_millimetre_page_adds_millimetres(self):
+    def test_millimeter_page_adds_millimeters(self):
         rect = svg.Document(size="a4").rect(10, 10, 20, 20)
         assert rect.center + (svg.mm(1), svg.mm(2)) == (21, 22)
         assert rect.center - (svg.mm(1), 0) == (19, 20)

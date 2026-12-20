@@ -25,7 +25,7 @@ astronaut
 (600, 480) 3 channels
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Photo colors" width="480"></p>
 
 `to_array("oklch")` gives the same pixels as lightness (0 to 1), chroma (how colorful, 0 to about 0.4) and
 hue (an angle round the color wheel, in degrees). Those three are much easier to change by hand than red,
@@ -34,18 +34,18 @@ green and blue.
 ```python
 lch = astronaut.to_array("oklch")
 print("lightness", lch[..., 0].min(), "to", lch[..., 0].max())
-print("most colourful pixel:", lch[..., 1].max().round(3))
+print("most colorful pixel:", lch[..., 1].max().round(3))
 ```
 
 ```text
 lightness 0.0 to 1.0
-most colourful pixel: 0.193
+most colorful pixel: 0.193
 ```
 
 `grayscale()` keeps only how light each pixel looks.
 
 ```python
-grey = astronaut.grayscale()
+gray = astronaut.grayscale()
 ```
 
 Multiply the chroma to make the colors bolder or softer, then `svg.Image(array, space="oklch")` turns the
@@ -95,12 +95,12 @@ def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> s
     return doc
 
 
-versions = {"grey": grey, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
+versions = {"gray": gray, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
 strip = strip_of(versions, 192)
 strip
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.png" alt="Figure 2 of Photo colors" width="480"></p>
 
 Save the strip. Next: [4.4 Photo editing](../04_photo_editing/) crops, masks and mixes photos as
 arrays of colors.
