@@ -1,50 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="923.0866" height="226.7717" viewBox="0 0 923.0866 226.7717" version="1.1">
-  <g>
-    <svg id="sda40ca_svg1" width="120mm" height="60mm" viewBox="0 0 120 60" version="1.1">
-      <sodipodi:namedview id="sda40ca_namedview1" inkscape:document-units="mm"/>
-      <g id="sda40ca_layer1" inkscape:groupmode="layer" inkscape:label="Background">
-        <rect id="sda40ca_board" x="4" y="4" width="112" height="52" rx="6" inkscape:label="Board" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
-      </g>
-      <g id="sda40ca_layer2" inkscape:groupmode="layer" inkscape:label="Text">
-        <text id="sda40ca_title" x="60" y="27" inkscape:label="Title" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#92400e">Garden Caf&#233;</text>
-        <text id="sda40ca_hours" x="60" y="42" inkscape:label="Hours" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#b45309">Open 7 &#8211; 18, every day</text>
-      </g>
-      <g transform="matrix(0.6 0 0 0.6 10 10)">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>
-          <path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
-          <path d="M8 2v3M12 2v3"/>
-        </svg>
-      </g>
-    </svg>
-    <svg x="469.5433" y="0" width="453.5433" height="226.7716" viewBox="0 0 453.5433 226.7716" version="1.1">
-      <defs>
-        <clipPath id="sda40ca_clipPath1">
-          <path d="M37.7953 37.7953 L92.2205 37.7953 L92.2205 92.2205 L37.7953 92.2205 Z" fill="none"/>
-        </clipPath>
-        <clipPath id="sda40ca_clipPath2">
-          <path d="M37.7953 37.7953 L92.2205 37.7953 L92.2205 92.2205 L37.7953 92.2205 Z" fill="none"/>
-        </clipPath>
-        <clipPath id="sda40ca_clipPath3">
-          <path d="M37.7953 37.7953 L92.2205 37.7953 L92.2205 92.2205 L37.7953 92.2205 Z" fill="none"/>
-        </clipPath>
-      </defs>
-      <text x="0" y="0" xml:space="preserve" fill="#92400e" font-family="Georgia" font-size="11" transform="translate(112.7962 102.0473) scale(3.7795)">Garden Caf&#233;</text>
-      <text x="0" y="0" xml:space="preserve" fill="#b45309" font-family="Arial" font-size="6" transform="translate(108.9013 158.7402) scale(3.7795)">Open 7 &#8211; 18, every day</text>
-      <g inkscape:groupmode="layer" inkscape:label="Background">
-        <path d="M15.1181 188.9764 L15.1181 37.7953 C15.1181 36.3063 15.2634 34.8316 15.5538 33.3712 C15.8443 31.9108 16.2745 30.4928 16.8443 29.1171 C17.4141 27.7415 18.1127 26.4346 18.9399 25.1965 C19.7671 23.9585 20.7072 22.813 21.7601 21.7601 C22.813 20.7072 23.9585 19.7672 25.1965 18.9399 C26.4346 18.1127 27.7414 17.4141 29.1171 16.8443 C30.4928 16.2745 31.9108 15.8444 33.3712 15.5539 C34.8316 15.2634 36.3063 15.1181 37.7953 15.1181 L415.748 15.1181 C417.237 15.1181 418.7117 15.2634 420.1721 15.5539 C421.6324 15.8444 423.0505 16.2745 424.4261 16.8443 C425.8018 17.4141 427.1086 18.1127 428.3467 18.9399 C429.5848 19.7672 430.7303 20.7072 431.7831 21.7601 C432.836 22.813 433.7761 23.9585 434.6033 25.1965 C435.4306 26.4346 436.1291 27.7415 436.6989 29.1171 C437.2688 30.4928 437.6989 31.9108 437.9894 33.3712 C438.2799 34.8316 438.4252 36.3063 438.4252 37.7953 L438.4252 188.9764 C438.4252 190.4654 438.2799 191.9401 437.9894 193.4005 C437.6989 194.8609 437.2688 196.2789 436.6989 197.6545 C436.1291 199.0302 435.4306 200.337 434.6033 201.5751 C433.7761 202.8132 432.836 203.9587 431.7831 205.0116 C430.7303 206.0644 429.5848 207.0045 428.3467 207.8317 C427.1086 208.659 425.8018 209.3575 424.4261 209.9273 C423.0505 210.4972 421.6324 210.9273 420.1721 211.2178 C418.7117 211.5083 417.237 211.6535 415.748 211.6536 L37.7953 211.6536 C36.3063 211.6535 34.8316 211.5083 33.3712 211.2178 C31.9108 210.9273 30.4928 210.4972 29.1171 209.9273 C27.7414 209.3575 26.4346 208.659 25.1965 207.8318 C23.9585 207.0045 22.813 206.0644 21.7601 205.0116 C20.7072 203.9587 19.7671 202.8132 18.9399 201.5751 C18.1127 200.3371 17.4141 199.0302 16.8443 197.6545 C16.2745 196.2789 15.8443 194.8609 15.5538 193.4005 C15.2634 191.9401 15.1181 190.4654 15.1181 188.9764 Z" fill="#fef3c7" stroke="#b45309" stroke-width="5.6693"/>
-        <text x="0" y="0" xml:space="preserve" fill="#92400e" font-family="Georgia" font-size="11" transform="translate(112.7962 102.0473) scale(3.7795)">Garden Caf&#233;</text>
-        <text x="0" y="0" xml:space="preserve" fill="#b45309" font-family="Arial" font-size="6" transform="translate(108.9013 158.7402) scale(3.7795)">Open 7 &#8211; 18, every day</text>
-      </g>
-      <g inkscape:groupmode="layer" inkscape:label="Text">
-        <text x="0" y="0" xml:space="preserve" fill="#92400e" font-family="Georgia" font-size="11" transform="translate(112.7962 102.0473) scale(3.7795)">Garden Caf&#233;</text>
-        <text x="0" y="0" xml:space="preserve" fill="#b45309" font-family="Arial" font-size="6" transform="translate(108.9013 158.7402) scale(3.7795)">Open 7 &#8211; 18, every day</text>
-      </g>
-      <text x="0" y="0" xml:space="preserve" fill="#92400e" font-family="Georgia" font-size="11" transform="translate(112.7962 102.0473) scale(3.7795)">Garden Caf&#233;</text>
-      <text x="0" y="0" xml:space="preserve" fill="#b45309" font-family="Arial" font-size="6" transform="translate(108.9013 158.7402) scale(3.7795)">Open 7 &#8211; 18, every day</text>
-      <path d="M46.8661 55.937 L74.0787 55.937 L74.0787 69.5433 C74.0787 71.0469 73.791 72.4933 73.2156 73.8824 C72.6402 75.2715 71.8209 76.4977 70.7577 77.5609 C69.6945 78.6241 68.4684 79.4434 67.0792 80.0188 C65.6901 80.5942 64.2437 80.8819 62.7402 80.8819 L58.2047 80.8819 C56.7011 80.8819 55.2548 80.5942 53.8656 80.0188 C52.4765 79.4434 51.2503 78.6241 50.1871 77.5609 C49.1239 76.4977 48.3046 75.2715 47.7292 73.8824 C47.1538 72.4933 46.8661 71.0469 46.8661 69.5433 L46.8661 55.937 Z" fill="none" stroke="#92400e" stroke-width="4.5354" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#sda40ca_clipPath1)"/>
-      <path d="M74.0787 60.4725 L78.6142 60.4725 C79.5163 60.4725 80.3841 60.6451 81.2176 60.9903 C82.0511 61.3356 82.7868 61.8271 83.4247 62.4651 C84.0626 63.103 84.5542 63.8387 84.8995 64.6722 C85.2447 65.5056 85.4173 66.3735 85.4173 67.2756 C85.4173 68.1778 85.2447 69.0456 84.8995 69.8791 C84.5542 70.7125 84.0626 71.4482 83.4247 72.0862 C82.7868 72.7241 82.0511 73.2157 81.2176 73.5609 C80.3841 73.9061 79.5163 74.0788 78.6142 74.0788 L74.0787 74.0788" fill="none" stroke="#92400e" stroke-width="4.5354" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#sda40ca_clipPath2)"/>
-      <path d="M55.937 42.3307 L55.937 49.1339 M65.0079 42.3307 L65.0079 49.1339" fill="none" stroke="#92400e" stroke-width="4.5354" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#sda40ca_clipPath3)"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="234" viewBox="0 0 174 234" version="1.1" font-family="sans-serif">
+  <defs>
+    <linearGradient id="s835d77_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf7f7">
+        <animate attributeName="stop-color" values="#fdf7f7;#fdfdf7;#f7fdf7;#f7fdfd;#f7f7fd;#fdf7fd;#fdf7f7" keyTimes="0;0.291667;0.395833;0.5;0.604167;0.708333;1" begin="0s" dur="4s" fill="freeze"/>
+      </stop>
+      <stop offset="1" stop-color="#f4d7d7">
+        <animate attributeName="stop-color" values="#f4d7d7;#f4e1d7;#f2f4d7;#d9f4d7;#d7f4f4;#d9d7f4;#f4d7f1;#f4d7e1;#f4d7d7" keyTimes="0;0.166667;0.291667;0.395833;0.5;0.604167;0.729167;0.833333;1" begin="0s" dur="4s" fill="freeze"/>
+      </stop>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="150" height="210" rx="0" fill="url(#s835d77_linearGradient1) #f9e7e7" stroke="#c32222" stroke-width="3">
+    <animate attributeName="rx" values="0;0.0199;0.0802;0.1821;0.3265;0.5144;0.7467;1.0241;1.3471;1.7162;2.1315;2.5929;3.0999;3.6518;4.2474;4.885;5.5626;6.2775;7.0265;7.806;8.6118;10.2835;12.8611;14.5607;15.3882;16.194;16.9735;17.7225;18.4374;19.115;19.7526;20.3482;20.9001;21.4071;21.8685;22.2838;22.6529;22.9759;23.2533;23.4856;23.6735;23.8179;23.9198;23.9801;24" keyTimes="0;0.0208333;0.0416667;0.0625;0.0833333;0.104167;0.125;0.145833;0.166667;0.1875;0.208333;0.229167;0.25;0.270833;0.291667;0.3125;0.333333;0.354167;0.375;0.395833;0.416667;0.458333;0.520833;0.5625;0.583333;0.604167;0.625;0.645833;0.666667;0.6875;0.708333;0.729167;0.75;0.770833;0.791667;0.8125;0.833333;0.854167;0.875;0.895833;0.916667;0.9375;0.958333;0.979167;1" begin="0s" dur="4s" fill="freeze"/>
+    <animate attributeName="stroke" values="#c32222;#c32a22;#c34022;#c36722;#c38b22;#c3b522;#b9c322;#68c322;#2ac322;#22c33b;#22c3c3;#223bc3;#2a22c3;#6822c3;#a022c3;#b922c3;#c322b5;#c3228b;#c32267;#c32240;#c3222a;#c32222" keyTimes="0;0.0625;0.125;0.1875;0.229167;0.270833;0.291667;0.354167;0.395833;0.416667;0.5;0.583333;0.604167;0.645833;0.6875;0.708333;0.729167;0.770833;0.8125;0.875;0.9375;1" begin="0s" dur="4s" fill="freeze"/>
+  </rect>
+  <rect x="0" y="0" width="134" height="194" rx="0" fill="none" stroke="#c32222" stroke-width="1" opacity="0.35" transform="translate(20 20)">
+    <animate attributeName="rx" values="0;0;0.2775;1.0265;1.806;2.6118;4.2835;6.8611;8.5607;9.3882;10.194;10.9735;11.7225;12.4374;13.115;13.7526;14.3482;14.9001;15.4071;15.8685;16.2838;16.6529;16.9759;17.2533;17.4856;17.6735;17.8179;17.9198;17.9801;18" keyTimes="0;0.333333;0.354167;0.375;0.395833;0.416667;0.458333;0.520833;0.5625;0.583333;0.604167;0.625;0.645833;0.666667;0.6875;0.708333;0.729167;0.75;0.770833;0.791667;0.8125;0.833333;0.854167;0.875;0.895833;0.916667;0.9375;0.958333;0.979167;1" begin="0s" dur="4s" fill="freeze"/>
+    <animate attributeName="stroke" values="#c32222;#c32a22;#c34022;#c36722;#c38b22;#c3b522;#b9c322;#68c322;#2ac322;#22c33b;#22c3c3;#223bc3;#2a22c3;#6822c3;#a022c3;#b922c3;#c322b5;#c3228b;#c32267;#c32240;#c3222a;#c32222" keyTimes="0;0.0625;0.125;0.1875;0.229167;0.270833;0.291667;0.354167;0.395833;0.416667;0.5;0.583333;0.604167;0.645833;0.6875;0.708333;0.729167;0.770833;0.8125;0.875;0.9375;1" begin="0s" dur="4s" fill="freeze"/>
+  </rect>
+  <circle cx="0" cy="0" r="44" fill="#f1c6c6" transform="translate(87 117)">
+    <animate attributeName="fill" values="#f1c6c6;#f1c9c6;#f1d4c6;#eef1c6;#c8f1c6;#c6f1cc;#c6f1f1;#c6ccf1;#c8c6f1;#eec6f1;#f1c6ed;#f1c6d1;#f1c6c9;#f1c6c6" keyTimes="0;0.0833333;0.166667;0.291667;0.395833;0.416667;0.5;0.583333;0.604167;0.708333;0.729167;0.854167;0.916667;1" begin="0s" dur="4s" fill="freeze"/>
+  </circle>
+  <text fill="#1f2937" font-size="64" transform="translate(70 136.2344)"><set attributeName="visibility" begin="1.41667s" to="hidden"/><animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/><animateTransform attributeName="transform" values="0 0;0 0;-2 -0.375;-2 -0.375;0.65625 -0.375;0.65625 -0.375;-3.98438 0;-3.98438 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9824;</text>
+  <text fill="#1f2937" font-size="64" transform="translate(70 136.2344)" visibility="hidden"><set attributeName="visibility" begin="1.41667s" end="2s" to="visible"/><animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/><animateTransform attributeName="transform" values="0 0;0 0;-2 -0.375;-2 -0.375;0.65625 -0.375;0.65625 -0.375;-3.98438 0;-3.98438 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9829;</text>
+  <text fill="#1f2937" font-size="64" transform="translate(70 136.2344)" visibility="hidden"><set attributeName="visibility" begin="2s" end="2.66667s" to="visible"/><animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/><animateTransform attributeName="transform" values="0 0;0 0;-2 -0.375;-2 -0.375;0.65625 -0.375;0.65625 -0.375;-3.98438 0;-3.98438 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9830;</text>
+  <text fill="#1f2937" font-size="64" transform="translate(70 136.2344)" visibility="hidden"><set attributeName="visibility" begin="2.66667s" to="visible"/><animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/><animateTransform attributeName="transform" values="0 0;0 0;-2 -0.375;-2 -0.375;0.65625 -0.375;0.65625 -0.375;-3.98438 0;-3.98438 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9827;</text>
+  <g fill="#1f2937" transform="translate(24 41.748)">
+    <animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/>
+    <text font-size="22" font-weight="bold">A</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)"><set attributeName="visibility" begin="1.41667s" to="hidden"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9824;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="1.41667s" end="2s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9829;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="2s" end="2.66667s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9830;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="2.66667s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9827;</text>
+  </g>
+  <g fill="#1f2937" transform="translate(134.1982 192.9697) rotate(180 7.9009 -0.3589)">
+    <animate attributeName="fill" values="#1f2937;#1f2937;#dc2626;#dc2626;#1f2937;#1f2937" keyTimes="0;0.333333;0.354167;0.645833;0.666667;1" begin="0s" dur="4s" fill="freeze"/>
+    <text font-size="22" font-weight="bold">A</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)"><set attributeName="visibility" begin="1.41667s" to="hidden"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9824;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="1.41667s" end="2s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9829;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="2s" end="2.66667s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9830;</text>
+    <text font-size="18" transform="translate(3.1196 14.8193)" visibility="hidden"><set attributeName="visibility" begin="2.66667s" to="visible"/><animateTransform attributeName="transform" values="0 0;0 0;-0.5625 0;-0.5625 0;0.18457 0;0.18457 0;-1.12061 0;-1.12061 0" keyTimes="0;0.333333;0.354167;0.479167;0.5;0.645833;0.666667;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate"/>&#9827;</text>
   </g>
 </svg>

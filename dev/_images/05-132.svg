@@ -1,18 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="sb732b7_link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1" font-family="sans-serif">
-  <style id="sb732b7_svgwriter-theme" type="text/css">.sb732b7_role-background { fill:#fff7ed;stroke:none }
-.sb732b7_role-shape { fill:#9a3412;stroke:none }
-.sb732b7_role-accent { fill:#ea580c;stroke:none }
-.sb732b7_role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
-.sb732b7_role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
-.sb732b7_role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.sb732b7_role-eyebrow { fill:#ea580c;font-weight:bold }</style>
-  <g>
-    <rect x="0" y="0" width="1200" height="630" class="sb732b7_role-background" fill="#fff7ed" stroke="none"/>
-    <rect x="0" y="607.95" width="1200" height="22.05" class="sb732b7_role-accent" fill="#ea580c" stroke="none"/>
-    <circle cx="1109.6" cy="90.4" r="40" class="sb732b7_role-shape" fill="#9a3412" stroke="none"/>
-    <text x="50.4" y="80.4" style="letter-spacing:3px;font-size:26px" class="sb732b7_role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3px" font-size="26px">NEW RELEASE</text>
-    <text x="50.4" y="335" style="font-size:96px" class="sb732b7_role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96px" font-weight="700">01_book_club</text>
-    <text x="50.4" y="405" style="font-size:34px" class="sb732b7_role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34px" font-weight="400">Made with svgwriter, sized for every feed</text>
-    <text x="50.4" y="582.75" style="font-size:26px" class="sb732b7_role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26px" font-weight="400">@your-handle</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <style id="se6d1df_svgwriter-theme" type="text/css">.se6d1df_role-background { fill:#ffffff;stroke:none }
+.se6d1df_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
+.se6d1df_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
+.se6d1df_role-subtitle { fill:#484b52;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
+  <defs>
+    <linearGradient id="se6d1df_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f87171"/>
+      <stop offset="1" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="se6d1df_linearGradient2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cbd5e1"/>
+      <stop offset="0.5" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="480" height="270" class="se6d1df_role-background" fill="#ffffff" stroke="none"/>
+  <text x="36" y="146" style="font-size:44px" class="se6d1df_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="44px" font-weight="700">Meet Pip.</text>
+  <text class="se6d1df_role-subtitle" style="font-size:18px" transform="translate(38.9805 182)" fill="#484b52" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="400">A wind-up robot that dances.</text>
+  <text class="se6d1df_role-text" style="fill:#2563eb;font-size:10px;font-weight:bold;letter-spacing:1.5px" transform="translate(38.4824 99.9385)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10px" font-weight="bold" letter-spacing="1.5px">LAUNCH REVIEW &#183; SPRING 2026</text>
+  <circle cx="0" cy="0" r="88" fill="#f1f5f9" transform="translate(374.4 135)"/>
+  <rect x="0" y="0" width="76" height="64" rx="12" fill="url(#se6d1df_linearGradient1) #d84646" transform="translate(336.4 133)"/>
+  <rect x="0" y="0" width="64" height="50" rx="14" fill="url(#se6d1df_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(342.4 79)"/>
+  <circle cx="0" cy="0" r="7" fill="#0b0f19" transform="translate(360.4 99)"/>
+  <rect x="0" y="0" width="14" height="42" rx="7" fill="url(#se6d1df_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(318.4 139)"/>
+  <rect x="0" y="0" width="26" height="12" rx="6" fill="#334155" transform="translate(336.4 199)"/>
+  <circle cx="0" cy="0" r="7" fill="#0b0f19" transform="translate(388.4 99)"/>
+  <rect x="0" y="0" width="14" height="42" rx="7" fill="url(#se6d1df_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(416.4 139)"/>
+  <rect x="0" y="0" width="26" height="12" rx="6" fill="#334155" transform="translate(386.4 199)"/>
+  <rect x="0" y="0" width="22" height="4" rx="2" fill="#0b0f19" transform="translate(363.4 115)"/>
+  <rect x="0" y="0" width="4" height="14" fill="#64748b" transform="translate(372.4 65)"/>
+  <circle cx="0" cy="0" r="6" fill="#2563eb" transform="translate(374.4 59)"/>
+  <circle cx="0" cy="0" r="10" fill="#facc15" stroke="#a16207" stroke-width="2" transform="translate(374.4 165)"/>
 </svg>

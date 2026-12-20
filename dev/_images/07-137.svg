@@ -1,18 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="se069c5_link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1" font-family="sans-serif">
-  <style id="se069c5_svgwriter-theme" type="text/css">.se069c5_role-background { fill:#fff7ed;stroke:none }
-.se069c5_role-shape { fill:#9a3412;stroke:none }
-.se069c5_role-accent { fill:#ea580c;stroke:none }
-.se069c5_role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
-.se069c5_role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
-.se069c5_role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.se069c5_role-eyebrow { fill:#ea580c;font-weight:bold }</style>
-  <g>
-    <rect x="0" y="0" width="1200" height="630" class="se069c5_role-background" fill="#fff7ed" stroke="none"/>
-    <rect x="0" y="607.95" width="1200" height="22.05" class="se069c5_role-accent" fill="#ea580c" stroke="none"/>
-    <circle cx="1109.6" cy="90.4" r="40" class="se069c5_role-shape" fill="#9a3412" stroke="none"/>
-    <text x="50.4" y="80.4" style="letter-spacing:3px;font-size:26px" class="se069c5_role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3px" font-size="26px">BOOK CLUB</text>
-    <text x="50.4" y="335" style="font-size:96px" class="se069c5_role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96px" font-weight="700">The Quiet River</text>
-    <text x="50.4" y="405" style="font-size:34px" class="se069c5_role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34px" font-weight="400">Chapters 1 to 5, Thursday at seven</text>
-    <text x="50.4" y="582.75" style="font-size:26px" class="se069c5_role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26px" font-weight="400">@riverside-readers</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <rect x="0" y="0" width="480" height="270" fill="#ffffff"/>
+  <text x="36" y="64" letter-spacing="2" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold">THE ROUTE</text>
+  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.7129 95.772)">Where</text>
+  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.9399 120.5874)">we went</text>
+  <text fill="#6b7280" font-family="Helvetica, Arial, sans-serif" font-size="12" transform="translate(35.9517 143.7661)">Three days, three towns.</text>
+  <g transform="translate(238.5112 197)">
+    <path d="M0 0 L90 12 L165 -18 L180 -78 L132 -126 L48 -114 L-9 -66 L0 0 Z" fill="#e5e7eb" fill-rule="evenodd" stroke="none" stroke-width="1"/>
+    <circle cx="60" cy="-105" r="4" fill="#2563eb" data-geo="point"/>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(67.2627 -102.4487)">Northport</text>
+    <circle cx="147" cy="-27" r="4" fill="#2563eb" data-geo="point"/>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(154.2627 -23.4624)">Mill End</text>
+    <circle cx="30" cy="-18" r="4" fill="#2563eb" data-geo="point"/>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(37.5898 -15.373)">Saltby</text>
   </g>
 </svg>
