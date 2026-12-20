@@ -123,7 +123,7 @@ class Stack(Layout, StackFlow):
         self,
         *children: Child | Document,
         gap: LayoutLength = 0,
-        align: Literal["start", "center", "end", "stretch"] = STACK_ALIGN,
+        align: Literal["start", "center", "end", "stretch", "baseline"] = STACK_ALIGN,
         justify: Literal["start", "center", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly"] = START,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
