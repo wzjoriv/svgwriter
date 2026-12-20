@@ -6,12 +6,11 @@ and the page.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...model.elements import Circle, Group, Path, Rect, Text, TSpan
 from ...model.pathdata.data import BBox
 from ..icons import icon
-from ..icons._constants import GRID
 from ._constants import (
     BROWSER_FIELD,
     BROWSER_ICON,
@@ -24,6 +23,7 @@ from ._constants import (
     BROWSER_TOOLBAR,
     CHARACTER_WIDTH,
     ELLIPSIS,
+    ICON_GRID,
     SCREEN,
     SECURE,
 )
@@ -36,7 +36,8 @@ __all__ = ["browser"]
 
 
 def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *, url: str | None = None,
-            tabs: Sequence[str] | None = None, dark: bool = False, fit: FitMode = "contain") -> DeviceFrame:
+            tabs: Sequence[str] | None = None, dark: bool = False, fit: FitMode = "contain",
+            **properties: Any) -> DeviceFrame:
     """Draw a browser window around *content*: a strip of tabs, a toolbar with the address, and the page.
 
     The content is fitted to the page area (see :meth:`~svgwriter.Element.fit`), lined up with its top, and
@@ -60,6 +61,8 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the page area: whole inside it, covering it (cropped), or stretched.
         Defaults to ``"contain"``.
+    **properties
+        Attributes of the frame's group (``id=``, ``opacity=``, ``transform=``).
 
     Returns
     -------
@@ -102,7 +105,7 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     strip = BROWSER_TABS if titles else 0.0
     top = strip + BROWSER_TOOLBAR
     corner = BROWSER_RADIUS
-    frame = DeviceFrame()
+    frame = DeviceFrame(**properties)
     frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome", dark)))
     if titles:
         frame.add(Rect(0, strip, width, BROWSER_TOOLBAR).as_role(role("toolbar", dark)))
@@ -152,7 +155,7 @@ def _tabs(titles: list[str], width: float, dark: bool) -> Group:
     middle = (BROWSER_TAB["top"] + BROWSER_TABS) / 2
     baseline = middle + BROWSER_TEXT * 0.35
     strip = Group()
-    line = BROWSER_STROKE * GRID / close
+    line = BROWSER_STROKE * ICON_GRID / close
     for index, title in enumerate(titles):
         left = start + index * wide
         words = _shortened(title, wide - 2 * padding - close - 6)
@@ -166,7 +169,7 @@ def _tabs(titles: list[str], width: float, dark: bool) -> Group:
         strip.add(_tinted(icon("ui.close", close, stroke_width=line)
                           .translate(left + wide - padding - close, middle - close / 2), dark))
     plus = BROWSER_ICON * 0.8
-    strip.add(_tinted(icon("ui.plus", plus, stroke_width=BROWSER_STROKE * GRID / plus)
+    strip.add(_tinted(icon("ui.plus", plus, stroke_width=BROWSER_STROKE * ICON_GRID / plus)
                       .translate(start + len(titles) * wide + (plus_room - plus) / 2, middle - plus / 2), dark))
     return strip
 
@@ -186,7 +189,7 @@ def _address(url: str, x: float, middle: float, dark: bool) -> Text:
 def _toolbar(url: str | None, width: float, top: float, *, offset: float, dark: bool) -> Group:
     """The back, forward and reload buttons, the address field and the menu button, from height *top*."""
     middle = top + BROWSER_TOOLBAR / 2
-    size, line = BROWSER_ICON, BROWSER_STROKE * GRID / BROWSER_ICON
+    size, line = BROWSER_ICON, BROWSER_STROKE * ICON_GRID / BROWSER_ICON
     bar = Group()
     for index, name in enumerate(("arrows.left", "arrows.right", "arrows.refresh")):
         bar.add(_tinted(icon(name, size, stroke_width=line).translate(offset + 18 + 32 * index, middle - size / 2),
@@ -198,7 +201,7 @@ def _toolbar(url: str | None, width: float, top: float, *, offset: float, dark: 
     text_x = left + 16
     if url is not None and url.startswith(SECURE):
         lock = BROWSER_FIELD["lock"]
-        bar.add(_tinted(icon("ui.lock", lock, stroke_width=BROWSER_STROKE * GRID / lock)
+        bar.add(_tinted(icon("ui.lock", lock, stroke_width=BROWSER_STROKE * ICON_GRID / lock)
                         .translate(left + 14, middle - lock / 2), dark))
         text_x = left + 14 + lock + 8
     if url:

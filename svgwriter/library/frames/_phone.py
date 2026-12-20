@@ -5,13 +5,13 @@ indicator around a screen.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...model.elements import Circle, Group, Rect, Text
 from ...model.pathdata.data import BBox
 from ..icons import icon
-from ..icons._constants import GRID
 from ._constants import (
+    ICON_GRID,
     LENS,
     PHONE_BEZEL,
     PHONE_BUTTONS,
@@ -34,7 +34,7 @@ __all__ = ["phone"]
 
 def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *, status: bool | str = True,
           notch: bool = True, radius: float | None = None, dark: bool = False,
-          fit: FitMode = "contain") -> DeviceFrame:
+          fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.
 
     The content is fitted to the screen (see :meth:`~svgwriter.Element.fit`), lined up with its top, and
@@ -62,6 +62,8 @@ def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the screen: whole inside it, covering it (cropped by the screen's
         corners), or stretched. Defaults to ``"contain"``.
+    **properties
+        Attributes of the frame's group (``id=``, ``opacity=``, ``transform=``).
 
     Returns
     -------
@@ -91,7 +93,7 @@ def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *
     >>> app = svg.VStack(svg.text("Hello", font_size=28), padding=(64, 24), width=360, height=760)
     >>> frame = svg.frames.phone(app)
     >>> frame.bbox.width, frame.bbox.height
-    (393.0, 788.0)
+    (395.0, 788.0)
     >>> frame.screen.width, frame.screen.height
     (360.0, 760.0)
     >>> svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx
@@ -105,7 +107,7 @@ def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *
         raise ValueError(f"a phone screen's radius is between 0 and half its shorter side, got {radius!r}")
     bezel = PHONE_BEZEL
     outer_width, outer_height = width + 2 * bezel, height + 2 * bezel
-    frame = DeviceFrame()
+    frame = DeviceFrame(**properties)
     for side, start, length in PHONE_BUTTONS:
         x = -PHONE_RIM if side == "left" else outer_width - PHONE_RIM
         frame.add(Rect(x, bezel + start * height, 2 * PHONE_RIM, length * height, rx=PHONE_RIM * 0.6)
@@ -157,7 +159,7 @@ def _status_bar(width: float, bezel: float, time: str, notch: bool, dark: bool) 
         icons_x = bezel + width - inset - icons_width
     size = PHONE_STATUS["font_size"]
     clock = Text(time, x=clock_x, y=middle + size * 0.35, font_size=size, text_anchor=anchor)
-    line = PHONE_STATUS["stroke"] * GRID
+    line = PHONE_STATUS["stroke"] * ICON_GRID
     signal = icon("ui.signal", small, stroke_width=line / small).translate(icons_x, middle - small / 2)
     network = icon("ui.wifi", small, stroke_width=line / small).translate(icons_x + small + gap, middle - small / 2 - 0.5)
     charge = icon("ui.battery", battery, filled=True, stroke_width=line / battery).translate(

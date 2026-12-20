@@ -7,6 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme import Fonts, Palette
+from svgwriter.model.theme._constants import FRAME_DARK
 
 BUILTINS = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
             "one-light", "sketch")
@@ -79,10 +80,15 @@ class TestTheme:
             style = theme.style(role)
             if "font-family" not in style:
                 continue
-            grounds = (p.primary,) if role in ("label", "chart.inside") else (p.background, p.surface)
-            large = float(str(style["font-size"]).removesuffix("px")) >= LARGE_TEXT_PX
+            if role.startswith("frame.") and role.endswith(".dark"):
+                grounds = tuple(svg.Color(FRAME_DARK[ground]) for ground in ("screen", "toolbar", "field"))
+            elif role in ("label", "chart.inside"):
+                grounds = (p.primary,)
+            else:
+                grounds = (p.background, p.surface)
+            large = "font-size" in style and float(str(style["font-size"]).removesuffix("px")) >= LARGE_TEXT_PX
             for ground in grounds:
-                assert contrast(style["fill"], ground) >= (AA_LARGE_TEXT if large else AA_TEXT), (role, ground.hex)
+                assert contrast(svg.Color(style["fill"]), ground) >= (AA_LARGE_TEXT if large else AA_TEXT), (role, ground.hex)
 
     @pytest.mark.parametrize("name", BUILTINS)
     def test_builtin_themes_are_distinct(self, name: str) -> None:

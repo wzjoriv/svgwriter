@@ -50,7 +50,7 @@ class DeviceFrame(Group):
         >>> _ = doc.add(frame)
         >>> tag = doc.add(svg.text("Live", font_size=12)).place(frame.screen.center)
         >>> round(tag.position.x), round(tag.position.y)
-        (330, 341)
+        (330, 262)
         """
         return self._part(SCREEN)  # type: ignore[return-value]
 

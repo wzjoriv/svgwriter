@@ -19,6 +19,7 @@ __all__ = [
     "CHARACTER_WIDTH",
     "CONTENT",
     "ELLIPSIS",
+    "ICON_GRID",
     "LENS",
     "PART",
     "PHONE_BEZEL",
@@ -84,6 +85,8 @@ BROWSER_STROKE: Final = 1.5
 """Line width of the toolbar's icons."""
 BROWSER_TEXT: Final = 13.0
 """Font size of the tab titles and the address."""
+ICON_GRID: Final = 24.0
+"""The grid icons are drawn on (``svg.icon``): a line width in user units is this times the width over the size."""
 CHARACTER_WIDTH: Final = 0.56
 """Average width of a character in ems, used to shorten tab titles that do not fit."""
 ELLIPSIS: Final = "\u2026"
