@@ -294,6 +294,10 @@ import svgwriter as svg
 moving = typing.cast(svg.types.Drawable, svg.circle(0, 0, 5))
 line = svg.text("Hello world", x=0, y=30)
 dot = svg.circle(0, 0, 5)
+scene = typing.cast(svg.video.Scene, None)
+
+
+def grow(element: svg.types.Drawable, progress: float, *, width: float = 40) -> None: ...
 """
 SWEEP = [
     ('reveal_type(svg.Color("red"))', '"Color"'),
@@ -330,6 +334,9 @@ SWEEP = [
     ("svg.VStack(svg.Document(10, 10), dot, gap=2)", ""),
     ("svg.Image(svg.Pixels(np.zeros((2, 2, 3))))", ""),
     ("reveal_type(svg.Document(10, 10).root)", '"Svg"'),
+    ("reveal_type(scene.attach(dot, grow, begin=1, duration=0.5, width=3))", '"Circle"'),
+    ("reveal_type(scene.attach(dot, grow, width=3))", '"Circle"'),
+    ("scene.attach(dot, grow, widht=3)", None),
 ]
 """Each line of the editor sweep and what its ``reveal_type`` shows; "" means it type-checks, None that it must not."""
 
