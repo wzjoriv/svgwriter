@@ -333,3 +333,8 @@ def material_preview(material: Material) -> View3D:
     pair.add(box(material=material)).translate(-0.7, 0, 0)
     pair.add(sphere(material=material)).translate(0.7, 0, 0)
     return _framing(pair)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -155,3 +155,8 @@ def apart(first: np.ndarray, second: np.ndarray, epsilon: float) -> bool:
         if ((mine.max(axis=0) <= theirs.min(axis=0) + epsilon) | (theirs.max(axis=0) <= mine.min(axis=0) + epsilon)).any():
             return True
     return False
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -272,3 +272,8 @@ def _whole_faces(world: Polygons, sources: list[int], view: np.ndarray, camera: 
     points = to_viewport(faces.points, camera, aspect, width, height)
     outlines = np.split(points, np.cumsum(faces.counts)[:-1]) if len(faces) else []
     return dict(zip(faces.source.tolist(), outlines, strict=True))
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

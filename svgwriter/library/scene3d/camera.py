@@ -268,3 +268,8 @@ class OrthographicCamera(Camera):
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         half = self.height / 2
         return np.stack([points[:, 0] / (half * aspect), points[:, 1] / half], axis=-1)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

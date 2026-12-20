@@ -505,3 +505,8 @@ def _parse_cached(text: str) -> Length:
         raise ValueError(f"invalid length: {text!r}")
     number, unit = match.groups()
     return Length(float(number), unit or "")
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

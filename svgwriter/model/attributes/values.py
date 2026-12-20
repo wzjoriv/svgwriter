@@ -125,3 +125,8 @@ def _format_mapping(value: Mapping[str, object], precision: int = DEFAULT_PRECIS
     from .style import Style
 
     return Style(value).svg_value(precision)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

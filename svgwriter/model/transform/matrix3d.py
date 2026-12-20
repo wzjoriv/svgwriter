@@ -509,3 +509,8 @@ def _sin(angle: float) -> float:
 def _clean(value: float) -> float:
     rounded = round(value, 12)
     return 0.0 if rounded == 0 else rounded
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

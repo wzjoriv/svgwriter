@@ -460,3 +460,8 @@ def _entries(sources: Iterable[Any]) -> Iterator[tuple[Any, Any]]:
             yield from _entries(source)
         else:
             raise TypeError(f"not a font source: {source!r}")
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

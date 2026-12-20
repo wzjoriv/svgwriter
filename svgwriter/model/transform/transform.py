@@ -343,3 +343,8 @@ def as_transform(value: TransformLike) -> Transform:
     if isinstance(value, Matrix):
         return Transform([MatrixOp(value)])
     return _parse_transform(value)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

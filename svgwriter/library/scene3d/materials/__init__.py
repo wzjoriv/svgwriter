@@ -204,3 +204,8 @@ from ...._internal._presets import browsing as _browsing  # noqa: E402
 
 get: Callable[[str], Callable[..., Material]]
 list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

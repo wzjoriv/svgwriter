@@ -206,3 +206,8 @@ def endpoint_to_center(
     if not sweep and delta > 0:
         delta -= FULL_TURN
     return CenterArc(cx, cy, rx, ry, rotation, theta, delta)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

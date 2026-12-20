@@ -451,3 +451,8 @@ def stroked(
     result = skia.Path()
     paint.getFillPath(path, result)
     return from_skia(result)
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

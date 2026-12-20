@@ -787,3 +787,8 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
         if role not in theme.roles:
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
                              f"{suggest(role, theme.roles)}")
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

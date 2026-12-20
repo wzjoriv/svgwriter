@@ -450,3 +450,8 @@ class World(Group3D):
 
 def _degrees(value: AngleLike) -> float:
     return float(value) if isinstance(value, Real) else Angle.from_string(value).degrees
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

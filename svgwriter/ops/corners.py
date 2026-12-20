@@ -319,3 +319,8 @@ def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, 
             commands.append(ClosePath())
         offset += count
     return PathData(commands)
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

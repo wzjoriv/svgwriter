@@ -385,3 +385,18 @@ def test_preset_runtime_signatures_spell_out_keywords(preset):
     parameters = inspect.signature(getattr(getattr(svg, module), name)).parameters
     assert "stroke_width" in parameters and "id" in parameters
     assert list(parameters.values())[-1].kind is inspect.Parameter.VAR_KEYWORD
+
+
+def test_public_modules_list_no_private_names():
+    import importlib
+    import pkgutil
+
+    leaks = {}
+    for info in pkgutil.walk_packages(svg.__path__, "svgwriter."):
+        if any(part.startswith("_") for part in info.name.split(".")):
+            continue
+        module = importlib.import_module(info.name)
+        hidden = [name for name in dir(module) if name.startswith("_") and not name.startswith("__")]
+        if hidden:
+            leaks[info.name] = hidden
+    assert not leaks, leaks

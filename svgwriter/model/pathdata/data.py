@@ -405,3 +405,7 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
     def __str__(self) -> str:
         return self.svg_value()
 
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

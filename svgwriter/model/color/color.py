@@ -440,3 +440,8 @@ def _tagged(color: Color, icc: str | None, name: str | None = None) -> Color:
     if icc is None and name is None:
         return color
     return Color._single(color._channels, color._alpha, color._space, name, icc)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

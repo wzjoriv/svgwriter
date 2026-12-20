@@ -474,3 +474,7 @@ def role_rules(theme: Theme) -> dict[str, list[Rule]]:
         object.__setattr__(theme, "_class_rules", cached)
     return cached
 
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

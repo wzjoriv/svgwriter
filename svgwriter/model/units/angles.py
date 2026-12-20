@@ -422,3 +422,8 @@ class Angle(Pictured):
 
     def __str__(self) -> str:
         return format_number(self.value, DEFAULT_PRECISION) + self.unit
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())
