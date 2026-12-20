@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d2634137" />
     
     
 
@@ -493,7 +493,7 @@ hair and backdrop are untouched.</p>
 <span class="n">blue_suit</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-13.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-13.png" style="width: 364px;" />
+<a class="reference internal image-reference" href="../../../_images/07-13.png"><img alt="Figure 1 of Photo editing" class="align-center" src="../../../_images/07-13.png" style="width: 364px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code> work channel by channel in the left color’s space. Brightening can push values past
 what a screen shows, so <code class="docutils literal notranslate"><span class="pre">clip()</span></code> clamps them to the space’s range, and <code class="docutils literal notranslate"><span class="pre">to_gamut()</span></code> instead lowers chroma
@@ -515,22 +515,22 @@ color washes the whole portrait, and <code class="docutils literal notranslate">
 <p>A gradient takes a 1-D color array as its stops, and <code class="docutils literal notranslate"><span class="pre">gradient.at(t)</span></code> reads colors off it, so it works
 as a color map: each pixel’s lightness picks a color along the ramp.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ramp</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"#f97316"</span><span class="p">,</span> <span class="s2">"#fde68a"</span><span class="p">]))</span>
-<span class="n">false_colour</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">ramp</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklab"</span><span class="p">)[</span><span class="s2">"l"</span><span class="p">]))</span>
+<span class="n">false_color</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">ramp</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklab"</span><span class="p">)[</span><span class="s2">"l"</span><span class="p">]))</span>
 </pre></div>
 </div>
 <p>Units take arrays too: <code class="docutils literal notranslate"><span class="pre">svg.mm(...)</span></code> turns millimeters into pixels, here the tile width and gap of a strip
 meant for print.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TILE</span><span class="p">,</span> <span class="n">MARGIN</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]))</span>
 <span class="n">tiles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"blue suit"</span><span class="p">:</span> <span class="n">blue_suit</span><span class="p">,</span> <span class="s2">"brighter"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">brighter</span><span class="p">),</span> <span class="s2">"washed"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">inked</span><span class="p">),</span>
-         <span class="s2">"false colour"</span><span class="p">:</span> <span class="n">false_colour</span><span class="p">}</span>
-<span class="n">maths</span> <span class="o">=</span> <span class="n">strip_of</span><span class="p">(</span><span class="n">tiles</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">MARGIN</span><span class="p">)</span>
-<span class="n">maths</span>
+         <span class="s2">"false color"</span><span class="p">:</span> <span class="n">false_color</span><span class="p">}</span>
+<span class="n">math</span> <span class="o">=</span> <span class="n">strip_of</span><span class="p">(</span><span class="n">tiles</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">MARGIN</span><span class="p">)</span>
+<span class="n">math</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-11.png"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-11.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-11.png"><img alt="Figure 2 of Photo editing" class="align-center" src="../../../_images/15-11.png" style="width: 480px;" />
 </a>
 <p>Save it. Next: <a class="reference internal" href="../05_filters/index.html"><span class="std std-doc">4.5 Filters</span></a> adds shadows and glows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">maths</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_colour_maths.svg"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">math</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_colour_maths.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
