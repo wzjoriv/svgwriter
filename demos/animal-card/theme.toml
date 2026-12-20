@@ -13,3 +13,6 @@ family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 title = 22                 # the animal's name
 text = 12                  # stat labels
 caption = 11               # the badge and the fun fact
+
+[roles.fine]               # the rarity and the card number at the foot of the card
+font-size = 8.5

@@ -4,12 +4,14 @@ BMP, GIF and PPM/PGM writers and the PNM reader.
 
 from __future__ import annotations
 
+import io
+
 import numpy as np
 import pytest
 
 import svgwriter as svg
 from svgwriter._internal._codecs._encoders import encode_bmp
-from svgwriter._internal._codecs._gif import encode_gif
+from svgwriter._internal._codecs._gif import encode_gif, encode_gif_animation
 from svgwriter._internal._codecs._pnm import decode_pnm, encode_pnm
 from svgwriter.model.elements.structure import Image, Pixels
 
@@ -95,6 +97,25 @@ def test_gif_quantization_is_close_on_smooth_gradient() -> None:
                       np.full((64, 64), 255, np.uint8)])
     out = _decode(encode_gif(rgba)).astype(int)
     assert np.abs(out[..., :3] - rgba[..., :3]).mean() < 8
+
+
+def test_opaque_gif_animation_stores_only_what_changed() -> None:
+    from PIL import Image as PILImage
+
+    first = np.zeros((30, 40, 4), np.uint8)
+    first[...] = (20, 60, 200, 255)
+    first[5:15, 5:25] = (250, 200, 0, 255)
+    second = first.copy()
+    second[20:24, 30:36] = (200, 0, 0, 255)
+    data = encode_gif_animation([first, second, second], fps=10)
+    picture = PILImage.open(io.BytesIO(data))
+    frames = []
+    for index in range(3):
+        picture.seek(index)
+        frames.append(np.asarray(picture.convert("RGBA")))
+    assert np.array_equal(frames[0], first) and np.array_equal(frames[1], second)
+    assert np.array_equal(frames[2], second)
+    assert len(data) < 2 * len(encode_gif(first))
 
 
 def test_gif_is_deterministic() -> None:

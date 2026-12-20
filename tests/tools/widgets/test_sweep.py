@@ -99,3 +99,13 @@ class TestScene:
             assert sweep.save(tmp_path / "bar.pptx").stat().st_size > 0
         assert isinstance(sweep, svg.video.Scene) and isinstance(sweep, Sweep)
         assert "<animate" in sweep._repr_svg_()
+
+
+def test_a_swept_layout_bakes_only_what_moves() -> None:
+    def column(doc: svg.Document, x: float = 0.0) -> svg.Document:
+        doc.add(svg.VStack(svg.text("one"), svg.text("two"), gap=4).translate(x, 0))
+        doc.width, doc.height = 100, 60
+        return doc
+
+    baked = svg.sweep(column, x=(0, 20), duration=1, fps=4).bake(4).to_string()
+    assert baked.count("<animateTransform") == 1

@@ -14,6 +14,7 @@ from ..._internal._numbers import clamp01, is_real
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
 from ...model.elements.animation import Ease
+from ...model.layout import settle
 from ...model.pathdata import BBox
 from ...model.units import Length
 from ...motion.video import DEFAULT_FPS, Scene, frame_times
@@ -189,7 +190,9 @@ class Sweep(Scene):
         if key == self._last:
             return
         self._last = key
-        morph(self.document.root, draw(self.function, values).root, attributes=self._sized)
+        drawn = draw(self.function, values).root
+        settle(drawn)
+        morph(self.document.root, drawn, attributes=self._sized)
 
     def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
              renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:

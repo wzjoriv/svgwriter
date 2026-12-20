@@ -79,3 +79,28 @@ def test_faces_are_scoped_to_the_document(tmp_path: Path) -> None:
     with pytest.warns(UserWarning, match="not found"):
         pixels = plain.rasterize()
     assert float(np.mean(pixels[..., 3] > 0.9)) < 0.5
+
+
+def test_texts_of_a_drawn_document_reuse_its_faces(monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._typography import _embedded
+
+    calls = []
+    read = _embedded._faces
+    monkeypatch.setattr(_embedded, "_faces", lambda root: calls.append(root) or read(root))
+    doc = svg.Document(200, 200)
+    for row in range(20):
+        doc.text(f"line {row}", x=0, y=10 * row)
+    doc.rasterize()
+    assert 1 <= len(calls) <= 2
+
+
+def test_laying_out_a_document_reads_its_faces_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._typography import _embedded
+
+    doc = svg.Document(200, 400)
+    doc.add(svg.VStack(*(svg.VStack(svg.text(f"line {row}"), svg.text("more")) for row in range(10))))
+    calls = []
+    read = _embedded._faces
+    monkeypatch.setattr(_embedded, "_faces", lambda root: calls.append(root) or read(root))
+    svg.ops.settle(doc.root)
+    assert len(calls) == 1
