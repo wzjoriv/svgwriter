@@ -35,11 +35,12 @@ _RENAMED_STATE: dict[str, str] = {"priority": "render_order"}
 
 def _kinds() -> dict[str, type]:
     from .camera import OrthographicCamera, PerspectiveCamera
+    from .layout import Arc3D, Grid3D, Stack3D
     from .mesh import Mesh
     from .world import Group3D, Node, World
 
     return {"node": Node, "group": Group3D, "world": World, "mesh": Mesh, "perspective": PerspectiveCamera,
-            "orthographic": OrthographicCamera}
+            "orthographic": OrthographicCamera, "stack": Stack3D, "grid": Grid3D, "arc": Arc3D}
 
 
 def value_data(value: Any) -> Any:
@@ -180,7 +181,7 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
     -------
     dict
         The node's kind, name, visibility, transform (left out when it is the identity), its own
-        settings and its children.
+        settings (a camera's lens, a layout's options) and its children.
 
     Raises
     ------
@@ -222,6 +223,9 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
             data["render_order"] = node.render_order  # type: ignore[attr-defined]
     if kind in ("perspective", "orthographic"):
         data.update(_camera_settings(node))  # type: ignore[arg-type]
+    if kind in ("stack", "grid", "arc"):
+        data["layout"] = {key: list(value) if isinstance(value, tuple) else value
+                          for key, value in node.settings().items()}  # type: ignore[attr-defined]
     if node.children:
         data["children"] = [node_data(child, materials) for child in node.children]
     return data
@@ -276,6 +280,9 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
         lens = {"fov": float(data["fov"])} if "fov" in data else {"height": float(data["height"])}
         node = cls(**lens, near=float(data["near"]), far=float(data["far"]), up=tuple(data["up"]), name=name)
         node._target = tuple(float(value) for value in data["target"])
+    elif "layout" in data:
+        settings = {key: tuple(value) if isinstance(value, list) else value for key, value in data["layout"].items()}
+        node = cls(**settings, name=name, visible=visible)
     else:
         node = cls(name=name, visible=visible)
     node.visible = visible

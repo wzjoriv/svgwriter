@@ -143,3 +143,17 @@ def test_material_priority_of_older_files_reads_as_render_order() -> None:
     material = read_material({"kind": "flat", "state": {"color": "red", "opacity": 1.0, "double_sided": False,
                                                         "priority": 3}})
     assert material.render_order == 3
+
+
+def test_layouts_are_saved_with_their_options() -> None:
+    world = scene3d.World()
+    world.add(scene3d.Stack3D(scene3d.box(), scene3d.sphere(), gap=0.3, axis="z", align="end", name="row"))
+    world.add(scene3d.Grid3D(*(scene3d.box(0.2, 0.2, 0.2) for _ in range(3)), columns=2, gap=(0.1, 0.2)))
+    world.add(scene3d.Arc3D(scene3d.box(), scene3d.box(), radius=2, step=15, face=False)).translate(0, 1, 0)
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=35, elevation=25, distance=8)
+    opened, view = _saved(world, camera)
+    _same_nodes(opened.world, world)
+    for left, right in zip(opened.world.children, world.children, strict=True):
+        assert isinstance(left, scene3d.Layout3D) and isinstance(right, scene3d.Layout3D)
+        assert left.settings() == right.settings()
+    assert opened.to_string() == view.to_string()

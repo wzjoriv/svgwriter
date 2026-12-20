@@ -1,5 +1,5 @@
 """
-Constants for ``svgwriter.library.scene3d``: camera defaults, the default light, seams and previews.
+Constants for ``svgwriter.library.scene3d``: camera defaults, the default light, seams, previews and layouts.
 """
 
 from __future__ import annotations
@@ -7,25 +7,36 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "ALIGNMENTS",
+    "ALIGN_SHARE",
     "AMBIENT",
+    "ARC_AXIS",
+    "ARC_RADIUS",
+    "AXES",
     "BSP_CACHE_SIZE",
     "BSP_CANDIDATES",
     "BSP_SPLIT_COST",
+    "CENTER",
     "DEFAULT_COLOR",
     "DEFAULT_DISTANCE",
-    "DEFAULT_FOV",
     "DEFAULT_FAR",
+    "DEFAULT_FOV",
     "DEFAULT_HEIGHT",
     "DEFAULT_NEAR",
     "DEFAULT_ORTHOGRAPHIC_HEIGHT",
     "DEFAULT_UP",
     "DEFAULT_WIDTH",
+    "END",
     "EPSILON",
+    "FULL_TURN",
+    "GRID_PLANE",
+    "GRID_PLANES",
     "HIDDEN_AREA",
     "HIDDEN_BLOCK",
     "HIDDEN_PIECES",
     "JOIN_CHECKS",
     "KEY_LIGHT",
+    "LAYOUT_ALIGN",
     "PLANE_TOLERANCE",
     "PREVIEW_AZIMUTH",
     "PREVIEW_ELEVATION",
@@ -37,6 +48,8 @@ __all__ = [
     "SEAM_WIDTH",
     "SPHERE_RINGS",
     "SPHERE_SEGMENTS",
+    "STACK_AXIS",
+    "START",
 ]
 
 DEFAULT_COLOR: Final = "#5b8def"
@@ -98,6 +111,33 @@ PREVIEW_FOV: Final = 35.0
 """Field of view of preview pictures, in degrees."""
 PREVIEW_MARGIN: Final = 1.15
 """How much room a preview leaves around the bounding sphere of what it shows."""
+
+START: Final = "start"
+"""Layout alignment: the low end of an axis (left, bottom, back; the inside of an arc)."""
+CENTER: Final = "center"
+"""Layout alignment: the middle."""
+END: Final = "end"
+"""Layout alignment: the high end of an axis (right, top, front; the outside of an arc)."""
+ALIGNMENTS: Final = (START, CENTER, END)
+"""Valid ``align=`` values of the 3D layouts, the 2D layouts' names without ``"stretch"``."""
+ALIGN_SHARE: Final = {START: 0.0, CENTER: 0.5, END: 1.0}
+"""How far into the free room each alignment puts a child."""
+LAYOUT_ALIGN: Final = CENTER
+"""Default alignment of the 3D layouts: centered, as the primitives center on their origin."""
+AXES: Final = ("x", "y", "z")
+"""Axis names, in index order."""
+STACK_AXIS: Final = "x"
+"""Axis a :class:`Stack3D` lines its children up along: a row from left to right."""
+ARC_AXIS: Final = "y"
+"""Axis an :class:`Arc3D` turns about: a ring on the floor."""
+ARC_RADIUS: Final = 1.0
+"""Radius of an :class:`Arc3D`, in world units."""
+FULL_TURN: Final = 360.0
+"""A span of this many degrees or more closes the arc into a circle."""
+GRID_PLANES: Final = ("xz", "xy")
+"""Planes a :class:`Grid3D` fills: columns along the first axis, rows along the second."""
+GRID_PLANE: Final = "xz"
+"""Default plane of a :class:`Grid3D`: on the floor, rows from back to front."""
 
 SAVED_INLINE_VALUES: Final = 64
 """Largest mesh array (in numbers) a saved view writes as a plain list; larger ones are compressed."""

@@ -35,18 +35,14 @@ def collect(root: Node) -> Iterator[tuple[Mesh, np.ndarray]]:
     ['lid']
     """
     from ..mesh import Mesh
+    from ..world import placed
 
-    def walk(node: Node, matrix: np.ndarray) -> Iterator[tuple[Mesh, np.ndarray]]:
-        if not node.visible:
-            return
-        matrix = matrix @ np.asarray(node.t)
+    parent = root.parent
+    slot = None if parent is None else parent._slot(root)
+    base = np.eye(4) if parent is None else np.asarray(parent.world_matrix)
+    for node, matrix in placed(root, base if slot is None else base @ slot):
         if isinstance(node, Mesh):
             yield node, matrix
-        for child in node.children:
-            yield from walk(child, matrix)
-
-    parent = root.parent.world_matrix if root.parent is not None else None
-    yield from walk(root, np.eye(4) if parent is None else np.asarray(parent))
 
 
 def camera_space(matrix: np.ndarray, vertices: np.ndarray, faces: np.ndarray, *, mirrored: bool = False) -> np.ndarray:
