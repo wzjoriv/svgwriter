@@ -230,11 +230,10 @@ class Placement(Points, _Host):
         origin = getattr(x, "_origin", None) if keep else None
         if self._keep(keep, None if origin is None else ("place", *origin, at)):
             return self
-        self._place_at(x if y is None else (x, y), at)
+        self._place_at(x, at, y)
         return self
 
-    def _place_at(self, x: Any, at: str | None) -> None:
-        y = None
+    def _place_at(self, x: Any, at: str | None, y: Any = None) -> None:
         if is_point(x):
             if y is not None:
                 raise TypeError(f"place() takes one point or two numbers; got a point and {y!r}")
