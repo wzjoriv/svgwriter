@@ -270,7 +270,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -446,6 +447,8 @@
     <span class="s2">"ExportLossWarning"</span><span class="p">,</span>
     <span class="s2">"FFmpegError"</span><span class="p">,</span>
     <span class="s2">"FFmpegNotFoundError"</span><span class="p">,</span>
+    <span class="s2">"FollowCycleError"</span><span class="p">,</span>
+    <span class="s2">"FollowWarning"</span><span class="p">,</span>
     <span class="s2">"HostError"</span><span class="p">,</span>
     <span class="s2">"OfficeExtraError"</span><span class="p">,</span>
     <span class="s2">"OtherDocumentError"</span><span class="p">,</span>
@@ -697,6 +700,48 @@
 <span class="sd">    ...     doc = svg.Document.from_string(text)</span>
 <span class="sd">    &gt;&gt;&gt; type(doc[0]).__name__, caught[0].category.__name__</span>
 <span class="sd">    ('Group', 'ComponentWarning')</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FollowCycleError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Elements set to follow each other in a loop (a kept placement or connector that ends up following itself).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(100, 40)</span>
+<span class="sd">    &gt;&gt;&gt; a, b = doc.rect(0, 0, 10, 10), doc.rect(40, 0, 10, 10)</span>
+<span class="sd">    &gt;&gt;&gt; _ = b.align(a, "center_left", to="center_right", keep=True)</span>
+<span class="sd">    &gt;&gt;&gt; try:</span>
+<span class="sd">    ...     _ = a.align(b, "center_left", to="center_right", keep=True)</span>
+<span class="sd">    ... except svg.errors.FollowCycleError as error:</span>
+<span class="sd">    ...     print(error)</span>
+<span class="sd">    &lt;rect&gt; follows itself through &lt;rect&gt;; drop keep=True on one of them</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FollowWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Something an element follows (a connector's end, a kept placement's target) left its document.</span>
+
+<span class="sd">    The follower stays where it was drawn last; give it a new end or place it again.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import warnings</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(100, 40)</span>
+<span class="sd">    &gt;&gt;&gt; a, b = doc.rect(0, 0, 10, 10), doc.rect(40, 0, 10, 10)</span>
+<span class="sd">    &gt;&gt;&gt; wire = doc.line(a, b)</span>
+<span class="sd">    &gt;&gt;&gt; doc.remove(b)</span>
+<span class="sd">    &gt;&gt;&gt; with warnings.catch_warnings(record=True) as caught:</span>
+<span class="sd">    ...     warnings.simplefilter("always")</span>
+<span class="sd">    ...     _ = doc.to_string()</span>
+<span class="sd">    &gt;&gt;&gt; caught[0].category.__name__</span>
+<span class="sd">    'FollowWarning'</span>
 <span class="sd">    """</span>
 
     <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>

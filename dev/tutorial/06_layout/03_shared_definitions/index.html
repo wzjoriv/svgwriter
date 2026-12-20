@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="6.4 Project: a dashboard card" href="../04_project_dashboard/index.html"><link rel="prev" title="6.2 Components" href="../02_components/index.html">
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="6.4 Connectors" href="../04_connectors/index.html"><link rel="prev" title="6.2 Components" href="../02_components/index.html">
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -271,7 +271,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -461,7 +462,7 @@ point at them. <code class="docutils literal notranslate"><span class="pre">mark
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-118.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-118.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/03-118.svg"><img alt="Figure 1 of Shared definitions" class="align-center" src="../../../_images/03-118.svg" style="width: 300px;" />
 </a>
 <p>Ten lines with the same arrow still write one arrow definition: svgwriter notices they are equal and shares
 it. <code class="docutils literal notranslate"><span class="pre">to_string()</span></code> shows the file, so you can count.</p>
@@ -476,7 +477,7 @@ it. <code class="docutils literal notranslate"><span class="pre">to_string()</sp
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1 arrow definition for 10 arrows
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-121.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-121.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/05-121.svg"><img alt="Figure 2 of Shared definitions" class="align-center" src="../../../_images/05-121.svg" style="width: 300px;" />
 </a>
 <p>The same goes for gradients: every box below gets its own <code class="docutils literal notranslate"><span class="pre">LinearGradient</span></code>, made fresh each time, but
 equal gradients are written once. The boxes are placed as you would say it: Sketch right of Idea, Draw right
@@ -501,7 +502,7 @@ of Sketch, Review under Sketch and Ship under Draw.</p>
 <span class="n">chart</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-121.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-121.svg" style="width: 460px;" />
+<a class="reference internal image-reference" href="../../../_images/07-121.svg"><img alt="Figure 3 of Shared definitions" class="align-center" src="../../../_images/07-121.svg" style="width: 460px;" />
 </a>
 <p>Join the boxes with arrows from side to side, using the points you met in module 1.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">join</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -523,10 +524,10 @@ of Sketch, Review under Sketch and Ship under Draw.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1 gradient and 1 arrow for 5 boxes and 4 arrows
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-117.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-117.svg" style="width: 460px;" />
+<a class="reference internal image-reference" href="../../../_images/09-117.svg"><img alt="Figure 4 of Shared definitions" class="align-center" src="../../../_images/09-117.svg" style="width: 460px;" />
 </a>
-<p>Save the chart. Next: <a class="reference internal" href="../04_project_dashboard/index.html"><span class="std std-doc">6.4 Project: dashboard card</span></a> puts this module together
-in a dashboard card.</p>
+<p>Save the chart. Next: <a class="reference internal" href="../04_connectors/index.html"><span class="std std-doc">6.4 Connectors</span></a> joins boxes with arrows that follow them
+when they move.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_flowchart.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -537,12 +538,12 @@ in a dashboard card.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../04_project_dashboard/index.html">
+          <a class="next-page" href="../04_connectors/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">6.4 Project: a dashboard card</div>
+                <div class="title">6.4 Connectors</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

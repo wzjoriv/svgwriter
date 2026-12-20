@@ -269,7 +269,8 @@
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/04_project_dashboard/index.html">6.4 Project: a dashboard card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -1608,9 +1609,11 @@
   <h2>D</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.d">d (Matrix attribute)</a>
+        <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Connector.d">d (Connector property)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.d">(Matrix attribute)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Path.d">(Path property)</a>
 </li>
         </ul></li>
@@ -1726,10 +1729,10 @@
 </li>
         <li><a href="reference/formats.html#svgwriter.formats.FormatRegistry.detect">detect() (FormatRegistry method)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.determinant">determinant (Matrix property)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.determinant">determinant (Matrix property)</a>
+</li>
         <li><a href="reference/errors.html#svgwriter.errors.DiagramToolError">DiagramToolError</a>
 </li>
         <li><a href="reference/presets.html#svgwriter.library.markers.diamond">diamond() (in module svgwriter.library.markers)</a>
@@ -2214,12 +2217,16 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.flip_y">(Transformable method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.text.Font">Font (class in svgwriter.model.elements.text)</a>
+        <li><a href="reference/errors.html#svgwriter.errors.FollowCycleError">FollowCycleError</a>
 </li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.font_family">font_family (CharacterSelection attribute)</a>
+        <li><a href="reference/errors.html#svgwriter.errors.FollowWarning">FollowWarning</a>
+</li>
+        <li><a href="reference/elements.html#svgwriter.model.elements.text.Font">Font (class in svgwriter.model.elements.text)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.font_family">font_family (CharacterSelection attribute)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.font_kerning">font_kerning (CharacterSelection attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.font_size">font_size (CharacterSelection attribute)</a>
@@ -2955,6 +2962,8 @@
         <ul>
           <li><a href="reference/charts.html#svgwriter.library.charts.Band.label">(Band attribute)</a>
 </li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Connector.label">(Connector property)</a>
+</li>
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Control.label">(Control attribute)</a>
 </li>
           <li><a href="reference/elements.html#svgwriter.model.elements.Element.label">(Element property)</a>
@@ -3092,10 +3101,10 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Line">(class in svgwriter.model.elements.shapes)</a>
 </li>
         </ul></li>
-        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.line">line() (Layout method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.line">line() (Layout method)</a>
+</li>
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock.line_height">line_height (TextBlock property)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.LINE_THROUGH">LINE_THROUGH (TextDecoration attribute)</a>
@@ -4877,9 +4886,11 @@
         </ul></li>
         <li><a href="reference/types.html#svgwriter.types.SortKey">SortKey (in module svgwriter.types)</a>
 </li>
-        <li><a href="reference/math.html#svgwriter.library.math.Equation.source">source (Equation property)</a>
+        <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Connector.source">source (Connector property)</a>
 
         <ul>
+          <li><a href="reference/math.html#svgwriter.library.math.Equation.source">(Equation property)</a>
+</li>
           <li><a href="reference/ops.html#svgwriter.ops.Face.source">(Face attribute)</a>
 </li>
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.source">(ProjectConfig attribute)</a>
@@ -4949,10 +4960,10 @@
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Star">Star (class in svgwriter.library.paths)</a>
 </li>
-        <li><a href="reference/paths.html#svgwriter.library.paths.star">star() (in module svgwriter.library.paths)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/paths.html#svgwriter.library.paths.star">star() (in module svgwriter.library.paths)</a>
+</li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Arc.start">start (Arc property)</a>
 
         <ul>
@@ -5690,9 +5701,13 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.taper">(Layout method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Camera.target">target (Camera property)</a>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Callout.target">target (Callout property)</a>
 
         <ul>
+          <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Camera.target">(Camera property)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Connector.target">(Connector property)</a>
+</li>
           <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.target">(IRI attribute)</a>
 </li>
         </ul></li>
@@ -5808,14 +5823,14 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Scatter.ticks">(Scatter attribute)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/video.html#svgwriter.motion.video.Scene.time">time (Scene property)</a>
 
         <ul>
           <li><a href="reference/video.html#svgwriter.motion.video.Video.time">(Video property)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Ease.time_of">time_of() (Ease method)</a>
 </li>
         <li><a href="reference/formats.html#svgwriter.formats.Format.timed">timed (Format attribute)</a>

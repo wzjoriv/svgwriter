@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="6.96" height="6.96" viewBox="-3.48 -3.48 6.96 6.96" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 12 8" version="1.1">
   <g>
-    <circle cx="0" cy="0" r="3"/>
-    <circle cx="0" cy="0" r="2"/>
-    <circle cx="0" cy="0" r="1"/>
+    <circle cx="0" cy="0" r="2" transform="translate(6 2)"/>
+    <rect x="0" y="0" width="4" height="4"/>
   </g>
 </svg>

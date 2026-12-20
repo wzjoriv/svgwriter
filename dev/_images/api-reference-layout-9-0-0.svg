@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-2 -2 22 22" version="1.1">
-  <g svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[0]}],&quot;reverse&quot;:true,&quot;seed&quot;:451337109}" svgwriter:hash="cb4a948a6699f14a">
-    <rect x="0" y="0" width="10" height="10" transform="translate(8 8)"/>
-    <rect x="0" y="0" width="10" height="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-2 -2 14 14" version="1.1">
+  <g svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0],&quot;state&quot;:{&quot;turn&quot;:90.0}}],&quot;rotate&quot;:90.0,&quot;seed&quot;:1567625981}" svgwriter:hash="b955ae149a5f0735">
+    <rect x="0" y="0" width="10" height="10" transform="rotate(90 5 5)"/>
   </g>
 </svg>
