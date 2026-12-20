@@ -24,6 +24,7 @@ from ._stack import check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
+    from ...document import Document
     from ...types import Child, LayoutLength, SizingMode, TracksLike
 
 __all__ = ["Grid"]
@@ -109,7 +110,7 @@ class Grid(Layout):
 
     def __init__(
         self,
-        *children: Child,
+        *children: Child | Document,
         columns: TracksLike,
         rows: TracksLike | None = None,
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,

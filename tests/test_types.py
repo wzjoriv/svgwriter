@@ -327,6 +327,9 @@ SWEEP = [
     ('reveal_type(svg.fonts.get("x"))', '"Typeface"'),
     ("reveal_type(svg.patterns.list())", '"list[str]"'),
     ("reveal_type(svg.gradients.swatches())", '"Document"'),
+    ("svg.VStack(svg.Document(10, 10), dot, gap=2)", ""),
+    ("svg.Image(svg.Pixels(np.zeros((2, 2, 3))))", ""),
+    ("reveal_type(svg.Document(10, 10).root)", '"Svg"'),
 ]
 """Each line of the editor sweep and what its ``reveal_type`` shows; "" means it type-checks, None that it must not."""
 

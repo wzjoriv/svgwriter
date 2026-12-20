@@ -17,6 +17,7 @@ from ._lengths import resolve
 from ._sizing import constrain, prepare
 
 if TYPE_CHECKING:
+    from ...document import Document
     from ...types import Child, LayoutLength
 
 __all__ = ["Cascade"]
@@ -96,7 +97,7 @@ class Cascade(Layout):
 
     def __init__(
         self,
-        *children: Child,
+        *children: Child | Document,
         offset: tuple[LayoutLength, LayoutLength] = CASCADE_OFFSET,
         reverse: bool = False,
         rotate: float | tuple[float, float] = 0.0,
