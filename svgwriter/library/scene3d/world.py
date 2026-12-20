@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ...model.units import Angle
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 __all__ = ["Group3D", "Node", "World"]
 
 
-class Node(Drawable):
+class Node(Pictured):
     """Anything placed in a 3D world: a transform :attr:`t` relative to its parent, and children.
 
     The transform methods change the node in place and return it, like those of 2D elements. Turns and

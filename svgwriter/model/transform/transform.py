@@ -8,7 +8,7 @@ from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._constants import DEFAULT_PRECISION, NUMBER_RE
-from ..._internal._drawable import Drawable
+from ..._internal._pictured import Pictured
 from ._constants import ARITY, FUNCTION_RE
 from ._transform_builders import TransformBuilders
 from .matrix import Matrix, Point
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 __all__ = ["Transform", "as_transform"]
 
 
-class Transform(TransformBuilders, Drawable):
+class Transform(TransformBuilders, Pictured):
     """An ordered list of transform operations.
 
     Builder methods append and return ``self``; called on the class they

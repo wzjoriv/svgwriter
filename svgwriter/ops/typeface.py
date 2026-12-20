@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import NORMAL_WEIGHT
-from .._internal._drawable import Drawable
+from .._internal._pictured import Pictured
 from .._internal._presets import FONTS as _FONTS
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
@@ -47,7 +47,7 @@ def known_typefaces() -> list[Typeface]:
     return list(_KNOWN.values())
 
 
-class Typeface(Drawable):
+class Typeface(Pictured):
     """A font family: the faces (weights, styles, widths) that share one name.
 
     Use it wherever a family name goes (``font_family=``, ``font=``, theme

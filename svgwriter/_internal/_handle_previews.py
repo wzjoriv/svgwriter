@@ -2,7 +2,7 @@
 Pictures of handles and records that point at something drawable: character ranges, animation accessors,
 references, aspect-ratio rules, font metrics, glyph boxes and outline corners.
 
-Each function returns a fresh element; :class:`~svgwriter._internal._drawable.Drawable` turns it into notebook
+Each function returns a fresh element; :class:`~svgwriter._internal._pictured.Pictured` turns it into notebook
 output and ``Document.add`` places it.
 """
 
@@ -142,7 +142,7 @@ def motion_picture(elements: Sequence[Any], caption: str) -> Any:
 
 def reference_picture(target: str, element: Any, fallback: Any = None) -> Any:
     """The referenced element (definitions as a sample using them), or a dashed placeholder; *target* above."""
-    from ._drawable import color_swatch
+    from ._pictured import color_swatch
 
     group = _group()
     _label(group, target, 0, 0)

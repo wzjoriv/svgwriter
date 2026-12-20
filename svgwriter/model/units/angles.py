@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 from ._constants import (
     ANGLE_RE,
     ANGLE_SPELLINGS,
@@ -35,7 +35,7 @@ def _number(value: object) -> bool:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
-class Angle(Drawable):
+class Angle(Pictured):
     """An angle with a unit; ``float(angle)`` is degrees, as every svgwriter rotation expects.
 
     Any two angles add, subtract and compare whatever their units; a plain number there is in the

@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 
-from .._internal._drawable import Drawable
+from .._internal._pictured import Pictured
 from .._internal._presets import SIZES
 from .._internal._registry import Catalog
 from ..model.units.lengths import Length, Unit
@@ -28,7 +28,7 @@ def _identifier(name: str) -> str:
 
 
 @dataclass(frozen=True, slots=True)
-class PageSize(Drawable):
+class PageSize(Pictured):
     """A canvas size: a width and a height counted in one unit.
 
     Look the built-in ones up in :data:`svgwriter.sizes` (``svg.sizes.a4``), add your own

@@ -8,7 +8,7 @@ import functools
 from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._drawable import Drawable
+from ...._internal._pictured import Pictured
 from ._character import CharacterRange
 
 if TYPE_CHECKING:
@@ -136,8 +136,8 @@ class CharacterSelection:
             return _group()
         return characters_picture(self.ranges[0].text, [(run.start, run.stop) for run in self.ranges], repr(self))
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def __init__(self, ranges: Sequence[CharacterRange]) -> None:
         object.__setattr__(self, "ranges", tuple(ranges))

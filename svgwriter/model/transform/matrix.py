@@ -8,8 +8,8 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, overload
 
-from ..._internal._drawable import Drawable, matrix_picture
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured, matrix_picture
 from ..._internal._typing import Matrix6
 from ._constants import EPSILON
 from ._matrix_constructors import MatrixConstructors
@@ -63,8 +63,8 @@ class Decomposition(NamedTuple):
 
         return decomposition_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
 
 class Point(NamedTuple):
@@ -100,8 +100,8 @@ class Point(NamedTuple):
 
         return point_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def __add__(self, other: object) -> Point:  # type: ignore[override]
         ox, oy = _pair(other)
@@ -151,7 +151,7 @@ def _pair(value: object) -> tuple[float, float]:
 
 
 @dataclass(frozen=True, slots=True)
-class Matrix(MatrixConstructors, MatrixText, Drawable):
+class Matrix(MatrixConstructors, MatrixText, Pictured):
     """An affine transform ``[a c e; b d f; 0 0 1]``.
 
     Matrices compose with ``@`` in SVG order: ``m1 @ m2`` applies ``m2``

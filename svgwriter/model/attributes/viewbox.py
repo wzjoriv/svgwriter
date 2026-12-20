@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from typing import Any, NamedTuple
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 from ._constants import SEPARATORS
 
 __all__ = ["Align", "MeetOrSlice", "PreserveAspectRatio", "ViewBox"]
@@ -50,8 +50,8 @@ class ViewBox(NamedTuple):
 
         return viewbox_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     @classmethod
     def from_string(cls, text: str) -> ViewBox:
@@ -201,8 +201,8 @@ class PreserveAspectRatio:
 
         return aspect_picture(self)
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     @classmethod
     def from_string(cls, text: str) -> PreserveAspectRatio:

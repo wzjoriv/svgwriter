@@ -8,8 +8,8 @@ from collections.abc import Mapping, Sequence
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, Literal, overload
 
-from ..._internal._drawable import Drawable, color_swatch
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured, color_swatch
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
 from ._blending import ColorBlending
@@ -72,7 +72,7 @@ def clamp(value: N, low: N, high: N) -> N:
 
 
 class Color(ColorConstructors, ColorMath, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
-            Drawable, ColorArrays, VectorShapes):
+            Pictured, ColorArrays, VectorShapes):
     """A color, or many at once: channels in one color space with straight alpha kept apart.
 
     ``Color(r, g, b, a=1.0)`` is one sRGB color, every channel in ``0..1``. ``Color(values, space="srgb", *,

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ...._internal._drawable import Drawable
+from ...._internal._pictured import Pictured
 from ...._internal._presets import MATERIALS
 from ....model.color import Color
 from ....model.theme.theme import THEMES, active_theme
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 __all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
 
 
-class Material(Drawable):
+class Material(Pictured):
     """What every material has: a color, an opacity and whether back faces show.
 
     Subclasses decide the color of each face from its normal (:meth:`shade`).

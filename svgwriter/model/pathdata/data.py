@@ -9,8 +9,8 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Any, NamedTuple, overload
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable, box_picture, path_picture
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured, box_picture, path_picture
 from ..transform.matrix import Matrix, Point
 from ._constants import BOX_POINTS, IMPLIED, point_name
 from ._geometry import PathGeometry
@@ -246,7 +246,7 @@ class BBox(NamedTuple):
         )
 
 
-class PathData(PathGeometry, Drawable, Sequence[PathCommand]):
+class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
     """A parsed, immutable sequence of path commands.
 
     Supports indexing, slicing, iteration, concatenation with ``+`` and

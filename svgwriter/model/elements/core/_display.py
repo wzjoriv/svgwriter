@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, cast
 
-from ...._internal._drawable import inline_html, notebook_markup
+from ...._internal._pictured import inline_html, notebook_markup
 from ...attributes.protocols import TextSink
 from ...attributes.values import format_value
 from ._constants import PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVIEW_SCALE, REPR_WIDTH

@@ -1,5 +1,5 @@
 import svgwriter as svg
-from svgwriter._internal._drawable import VIEWERS
+from svgwriter._internal._pictured import VIEWERS
 
 
 def test_show_hook_is_filled_by_tools_show() -> None:

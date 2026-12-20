@@ -18,8 +18,8 @@ from ...._internal._constants import (
     EASE_SAMPLES,
     EPSILON,
 )
-from ...._internal._drawable import Drawable
 from ...._internal._numbers import clamp01
+from ...._internal._pictured import Pictured
 
 if TYPE_CHECKING:
     from ....types import EaseLike
@@ -50,7 +50,7 @@ def _number(value: float) -> float:
     return round(value, 6) + 0.0
 
 
-class Ease(Drawable):
+class Ease(Pictured):
     """A timing curve: how an animation's progress runs over its duration.
 
     Every animation element and every ``element.animate`` preset takes one as

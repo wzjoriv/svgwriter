@@ -10,8 +10,8 @@ from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 from .._internal._constants import DEFAULT_FPS
-from .._internal._drawable import inline_html, notebook_markup
 from .._internal._lazy import lazy_numpy
+from .._internal._pictured import inline_html, notebook_markup
 from ..model.elements.core import Element
 from ._constants import SVG_SUFFIX
 
