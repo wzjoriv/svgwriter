@@ -131,3 +131,44 @@ def test_measuring_nested_layouts_arranges_in_linear_time(monkeypatch: pytest.Mo
     doc += svg.VStack(svg.Grid(*cells, columns=3))
     doc.content_bbox()
     assert len(calls) < 10 * len(cells)
+
+
+def test_a_clip_cuts_the_painted_box_and_leaves_the_geometry():
+    art = svg.rect(0, 0, 100, 100, stroke="black", stroke_width=4).clip(svg.rect(10, 20, 30, 40)).translate(5, 0)
+    assert art.visual_bbox == svg.BBox(15, 20, 30, 40)
+    assert art.bbox == svg.BBox(5, 0, 100, 100)
+
+
+def test_a_clip_in_bounding_box_units_measures_against_the_element():
+    art = svg.rect(0, 0, 80, 40).clip(svg.rect(0, 0, 0.5, 0.5), units="objectBoundingBox")
+    assert art.visual_bbox == svg.BBox(0, 0, 40, 20)
+
+
+def test_a_clip_larger_than_the_content_changes_nothing():
+    art = svg.group(svg.circle(0, 0, 10)).clip(svg.rect(-50, -50, 100, 100))
+    assert art.visual_bbox == svg.BBox(-10, -10, 20, 20)
+
+
+def test_content_clipped_away_paints_nothing():
+    doc = svg.Document()
+    doc.add(svg.rect(0, 0, 10, 10))
+    doc.add(svg.rect(50, 50, 10, 10).clip(svg.rect(0, 0, 5, 5)))
+    assert doc.content_bbox() == svg.BBox(0, 0, 10, 10)
+
+
+def test_fit_to_content_keeps_a_clipped_pattern_to_its_clip():
+    doc = svg.Document()
+    pattern = svg.group(*(svg.circle(x, x, 8) for x in range(-40, 140, 20)))
+    doc.add(pattern.clip(svg.rect(0, 0, 100, 60, rx=8)))
+    assert doc.fit_to_content(padding=2).root.view_box == svg.ViewBox(-2, -2, 104, 64)
+
+
+def test_editing_the_clip_moves_the_box():
+    doc = svg.Document()
+    region = svg.ClipPath(svg.rect(0, 0, 10, 10))
+    art = doc.add(svg.rect(0, 0, 100, 100).clip(region))
+    assert art.visual_bbox == svg.BBox(0, 0, 10, 10)
+    region.children[0].width = 30
+    assert art.visual_bbox == svg.BBox(0, 0, 30, 10)
+    art.unclip()
+    assert art.visual_bbox == svg.BBox(0, 0, 100, 100)

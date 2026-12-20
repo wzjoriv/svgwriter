@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.pathdata.data import BBox
 
-__all__ = ["CONTAINER_TAGS", "filter_box", "painted_box"]
+__all__ = ["CONTAINER_TAGS", "clipped_box", "filter_box", "painted_box"]
 
 CONTAINER_TAGS = frozenset({"g", "a", "switch"})
 """Tags whose painted area is the union of their children's visual boxes."""
@@ -318,3 +318,52 @@ def filter_box(element: Element, geometry: BBox | None, painted: BBox | None) ->
     right = min(grown.x + grown.width, region.x + region.width)
     bottom = min(grown.y + grown.height, region.y + region.height)
     return type(painted)(left, top, max(right - left, 0.0), max(bottom - top, 0.0))
+
+
+def clipped_box(element: Element, box: BBox | None) -> BBox | None:
+    """*box* (in *element*'s local coordinates) cut to the box of the element's ``clip-path``.
+
+    Parameters
+    ----------
+    element : Element
+        The element; without a clip path that can be found *box* is returned unchanged.
+    box : BBox or None
+        What it covers before clipping, in local coordinates.
+
+    Returns
+    -------
+    BBox or None
+        The part of *box* inside the clip region's box; an empty box where they do not meet.
+
+    Notes
+    -----
+    The clip region counts by its box, so a round clip keeps the square around it. ``objectBoundingBox``
+    units measure against the element's own local box.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._visual import clipped_box
+    >>> art = svg.rect(0, 0, 100, 100).clip(svg.rect(10, 20, 30, 40))
+    >>> clipped_box(art, art.local_bbox)
+    BBox(x=10.0, y=20.0, width=30.0, height=40.0)
+    """
+    from ._tree import resolve
+
+    if box is None or "clip-path" not in element.attributes:
+        return box
+    region = resolve(element, element.attributes["clip-path"])
+    if region is None or region.tag != "clipPath":
+        return box
+    clip = region.bbox  # type: ignore[attr-defined]
+    if clip is None:
+        return type(box)(box.x, box.y, 0.0, 0.0)
+    if str(region.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox":
+        own = element.local_bbox  # type: ignore[attr-defined]
+        if own is None:
+            return box
+        clip = type(box)(own.x + clip.x * own.width, own.y + clip.y * own.height, clip.width * own.width,
+                         clip.height * own.height)
+    left, top = max(box.x, clip.x), max(box.y, clip.y)
+    right, bottom = min(box.x + box.width, clip.x + clip.width), min(box.y + box.height, clip.y + clip.height)
+    return type(box)(left, top, max(right - left, 0.0), max(bottom - top, 0.0))
