@@ -10,6 +10,8 @@ QUOTES = (
     ("We rebuilt the whole brand kit in an afternoon, and it exports to every format we need.",
      "Kofi Mensah, studio owner"),
 )
+BORDER = 1.5
+"""Stroke width of the bubbles (the theme's ``quote`` role); half of it lies outside each bubble."""
 
 
 def quote(words: str, who: str, *, width: float) -> svg.VStack:
@@ -22,7 +24,7 @@ def quote(words: str, who: str, *, width: float) -> svg.VStack:
 
 def testimonials(*, href: str, width: float) -> svg.VStack:
     """The quotes side by side over a call-to-action band, *width* wide."""
-    each = (width - 32) / 2
+    each = (width - 32) / 2 - BORDER
     row = svg.HStack(*(quote(*entry, width=each) for entry in QUOTES), gap=32, align="start")
     band = svg.VStack(svg.text("Ready to make something?", font_size=32, font_weight="bold").as_role("band.title"),
                       cta_button("Start free", href=f"{href}/start", role="button.light"), gap=22, align="center",

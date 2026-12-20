@@ -273,7 +273,8 @@ class LayoutOverflowWarning(UserWarning):
     """Children of a layout with a fixed width or height that need more room than it has, said once per layout.
 
     The children still draw, past the layout's edge (reaching into the padding is not overflow, and a clipped
-    layout stays quiet). The message names the layout, the size the children
+    layout stays quiet). A layout warns once it is in a document, where its text has the theme's sizes. The
+    message names the layout, the size the children
     need and the size it was given; shrink or wrap the children, lower the gap, or give the layout more room.
 
     Examples
@@ -282,7 +283,7 @@ class LayoutOverflowWarning(UserWarning):
     >>> import svgwriter as svg
     >>> with warnings.catch_warnings(record=True) as caught:
     ...     warnings.simplefilter("always")
-    ...     row = svg.HStack(svg.rect(0, 0, 30, 10), svg.rect(0, 0, 30, 10), width=50)
+    ...     row = svg.Document(100, 20).add(svg.HStack(svg.rect(0, 0, 30, 10), svg.rect(0, 0, 30, 10), width=50))
     ...     _ = row.bbox
     >>> print(caught[0].message)
     HStack overflows its width: the children need 60 but it is 50

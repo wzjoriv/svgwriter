@@ -114,7 +114,8 @@ def painted_box(element: Element, box: BBox) -> BBox:
 
     Notes
     -----
-    Markers count by their full size on every side of the box, which is a safe upper bound.
+    Markers count by their full size on every side of the box, which is a safe upper bound. A ``<line>`` with
+    butt caps (the default) paints its stroke across the line only, so its ends do not grow.
 
     Examples
     --------
@@ -123,8 +124,18 @@ def painted_box(element: Element, box: BBox) -> BBox:
     >>> r = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
     >>> painted_box(r, r.local_bbox)
     BBox(x=-1.0, y=-1.0, width=12.0, height=12.0)
+    >>> rule = svg.line(0, 0, 100, 0, stroke="black", stroke_width=2)
+    >>> painted_box(rule, rule.local_bbox)
+    BBox(x=0.0, y=-1.0, width=100.0, height=2.0)
     """
-    reach = max(_stroke(element), _markers(element))
+    half, markers = _stroke(element), _markers(element)
+    if element.tag == "line" and half > markers and _text(element.computed("stroke-linecap") or "butt") == "butt":
+        length = math.hypot(box.width, box.height)
+        if length:
+            across, down = half * box.height / length, half * box.width / length
+            grown = _grow(box, across, down, across, down)
+            return _grow(grown, *(max(markers - side, 0.0) for side in (across, down, across, down)))
+    reach = max(half, markers)
     return _grow(box, reach, reach, reach, reach) if reach else box
 
 

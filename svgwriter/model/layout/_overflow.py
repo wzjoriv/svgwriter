@@ -8,7 +8,8 @@ import warnings
 from typing import TYPE_CHECKING
 
 from ..._internal._errors import LayoutOverflowWarning
-from ._constants import OVERFLOW_NEED, OVERFLOW_TOLERANCE, OVERFLOW_WARNED
+from ..elements.core._tree import document_of
+from ._constants import OVERFLOW_NEED, OVERFLOW_TOLERANCE, OVERFLOW_WARNED, TIMED_VISIBILITY
 
 if TYPE_CHECKING:
     from ._layout_arrange import LayoutArranging
@@ -44,7 +45,9 @@ def check_overflow(layout: LayoutArranging) -> None:
     """Warn with :class:`~svgwriter.errors.LayoutOverflowWarning` when the last arrangement overflowed.
 
     The need :func:`note_need` kept is checked after the final arrangement, so passes that try a size
-    first stay quiet.
+    first stay quiet, and so does a layout in no document yet: its text takes the theme's sizes only once it
+    is added, so it warns when it is arranged there. Children that take turns being shown (a baked sweep or
+    scene, each with a ``<set>`` of its visibility) share their place, so they do not overflow either.
 
     Children may reach into the padding (a shadow, a long word); only content past the layout's outer edge
     overflows. A clipped layout hides what overflows on purpose, so it stays quiet.
@@ -59,7 +62,7 @@ def check_overflow(layout: LayoutArranging) -> None:
     >>> import warnings
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._overflow import check_overflow, note_need
-    >>> column = svg.VStack()
+    >>> column = svg.Document(40, 40).add(svg.VStack())
     >>> note_need(column, (10.0, 30.0), (None, 20.0))
     >>> with warnings.catch_warnings(record=True) as caught:
     ...     warnings.simplefilter("always")
@@ -79,6 +82,8 @@ def check_overflow(layout: LayoutArranging) -> None:
         edges = pad.left + pad.right if axis == 0 else pad.top + pad.bottom
         if needed[axis] <= room + edges + OVERFLOW_TOLERANCE * max(abs(room), 1.0):
             continue
+        if document_of(layout) is None or _takes_turns(layout):
+            return
         object.__setattr__(layout, OVERFLOW_WARNED, True)
         side = "width" if axis == 0 else "height"
         name = type(layout).__name__
@@ -86,3 +91,9 @@ def check_overflow(layout: LayoutArranging) -> None:
         warnings.warn(f"{name}{f' {label!r}' if label else ''} overflows its {side}: the children need "
                       f"{needed[axis] + edges:g} but it is {room + edges:g}", LayoutOverflowWarning, stacklevel=3)
         return
+
+
+def _takes_turns(layout: LayoutArranging) -> bool:
+    """Whether a child of *layout* shows only part of the time, switched by a ``<set>`` of its visibility."""
+    return any(not isinstance(item, str) and item.tag == "set" and item.get("attributeName") in TIMED_VISIBILITY
+               for child in layout.slots for item in child.children)
