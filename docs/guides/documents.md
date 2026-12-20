@@ -429,6 +429,17 @@ doc.link(svg.Text("Jump", x=10, y=70), href=target)
 doc.save("links.pdf")
 ```
 
+To link an element that is already drawn, call `el.link(href, target=None)`. It wraps the element in an
+`A` that takes its place and returns the element, so it chains. `href` is a URL, `"#id"` or another
+element (given an id if it has none), and `target="_blank"` opens a URL in a new browser tab. Linking again
+updates the same `A`, and `el.unlink()` puts the element back.
+
+```python
+button = doc.rect(10, 80, 60, 15, fill="gold").link("https://example.com", target="_blank")
+target.link("https://example.org")
+button.unlink()
+```
+
 ## Attributes
 
 Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;

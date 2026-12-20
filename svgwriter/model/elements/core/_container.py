@@ -13,6 +13,7 @@ from ...._internal._tree import attach_cursor, cursor_of, element_list
 from ...._internal._typing import Self
 from ._element import Element
 from ._factory import ElementFactory
+from ._linking import Linking
 from ._tree import foreign_definition, share_definition
 
 if TYPE_CHECKING:
@@ -118,6 +119,12 @@ class GraphicsContainer(  # type: ignore[misc]
     --------
     svgwriter.model.elements.Container : Typed child lists.
 
+    Notes
+    -----
+    ``link`` is :meth:`Element.link`, which wraps the container in a hyperlink; add an
+    :class:`~svgwriter.A` to a container with ``g.add(svg.A(...))``. :class:`~svgwriter.Document`
+    keeps the ``doc.link(...)`` shortcut.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -127,6 +134,8 @@ class GraphicsContainer(  # type: ignore[misc]
     >>> len(g)
     1
     """
+
+    link = Linking.link  # type: ignore[assignment]
 
     def _place(self, element: E) -> E:
         attach_cursor(element, cursor_of(self))
