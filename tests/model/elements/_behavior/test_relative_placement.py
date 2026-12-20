@@ -194,6 +194,14 @@ class TestKeep:
         doc.to_string()
         assert _box(tag).center.x == 40 and _box(tag).y == 24
 
+    def test_snapshot_places_kept_elements_first(self) -> None:
+        doc = svg.Document(200, 200)
+        base, tag = svg.rect(0, 0, 40, 20), svg.rect(0, 0, 10, 10, id="tag")
+        tag.right_of(base, gap=4, keep=True)
+        doc.add(base.translate(50, 50))
+        doc.add(tag)
+        assert doc.snapshot(0).get_element_by_id("tag").bbox.x == 94
+
     def test_place_keep_with_an_offset_point(self) -> None:
         doc = svg.Document(200, 200)
         base, dot = doc.rect(0, 0, 40, 20), doc.circle(0, 0, 2)
