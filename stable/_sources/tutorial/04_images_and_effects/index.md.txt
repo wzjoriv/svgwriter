@@ -11,7 +11,7 @@ After this module you can:
 |--:|---|---|
 | 4.1 | [Pixels](01_pixels/index.md) | A plasma picture beside shapes, cut, masked and tinted |
 | 4.2 | [Photos](02_photos/index.md) | A word filled with a city, a knockout poster, a duotone and a halftone |
-| 4.3 | [Photo colors](03_photo_colours/index.md) | An astronaut's portrait recoloured in OKLCH: gray, bolder, softer, hue-turned and one color kept |
+| 4.3 | [Photo colors](03_photo_colours/index.md) | An astronaut's portrait recolored in OKLCH: gray, bolder, softer, hue-turned and one color kept |
 | 4.4 | [Photo editing](04_photo_editing/index.md) | The same portrait edited as an array of colors: a crop and mask, a wash and a color map |
 | 4.5 | [Filters](05_filters/index.md) | A button with a shadow and a glow on a paper texture |
 | 4.6 | [Presets](06_presets/index.md) | Sheets of ready-made patterns, gradients, filters and markers |

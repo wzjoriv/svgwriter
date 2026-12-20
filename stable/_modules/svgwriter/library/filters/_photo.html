@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d2634137" />
     
     
 
@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.43.0</span>
+  <span class="sidebar-versions-label">2.44.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -680,14 +680,14 @@
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.sketch().children]</span>
 <span class="sd">    ['feColorMatrix', 'feConvolveMatrix', 'feColorMatrix']</span>
 <span class="sd">    """</span>
-    <span class="n">grey</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">gray</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
                          <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">ALPHA_ROW</span><span class="p">))</span>
     <span class="n">edge</span> <span class="o">=</span> <span class="o">-</span><span class="n">amount</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">FeConvolveMatrix</span><span class="p">([</span><span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">edge</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">divisor</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                             <span class="n">preserve_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">grey</span><span class="p">)</span>
+                             <span class="n">preserve_alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">gray</span><span class="p">)</span>
     <span class="n">paper</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">ALPHA_ROW</span><span class="p">),</span>
                           <span class="n">in_</span><span class="o">=</span><span class="n">edges</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">paper</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">paper</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 
@@ -879,7 +879,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=9f64a312"></script>
+</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

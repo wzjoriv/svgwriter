@@ -84,9 +84,9 @@ tints the light parts coral and `"screen"` lifts the shadows to deep violet. A c
 name or hex, and lies under every pixel.
 
 ```python
-grey = mountain.to_array().mean(axis=2, keepdims=True)
-grey = (grey - grey.min()) / np.ptp(grey)
-duotone = svg.Image(np.repeat(grey, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
+gray = mountain.to_array().mean(axis=2, keepdims=True)
+gray = (gray - gray.min()) / np.ptp(gray)
+duotone = svg.Image(np.repeat(gray, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
 print_ = svg.Document(*mountain.shape[::-1])
 print_ += svg.Image(duotone)
 print_

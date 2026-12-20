@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d2634137" />
     
     
 
@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.43.0</span>
+  <span class="sidebar-versions-label">2.44.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1481,6 +1481,38 @@ plain group of the paths it shows.</p>
 </div>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.View3D.project">
+<span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Point3DLike" title="svgwriter.types.Point3DLike"><span class="pre">Point3DLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/view.html#View3D.project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.View3D.project" title="Link to this definition">¶</a></dt>
+<dd><p>Where a world point shows in the view, in the view’s parent coordinates.</p>
+<p>Use it to put flat elements (labels, callouts, shadows) on things in the world: the result
+follows the camera and the view’s own transform, as the faces do.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>point</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A point in world coordinates.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Point</em> – The point on the page; inside the view’s box when the camera sees it.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>point</em> does not have three numbers.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span><span class="o">.</span><span class="n">project</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="go">Point(x=100.0, y=50.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">project</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="go">Point(x=110.0, y=50.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-46-0-0.svg" />
+</figure>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -1601,6 +1633,7 @@ plain group of the paths it shows.</p>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.world"><code class="docutils literal notranslate"><span class="pre">View3D.world</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.camera"><code class="docutils literal notranslate"><span class="pre">View3D.camera</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.faces"><code class="docutils literal notranslate"><span class="pre">View3D.faces</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.project"><code class="docutils literal notranslate"><span class="pre">View3D.project()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1614,7 +1647,7 @@ plain group of the paths it shows.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=9f64a312"></script>
+</div><script src="../_static/documentation_options.js?v=7a7a948f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

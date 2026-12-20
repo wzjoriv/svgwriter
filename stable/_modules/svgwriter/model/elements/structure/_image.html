@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=d2634137" />
     
     
 
@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.43.0</span>
+  <span class="sidebar-versions-label">2.44.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -909,7 +909,7 @@
 <span class="sd">            an ink name for an nCLR `profile`. Defaults to None, all channels.</span>
 <span class="sd">        mode : {"rgba", "rgb", "la", "l"}, optional</span>
 <span class="sd">            Return sRGB in exactly these channels, in any case: ``"rgba"`` (straight RGBA, alpha 1 when opaque),</span>
-<span class="sd">            ``"rgb"``, ``"la"`` (grey and alpha) or ``"l"`` (grey). Grayscale repeats into color channels.</span>
+<span class="sd">            ``"rgb"``, ``"la"`` (gray and alpha) or ``"l"`` (gray). Grayscale repeats into color channels.</span>
 <span class="sd">            Defaults to None, the image's own channels. Excludes `space`, `alpha`, `profile` and `channel`.</span>
 
 <span class="sd">        Returns</span>
@@ -967,13 +967,13 @@
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; img = svg.Image(np.full((2, 2, 3), [1.0, 1.0, 0.0]), x=5)</span>
-<span class="sd">        &gt;&gt;&gt; grey = img.grayscale()</span>
-<span class="sd">        &gt;&gt;&gt; grey.channels, grey.x, img.channels</span>
+<span class="sd">        &gt;&gt;&gt; gray = img.grayscale()</span>
+<span class="sd">        &gt;&gt;&gt; gray.channels, gray.x, img.channels</span>
 <span class="sd">        (1, 5.0, 3)</span>
 <span class="sd">        """</span>
-        <span class="n">grey</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rebuilt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">grayscale</span><span class="p">())</span>
+        <span class="n">gray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rebuilt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">grayscale</span><span class="p">())</span>
         <span class="n">copy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
-        <span class="n">copy</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">grey</span>
+        <span class="n">copy</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">gray</span>
         <span class="k">return</span> <span class="n">copy</span></div>
 
 
@@ -1059,7 +1059,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=9f64a312"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=7a7a948f"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

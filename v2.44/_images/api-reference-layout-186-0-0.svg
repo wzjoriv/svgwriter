@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="186.6667" height="200" viewBox="-2 -2 14 15" version="1.1">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[2]}],&quot;stroke&quot;:&quot;black&quot;,&quot;stroke_width&quot;:{&quot;$tuple&quot;:[0,0,2,0]}}" svgwriter:hash="472f699d03d824a1">
+    <rect x="0" y="0" width="10" height="10" fill="none" stroke="none"/>
+    <path d="M0 0H10V11H0V0ZM0 0V9H10V0Z" fill="black" stroke="none"/>
+    <rect x="0" y="0" width="10" height="10"/>
+  </g>
+</svg>

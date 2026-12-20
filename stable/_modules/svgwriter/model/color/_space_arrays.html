@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d2634137" />
     
     
 
@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.43.0</span>
+  <span class="sidebar-versions-label">2.44.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -586,8 +586,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_hwb_to_srgb</span><span class="p">(</span><span class="n">hwb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
     <span class="n">white</span><span class="p">,</span> <span class="n">black</span> <span class="o">=</span> <span class="n">hwb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">hwb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
     <span class="n">total</span> <span class="o">=</span> <span class="n">white</span> <span class="o">+</span> <span class="n">black</span>
-    <span class="n">grey</span> <span class="o">=</span> <span class="n">white</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">grey</span><span class="p">,</span> <span class="n">_hue_to_rgb</span><span class="p">(</span><span class="n">hwb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">total</span><span class="p">)</span> <span class="o">+</span> <span class="n">white</span><span class="p">)</span>
+    <span class="n">gray</span> <span class="o">=</span> <span class="n">white</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gray</span><span class="p">,</span> <span class="n">_hue_to_rgb</span><span class="p">(</span><span class="n">hwb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">total</span><span class="p">)</span> <span class="o">+</span> <span class="n">white</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_srgb_to_hwb</span><span class="p">(</span><span class="n">rgb</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
@@ -658,7 +658,7 @@
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected colours along a last axis of 3, got shape </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected colors along a last axis of 3, got shape </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">up</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="n">_lineage</span><span class="p">(</span><span class="n">color_space</span><span class="p">(</span><span class="n">source</span><span class="p">)),</span> <span class="n">_lineage</span><span class="p">(</span><span class="n">color_space</span><span class="p">(</span><span class="n">target</span><span class="p">))</span>
     <span class="n">common</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">space</span> <span class="k">for</span> <span class="n">space</span> <span class="ow">in</span> <span class="n">up</span> <span class="k">if</span> <span class="n">space</span> <span class="ow">in</span> <span class="n">down</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">space</span> <span class="ow">in</span> <span class="n">up</span><span class="p">[:</span><span class="n">up</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">common</span><span class="p">)]:</span>
@@ -699,7 +699,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=9f64a312"></script>
+</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -80,6 +80,15 @@ Colors may be palette names of the active theme (`"accent"`). Both take `opacity
 - `scene3d.View3D(world, camera, width=, height=)` renders once, when made. It is a group the size of the
   view, with the background (if any) as its first child and the faces after it; `view.faces` lists the
   face paths.
+- `view.project(point)` is where a world point shows, in the view's parent coordinates: put labels,
+  callouts and shadows on things in the world with it.
+
+```python
+ball = world.add(scene3d.sphere(0.3, material=scene3d.Lambert("gold"))).translate(0, 1.5, 0)
+view = doc.add(scene3d.View3D(world, camera, width=640, height=420))
+top = view.project((0, 1.8, 0))
+doc.add(svg.text("gold", x=top.x, y=top.y - 6, text_anchor="middle"))
+```
 
 ```python
 iso = scene3d.OrthographicCamera(height=5).orbit(azimuth=45, elevation=35.264, distance=20)

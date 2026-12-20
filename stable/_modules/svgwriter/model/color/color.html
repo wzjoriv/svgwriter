@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d2634137" />
     
     
 
@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.43.0</span>
+  <span class="sidebar-versions-label">2.44.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -456,7 +456,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._construct</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorConstructors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._css</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorText</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._difference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorDifference</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._maths</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorMaths</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorMath</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._named</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span><span class="p">,</span> <span class="n">standard_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_function</span><span class="p">,</span> <span class="n">icc_parts</span><span class="p">,</span> <span class="n">profiled_color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._space</span><span class="w"> </span><span class="kn">import</span> <span class="n">SRGB</span><span class="p">,</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">space_of</span>
@@ -502,7 +502,7 @@
 
 <div class="viewcode-block" id="Color">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.Color">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">ColorConstructors</span><span class="p">,</span> <span class="n">ColorMaths</span><span class="p">,</span> <span class="n">ColorText</span><span class="p">,</span> <span class="n">ColorBlending</span><span class="p">,</span> <span class="n">ColorAdjustments</span><span class="p">,</span> <span class="n">ColorTones</span><span class="p">,</span> <span class="n">ColorDifference</span><span class="p">,</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">ColorConstructors</span><span class="p">,</span> <span class="n">ColorMath</span><span class="p">,</span> <span class="n">ColorText</span><span class="p">,</span> <span class="n">ColorBlending</span><span class="p">,</span> <span class="n">ColorAdjustments</span><span class="p">,</span> <span class="n">ColorTones</span><span class="p">,</span> <span class="n">ColorDifference</span><span class="p">,</span>
             <span class="n">Drawable</span><span class="p">,</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">VectorShapes</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A color, or many at once: channels in one color space with straight alpha kept apart.</span>
 
@@ -700,7 +700,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unhashable: a colour array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unhashable: a color array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -712,15 +712,15 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A swatch of this color over a checkerboard (``doc.add(color)``, notebook display)."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a colour array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> has no single swatch; index one colour first"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a color array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> has no single swatch; index one color first"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">color_swatch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_repr_svg_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The swatch in a notebook; a colour array shows as text (its ``repr``)."""</span>
+<span class="w">        </span><span class="sd">"""The swatch in a notebook; a color array shows as text (its ``repr``)."""</span>
         <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_repr_png_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The swatch as PNG; None for a colour array."""</span>
+<span class="w">        </span><span class="sd">"""The swatch as PNG; None for a color array."""</span>
         <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_repr_png_</span><span class="p">()</span></div>
 
 
@@ -897,7 +897,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=9f64a312"></script>
+</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
