@@ -26,10 +26,10 @@ Outputs: SVG, PNG, PDF and a GIF sweep · [Notebook](https://github.com/wzjoriv/
 **[Keyboard kit](https://github.com/wzjoriv/svgwriter/tree/main/demos/keyboard-kit)**
 
 ```{svg-figure} keyboard-kit
-:alt: A mechanical keyboard; its keys type the badge's word
+:alt: A mechanical keyboard, flat and as a 3D product shot; its keys type the badge's word
 ```
 
-A mechanical keyboard laid out with stacks and grids from CSV key layouts, in three themes, with controls for keycaps and backlight.
+A mechanical keyboard laid out with stacks and grids from CSV key layouts, in three themes, with controls for keycaps and backlight, and the same keyboard as a 3D product shot.
 
 Outputs: SVG (the keys type a word) and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/keyboard-kit/keyboard-kit.ipynb)
 :::

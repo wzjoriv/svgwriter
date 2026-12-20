@@ -13,7 +13,7 @@ QUARTERS = 4
 """Grid columns per key unit, so 1.25u, 1.5u, 1.75u and 2.25u keys land on whole columns."""
 HIGHLIGHTS = {"none": frozenset(), "WASD": frozenset("WASD"), "arrows": frozenset("↑←↓→"),
               "home row": frozenset("ASDFJKL;"), "modifiers": frozenset({"CTRL", "WIN", "ALT", "FN", "MENU", "SHIFT"})}
-"""Keys (upper-cased legends) each highlight choice paints in the accent colour, on top of ``ALWAYS_ACCENT``."""
+"""Keys (upper-cased legends) each highlight choice paints in the accent color, on top of ``ALWAYS_ACCENT``."""
 ALWAYS_ACCENT = frozenset({"ESC", "ENTER"})
 
 
@@ -52,6 +52,27 @@ def to_iso(keys: list[dict[str, str]]) -> list[dict[str, str]]:
     return out
 
 
+def positions(keys: list[dict[str, str]]) -> list[tuple[dict[str, str], float, float]]:
+    """Every key of *keys* with its top-left corner in key units, placed as ``keyboard``'s ``Grid`` places it.
+
+    Keys fill each row left to right, skipping the quarters a taller key above already covers; ``gap``
+    lines take room and are left out.
+    """
+    covered: set[tuple[int, int]] = set()
+    placed = []
+    for row, line in enumerate(dict.fromkeys(key["row"] for key in keys)):
+        column = 0
+        for key in (key for key in keys if key["row"] == line):
+            while (row, column) in covered:
+                column += 1
+            span, rows = round(float(key["width"]) * QUARTERS), int(key["height"])
+            covered |= {(row + down, column + across) for down in range(rows) for across in range(span)}
+            if key["kind"] != "gap":
+                placed.append((key, column / QUARTERS, float(row)))
+            column += span
+    return placed
+
+
 def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, unit: float, gap: float,
              iso: bool = False) -> tuple[svg.Grid, dict[str, list[svg.Element]]]:
     """The key grid for *layout*, and its keys by legend (so animations can press them).
@@ -78,7 +99,7 @@ def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float
          glow: svg.Color | None = None) -> svg.VStack:
     """The case: the badge strip above the key well, on a rounded body with a darker rim.
 
-    A *glow* colour lights the well from below the keys, as a backlight would.
+    A *glow* color lights the well from below the keys, as a backlight would.
     """
     well = svg.VStack(keys, padding=padding * 0.35, fill="plate", corner_radius=radius * 0.4, sizing="geometry")
     if glow is not None:
@@ -93,7 +114,7 @@ def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float
 def badge(brand: str, *, size: float, font: str, lights: tuple[svg.Color, svg.Color]) -> svg.HStack:
     """The strip above the keys: the brand on a small plate at the left, three status lights at the right.
 
-    *lights* is the lit and the unlit colour: the first light is on.
+    *lights* is the lit and the unlit color: the first light is on.
     """
     name = svg.text(brand, font_family=font, font_weight=700, font_size=size, letter_spacing=size * 0.08)
     plate = svg.HStack(name.as_role("badge_ink"), padding=(size * 0.3, size * 0.7),

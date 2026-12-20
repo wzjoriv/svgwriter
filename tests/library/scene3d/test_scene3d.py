@@ -186,6 +186,21 @@ def test_view_is_a_group_sized_to_the_viewport() -> None:
         scene3d.View3D(world, _orbit(), width=0)
 
 
+@pytest.mark.parametrize("camera", [_orbit(), scene3d.OrthographicCamera(height=3).orbit(azimuth=40, elevation=30,
+                                                                                          distance=6)])
+def test_project_puts_world_points_on_the_drawn_faces(camera: scene3d.Camera) -> None:
+    view = scene3d.View3D(scene3d.box(), camera, width=300, height=150, seam=0)
+    view.translate(20, 10)
+    corners = np.array([view.project((x, y, z)) for x in (-0.5, 0.5) for y in (-0.5, 0.5) for z in (-0.5, 0.5)])
+    bounds = [face.bbox for face in view.faces]
+    assert all(box is not None for box in bounds)
+    boxes = np.array([(box.x, box.y, box.x + box.width, box.y + box.height) for box in bounds if box is not None])
+    assert np.allclose(corners.min(axis=0), boxes[:, :2].min(axis=0) + (20, 10), atol=1e-6)
+    assert np.allclose(corners.max(axis=0), boxes[:, 2:].max(axis=0) + (20, 10), atol=1e-6)
+    with pytest.raises(ValueError, match="three numbers"):
+        view.project((1, 2))
+
+
 def test_translucent_faces_skip_the_seam_stroke() -> None:
     view = scene3d.View3D(scene3d.box(material=scene3d.Flat("red", opacity=0.5)), _orbit())
     assert all(face.get("stroke") is None and face.fill_opacity == 0.5 for face in view.faces)
