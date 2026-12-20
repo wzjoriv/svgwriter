@@ -461,7 +461,7 @@ class Matrix3D:
         x : float or array_like
             The x coordinate, or an ``(N, 2)`` array of points.
         y : float, optional
-            The y coordinate when *x* is a number.
+            The y coordinate when *x* is a number. Defaults to None.
 
         Returns
         -------
