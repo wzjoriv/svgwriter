@@ -25,7 +25,7 @@ def test_one_class_for_every_shape(values, space, shape):
     assert color.channels.shape == (*shape, 3)
 
 
-def test_single_colours_keep_unclipped_channels():
+def test_single_colors_keep_unclipped_channels():
     p3 = svg.Color.from_string("color(display-p3 0 1 0)")
     assert p3.channels.tolist() == [0.0, 1.0, 0.0]
     assert p3.hex == "#00ff00"
@@ -39,8 +39,8 @@ def test_iteration_gives_own_channels_and_alpha_only_when_set():
     assert np.asarray(svg.Color(1, 0, 0, 0.5)).tolist() == [1.0, 0.0, 0.0, 0.5]
 
 
-def test_a_single_colour_has_no_length():
-    with pytest.raises(TypeError, match="a single colour has no length"):
+def test_a_single_color_has_no_length():
+    with pytest.raises(TypeError, match="a single color has no length"):
         len(svg.Color(1, 0, 0))
 
 
@@ -53,7 +53,7 @@ def test_channels_by_name_and_index():
         color["z"]
 
 
-def test_single_colours_are_immutable():
+def test_single_colors_are_immutable():
     color = svg.Color(1, 0, 0)
     with pytest.raises(TypeError):
         color["r"] = 0.5
@@ -133,7 +133,7 @@ def test_device_cmyk_text_keeps_ink():
 
 
 def test_cross_space_arithmetic_raises():
-    with pytest.raises(TypeError, match=r"cannot add a srgb colour to a cmyk colour; convert one first"):
+    with pytest.raises(TypeError, match=r"cannot add a srgb color to a cmyk color; convert one first"):
         svg.Color([0, 0, 0, 1], space="cmyk") + svg.Color.from_string("red")
 
 

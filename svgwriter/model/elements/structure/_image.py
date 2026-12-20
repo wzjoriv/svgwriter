@@ -472,7 +472,7 @@ class Image(
             an ink name for an nCLR `profile`. Defaults to None, all channels.
         mode : {"rgba", "rgb", "la", "l"}, optional
             Return sRGB in exactly these channels, in any case: ``"rgba"`` (straight RGBA, alpha 1 when opaque),
-            ``"rgb"``, ``"la"`` (grey and alpha) or ``"l"`` (grey). Grayscale repeats into color channels.
+            ``"rgb"``, ``"la"`` (gray and alpha) or ``"l"`` (gray). Grayscale repeats into color channels.
             Defaults to None, the image's own channels. Excludes `space`, `alpha`, `profile` and `channel`.
 
         Returns
@@ -527,13 +527,13 @@ class Image(
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> img = svg.Image(np.full((2, 2, 3), [1.0, 1.0, 0.0]), x=5)
-        >>> grey = img.grayscale()
-        >>> grey.channels, grey.x, img.channels
+        >>> gray = img.grayscale()
+        >>> gray.channels, gray.x, img.channels
         (1, 5.0, 3)
         """
-        grey = self._rebuilt(self._require().grayscale())
+        gray = self._rebuilt(self._require().grayscale())
         copy = self.clone()
-        copy.attributes[HREF] = grey
+        copy.attributes[HREF] = gray
         return copy
 
     def encode(self, format: str = "png", *, quality: int = 90) -> bytes:

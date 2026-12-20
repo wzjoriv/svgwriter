@@ -76,8 +76,8 @@ class TestStructure:
 
 
 def test_grayscale_makes_channels_equal(plain: np.ndarray) -> None:
-    grey = tile(svg.filters.grayscale())
-    assert np.allclose(grey[..., 0], grey[..., 1], atol=0.02) and np.allclose(grey[..., 1], grey[..., 2], atol=0.02)
+    gray = tile(svg.filters.grayscale())
+    assert np.allclose(gray[..., 0], gray[..., 1], atol=0.02) and np.allclose(gray[..., 1], gray[..., 2], atol=0.02)
     assert np.abs(tile(svg.filters.grayscale(0)) - plain).max() < 0.02
 
 
@@ -86,9 +86,9 @@ def test_sepia_is_warm() -> None:
     assert (toned[..., 0] >= toned[..., 1] - 0.01).all() and (toned[..., 1] >= toned[..., 2] - 0.01).all()
 
 
-def test_saturate_zero_is_grey_and_two_spreads_channels(plain: np.ndarray) -> None:
-    grey = tile(svg.filters.saturate(0))
-    assert np.allclose(grey[..., 0], grey[..., 2], atol=0.02)
+def test_saturate_zero_is_gray_and_two_spreads_channels(plain: np.ndarray) -> None:
+    gray = tile(svg.filters.saturate(0))
+    assert np.allclose(gray[..., 0], gray[..., 2], atol=0.02)
     spread = tile(svg.filters.saturate(2))
     assert np.ptp(spread, axis=2).mean() > np.ptp(plain, axis=2).mean()
 
@@ -104,7 +104,7 @@ def test_brightness_raises_and_lowers_the_mean(plain: np.ndarray) -> None:
     assert tile(svg.filters.brightness(0.5)).mean() < plain.mean() - 0.05
 
 
-def test_contrast_spreads_away_from_grey(plain: np.ndarray) -> None:
+def test_contrast_spreads_away_from_gray(plain: np.ndarray) -> None:
     assert np.abs(tile(svg.filters.contrast(2)) - 0.5).mean() > np.abs(plain - 0.5).mean()
     assert np.allclose(tile(svg.filters.contrast(0)), 0.5, atol=0.02)
 
@@ -124,10 +124,10 @@ def test_posterize_leaves_few_levels() -> None:
 
 
 def test_threshold_is_black_and_white() -> None:
-    greys = svg.gradients.blend("black", "white")
-    cut = tile(svg.filters.threshold(0.3), fill=greys)
+    grays = svg.gradients.blend("black", "white")
+    cut = tile(svg.filters.threshold(0.3), fill=grays)
     assert np.isin(np.round(cut, 1), (0.0, 1.0)).mean() > 0.97
-    assert cut.mean() > tile(svg.filters.threshold(0.7), fill=greys).mean() + 0.2
+    assert cut.mean() > tile(svg.filters.threshold(0.7), fill=grays).mean() + 0.2
 
 
 def test_solarize_darkens_highlights() -> None:
@@ -191,7 +191,7 @@ def test_warm_and_cool_tint_in_opposite_directions() -> None:
     assert warm[..., 0].mean() > warm[..., 2].mean() and cool[..., 2].mean() > cool[..., 0].mean()
 
 
-def test_noir_is_grey() -> None:
+def test_noir_is_gray() -> None:
     noir = tile(svg.filters.noir())
     assert np.allclose(noir[..., 0], noir[..., 2], atol=0.02)
 

@@ -121,7 +121,7 @@ def _nodes(runs: list[Any], color: Callable[[Color], str], tex_pt: float, docume
         if fill is not None:
             nodes.append(_node(run, color, tex_pt, fill))
     lost("text stroke dropped", "text strokes dropped", len(stroked))
-    lost("outlined text filled with its stroke colour", "outlined texts filled with their stroke colour",
+    lost("outlined text filled with its stroke color", "outlined texts filled with their stroke color",
          len(outlined))
     return nodes
 
@@ -262,8 +262,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
         body.append(f"  \\path[{', '.join(options)}] {_path(item)};")
     body += _nodes(scene.texts, color, tex_pt, document)
     _report_group_opacity(scene.items)
-    lost("gradient reduced to a TikZ shading (two or three evenly spaced colours)",
-         "gradients reduced to TikZ shadings (two or three evenly spaced colours)", simplified)
+    lost("gradient reduced to a TikZ shading (two or three evenly spaced colors)",
+         "gradients reduced to TikZ shadings (two or three evenly spaced colors)", simplified)
     lost("gradient stop opacity dropped (TikZ shadings are opaque)",
          "gradient stop opacities dropped (TikZ shadings are opaque)", translucent)
     # each line ends in % so \input-ing the picture adds no stray spaces before it

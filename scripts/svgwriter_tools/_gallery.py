@@ -170,8 +170,8 @@ def _compose(panels: list[Path], scales: list[float], target: Path, gap: int = 2
              columns: tuple[int, ...] = ()) -> None:
     """Place the PNG *panels*, each resized by its scale, on a transparent sheet.
 
-    Without *columns* they stand side by side, centred vertically; with it, ``columns[i]`` panels stack in
-    column ``i``, centred horizontally, and the columns are centred vertically.
+    Without *columns* they stand side by side, centerd vertically; with it, ``columns[i]`` panels stack in
+    column ``i``, centerd horizontally, and the columns are centerd vertically.
     """
     from PIL import Image
 

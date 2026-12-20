@@ -91,7 +91,7 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     """
     if target.space not in PDF_OUTPUT_INTENTS or (target.space == "RGB" and not target.srgb):
         raise ValueError(f"a PDF output intent must be 'srgb' or a CMYK profile, not {target.name!r} "
-                         f"({target.space}): the pages hold sRGB colours")
+                         f"({target.space}): the pages hold sRGB colors")
     tail = data[data.rindex(b"trailer"):]
     root_match, size_match = ROOT_RE.search(tail), TRAILER_SIZE_RE.search(tail)
     if root_match is None or size_match is None:

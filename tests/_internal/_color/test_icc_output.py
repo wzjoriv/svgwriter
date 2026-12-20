@@ -63,7 +63,7 @@ def test_profile_bytes_are_embedded_as_given():
     assert embedded_profile(red().export("png", icc=profile)) == profile
 
 
-def test_png_replaces_its_colour_chunks_with_one_iccp_chunk():
+def test_png_replaces_its_color_chunks_with_one_iccp_chunk():
     data = embed_profile(embed_profile(red().export("png"), b"first"), b"second")
     assert data.count(b"iCCP") == 1 and embedded_profile(data) == b"second"
 

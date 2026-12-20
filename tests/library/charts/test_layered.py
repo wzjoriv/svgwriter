@@ -34,14 +34,14 @@ def test_numeric_layers_take_the_widest_range() -> None:
     assert texts(plot.parts.x_axis)[0] == "0"
 
 
-def test_later_layers_take_the_next_series_colours() -> None:
+def test_later_layers_take_the_next_series_colors() -> None:
     plot = _combo()
     bars, line = plot.parts.series
     assert bars.find("rect").classes == ["role-chart-series-1"]
     assert line.find("path").classes == ["role-chart-line-2"]
 
 
-def test_legend_has_each_layers_swatch_and_colour() -> None:
+def test_legend_has_each_layers_swatch_and_color() -> None:
     legend = svg.charts.Plot(svg.charts.Scatter([1, 2], [1, 2], name="dots"), svg.charts.Scatter([1, 2], [2, 1]),
                              svg.charts.Line({"fit": [1, 2]}, x=[1, 2])).legend()
     assert legend.names == ["dots", "fit"]

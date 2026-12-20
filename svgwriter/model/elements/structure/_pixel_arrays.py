@@ -120,14 +120,14 @@ class PixelArrays:
             if array.has_alpha and alpha is not None:
                 raise ValueError("alpha given twice: in the colors and as alpha=")
             if len(array.shape) != 2:
-                raise ValueError(f"expected (H, W) colours, got shape {array.shape}")
+                raise ValueError(f"expected (H, W) colors, got shape {array.shape}")
             given = array.alpha if alpha is None else alpha
             plane = None if given is None else _shaped_alpha(_normalize(np.asarray(given), bounded=True), array.shape)
             channels = np.ascontiguousarray(array.channels, dtype=np.float32)
             return cast("Pixels", cls(channels, _compact_alpha(plane), space=array.space))
         if isinstance(array, Pixels):
             if space != SRGB_SPACE or profile is not None:
-                raise ValueError("pixels already have a colour space; pass an array to read one in another space")
+                raise ValueError("pixels already have a color space; pass an array to read one in another space")
             if alpha is None:
                 return array.clone()
             copy = array.clone()
@@ -181,7 +181,7 @@ class PixelArrays:
             all channels.
         mode : {"rgba", "rgb", "la", "l"}, optional
             Return sRGB in exactly these channels, in any case: color and alpha (``"rgba"``), color
-            (``"rgb"``), grey and alpha (``"la"``) or grey (``"l"``). Gray is a gray source's own channel,
+            (``"rgb"``), gray and alpha (``"la"``) or gray (``"l"``). Gray is a gray source's own channel,
             else the perceived (OKLab) lightness; missing alpha reads as 1 and a gray source repeats into
             ``"rgb"``. Defaults to None, the pixels' own channels. Excludes `space`, `alpha`, `profile` and `channel`.
 
@@ -248,11 +248,11 @@ class PixelArrays:
             rgba = self.rgba()
             return rgba if name == "rgba" else np.ascontiguousarray(rgba[..., :3])
         own = self._space == SRGB_SPACE and self._raw().shape[2] == 1
-        grey = self._raw() if own else self.grayscale()._raw()
+        gray = self._raw() if own else self.grayscale()._raw()
         if name == "l":
-            return np.array(grey, dtype=np.float32)
-        plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), grey.shape[:2] + (1,))
-        return np.concatenate([grey, plane], axis=2)
+            return np.array(gray, dtype=np.float32)
+        plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), gray.shape[:2] + (1,))
+        return np.concatenate([gray, plane], axis=2)
 
     def grayscale(self) -> Pixels:
         """The gray of the same perceived lightness, pixel by pixel, as one channel.
@@ -268,8 +268,8 @@ class PixelArrays:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> grey = svg.Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()
-        >>> grey.to_array().shape, round(float(grey.to_array()[0, 0, 0]), 3)
+        >>> gray = svg.Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()
+        >>> gray.to_array().shape, round(float(gray.to_array()[0, 0, 0]), 3)
         ((1, 1, 1), 0.958)
         """
         from ._pixel_spaces import from_srgb, to_srgb

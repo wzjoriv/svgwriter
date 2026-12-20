@@ -25,4 +25,4 @@ svgwriter build                # output/{{ project_name }}-link.png, -square.png
 - The words: edit `assets/data/post.toml`.
 - Another format: add a function that returns `svg.Document(size="instagram-story")` (or any name from
   `svgwriter sizes`) and add it to `cards` under a new key.
-- Colours and fonts: edit `theme.toml`; the code only names roles.
+- Colors and fonts: edit `theme.toml`; the code only names roles.

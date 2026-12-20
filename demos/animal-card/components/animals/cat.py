@@ -1,4 +1,4 @@
-"""The cat: a round grey face with pointed ears and whiskers."""
+"""The cat: a round gray face with pointed ears and whiskers."""
 
 import svgwriter as svg
 
@@ -6,13 +6,13 @@ from ._colors import INK, WHITE
 
 
 def draw(doc: svg.Group) -> None:
-    """Draw a cat's face: a round grey head, pointed ears, green eyes with slit pupils and whiskers."""
-    grey, pink, green = "#94a3b8", "#f9a8d4", "#84cc16"
-    doc.polygon([(22, 50), (26, 8), (58, 32)], fill=grey)
-    doc.polygon([(98, 50), (94, 8), (62, 32)], fill=grey)
+    """Draw a cat's face: a round gray head, pointed ears, green eyes with slit pupils and whiskers."""
+    gray, pink, green = "#94a3b8", "#f9a8d4", "#84cc16"
+    doc.polygon([(22, 50), (26, 8), (58, 32)], fill=gray)
+    doc.polygon([(98, 50), (94, 8), (62, 32)], fill=gray)
     doc.polygon([(30, 40), (31, 20), (48, 32)], fill=pink)
     doc.polygon([(90, 40), (89, 20), (72, 32)], fill=pink)
-    doc.circle(60, 68, 42, fill=grey)
+    doc.circle(60, 68, 42, fill=gray)
     for x in (44, 76):
         doc.ellipse(x, 62, 8, 10, fill=green)
         doc.ellipse(x, 62, 2.5, 8, fill=INK)

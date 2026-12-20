@@ -104,7 +104,7 @@ headline(stat, "Day two")
 number = stat.text("1,400", x=MARGIN - 4, y=176, font_family=FONT, font_size=118, font_weight="bold",
                    letter_spacing=-4, fill="white")
 stat.text("m", x=number.bbox.right + 10, y=176, font_family=FONT, font_size=48, font_weight="bold", fill=ACCENT)
-stat.text("metres we climbed on the second day, from the lake to the top hut.", x=MARGIN, y=214,
+stat.text("meters we climbed on the second day, from the lake to the top hut.", x=MARGIN, y=214,
           font_family=FONT, font_size=12, fill="#9ca3af")
 stat
 
@@ -144,7 +144,7 @@ seen
 
 # %%
 speed = slide()
-headline(speed, "The maths", "How fast", "we climbed")
+headline(speed, "The math", "How fast", "we climbed")
 try:
     speed.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm{m}}{7\,\mathrm{h}} = 200\,"
                         r"\mathrm{m/h}", display=True).scale(1.5).place(330, 140))

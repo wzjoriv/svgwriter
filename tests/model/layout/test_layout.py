@@ -261,7 +261,7 @@ def test_nested_with_blocks_insert_into_the_innermost_frame():
     assert len(row) == 2
 
 
-def test_box_fill_accepts_colours_roles_and_paints():
+def test_box_fill_accepts_colors_roles_and_paints():
     card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="#eef")
     assert str(card.box.fill) == "#eeeeff"
     assert card.box.bbox == svg.BBox(0, 0, 40, 20)

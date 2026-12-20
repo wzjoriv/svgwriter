@@ -66,7 +66,7 @@ def test_flood_fills_the_region():
     assert shape.visual_bbox == svg.BBox(-5, -5, 20, 20)
 
 
-def test_colour_only_filter_keeps_the_box():
+def test_color_only_filter_keeps_the_box():
     shape = square()
     shape.filter = svg.filters.grayscale()
     assert shape.visual_bbox == svg.BBox(0, 0, 10, 10)

@@ -168,7 +168,7 @@ PYTHON_CAPABILITIES: Final = {
     "skia": {"module": "skia", "distribution": "skia-python", "purpose": "geometry, text and rendering",
              "pip": "skia-python"},
     "harfbuzz": {"module": "uharfbuzz", "distribution": "uharfbuzz", "purpose": "text shaping", "pip": "uharfbuzz"},
-    "lcms2": {"module": "lcms2", "distribution": "python-lcms2", "purpose": "ICC colour profiles",
+    "lcms2": {"module": "lcms2", "distribution": "python-lcms2", "purpose": "ICC color profiles",
               "pip": "python-lcms2"},
     "fonttools": {"module": "fontTools", "distribution": "fonttools", "purpose": "building and subsetting fonts",
                   "pip": "'pysvgwriter[fonts]'"},

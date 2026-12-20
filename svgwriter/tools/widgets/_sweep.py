@@ -50,7 +50,7 @@ def _between(start: Any, end: Any, whole: bool = False) -> Track:
     if is_color(start) and is_color(end):
         low, high = parse_color(hex_color(start)), parse_color(hex_color(end))
         return lambda p: hex_color(interpolate(low, high, p))
-    raise TypeError(f"cannot sweep from {start!r} to {end!r}; give numbers, lengths or colours, or a list")
+    raise TypeError(f"cannot sweep from {start!r} to {end!r}; give numbers, lengths or colors, or a list")
 
 
 def _track(spec: Any, declared: Control | None) -> Track | None:

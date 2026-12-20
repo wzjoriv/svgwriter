@@ -170,7 +170,7 @@ def test_gradients_read_back_as_shadings():
     _stable(text, back)
 
 
-def test_millimetre_documents_keep_their_physical_size():
+def test_millimeter_documents_keep_their_physical_size():
     doc = svg.Document("60mm", "40mm", view_box=(0, 0, 60, 40))
     doc.rect(5, 5, 20, 10, fill="blue", stroke="black", stroke_width=0.5)
     text, back = _round_trip(doc)

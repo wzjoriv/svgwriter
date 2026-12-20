@@ -146,7 +146,7 @@ class Scatter(Chart):
         if self.color is not None and not isinstance(self.color, str) and not np.isscalar(self.color):
             amounts = values_of(self.color, "Scatter", "color")
             if len(amounts) != len(xs):
-                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} colour values")
+                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} color values")
             fill = batch.colormap(self.colormap, amounts[shown])
         elif self.color is not None:
             fill = self.color

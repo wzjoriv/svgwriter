@@ -21,12 +21,12 @@ def _same(array: svg.Color, colors: list[svg.Color]) -> None:
 
 
 class TestShapes:
-    def test_one_colour_stays_plain(self):
+    def test_one_color_stays_plain(self):
         for one in (svg.Color([1.0, 0.0, 0.0]), svg.Color("red"), svg.Color(svg.colors.red)):
             assert one.shape == () and type(one) is svg.Color and one.hex == "#ff0000"
         assert svg.Color([0.0, 0.0, 1.0, 0.5]).a == 0.5
 
-    def test_list_of_colours(self):
+    def test_list_of_colors(self):
         colors = svg.Color(NAMES)
         assert colors.shape == (len(NAMES),) and len(colors) == len(NAMES) and colors.has_alpha
         assert colors.hex.tolist() == [svg.Color.from_string(name).hex for name in NAMES]
@@ -66,7 +66,7 @@ class TestShapes:
         with pytest.raises(TypeError):
             hash(colors)
 
-    def test_equality_is_per_colour(self):
+    def test_equality_is_per_color(self):
         colors = svg.Color(["red", "blue"])
         assert (colors == svg.colors.red).tolist() == [True, False]
         assert (svg.colors.red == colors).tolist() == [True, False]
@@ -75,16 +75,16 @@ class TestShapes:
 
 
 class TestScalarOnly:
-    def test_attributes_take_one_colour(self):
+    def test_attributes_take_one_color(self):
         with pytest.raises(ValueError, match=r"one color.*\(2,\)"):
             svg.Rect(0, 0, 1, 1, fill=svg.Color(["red", "blue"]))
         with pytest.raises(ValueError, match="one color"):
             svg.colors.as_color(svg.Color(["red", "blue"]))
 
-    def test_text_output_needs_one_colour(self):
+    def test_text_output_needs_one_color(self):
         colors = svg.Color(["red", "blue"])
         for method in (colors.to_css, colors.svg_value):
-            with pytest.raises(TypeError, match="single colour"):
+            with pytest.raises(TypeError, match="single color"):
                 method()
         assert "shape=(2,)" in str(colors)
 
@@ -120,7 +120,7 @@ class TestMatchesColor:
         _same(mixed, expected)
 
     @pytest.mark.parametrize("name", ["saturate", "tint", "hue_rotate", "delta", "contrast"])
-    def test_other_methods_run_colour_by_colour(self, name):
+    def test_other_methods_run_color_by_color(self, name):
         colors = svg.Color(NAMES)
         argument = "navy" if name in ("delta", "contrast") else 0.3
         got = getattr(colors, name)(argument)
@@ -133,7 +133,7 @@ class TestMatchesColor:
 
 
 class TestBroadcasting:
-    def test_single_colour_with_a_grid(self):
+    def test_single_color_with_a_grid(self):
         grid = svg.Color(np.random.default_rng(3).random((4, 5, 3)))
         for mixed in (svg.colors.red.mix(grid, 0.25), grid.mix(svg.colors.red, 0.75)):
             assert mixed.shape == (4, 5)
@@ -171,7 +171,7 @@ class TestPixels:
         with pytest.raises(TypeError):
             pixels.color = svg.colors.red
 
-    def test_grey_pixels_read_as_three_channels(self):
+    def test_gray_pixels_read_as_three_channels(self):
         colors = Pixels.from_array(np.full((2, 2), 0.5)).color
         assert colors.channels.shape == (2, 2, 3) and colors.alpha is None
 
@@ -187,7 +187,7 @@ class TestPixels:
 
 class TestGradients:
     @pytest.mark.parametrize("kind", [svg.LinearGradient, svg.RadialGradient])
-    def test_stops_from_a_colour_array(self, kind):
+    def test_stops_from_a_color_array(self, kind):
         colors = svg.Color(["red", "lime", "blue"], alpha=[1, 0.5, 1])
         for gradient in (kind(colors), kind.from_colors(colors), kind.from_colors(colors, offsets=[0, 0.2, 1])):
             assert [s.get("stop-opacity") for s in gradient] == [1, 0.5, 1]
@@ -200,14 +200,14 @@ class TestGradients:
             kind(svg.Color(np.zeros((2, 2, 3))))
 
     @pytest.mark.parametrize("kind", [svg.LinearGradient, svg.RadialGradient])
-    def test_at_samples_like_a_colour_map(self, kind):
+    def test_at_samples_like_a_color_map(self, kind):
         gradient = kind.from_stops([(0, "black"), (0.5, "red", 0.5), (1, "white")])
         assert gradient.at(0).hex == "#000000" and gradient.at(2).hex == "#ffffff"
         middle = gradient.at(0.25)
         assert middle.shape == () and middle.hex == "#800000bf"
-        grey = np.random.default_rng(4).random((3, 4))
-        mapped = gradient.at(grey)
-        assert mapped.shape == (3, 4) and mapped[1, 2].hex == gradient.at(float(grey[1, 2])).hex
+        gray = np.random.default_rng(4).random((3, 4))
+        mapped = gradient.at(gray)
+        assert mapped.shape == (3, 4) and mapped[1, 2].hex == gradient.at(float(gray[1, 2])).hex
         assert svg.Image(mapped).pixels.shape == (3, 4)
 
     def test_at_in_linear_light(self):
@@ -218,11 +218,11 @@ class TestGradients:
 
 
 @pytest.mark.parametrize("space", POLAR)
-def test_translucent_grey_takes_the_other_hue(space):
+def test_translucent_gray_takes_the_other_hue(space):
     hue = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}[space]
-    grey = svg.Color.from_string("rgb(128 128 128 / 0.5)")
-    blended = grey.mix("blue", 0.5, space=space)
+    gray = svg.Color.from_string("rgb(128 128 128 / 0.5)")
+    blended = gray.mix("blue", 0.5, space=space)
     assert blended.to(space).channels[hue] == pytest.approx(svg.colors.blue.to(space).channels[hue], abs=1e-4)
-    array = svg.Color([grey, grey]).mix("blue", 0.5, space=space)
+    array = svg.Color([gray, gray]).mix("blue", 0.5, space=space)
     assert array.hex.tolist() == [blended.hex, blended.hex]
     np.testing.assert_allclose(array.to(space).channels[:, hue], blended.to(space).channels[hue], atol=1e-4)

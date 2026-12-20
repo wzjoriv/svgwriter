@@ -17,9 +17,9 @@ TEXT = [path for path in TEMPLATES.rglob("*") if path.is_file() and path.suffix 
 
 @pytest.mark.parametrize("path", [path for path in TEXT if path.name != "theme.toml"],
                          ids=lambda path: path.relative_to(TEMPLATES).as_posix())
-def test_colours_live_only_in_the_theme(path: Path) -> None:
+def test_colors_live_only_in_the_theme(path: Path) -> None:
     found = COLOR_LITERAL.findall(path.read_text(encoding="utf-8"))
-    assert not found, f"{path.relative_to(TEMPLATES)}: colour literals {found}; name a theme role instead"
+    assert not found, f"{path.relative_to(TEMPLATES)}: color literals {found}; name a theme role instead"
 
 
 @pytest.mark.parametrize("path", CODE, ids=lambda path: path.relative_to(TEMPLATES).as_posix())

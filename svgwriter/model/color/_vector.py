@@ -54,7 +54,7 @@ def checked_alpha(alpha: Any, shape: tuple[int, ...]) -> float | np.ndarray:
     try:
         np.broadcast_shapes(data.shape, shape)
     except ValueError:
-        raise ValueError(f"alpha of shape {data.shape} does not broadcast against colours of shape {shape}") from None
+        raise ValueError(f"alpha of shape {data.shape} does not broadcast against colors of shape {shape}") from None
     return np.array(data)
 
 
@@ -124,7 +124,7 @@ def colors_of(values: Any, space: str | ColorSpace = "srgb", *, alpha: Any = Non
         channels = data[..., :size]
         embedded = data[..., size] if data.shape[-1] > size else None
     if not np.isfinite(channels).all():
-        raise ValueError("colour channels must be finite")
+        raise ValueError("color channels must be finite")
     if alpha is not None:
         if embedded is not None and not (np.ndim(embedded) == 0 and embedded == 1):
             raise ValueError("alpha given twice: in the values and as alpha=")
@@ -229,7 +229,7 @@ class ColorArrays:
     @alpha.setter
     def alpha(self, value: Any) -> None:
         if self._channels.ndim == 1:
-            raise TypeError("a single colour is immutable; use color.with_alpha(alpha)")
+            raise TypeError("a single color is immutable; use color.with_alpha(alpha)")
         self._set_alpha(None if value is None else checked_alpha(value, cast("Color", self).shape))
 
     def _set_alpha(self, alpha: Any) -> None:
@@ -282,7 +282,7 @@ class ColorArrays:
 
     def __setitem__(self, key: Any, value: Any) -> None:
         if self._channels.ndim == 1:
-            raise TypeError("a single colour is immutable; build a new one, e.g. with color.to() or arithmetic")
+            raise TypeError("a single color is immutable; build a new one, e.g. with color.to() or arithmetic")
         if isinstance(key, str) and key == "alpha":
             self.alpha = value
             return
@@ -303,7 +303,7 @@ class ColorArrays:
 
     def __len__(self) -> int:
         if self._channels.ndim == 1:
-            raise TypeError("a single colour has no length; its channels are color.channels")
+            raise TypeError("a single color has no length; its channels are color.channels")
         return self._channels.shape[0]
 
     def __bool__(self) -> bool:
@@ -357,8 +357,8 @@ def _scalar_only(name: str, single: Callable[..., Any]) -> Callable[..., Any]:
     @functools.wraps(single)
     def method(self: Color, *args: Any, **kwargs: Any) -> Any:
         if self._channels.ndim != 1:
-            raise TypeError(f"Color.{name} needs a single colour, not a colour array of shape {self.shape}; "
-                            "index one colour first")
+            raise TypeError(f"Color.{name} needs a single color, not a color array of shape {self.shape}; "
+                            "index one color first")
         return single(self, *args, **kwargs)
 
     return method

@@ -61,21 +61,21 @@ def _pair(node: Any, tag: str, default: tuple[float, float]) -> tuple[float, flo
 def _fields(effect: Any, preset_class: str, size: tuple[float, float]) -> dict[str, Any] | None:
     """The kind and parameters of one effect node, from its behaviors."""
     children = effect.find(_p("childTnLst"))
-    behaviours = list(children) if children is not None else []
-    tags = {b.tag for b in behaviours}
+    behaviors = list(children) if children is not None else []
+    tags = {b.tag for b in behaviors}
     if _p("animMotion") in tags:
-        motion = next(b for b in behaviours if b.tag == _p("animMotion"))
+        motion = next(b for b in behaviors if b.tag == _p("animMotion"))
         return {"kind": "motion", "points": _path_points(motion.get("path", ""), size)}
     if _p("animRot") in tags:
-        rotation = next(b for b in behaviours if b.tag == _p("animRot"))
+        rotation = next(b for b in behaviors if b.tag == _p("animRot"))
         return {"kind": "rotate", "angle": int(rotation.get("by", "0")) / ANGLE_UNIT}
     if _p("animScale") in tags:
-        scale = next(b for b in behaviours if b.tag == _p("animScale"))
+        scale = next(b for b in behaviors if b.tag == _p("animScale"))
         start = _pair(scale, "from", (1.0, 1.0))
         by = _pair(scale, "by", (1.0, 1.0))
         return {"kind": "scale", "start": start, "end": _pair(scale, "to", (start[0] * by[0], start[1] * by[1]))}
     if _p("animClr") in tags:
-        color = next(b for b in behaviours if b.tag == _p("animClr"))
+        color = next(b for b in behaviors if b.tag == _p("animClr"))
         name = color.findtext(f".//{_p('attrName')}") or "fillcolor"
         target = color.find(f"{_p('to')}/{{{A_NS}}}srgbClr")
         if target is None:

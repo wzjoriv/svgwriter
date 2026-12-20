@@ -131,7 +131,7 @@ class TestImages:
         image.color.alpha[0, 0] = 0.25
         assert image.alpha.shape == (3, 4, 1) and image.alpha[0, 0, 0] == 0.25 and image.alpha[1, 1, 0] == 0.5
 
-    def test_grey_image_becomes_rgb_when_read(self):
+    def test_gray_image_becomes_rgb_when_read(self):
         image = svg.Image(np.full((2, 2), 0.5))
         image.color[0, 0] = "blue"
         assert image.channels == 3 and image.to_array()[0, 0].tolist() == [0.0, 0.0, 1.0]
@@ -142,13 +142,13 @@ class TestArithmetic:
         grid = _grid().to("oklch")
         np.testing.assert_allclose((grid + 0.1).channels, grid.channels + 0.1)
         np.testing.assert_allclose((grid * [1, 0.5, 1]).channels, grid.channels * [1, 0.5, 1])
-        per_colour = np.arange(6)
-        np.testing.assert_allclose((grid * per_colour).channels, grid.channels * per_colour[:, None])
+        per_color = np.arange(6)
+        np.testing.assert_allclose((grid * per_color).channels, grid.channels * per_color[:, None])
         np.testing.assert_allclose((1 - grid).channels, 1 - grid.channels)
         np.testing.assert_allclose((-grid).channels, -grid.channels)
         np.testing.assert_allclose((grid - svg.colors.red.to("oklch")).channels,
                                    grid.channels - svg.colors.red.to("oklch").channels)
-        with pytest.raises(TypeError, match="cannot subtract a srgb colour from a oklch colour"):
+        with pytest.raises(TypeError, match="cannot subtract a srgb color from a oklch color"):
             grid - svg.colors.red
 
     def test_alpha_comes_from_the_left(self):

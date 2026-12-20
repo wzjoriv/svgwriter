@@ -208,7 +208,7 @@ class TestNotebookSelection:
         show(colors[count // 2])
         assert self.checks(box) == [count // 2] and sent == [count - 1, count // 2, 0, count - 1]
 
-    def test_check_colour_follows_chip_lightness(self, nb) -> None:
+    def test_check_color_follows_chip_lightness(self, nb) -> None:
         control = svg.widgets.SwatchPicker(["yellow", "white", "navy", "black"])
         box, _ = nb._input(nb._widgets(), control, control.initial, print)
         assert [button.style.text_color for button in box.children] == ["#000000", "#000000", "#ffffff", "#ffffff"]

@@ -58,7 +58,7 @@ blue_suit = svg.Image(portrait)
 blue_suit
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="364"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 1 of Photo editing" width="364"></p>
 
 `+`, `-`, `*` and `/` work channel by channel in the left color's space. Brightening can push values past
 what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma
@@ -87,7 +87,7 @@ as a color map: each pixel's lightness picks a color along the ramp.
 
 ```python
 ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
-false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
+false_color = svg.Image(ramp.at(colors.to("oklab")["l"]))
 ```
 
 Units take arrays too: `svg.mm(...)` turns millimeters into pixels, here the tile width and gap of a strip
@@ -96,15 +96,15 @@ meant for print.
 ```python
 TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
 tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
-         "false colour": false_colour}
-maths = strip_of(tiles, TILE, MARGIN)
-maths
+         "false color": false_color}
+math = strip_of(tiles, TILE, MARGIN)
+math
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.png" alt="Figure 2 of Photo editing" width="480"></p>
 
 Save it. Next: [4.5 Filters](../05_filters/) adds shadows and glows.
 
 ```python
-maths.save("04_colour_maths.svg")
+math.save("04_colour_maths.svg")
 ```

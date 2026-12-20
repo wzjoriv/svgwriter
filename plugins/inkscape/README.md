@@ -90,7 +90,7 @@ Choose a file and a format (or leave **From the file extension**). The options f
 ## Apply svgwriter Theme
 
 Objects with svgwriter roles (`box`, `shape`, `accent`, `text`, `title`, `line`, ...) take
-the colours and fonts of the chosen theme. Type a role name to give the selected objects
+the colors and fonts of the chosen theme. Type a role name to give the selected objects
 that role first.
 
 ## Developing

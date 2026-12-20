@@ -33,7 +33,7 @@ __all__ = [
     "DE2000_L_WIDTH",
     "DE2000_POW7",
     "DE2000_ROTATION_ANGLE",
-    "DE2000_ROTATION_CENTRE",
+    "DE2000_ROTATION_CENTER",
     "DE2000_ROTATION_WIDTH",
     "DE2000_SC",
     "DE2000_SH",
@@ -337,7 +337,7 @@ DE2000_SH: Final = 0.015
 DE2000_SL: Final = 0.015
 DE2000_T: Final = ((-0.17, 1.0, -30.0), (0.24, 2.0, 0.0), (0.32, 3.0, 6.0), (-0.20, 4.0, -63.0))
 """``(weight, multiple, offset)`` terms ``weight * cos(multiple * hue + offset)`` of the CIEDE2000 hue weighting ``T``."""
-DE2000_ROTATION_CENTRE: Final = 275.0
+DE2000_ROTATION_CENTER: Final = 275.0
 DE2000_ROTATION_WIDTH: Final = 25.0
 DE2000_ROTATION_ANGLE: Final = 60.0
 

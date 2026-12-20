@@ -42,5 +42,5 @@ def test_the_tree_route_matches_the_direct_conversions_exactly():
 
 
 def test_an_unknown_space_is_named_in_the_error():
-    with pytest.raises(ValueError, match="unknown colour space 'cmyk'"):
+    with pytest.raises(ValueError, match="unknown color space 'cmyk'"):
         convert(SAMPLE, "srgb", "cmyk")

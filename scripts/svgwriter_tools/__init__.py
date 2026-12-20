@@ -83,8 +83,8 @@ def bench(count: int = typer.Option(100_000, help="Elements in the large-tree be
 
 
 @app.command("bench-color")
-def bench_color(count: int = typer.Option(1_000_000, help="Colours in the array benchmarks.")) -> None:
-    """Time single colours, colour arrays and profile conversions."""
+def bench_color(count: int = typer.Option(1_000_000, help="Colors in the array benchmarks.")) -> None:
+    """Time single colors, color arrays and profile conversions."""
     from ._color_bench import run
 
     for name, value, unit in run(count):

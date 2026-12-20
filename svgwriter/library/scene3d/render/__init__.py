@@ -154,8 +154,8 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
                          view_planes(camera, aspect), epsilon)
         depth = -fragments.points[:, 2]
         farthest = fragments.extent(depth)[1] if len(fragments) else np.zeros(0)
-        centre = np.add.reduceat(depth, fragments.starts) / fragments.counts if len(fragments) else np.zeros(0)
-        fragments = fragments.take(paint_order(np.stack([farthest, centre], axis=-1)))
+        center = np.add.reduceat(depth, fragments.starts) / fragments.counts if len(fragments) else np.zeros(0)
+        fragments = fragments.take(paint_order(np.stack([farthest, center], axis=-1)))
     if not len(fragments):
         return []
     flat = Polygons(to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)

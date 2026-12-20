@@ -168,7 +168,7 @@ def space_of(space: str | None = None, profile: Any = None) -> ColorSpace:
         wanted = css_space(space)
         kind = str(getattr(found.profile.color_space, "value", found.profile.color_space)).strip().lower()
         if kind != ("rgb" if wanted == "srgb" else str(wanted)):
-            raise ValueError(f"space={str(space)!r} does not match profile {str(found)!r}, whose colours are {kind}")
+            raise ValueError(f"space={str(space)!r} does not match profile {str(found)!r}, whose colors are {kind}")
     return found
 
 

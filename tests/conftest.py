@@ -127,13 +127,13 @@ def cmyk_press() -> bytes:
         def to_xyz(self, cmyk: np.ndarray) -> np.ndarray:
             ink = np.asarray(cmyk, dtype=np.float64) / 100.0
             rgb = np.stack([(1.0 - ink[..., i]) * (1.0 - ink[..., 3]) for i in range(3)], axis=-1)
-            grey = rgb.mean(axis=-1, keepdims=True)
-            return spaces.srgb.to_xyz(grey + saturation * (rgb - grey))
+            gray = rgb.mean(axis=-1, keepdims=True)
+            return spaces.srgb.to_xyz(gray + saturation * (rgb - gray))
 
         def from_xyz(self, xyz: np.ndarray) -> np.ndarray:
             rgb = spaces.srgb.from_xyz(xyz)
-            grey = rgb.mean(axis=-1, keepdims=True)
-            return super().from_xyz(spaces.srgb.to_xyz(np.clip(grey + (rgb - grey) / saturation, 0.0, 1.0)))
+            gray = rgb.mean(axis=-1, keepdims=True)
+            return super().from_xyz(spaces.srgb.to_xyz(np.clip(gray + (rgb - gray) / saturation, 0.0, 1.0)))
 
     return Profile.from_space(Press()).to_bytes()
 

@@ -26,11 +26,11 @@ def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int)
     """``(size, size, 3)`` color of the nearest front face hit through each pixel center (white for none)."""
     view = np.linalg.inv(np.asarray(camera.world_matrix))
     focal = 1.0 / math.tan(math.radians(camera.fov) / 2)
-    centres = (np.arange(size) + 0.5) / size * 2 - 1
-    x, y = np.meshgrid(centres, -centres)
+    centers = (np.arange(size) + 0.5) / size * 2 - 1
+    x, y = np.meshgrid(centers, -centers)
     rays = np.stack([x / focal, y / focal, -np.ones_like(x)], axis=-1).reshape(-1, 3)
     nearest = np.full(len(rays), np.inf)
-    colour = np.tile(WHITE, (len(rays), 1))
+    color = np.tile(WHITE, (len(rays), 1))
     for mesh, matrix in collect(world):
         points = (mesh.vertices @ matrix[:3, :3].T + matrix[:3, 3]) @ view[:3, :3].T + view[:3, 3]
         rgb = np.array(mesh.material.rgb) * 255
@@ -49,8 +49,8 @@ def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int)
                 inside &= edge >= 0
             better = inside & (t < nearest)
             nearest[better] = t[better]
-            colour[better] = rgb
-    return colour.reshape(size, size, 3)
+            color[better] = rgb
+    return color.reshape(size, size, 3)
 
 
 def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options) -> float:
@@ -76,9 +76,9 @@ def _interpenetrating() -> scene3d.World:
 
 def _cycle() -> scene3d.World:
     world = scene3d.World()
-    for i, colour in enumerate(("#d03020", "#20a040", "#2040d0")):
+    for i, color in enumerate(("#d03020", "#20a040", "#2040d0")):
         turn = world.add(scene3d.Group3D()).rotate_y(i * 120)
-        turn.add(scene3d.box(4, 0.3, 0.6, material=scene3d.Flat(colour))).rotate_z(12).translate(0, 0, 0.7)
+        turn.add(scene3d.box(4, 0.3, 0.6, material=scene3d.Flat(color))).rotate_z(12).translate(0, 0, 0.7)
     return world
 
 
@@ -130,9 +130,9 @@ def test_coplanar_faces_follow_render_order_then_priority() -> None:
     def top(world: scene3d.World) -> str:
         return render(world, scene3d.PerspectiveCamera().orbit(elevation=60), SIZE, SIZE)[-1].fill
 
-    def square(colour: str, *, render_order: int = 0, material_order: int = 0) -> scene3d.Mesh:
+    def square(color: str, *, render_order: int = 0, material_order: int = 0) -> scene3d.Mesh:
         return scene3d.Mesh([[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], [[0, 1, 2, 3]],
-                            material=scene3d.Flat(colour, render_order=material_order), render_order=render_order)
+                            material=scene3d.Flat(color, render_order=material_order), render_order=render_order)
 
     world = scene3d.World()
     world.add(square("#ff0000", render_order=1))

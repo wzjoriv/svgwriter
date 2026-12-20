@@ -9,7 +9,7 @@ LETTER = 0.58     # monogram size, as a fraction of the side
 
 
 class Mark(NamedTuple):
-    """The mark and its parts, so the logo can recolour or reuse one of them."""
+    """The mark and its parts, so the logo can recolor or reuse one of them."""
 
     group: svg.Group
     tile: svg.Rect

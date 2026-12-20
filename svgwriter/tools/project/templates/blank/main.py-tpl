@@ -13,7 +13,7 @@ import svgwriter as svg
 MARGIN = 56
 
 # %% [markdown]
-# `build` only arranges pieces: colours come from theme roles (`theme.toml`), the title from a component
+# `build` only arranges pieces: colors come from theme roles (`theme.toml`), the title from a component
 # that returns its lines, and the star moves with this project's own `rise` animation.
 
 # %%
