@@ -52,10 +52,8 @@ fill-opacity = 0.14
 fill = "{palette.sky_top}"
 fill-opacity = 0.82
 
-[roles."phone.bezel"]
+[roles."frame.bezel.dark"]
 fill = "{palette.bezel}"
-
-[roles."phone.edge"]
 stroke = "#3a4252"
 stroke-width = 1.5
 
@@ -64,12 +62,6 @@ fill = "{palette.screen_ink}"
 
 [roles."screen.muted"]
 fill = "{palette.screen_muted}"
-
-[roles."screen.icon"]
-fill = "{palette.screen_ink}"
-
-[roles."screen.outline"]
-stroke = "{palette.screen_ink}"
 
 [roles."screen.rule"]
 fill = "{palette.screen_ink}"
