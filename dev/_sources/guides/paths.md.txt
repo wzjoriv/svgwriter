@@ -28,7 +28,7 @@ A line, polyline or open path that nothing strokes (no `stroke` on it or a group
 Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,
 `ellipse`, `rect` (with `rx`/`ry`), `line`, `polygon`, `polyline` and every shape of `svg.paths` (`star`,
 `regular_polygon`, `gear`, `arrow`, `heart`, `callout`, `cross`, `grid`, `spiral`, `wave`). Shapes you register
-with `@svg.registry.shape` (plugins included) become path methods too, under their registered name.
+with `@svg.registry.shape` (plugins included) become path methods too, under their registered name. `svg.registry.shape.list()` lists them, `unregister(name)` removes one, and packages ship shapes through the `svgwriter.shape` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 badges = svg.path(fill="gold", stroke="black").star(0, 0, 10).circle(30, 0, 6).heart(60, 0, 20)
@@ -259,7 +259,7 @@ holding the element like any other length; an effect applied before the element 
 redone in page units when it does. The defaults are CSS pixels, so they keep their size on such a page.
 
 Add your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the
-result is an outline to fill). Plugins ship them through the `svgwriter.path_effect` entry point.
+result is an outline to fill). `svg.path_effects.list()` lists them, `svg.registry.path_effect.unregister(name)` removes one, and packages ship them through the `svgwriter.path_effect` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").taper(0, 14, 0)

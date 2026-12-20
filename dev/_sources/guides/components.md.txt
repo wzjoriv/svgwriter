@@ -340,7 +340,8 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 
 `svg.components` browses every component like the other catalogs: `list()` names them, `get(name)`
 returns the class or function, and `swatches()` draws a sheet of them, one section per category.
-Only `@svg.component` classes and functions are listed. `@svg.component` takes the category and a small
+Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
+`svg.registry.component.unregister(name)` removes it. `@svg.component` takes the category and a small
 preview for the sheet:
 
 ```python

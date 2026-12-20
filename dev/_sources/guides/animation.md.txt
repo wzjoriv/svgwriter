@@ -187,7 +187,8 @@ print(key.children[-1].get("begin").event)           # longpress: your own forma
 svg.registry.event.unregister("longpress")
 ```
 
-A misspelled name raises `svg.errors.UnknownNameError` with the closest names.
+A misspelled name raises `svg.errors.UnknownNameError` with the closest names. `svg.events.list()` lists the events,
+and packages ship them through the `svgwriter.event` entry-point group (see [Write an extension](extending/packages.md)).
 
 For a style that holds only while the pointer is over an element, use `interact.hover` with presentation
 properties; it is written as a CSS `:hover` rule. `fill`, `stroke`, `stroke_width`, `opacity`, `fill_opacity`,
@@ -212,6 +213,9 @@ def nudge(element: svg.Element, *, distance: float = 4) -> None:
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
 svg.registry.interaction.unregister("nudge")
 ```
+
+`svg.interactions.list()` lists the interactions, and packages ship them through the `svgwriter.interaction`
+entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Component parameters
 
@@ -262,7 +266,8 @@ replacement brings the built-in back. `svg.registry.animation.list()` lists the 
 yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
 `el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
 answer both forms the same way.
-`Motion.pipe` also runs functions that are not registered at all.
+`Motion.pipe` also runs functions that are not registered at all. `svg.animations.list()` is the same list as
+`svg.registry.animation.list()`, and packages ship presets through the `svgwriter.animation` entry-point group (see [Write an extension](extending/packages.md)).
 
 In a [project](projects.md), presets live in the `animations/` folder and are registered when it is
 imported.

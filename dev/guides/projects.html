@@ -787,6 +787,7 @@ ended; <code class="docutils literal notranslate"><span class="pre">png</span> <
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>Packages ship presets through the <code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 <p>In a preset folder, a <code class="docutils literal notranslate"><span class="pre">-tpl</span></code> suffix is dropped from file names (<code class="docutils literal notranslate"><span class="pre">main.py-tpl</span></code> becomes <code class="docutils literal notranslate"><span class="pre">main.py</span></code>, so the
 templates are not importable modules), a <code class="docutils literal notranslate"><span class="pre">dot-</span></code> prefix becomes a dot (<code class="docutils literal notranslate"><span class="pre">dot-gitignore</span></code>), and
 <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">project_name</span> <span class="pre">}}</span></code> and <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">preset</span> <span class="pre">}}</span></code> are replaced in text files.</p>

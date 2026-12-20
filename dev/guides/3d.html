@@ -501,7 +501,8 @@ on the origin:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.sphere(radius,</span> <span class="pre">segments=32,</span> <span class="pre">rings=16)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.plane(width,</span> <span class="pre">depth)</span></code>: a floor on the xz plane, facing up, shown from both sides.</p></li>
 </ul>
-<p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code>; register your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape3d</span></code>.
+<p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.shapes3d.list()</span></code> lists them); register your own with
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape3d</span></code>, remove it with <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d.unregister(name)</span></code>. Packages ship these through the <code class="docutils literal notranslate"><span class="pre">svgwriter.shape3d</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).
 <code class="docutils literal notranslate"><span class="pre">mesh.transformed(matrix)</span></code> returns a copy with a matrix baked into its vertices.</p>
 </section>
 <section id="materials">
@@ -514,7 +515,7 @@ camera.</p></li>
 </ul>
 <p>Colors may be palette names of the active theme (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>). Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
 <code class="docutils literal notranslate"><span class="pre">double_sided=</span></code> and <code class="docutils literal notranslate"><span class="pre">render_order=</span></code> (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
-<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> adds your own.</p>
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> adds your own (<code class="docutils literal notranslate"><span class="pre">svg.scene3d.materials.list()</span></code> lists them, <code class="docutils literal notranslate"><span class="pre">svg.registry.material.unregister(name)</span></code> removes one). Packages ship these through the <code class="docutils literal notranslate"><span class="pre">svgwriter.material</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 </section>
 <section id="cameras-and-the-view">
 <h2>Cameras and the view<a class="headerlink" href="#cameras-and-the-view" title="Link to this heading">¶</a></h2>

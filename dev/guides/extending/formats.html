@@ -576,9 +576,11 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 
 
 <span class="c1"># svgwriter animate scene.py --renderer flat</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"flat"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>Packages ship renderers through the <code class="docutils literal notranslate"><span class="pre">svgwriter.renderer</span></code> entry-point group (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>).</p>
 </section>
 </section>
 

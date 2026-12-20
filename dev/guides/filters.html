@@ -716,6 +716,29 @@ box, so they fit any element; the noise-based filters (<code class="docutils lit
 little with zoom.</p></li>
 </ul>
 </section>
+<section id="your-own-filter">
+<h2>Your own filter<a class="headerlink" href="#your-own-filter" title="Link to this heading">¶</a></h2>
+<p>Register a function that returns an <code class="docutils literal notranslate"><span class="pre">svg.Filter</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.filter</span></code>. It joins <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> and
+<code class="docutils literal notranslate"><span class="pre">el.effect</span></code> under its name, and its options are the keyword arguments you give it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">haze</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">amount</span><span class="p">))</span>
+
+
+<span class="n">scene</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">scene</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">haze</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">scene</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">haze</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"haze"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">filter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"haze"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-filters-10-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-10-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">replace=True</span></code>. Packages ship filters through the
+<code class="docutils literal notranslate"><span class="pre">svgwriter.filter</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>); <a class="reference internal" href="../development/registries.html"><span class="std std-doc">Registries</span></a> explains how every registry works.</p>
+</section>
 </section>
 
         </article>
@@ -778,6 +801,7 @@ little with zoom.</p></li>
 <li><a class="reference internal" href="#images-as-sources">Images as sources</a></li>
 <li><a class="reference internal" href="#filters-and-effects">Filters and effects</a></li>
 <li><a class="reference internal" href="#ready-made-filters">Ready-made filters</a></li>
+<li><a class="reference internal" href="#your-own-filter">Your own filter</a></li>
 </ul>
 </li>
 </ul>
