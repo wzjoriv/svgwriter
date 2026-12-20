@@ -138,8 +138,9 @@ if TYPE_CHECKING:
     from . import formats, ops, types
     from ._aliases import *  # noqa: F403
     from ._internal._platform import capabilities
-    from .library import charts, geo, graphs, math, path_effects, scene3d
+    from .library import charts, geo, graphs, icons, math, path_effects, scene3d
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
+    from .library.icons import icon
     from .library.math import latex
     from .model import batch as batch
     from .model import layout as _layout  # noqa: F401  (svgwriter.model.layout for annotations)
@@ -168,6 +169,8 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "charts": ("library.charts", None),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
+    "icons": ("library.icons", None),
+    "icon": ("library.icons", "icon"),
     "math": ("library.math", None),
     "path_effects": ("library.path_effects", None),
     "scene3d": ("library.scene3d", None),
@@ -383,6 +386,8 @@ __all__ = [
     "geo",
     "gradients",
     "graphs",
+    "icon",
+    "icons",
     "interactions",
     "io",
     "markers",

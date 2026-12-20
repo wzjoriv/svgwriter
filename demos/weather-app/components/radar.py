@@ -42,7 +42,7 @@ def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:
 def timeline(width: float) -> svg.VStack:
     """A play button and a scrubber over the next two hours, with the hour marks under it."""
     play = svg.Group(svg.circle(18, 18, 18).as_role("screen.accent"),
-                     svg.polygon([(14, 11), (14, 25), (26, 18)]).as_role("screen.on_accent"))
+                     svg.icon("play", 20, filled=True).as_role("screen.on_accent").translate(8.5, 8))
     track = width - 86
     scrub = svg.Group(svg.rect(0, 0, track, 6, rx=3).as_role("card"),
                       svg.rect(0, 0, track * 0.35, 6, rx=3).as_role("screen.accent"),

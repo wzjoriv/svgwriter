@@ -85,32 +85,40 @@ fill = "{palette.bolt}"
 fill = "{palette.primary}"
 
 [roles."screen.on_accent"]
+color = "{palette.screen_ink}"
 fill = "{palette.screen_ink}"
 
 [roles."screen.knob"]
 fill = "{palette.screen_ink}"
 
 [roles."icon.sun"]
+color = "{palette.sun}"
 fill = "{palette.sun}"
 
 [roles."icon.ray"]
+color = "{palette.sun}"
 stroke = "{palette.sun}"
 stroke-linecap = "round"
 
 [roles."icon.moon"]
+color = "{palette.moon}"
 fill = "{palette.moon}"
 
 [roles."icon.cloud"]
+color = "{palette.cloud}"
 fill = "{palette.cloud}"
 
 [roles."icon.cloud.dark"]
+color = "{palette.cloud_dark}"
 fill = "{palette.cloud_dark}"
 
 [roles."icon.rain"]
+color = "{palette.rain}"
 stroke = "{palette.rain}"
 stroke-linecap = "round"
 
 [roles."icon.bolt"]
+color = "{palette.bolt}"
 fill = "{palette.bolt}"
 
 [roles."map.land"]
