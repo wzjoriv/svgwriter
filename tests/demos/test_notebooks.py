@@ -11,7 +11,7 @@ from .test_demos import NAMES, _quick_copy
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 CONTROLLED = {
-    "hero-banner": {"count", "melt", "speed"},
+    "hero-banner": {"count", "melt", "speed", "headline", "action", "brand"},
     "animal-card": {"animal", "accent"},
     "keyboard-kit": {"theme", "layout", "iso", "profile", "accent", "highlight", "brand", "typed", "font", "weight", "legend",
                      "position", "shifted", "unit", "gap", "radius", "padding", "case_radius", "backlight", "glow"},
@@ -68,3 +68,10 @@ def test_hero_banner_speed_shortens_the_loop(tmp_path: Path) -> None:
     assert 'dur="4s"' in slow or 'dur="4"' in slow
     assert 'dur="2s"' in fast or 'dur="2"' in fast
 
+
+
+def test_hero_banner_html_page_links_to_example_org(tmp_path: Path) -> None:
+    project = _quick_copy("hero-banner", tmp_path)
+    page = project.build(["html"])[0].read_text(encoding="utf-8")
+    assert page.count("https://example.org") >= 10
+    assert "example.org/signup" in page and "example.org/docs" in page

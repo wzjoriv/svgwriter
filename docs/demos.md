@@ -65,7 +65,7 @@ Outputs: animated SVG, GIF and PowerPoint · [Notebook](https://github.com/wzjor
 **[Hero banner](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner)**
 
 ```{svg-figure} hero-banner
-:alt: A website hero banner with gooey blobs
+:alt: A product home page with a gooey animated hero
 ```
 
 A website banner with a headline and a button beside blobs that merge and split under a goo filter, on a seamless loop.

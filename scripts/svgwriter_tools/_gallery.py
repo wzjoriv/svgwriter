@@ -113,7 +113,7 @@ DEMO_GALLERY = {
                                      {"fps": 8, "duration": 6, "scale": 0.5}),
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Orbits3D.gif",
                                        {"fps": 8, "scale": 0.375}),
-    "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
+    "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 8, "scale": 0.4}),
     "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}, (
         DemoVariant({"theme": "night"}, scale=0.8), DemoVariant(), DemoVariant({"theme": "mint"}, scale=0.8))),
 }
