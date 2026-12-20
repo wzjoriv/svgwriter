@@ -3,7 +3,7 @@
   "reportArgumentType": 5
  },
  "tests/_document/test_document.py": {
-  "reportArgumentType": 3,
+  "reportArgumentType": 1,
   "reportIndexIssue": 1,
   "reportOptionalMemberAccess": 3
  },
@@ -61,6 +61,9 @@
  "tests/_internal/_render/test_spreads.py": {
   "reportArgumentType": 8,
   "reportOptionalMemberAccess": 8
+ },
+ "tests/_internal/_typography/test_bidi.py": {
+  "reportArgumentType": 1
  },
  "tests/_internal/_typography/test_emoji.py": {
   "reportArgumentType": 4,
@@ -162,9 +165,6 @@
  "tests/formats/export/_vector/test_pdf_spaces.py": {
   "reportAttributeAccessIssue": 1
  },
- "tests/formats/export/_vector/test_pdf_static_fonts.py": {
-  "reportAttributeAccessIssue": 1
- },
  "tests/formats/export/_vector/test_pdf_type3_fonts.py": {
   "reportArgumentType": 2
  },
@@ -187,9 +187,6 @@
   "reportArgumentType": 4,
   "reportAttributeAccessIssue": 16,
   "reportOperatorIssue": 1
- },
- "tests/formats/export/formats_drawing.py": {
-  "reportAttributeAccessIssue": 1
  },
  "tests/formats/export/test_fidelity.py": {
   "reportArgumentType": 3,
@@ -279,6 +276,9 @@
   "reportArgumentType": 2,
   "reportOptionalMemberAccess": 1
  },
+ "tests/integration/test_render_gaps.py": {
+  "reportArgumentType": 1
+ },
  "tests/integration/test_reopened_themed_svg.py": {
   "reportAttributeAccessIssue": 3
  },
@@ -301,8 +301,8 @@
   "reportOptionalOperand": 1
  },
  "tests/library/effects/test_effects.py": {
-  "reportArgumentType": 4,
-  "reportAttributeAccessIssue": 36,
+  "reportArgumentType": 2,
+  "reportAttributeAccessIssue": 32,
   "reportOptionalMemberAccess": 20
  },
  "tests/library/filters/test_presets.py": {
@@ -316,7 +316,6 @@
  },
  "tests/library/fonts/test_variable_axes.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 5,
   "reportReturnType": 1
  },
@@ -361,7 +360,7 @@
   "reportCallIssue": 2
  },
  "tests/library/paths/test_text_motion.py": {
-  "reportAttributeAccessIssue": 9
+  "reportAttributeAccessIssue": 7
  },
  "tests/library/registry/test_events.py": {
   "reportAttributeAccessIssue": 2,
@@ -430,6 +429,9 @@
  "tests/model/elements/_behavior/test_pivots.py": {
   "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 2
+ },
+ "tests/model/elements/_behavior/test_relative_placement.py": {
+  "reportArgumentType": 1
  },
  "tests/model/elements/_behavior/test_transformable.py": {
   "reportArgumentType": 8,
@@ -505,7 +507,7 @@
   "reportCallIssue": 4
  },
  "tests/model/elements/structure/test_image.py": {
-  "reportArgumentType": 4,
+  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 4,
   "reportIndexIssue": 4,
   "reportOptionalMemberAccess": 14,
@@ -522,8 +524,11 @@
  },
  "tests/model/elements/text/test_characters.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 17,
+  "reportAttributeAccessIssue": 3,
   "reportOptionalMemberAccess": 1
+ },
+ "tests/model/elements/text/test_text_shaping_extra.py": {
+  "reportArgumentType": 1
  },
  "tests/model/elements/text/test_textkern.py": {
   "reportOptionalMemberAccess": 4
@@ -540,7 +545,7 @@
   "reportAttributeAccessIssue": 1
  },
  "tests/model/layout/test_layout.py": {
-  "reportArgumentType": 5,
+  "reportArgumentType": 7,
   "reportAttributeAccessIssue": 4,
   "reportOptionalMemberAccess": 33
  },
@@ -557,7 +562,7 @@
   "reportOptionalMemberAccess": 2
  },
  "tests/model/layout/test_layout_content.py": {
-  "reportArgumentType": 10,
+  "reportArgumentType": 7,
   "reportIndexIssue": 1,
   "reportOperatorIssue": 1,
   "reportOptionalMemberAccess": 24,
@@ -569,6 +574,7 @@
   "reportOptionalMemberAccess": 12
  },
  "tests/model/layout/test_layout_sizing.py": {
+  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 2,
   "reportOptionalMemberAccess": 73
  },
@@ -702,11 +708,9 @@
   "reportOptionalMemberAccess": 2
  },
  "tests/ops/test_wireframe.py": {
-  "reportArgumentType": 1,
   "reportOptionalMemberAccess": 1
  },
  "tests/test_api_shapes.py": {
-  "reportAttributeAccessIssue": 1,
   "reportCallIssue": 15,
   "reportOptionalMemberAccess": 2
  },
