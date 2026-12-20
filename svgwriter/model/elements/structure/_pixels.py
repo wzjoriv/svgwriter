@@ -45,6 +45,8 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Pictured):
         Opacity, a float or a 3-D array broadcastable to ``color``. Defaults to 1.0.
     source : str, optional
         The ``data:`` URI to decode lazily when `color` is None. Defaults to None.
+    space : ColorSpace, optional
+        The color space the channels are in. Defaults to None (sRGB).
 
     See Also
     --------

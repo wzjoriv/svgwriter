@@ -151,7 +151,12 @@ Emoji come from the system's color emoji font (Segoe UI Emoji on Windows, Apple 
 macOS, Noto Color Emoji on Linux). Sequences such as skin tones (👍🏽), families joined with ZWJ
 (👨‍👩‍👧), keycaps (1️⃣) and flags (🇯🇵) are shaped as one user-perceived character, drawn as the
 single glyph the font provides. Color glyphs have no outlines, so each format shows them as well as
-it can:
+it can.
+
+Any font that draws in color counts, not only the system emoji font: COLR, sbix, CBDT and SVG color
+fonts are all shaped per grapheme cluster. A cluster that asks for emoji presentation (variation
+selector 16, a keycap, a ZWJ join or a skin tone) picks the color font even when the text's own family
+has the base character, so 1️⃣ stays one color glyph. The table shows what each format does with them:
 
 | Format | Emoji |
 | --- | --- |
