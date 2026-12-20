@@ -328,6 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/colors-and-images.html">Colors and images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -451,7 +452,7 @@
         <article role="main" id="furo-main-content">
           <section id="preset-libraries">
 <h1>Preset libraries<a class="headerlink" href="#preset-libraries" title="Link to this heading">¶</a></h1>
-<p>Ready-made patterns, gradients, filters, markers, effects, interactions and path effects; see the <a class="reference internal" href="../guides/presets.html"><span class="std std-doc">Presets guide</span></a>
+<p>Ready-made patterns, gradients, filters, markers, effects, interactions, path effects and icons (<a class="reference internal" href="../guides/icons.html"><span class="std std-doc">Icons guide</span></a>); see the <a class="reference internal" href="../guides/presets.html"><span class="std std-doc">Presets guide</span></a>
 for pictures of each. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code> and <code class="docutils literal notranslate"><span class="pre">effect</span></code> (documented
 under <a class="reference internal" href="paths.html"><span class="std std-doc">Composite shapes and effects</span></a>) add your own to these catalogs’ registries; <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interpolator</span></code> adds how two values blend.</p>
 <p id="module-svgwriter.library.patterns">Ready-made patterns, used as paints: <code class="docutils literal notranslate"><span class="pre">fill=svg.patterns.stripes(angle=45,</span> <span class="pre">gap=6)</span></code>.</p>
@@ -4084,6 +4085,88 @@ in user units. None given means 1, 6 and 1 CSS pixels.</p></li>
 </div>
 </dd></dl>
 
+<p id="module-svgwriter.library.icons">Icons drawn on a 24-unit grid in the current color: browse them here, draw one with <code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code>.</p>
+<p>The built-in icons come in three sets named with dots, <code class="docutils literal notranslate"><span class="pre">weather.</span></code> (<code class="docutils literal notranslate"><span class="pre">weather.rain</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.sun</span></code>, …),
+<code class="docutils literal notranslate"><span class="pre">ui.</span></code> (<code class="docutils literal notranslate"><span class="pre">ui.search</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.play</span></code>, …) and <code class="docutils literal notranslate"><span class="pre">arrows.</span></code> (<code class="docutils literal notranslate"><span class="pre">arrows.left</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows.refresh</span></code>, …); the last
+part alone finds an icon when no other ends with it (<code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code>). Every line is a round-capped
+2-unit stroke in <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>, and many icons have a solid variant (<code class="docutils literal notranslate"><span class="pre">filled=True</span></code>). An icon’s pieces
+are named parts (<code class="docutils literal notranslate"><span class="pre">icon[&quot;drops&quot;]</span></code>) to restyle or animate on their own. Add your own with
+<code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code>; nothing here loads until an icon is first used.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"weather.rain"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">list</span><span class="p">())</span> <span class="o">&gt;=</span> <span class="mi">60</span>
+<span class="go">(True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">96</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"sun"</span><span class="p">,</span> <span class="s2">"rain"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="s2">"arrows.right"</span><span class="p">]):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">24</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-presets-0-7-0.svg"><img alt="What the code above draws" src="../_images/api-reference-presets-0-7-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.icons.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span></span></span><a class="headerlink" href="#svgwriter.library.icons.get" title="Link to this definition">¶</a></dt>
+<dd><p>The icon called <em>name</em>; the lookup behind <code class="docutils literal notranslate"><span class="pre">svg.icons.&lt;name&gt;</span></code>, for names held in a variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A icon name, as <code class="docutils literal notranslate"><span class="pre">list()</span></code> gives it.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>object</em> – The entry, as <code class="docutils literal notranslate"><span class="pre">svg.icons.&lt;name&gt;</span></code> gives it.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If there is no such icon; the message suggests the closest names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">all</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.icons.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#svgwriter.library.icons.list" title="Link to this definition">¶</a></dt>
+<dd><p>Every icon name, built-in and registered, alphabetically.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list of str</em> – The names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">names</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">names</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.icons.swatches">
+<span class="sig-name descname"><span class="pre">swatches</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.library.icons.swatches" title="Link to this definition">¶</a></dt>
+<dd><p>A sheet of every icon with its name, as a document (<code class="docutils literal notranslate"><span class="pre">doc.add(svg.icons.swatches())</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Document</em> – The sheet; a notebook shows it.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sheet</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-presets-131-0-0.svg" />
+</figure>
+</dd></dl>
+
 <section id="registries">
 <h2>Registries<a class="headerlink" href="#registries" title="Link to this heading">¶</a></h2>
 <p>Every registry and what it adds is listed in <a class="reference internal" href="registry.html"><span class="std std-doc">Registries</span></a>.</p>
@@ -4283,6 +4366,9 @@ in user units. None given means 1, 6 and 1 CSS pixels.</p></li>
 <li><a class="reference internal" href="#svgwriter.library.path_effects.stamp"><code class="docutils literal notranslate"><span class="pre">stamp()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.path_effects.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.path_effects.taper"><code class="docutils literal notranslate"><span class="pre">taper()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.icons.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.icons.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.icons.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>
 <li><a class="reference internal" href="#registries">Registries</a></li>
 </ul>
 </li>

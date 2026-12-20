@@ -328,6 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/colors-and-images.html">Colors and images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -571,7 +572,12 @@ walk through writing entries of each kind; this page is the map.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/presets.html#your-own-effect"><span class="std std-ref">Your own effect</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code></p></td>
+<td><p>a function drawing on the 24-unit grid, returning its parts by name (<code class="docutils literal notranslate"><span class="pre">filled=</span></code> for a solid variant)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.icons</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/icons.html#your-own-icon"><span class="std std-ref">Your own icon</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code>; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/paths.html#path-effects"><span class="std std-ref">Path effects</span></a></p></td>
