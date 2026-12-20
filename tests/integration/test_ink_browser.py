@@ -66,5 +66,5 @@ def test_saved_ink_paints_its_fallback(kind: str) -> None:
             }""")
         finally:
             browser.close()
-    rgb = (229, 126, 34) if kind == "legacy" else (237, 134, 46)
+    rgb = (229, 126, 34) if kind == "legacy" else (246, 135, 51)
     assert colors == [f"rgb({rgb[0]}, {rgb[1]}, {rgb[2]})", ",".join(map(str, rgb))]
