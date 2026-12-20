@@ -8,7 +8,7 @@ import warnings
 from typing import TYPE_CHECKING
 
 from ..._internal._errors import LayoutOverflowWarning
-from ..elements.core._tree import document_of
+from ..._internal._tree import cursor_of
 from ._constants import OVERFLOW_NEED, OVERFLOW_TOLERANCE, OVERFLOW_WARNED, TIMED_VISIBILITY
 
 if TYPE_CHECKING:
@@ -82,7 +82,8 @@ def check_overflow(layout: LayoutArranging) -> None:
         edges = pad.left + pad.right if axis == 0 else pad.top + pad.bottom
         if needed[axis] <= room + edges + OVERFLOW_TOLERANCE * max(abs(room), 1.0):
             continue
-        if document_of(layout) is None or _takes_turns(layout):
+        root = layout.root
+        if root.tag != "svg" or cursor_of(root) is None or _takes_turns(layout):
             return
         object.__setattr__(layout, OVERFLOW_WARNED, True)
         side = "width" if axis == 0 else "height"
