@@ -9,17 +9,16 @@ TRACK = 80
 """Length of the range bar of a day."""
 
 
-def range_bar(low: float, high: float, *, span: tuple[float, float], ramp: list[str]) -> svg.Group:
+def range_bar(low: float, high: float, *, span: tuple[float, float], ramp: svg.colors.Ramp) -> svg.Group:
     """A rounded track for the week's range with the day's part of it filled, cold to warm."""
     bottom, top = span
     start, end = (TRACK * (value - bottom) / (top - bottom) for value in (low, high))
-    colors = svg.batch.colormap(ramp, [low, high], vmin=bottom, vmax=top)
-    shade = svg.gradients.blend(*(svg.Color(tuple(color)) for color in colors))
+    shade = ramp.rescale(bottom, top).between(low, high).gradient()
     return svg.Group(svg.rect(0, 0, TRACK, 6, rx=3).as_role("card"),
                      svg.rect(start, 0, max(end - start, 6), 6, rx=3, fill=shade))
 
 
-def day_row(row: dict[str, str], *, span: tuple[float, float], ramp: list[str], width: float) -> svg.HStack:
+def day_row(row: dict[str, str], *, span: tuple[float, float], ramp: svg.colors.Ramp, width: float) -> svg.HStack:
     """One day: its name, icon and chance of rain, then the low, the range bar and the high."""
     rain = int(row["rain"])
     chance = svg.text(f"{rain}%" if rain else "", font_size=13, font_weight="bold").as_role("screen.rain")
@@ -36,7 +35,7 @@ def day_row(row: dict[str, str], *, span: tuple[float, float], ramp: list[str], 
                       gap=10, align="center", width=width)
 
 
-def forecast(city: str, days: list[dict[str, str]], *, ramp: list[str]) -> svg.VStack:
+def forecast(city: str, days: list[dict[str, str]], *, ramp: svg.colors.Ramp) -> svg.VStack:
     """The screen's content: a heading, the days in a card with rules between them and a note on the week."""
     width, _ = SCREEN
     inner = width - 40
