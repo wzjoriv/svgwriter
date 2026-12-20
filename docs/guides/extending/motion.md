@@ -31,7 +31,7 @@ frame is computed afresh. Saving the scene as SVG or PowerPoint bakes it into ke
 
 ```python
 @svg.registry.animation(per_frame=True)
-def drift(element: svg.Element, seconds: float, *, speed: float = 20) -> None:
+def drift(element: svg.types.Drawable, seconds: float, *, speed: float = 20) -> None:
     element.matrix = element.home.matrix
     element.translate(speed * seconds, 0)
 
@@ -56,7 +56,7 @@ are added to the animation's own options). `snapshot(progress=0.5)` shows the mi
 
 ```python
 @svg.registry.animation(per_frame=True)
-def lengthen(element: svg.Element, progress: float, *, extra: float = 40) -> None:
+def lengthen(element: svg.types.Drawable, progress: float, *, extra: float = 40) -> None:
     element.width = element.home.width + extra * progress
 
 

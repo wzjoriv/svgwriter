@@ -72,7 +72,7 @@ def _check_motion(name: str, function: Callable[..., object]) -> None:
                          f"{', '.join(sorted(MOTION_HELPERS))}; not {name!r}")
     if is_per_frame(function):
         leading, lead = 2, "the element and the time (seconds, or ``progress`` for 0..1) as its first two positional parameters"
-        shape = f"def {name}(element: svg.Element, seconds: float, *, option: float = 1.0) -> None"
+        shape = f"def {name}(element: svg.types.Drawable, seconds: float, *, option: float = 1.0) -> None"
     else:
         leading, lead = 1, "the Motion as its first positional parameter"
         shape = f"def {name}(motion: svg.types.Motion, *, option: float = 1.0) -> svg.types.Motion"
@@ -129,7 +129,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     A per-frame animation:
 
     >>> @svg.registry.animation(per_frame=True)
-    ... def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
+    ... def sway(element: svg.types.Drawable, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     ...     element.matrix = element.home.matrix
     ...     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
     >>> class Flag(svg.video.Scene):

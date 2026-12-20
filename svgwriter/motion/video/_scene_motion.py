@@ -73,7 +73,7 @@ class SceneMotion:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> def slide(element: svg.Element, seconds: float, *, speed: float = 10) -> None:
+        >>> def slide(element: svg.types.Drawable, seconds: float, *, speed: float = 10) -> None:
         ...     element.matrix = element.home.matrix
         ...     element.translate(speed * seconds)
         >>> class Train(svg.video.Scene):
@@ -88,7 +88,7 @@ class SceneMotion:
 
         With ``progress``, the animation is written once for any duration:
 
-        >>> def grow(element: svg.Element, progress: float, *, width: float = 40) -> None:
+        >>> def grow(element: svg.types.Drawable, progress: float, *, width: float = 40) -> None:
         ...     element.width = 10 + width * progress
         >>> class Bar(svg.video.Scene):
         ...     width, height, duration = 60, 20, 2.0

@@ -18,7 +18,7 @@ from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
     "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
-    "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
+    "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
@@ -284,8 +284,11 @@ def test_point_attributes_are_typed_properties():
 
 
 SWEEP_SETUP = """
+import typing
 import numpy as np
 import svgwriter as svg
+
+moving = typing.cast(svg.types.Drawable, svg.circle(0, 0, 5))
 """
 SWEEP = [
     ('reveal_type(svg.Color("red"))', '"Color"'),
@@ -295,6 +298,11 @@ SWEEP = [
     ('reveal_type(svg.Color(["red"] * 3, space="oklch"))', '"Color"'),
     ("svg.Color(1, 0)", None),
     ('svg.Color("red", "srgb")', None),
+    ("reveal_type(svg.circle(0, 0, 5).home)", '"Circle"'),
+    ("reveal_type(moving.matrix)", '"Matrix"'),
+    ("reveal_type(moving.home.matrix)", '"Matrix"'),
+    ("reveal_type(moving.translate(1, 2))", '"Transformable"'),
+    ("reveal_type(moving.place(1, 2))", '"Transformable"'),
 ]
 """Each line of the editor sweep and what its ``reveal_type`` shows; None means the line must be a type error."""
 

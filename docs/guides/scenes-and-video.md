@@ -123,7 +123,7 @@ keyword-only with a default (checked when the function is decorated):
 import math
 
 @svg.registry.animation(per_frame=True)
-def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
+def sway(element: svg.types.Drawable, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     """Rock about the anchor by up to *angle* degrees."""
     element.matrix = element.home.matrix
     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
@@ -164,7 +164,7 @@ call's `duration=` (default: the scene's) from `begin=`, eased by `ease=`; it is
 
 ```python
 @svg.registry.animation(per_frame=True)
-def slide(element: svg.Element, progress: float, *, distance: float = 50) -> None:
+def slide(element: svg.types.Drawable, progress: float, *, distance: float = 50) -> None:
     element.matrix = element.home.matrix
     element.translate(distance * progress, 0)
 

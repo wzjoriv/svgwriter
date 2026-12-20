@@ -38,6 +38,7 @@ from .model.color import ColorSpaceDefinition
 from .model.color.color import Color as _Color
 from .model.color.paint import Paint as _Paint
 from .model.elements import StyleKeywords
+from .model.elements import Transformable as _Transformable
 from .model.elements.core import Element as _Element
 from .model.elements.filters import BlendMode as _BlendMode
 from .model.elements.filters import CompositeOperator as _CompositeOperator
@@ -88,6 +89,7 @@ __all__ = [
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
+    "Drawable",
     "EaseLike",
     "EaseName",
     "EffectFunction",
@@ -277,6 +279,11 @@ NumbersLike: TypeAlias = "float | npt.ArrayLike"
 """One number, or numbers to broadcast (numpy rules): shape functions then draw one subpath per item."""
 
 Child: TypeAlias = _Element | str
+"""A child of an element: another element or a text node."""
+Drawable: TypeAlias = _Transformable
+"""An element that moves and places: ``matrix``, ``translate``/``rotate``/``scale``, ``place``, ``align`` and the
+named points. Every drawn element is one (shapes, text, groups, images); annotate per-frame animations with it:
+``def drift(element: svg.types.Drawable, seconds: float) -> None``."""
 """A child of an element: another element or a text node."""
 SortKey: TypeAlias = Callable[[_Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
