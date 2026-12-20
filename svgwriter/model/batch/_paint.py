@@ -15,6 +15,8 @@ from ._constants import CHANNEL_MAX, COLORMAPS, RGB, RGBA
 
 if TYPE_CHECKING:
     import numpy as np
+
+    from ...types import ColorLike
 else:
     np = lazy_numpy(globals())
 
@@ -45,16 +47,24 @@ def _stops(name: str) -> np.ndarray:
     return np.array([as_color(stop).rgba[:RGB] for stop in COLORMAPS[name]])
 
 
-def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
-    """Colors for *values* from a perceptual colormap, as an ``(..., 3)`` RGB array in ``0..1``.
+def _ramp(colors: tuple[ColorLike, ...]) -> np.ndarray:
+    if len(colors) < 2:
+        raise ValueError(f"a color ramp has at least two colors, got {len(colors)}")
+    return np.array([as_color(stop).rgba[:RGB] for stop in colors])
+
+
+def colormap(name: str | Sequence[ColorLike], values: Any, *, vmin: float | None = None,
+             vmax: float | None = None) -> np.ndarray:
+    """Colors for *values* from a perceptual colormap or a ramp of your own, as an ``(..., 3)`` RGB array in ``0..1``.
 
     Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
 
     Parameters
     ----------
-    name : str
+    name : str or sequence of color
         A colormap: ``"viridis"``, ``"plasma"``, ``"inferno"``, ``"magma"``, ``"cividis"``,
-        ``"turbo"`` or ``"grays"``.
+        ``"turbo"`` or ``"grays"``; or two or more colors, evenly spaced from *vmin* to *vmax*
+        (a brand ramp, a temperature scale).
     values : array_like
         The data to color, any shape.
     vmin, vmax : float, optional
@@ -69,7 +79,7 @@ def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float |
     Raises
     ------
     ValueError
-        If *name* is not a built-in colormap.
+        If *name* is not a built-in colormap, or a ramp has fewer than two colors.
 
     See Also
     --------
@@ -84,8 +94,10 @@ def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float |
     >>> dots = svg.batch.circles([0, 10, 20], 0, 2, fill=svg.batch.colormap("grays", [0, 5, 10]))
     >>> dots.column("fill").tolist()
     ['#000000', '#808080', '#ffffff']
+    >>> svg.batch.colormap(["navy", "gold"], [0, 1]).round(3).tolist()
+    [[0.0, 0.0, 0.502], [1.0, 0.843, 0.0]]
     """
-    stops = _stops(name)
+    stops = _stops(name) if isinstance(name, str) else _ramp(tuple(name))
     data = np.asarray(values, dtype=float)
     low = float(np.min(data)) if vmin is None else float(vmin)
     high = float(np.max(data)) if vmax is None else float(vmax)
