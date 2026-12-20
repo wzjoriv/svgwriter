@@ -86,6 +86,7 @@ pulse = Pulse()
 still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
 pulse.snapshot(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
+frames[12].save("frame.png")    # one frame as an image; frames[12].export("webp") for bytes
 # pulse.to_video()               # the video as svg.video.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
 ```

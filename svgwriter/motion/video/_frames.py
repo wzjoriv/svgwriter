@@ -7,13 +7,15 @@ from __future__ import annotations
 import math
 import struct
 from dataclasses import dataclass
+from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
+from ..._internal._constants import DEFAULT_QUALITY
 from ..._internal._magic import PNG_SIGNATURE
 from ._constants import PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
 if TYPE_CHECKING:
-    from ...types import FrameData
+    from ...types import FrameData, PathLike
 
 __all__ = ["Frame", "RGBAArray", "frame_times", "to_frame"]
 
@@ -80,16 +82,90 @@ class Frame:
     data: bytes
     png: bool
 
-    def _repr_png_(self) -> bytes:
-        """Jupyter display: the frame's pixels as PNG."""
-        if self.png:
+    def export(self, format: str = "png", *, quality: int = DEFAULT_QUALITY) -> bytes:
+        """The frame encoded as an image file.
+
+        Parameters
+        ----------
+        format : {"png", "jpeg", "jpg", "webp"}, optional
+            Image format, case-insensitive. Defaults to "png".
+        quality : int, optional
+            Compression quality for lossy formats, 0 to 100. Defaults to 90.
+
+        Returns
+        -------
+        bytes
+            The encoded file; a PNG frame is returned as it is.
+
+        Raises
+        ------
+        ValueError
+            If *format* is unknown.
+
+        See Also
+        --------
+        save : Write the image to a file.
+
+        Examples
+        --------
+        >>> from svgwriter.motion.video import Frame
+        >>> Frame(0, 0.0, 2, 1, bytes(8), png=False).export()[:4] == bytes.fromhex("89504e47")
+        True
+        """
+        if self.png and format.lower() == "png":
             return self.data
         import numpy as np
 
         from ...ops import encode
 
-        pixels = np.frombuffer(self.data, dtype=RGBA_DTYPE).reshape(self.height, self.width, RGBA_CHANNELS)
-        return encode(pixels)
+        if self.png:
+            import skia
+
+            image = skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(self.data))
+            pixels = image.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
+        else:
+            pixels = np.frombuffer(self.data, dtype=RGBA_DTYPE).reshape(self.height, self.width, RGBA_CHANNELS)
+        return encode(pixels, format, quality=quality)
+
+    def save(self, target: PathLike, *, format: str | None = None, quality: int = DEFAULT_QUALITY) -> FilePath:
+        """Write the frame as an image file; the format follows *format* or the file extension.
+
+        Parameters
+        ----------
+        target : str or os.PathLike
+            Destination path, such as ``"frame.png"``.
+        format : {"png", "jpeg", "jpg", "webp"}, optional
+            Image format. Defaults to None, which follows the extension of *target*.
+        quality : int, optional
+            Compression quality for lossy formats, 0 to 100. Defaults to 90.
+
+        Returns
+        -------
+        pathlib.Path
+            The file written.
+
+        Raises
+        ------
+        ValueError
+            If the format is unknown.
+
+        See Also
+        --------
+        export : The encoded bytes instead of a file.
+
+        Examples
+        --------
+        >>> from svgwriter.motion.video import Frame
+        >>> Frame(0, 0.0, 2, 1, bytes(8), png=False).save("frame.png")  # doctest: +SKIP
+        PosixPath('frame.png')
+        """
+        path = FilePath(target)
+        path.write_bytes(self.export(format or path.suffix.lstrip(".") or "png", quality=quality))
+        return path
+
+    def _repr_png_(self) -> bytes:
+        """Jupyter display: the frame's pixels as PNG."""
+        return self.export()
 
 
 def _png_size(data: bytes) -> tuple[int, int]:
