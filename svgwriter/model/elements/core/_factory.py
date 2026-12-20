@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from typing_extensions import Unpack
 
     from ....motion.video import Video
-    from .._behavior._presentation import StyleKeywords
+    from .._behavior import StyleKeywords
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
     from ..shapes import Circle, Connector, ConnectorKind, Ellipse, Line, Path, Polygon, Polyline, Rect

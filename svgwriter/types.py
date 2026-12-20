@@ -37,7 +37,7 @@ from .model.attributes.viewbox import ViewBox as _ViewBox
 from .model.color import ColorSpaceDefinition
 from .model.color.color import Color as _Color
 from .model.color.paint import Paint as _Paint
-from .model.elements._behavior._presentation import StyleKeywords
+from .model.elements import StyleKeywords
 from .model.elements.core import Element as _Element
 from .model.elements.filters import BlendMode as _BlendMode
 from .model.elements.filters import CompositeOperator as _CompositeOperator
