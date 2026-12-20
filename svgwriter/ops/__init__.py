@@ -45,6 +45,7 @@ if TYPE_CHECKING:
         tangent_at_length,
     )
     from .parallel import rasterize_many
+    from .smooth import smooth
     from .typeface import Face, FaceMetrics
     from .wireframe import wireframe
 
@@ -78,6 +79,7 @@ __all__ = [
     "sample",
     "sample_frames",
     "simplify",
+    "smooth",
     "stamp",
     "stroked",
     "tangent_at",
@@ -133,6 +135,7 @@ _LAZY = {
     "tangent_at": "measure",
     "tangent_at_length": "measure",
     "rasterize_many": "parallel",
+    "smooth": "smooth",
     "Face": "typeface",
     "FaceMetrics": "typeface",
     "wireframe": "wireframe",

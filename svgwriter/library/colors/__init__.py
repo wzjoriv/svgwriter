@@ -8,6 +8,10 @@ Two catalogs browse the color registries: ``svg.colors.spaces``, the color space
 ``svg.colors.profiles``, the ICC profiles every ``profile=`` and ``icc=`` takes by name. Add to them through
 ``svg.registry.color_space`` and ``svg.registry.profile``.
 
+A :class:`Ramp` places colors along a line of values (``svg.colors.Ramp(["navy", "gold"], stops=[-10, 30])``);
+``ramp.at(values)`` reads it, ``ramp.gradient()`` draws it, and ``svg.colors.ramps`` browses the registered ones,
+the built-in colormaps (``svg.colors.ramps.viridis``) among them. Add to them through ``svg.registry.ramp``.
+
 Examples
 --------
 >>> import svgwriter as svg
@@ -28,14 +32,18 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._errors import UnknownNameError
 from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
+from ...model.color.ramp import RAMP_REGISTRY, Ramp
 
-__all__ = ["as_color", "convert_array", "get", "list", "profiles", "spaces", "swatches"]
+__all__ = ["Ramp", "as_color", "convert_array", "get", "list", "profiles", "ramps", "spaces", "swatches"]
 
 spaces: Catalog[Any] = Catalog(SPACES)
 """Every color space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
 ``svg.registry.color_space``."""
 profiles: Catalog[Any] = Catalog(PROFILES)
 """Every ICC profile by name, each answered as a loaded ``lcms2.Profile``; add one with ``svg.registry.profile``."""
+ramps: Catalog[Ramp] = Catalog(RAMP_REGISTRY)
+"""Every ramp by name, the built-in colormaps among them (``svg.colors.ramps.viridis``); add one with
+``svg.registry.ramp``."""
 
 if TYPE_CHECKING:
     aliceblue: Color

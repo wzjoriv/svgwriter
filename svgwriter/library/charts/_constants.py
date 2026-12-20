@@ -18,6 +18,8 @@ __all__ = [
     "GROUP_GAP",
     "HELD",
     "LABEL_GAP",
+    "COLORBAR_SIZE",
+    "COLORBAR_THICKNESS",
     "LEGEND_GAP",
     "LEGEND_LINE",
     "LEGEND_SWATCH",
@@ -82,6 +84,10 @@ SCATTER_OPACITY: Final = 0.75
 DONUT_HOLE: Final = 0.6
 PIE_LABEL_GAP: Final = 10.0
 LEGEND_SWATCH: Final = 10.0
+COLORBAR_SIZE: Final = 200.0
+"""Length of a color bar along its ramp."""
+COLORBAR_THICKNESS: Final = 10.0
+"""Thickness of a color bar across its ramp."""
 LEGEND_GAP: Final = 16.0
 """Space between legend entries side by side."""
 TITLE_GAP: Final = 4.0

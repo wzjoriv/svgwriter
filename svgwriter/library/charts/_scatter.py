@@ -24,7 +24,7 @@ from ._constants import (
 )
 from ._data import plain, times_of, values_of
 from ._frame import Axes, Frame, locate
-from ._parts import label_step
+from ._parts import ColorBar, label_step
 from ._plot import Chart, nan_range, value_text
 from ._scale import seconds
 from ._style import font_size, role, series_role, text
@@ -47,8 +47,9 @@ class Scatter(Chart):
         theme's first series color).
     width, height : float, optional
         Size of the whole chart. Defaults to 360 by 220.
-    colormap : str, optional
-        Color map for `color` values (``svg.batch.colormaps()`` lists them). Defaults to "viridis".
+    colormap : Ramp or str or sequence of color, optional
+        The ramp for `color` values: a :class:`~svgwriter.colors.Ramp`, a registered one by name
+        (``svg.colors.ramps.list()`` lists them) or two or more colors. Defaults to "viridis".
     x_scale, y_scale : {"linear", "log"}, optional
         Axis scales. Defaults to ``"linear"``.
     x_label, y_label : str, optional
@@ -78,7 +79,7 @@ class Scatter(Chart):
     color: Any = None
     width: float = CHART_WIDTH
     height: float = CHART_HEIGHT
-    colormap: str = "viridis"
+    colormap: Any = "viridis"
     x_scale: Literal["linear", "log"] = "linear"
     y_scale: Literal["linear", "log"] = "linear"
     x_label: str | None = None
@@ -106,6 +107,37 @@ class Scatter(Chart):
         ['trials']
         """
         return [self.name or ""]
+
+    def colorbar(self, **options: Any) -> ColorBar:
+        """The key of the dot colors: a :class:`ColorBar` of `colormap` over the range of the `color` values.
+
+        Parameters
+        ----------
+        **options
+            Forwarded to :class:`ColorBar` (``direction=``, ``size=``, ``label=``, ``format=``).
+
+        Returns
+        -------
+        ColorBar
+            The bar, a separate component to place with a layout.
+
+        Raises
+        ------
+        ValueError
+            If the dots are not colored by values.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> chart = svg.charts.Scatter([1, 2, 3], [3, 1, 2], color=[10, 20, 40], colormap="plasma")
+        >>> chart.colorbar().domain
+        (10.0, 40.0)
+        """
+        if self.color is None or isinstance(self.color, str) or np.isscalar(self.color):
+            raise ValueError("Scatter has no color values for a color bar; pass one value per point as color=")
+        _, _, shown = self._points()
+        amounts = values_of(self.color, "Scatter", "color")[shown]
+        return ColorBar(self.colormap, domain=(float(np.min(amounts)), float(np.max(amounts))), **options)
 
     def _points(self) -> tuple[Any, np.ndarray, np.ndarray]:
         """The x values (category labels or numbers), the y values, and which points are drawn."""

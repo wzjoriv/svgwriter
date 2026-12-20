@@ -229,6 +229,32 @@ row = svg.Document(340, 90)                                   # the four side by
 row += svg.Grid(*shapes, *labels, columns=4, gap=(24, 6), padding=10, justify="center")
 ```
 
+## Smooth curves through points
+
+`smooth()` draws a smooth curve through an outline's vertices, so a polyline of samples becomes a flowing line
+and a polygon a rounded blob: each vertex is left heading from the vertex before it towards the one after it
+(a cardinal spline, drawn as cubic Béziers). `tension=` runs from 0, the widest swing, to 1, straight lines;
+`keep=` names corners to keep sharp, as vertex numbers or a predicate on `Corner` like `round_corners`'
+`where=`. Open subpaths stay open and closed ones close smoothly. It is a path effect too
+(`el.path_effect("smooth")`), and `svg.ops.smooth(item)` gives the path data:
+
+```python
+import math
+
+shore = [(x * 20, 60 + 14 * math.sin(x * 1.3)) for x in range(13)]
+line = svg.polyline(shore, fill="none", stroke="#94a3b8")
+curve = line.smooth().update(stroke="#0f766e", stroke_width=2)
+tight = line.smooth(tension=0.6).update(stroke="#ea580c")
+land = svg.polygon([(0, 0), (240, 0), *reversed(shore)]).smooth(keep=[0, 1, 2, len(shore) + 1])
+blob = svg.polygon([(300, 20), (370, 40), (350, 100), (290, 90)]).smooth().update(fill="#fde68a")
+
+doc = svg.Document(400, 120)
+doc += [land.update(fill="#dcfce7"), line, curve, tight, blob]
+```
+
+The land keeps its four outer corners square (vertices 0, 1 and 2, and the last) while the shore between
+them curves. `svg.charts.Line(data, curve="smooth")` draws chart lines the same way.
+
 ## Path effects
 
 These turn an outline into new geometry, so every format (PDF, PowerPoint, DXF, plotters) draws the result
@@ -241,6 +267,7 @@ as it looks here:
   upright, `"morph"` bent along it), for dotted lines, arrows along a curve or ticks.
 - `taper(*widths, samples=)` draws a brush stroke whose width changes along the line (widths spread evenly,
   or one function of the position 0..1), filled with the element's stroke paint.
+- `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
 
 ```python
 doc = svg.Document(width=420, height=150)

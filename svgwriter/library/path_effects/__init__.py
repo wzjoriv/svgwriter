@@ -1,5 +1,5 @@
 """
-Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"stamp"`` and ``"taper"``; add your own with
+Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"smooth"``, ``"stamp"`` and ``"taper"``; add your own with
 ``@svg.registry.path_effect``.
 
 Each turns an outline into new path data, so every format draws the result as it looks here. The built-ins are
@@ -26,9 +26,9 @@ if TYPE_CHECKING:
 
 from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
 from ..._internal._presets import browsing
-from ...ops import dash, roughen, stamp, taper
+from ...ops import dash, roughen, smooth, stamp, taper
 
-__all__ = ["dash", "get", "list", "roughen", "stamp", "swatches", "taper"]
+__all__ = ["dash", "get", "list", "roughen", "smooth", "stamp", "swatches", "taper"]
 
 
 get: Callable[[str], Callable[..., PathData]]

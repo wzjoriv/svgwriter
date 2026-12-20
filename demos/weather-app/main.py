@@ -4,7 +4,7 @@
 hours as a chart, and the region in 3D. The screens are layouts (`VStack`, `HStack`, `Grid`, `Overlay`) inside
 a phone frame drawn from rounded rectangles; the icons are circles merged with `svg.ops.union`. The chart is a
 `svg.charts.Plot` with the rain on a second axis, and the 3D map is one `scene3d.surface` height field whose
-cells take a temperature color from `svg.batch.colormap`, with the towns pinned on it by `View3D.project`. Rain
+cells take a temperature color from a `svg.colors.Ramp`, keyed by a `svg.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
 falls under the big icon and the radar's rain cells drift, on a seamless loop.
 """
 
@@ -27,7 +27,7 @@ GAP = 44
 """Room between the phones and between the panels."""
 LOOP = 2.0
 """Seconds before the scene repeats at normal speed."""
-RAMP = ["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"]
+RAMP = svg.colors.Ramp(["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"])
 """The temperature colors, cold to warm, of the range bars and the 3D map."""
 
 
@@ -49,13 +49,6 @@ def panel(title: str, note: str, body: svg.Element, *, width: float) -> svg.VSta
     return svg.VStack(svg.text(title, font_size=22, font_weight="bold").as_role("heading"),
                       svg.text(note, font_size=14).as_role("caption"), body, gap=8, width=width, padding=24,
                       corner_radius=28, fill="panel")
-
-
-def ramp_legend(low: float, high: float, *, width: float) -> svg.HStack:
-    """The temperature colors as a bar between its two ends."""
-    bar = svg.rect(0, 0, width, 10, rx=5, fill=svg.gradients.blend(*RAMP))
-    return svg.HStack(svg.text(f"{low:.0f}°", font_size=13).as_role("caption"), bar,
-                      svg.text(f"{high:.0f}°", font_size=13).as_role("caption"), gap=10, align="center")
 
 
 class WeatherApp(svg.video.Scene):
@@ -84,12 +77,13 @@ class WeatherApp(svg.video.Scene):
         half = (inner - GAP) / 2
         chart = hourly_chart(hours, width=half - 48, height=300)
         coast = max(float(row["temperature"]) for row in towns)
-        view, marks = terrain(towns, ramp=RAMP, sea=palette["sea"], coast_temperature=coast, width=half - 48,
+        heat = RAMP.rescale(coast - 22, coast + 4)
+        view, marks = terrain(towns, ramp=heat, sea=palette["sea"], coast_temperature=coast, width=half - 48,
                               height=330)
         charts = panel("Next 24 hours", "Temperature and rain each hour", svg.VStack(chart, chart.legend(direction="horizontal"), gap=10,
                        align="center", width=half - 48), width=half)
         relief = panel("Across the region", "Ground temperature now, colder up on the hills",
-                       svg.VStack(svg.Group(view, *marks), ramp_legend(coast - 22, coast + 4, width=180), gap=6,
+                       svg.VStack(svg.Group(view, *marks), svg.charts.ColorBar(heat, size=220, format="{:.0f}°"), gap=6,
                                   align="center", width=half - 48), width=half)
         brand = svg.text(APP, font_size=34, font_weight="bold").as_role("title")
         brand.link(SITE, target="_top")

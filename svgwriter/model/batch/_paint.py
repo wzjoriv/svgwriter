@@ -1,74 +1,42 @@
 """
-Color columns: color lists and RGB(A) arrays as hex text per item, and the built-in colormaps.
+Color columns: color lists and RGB(A) arrays as hex text per item, and colors for data from a ramp.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
-from functools import cache
 from numbers import Real
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
 from ..color.color import Color, as_color
-from ._constants import CHANNEL_MAX, COLORMAPS, RGB, RGBA
+from ..color.ramp import RampLike, as_ramp
+from ._constants import CHANNEL_MAX, RGB, RGBA
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ...types import ColorLike
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["colormap", "colormaps", "hex_column", "is_color_column", "rgba_of"]
+__all__ = ["colormap", "hex_column", "is_color_column", "rgba_of"]
 
 
-def colormaps() -> list[str]:
-    """Names of the built-in colormaps.
-
-    Returns
-    -------
-    list of str
-        The names :func:`colormap` accepts, sorted.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> "viridis" in svg.batch.colormaps()
-    True
-    """
-    return sorted(COLORMAPS)
-
-
-@cache
-def _stops(name: str) -> np.ndarray:
-    if name not in COLORMAPS:
-        raise ValueError(f"unknown colormap {name!r}; choose one of {', '.join(colormaps())}")
-    return np.array([as_color(stop).rgba[:RGB] for stop in COLORMAPS[name]])
-
-
-def _ramp(colors: tuple[ColorLike, ...]) -> np.ndarray:
-    if len(colors) < 2:
-        raise ValueError(f"a color ramp has at least two colors, got {len(colors)}")
-    return np.array([as_color(stop).rgba[:RGB] for stop in colors])
-
-
-def colormap(name: str | Sequence[ColorLike], values: Any, *, vmin: float | None = None,
-             vmax: float | None = None) -> np.ndarray:
-    """Colors for *values* from a perceptual colormap or a ramp of your own, as an ``(..., 3)`` RGB array in ``0..1``.
+def colormap(ramp: RampLike, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
+    """Colors for *values* from a ramp, as an ``(..., 3)`` RGB array in ``0..1``.
 
     Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
 
     Parameters
     ----------
-    name : str or sequence of color
-        A colormap: ``"viridis"``, ``"plasma"``, ``"inferno"``, ``"magma"``, ``"cividis"``,
-        ``"turbo"`` or ``"grays"``; or two or more colors, evenly spaced from *vmin* to *vmax*
-        (a brand ramp, a temperature scale).
+    ramp : Ramp or str or sequence of color
+        A :class:`~svgwriter.colors.Ramp`, a registered one by name (``"viridis"``, ``"plasma"``, ``"inferno"``,
+        ``"magma"``, ``"cividis"``, ``"turbo"``, ``"grays"`` or your own; ``svg.colors.ramps.list()`` lists
+        them), or two or more colors blended in OKLCH (a brand ramp, a temperature scale).
     values : array_like
         The data to color, any shape.
     vmin, vmax : float, optional
-        Values mapped to the ends of the map; values outside are clipped. Default to the smallest
+        Values mapped to the ends of the ramp; values outside are clipped. Default to the smallest
         and largest of *values*.
 
     Returns
@@ -79,12 +47,12 @@ def colormap(name: str | Sequence[ColorLike], values: Any, *, vmin: float | None
     Raises
     ------
     ValueError
-        If *name* is not a built-in colormap, or a ramp has fewer than two colors.
+        If *ramp* names no registered ramp, or has fewer than two colors.
 
     See Also
     --------
-    colormaps : The available names.
-    svgwriter.colors : Named colors, to pass as a list or mix into ramps.
+    svgwriter.colors.Ramp : Colors at values of your own units; ``ramp.at(values)`` reads it unscaled.
+    svgwriter.colors.ramps : The registered ramps.
 
     Examples
     --------
@@ -97,14 +65,13 @@ def colormap(name: str | Sequence[ColorLike], values: Any, *, vmin: float | None
     >>> svg.batch.colormap(["navy", "gold"], [0, 1]).round(3).tolist()
     [[0.0, 0.0, 0.502], [1.0, 0.843, 0.0]]
     """
-    stops = _stops(name) if isinstance(name, str) else _ramp(tuple(name))
     data = np.asarray(values, dtype=float)
     low = float(np.min(data)) if vmin is None else float(vmin)
     high = float(np.max(data)) if vmax is None else float(vmax)
-    span = high - low
-    unit = np.clip((data - low) / span, 0.0, 1.0) if span else np.zeros_like(data)
-    positions = np.linspace(0.0, 1.0, len(stops))
-    return np.stack([np.interp(unit, positions, stops[:, channel]) for channel in range(RGB)], axis=-1)
+    source = as_ramp(ramp)
+    if high <= low:
+        return np.broadcast_to(source.at(source.domain[0]).rgb, (*data.shape, RGB)).copy()
+    return np.asarray(source.rescale(low, high).at(data.reshape(-1)).rgb).reshape(*data.shape, RGB)
 
 
 def _is_numeric_color(value: Any) -> bool:

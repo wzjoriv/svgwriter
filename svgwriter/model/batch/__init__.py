@@ -24,14 +24,13 @@ from __future__ import annotations
 from ._batch import Batch
 from ._factories import circles, ellipses, instances, lines, points, polygons, polylines, rects, texts
 from ._motion import BatchMotion
-from ._paint import colormap, colormaps
+from ._paint import colormap
 
 __all__ = [
     "Batch",
     "BatchMotion",
     "circles",
     "colormap",
-    "colormaps",
     "ellipses",
     "instances",
     "lines",
@@ -46,3 +45,12 @@ __all__ = [
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+
+_MOVED = {"colormaps": "svg.colors.ramps.list()"}
+"""Former names and what replaced them, for the error naming the new one."""
+
+
+def __getattr__(name: str) -> object:
+    if name in _MOVED:
+        raise AttributeError(f"svg.batch.{name} is gone; use {_MOVED[name]}", name=name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}", name=name)
