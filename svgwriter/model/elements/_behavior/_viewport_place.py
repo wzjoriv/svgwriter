@@ -7,7 +7,7 @@ from __future__ import annotations
 import weakref
 from typing import TYPE_CHECKING, Any, overload
 
-from ...._internal._frames import convert, convert_edge, space_of, spaced
+from ...._internal._frames import convert, convert_edge, space_of
 from ...._internal._points import is_point
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
@@ -42,12 +42,6 @@ class ViewportPlacement(Points, _Host):
         if box is None:
             raise unsized_error(self, f", so it has no {name!r} point")
         return Point(*box.point(name))
-
-    def _read_point(self, name: str) -> Point:
-        point = spaced(self._named_point(name), self.parent)
-        if self.parent is not None:
-            point._origin = (weakref.ref(self), name, 0.0, 0.0)  # type: ignore[attr-defined]
-        return point
 
     def _shift(self, dx: float, dy: float) -> None:
         x, y = user_units(self.get("x"), self, "x"), user_units(self.get("y"), self, "y")

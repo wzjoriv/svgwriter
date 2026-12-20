@@ -9,6 +9,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
+from ..._internal._constants import ROLE_CLASS_PREFIX
 from ...errors import ThemeError
 from ..color.color import Color
 from ._constants import (
@@ -17,7 +18,6 @@ from ._constants import (
     LIGHT_HOSTS,
     PAGE_UNIT_RE,
     ROLE_ATTRIBUTES,
-    ROLE_CLASS_PREFIX,
     SHEET_THEME_NAME,
     STYLE_ID,
     UNIT_DIGITS,

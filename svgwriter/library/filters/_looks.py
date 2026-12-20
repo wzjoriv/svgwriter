@@ -31,12 +31,12 @@ from ...model.elements import (
 from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
-    LUMA,
     MOSAIC_DOT,
     MOSAIC_SIZE,
     NOISE_AMOUNT,
     NOISE_FREQUENCY,
     POSTERIZE_LEVELS,
+    REC709_LUMA,
     SHARPEN_AMOUNT,
     STEP_SAMPLES,
     THRESHOLD_LEVEL,
@@ -150,7 +150,7 @@ def threshold(level: float = THRESHOLD_LEVEL, **kwargs: Any) -> Filter:
     'matrix'
     """
     steep = 255.0
-    row = [weight * steep for weight in LUMA] + [0.0, 0.5 - steep * level]
+    row = [weight * steep for weight in REC709_LUMA] + [0.0, 0.5 - steep * level]
     return region(FeColorMatrix(ColorMatrixType.MATRIX, row * 3 + list(ALPHA_ROW)), margin="0%", extent="100%",
                   **kwargs)
 

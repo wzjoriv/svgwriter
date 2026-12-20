@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Protocol, TypeVar
 
+from .._internal._constants import ROLE_CLASS_PREFIX
 from ..model.elements.core import Element
 from ..model.elements.structure import Group, Svg
 
@@ -14,7 +15,6 @@ if TYPE_CHECKING:
 
 
 E = TypeVar("E", bound=Element)
-ROLE_PREFIX = "role-"
 
 
 class SupportsSVG(Protocol):
@@ -146,14 +146,14 @@ def _themed_root(document: Any) -> Svg:
     sheet.parent.remove(sheet)
     for element in root.iter():
         classes = str(element.attributes.get("class", "")).split()
-        if not any(name.startswith(ROLE_PREFIX) for name in classes):
+        if not any(name.startswith(ROLE_CLASS_PREFIX) for name in classes):
             continue
         style = element.style
         for name, value in css_declarations(element, rules).items():
             if name not in style:
                 style[name] = value
         element.style = style
-        kept = [name for name in classes if not name.startswith(ROLE_PREFIX)]
+        kept = [name for name in classes if not name.startswith(ROLE_CLASS_PREFIX)]
         if kept:
             element.attributes["class"] = " ".join(kept)
         else:

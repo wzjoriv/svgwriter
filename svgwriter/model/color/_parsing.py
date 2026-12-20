@@ -8,6 +8,7 @@ import colorsys
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._numbers import clamp01
 from ._constants import (
     CHANNEL_MAX,
     COLOR_SPACES,
@@ -65,7 +66,7 @@ def _hue(token: str, text: str) -> float:
 
 
 def _alpha(token: str | None, text: str) -> float:
-    return 1.0 if token is None else min(max(_number(token, 1.0, text), 0.0), 1.0)
+    return 1.0 if token is None else clamp01(_number(token, 1.0, text))
 
 
 def _split(body: str, text: str, size: int) -> tuple[list[str], str | None]:
@@ -92,7 +93,7 @@ def _cylinder(convert: Callable[[float, float, float], Triple]) -> Callable[[lis
 
 
 def _hsl(hue: float, saturation: float, lightness: float) -> Triple:
-    return colorsys.hls_to_rgb((hue % DEGREES) / DEGREES, min(max(lightness, 0.0), 1.0), min(max(saturation, 0.0), 1.0))
+    return colorsys.hls_to_rgb((hue % DEGREES) / DEGREES, clamp01(lightness), clamp01(saturation))
 
 
 def _lab_values(kind: str, t: list[str], text: str) -> Triple:
@@ -167,7 +168,7 @@ def color_function(kind: str, body: str, text: str) -> Color:
         source = (kind, _lab_values(kind, tokens, text)) if kind in CSS_FUNCTIONS else None
     if source is not None:
         return Color._single(source[1], _alpha(alpha, text), css_space(source[0]))
-    r, g, b = (min(max(c, 0.0), 1.0) for c in rgb)
+    r, g, b = (clamp01(c) for c in rgb)
     return Color(r, g, b, _alpha(alpha, text))
 
 

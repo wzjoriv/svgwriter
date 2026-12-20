@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._constants import CALLOUT_SHAPE
 from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path, Polygon
 from ...model.pathdata.data import BBox
@@ -15,7 +16,6 @@ from ..registry import shape
 from ._callouts import Outline, outline_data
 from ._constants import (
     CALLOUT_RADIUS,
-    CALLOUT_SHAPE,
     CROSS_THICKNESS_RATIO,
     HEART_CURVES,
     HEART_MIDLINE,

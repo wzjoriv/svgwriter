@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .._constants import NONE, PERCENT
+from .._numbers import clamp01
 from .._tree import resolve
 
 if TYPE_CHECKING:
@@ -61,7 +62,7 @@ def _stop_opacities(server: Element, rules: list) -> tuple[float, ...]:
 
     def opacity(stop: Element) -> float:
         try:
-            return min(max(float(Length.from_string(computed(stop, "stop-opacity", 1.0, rules)).to_user_units()), 0.0), 1.0)
+            return clamp01(float(Length.from_string(computed(stop, "stop-opacity", 1.0, rules)).to_user_units()))
         except (TypeError, ValueError):
             return 1.0
 

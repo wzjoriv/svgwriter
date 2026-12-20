@@ -151,6 +151,12 @@ def shapes_radial(shading: Shading) -> bool:
     return conformal and math.hypot(fx - cx, fy - cy) <= 1e-6 * (abs(radius) or 1.0)
 
 
+def srgb_hex(color: Color) -> str:
+    """The color's 8-bit sRGB channels as ``RRGGBB``, the form of an ``srgbClr`` value."""
+    red, green, blue, _ = color.uint8
+    return f"{red:02X}{green:02X}{blue:02X}"
+
+
 def _hex(color: Rgba) -> str:
     return "".join(f"{round(channel * 255):02X}" for channel in color[:3])
 

@@ -5,17 +5,14 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
+from tests.library.charts._helpers import texts
 
 MONTHS = ["Jan", "Feb", "Mar"]
 
 
-def _texts(element: svg.Element) -> list[str]:
-    return [text.text_content for text in element.find_all("text")]
-
-
 def test_a_rule_widens_the_axis_to_stay_visible() -> None:
     plot = svg.charts.Plot(svg.charts.Line([1, 2, 3]), svg.charts.Rule(y=10, label="cap"))
-    assert "10" in _texts(plot.parts.y_axis)
+    assert "10" in texts(plot.parts.y_axis)
     rule = plot.parts.series[1].find("line")
     assert rule.classes == ["role-chart-rule"]
     assert float(rule.y1) == pytest.approx(float(rule.y2))
@@ -34,7 +31,7 @@ def test_vertical_rule_and_band_on_categories() -> None:
 def test_a_note_points_at_its_value() -> None:
     plot = svg.charts.Plot(svg.charts.Line([3, 9, 4], labels=MONTHS), svg.charts.Note("peak", x="Feb", y=9))
     group = plot.parts.series[1]
-    assert _texts(group) == ["peak"]
+    assert texts(group) == ["peak"]
     assert group.find("path").classes == ["role-chart-arrow"]
     quiet = svg.charts.Plot(svg.charts.Line([3, 9, 4]), svg.charts.Note("peak", x=1, y=9, arrow=False))
     assert quiet.parts.series[1].find("path") is None

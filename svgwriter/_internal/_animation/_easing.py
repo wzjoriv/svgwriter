@@ -5,6 +5,7 @@ Cubic-bézier timing curves: evaluation, inversion and splitting, shared by SMIL
 from __future__ import annotations
 
 from .._constants import EASE_BISECTIONS, EASE_NEWTON_STEPS, EPSILON
+from .._numbers import clamp01
 
 __all__ = ["spline_at", "spline_param", "spline_progress", "split_spline"]
 
@@ -78,7 +79,7 @@ def split_spline(spline: Spline, start: float, stop: float) -> Spline:
         return (0.0, 0.0, 1.0, 1.0)
 
     def unit(value: float) -> float:
-        return min(max(round(value, 6), 0.0), 1.0)
+        return clamp01(round(value, 6))
 
     return (unit((qx[1] - qx[0]) / width), unit((qy[1] - qy[0]) / height),
             unit((qx[2] - qx[0]) / width), unit((qy[2] - qy[0]) / height))

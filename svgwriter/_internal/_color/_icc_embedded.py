@@ -7,6 +7,7 @@ from __future__ import annotations
 import struct
 import zlib
 
+from .._magic import PNG_SIGNATURE
 from ._icc_constants import (
     JPEG_APP0,
     JPEG_APP2,
@@ -23,7 +24,6 @@ from ._icc_constants import (
     PNG_ICC_DEFLATE,
     PNG_ICC_NAME,
     PNG_IMAGE_DATA,
-    PNG_SIGNATURE,
 )
 
 __all__ = ["embed_profile", "embedded_profile"]

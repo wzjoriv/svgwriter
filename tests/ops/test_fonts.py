@@ -1,40 +1,14 @@
-import io
 
 import pytest
 import skia
 
 import svgwriter as svg
 from svgwriter._internal._typography import _fonts, _shaping
-
-EM = 1000
-
-
-def _box_font(family: str) -> bytes:
-    """A one-glyph TrueType font: 'A' is a 600 x 700 box."""
-    builder = pytest.importorskip("fontTools.fontBuilder")
-    pens = pytest.importorskip("fontTools.pens.ttGlyphPen")
-    fb = builder.FontBuilder(EM, isTTF=True)
-    fb.setupGlyphOrder([".notdef", "A"])
-    fb.setupCharacterMap({ord("A"): "A"})
-    pen = pens.TTGlyphPen(None)
-    pen.moveTo((0, 0))
-    pen.lineTo((0, 700))
-    pen.lineTo((600, 700))
-    pen.lineTo((600, 0))
-    pen.closePath()
-    fb.setupGlyf({".notdef": pens.TTGlyphPen(None).glyph(), "A": pen.glyph()})
-    fb.setupHorizontalMetrics({".notdef": (500, 0), "A": (700, 0)})
-    fb.setupHorizontalHeader(ascent=800, descent=-200)
-    fb.setupNameTable({"familyName": family, "styleName": "Regular"})
-    fb.setupOS2()
-    fb.setupPost()
-    buffer = io.BytesIO()
-    fb.save(buffer)
-    return buffer.getvalue()
+from tests.conftest import box_font
 
 
 def test_registered_font_drives_layout_and_outlines():
-    [name] = svg.registry.font(_box_font("SvgwBoxTest"), replace=True)
+    [name] = svg.registry.font(box_font("SvgwBoxTest"), replace=True)
     assert name == "SvgwBoxTest"
     text = svg.text("A", x=0, y=100, font_family=name, font_size=100)
     box = text.to_path().exact_bbox
@@ -43,7 +17,7 @@ def test_registered_font_drives_layout_and_outlines():
 
 
 def test_family_override_and_bad_data():
-    assert svg.registry.font(_box_font("Ignored"), name="My Boxes", replace=True) == ["My Boxes"]
+    assert svg.registry.font(box_font("Ignored"), name="My Boxes", replace=True) == ["My Boxes"]
     with pytest.raises(ValueError, match="font"):
         svg.registry.font(b"not a font")
 
@@ -89,7 +63,7 @@ def test_sans_serif_resolves_to_an_installed_candidate():
 
 @pytest.mark.parametrize(("adjust", "second_x", "scale"), [("spacing", 130.0, 1.0), ("spacingAndGlyphs", 100.0, 200 / 140)])
 def test_text_length_stretches_to_the_given_advance(adjust, second_x, scale):
-    [name] = svg.registry.font(_box_font("SvgwFitTest"), replace=True)
+    [name] = svg.registry.font(box_font("SvgwFitTest"), replace=True)
     text = svg.text(svg.tspan("AA", text_length=200, length_adjust=adjust), "A", x=0, y=100, font_family=name,
                     font_size=100)
     first, second, third = text.glyph_boxes()

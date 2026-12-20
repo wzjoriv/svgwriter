@@ -9,8 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ...._internal._constants import XLINK_HREF
 from ....model.transform.matrix import Matrix
-from ._constants import IDENTITY_MATRIX, IMAGE_HREF, MASK_LUMA, TRANSFER_TOLERANCE
+from ._constants import IDENTITY_MATRIX, MASK_LUMA, TRANSFER_TOLERANCE
 from ._pdf_functions import pdf_function
 from ._pdf_objects import Stream, _resolve
 
@@ -130,7 +131,7 @@ def _repaint(element: Any, paint: Repaint) -> None:
         if node.tag == "image" and node.pixels is not None:
             rgba = node.to_array(mode="rgba")
             rgb, alpha = paint(rgba[..., :3], rgba[..., 3:])
-            node.attributes[IMAGE_HREF] = Pixels.from_array(np.concatenate([rgb, alpha], axis=2))
+            node.attributes[XLINK_HREF] = Pixels.from_array(np.concatenate([rgb, alpha], axis=2))
             continue
         for name, opacity in (("fill", "fill-opacity"), ("stroke", "stroke-opacity"), ("stop-color", "stop-opacity")):
             value = node.attributes.get(name)

@@ -7,13 +7,12 @@ from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
 from pptx.util import Inches, Pt  # noqa: E402
 
+from tests.formats.export._office.decks import deck_bytes  # noqa: E402
+
 
 def _deck(tmp_path, build):
-    deck = pptx.Presentation()
-    slide = deck.slides.add_slide(deck.slide_layouts[6])
-    build(slide)
     path = tmp_path / "deck.pptx"
-    deck.save(path)
+    path.write_bytes(deck_bytes(build))
     return path
 
 

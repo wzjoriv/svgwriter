@@ -11,7 +11,6 @@ from typing import Final
 __all__ = [
     "BLOCK_COMMENT_RE",
     "BMP_HEADER_SIZES",
-    "BMP_MAGIC",
     "BMP_SNIFF_SIZE",
     "D2_LINE_RE",
     "D2_SNIFF_LINES",
@@ -43,7 +42,6 @@ __all__ = [
     "PDF_MAGIC",
     "PDF_WINDOW",
     "PLANTUML_RE",
-    "PNG_MAGIC",
     "PNM_RE",
     "POSTSCRIPT_MAGIC",
     "PPTX_PART",
@@ -96,11 +94,9 @@ SNIFF_PREVIEW: Final = 24
 SNIFF_SIZE: Final = 8192
 """Bytes of the head the text sniffers look at."""
 
-PNG_MAGIC: Final = b"\x89PNG\r\n\x1a\n"
 JPEG_MAGIC: Final = b"\xff\xd8\xff"
 GIF_MAGICS: Final = (b"GIF87a", b"GIF89a")
 WEBP_MAGIC: Final = (b"RIFF", b"WEBP")
-BMP_MAGIC: Final = b"BM"
 BMP_HEADER_SIZES: Final = frozenset({12, 40, 52, 56, 64, 108, 124})
 TIFF_MAGICS: Final = (b"II*\x00", b"MM\x00*")
 ICO_MAGIC: Final = b"\x00\x00\x01\x00"

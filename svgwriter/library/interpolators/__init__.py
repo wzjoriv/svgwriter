@@ -11,12 +11,14 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._constants import FULL_TURN, HALF_TURN
+from ..._internal._numbers import clamp01
 from ..._internal._presets import INTERPOLATORS
 from ...model.color.color import Color, as_color
 from ...model.pathdata.data import PathData
 from ...model.transform.matrix import Matrix, Point
 from ...ops.interpolate import interpolate
-from ._constants import DISCRETE_SWITCH, FULL_TURN, GEOMETRY_SKIP, HALF_TURN
+from ._constants import DISCRETE_SWITCH, GEOMETRY_SKIP
 from ._morph import blend_outlines
 
 if TYPE_CHECKING:
@@ -305,7 +307,7 @@ def color(a: Any, b: Any, t: float) -> Color:
     '#0000ff'
     """
     first, second = as_color(a), as_color(b)
-    return Color(*(min(max(number(x, y, t), 0.0), 1.0) for x, y in zip(first.rgba, second.rgba, strict=True)))
+    return Color(*(clamp01(number(x, y, t)) for x, y in zip(first.rgba, second.rgba, strict=True)))
 
 
 def _attribute(name: str, a: object, b: object, t: float) -> Any:

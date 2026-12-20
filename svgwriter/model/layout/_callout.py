@@ -10,12 +10,12 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._component import component
+from ..._internal._constants import CALLOUT_SHAPE
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ._constants import (
     CALLOUT_PADDING,
     CALLOUT_RADIUS,
-    CALLOUT_SHAPE,
     CALLOUT_TAIL,
     CALLOUT_TAIL_OFFSET,
     CALLOUT_TARGET_GAP,

@@ -8,6 +8,11 @@ import re
 from typing import Final
 
 __all__ = [
+    "SHOUT_SPIKES",
+    "CALLOUT_SHAPE",
+    "NEON_BLUR",
+    "DEFAULT_QUALITY",
+    "SOURCE_GRAPHIC",
     "NEAREST_RENDERING",
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
@@ -17,6 +22,8 @@ __all__ = [
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
     "PART_LAYER",
+    "INLINE_STYLE",
+    "ROLE_CLASS_PREFIX",
     "ROLE_CLASS_RE",
     "EFFECT_FREE",
     "HOVER_SHEET_ID",
@@ -752,6 +759,8 @@ NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
+INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
+ROLE_CLASS_PREFIX: Final = "role-"
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 """A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
 
@@ -780,3 +789,8 @@ nested element markup depth and array size."""
 
 NEAREST_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
 """``image-rendering`` values that draw each image pixel as a hard square instead of blending neighbors."""
+SOURCE_GRAPHIC: Final = "SourceGraphic"
+DEFAULT_QUALITY: Final = 90
+NEON_BLUR: Final = 3.0
+CALLOUT_SHAPE: Final = "speech"
+SHOUT_SPIKES: Final = 16

@@ -16,17 +16,9 @@ from svgwriter.formats.export._office._constants import A_NS, THEME_RELATIONSHIP
 from svgwriter.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
 from svgwriter.formats.export._office._pptx_text import PptxText  # noqa: E402
 from svgwriter.formats.export._office._pptx_textbox import ascent_share  # noqa: E402
+from tests.formats.export._office.decks import deck_bytes  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
-
-
-def _deck(build):
-    deck = pptx.Presentation()
-    slide = deck.slides.add_slide(deck.slide_layouts[6])
-    build(slide)
-    buffer = io.BytesIO()
-    deck.save(buffer)
-    return buffer.getvalue()
 
 
 def _box(slide, text=LONG, *, width=3.0, height=2.0, auto=MSO_AUTO_SIZE.NONE, wrap=True, size=18):
@@ -64,7 +56,7 @@ def _body(data):
 
 
 def test_a_long_paragraph_wraps_inside_the_box():
-    _, (block,) = _blocks(_deck(lambda slide: _box(slide)))
+    _, (block,) = _blocks(deck_bytes(lambda slide: _box(slide)))
     assert len(block.lines) > 2
     assert " ".join(block.lines) == LONG
     assert block.bbox == svg.BBox(96, 96, 288, 192)
@@ -78,7 +70,7 @@ def test_the_vertical_anchor_places_the_text(anchor, share):
     def build(slide):
         _box(slide, "Short", height=3).text_frame.vertical_anchor = anchor
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     baseline = float(_spans(block)[0].get("y"))
     free = 288 - 9.6 - 24 * 1.2
     assert baseline == pytest.approx(4.8 + free * share + _ascent(block))
@@ -89,7 +81,7 @@ def test_insets_move_the_text():
         frame = _box(slide, "Inset").text_frame
         frame.margin_left, frame.margin_top = Inches(0.5), Inches(0.25)
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     assert block.settings.insets[:2] == (48.0, 24.0)
     first = _spans(block)[0]
     assert float(first.get("x")) == 48.0 and float(first.get("y")) == pytest.approx(24 + _ascent(block))
@@ -103,7 +95,7 @@ def test_line_spacing_spreads_the_lines():
             for paragraph in shape.text_frame.paragraphs:
                 paragraph.line_spacing = spacing
 
-    _, blocks = _blocks(_deck(build))
+    _, blocks = _blocks(deck_bytes(build))
     gaps = [float(_spans(b)[1].get("y")) - float(_spans(b)[0].get("y")) for b in blocks]
     assert gaps == pytest.approx([24 * 1.2, 24 * 2.4, 40 / 0.75], abs=1e-3)
 
@@ -114,7 +106,7 @@ def test_space_before_and_after_add_to_the_gap():
         paragraphs[0].space_after = Pt(12)
         paragraphs[1].space_before = Pt(6)
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     first, second = (float(span.get("y")) for span in _spans(block)[:2])
     assert second - first == pytest.approx(24 * 1.2 + 16 + 8)
 
@@ -131,7 +123,7 @@ def test_mixed_runs_keep_their_own_style():
             if color is not None:
                 run.font.color.rgb = color
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     big, small = _spans(block)
     assert (big.get("font-size"), big.get("font-weight"), big.get("font-family")) == (pytest.approx(28 / 0.75), "bold", "Arial")
     assert small.get("font-style") == "italic" and str(small.get("fill")) == "#c80000"
@@ -152,7 +144,7 @@ def test_bullets_numbers_and_levels():
                     else f'<a:buAutoNum xmlns:a="{A_NS}" type="arabicPeriod"/>')
             properties.append(parse_xml(mark))
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     assert block.lines == ["1. first", "2. second", "• nested", "3. third"]
     spans = _spans(block)
     assert float(spans[0].get("x")) == pytest.approx(9.6 + 6)
@@ -167,13 +159,13 @@ def test_norm_autofit_applies_the_saved_font_scale():
         fit.set("fontScale", "50000")
         fit.set("lnSpcReduction", "10000")
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     assert block.fitted == (0.5, 0.1)
     assert float(_spans(block)[0].get("font-size")) == pytest.approx(12)
 
 
 def test_norm_autofit_without_a_scale_shrinks_to_fit():
-    _, (block,) = _blocks(_deck(lambda slide: _box(slide, LONG * 3, height=1, auto=MSO_AUTO_SIZE.TEXT_TO_FIT_SHAPE)))
+    _, (block,) = _blocks(deck_bytes(lambda slide: _box(slide, LONG * 3, height=1, auto=MSO_AUTO_SIZE.TEXT_TO_FIT_SHAPE)))
     scale, _ = block.fitted
     assert scale < 1
     text = next(element for element in block.iter() if element.tag == "text").bbox
@@ -181,13 +173,13 @@ def test_norm_autofit_without_a_scale_shrinks_to_fit():
 
 
 def test_shape_autofit_grows_the_box_to_the_text():
-    _, (block,) = _blocks(_deck(lambda slide: _box(slide, height=0.3, auto=MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT)))
+    _, (block,) = _blocks(deck_bytes(lambda slide: _box(slide, height=0.3, auto=MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT)))
     assert block.settings.autofit == "shape"
     assert block.bbox.height == pytest.approx(len(block.lines) * 24 * 1.2 + 9.6)
 
 
 def test_wrap_none_keeps_each_paragraph_on_one_line():
-    _, (block,) = _blocks(_deck(lambda slide: _box(slide, wrap=False)))
+    _, (block,) = _blocks(deck_bytes(lambda slide: _box(slide, wrap=False)))
     assert block.lines == [LONG] and block.settings.wrap is False
 
 
@@ -212,7 +204,7 @@ def test_round_trip_keeps_one_native_text_box_with_the_same_settings():
         run.font.bold = True
         run.font.color.rgb = RGBColor(0, 0, 255)
 
-    data = _deck(build)
+    data = deck_bytes(build)
     doc, _ = _blocks(data)
     back = doc.export("pptx")
     (before,), (after,) = _body(data), _body(back)
@@ -240,7 +232,7 @@ def test_round_trip_keeps_one_native_text_box_with_the_same_settings():
 @pytest.mark.parametrize(("auto", "tag"), [(MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT, "spAutoFit"),
                                            (MSO_AUTO_SIZE.NONE, "noAutofit")])
 def test_round_trip_keeps_shape_autofit_and_wrap_none(auto, tag):
-    data = _deck(lambda slide: _box(slide, "kept", auto=auto, wrap=False))
+    data = deck_bytes(lambda slide: _box(slide, "kept", auto=auto, wrap=False))
     doc, _ = _blocks(data)
     written, fits = _settings(_body(doc.export("pptx"))[0])
     assert written["wrap"] == "none" and fits == [tag]
@@ -276,7 +268,7 @@ def test_never_kern_reads_back_as_font_kerning_none():
             run = _box(slide, text).text_frame.paragraphs[0].runs[0]
             run.font._rPr.set("kern", kern)
 
-    _, blocks = _blocks(_deck(build))
+    _, blocks = _blocks(deck_bytes(build))
     kerning = {block.text_content: [span.get("font-kerning") for span in _spans(block)] for block in blocks}
     assert kerning == {"AVATAR": ["none"], "WAVE": [None]}
 
@@ -311,8 +303,8 @@ def test_justified_lines_reach_the_right_edge(align):
         shape = _box(slide)
         shape.text_frame.paragraphs[0].alignment = align
 
-    _, (block,) = _blocks(_deck(build))
-    _, (plain,) = _blocks(_deck(lambda slide: _box(slide)))
+    _, (block,) = _blocks(deck_bytes(build))
+    _, (plain,) = _blocks(deck_bytes(lambda slide: _box(slide)))
     assert block.lines == plain.lines
     justified, left = _line_ends(block), _line_ends(plain)
     assert all(a > b for a, b in zip(justified[:-1], left[:-1], strict=True))
@@ -324,7 +316,7 @@ def test_a_one_word_distributed_line_spreads_its_letters():
         shape = _box(slide, "Unbelievably")
         shape.text_frame.paragraphs[0].alignment = PP_ALIGN.DISTRIBUTE
 
-    _, (block,) = _blocks(_deck(build))
+    _, (block,) = _blocks(deck_bytes(build))
     (span,) = _spans(block)
     assert float(span.get("letter-spacing")) > 0
 
@@ -335,7 +327,7 @@ def test_theme_font_references_read_as_the_theme_typefaces():
         properties = shape.text_frame.paragraphs[0].runs[0]._r.get_or_add_rPr()
         properties.append(parse_xml(f'<a:latin xmlns:a="{A_NS}" typeface="+mj-lt"/>'))
 
-    data = _deck(build)
+    data = deck_bytes(build)
     _, (block,) = _blocks(data)
     major = pptx.Presentation(io.BytesIO(data)).slide_masters[0].part
     from svgwriter.formats.export._office._pptx_read import read_theme_fonts
@@ -350,7 +342,7 @@ def _theme_fonts(data):
 
 
 def test_text_with_no_font_reads_in_the_theme_body_font():
-    data = _deck(lambda slide: _box(slide, "Body"))
+    data = deck_bytes(lambda slide: _box(slide, "Body"))
     _, (block,) = _blocks(data)
     assert block.paragraphs[0].runs[0].family == _theme_fonts(data)["+mn-lt"]
 

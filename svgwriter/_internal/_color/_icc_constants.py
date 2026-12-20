@@ -40,7 +40,6 @@ __all__ = [
     "PNG_CHUNK_OVERHEAD",
     "PNG_ICC_CHUNK",
     "PNG_IMAGE_DATA",
-    "PNG_SIGNATURE",
     "PROFILE_CACHE",
     "PROOF_LAB",
     "SRGB_PROFILE",
@@ -95,7 +94,6 @@ PROFILE_CACHE: Final = 64
 TRANSFORM_CACHE: Final = 64
 """How many LittleCMS transforms (one per pair of ends, intent and black handling) are kept built."""
 
-PNG_SIGNATURE: Final = b"\x89PNG\r\n\x1a\n"
 PNG_ICC_CHUNK: Final = b"iCCP"
 PNG_IMAGE_DATA: Final = b"IDAT"
 PNG_CHUNK_OVERHEAD: Final = 12

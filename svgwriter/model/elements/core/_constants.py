@@ -12,7 +12,6 @@ __all__ = [
     "COLOR_ATTRIBUTES",
     "COLOR_OPACITY",
     "HREF_ATTRIBUTES",
-    "INLINE_STYLE",
     "GEOMETRY_PROPERTIES",
     "CONTAINER_SHORTCUTS",
     "INSTANCE_FIELDS",
@@ -60,7 +59,6 @@ PREVIEW_PADDING: Final = 2.0
 PREVIEW_SCALE: Final = 1.0
 PREVIEW_MIN_PIXELS: Final = 200.0
 REPR_WIDTH: Final = 120
-INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 
 FILTER_INPUTS: Final = ("in", "in2")
 """Filter primitive attributes that name another primitive's result."""

@@ -36,7 +36,6 @@ __all__ = [
     "METAL_ROUNDING",
     "METAL_SHADOW",
     "METAL_SWEEP",
-    "NEON_BLUR",
     "NEON_DURATION",
     "NEON_FLICKER",
     "NEON_STROKE",
@@ -128,7 +127,6 @@ SNOW_DURATION: Final = 3.0
 
 NEON_TUBE: Final = 0.75
 NEON_STROKE: Final = 1.0
-NEON_BLUR: Final = 3.0
 NEON_FLICKER: Final = ("1", "1", "0.55", "1", "0.8", "1", "1")
 NEON_DURATION: Final = 2.5
 

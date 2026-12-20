@@ -7,9 +7,9 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any, overload
 
-from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._constants import DEFAULT_PRECISION, NUMBER_RE
 from ..._internal._drawable import Drawable
-from ._constants import ARITY, FUNCTION_RE, NUMBER_RE
+from ._constants import ARITY, FUNCTION_RE
 from ._transform_builders import TransformBuilders
 from .matrix import Matrix, Point
 from .ops import MatrixOp, Rotate, Scale, SkewX, SkewY, TransformOp, Translate

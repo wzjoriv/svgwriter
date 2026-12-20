@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from .._constants import BACKFACE, MATRIX_3D, MOTION_3D
+from .._numbers import clamp01
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
@@ -160,7 +161,7 @@ def _schedule(tracks: list[Track3D]) -> tuple[list[float], float, float, dict[st
 
 
 def _key_times(times: list[float], begin: float, span: float) -> str:
-    keys = [0.0 if span <= 0 else min(max((t - begin) / span, 0.0), 1.0) for t in times]
+    keys = [0.0 if span <= 0 else clamp01((t - begin) / span) for t in times]
     keys[0], keys[-1] = 0.0, 1.0
     return ";".join(f"{k:.6g}" for k in keys)
 

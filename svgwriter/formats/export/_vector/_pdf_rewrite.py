@@ -9,7 +9,7 @@ import zlib
 from dataclasses import dataclass
 from typing import Any
 
-from ...._internal._numbers import format_number
+from ...._internal._numbers import clamp01, format_number
 from ._constants import (
     INLINE_IMAGE_END_RE,
     OBJECT_RE,
@@ -128,7 +128,7 @@ def color_edits(content: bytes) -> list[Edit]:
 
 
 def _rgb(numbers: list[tuple[str, bytes, int]]) -> tuple[float, float, float]:
-    red, green, blue = (min(max(float(item[1]), 0.0), 1.0) for item in numbers)
+    red, green, blue = (clamp01(float(item[1])) for item in numbers)
     return red, green, blue
 
 
