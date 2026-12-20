@@ -217,3 +217,14 @@ def test_center_and_middle_read_as_center(spelled, name):
     rect.anchor = spelled
     assert rect.anchor == box.point(name)
     assert svg.rect(0, 0, 4, 2).fit((8, 8), at=spelled).bbox == svg.rect(0, 0, 4, 2).fit((8, 8), at=name).bbox
+
+
+def test_normalize_is_kept_and_a_moved_path_is_already_normal() -> None:
+    data = PathData("M0 0 h10 v5 s5 5 10 0")
+    normal = data.normalize()
+    assert data.normalize() is normal
+    assert normal.normalize() is normal
+    assert normal == PathData(str(normal)).normalize()
+    moved = data.transformed(svg.Matrix.translate(3, 4))
+    assert moved.normalize() is moved
+    assert moved == normal.transformed(svg.Matrix.translate(3, 4))

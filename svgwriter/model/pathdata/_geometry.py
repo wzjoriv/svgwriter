@@ -13,7 +13,7 @@ from ..._internal._lazy import lazy_numpy
 from ..transform.matrix import Matrix, Point
 from ..transform.transform import as_transform
 from ._affine import transform_commands
-from ._constants import ARC_SAMPLES, ARC_TURN_SPAN, CURVE_EPSILON, CURVE_SAMPLES
+from ._constants import ARC_SAMPLES, ARC_TURN_SPAN, CURVE_EPSILON, CURVE_SAMPLES, NORMALIZED
 from .arc import CenterArc, endpoint_to_center
 from .commands import (
     ArcTo,
@@ -98,6 +98,13 @@ def _reflect(control: Point, about: Point) -> Point:
     return Point(2 * about.x - control.x, 2 * about.y - control.y)
 
 
+def _normal(path: PathGeometry, normal: PathData) -> PathData:
+    """*normal*, kept as the normalized form of *path* and of itself."""
+    path.__dict__[NORMALIZED] = normal
+    normal.__dict__[NORMALIZED] = normal
+    return normal
+
+
 class PathGeometry:
     """Absolute walking, normalization, sampling and node editing for :class:`~svgwriter.model.pathdata.PathData`."""
 
@@ -132,7 +139,8 @@ class PathGeometry:
         from .data import PathData
 
         matrix = transform if isinstance(transform, Matrix) else as_transform(transform).to_matrix()
-        return PathData(transform_commands(self.normalize(), matrix))
+        moved = PathData(transform_commands(self.normalize(), matrix))
+        return _normal(moved, moved)
 
     def subpaths(self) -> list[PathData]:
         """Split at each ``moveto``.
@@ -309,6 +317,9 @@ class PathGeometry:
         """
         from .data import PathData
 
+        known: PathData | None = self.__dict__.get(NORMALIZED)
+        if known is not None:
+            return known
         result: list[PathCommand] = []
         previous: PathCommand | None = None
         last_control: Point | None = None
@@ -331,7 +342,7 @@ class PathGeometry:
                 last_control = None
             result.append(command)
             previous = command
-        return PathData(result)
+        return _normal(self, PathData(result))
 
     def extremes(self) -> Iterator[Point]:
         """Iterate the points that bound the outline: every segment's ends and the turning points of its curves.
