@@ -13,6 +13,7 @@ __all__ = [
     "COLOR_OPACITY",
     "HREF_ATTRIBUTES",
     "GEOMETRY_PROPERTIES",
+    "CONTAINER_SHORTCUTS",
     "INSTANCE_FIELDS",
     "JOINING",
     "LAZY_TAGS",
@@ -23,6 +24,9 @@ __all__ = [
     "REPR_WIDTH",
     "XML_NAME_RE",
 ]
+
+CONTAINER_SHORTCUTS: Final = frozenset({"group", "link", "switch"})
+"""The shortcuts that make containers, which ``doc.defaults()`` leaves alone so a style is not applied twice."""
 
 JOINING: Final = {"line": None, "path": "elbow"}
 """The shortcuts that join two elements with a connector when given them, and the kind each draws by default

@@ -65,7 +65,8 @@ def _shortcut(cls: type, name: str) -> bool:
     return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
 
 _RENAMED: Final = {"append": ".add(child)", "extend": ".add_all(children)", "z": ".z_index for the drawing order",
-                   "definitions": ".defs", "rgba": ".to_array(alpha=True)"}
+                   "definitions": ".defs", "rgba": ".to_array(alpha=True)",
+                   "connector": ".line(a, b) or .path(a, b, kind=) to join two elements"}
 """Former element methods and properties, with what to write instead."""
 
 class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable, Linking):

@@ -50,14 +50,14 @@ class TestArrays:
     def test_slices_and_spans_are_views(self):
         ramp = _ramp()
         assert len(ramp[2:8]) == 6 and len(ramp[2:8][1:3]) == 2
-        assert ramp[2:8][1]._rgba()[0, 0, 0] == ramp[3]._rgba()[0, 0, 0]
+        assert ramp[2:8][1].to_array(mode="rgba")[0, 0, 0] == ramp[3].to_array(mode="rgba")[0, 0, 0]
         assert [round(float(i.to_array(alpha=True)[0, 0, 0]) * 9) for i in ramp[::-3]] == [9, 6, 3, 0]
         assert ramp.trim(1.0, 1.4).duration == pytest.approx(0.4) and len(ramp.trim(5)) == 0
         assert ramp[2:4]._source is ramp._source
 
     def test_at_clamps(self):
         ramp = _ramp()
-        assert ramp.frame(-1)._rgba()[0, 0, 0] == 0.0 and ramp.frame(100)._rgba()[0, 0, 0] == 1.0
+        assert ramp.frame(-1).to_array(mode="rgba")[0, 0, 0] == 0.0 and ramp.frame(100).to_array(mode="rgba")[0, 0, 0] == 1.0
         with pytest.raises(IndexError):
             ramp[10]
 

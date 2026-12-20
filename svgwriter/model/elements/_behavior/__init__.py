@@ -19,6 +19,7 @@ from ._mixins import (
 )
 from ._moves import fitted_box
 from ._points import BaselinePoints, Points
+from ._presentation import StyleKeywords
 from ._transformable import children_bbox, offset
 from ._viewport import FitToViewBox, Positioned, positioned_bbox, unsized_error, user_units
 from ._viewport_place import ViewportPlacement
@@ -36,6 +37,7 @@ __all__ = [
     "Positioned",
     "PresentationAttributes",
     "StyleAttributes",
+    "StyleKeywords",
     "Transformable",
     "ViewportPlacement",
     "XLinkAttributes",

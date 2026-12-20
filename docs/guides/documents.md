@@ -33,6 +33,23 @@ doc.circle(8, fill="navy")                # centered at 0, 0
 doc.ellipse((60, 40), 12, 6)              # a point for the center
 ```
 
+### Shared attributes
+
+`doc.defaults(**attrs)` gives every element built through `doc` (or a group) inside the block those attributes,
+unless the call passes its own. Blocks nest and merge with the inner one winning, and leaving a block restores
+the outer ones. Groups, links, definitions (gradients, filters) and elements made with `svg.rect(...)` are left
+alone. `svg.types.StyleKeywords` types a shared style, so a checker verifies its keys:
+
+```python
+look: svg.types.StyleKeywords = {"stroke": "black", "stroke_width": 2}
+with doc.defaults(fill="tomato", **look):
+    doc.rect(10, 10, 30, 30)                        # tomato, black outline
+    with doc.defaults(fill="navy"):
+        doc.circle(80, 25, 15)                      # navy, black outline
+    doc.circle(120, 25, 15, stroke="none")          # tomato, no outline
+doc.rect(150, 10, 30, 30, **look)                   # the same dict works in any builder call
+```
+
 ## Access
 
 ```python
