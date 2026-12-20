@@ -30,6 +30,7 @@ def test_empty_view_keeps_its_size() -> None:
 def test_view_places_like_any_element_and_names_place_for_move_to() -> None:
     view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera().orbit(distance=4), width=100, height=80)
     view.place(10, 20, at="top_left")
-    assert (view.bbox.x, view.bbox.y) == pytest.approx((10, 20))
+    box = view.bbox
+    assert box is not None and (box.x, box.y) == pytest.approx((10, 20))
     with pytest.raises(AttributeError, match=r"use place\(\.\.\.\)"):
         view.move_to(1, 2)  # type: ignore[attr-defined]

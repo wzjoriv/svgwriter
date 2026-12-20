@@ -144,4 +144,4 @@ def test_world_bounds_and_points_follow_ancestors_and_layouts() -> None:
     hidden = world.add(scene3d.Group3D())
     assert hidden.world_bounds is None and hidden.world_point() == (0.0, 0.0, 0.0)
     with pytest.raises(ValueError, match="y is one of"):
-        right.world_point(y="top")
+        right.world_point(y="top")  # type: ignore[arg-type]

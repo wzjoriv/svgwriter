@@ -26,6 +26,7 @@ from ._math import as_point_3d, transform_points
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from ...model.elements.core import Element
     from ...model.transform import Point
     from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
@@ -302,7 +303,7 @@ class View3D(Group):
         return self.matrix.map(float(x), float(y))
 
 
-def _repaint(view: View3D) -> None:
+def _repaint(view: Element) -> None:
     """Paint *view*'s faces again from their materials, under the theme in effect (a document's, as it is written).
 
     A view whose face paths were added or removed since it was drawn keeps its colors.
@@ -310,6 +311,7 @@ def _repaint(view: View3D) -> None:
     from dataclasses import replace
 
     from ...model.color import Color
+    from ...model.elements.core import Element
     from .render.emit import face_path
 
     faces, sources, shade = view.__dict__["_painted"]
@@ -321,7 +323,8 @@ def _repaint(view: View3D) -> None:
     for place, face, source in zip(places, faces, sources, strict=True):
         children[place] = face_path(replace(face, fill=str(hexes[source])))
     for child in view.children:
-        child.parent = None
+        if isinstance(child, Element):
+            child.parent = None
     view.children = []
     for child in children:
         view.add(child)

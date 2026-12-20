@@ -176,7 +176,7 @@ def test_palette_names_follow_the_document_theme_when_written() -> None:
     view.translate(5, 0)
     written = doc.to_string()
     assert "translate" in written and light.lower() not in written.lower()
-    assert {face.fill.hex for face in view.faces} != set() and doc.to_string() == written
+    assert view.faces and doc.to_string() == written
     flat = svg.Document(100, 100, theme="dark")
     flat.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
     assert dark.lower() in flat.to_string().lower()
@@ -283,13 +283,16 @@ def test_a_world_light_stays_put_as_the_camera_turns() -> None:
 
     def lit_side(azimuth: float, light: tuple[float, float, float] | None) -> float:
         view = scene3d.View3D(ball, _orbit(azimuth=azimuth, elevation=0), width=100, height=100, light=light)
-        brightest = max(view.faces, key=lambda face: sum(face.fill.rgb))
-        return brightest.bbox.center.x - view.project((0, 0, 0)).x
+        brightest = max(view.faces, key=lambda face: sum(svg.Color(str(face.fill)).rgb))
+        box = brightest.bbox
+        assert box is not None
+        return box.center.x - view.project((0, 0, 0)).x
 
     assert lit_side(0, (1, 0, 0)) > 0 and lit_side(180, (1, 0, 0)) < 0
     assert lit_side(0, None) < 0 and lit_side(180, None) < 0
     saved = scene3d.View3D(ball, _orbit(), light=(1, 0, 0))
-    assert saved.to_params()["light"] == [1.0, 0.0, 0.0]
-    assert scene3d.View3D.from_params(saved.to_params()).to_string() == saved.to_string()
+    params = saved.to_params()
+    assert params is not None and params["light"] == [1.0, 0.0, 0.0]
+    assert scene3d.View3D.from_params(params).to_string() == saved.to_string()
     with pytest.raises(ValueError, match="light direction"):
-        scene3d.View3D(ball, _orbit(), light=(1, 0))
+        scene3d.View3D(ball, _orbit(), light=(1, 0))  # type: ignore[arg-type]

@@ -1,5 +1,7 @@
 """Meshes whose faces have different numbers of corners."""
 
+from typing import Literal
+
 import numpy as np
 import pytest
 
@@ -22,7 +24,7 @@ def test_mixed_faces_keep_their_own_corners() -> None:
 
 
 @pytest.mark.parametrize("visibility", ["exact", "sort"])
-def test_mixed_faces_draw_each_face_with_its_corners(visibility: str) -> None:
+def test_mixed_faces_draw_each_face_with_its_corners(visibility: Literal["exact", "sort"]) -> None:
     view = scene3d.View3D(scene3d.Mesh(CORNERS, FACES, face_colors=["red", "blue"]), _camera(),
                           visibility=visibility)
     assert sorted(str(face.d).count("L") + 1 for face in view.faces) == [3, 4]
@@ -52,6 +54,7 @@ def test_mixed_faces_and_face_colors_survive_saving(tmp_path) -> None:
                            width=200, height=150))
     doc.save(tmp_path / "house.svg")
     view = svg.Document.open(tmp_path / "house.svg")[0]
-    assert isinstance(view, scene3d.View3D)
+    assert isinstance(view, scene3d.View3D) and isinstance(view.world, scene3d.Mesh)
+    assert view.world.face_colors is not None
     assert view.world.face_list() == FACES and view.world.face_colors.tolist() == [[1, 0, 0], [0, 0, 1]]
     assert view.to_string() == doc[0].to_string()
