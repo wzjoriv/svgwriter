@@ -443,7 +443,7 @@ def _builtin_profile(name: str) -> Callable[[], Any]:
             from ..._internal._color._icc import coated_cmyk
 
             return coated_cmyk()
-        return Profile.srgb() if name == "srgb" else Profile.builtin(BUILTIN_PROFILES[name])
+        return Profile.srgb() if name == "srgb" else Profile.get(BUILTIN_PROFILES[name])
 
     return load
 

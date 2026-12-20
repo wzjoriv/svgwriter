@@ -69,7 +69,7 @@ def coated_cmyk() -> Any:
     """
     from lcms2 import Profile
 
-    return Profile.builtin("Coated CMYK")
+    return Profile.get("Coated CMYK")
 
 
 def _intent(name: str | None) -> str:
@@ -137,7 +137,7 @@ def pixels_to_srgb(profile: Any, rgba: np.ndarray, intent: str | None = None) ->
     >>> print(pixels_to_srgb(Profile.srgb(), np.full((1, 1, 4), 255, np.uint8)).round(3).tolist())
     [[[1.0, 1.0, 1.0, 1.0]]]
     >>> red = np.array([[[255, 0, 0, 255]]], np.uint8)
-    >>> bool(pixels_to_srgb(Profile.builtin("Display P3"), red)[0, 0, 0] > 1)
+    >>> bool(pixels_to_srgb(Profile.get("Display P3"), red)[0, 0, 0] > 1)
     True
     """
     if profile.color_space not in ("RGB", "GRAY"):
