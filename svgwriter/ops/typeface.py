@@ -361,7 +361,7 @@ class Typeface(Drawable):
         Parameters
         ----------
         precision : int, optional
-            Unused; accepted so every attribute value shares one signature.
+            Unused; accepted so every attribute value shares one signature. Defaults to None.
 
         Returns
         -------
