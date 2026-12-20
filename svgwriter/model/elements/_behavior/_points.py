@@ -4,6 +4,7 @@ Named points and edges of an element's box, and placing one element next to anot
 
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._frames import spaced, spaced_edge
@@ -45,13 +46,54 @@ class Points(_Host):
         def _edge(self, side: str) -> float: ...
         def _move_edge(self, side: str, value: Any) -> None: ...
         def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
-                  offset: PointLike = (0.0, 0.0)) -> Self: ...
+                  offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self: ...
+        def _place_at(self, point: Any, at: str | None) -> None: ...
+        def _align_to(self, target: Any, at: str, to: str | None, offset: Any) -> None: ...
+
+    def _keep(self, keep: bool, how: tuple[Any, ...] | None) -> bool:
+        """Start following as *how* says (``True`` back: the move is made by following), or stop following."""
+        from ...._internal._follow import follow_now, track, untrack
+
+        if not keep:
+            if "_kept" in self.__dict__:
+                object.__delattr__(self, "_kept")
+                untrack(self)  # type: ignore[arg-type]
+            return False
+        if how is None:
+            raise TypeError("keep=True follows an element: align to one, or place at a point read from one "
+                            "(b.place(a.center_right, at=\"center_left\", keep=True))")
+        object.__setattr__(self, "_kept", how)
+        track(self)  # type: ignore[arg-type]
+        try:
+            follow_now(self)  # type: ignore[arg-type]
+        except Exception:
+            self._keep(False, None)
+            raise
+        return True
+
+    def _follow_sources(self) -> tuple[Element | None, ...]:
+        kept = self.__dict__.get("_kept")
+        return () if kept is None else (kept[1](),)
+
+    def _follow_redo(self) -> None:
+        kept = self.__dict__["_kept"]
+        source = kept[1]()
+        if kept[0] == "place":
+            _, _, name, dx, dy, at = kept
+            self._place_at(source._read_point(name) + (dx, dy), at)
+        else:
+            _, _, at, to, offset = kept
+            self._align_to(source, at, to, offset)
 
     def _read_point(self, name: str) -> Point:
-        """A named point of :attr:`bbox`, marked with the parent space it is in (see :meth:`to_page`)."""
-        return spaced(self._named_point(name), self.parent)
+        """A named point of :attr:`bbox`, marked with the parent space it is in (see :meth:`to_page`) and the
+        element and name it was read from (for ``place(..., keep=True)``)."""
+        point = spaced(self._named_point(name), self.parent)
+        if self.parent is not None:
+            point._origin = (weakref.ref(self), name, 0.0, 0.0)  # type: ignore[attr-defined]
+        return point
 
-    def below(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+    def below(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center", keep: bool = False) -> Self:
         """Move the element under *target*, *gap* units below its bottom edge.
 
         Parameters
@@ -63,6 +105,9 @@ class Points(_Host):
             Space between the two boxes. Defaults to 0 (touching).
         align : {"center", "left", "right"}, optional
             Which vertical edges or centers line up. Defaults to ``"center"``.
+        keep : bool, optional
+            Keep following *target*: when it moves, this element moves with it (see :meth:`align`).
+            Defaults to False.
 
         Returns
         -------
@@ -89,9 +134,9 @@ class Points(_Host):
         BBox(x=0.0, y=20.0, width=10.0, height=4.0)
         """
         side = _choice(align, ACROSS_COLUMNS, "below")
-        return self.align(target, f"top_{side}", to=f"bottom_{side}", offset=(0.0, gap))
+        return self.align(target, f"top_{side}", to=f"bottom_{side}", offset=(0.0, gap), keep=keep)
 
-    def above(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+    def above(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center", keep: bool = False) -> Self:
         """Move the element over *target*, *gap* units above its top edge.
 
         Parameters
@@ -102,6 +147,9 @@ class Points(_Host):
             Space between the two boxes. Defaults to 0.
         align : {"center", "left", "right"}, optional
             Which vertical edges or centers line up. Defaults to ``"center"``.
+        keep : bool, optional
+            Keep following *target*: when it moves, this element moves with it (see :meth:`align`).
+            Defaults to False.
 
         Returns
         -------
@@ -125,9 +173,9 @@ class Points(_Host):
         BBox(x=30.0, y=14.0, width=10.0, height=4.0)
         """
         side = _choice(align, ACROSS_COLUMNS, "above")
-        return self.align(target, f"bottom_{side}", to=f"top_{side}", offset=(0.0, -gap))
+        return self.align(target, f"bottom_{side}", to=f"top_{side}", offset=(0.0, -gap), keep=keep)
 
-    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units right of its right edge.
 
         Parameters
@@ -168,9 +216,9 @@ class Points(_Host):
         0.0
         """
         side = _choice(align, ACROSS_ROWS, "right_of")
-        return self.align(target, f"{side}_left", to=f"{side}_right", offset=(gap, 0.0))
+        return self.align(target, f"{side}_left", to=f"{side}_right", offset=(gap, 0.0), keep=keep)
 
-    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center") -> Self:
+    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: str = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units left of its left edge.
 
         Parameters
@@ -206,7 +254,7 @@ class Points(_Host):
         BBox(x=15.0, y=0.0, width=10.0, height=4.0)
         """
         side = _choice(align, ACROSS_ROWS, "left_of")
-        return self.align(target, f"{side}_right", to=f"{side}_left", offset=(-gap, 0.0))
+        return self.align(target, f"{side}_right", to=f"{side}_left", offset=(-gap, 0.0), keep=keep)
 
     @property
     def left(self) -> float:

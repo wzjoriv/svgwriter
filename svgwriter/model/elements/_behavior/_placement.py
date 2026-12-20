@@ -4,10 +4,12 @@ Placement for transformable elements: anchors, ``place``, ``align`` and ``bbox``
 
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
 from ...._internal._boxes import cached_box
 from ...._internal._constants import MATRIX_3D
+from ...._internal._follow import follow_one
 from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box
 from ...._internal._page import split_length
 from ...._internal._points import is_point
@@ -149,6 +151,7 @@ class Placement(Points, _Host):
         >>> r.position
         Point(x=20.0, y=20.0)
         """
+        follow_one(self)  # type: ignore[arg-type]
         return spaced(self.matrix.map(*self.anchor), self.parent)
 
     @position.setter
@@ -157,10 +160,11 @@ class Placement(Points, _Host):
         self._move_to((value[0], value[1]), self.matrix.map(*self.anchor))
 
     @overload
-    def place(self, point: PointLike, /, *, at: str | None = None) -> Self: ...
+    def place(self, point: PointLike, /, *, at: str | None = None, keep: bool = False) -> Self: ...
     @overload
-    def place(self, x: float, y: float, /, *, at: str | None = None) -> Self: ...
-    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str | None = None) -> Self:
+    def place(self, x: float, y: float, /, *, at: str | None = None, keep: bool = False) -> Self: ...
+    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str | None = None,
+              keep: bool = False) -> Self:
         """Move the element so its anchor, or the named point of its bounds, lands on a point.
 
         Parameters
@@ -174,6 +178,12 @@ class Placement(Points, _Host):
             A named point of :attr:`bbox` (``"top_left"``, ``"center"``,
             ``"bottom"``, ...; see :meth:`BBox.point`). Defaults to None, which
             uses the anchor.
+        keep : bool, optional
+            Keep the element on the point when the element it was read from moves
+            (``place(a.center_right + (10, 0), at="center_left", keep=True)``);
+            the element moves again when the document is saved, rendered or the
+            element measured. Placing it again without `keep` stops that.
+            Defaults to False.
 
         Returns
         -------
@@ -185,8 +195,11 @@ class Placement(Points, _Host):
         ValueError
             If `at` is not a known point name.
         TypeError
-            If `at` is given and the element's size is unknown, or the target
-            is not one point or two numbers.
+            If `at` is given and the element's size is unknown, the target
+            is not one point or two numbers, or `keep` is given a point not
+            read from an element.
+        FollowCycleError
+            If `keep` makes elements follow each other in a loop.
 
         See Also
         --------
@@ -204,7 +217,23 @@ class Placement(Points, _Host):
         >>> dot = doc.add(svg.circle(1)).place(big.center)
         >>> dot.position
         Point(x=5.0, y=5.0)
+        >>> tag = doc.rect(0, 0, 10, 4).place(big.center_right, at="center_left", keep=True)
+        >>> _ = big.translate(5, 0)
+        >>> tag.bbox.x
+        20.0
         """
+        if is_point(x):
+            if y is not None:
+                raise TypeError(f"place() takes one point or two numbers; got a point and {y!r}")
+        elif y is None:
+            raise TypeError(f"place() takes one point or two numbers; got only {x!r}")
+        origin = getattr(x, "_origin", None) if keep else None
+        if self._keep(keep, None if origin is None else ("place", *origin, at)):
+            return self
+        self._place_at(x, at, y)
+        return self
+
+    def _place_at(self, x: Any, at: str | None, y: Any = None) -> None:
         if is_point(x):
             if y is not None:
                 raise TypeError(f"place() takes one point or two numbers; got a point and {y!r}")
@@ -214,13 +243,11 @@ class Placement(Points, _Host):
             raise TypeError(f"place() takes one point or two numbers; got only {x!r}")
         if at is None:
             self.position = (x, y)  # type: ignore[assignment]
-            return self
-        here = self._named_point(at)
-        self._move_to((x, y), here)
-        return self
+            return
+        self._move_to((x, y), self._named_point(at))
 
     def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
-              offset: PointLike = (0.0, 0.0)) -> Self:
+              offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self:
         """Move the element so its point *at* meets the point *to* of *target*.
 
         Parameters
@@ -235,6 +262,11 @@ class Placement(Points, _Host):
             *a* under *b*.
         offset : (float, float), optional
             Extra shift after aligning, for gaps. Defaults to ``(0, 0)``.
+        keep : bool, optional
+            Keep the element aligned when `target` (an element) moves or
+            resizes; it moves again when the document is saved, rendered or
+            the element measured. Aligning or placing it again without `keep`
+            stops that. Defaults to False.
 
         Returns
         -------
@@ -244,7 +276,10 @@ class Placement(Points, _Host):
         Raises
         ------
         TypeError
-            If either size is unknown or `target` is not an element, box or point.
+            If either size is unknown, `target` is not an element, box or point,
+            or `keep` is given something other than an element.
+        FollowCycleError
+            If `keep` makes elements follow each other in a loop.
 
         See Also
         --------
@@ -258,7 +293,19 @@ class Placement(Points, _Host):
         >>> label = svg.rect(0, 0, 10, 4).align(base, "top", to="bottom", offset=(0, 2))
         >>> label.bbox
         BBox(x=15.0, y=12.0, width=10.0, height=4.0)
+        >>> doc = svg.Document(100, 100)
+        >>> base, note = doc.add(base), doc.add(label.align(base, "top", to="bottom", keep=True))
+        >>> _ = base.translate(0, 30)
+        >>> note.bbox.y
+        40.0
         """
+        held = (weakref.ref(target), at, to, offset) if keep and isinstance(target, Points) else None
+        if self._keep(keep, None if held is None else ("align", *held)):
+            return self
+        self._align_to(target, at, to, offset)
+        return self
+
+    def _align_to(self, target: Any, at: str, to: str | None, offset: Any) -> Any:
         if isinstance(target, (BBox, Points)):
             goal = _target_point(target, to or at)
             if isinstance(target, Points) and target.parent is not self.parent:
@@ -456,6 +503,7 @@ class Placement(Points, _Host):
     def _bbox(self) -> BBox | None:
         """Compute :attr:`bbox`; elements measured differently override this."""
         settle_parent(self)  # type: ignore[arg-type]
+        follow_one(self)  # type: ignore[arg-type]
         box = self.local_bbox
         if box is None:
             return None

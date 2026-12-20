@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any, cast
 
+from ..._internal._follow import follow
 from ..._internal._generation import LAYOUT_PASS, generation
 from ..attributes.rules import frozen_rules
 from ..elements.core import Element
@@ -83,7 +84,8 @@ def layout_pass() -> Generator[_Pass, None, None]:
 def settle(root: Element) -> None:
     """Arrange every layout group under *root* (included) now.
 
-    Output (strings, files, rendering and every exporter) calls this, and a group arranges itself
+    Connectors and kept placements whose targets moved are drawn again too. Output (strings, files, rendering
+    and every exporter) calls this, and a group arranges itself
     whenever it or one of its children is measured, so calling it is only needed to read
     children's transforms (``child.matrix``) directly.
 
@@ -101,8 +103,15 @@ def settle(root: Element) -> None:
     >>> b.matrix.map(0, 0)
     Point(x=0.0, y=15.0)
     """
-    if not MADE[0]:
-        return
+    if MADE[0]:
+        _arrange(root)
+    before = generation()
+    follow()
+    if MADE[0] and generation() is not before:
+        _arrange(root)
+
+
+def _arrange(root: Element) -> None:
     with layout_pass():
         for element in root.iter():
             if getattr(type(element), "_arranges_children", False):

@@ -142,3 +142,23 @@ def test_thought_trail_sits_clear_of_the_cloud(size, tail) -> None:
         box = svg.Path(piece).bbox
         cx, cy, r = box.x + box.width / 2, box.y + box.height / 2, box.width / 2
         assert min(math.hypot(x - cx, y - cy) for x, y in outline) > r
+
+
+class TestCalloutTarget:
+    def test_tail_points_at_the_target_and_follows(self) -> None:
+        doc = svg.Document(400, 300)
+        star = doc.circle(300, 200, 10)
+        say = doc.add(svg.Callout("Look", target=star))
+        tip = say.parts.bubble.bbox
+        assert 285 < tip.right < 290 and 185 < tip.bottom < 200
+        star.translate(-250, 0)
+        doc.to_string()
+        assert say.parts.bubble.bbox.bottom > 150 and say.parts.bubble.bbox.right < 100
+
+    def test_explicit_tail_and_clearing_the_target(self) -> None:
+        doc = svg.Document(400, 300)
+        dot = doc.circle(300, 20, 5)
+        say = doc.add(svg.Callout("Hi", tail="right", target=dot))
+        assert say.tail == "right" and say.target is dot
+        say.target = None
+        assert say.target is None

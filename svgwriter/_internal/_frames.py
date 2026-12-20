@@ -77,13 +77,13 @@ def spaced_point_type() -> type:
             return Point, (self.x, self.y)
 
         def __add__(self, other: object) -> Point:  # type: ignore[override]
-            return _rewrap(Point.__add__(self, _in_space(other, self)), self, other)
+            return _carry(_rewrap(Point.__add__(self, _in_space(other, self)), self, other), self, other, 1.0)
 
         def __radd__(self, other: object) -> Point:
-            return _rewrap(Point.__add__(self, _in_space(other, self)), self, other)
+            return _carry(_rewrap(Point.__add__(self, _in_space(other, self)), self, other), self, other, 1.0)
 
         def __sub__(self, other: object) -> Point:
-            return _rewrap(Point.__sub__(self, _in_space(other, self)), self, other)
+            return _carry(_rewrap(Point.__sub__(self, _in_space(other, self)), self, other), self, other, -1.0)
 
         def __rsub__(self, other: object) -> Point:
             return _rewrap(Point.__rsub__(self, _in_space(other, self)), self, other)
@@ -143,6 +143,19 @@ def _in_space(other: object, point: Any) -> object:
     scale = 1.0 if unit is None else unit[1] / Length(1, unit[0]).to_user_units()
     converted = tuple(float(item) * scale if isinstance(item, Length) else item for item in items)
     return converted if isinstance(other, (tuple, list)) else converted[0]
+
+
+def _carry(result: Any, point: Any, other: object, sign: float) -> Any:
+    """*result* still knowing the element and name *point* was read from, offset by the plain pair *other*."""
+    origin = point.__dict__.get("_origin")
+    if origin is None or not hasattr(result, "_space") or getattr(other, "_space", None) is not None:
+        return result
+    try:
+        dx, dy = (float(part) for part in other)  # type: ignore[attr-defined]
+    except (TypeError, ValueError):
+        return result
+    result._origin = (origin[0], origin[1], origin[2] + sign * dx, origin[3] + sign * dy)
+    return result
 
 
 def _rewrap(result: Any, *operands: object) -> Any:

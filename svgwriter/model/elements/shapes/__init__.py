@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from ._base import Shape
 from ._circle import Circle
-from ._connector import Connector
+from ._connector import Connector, ConnectorKind
 from ._ellipse import Ellipse
 from ._line import Line
 from ._path import Path
@@ -21,4 +21,4 @@ from ._poly import Polyline
 from ._polygon import Polygon
 from ._rect import Rect
 
-__all__ = ["Circle", "Connector", "Ellipse", "Line", "Path", "Polygon", "Polyline", "Rect", "Shape"]
+__all__ = ["Circle", "Connector", "ConnectorKind", "Ellipse", "Line", "Path", "Polygon", "Polyline", "Rect", "Shape"]

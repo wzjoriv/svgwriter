@@ -170,3 +170,66 @@ class TestNestedSvgPoints:
         view = doc.add(svg.Svg(width=4, height=4))
         view.top_left = frame.bottom_left
         assert (view.x, view.y) == (0, 20)
+
+
+def _box(element: svg.Element | None) -> svg.BBox:
+    box = None if element is None else element.bbox
+    assert box is not None
+    return box
+
+
+class TestKeep:
+    def test_align_keep_follows(self) -> None:
+        doc = svg.Document(200, 200)
+        base, note = doc.rect(0, 0, 40, 20), doc.rect(0, 0, 10, 10)
+        note.align(base, "center_left", to="center_right", offset=(5, 0), keep=True)
+        base.translate(30, 40)
+        assert _box(note).x == 75 and _box(note).center.y == 50
+
+    def test_placers_keep(self) -> None:
+        doc = svg.Document(200, 200)
+        base, tag = doc.rect(0, 0, 40, 20), doc.rect(0, 0, 10, 10)
+        tag.below(base, gap=4, keep=True)
+        base.width = 80
+        doc.to_string()
+        assert _box(tag).center.x == 40 and _box(tag).y == 24
+
+    def test_place_keep_with_an_offset_point(self) -> None:
+        doc = svg.Document(200, 200)
+        base, dot = doc.rect(0, 0, 40, 20), doc.circle(0, 0, 2)
+        dot.place(base.bottom_right + (3, 1), keep=True)
+        base.translate(10, 10)
+        assert dot.position == (53, 31)
+
+    def test_place_keep_needs_a_point_read_from_an_element(self) -> None:
+        with pytest.raises(TypeError, match="keep=True"):
+            svg.Document(10, 10).circle(0, 0, 1).place(5, 5, keep=True)
+        with pytest.raises(TypeError, match="keep=True"):
+            svg.rect(0, 0, 1, 1).align((5, 5), keep=True)
+
+    def test_placing_again_stops_following(self) -> None:
+        doc = svg.Document(200, 200)
+        base, note = doc.rect(0, 0, 40, 20), doc.rect(0, 0, 10, 10)
+        note.right_of(base, keep=True)
+        note.place(100, 100)
+        base.translate(0, 50)
+        assert note.position == (100, 100)
+
+    def test_cycles_raise_and_leave_no_follower(self) -> None:
+        doc = svg.Document(200, 200)
+        a, b = doc.rect(0, 0, 10, 10), doc.rect(0, 0, 10, 10)
+        b.right_of(a, keep=True)
+        with pytest.raises(svg.errors.FollowCycleError, match="follows itself"):
+            a.right_of(b, keep=True)
+        b.translate(0, 0)
+        a.translate(20, 0)
+        assert _box(b).x == 30
+
+    def test_chains_settle_in_order(self) -> None:
+        doc = svg.Document(300, 100)
+        a, b, c = doc.rect(0, 0, 10, 10), doc.rect(0, 0, 10, 10), doc.rect(0, 0, 10, 10)
+        c.right_of(b, gap=5, keep=True)
+        b.right_of(a, gap=5, keep=True)
+        a.translate(100, 0)
+        doc.to_string()
+        assert (_box(b).x, _box(c).x) == (115, 130)

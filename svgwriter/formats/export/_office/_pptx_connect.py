@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any
 from ...._internal._constants import (
     CONNECTION_END,
     CONNECTION_START,
-    CONNECTOR_KINDS,
     CONNECTOR_TYPE,
     MARKER_DEFAULT_SIZE,
     PLACED_MARKER,
@@ -82,7 +81,7 @@ def is_wire(source: Element | None, drawn: set[str]) -> bool:
     >>> from svgwriter.formats.export._office._pptx_connect import is_wire
     >>> doc = svg.Document(100, 20)
     >>> wire = doc.connector(doc.circle(10, 10, 5), doc.circle(90, 10, 5))
-    >>> is_wire(wire, {wire.start.id, wire.end.id}), is_wire(wire, {wire.start.id})
+    >>> is_wire(wire, {wire.source.id, wire.target.id}), is_wire(wire, {wire.source.id})
     (True, False)
     """
     if source is None or CONNECTOR_TYPE not in source.attributes:
@@ -116,8 +115,8 @@ def connector(slide: Any, item: Item, place: Place) -> Any:
     first, last = outline.getPoint(0), outline.getPoint(max(count - 1, 0))
     x1, y1, _, _ = place.emu(first.x(), first.y(), 0, 0)
     x2, y2, _, _ = place.emu(last.x(), last.y(), 0, 0)
-    elbow = source.attributes[CONNECTOR_TYPE] == CONNECTOR_KINDS["elbow"]
-    kind = shapes_module.MSO_CONNECTOR.ELBOW if elbow else shapes_module.MSO_CONNECTOR.STRAIGHT
+    kinds = {"straight": "STRAIGHT", "elbow": "ELBOW", "curved": "CURVE"}
+    kind = getattr(shapes_module.MSO_CONNECTOR, kinds[getattr(source, "kind", "straight")])
     shape = slide.shapes.add_connector(kind, x1, y1, x2, y2)
     element = shape._element
     style = element.find(f"{{{P_NS}}}style")
