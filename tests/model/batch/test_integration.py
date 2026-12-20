@@ -76,6 +76,17 @@ def test_staggered_animation_per_item():
     assert frame.root.find(svg.Circle).get("opacity") is not None
 
 
+def test_whole_batch_animates_as_one_unit():
+    batch = svg.batch.circles([10, 30, 50], 50, 4)
+    assert "whole" in dir(batch.animate)
+    batch.animate.whole.spin(2).fade_in(1)
+    assert batch.compact and len(batch) == 3
+    assert [child.tag for child in batch.children[:2]] == ["animateTransform", "animate"]
+    assert batch.children[0].get("from") == "0 30 50"
+    rendered = page(batch).to_string()
+    assert rendered.count("<circle") == 3 and rendered.count("<animate") == 2
+
+
 def test_show_and_hide_take_the_stagger_as_their_moment():
     batch = svg.batch.circles([10, 20], 50, 4)
     batch.animate.appear(at=1, stagger=1)

@@ -385,6 +385,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """Animation presets applied to every item, optionally staggered: ``batch.animate.fade_in(1, stagger=0.01)``.
 
         Expands the batch. Array arguments with one value per item go to their own item.
+        ``batch.animate.whole`` animates the batch as one unit (``batch.animate.whole.spin(2)``) and keeps it compact.
 
         Returns
         -------
