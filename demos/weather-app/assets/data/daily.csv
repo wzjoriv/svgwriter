@@ -1,0 +1,8 @@
+day,condition,low,high,rain
+Today,rain,47,63,80
+Wed,partly,49,66,20
+Thu,sunny,52,71,0
+Fri,sunny,55,74,0
+Sat,cloudy,54,68,30
+Sun,storm,51,62,90
+Mon,rain,48,59,70

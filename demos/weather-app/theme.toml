@@ -1,0 +1,163 @@
+# The sheet is light; the screens are a deep evening sky with light text on frosted cards.
+name = "weather-app"
+extends = "light"
+
+[palette]
+background = "#e9eef5"
+foreground = "#14213d"
+muted = "#5b6b82"
+primary = "#2f6fdf"
+secondary = "#f39a4c"
+accent = "#5aa5e6"
+panel = "#ffffff"
+border = "#d5dde8"
+sky_top = "#1c3d7a"
+sky_bottom = "#3f7fc4"
+screen_ink = "#ffffff"
+screen_muted = "#c9daf2"
+card = "#ffffff"
+bezel = "#0c111b"
+sun = "#ffc94a"
+cloud = "#f4f8ff"
+cloud_dark = "#9fb2cc"
+rain = "#7fd0ff"
+bolt = "#ffd54a"
+moon = "#f2ecd2"
+land = "#dfe8d4"
+sea = "#9cc8e8"
+road = "#ffffff"
+series_1 = "#7fb6ef"
+series_2 = "#f39a4c"
+
+[fonts]
+family = "'Segoe UI', Helvetica, Arial, sans-serif"
+
+[roles.title]
+fill = "{palette.foreground}"
+
+[roles.heading]
+fill = "{palette.foreground}"
+
+[roles.caption]
+fill = "{palette.muted}"
+
+[roles.panel]
+fill = "{palette.panel}"
+
+[roles.card]
+fill = "{palette.card}"
+fill-opacity = 0.14
+
+[roles.glass]
+fill = "{palette.sky_top}"
+fill-opacity = 0.82
+
+[roles."phone.bezel"]
+fill = "{palette.bezel}"
+
+[roles."phone.edge"]
+stroke = "#3a4252"
+stroke-width = 1.5
+
+[roles."screen.text"]
+fill = "{palette.screen_ink}"
+
+[roles."screen.muted"]
+fill = "{palette.screen_muted}"
+
+[roles."screen.icon"]
+fill = "{palette.screen_ink}"
+
+[roles."screen.outline"]
+stroke = "{palette.screen_ink}"
+
+[roles."screen.rule"]
+fill = "{palette.screen_ink}"
+fill-opacity = 0.16
+
+[roles."screen.rain"]
+fill = "{palette.rain}"
+
+[roles."screen.alert"]
+fill = "{palette.bolt}"
+
+[roles."screen.accent"]
+fill = "{palette.primary}"
+
+[roles."screen.on_accent"]
+fill = "{palette.screen_ink}"
+
+[roles."screen.knob"]
+fill = "{palette.screen_ink}"
+
+[roles."icon.sun"]
+fill = "{palette.sun}"
+
+[roles."icon.ray"]
+stroke = "{palette.sun}"
+stroke-linecap = "round"
+
+[roles."icon.moon"]
+fill = "{palette.moon}"
+
+[roles."icon.cloud"]
+fill = "{palette.cloud}"
+
+[roles."icon.cloud.dark"]
+fill = "{palette.cloud_dark}"
+
+[roles."icon.rain"]
+stroke = "{palette.rain}"
+stroke-linecap = "round"
+
+[roles."icon.bolt"]
+fill = "{palette.bolt}"
+
+[roles."map.land"]
+fill = "{palette.land}"
+
+[roles."map.sea"]
+fill = "{palette.sea}"
+
+[roles."map.road"]
+stroke = "{palette.road}"
+stroke-width = 3
+stroke-linecap = "round"
+
+[roles."map.town"]
+fill = "{palette.foreground}"
+stroke = "#ffffff"
+stroke-width = 2
+
+[roles."map.label"]
+fill = "{palette.foreground}"
+
+[roles."map.tag"]
+fill = "#ffffff"
+fill-opacity = 0.9
+
+[roles."radar.light"]
+fill = "#5fd38a"
+
+[roles."radar.moderate"]
+fill = "#f2d640"
+
+[roles."radar.heavy"]
+fill = "#ef6a3a"
+
+[roles."terrain.pin"]
+stroke = "{palette.foreground}"
+stroke-width = 1.5
+
+[roles."terrain.pin.foot"]
+fill = "{palette.foreground}"
+
+[roles."terrain.tag"]
+fill = "#ffffff"
+fill-opacity = 0.92
+
+[roles."terrain.label"]
+fill = "{palette.foreground}"
+
+[roles."terrain.value"]
+fill = "{palette.primary}"
