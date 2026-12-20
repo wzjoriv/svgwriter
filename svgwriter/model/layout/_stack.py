@@ -202,7 +202,9 @@ class Stack(Layout, StackFlow):
         for child in children:
             child.__dict__.pop(SLOT_EXTRA, None)
             if isinstance(child, Spacer):
-                entries.append([child, None, child.grow])
+                sizes = [0.0 if side is None else resolve(side, scale) for side in (child.width, child.height)]
+                fixed = (child.width, child.height)[main] is not None
+                entries.append([child, BBox(0.0, 0.0, *sizes), 0.0 if fixed else child.grow])
                 continue
             prepare(child, reference)
             box = _child_bbox(child, measure)
@@ -218,7 +220,7 @@ class Stack(Layout, StackFlow):
         across = given_across if given_across is not None else max((size[cross] for size in sizes), default=0.0)
         for entry in entries:
             child, box = entry[0], entry[1]
-            if box is None or self._align != STRETCH or not resizable(child):
+            if box is None or self._align != STRETCH or isinstance(child, Spacer) or not resizable(child):
                 continue
             target = clamp(across, limits(child, cross, given_across, scale))
             sides: list[float | None] = [None, None]
@@ -236,10 +238,12 @@ class Stack(Layout, StackFlow):
         origin = (pad.left, pad.top)
         cursor = origin[main] + lead
         for (child, box, grow), size in zip(entries, sizes, strict=True):
-            if box is None:
-                cursor += max(free, 0.0) * grow / growth + gap + extra
-                continue
             length, thickness = size[main], size[cross]
+            if isinstance(child, Spacer):
+                cursor += length + (max(free, 0.0) * grow / growth if grow else 0.0) + gap + extra
+                continue
+            if box is None:
+                continue
             share = ALIGN_SHARE[self._align]
             offset = origin[cross] + (across - thickness) * share
             move(child, box, *((cursor, offset) if main == 0 else (offset, cursor)))
