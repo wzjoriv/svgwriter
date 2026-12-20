@@ -229,14 +229,18 @@ def test_surface_is_a_height_grid_facing_up() -> None:
         scene3d.surface(heights, face_colors=["red"])
 
 
+def _fills(view: scene3d.View3D) -> list[str]:
+    return [svg.Color.from_string(str(face.fill)).hex for face in view.faces]
+
+
 def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=0, elevation=60, distance=5)
     flat = scene3d.View3D(scene3d.surface([[0, 0, 0], [0, 0, 0]], 2, 1, material="flat",
                                           face_colors=["red", "blue"]), camera)
-    assert {face.fill.hex for face in flat.faces} == {"#ff0000", "#0000ff"}
+    assert set(_fills(flat)) == {"#ff0000", "#0000ff"}
     lit = scene3d.View3D(scene3d.surface([[0, 0], [0, 0]], face_colors=np.array([[1.0, 1.0, 1.0]])), camera)
     plain = scene3d.View3D(scene3d.surface([[0, 0], [0, 0]], material=scene3d.Lambert("white")), camera)
-    assert [face.fill.hex for face in lit.faces] == [face.fill.hex for face in plain.faces]
+    assert _fills(lit) == _fills(plain)
     with pytest.raises(ValueError, match="one color per face"):
         scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], face_colors=["red", "blue"])
     box = scene3d.box()
