@@ -257,6 +257,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     False
     """
     from ...model.attributes.cascade import resolve_styles
+    from ...model.attributes.rules import frozen_rules
     from ...model.elements import Text
     from ._perspective import bake_tree
 
@@ -300,17 +301,18 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
         stroke_under_fill(whole)
         return whole
     rendered = {id(e) for e in drawable_order(copy)} if color_glyphs else set()
-    for text in [e for e in copy.iter() if isinstance(e, Text)]:
-        if keep_text is not None and keep_text(text):
-            continue
-        parent = text.parent
-        assert parent is not None
-        outline = outlined(text)
-        index = parent.children.index(text)
-        parent.remove(text)
-        parent.insert(index, outline)
-        if id(text) in rendered and _has_color(text):
-            parent.insert(index + 1, _color_layer(text))
+    with frozen_rules():  # swapping a text for its outlines leaves the sheets the other texts match alone
+        for text in [e for e in copy.iter() if isinstance(e, Text)]:
+            if keep_text is not None and keep_text(text):
+                continue
+            parent = text.parent
+            assert parent is not None
+            outline = outlined(text)
+            index = parent.children.index(text)
+            parent.remove(text)
+            parent.insert(index, outline)
+            if id(text) in rendered and _has_color(text):
+                parent.insert(index + 1, _color_layer(text))
     stroke_under_fill(copy)
     return copy
 

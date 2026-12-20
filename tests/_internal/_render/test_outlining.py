@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+import pytest
+
+import svgwriter as svg
+from svgwriter._internal._render._rendering import renderable_copy
+from svgwriter.model.attributes import rules
+
+SHEET = '<style>.big { font-size: 40px }</style>'
+
+
+def _page(texts: str) -> svg.Document:
+    return svg.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">{SHEET}{texts}</svg>')
+
+
+def test_outlining_many_texts_collects_the_sheets_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    doc = _page("".join(f'<text x="0" y="{30 * row + 30}" class="{"big" if row % 2 else ""}">row {row}</text>'
+                        for row in range(6)))
+    collected: list[int] = []
+    real = rules._collect
+    monkeypatch.setattr(rules, "_collect", lambda root, by_class: collected.append(1) or real(root, by_class))
+    copy = renderable_copy(doc.root)
+    assert copy.find(svg.Text) is None
+    assert len(collected) <= 2
+
+
+def test_outlined_text_keeps_its_sheet_size() -> None:
+    doc = _page('<text x="0" y="50" class="big">W</text><text x="100" y="50">W</text>')
+    copy = renderable_copy(doc.root)
+    big, small = [group.bbox for group in copy.find_all(svg.Group) if group.children]
+    assert big.height > small.height * 2
