@@ -33,7 +33,7 @@ def _split_windows(root: Element) -> None:
         back = "hidden" if other == "visible" else "visible"
         parent = animation.parent
         for time, value in [*((b, other) for b in begins if b), *((e, back) for e in ends if e)]:
-            parent.append(Set("visibility", value, begin=time.strip()))
+            parent.add(Set("visibility", value, begin=time.strip()))
         parent.remove(animation)
 
 

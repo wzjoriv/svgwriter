@@ -32,7 +32,7 @@ doc.rect(80, 10, 60, 60, fill=svg.patterns.dots(gap=5, color="crimson", backgrou
 doc.rect(150, 10, 60, 60, fill=svg.patterns.noise(seed=7, density=0.4))
 ```
 
-```{svg-figure} pattern_catalogue
+```{svg-figure} pattern_catalog
 :alt: Every built-in pattern
 ```
 
@@ -52,7 +52,7 @@ bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient i
                    gap=4, padding=10)
 ```
 
-```{svg-figure} gradient_catalogue
+```{svg-figure} gradient_catalog
 :alt: Every built-in gradient
 ```
 
@@ -76,7 +76,7 @@ with doc.group(fill="teal") as blobs:
 blobs.filter = svg.filters.goo()                 # the circles melt together
 ```
 
-```{svg-figure} filter_catalogue
+```{svg-figure} filter_catalog
 :alt: Every built-in filter
 ```
 
@@ -105,7 +105,7 @@ doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
 
 A marker can be given by its preset name (`marker_end="arrow"`; an unknown name suggests the closest), and equal definitions are written once: three lines with `marker_end=svg.markers.arrow()` share one `<marker>`. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an `id=`, stay separate.
 
-```{svg-figure} marker_catalogue
+```{svg-figure} marker_catalog
 :alt: Every built-in marker
 ```
 

@@ -160,7 +160,7 @@ class TestRoundTrip:
         column = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=2)
         doc, _ = reopen(save(star, column))
         back_star, back_column = doc[0], doc[1]
-        back_star.points = 8
+        back_star.tips = 8
         back_column.gap = 10
         assert len(back_star.d) == 17
         assert back_column.bbox.height == pytest.approx(30)

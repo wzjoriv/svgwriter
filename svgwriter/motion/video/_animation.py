@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._constants import DEFAULT_FPS
-from ..._internal._registry import Catalogue, Registry
+from ..._internal._registry import Catalog, Registry
 from ._constants import TIME_SCALE, TIMECOUNT_RE
 from ._frames import Frame, frame_times, to_frame
 
@@ -41,7 +41,7 @@ Examples
 True
 >>> _ = svg.registry.renderer.unregister("myraster")
 """
-renderers: Final[Catalogue[Callable[[Document, float], FrameData]]] = Catalogue(RENDERERS)
+renderers: Final[Catalog[Callable[[Document, float], FrameData]]] = Catalog(RENDERERS)
 """Renderers by name, chosen with ``renderer="name"``: ``list()``, ``get(name)``."""
 
 

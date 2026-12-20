@@ -8,7 +8,7 @@ What moves, what starts it, and how values blend between keyframes. {doc}`../ani
 `svg.registry.animation` holds two kinds of animation, both reached as `el.animate.<name>()` and sharing
 one set of names, one `list()` and one unknown-name error.
 
-A **keyframe animation** takes the element's `svg.Motion` and returns it. It writes SMIL, so it plays in
+A **keyframe animation** takes the element's `svg.types.Motion` and returns it. It writes SMIL, so it plays in
 any browser:
 
 ```python
@@ -16,7 +16,7 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1) -> svg.Motion:
+def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1) -> svg.types.Motion:
     return motion.translate(0, -height, duration=duration / 2).translate(0, height, duration=duration / 2, begin=duration / 2)
 
 
@@ -36,7 +36,7 @@ def drift(element: svg.Element, seconds: float, *, speed: float = 20) -> None:
     element.translate(speed * seconds, 0)
 
 
-class Drifting(svg.Scene):
+class Drifting(svg.video.Scene):
     width, height, duration = 100, 40, 2.0
 
     def build(self, doc):
@@ -60,7 +60,7 @@ def lengthen(element: svg.Element, progress: float, *, extra: float = 40) -> Non
     element.width = element.home.width + extra * progress
 
 
-class Growing(svg.Scene):
+class Growing(svg.video.Scene):
     width, height, duration = 100, 20, 4.0
 
     def build(self, doc):

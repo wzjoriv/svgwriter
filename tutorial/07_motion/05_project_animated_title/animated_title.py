@@ -65,7 +65,7 @@ def orbit(element: svg.Element, seconds: float, *, front: bool = True, period: f
 # star wobbles with the built-in `wiggle`.
 
 # %%
-class Title(svg.Scene):
+class Title(svg.video.Scene):
     width, height, fps, duration = WIDTH, HEIGHT, 12, 4.0
 
     def build(self, doc: svg.Document) -> None:

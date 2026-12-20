@@ -53,7 +53,7 @@ class Composable(_Host):
         elements = [item for item in items if not isinstance(item, str)]
         if _animations(elements):
             host = _free(cast("Element", self))
-            host.extend([_free(item) for item in elements])
+            host.add_all([_free(item) for item in elements])
             return host
         return Group(*(_free(item) for item in (cast("Element", self), *elements)))
 
@@ -70,11 +70,11 @@ class Composable(_Host):
             return NotImplemented
         elements = [item for item in items if not isinstance(item, str)]
         if _animations(elements):
-            cast("Element", self).extend([_free(item) for item in elements])
+            cast("Element", self).add_all([_free(item) for item in elements])
             return self
         group = Group()
         replace_in_parent(cast("Element", self), group)
-        group.extend([cast("Element", self), *(_free(item) for item in elements)])
+        group.add_all([cast("Element", self), *(_free(item) for item in elements)])
         return group
 
     def __radd__(self, other: Iterable[Element]) -> Group:

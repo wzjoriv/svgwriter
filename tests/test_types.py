@@ -21,13 +21,17 @@ ALIASES = {
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
-    "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaletteSource",
+    "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
 }
 
 ANY_ALLOWED = {
+    # svg.batch columns: per-copy values of any attribute (a scalar, a sequence or an array)
+    "Batch.add(child)", "Batch.insert(child)", "Batch.remove(child)", "Batch.set(value)", "colormap(values)",
+    *(f"{name}({column})" for name in ("circles", "ellipses", "rects", "polygons", "polylines", "lines", "points",
+                                       "instances", "texts") for column in ("fill", "stroke", "points", "text")),
     # attribute values of any SVG attribute, from the generated element signatures
     *(f"{tag}.__init__({name})" for tag in ("Animate", "AnimateColor", "AnimateMotion", "AnimateTransform")
       for name in ("from_", "to", "by")),
@@ -136,9 +140,10 @@ def test_aliases_live_only_in_types(name):
     import svgwriter.model.color
     import svgwriter.model.elements
     import svgwriter.model.elements.filters
+    import svgwriter.model.theme
 
     modules = (svg, svgwriter.model.attributes, svgwriter.model.color, svgwriter.model.elements,
-               svgwriter.model.elements.filters, svg.ops, svg.video, svg.theme)
+               svgwriter.model.elements.filters, svg.ops, svg.video, svgwriter.model.theme)
     for module in modules:
         assert name not in getattr(module, "__all__", ())
         assert not hasattr(module, name)
@@ -167,7 +172,7 @@ reveal_type(r.contains((1, 2)))
 reveal_type(r.contains(np.zeros((3, 2))))
 p: svg.types.PointLike = (1.0, 2.0)
 reveal_type(svg.Matrix.translate(1, 2) @ p)
-operand: svg.types.FilterLike = svg.FeGaussianBlur(std_deviation=2)
+operand: svg.types.FilterLike = svg.elements.FeGaussianBlur(std_deviation=2)
 reveal_type(operand)
 key: svg.types.SortKey = "y"
 reveal_type(key)
@@ -229,7 +234,7 @@ dot = svg.circle(0, 0, 5)
 reveal_type(dot.effect.glow)
 reveal_type(dot.effect("glow"))
 reveal_type(svg.path("M0 0 L5 5").path_effect.roughen)
-motion: svg.Motion = svg.Motion(dot)
+motion: svg.elements.Motion = svg.elements.Motion(dot)
 reveal_type(motion.fade_in)
 motion.fade_in(1, bogus=2)
 """

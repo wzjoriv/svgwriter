@@ -23,7 +23,7 @@ import svgwriter as svg
 doc = svg.Document()                                    # sized to its content when saved or shown
 doc.rect(width=160, height=60, rx=12, fill=svg.LinearGradient.horizontal("gold", "tomato"))
 doc.circle(30, 30, 18, fill=(1, 1, 1, 0.8))             # colors: names, CSS, or 0-1 tuples (alpha too)
-doc += svg.paths.star(0, 0, 10, points=5, fill="navy").place(30, 30).rotate(15)
+doc += svg.paths.star(0, 0, 10, tips=5, fill="navy").place(30, 30).rotate(15)
 title = doc.text("svgwriter", x=104, y=35, font_size=15.3, text_anchor="middle")
 title[3:].fill = "navy"                                  # style a character range
 
@@ -83,7 +83,7 @@ ring.center = (190, 30)
 | Themes | `svg.Theme` palettes and role styles with `el.as_role("box")`; light, dark, sketch, paper and more built in; TOML theme files ([Themes](https://wzjoriv.github.io/svgwriter/stable/guides/themes.html)) |
 | Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()` (or `marker_end="arrow"`), 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/stable/guides/presets.html)) |
 | Effects | `shape.effect("neon")`, `text[4:9].effect("fire")`: glass, sticker, neon, smoke and more; text stays text; animated for GIF and video ([Filters](https://wzjoriv.github.io/svgwriter/stable/guides/filters.html)) |
-| Animation | SMIL and `el.animate` presets, `svg.Scene` rendered to SVG, GIF or video, letter-by-letter `stagger`, soft `wipe_in`/`wipe_out`, `svg.ops.interpolate(a, b, t)` morphs ([Animation](https://wzjoriv.github.io/svgwriter/stable/guides/animation.html)) |
+| Animation | SMIL and `el.animate` presets, `svg.video.Scene` rendered to SVG, GIF or video, letter-by-letter `stagger`, soft `wipe_in`/`wipe_out`, `svg.ops.interpolate(a, b, t)` morphs ([Animation](https://wzjoriv.github.io/svgwriter/stable/guides/animation.html)) |
 | Widgets | `svg.explore(fn)` and `element.explore()` with sliders and toggles in a notebook or a browser tab, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/stable/guides/widgets.html)) |
 | Formats | `doc.save("x.pdf")` (CMYK with `icc=`), `Document.open("x.pptx")`: 30+ formats chosen by name or extension, with format detection ([Export](https://wzjoriv.github.io/svgwriter/stable/guides/export.html)) |
 | Extending | `svg.registry.<kind>` adds formats, filters, themes, effects and converters with a decorator, or from a package ([Extending](https://wzjoriv.github.io/svgwriter/stable/guides/extending/index.html)) |

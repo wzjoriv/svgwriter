@@ -43,7 +43,7 @@ trail
 # %%
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-summit = trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
+summit = trail.add(svg.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
 trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d").above(summit, gap=4)
 trail
 

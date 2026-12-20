@@ -57,7 +57,7 @@ only, a function returns what it always has (a `Polygon` from `star`, a `Circle`
 ```python
 import numpy as np
 
-row = svg.paths.star(np.arange(5) * 30, 0, 10, points=[4, 5, 6, 7, 8], fill="gold")
+row = svg.paths.star(np.arange(5) * 30, 0, 10, tips=[4, 5, 6, 7, 8], fill="gold")
 print(row.tag, len(row.d.subpaths()))         # path 5
 dots = svg.path(fill="teal").circle(np.linspace(0, 100, 11), 0, 2)
 grid = svg.path().rect(np.arange(3)[:, None] * 12, np.arange(3) * 12, 10, 10)   # 3 x 3 squares
@@ -89,7 +89,7 @@ print(moved.tag)
 corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
-their parameters: assign one (`star.points = 7`) and the shape redraws, and a saved file opens as the class
+their parameters: assign one (`star.tips = 7`) and the shape redraws, and a saved file opens as the class
 again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
 (and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
@@ -100,7 +100,7 @@ unchanged; in the short form pass optional parameters beyond the second number (
 
 ```python
 row = svg.Document()
-row += svg.paths.star(30, 30, 24, points=5, fill="gold")
+row += svg.paths.star(30, 30, 24, tips=5, fill="gold")
 row += svg.paths.regular_polygon(90, 30, 24, 6, fill="teal")
 row += svg.paths.gear(150, 30, 24, teeth=10, fill="slategray")
 row += svg.paths.heart(210, 30, 40, fill="crimson")
@@ -109,7 +109,7 @@ row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stro
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
 row.fit_to_content(padding=6)
 star = svg.paths.Star(0, 0, 10)
-star.points = 6                            # redrawn with six tips
+star.tips = 6                            # redrawn with six tips
 print(star.points)
 ```
 

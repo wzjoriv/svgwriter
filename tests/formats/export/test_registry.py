@@ -34,7 +34,7 @@ class TestRegistry:
             svg.formats.reader("x.xlsx")
 
     def test_register_custom_and_duplicates(self) -> None:
-        class Count(svg.Format, name="count-test", extensions=(".cnt",), binary=False):
+        class Count(svg.formats.Format, name="count-test", extensions=(".cnt",), binary=False):
             """Number of top-level elements."""
 
             def write(self, document, **options):
@@ -43,7 +43,7 @@ class TestRegistry:
         assert drawing().export("count-test") == "2" and svg.formats.writer("a.cnt").description.startswith("Number")
         assert svg.formats.writer("a.cnt").writable and not svg.formats.get("count-test").readable
         with pytest.raises(ValueError, match="already registered"):
-            type("Again", (svg.Format,), {}, name="count-test")
+            type("Again", (svg.formats.Format,), {}, name="count-test")
         with pytest.raises(NotImplementedError, match="cannot be read"):
             svg.formats.get("count-test").read(b"")
         svg.registry.format.unregister("count-test")

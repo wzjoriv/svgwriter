@@ -174,7 +174,7 @@ class Format:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Count(svg.Format, name="count", extensions=(".count",), binary=False):
+    >>> class Count(svg.formats.Format, name="count", extensions=(".count",), binary=False):
     ...     \"\"\"The number of top-level elements.\"\"\"
     ...     def write(self, document, **options):
     ...         return str(len(document))

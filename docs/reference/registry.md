@@ -10,10 +10,10 @@ Every registry is a `Registry`: `name=` and `replace=` on registering, then `lis
 `unregister(name)`. An unknown name raises `svg.errors.UnknownNameError` with the closest names.
 
 ```{eval-rst}
-.. autoclass:: svgwriter.Registry
+.. autoclass:: svgwriter.registry.Registry
    :members: register, list, get, find, unregister
 
-.. autoclass:: svgwriter.Catalogue
+.. autoclass:: svgwriter.Catalog
    :members: list, get, find
 
 .. automodule:: svgwriter.library.registry

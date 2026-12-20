@@ -255,7 +255,7 @@ class PathShapes:
         return self._append([c for points_ in _point_sets(points) for c in Polyline(points_).outline()])
 
     def star(self, cx: NumbersLike, cy: NumbersLike, outer: NumbersLike, inner: NumbersLike | None = None,
-             *, points: NumbersLike | None = None, corner_radius: NumbersLike | None = None) -> Self:
+             *, tips: NumbersLike | None = None, corner_radius: NumbersLike | None = None) -> Self:
         """Append a star pointing up (:func:`svgwriter.paths.star`).
 
         Parameters
@@ -266,7 +266,7 @@ class PathShapes:
             Radius of the tips.
         inner : float or array_like, optional
             Radius of the notches. Defaults to None (half of `outer`).
-        points : int or array_like, optional
+        tips : int or array_like, optional
             Number of tips. Defaults to None (5).
         corner_radius : float or array_like, optional
             Fillet radius at every tip and notch. Defaults to None (sharp).
@@ -279,10 +279,10 @@ class PathShapes:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.path().star(0, 0, 10).star(30, 0, 10, points=6).d.subpaths())
+        >>> len(svg.path().star(0, 0, 10).star(30, 0, 10, tips=6).d.subpaths())
         2
         """
-        return self._named("star", cx=cx, cy=cy, outer=outer, inner=inner, points=points, corner_radius=corner_radius)
+        return self._named("star", cx=cx, cy=cy, outer=outer, inner=inner, tips=tips, corner_radius=corner_radius)
 
     def regular_polygon(self, cx: NumbersLike, cy: NumbersLike, radius: NumbersLike, sides: NumbersLike, *,
                         rotation: NumbersLike | None = None, corner_radius: NumbersLike | None = None) -> Self:

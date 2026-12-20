@@ -77,7 +77,7 @@ class TestScene:
         def dots(n=1):
             group = svg.group()
             for index in range(n):
-                group.append(svg.circle(10 + 20 * index, 10, 5))
+                group.add(svg.circle(10 + 20 * index, 10, 5))
             return group
 
         sweep = svg.sweep(dots, n=[1, 2, 3], duration=3, fps=2)
@@ -97,5 +97,5 @@ class TestScene:
         pytest.importorskip("pptx")
         with pytest.warns(svg.errors.ExportLossWarning, match="PowerPoint can.t play"):
             assert sweep.save(tmp_path / "bar.pptx").stat().st_size > 0
-        assert isinstance(sweep, svg.Scene) and isinstance(sweep, Sweep)
+        assert isinstance(sweep, svg.video.Scene) and isinstance(sweep, Sweep)
         assert "<animate" in sweep._repr_svg_()

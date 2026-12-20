@@ -10,7 +10,7 @@ needs_ffmpeg = pytest.mark.ffmpeg
 def _ball() -> svg.Document:
     doc = svg.Document(32, 24)
     ball = doc.circle(4, 12, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=4, to=28, dur=1, fill="freeze"))
+    ball.add(svg.Animate(attribute_name="cx", from_=4, to=28, dur=1, fill="freeze"))
     return doc
 
 
@@ -18,46 +18,46 @@ def _ball() -> svg.Document:
 def clip(tmp_path_factory):
     path = tmp_path_factory.mktemp("video") / "ball.mp4"
     _ball().save(path, fps=10)
-    return svg.Footage(path)
+    return svg.video.Footage(path)
 
 
 def _ball_x(image: svg.Image) -> int:
-    return int(np.argmin(image.rgba()[12, :, 1]))
+    return int(np.argmin(image.to_array(alpha=True)[12, :, 1]))
 
 
-def _ramp(count: int = 10, fps: float = 5) -> svg.Footage:
-    return svg.Footage.from_array(np.linspace(0, 1, count)[:, None, None] * np.ones((count, 4, 6)), fps=fps)
+def _ramp(count: int = 10, fps: float = 5) -> svg.video.Footage:
+    return svg.video.Footage.from_array(np.linspace(0, 1, count)[:, None, None] * np.ones((count, 4, 6)), fps=fps)
 
 
 class TestArrays:
     def test_from_array_shapes(self):
         assert _ramp()[0].shape == (4, 6)
-        assert svg.Footage.from_array([np.zeros((2, 3, 4)), np.ones((2, 3, 4))], fps=2)[1].rgba()[0, 0, 3] == 1.0
-        assert svg.Footage.from_array(np.zeros((2, 3, 5, 3), np.uint8), fps=1).width == 5
+        assert svg.video.Footage.from_array([np.zeros((2, 3, 4)), np.ones((2, 3, 4))], fps=2)[1].to_array(alpha=True)[0, 0, 3] == 1.0
+        assert svg.video.Footage.from_array(np.zeros((2, 3, 5, 3), np.uint8), fps=1).width == 5
 
     def test_from_images(self):
         frames = [svg.Image(np.full((2, 2, 3), value)) for value in (0.0, 1.0)]
-        assert svg.Footage.from_array(frames, fps=1).frame(1).rgba()[0, 0, 0] == 1.0
+        assert svg.video.Footage.from_array(frames, fps=1).frame(1).to_array(alpha=True)[0, 0, 0] == 1.0
 
     def test_bad_input(self):
         with pytest.raises(ValueError, match="at least one"):
-            svg.Footage.from_array([], fps=1)
+            svg.video.Footage.from_array([], fps=1)
         with pytest.raises(ValueError, match="frame 1 is"):
-            svg.Footage.from_array([np.zeros((2, 2)), np.zeros((3, 2))], fps=1)
+            svg.video.Footage.from_array([np.zeros((2, 2)), np.zeros((3, 2))], fps=1)
         with pytest.raises(ValueError, match="fps"):
-            svg.Footage.from_array(np.zeros((1, 2, 2)), fps=0)
+            svg.video.Footage.from_array(np.zeros((1, 2, 2)), fps=0)
 
     def test_slices_and_spans_are_views(self):
         ramp = _ramp()
         assert len(ramp[2:8]) == 6 and len(ramp[2:8][1:3]) == 2
-        assert ramp[2:8][1].rgba()[0, 0, 0] == ramp[3].rgba()[0, 0, 0]
-        assert [round(float(i.rgba()[0, 0, 0]) * 9) for i in ramp[::-3]] == [9, 6, 3, 0]
+        assert ramp[2:8][1]._rgba()[0, 0, 0] == ramp[3]._rgba()[0, 0, 0]
+        assert [round(float(i.to_array(alpha=True)[0, 0, 0]) * 9) for i in ramp[::-3]] == [9, 6, 3, 0]
         assert ramp.trim(1.0, 1.4).duration == pytest.approx(0.4) and len(ramp.trim(5)) == 0
         assert ramp[2:4]._source is ramp._source
 
     def test_at_clamps(self):
         ramp = _ramp()
-        assert ramp.frame(-1).rgba()[0, 0, 0] == 0.0 and ramp.frame(100).rgba()[0, 0, 0] == 1.0
+        assert ramp.frame(-1)._rgba()[0, 0, 0] == 0.0 and ramp.frame(100)._rgba()[0, 0, 0] == 1.0
         with pytest.raises(IndexError):
             ramp[10]
 
@@ -66,9 +66,9 @@ class TestArrays:
         video = doc.add(_ramp())
         assert isinstance(video, svg.Video) and video.tag == "image" and video.parent is doc.root
         assert video.clone().footage is video.footage
-        assert svg.Video(_ramp(), time=10).rgba()[0, 0, 0] == 1.0
+        assert svg.Video(_ramp(), time=10).to_array(alpha=True)[0, 0, 0] == 1.0
         video.time = 1.0
-        assert video.time == 1.0 and video.rgba()[0, 0, 0] == pytest.approx(5 / 9, abs=1 / 255)
+        assert video.time == 1.0 and video.to_array(alpha=True)[0, 0, 0] == pytest.approx(5 / 9, abs=1 / 255)
         assert "data:image/png" in doc.to_string()
 
     def test_four_d_arrays_never_become_video(self):
@@ -78,7 +78,7 @@ class TestArrays:
 
     def test_missing_file(self, tmp_path):
         with pytest.raises(FileNotFoundError):
-            svg.Footage(tmp_path / "none.mp4")
+            svg.video.Footage(tmp_path / "none.mp4")
 
     def test_gif_without_ffmpeg(self, tmp_path, monkeypatch):
         monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
@@ -116,7 +116,7 @@ class TestFile:
     def test_save_copies_a_whole_file_and_encodes_views(self, clip, tmp_path):
         copy = clip.save(tmp_path / "copy.mp4")
         assert copy.read_bytes() == clip.path.read_bytes()
-        part = svg.Footage(clip.trim(0.5).save(tmp_path / "part.webm"))
+        part = svg.video.Footage(clip.trim(0.5).save(tmp_path / "part.webm"))
         assert len(part) == 5 and part.width == 32
         assert clip[::2].save(tmp_path / "frames.png").name == "frames_%04d.png"
         assert len(list(tmp_path.glob("frames_*.png"))) == 5

@@ -10,7 +10,7 @@ from svgwriter.errors import FFmpegNotFoundError
 from svgwriter.motion.video import Scene
 
 
-class Orbit(svg.Scene):
+class Orbit(svg.video.Scene):
     width, height, fps, duration = 20, 10, 4, 1.0
 
     def build(self, doc: svg.Document) -> None:
@@ -62,7 +62,7 @@ def test_render_moves_and_plays_smil() -> None:
     scene = Orbit()
     assert scene.snapshot(0.5).export("png").startswith(b"\x89PNG") and scene.dot.cx == 10
     doc = svg.Document(10, 10)
-    doc.circle(5, 5, 1).append(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
+    doc.circle(5, 5, 1).add(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
     smil = Scene(doc, name="pulse")
     assert smil.name == "pulse" and len(list(smil.frames())) == 30
 
@@ -96,7 +96,7 @@ def test_a_document_cannot_replace_a_scene_classes_build():
     assert Scene(svg.Document(20, 10)).document.root.get("viewBox").width == 20
 
 
-class _Stacked(svg.Scene):
+class _Stacked(svg.video.Scene):
     width, height, duration = 120, 80, 1.0
 
     def build(self, doc: svg.Document) -> None:
@@ -122,7 +122,7 @@ def test_frames_keep_the_transform_of_placed_text() -> None:
     import numpy as np
     import skia
 
-    class Placed(svg.Scene):
+    class Placed(svg.video.Scene):
         width, height, fps, duration = 120, 60, 2, 1.0
 
         def build(self, doc: svg.Document) -> None:

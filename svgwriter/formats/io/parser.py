@@ -4,7 +4,6 @@ Read SVG text back into the element model using ``xml.etree``.
 
 from __future__ import annotations
 
-import enum
 import warnings
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Final
@@ -19,6 +18,7 @@ from ..._internal._constants import (
     XLINK_NS,
     XML_NS,
 )
+from ..._internal._enums import Strictness
 from ...errors import SvgParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
@@ -61,34 +61,6 @@ class _Builder(ET.TreeBuilder):
             self.prefixes.setdefault(uri, prefix)
 
 
-class Strictness(enum.IntEnum):
-    """How to treat unknown elements and unsupported attributes while parsing.
-
-    Members are ordered by severity, so they compare as integers.
-
-    Attributes
-    ----------
-    LENIENT : int
-        Accept everything silently; unknown elements become generic elements.
-    WARN : int
-        Accept everything but emit a warning for each problem.
-    STRICT : int
-        Raise :class:`SvgParseError` on the first problem.
-
-    See Also
-    --------
-    parse : Parse SVG text using one of these levels.
-
-    Examples
-    --------
-    >>> from svgwriter.formats.io import Strictness
-    >>> Strictness.STRICT > Strictness.LENIENT
-    True
-    """
-
-    LENIENT = 0
-    WARN = 1
-    STRICT = 2
 
 
 def _complain(message: str, strictness: Strictness) -> None:

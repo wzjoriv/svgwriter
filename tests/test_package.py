@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 import os
 import pkgutil
+import re
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,7 @@ def test_metadata() -> None:
 
 
 def test_all_names_resolve() -> None:
-    for module_name in ("svgwriter", "svgwriter.model.elements", "svgwriter.formats.io", "svgwriter.model.attributes", "svgwriter.model.pathdata", "svgwriter.formats.export", "svgwriter.model.transform", "svgwriter.model.color", "svgwriter.library.paths", "svgwriter.model.theme", "svgwriter.model.elements.filters", "svgwriter.model.elements.structure", "svgwriter.model.elements.shapes", "svgwriter.aliases", "svgwriter.ops", "svgwriter.motion.video", "svgwriter.tools.cli", "svgwriter.library.registry", "svgwriter.tools.project", "svgwriter.tools.widgets"):
+    for module_name in ("svgwriter", "svgwriter.model.elements", "svgwriter.formats.io", "svgwriter.model.attributes", "svgwriter.model.pathdata", "svgwriter.formats.export", "svgwriter.model.transform", "svgwriter.model.color", "svgwriter.library.paths", "svgwriter.model.theme", "svgwriter.model.elements.filters", "svgwriter.model.elements.structure", "svgwriter.model.elements.shapes", "svgwriter._aliases", "svgwriter.ops", "svgwriter.motion.video", "svgwriter.tools.cli", "svgwriter.library.registry", "svgwriter.tools.project", "svgwriter.tools.widgets"):
         module = importlib.import_module(module_name)
         for name in module.__all__:
             assert getattr(module, name) is not None, f"{module_name}.{name}"
@@ -82,8 +83,8 @@ def test_import_budget() -> None:
 
 
 def test_lazy_names_listed_and_resolved() -> None:
-    lazy = ("math", "scene3d", "charts", "geo", "graphs", "ops", "video", "Scene", "Video", "Footage", "renderers",
-            "Typeface", "project", "Project", "widgets", "path_effects", "control", "sweep")
+    lazy = ("math", "scene3d", "charts", "geo", "graphs", "ops", "video", "Video", "renderers",
+            "Typeface", "Project", "widgets", "path_effects", "control", "sweep")
     assert set(lazy) <= set(dir(svg))
     assert all(getattr(svg, name) is not None for name in lazy)
     assert callable(svg.ops.wireframe) and callable(svg.ops.interpolate) and "union" in dir(svg.ops)
@@ -219,3 +220,36 @@ def test_docstring_examples(module_name: str) -> None:
 def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
     with pytest.raises(AttributeError, match=hint.replace("(", r"\(").replace(")", r"\)")):
         getattr(svg, name)
+
+
+TOP_LEVEL = """
+    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath Color
+    Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
+    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Overlay PageSize Path PathData Pattern
+    Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
+    Svg Symbol TSpan Text TextBlock TextPath Theme Title Transform Typeface Unit Use VStack Video ViewBox a
+    angle animate animate_motion animate_transform animations batch callouts capabilities charts circle
+    clip_path clipboard cm colors component components control controls converters defs deg desc drawing
+    effects elements ellipse em errors events explore filter filters fonts formats geo gradients graphs
+    group image inch interactions interpolators io latex length line linear_gradient marker markers mask
+    math mm ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
+    rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
+    themes title tspan turn types units use video widgets
+""".split()
+"""The public top-level names; a change here is a change to the API (see the naming policy)."""
+
+
+def test_top_level_names_are_the_snapshot():
+    assert dir(svg) == sorted(TOP_LEVEL)
+    for name in TOP_LEVEL:
+        assert getattr(svg, name) is not None
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("set", "svg.elements.Set"), ("BlendMode", "svg.types.BlendMode"),
+    ("Scene", "svg.video.Scene"), ("Footage", "svg.video.Footage"), ("Catalogue", "svg.Catalog"),
+    ("Registry", "svg.registry.Registry"), ("Format", "svg.formats.Format"), ("color", "svg.Color"),
+])
+def test_former_top_level_names_name_their_new_home(old, new):
+    with pytest.raises(AttributeError, match=re.escape(new)):
+        getattr(svg, old)

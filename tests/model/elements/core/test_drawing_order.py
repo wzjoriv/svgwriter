@@ -1,4 +1,4 @@
-"""Drawing order: to_front, to_back, bring_forward, send_backward, swap, sort and z."""
+"""Drawing order: to_front, to_back, bring_forward, send_backward, swap, sort and z_index."""
 
 import numpy as np
 import pytest
@@ -113,16 +113,16 @@ def test_sort_by_key_and_name():
 
 def test_z_is_python_side():
     dot = svg.circle(0, 0, 1)
-    assert dot.z == 0
-    dot.z = 2.5
-    assert dot.z == 2.5 and "z=" not in str(dot)
-    assert dot.clone().z == 2.5
-    dot.z = None
-    assert dot.z == 0
+    assert dot.z_index == 0
+    dot.z_index = 2.5
+    assert dot.z_index == 2.5 and "z=" not in str(dot)
+    assert dot.clone().z_index == 2.5
+    dot.z_index = None
+    assert dot.z_index == 0
 
 
 def test_light_z_stays_an_attribute():
-    light = svg.FePointLight(1, 2, 3)
+    light = svg.elements.FePointLight(1, 2, 3)
     assert light.z == 3
     light.z = 5
     assert 'z="5"' in str(light)
@@ -131,16 +131,16 @@ def test_light_z_stays_an_attribute():
 def test_sort_by_z_is_stable():
     items = [svg.circle(0, 0, r) for r in range(5)]
     for item, depth in zip(items, (1, None, -1, 1, None), strict=True):
-        item.z = depth
-    g = svg.group(*items).sort(key="z")
+        item.z_index = depth
+    g = svg.group(*items).sort(key="z_index")
     assert [c.r for c in g] == [2, 1, 4, 0, 3]
 
 
 def test_document_sort():
     doc = svg.Document(10, 10)
     top, base = doc.circle(5, 5, 2), doc.circle(5, 5, 4)
-    top.z = 1
-    assert doc.sort(key="z") is doc
+    top.z_index = 1
+    assert doc.sort(key="z_index") is doc
     assert list(doc) == [base, top]
     assert doc.root.children[0] is base
 
@@ -150,18 +150,18 @@ def test_batch_z_compact():
     before = dots.to_string()
     dots.item_z = [3, 1, 2, 1]
     assert dots.to_string() == before
-    dots.sort(key="z")
+    dots.sort(key="z_index")
     assert dots.compact
     assert dots.column("cx").tolist() == [10, 30, 20, 0]
     assert dots.column("r").tolist() == [2, 4, 3, 1]
     assert dots.item_z.tolist() == [1, 1, 2, 3]
-    assert [item.z for item in dots] == [1, 1, 2, 3]
+    assert [item.z_index for item in dots] == [1, 1, 2, 3]
 
 
 def test_batch_z_reverse_and_scalar():
     dots = svg.batch.circles([0, 10, 20], 0, 1)
     dots.item_z = [1, 3, 2]
-    assert dots.sort(key="z", reverse=True).column("cx").tolist() == [10, 20, 0]
+    assert dots.sort(key="z_index", reverse=True).column("cx").tolist() == [10, 20, 0]
     dots.item_z = 7
     assert dots.item_z.tolist() == [7, 7, 7]
     with pytest.raises(ValueError):
@@ -173,14 +173,14 @@ def test_batch_z_polylines_and_transforms():
     lines.translate([0, 5, 9])
     expected = [lines.item_markup()[i] for i in (2, 0, 1)]
     lines.item_z = [1, 2, 0]
-    assert lines.sort(key="z").item_markup() == expected
+    assert lines.sort(key="z_index").item_markup() == expected
 
 
 def test_batch_z_expanded():
     dots = svg.batch.circles([0, 10, 20], 0, 1).expand()
     dots.item_z = [2, 0, 1]
-    assert [item.z for item in dots] == [2, 0, 1]
-    dots.sort(key="z")
+    assert [item.z_index for item in dots] == [2, 0, 1]
+    dots.sort(key="z_index")
     assert [item.cx for item in dots] == [10, 20, 0]
 
 
@@ -191,7 +191,20 @@ def test_batch_sort_other_key_expands():
 
 
 def test_z_keyword_sets_the_depth_except_on_lights():
-    rect = svg.rect(width=1, height=1, z=3)
-    assert rect.z == 3 and "z=" not in str(rect)
-    assert svg.group(z=-1).z == -1 and svg.circle(0, 0, 1, z=2).z == 2
-    assert 'z="3"' in str(svg.FePointLight(1, 2, 3)) and 'z="4"' in str(svg.FeSpotLight(z=4))
+    rect = svg.rect(width=1, height=1, z_index=3)
+    assert rect.z_index == 3 and "z=" not in str(rect)
+    assert svg.group(z_index=-1).z_index == -1 and svg.circle(0, 0, 1, z_index=2).z_index == 2
+    assert 'z="3"' in str(svg.elements.FePointLight(1, 2, 3)) and 'z="4"' in str(svg.elements.FeSpotLight(z=4))
+
+
+def test_z_names_z_index() -> None:
+    with pytest.raises(AttributeError, match="z_index"):
+        _ = svg.rect(0, 0, 1, 1).z
+    with pytest.raises(TypeError, match="z_index"):
+        svg.rect(0, 0, 1, 1, z=2)
+    with pytest.raises(AttributeError, match="add"):
+        svg.group().append(svg.rect(0, 0, 1, 1))
+    with pytest.raises(TypeError, match="attributes="):
+        svg.rect(0, 0, 1, 1, attrs={"data-a": 1})
+    with pytest.raises(TypeError, match="tips"):
+        svg.paths.star(0, 0, 10, points=5)

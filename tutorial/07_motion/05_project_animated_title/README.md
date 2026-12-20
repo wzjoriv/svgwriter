@@ -63,7 +63,7 @@ themselves, one after the other, so the ring closes round the planet. The title 
 star wobbles with the built-in `wiggle`.
 
 ```python
-class Title(svg.Scene):
+class Title(svg.video.Scene):
     width, height, fps, duration = WIDTH, HEIGHT, 12, 4.0
 
     def build(self, doc: svg.Document) -> None:
@@ -104,7 +104,7 @@ title = Title()
 title.snapshot(3.0)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="400"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 1 of Project: an animated title" width="400"></p>
 
 A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
 
@@ -112,7 +112,7 @@ A still of any moment with `at(seconds)`: here the first half second, while the 
 title.snapshot(0.5)
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="400"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Project: an animated title" width="400"></p>
 
 `bake()` turns the Python motion into animation a browser plays on its own.
 
@@ -121,7 +121,7 @@ baked = title.bake()
 baked
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="400"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 3 of Project: an animated title" width="400"></p>
 
 Save an animated SVG and a small GIF. Next: [8.1 Live preview](../../08_interactivity/01_live_preview/)
 redraws a picture every time you save.

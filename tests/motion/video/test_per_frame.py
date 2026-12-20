@@ -23,7 +23,7 @@ def registered():
     del sway.per_frame
 
 
-class Stage(svg.Scene):
+class Stage(svg.video.Scene):
     width, height, fps, duration = 40, 40, 4, 1.0
 
     def build(self, doc: svg.Document) -> None:
@@ -184,7 +184,7 @@ def widen(element: svg.Element, progress: float, *, extra: float = 10.0) -> None
 
 
 class TestProgress:
-    def width(self, scene: svg.Scene, seconds: float) -> float:
+    def width(self, scene: svg.video.Scene, seconds: float) -> float:
         return float(str(scene.snapshot(seconds).root[-1].get("width")))
 
     def test_detected_once_at_registration(self) -> None:
@@ -250,7 +250,7 @@ class TestSnapshotProgress:
         with pytest.raises(ValueError, match="0 to 1"):
             Stage().snapshot(progress=1.5)
 
-        class Open(svg.Scene):
+        class Open(svg.video.Scene):
             width, height = 10, 10
 
         with pytest.raises(ValueError, match="duration"):

@@ -58,7 +58,7 @@ TILE = 96
 tile = svg.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
 
 masked = tile & svg.circle(48, 48, 46)
-cut = tile - svg.paths.star(48, 48, 40, points=5)
+cut = tile - svg.paths.star(48, 48, 40, tips=5)
 label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
                  fill="white")
 label.center = (TILE / 2, TILE / 2)

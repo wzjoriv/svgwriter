@@ -226,7 +226,7 @@ class Output:
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 20)
         >>> ball = doc.circle(10, 10, 5)
-        >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
+        >>> _ = ball.add(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
         >>> doc.snapshot(1.0)[0].get("cx")
         '50'
         >>> button = doc.rect(0, 0, 10, 10, id="go")
@@ -646,7 +646,7 @@ class Output:
     def draw_on(self, target: Any, **options: Any) -> Any:
         """Draw onto a live *target* you already have: a skia canvas, matplotlib axes or a figure, ...
 
-        The converter in ``svg.registry.converter`` that :meth:`~svgwriter.Converter.draws_on` the target
+        The converter in ``svg.registry.converter`` that :meth:`~svgwriter.formats.Converter.draws_on` the target
         paints it (yours first, newest first, then the built-in ones), so a plugin adds a target by
         registering a converter. Built in:
 
@@ -878,7 +878,7 @@ class Output:
     ) -> Footage:
         """Render the document's SMIL animation frame by frame into a video, kept in the video cache.
 
-        For motion written in Python, use a :class:`~svgwriter.Scene`, which has the same method.
+        For motion written in Python, use a :class:`~svgwriter.video.Scene`, which has the same method.
 
         Parameters
         ----------

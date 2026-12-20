@@ -31,7 +31,7 @@ The scene gives each shape its animation in `build`: the gears turn, and the sig
 `wiggle`. `step` still runs on every frame for anything else, here a clock showing the time.
 
 ```python
-class Workshop(svg.Scene):
+class Workshop(svg.video.Scene):
     width, height, fps, duration = 320, 180, 24, 2.0
 
     def build(self, doc: svg.Document) -> None:
@@ -53,7 +53,7 @@ workshop = Workshop()
 workshop
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Per-frame animations" width="320"></p>
 
 `bake()` turns the Python motion into animation a browser can play on its own, and saving the scene
 as `.svg` or `.pptx` does the same. Next: [7.3 Scenes and video](../03_scenes/) moves shapes frame by frame
@@ -64,7 +64,7 @@ baked = workshop.bake()
 baked.snapshot(1.0)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Per-frame animations" width="320"></p>
 
 ```python
 if __name__ == "__main__":

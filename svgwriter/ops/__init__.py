@@ -21,6 +21,7 @@ import types
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from ._layout import settle, settled
     from ._path_effects import dash, roughen, stamp, taper
     from ._render import encode, rasterize
     from ._skia import from_skia, to_skia
@@ -82,6 +83,8 @@ __all__ = [
     "tangent_at",
     "tangent_at_length",
     "taper",
+    "settle",
+    "settled",
     "text_outline",
     "text_width",
     "to_skia",
@@ -99,6 +102,8 @@ _LAZY = {
     "rasterize": "_render",
     "from_skia": "_skia",
     "to_skia": "_skia",
+    "settle": "_layout",
+    "settled": "_layout",
     "text_outline": "_text_ops",
     "text_width": "_text_ops",
     "distribute": "along",

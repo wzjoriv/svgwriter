@@ -21,7 +21,7 @@ columns the second, as in numpy.
 ```python
 WIDTH, HEIGHT, PHOTO = 400, 600, 440
 mountain = svg.Image.open("assets/fuji.jpg")
-crop = mountain.rgba()[40:40 + PHOTO, 200:200 + WIDTH].copy()
+crop = mountain.to_array(alpha=True)[40:40 + PHOTO, 200:200 + WIDTH].copy()
 print(mountain.shape, "->", crop.shape[:2])
 svg.Image(crop)
 ```
@@ -30,7 +30,7 @@ svg.Image(crop)
 (533, 800) -> (440, 400)
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="404"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Project: a photo poster" width="404"></p>
 
 Pixels are numbers, so you can paint with numpy: the bottom of the photo fades into the poster's ink blue.
 
@@ -41,7 +41,7 @@ crop[..., :3] = crop[..., :3] * (1 - fade) + INK * fade
 svg.Image(crop)
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="404"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Project: a photo poster" width="404"></p>
 
 Place the photo on the poster. A vignette filter darkens its edges like an old print, and a warm filter on
 the group around it adds a golden light. One element takes one filter, so the group carries the second.
@@ -56,7 +56,7 @@ frame += photo
 poster
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="400"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Project: a photo poster" width="400"></p>
 
 A dotted band from `svg.patterns` along the bottom, for the small print.
 
@@ -68,7 +68,7 @@ poster.text("JAPAN  ·  HONSHU  ·  3,776 m", font_size=14, letter_spacing=3, fi
 poster
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="400"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Project: a photo poster" width="400"></p>
 
 The title sits over the bottom of the photo, its foot 10 units below the photo's bottom edge, and gets a drop
 shadow so it stands out from the photo.
@@ -80,7 +80,7 @@ title.filter = svg.filters.drop_shadow(0, 4, blur=4, color="black", opacity=0.6)
 poster
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="400"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Figure 5 of Project: a photo poster" width="400"></p>
 
 The line 16 units under it snows. The effect keeps it as real text and plays in a browser.
 
@@ -91,7 +91,7 @@ line.effect("snow")
 poster
 ```
 
-<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="400"></p>
+<p align="center"><img src="outputs/13-1.png" alt="Figure 6 of Project: a photo poster" width="400"></p>
 
 Save the poster as an SVG and a PNG; `seconds=4` picks the moment of the snow to print.
 Next: [5.1 Typography](../../05_text/01_typography/) styles text.

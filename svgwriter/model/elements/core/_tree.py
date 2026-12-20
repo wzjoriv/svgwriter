@@ -92,7 +92,7 @@ def share_definition(target: Element, root: Element) -> Element:
     entry = copies.get(id(target))
     if entry is None:
         entry = copies[id(target)] = (target, deepcopy(target))
-        root.defs().append(entry[1])  # type: ignore[attr-defined]
+        root.defs.add(entry[1])  # type: ignore[attr-defined]
     return entry[1]
 
 
@@ -141,7 +141,7 @@ def _refresh(copy: Element, source: Element, root: Element) -> None:
     for child in fresh.children:
         if isinstance(child, Element):
             child.parent = None
-        copy.append(child)
+        copy.add(child)
 
 
 def refresh_from(copy: Element, source: Element, root: Element) -> None:
@@ -234,7 +234,7 @@ def _localize(element: Element, root: Element) -> None:
             twin = _equal_definition(target, root)
             if twin is not None and _repoint(element, target, twin):
                 continue
-            root.defs().append(target)  # type: ignore[attr-defined]
+            root.defs.add(target)  # type: ignore[attr-defined]
         elif foreign_definition(target, root):
             _point_at_copy(element, target, root)
 
@@ -267,7 +267,7 @@ def _equal_definition(target: Element, root: Element) -> Element | None:
     """
     if target.tag not in _SHAREABLE or not target._auto_id:
         return None
-    candidates = [c for c in root.defs().children if getattr(c, "tag", None) == target.tag]  # type: ignore[attr-defined]
+    candidates = [c for c in root.defs.children if getattr(c, "tag", None) == target.tag]  # type: ignore[attr-defined]
     if not candidates:
         return None
     wanted = _definition_text(target)
@@ -327,8 +327,8 @@ class TreeEditing(_Host):
 
     __slots__ = ()
 
-    def append(self, child: C) -> C:
-        """Append a child element or text node and return it.
+    def add(self, child: C) -> C:
+        """Add a child element or text node at the end and return it.
 
         Anything :meth:`Document.add <svgwriter.Document.add>` accepts is converted the same way
         (documents, matplotlib figures, graphs, numpy arrays, PIL images, ``_repr_svg_`` objects; see
@@ -340,12 +340,12 @@ class TreeEditing(_Host):
         Parameters
         ----------
         child : Element or str
-            The child to append.
+            The child to add.
 
         Returns
         -------
         Element or str
-            The appended child (the converted element for a foreign object).
+            The added child (the converted element for a foreign object).
 
         Raises
         ------
@@ -362,7 +362,7 @@ class TreeEditing(_Host):
         --------
         >>> import svgwriter as svg
         >>> g = svg.group()
-        >>> g.append(svg.circle(0, 0, 1)).tag
+        >>> g.add(svg.circle(0, 0, 1)).tag
         'circle'
         """
         from ._element import Element
@@ -393,7 +393,7 @@ class TreeEditing(_Host):
         if isinstance(child, Element):
             self._define_references(child)
             for follower in child.__dict__.pop(FOLLOWERS, ()):  # layers isolated before the child had a parent
-                self.append(follower)
+                self.add(follower)
         return child
 
     def _define_references(self, subtree: Element) -> None:
@@ -408,24 +408,27 @@ class TreeEditing(_Host):
         for element in subtree.iter():
             _localize(element, root)
 
-    def extend(self, children: Iterable[Child]) -> None:
-        """Append every child in *children*.
+    def add_all(self, children: Iterable[C]) -> list[C]:
+        """Add every child in *children* at the end and return them as a list.
 
         Parameters
         ----------
         children : iterable of Element or str
-            The children to append, in order.
+            The children to add, in order.
+
+        Returns
+        -------
+        list of Element or str
+            The added children (converted elements for foreign objects).
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> g = svg.group()
-        >>> g.extend([svg.circle(0, 0, 1), svg.circle(1, 1, 1)])
-        >>> len(g)
-        2
+        >>> len(g.add_all([svg.circle(0, 0, 1), svg.circle(1, 1, 1)])), len(g)
+        (2, 2)
         """
-        for child in children:
-            self.append(child)
+        return [self.add(child) for child in children]
 
     def insert(self, index: int, child: C) -> C:
         """Insert a child at *index* and return it.
@@ -451,7 +454,7 @@ class TreeEditing(_Host):
         ['rect', 'circle']
         """
         followers = child.__dict__.pop(FOLLOWERS, ()) if hasattr(child, "__dict__") else ()
-        child = self.append(child)
+        child = self.add(child)
         self.children.insert(index, self.children.pop())
         for offset, follower in enumerate(followers, 1):
             self.insert(index + offset, follower)
@@ -478,7 +481,7 @@ class TreeEditing(_Host):
         >>> g.remove(c)
         >>> len(g)
         0
-        >>> _ = g.append(c)
+        >>> _ = g.add(c)
         >>> c.remove()
         >>> c.parent is None
         True
@@ -537,4 +540,4 @@ class TreeEditing(_Host):
     def text_content(self, value: str) -> None:
         self.clear()
         if value:
-            self.append(value)  # type: ignore[arg-type]
+            self.add(value)  # type: ignore[arg-type]

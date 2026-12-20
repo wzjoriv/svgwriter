@@ -23,7 +23,7 @@ __all__ = ["SceneOutput"]
 
 
 class SceneOutput:
-    """:meth:`to_video` and :meth:`save`, mixed into :class:`~svgwriter.Scene`."""
+    """:meth:`to_video` and :meth:`save`, mixed into :class:`~svgwriter.video.Scene`."""
 
     name: str
     fps: float
@@ -92,7 +92,7 @@ class SceneOutput:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Grow(svg.Scene):
+        >>> class Grow(svg.video.Scene):
         ...     width, height, duration = 40, 40, 1.0
         ...     def build(self, doc):
         ...         self.dot = doc.circle(20, 20, 4, fill="tomato")
@@ -145,7 +145,7 @@ class SceneOutput:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Still(svg.Scene):
+        >>> class Still(svg.video.Scene):
         ...     width, height, duration = 8, 6, 1.0
         >>> Still().save("still.mp4", ffmpeg="no-such-ffmpeg")
         Traceback (most recent call last):

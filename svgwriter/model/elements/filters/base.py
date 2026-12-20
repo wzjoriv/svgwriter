@@ -28,7 +28,7 @@ class StandardInput(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.StandardInput.SOURCE_ALPHA.value
+    >>> svg.types.StandardInput.SOURCE_ALPHA.value
     'SourceAlpha'
     """
 
@@ -60,7 +60,7 @@ def _resolve_input(value: FilterInput | None) -> StandardInput | str | None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.elements.filters.base import _resolve_input
-    >>> _resolve_input(svg.FeOffset(id="shift"))
+    >>> _resolve_input(svg.elements.FeOffset(id="shift"))
     'shift-out'
     >>> _resolve_input("SourceAlpha")
     'SourceAlpha'
@@ -91,7 +91,7 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeOffset(result="shifted"))
+    >>> str(svg.elements.FeOffset(result="shifted"))
     '<feOffset result="shifted" dx="0" dy="0"/>'
     """
 
@@ -106,7 +106,7 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeOffset(id="shift").result
+        >>> svg.elements.FeOffset(id="shift").result
         'shift-out'
         """
         name = self.attributes.get("result")
@@ -130,8 +130,8 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
         Examples
         --------
         >>> import svgwriter as svg
-        >>> blur = svg.FeGaussianBlur(2, in_="SourceAlpha")
-        >>> shifted = svg.FeOffset(2, 2, in_=blur)
+        >>> blur = svg.elements.FeGaussianBlur(2, in_="SourceAlpha")
+        >>> shifted = svg.elements.FeOffset(2, 2, in_=blur)
         >>> shifted.sources() == [blur]
         True
         """
@@ -195,7 +195,7 @@ class SingleInput(FilterPrimitive):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeOffset(in_="SourceAlpha"))
+    >>> str(svg.elements.FeOffset(in_="SourceAlpha"))
     '<feOffset in="SourceAlpha" dx="0" dy="0"/>'
     """
 
@@ -219,7 +219,7 @@ class TwoInputs(SingleInput):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeBlend(in_="SourceGraphic", in2="shade"))
+    >>> str(svg.elements.FeBlend(in_="SourceGraphic", in2="shade"))
     '<feBlend in="SourceGraphic" in2="shade"/>'
     """
 

@@ -100,7 +100,7 @@ class TestPageSize:
         box = svg.Document(size=svg.sizes.letter.landscape).root.get("viewBox")
         assert (box.width, box.height) == (11.0, 8.5)
 
-        class Story(svg.Scene):
+        class Story(svg.video.Scene):
             size = svg.sizes.instagram_story
 
         assert (Story.width, Story.height) == (1080.0, 1920.0)
@@ -109,8 +109,8 @@ class TestPageSize:
         assert config.size == "icon"
         assert dataclasses.replace(config, size=svg.sizes.icon).size.width == 512.0
 
-    def test_catalogue_lookup(self) -> None:
-        assert isinstance(svg.sizes, svg.Catalogue) and svg.sizes.find("a4-landscape") == svg.sizes.a4.landscape
+    def test_catalog_lookup(self) -> None:
+        assert isinstance(svg.sizes, svg.Catalog) and svg.sizes.find("a4-landscape") == svg.sizes.a4.landscape
         assert svg.sizes.find("nope") is None and svg.sizes.get("letter") == svg.sizes.letter
         assert not hasattr(svg, "page_size") and not hasattr(svg, "size")
 
@@ -137,14 +137,14 @@ class TestPageSize:
 
 class TestScene:
     def test_named_size_sets_width_and_height(self) -> None:
-        class Story(svg.Scene):
+        class Story(svg.video.Scene):
             size = "instagram-story"
 
         assert (Story.width, Story.height) == (1080.0, 1920.0)
         assert Story().document.root.get("viewBox").height == 1920.0
 
     def test_subclass_width_overrides_inherited_size(self) -> None:
-        class Base(svg.Scene):
+        class Base(svg.video.Scene):
             size = "favicon"
 
         class Wide(Base):

@@ -100,7 +100,7 @@ def test_optical_sizing_follows_the_size_unless_opsz_is_set():
 
 def test_attributes_live_in_the_inline_style_and_inherit():
     group = svg.Group(font_variation_settings={"wght": 700}, font_optical_sizing="none")
-    text = group.append(svg.Text("A"))
+    text = group.add(svg.Text("A"))
     assert group.get("font_variation_settings") == '"wght" 700'
     assert "font-variation-settings:" in group.to_string() and "font-optical-sizing:none" in group.to_string()
     assert text.computed("font-variation-settings") == '"wght" 700'
@@ -129,7 +129,7 @@ def test_axes_reach_advances_tspans_and_text_width(flex):
 
 def test_css_rules_set_axes(flex):
     doc = svg.Document(200, 100)
-    doc.root.append(svg.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
+    doc.root.add(svg.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
     text = doc.text("A", x=0, y=50, font_family=flex, font_size=100, class_="heavy")
     assert text.local_bbox.width == _near((BAR + 300) / 10)
 

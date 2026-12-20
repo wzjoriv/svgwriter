@@ -82,11 +82,11 @@ import svgwriter as svg
 
 doc = svg.Document.open("drawing.svg")
 star = doc["Logo"]                      # a svg.paths.Star
-star.points = 6                          # redrawn, still an Inkscape star
+star.tips = 6                          # redrawn, still an Inkscape star
 doc.save("drawing.svg")
 ```
 
-A path that carries the parameters but was built some other way (`svg.Path(..., attrs={"sodipodi:type":
+A path that carries the parameters but was built some other way (`svg.Path(..., attributes={"sodipodi:type":
 "star", ...})`, or parsed by another tool) becomes one with `svg.paths.parametric(path)`.
 
 ## Export hints

@@ -9,7 +9,7 @@ import svgwriter as svg
 from svgwriter.motion.video._animation import animation_duration
 
 needs_ffmpeg = pytest.mark.ffmpeg
-RED = svg.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
+RED = svg.elements.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
 
 
 def _ramp(count: int = 12, fps: float = 6) -> np.ndarray:
@@ -17,27 +17,27 @@ def _ramp(count: int = 12, fps: float = 6) -> np.ndarray:
 
 
 def _level(image: svg.Image) -> float:
-    return round(float(image.rgba()[8, 16, 1]), 1)
+    return round(float(image.to_array(alpha=True)[8, 16, 1]), 1)
 
 
 @pytest.fixture(scope="module")
 def folder(tmp_path_factory):
     path = tmp_path_factory.mktemp("clips")
     if shutil.which("ffmpeg") is not None:
-        svg.Footage.from_array(_ramp(), fps=6).save(path / "ramp.mp4")
+        svg.video.Footage.from_array(_ramp(), fps=6).save(path / "ramp.mp4")
     return path
 
 
 class TestArrays:
     def test_plays_with_the_document(self):
         doc = svg.Document(32, 16)
-        video = doc.video(svg.Footage.from_array(_ramp(), fps=6), start=0.5)
+        video = doc.video(svg.video.Footage.from_array(_ramp(), fps=6), start=0.5)
         assert video.time == 0.5 and _level(video) == 0.3
         assert _level(doc.snapshot(1.0).root.find(svg.Video)) == 0.8
         assert video.time == 0.5
 
     def test_holds_or_loops_at_the_end(self):
-        footage = svg.Footage.from_array(_ramp(), fps=6)
+        footage = svg.video.Footage.from_array(_ramp(), fps=6)
         held, looped = svg.Document(32, 16), svg.Document(32, 16)
         held.video(footage)
         looped.video(footage, loop=True)
@@ -46,20 +46,20 @@ class TestArrays:
 
     def test_paused_video_shows_its_time(self):
         doc = svg.Document(32, 16)
-        video = doc.video(svg.Footage.from_array(_ramp(), fps=6), autoplay=False, time=1.0)
+        video = doc.video(svg.video.Footage.from_array(_ramp(), fps=6), autoplay=False, time=1.0)
         assert _level(doc.snapshot(0.0).root.find(svg.Video)) == 0.5
         video.time = 0
         assert _level(doc.snapshot(1.5).root.find(svg.Video)) == 0.0
 
     def test_without_a_file_writes_the_poster(self):
         doc = svg.Document(32, 16)
-        doc.video(svg.Footage.from_array(_ramp(), fps=6))
+        doc.video(svg.video.Footage.from_array(_ramp(), fps=6))
         text = doc.to_string()
         assert "<image" in text and "foreignObject" not in text
 
     def test_duration_counts_playing_videos(self):
         doc = svg.Document(32, 16)
-        footage = svg.Footage.from_array(_ramp(), fps=6)
+        footage = svg.video.Footage.from_array(_ramp(), fps=6)
         doc.video(footage, start=0.5)
         assert animation_duration(doc) == pytest.approx(1.5)
         doc.video(footage, loop=True)
@@ -68,7 +68,7 @@ class TestArrays:
 
     def test_signature_is_typed(self):
         parameters = inspect.signature(svg.Video).parameters
-        assert {"start", "time", "controls", "autoplay", "loop", "muted", "src", "filter", "opacity"} <= set(parameters)
+        assert {"start", "time", "controls", "autoplay", "loop", "muted", "filter", "opacity"} <= set(parameters)
         assert all(p.annotation is not inspect.Parameter.empty for p in parameters.values())
         assert list(inspect.signature(svg.Document.video).parameters)[:3] == ["self", "source", "x"]
 
@@ -89,7 +89,7 @@ class TestFiles:
     def test_reopens_with_a_relative_path(self, folder, monkeypatch, tmp_path):
         monkeypatch.chdir(folder)
         doc = svg.Document(64, 32)
-        doc.video(svg.Footage("ramp.mp4")[3:9], 4, 4, loop=True, time=0.2)
+        doc.video(svg.video.Footage("ramp.mp4")[3:9], 4, 4, loop=True, time=0.2)
         doc.save(folder / "saved.svg")
         monkeypatch.chdir(tmp_path)
         video = svg.Document.open(folder / "saved.svg").root.find(svg.Video)
@@ -112,8 +112,8 @@ class TestFiles:
         doc.video(folder / "ramp.mp4", filter=doc.filter(RED))
         frames = list(doc.to_video(fps=6, cache=False))
         assert len(frames) == 12
-        assert all(frame.rgba()[8, 16, 0] > 0.95 for frame in frames)
-        assert frames[0].rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1].rgba()[8, 16, 1]
+        assert all(frame.to_array(alpha=True)[8, 16, 0] > 0.95 for frame in frames)
+        assert frames[0]._rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1]._rgba()[8, 16, 1]
 
     def test_pptx_embeds_the_movie(self, folder, tmp_path):
         pytest.importorskip("pptx")
@@ -130,12 +130,12 @@ class TestFiles:
         assert "<video" in page and 'controls="controls"' in page
 
     def test_frames_in_order_share_one_decode(self, folder, monkeypatch):
-        footage = svg.Footage(folder / "ramp.mp4")
+        footage = svg.video.Footage(folder / "ramp.mp4")
         source = footage._source
         calls = []
         decode = source._decode
         monkeypatch.setattr(source, "_decode", lambda index: calls.append(index) or decode(index))
-        levels = [round(float(footage[index].rgba()[8, 16, 1]), 2) for index in (0, 1, 1, 2, 3, 7)]
+        levels = [round(float(footage[index].to_array(alpha=True)[8, 16, 1]), 2) for index in (0, 1, 1, 2, 3, 7)]
         source.close()
         assert calls == [0, 7] and levels == sorted(levels)
 

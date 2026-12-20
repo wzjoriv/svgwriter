@@ -11,9 +11,8 @@ def markup(element):
 
 
 @pytest.mark.parametrize("edit", [
-    lambda b, c: b.append(c),
     lambda b, c: b.add(c),
-    lambda b, c: b.extend([c]),
+    lambda b, c: b.add_all([c]),
     lambda b, c: b.__iadd__([c]),
 ])
 def test_adding_a_drawn_child_expands_and_draws_it_last(edit):
@@ -35,14 +34,14 @@ def test_insert_and_remove_expand_first():
 
 def test_titles_and_animations_keep_the_batch_compact():
     dots = svg.batch.circles([10, 30], 20, 6)
-    dots.append(svg.title("dots"))
+    dots.add(svg.title("dots"))
     assert dots.compact and len(dots) == 2
     assert markup(dots).startswith("<g><title>dots</title><circle")
 
 
 def test_instance_batches_keep_their_shape_first():
     marks = svg.batch.instances(svg.rect(0, 0, 2, 2), [10, 30], 20)
-    marks.append(svg.circle(1, 1, 1))
+    marks.add(svg.circle(1, 1, 1))
     assert marks.shape is not None
     assert [item.tag for item in marks.items] == ["use", "use", "circle"]
 

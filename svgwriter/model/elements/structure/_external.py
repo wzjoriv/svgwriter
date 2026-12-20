@@ -32,7 +32,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
     Parameters
     ----------
     css : str or StyleSheet, optional
-        The style sheet text, or a :class:`~svgwriter.StyleSheet` to render.
+        The style sheet text, or a :class:`~svgwriter.types.StyleSheet` to render.
         Defaults to empty.
     type : str, optional
         Style language. Defaults to ``"text/css"``.
@@ -62,7 +62,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<style>`` element.
@@ -71,14 +71,14 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
         ----------
         css, type, media, title
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(**kwargs)
@@ -87,7 +87,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
 
     @property
     def css(self) -> str:
-        """The style sheet text; assign a string or a :class:`~svgwriter.StyleSheet`.
+        """The style sheet text; assign a string or a :class:`~svgwriter.types.StyleSheet`.
 
         Examples
         --------
@@ -120,7 +120,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.View(id="zoomed", view_box=(0, 0, 50, 50)))
+    >>> str(svg.elements.View(id="zoomed", view_box=(0, 0, 50, 50)))
     '<view id="zoomed" viewBox="0 0 50 50"/>'
     """
 
@@ -137,7 +137,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<view>`` element.
@@ -146,7 +146,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
         ----------
         view_target, zoom_and_pan, view_box, preserve_aspect_ratio
             See the class docstring.
-        external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -157,7 +157,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
         if preserve_aspect_ratio is not None:
             kwargs["preserve_aspect_ratio"] = preserve_aspect_ratio
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, external_resources_required
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, external_resources_required
         )
         # endregion
         super().__init__(**kwargs)
@@ -183,7 +183,7 @@ class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.ColorProfile("sRGB", "srgb.icc"))
+    >>> str(svg.elements.ColorProfile("sRGB", "srgb.icc"))
     '<color-profile xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="srgb.icc" name="sRGB"/>'
     """
 
@@ -204,7 +204,7 @@ class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<color-profile>`` element.
@@ -213,14 +213,14 @@ class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content
         ----------
         name, href, local, rendering_intent
             See the class docstring.
-        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attrs
+        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, None, None, xlink_title,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, xlink_title,
             xlink_show, xlink_actuate, xlink_role, xlink_arcrole
         )
         # endregion

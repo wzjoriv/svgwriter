@@ -66,7 +66,7 @@ def test_append_after_reordering_goes_last():
     a, b, c = trio()
     row = svg.VStack(a, b)
     a.to_front()
-    row.append(c)
+    row.add(c)
     assert c.bbox.y == 20
 
 
@@ -163,6 +163,6 @@ def test_slots_find_their_members_by_identity_and_survive_copies():
 def test_appending_a_child_again_moves_its_slot_to_the_end():
     a, b, c = trio()
     row = svg.HStack(a, b, c, gap=2)
-    row.append(a)
+    row.add(a)
     assert [child.id for child in row.slots] == ["b", "c", "a"]
     assert xs(b, c, a) == [0, 12, 24]

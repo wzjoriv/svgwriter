@@ -74,7 +74,7 @@ def transfer_filter(primitive: Element) -> Any:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.ops._filters._transfer import transfer_filter
-    >>> transfer = svg.FeComponentTransfer(svg.FeFuncR.gamma(1, 2.2, 0))
+    >>> transfer = svg.elements.FeComponentTransfer(svg.elements.FeFuncR.gamma(1, 2.2, 0))
     >>> transfer_filter(transfer) is not None
     True
     """

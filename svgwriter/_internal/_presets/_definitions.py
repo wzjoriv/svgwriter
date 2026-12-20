@@ -37,7 +37,7 @@ class DefinitionPresets(Registry[Callable[..., D]]):
     'pattern'
     >>> @svg.registry.filter(name="soften")
     ... def blur(amount: float = 1.5) -> svg.Filter:
-    ...     return svg.Filter(svg.FeGaussianBlur(amount))
+    ...     return svg.Filter(svg.elements.FeGaussianBlur(amount))
     >>> svg.filters.soften().children[0].tag
     'feGaussianBlur'
     >>> _ = svg.registry.pattern.unregister("bricks"), svg.registry.filter.unregister("soften")

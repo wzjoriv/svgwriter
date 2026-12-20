@@ -46,12 +46,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ..._internal._registry import Catalogue
+    from ..._internal._registry import Catalog
     from ._api import clear, copy, paste
     from ._clip import Clip, ClipItem
     from ._format import ClipboardFormat, ClipboardFormats
 
-    known: Catalogue[ClipboardFormat]
+    known: Catalog[ClipboardFormat]
 
 __all__ = ["Clip", "ClipItem", "ClipboardFormat", "ClipboardFormats", "clear", "copy", "known", "paste"]
 
@@ -66,10 +66,10 @@ def __getattr__(name: str) -> Any:
     if name in _LAZY:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
     elif name == "known":
-        from ..._internal._registry import Catalogue
+        from ..._internal._registry import Catalog
         from ._format import CLIPBOARD_FORMATS
 
-        value = Catalogue(CLIPBOARD_FORMATS)
+        value = Catalog(CLIPBOARD_FORMATS)
     else:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     globals()[name] = value

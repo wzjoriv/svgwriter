@@ -4,10 +4,10 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, duration: float = 2, begin: float = 0,
-        ease: svg.types.EaseLike | None = "ease-in-out") -> svg.Motion:
+def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 2, begin: float = 0,
+        ease: svg.types.EaseLike | None = "ease-in-out") -> svg.types.Motion:
     """Rise by *height* and settle back over *duration* seconds, forever."""
-    motion.element.append(svg.AnimateTransform("translate", attribute_name="transform", additive="sum",
+    motion.element.add(svg.AnimateTransform("translate", attribute_name="transform", additive="sum",
                                                values=f"0 0;0 {-height:g};0 0", dur=duration, begin=begin,
                                                repeat_count="indefinite", ease=ease))
     return motion

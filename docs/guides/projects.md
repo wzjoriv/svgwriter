@@ -259,8 +259,8 @@ folder = pathlib.Path("badge-preset")
 folder.mkdir(exist_ok=True)
 (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                        '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
-svg.registry.project_preset.register(svg.project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
-print(svg.project.presets.list())
+svg.registry.project_preset.register(svg.Project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
+print(svg.Project.presets.list())
 svg.registry.project_preset.unregister("badge")
 ```
 

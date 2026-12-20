@@ -6,7 +6,7 @@
 [Formats, converters and renderers](../guides/extending/formats.md) and the [Export guide](../guides/export.md).
 
 ```{eval-rst}
-.. autoclass:: svgwriter.Format
+.. autoclass:: svgwriter.formats.Format
    :members:
 
 .. autoclass:: svgwriter.formats.FormatRegistry

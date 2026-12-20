@@ -59,14 +59,14 @@ def _mask_and_filter(doc):
 def _text(doc):
     doc.text("Plain sans", x=10, y=30, font_size=20)
     text = doc.text("Bold ", x=10, y=70, font_size=22, font_family="serif")
-    text.append(svg.TSpan("and red", fill="red", font_weight="bold"))
+    text.add(svg.TSpan("and red", fill="red", font_weight="bold"))
     doc.text("S P A C E D", x=10, y=105, font_size=14, letter_spacing=3, stroke="blue", stroke_width=0.5)
 
 
 def _text_path(doc):
     guide = doc.defs.add(svg.Path("M10 90 Q100 0 190 90", id="arc"))
     text = doc.add(svg.Text(font_size=16))
-    text.append(svg.TextPath("along a curve of text", href=guide))
+    text.add(svg.TextPath("along a curve of text", href=guide))
 
 
 def _image(doc):

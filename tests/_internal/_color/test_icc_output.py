@@ -54,7 +54,7 @@ def test_display_p3_converts_the_pixels_and_embeds_the_profile(name):
 
 def test_a_p3_png_reads_back_as_the_same_srgb_color():
     doc = formats.reader(".png").read(red().export("png", icc="display-p3"))
-    pixels = np.asarray(doc[0].pixels.rgba())
+    pixels = np.asarray(doc[0]._rgba())
     assert pixels[0, 0, :3] * 255 == pytest.approx([255, 0, 0], abs=3)
 
 
@@ -79,7 +79,7 @@ def test_a_large_profile_spans_several_jpeg_segments():
 def test_an_animated_png_carries_the_profile_and_converted_frames():
     doc = svg.Document(20, 10)
     ball = doc.circle(5, 5, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=5, to=15, dur=1))
+    ball.add(svg.Animate(attribute_name="cx", from_=5, to=15, dur=1))
     data = doc.export("png", animate=True, fps=4, icc="display-p3")
     assert b"acTL" in data and data.count(b"iCCP") == 1
     assert np.asarray(opened(data).convert("RGBA"))[5, 5, :3].tolist() == pytest.approx(P3_RED, abs=2)

@@ -45,7 +45,7 @@ filled
 # the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.
 
 # %%
-sky = svg.Image(mountain.rgba()[:ROWS]).pixels
+sky = svg.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
 title = svg.text("FUJI", font_size=210, **BOLD)
 title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)

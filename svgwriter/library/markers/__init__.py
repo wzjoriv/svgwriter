@@ -10,7 +10,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(80, 20)
 >>> line = doc.line(5, 10, 70, 10, stroke="black", stroke_width=2, marker_end=svg.markers.arrow())
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'marker'
 """
 
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import MARKERS, browsing, catalogue
+from ..._internal._presets import MARKERS, browsing, catalog
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
@@ -27,5 +27,5 @@ if TYPE_CHECKING:
 __all__ = ["get", "list", "swatches", "arrow", "bar", "diamond", "dot", "open_arrow", "square"]
 
 MARKERS.seal()
-__getattr__, __dir__ = catalogue(MARKERS, __name__)
+__getattr__, __dir__ = catalog(MARKERS, __name__)
 list, get, swatches = browsing(MARKERS, __name__)

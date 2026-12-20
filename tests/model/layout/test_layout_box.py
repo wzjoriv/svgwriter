@@ -47,7 +47,7 @@ class TestCornerRadius:
 
     def test_radius_follows_the_layout_size(self):
         card = svg.VStack(square(), fill="white", corner_radius=(2, 2, 0, 0))
-        card.append(square(30))
+        card.add(square(30))
         assert card.box.bbox == svg.BBox(0, 0, 30, 40)
 
     @pytest.mark.parametrize("radius", [(1, 2), (1, 2, 3), "wide"])

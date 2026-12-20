@@ -128,7 +128,7 @@ def test_from_string_defaults() -> None:
 
 
 def test_plugin_format_is_detected() -> None:
-    class Count(svg.Format, name="count-detect", extensions=(".countd",), binary=False, priority=5):
+    class Count(svg.formats.Format, name="count-detect", extensions=(".countd",), binary=False, priority=5):
         def recognizes(self, data: bytes) -> bool:
             return data.startswith(b"COUNT:")
 

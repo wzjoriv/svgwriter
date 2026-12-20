@@ -3,7 +3,7 @@
 import svgwriter as svg
 
 
-class Slide(svg.Scene):
+class Slide(svg.video.Scene):
     width, height, fps, duration = 40, 10, 4, 1.0
 
     def build(self, doc):

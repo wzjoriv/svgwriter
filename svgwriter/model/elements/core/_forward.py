@@ -22,6 +22,7 @@ if TYPE_CHECKING:
         LengthLike,
         OpticalSizing,
         PaintLike,
+        PaintOrder,
         Pivot,
         StyleLike,
         TransformLike,
@@ -37,7 +38,7 @@ __all__ = ["forward_common"]
 def forward_common(
     kwargs: dict[str, Any],
     id: str | None = None,
-    attrs: Mapping[str, AttrValue] | None = None,
+    attributes: Mapping[str, AttrValue] | None = None,
     xml_base: str | None = None,
     xml_lang: str | None = None,
     xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
@@ -98,6 +99,7 @@ def forward_common(
     font_optical_sizing: OpticalSizing | None = None,
     font_kerning: FontKerning | None = None,
     font_variant_ligatures: FontVariantLigatures | None = None,
+    paint_order: PaintOrder | None = None,
     glyph_orientation_horizontal: float | str | None = None,
     glyph_orientation_vertical: float | str | None = None,
     image_rendering: str | None = None,
@@ -132,7 +134,7 @@ def forward_common(
     ----------
     kwargs : dict
         The keywords being forwarded; updated in place.
-    id, attrs, xml_base, xml_lang, xml_space, required_features, required_extensions, system_language,
+    id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions, system_language,
     external_resources_required, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, class_,
     style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin,
     stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask,
@@ -140,10 +142,10 @@ def forward_common(
     color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction,
     dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch,
     font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures,
-    glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing,
-    lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering,
-    stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, transform,
-    anchor
+    paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning,
+    letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events,
+    shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing,
+    writing_mode, transform, anchor
         The keywords of `Element`, `CoreAttributes`, `ConditionalAttributes`, `ExternalResourcesAttribute`, `XLinkAttributes`, `StyleAttributes`, `PresentationAttributes`, `Transformable`, None when not given.
 
     Examples
@@ -156,8 +158,8 @@ def forward_common(
     """
     if id is not None:
         kwargs["id"] = id
-    if attrs is not None:
-        kwargs["attrs"] = attrs
+    if attributes is not None:
+        kwargs["attributes"] = attributes
     if xml_base is not None:
         kwargs["xml_base"] = xml_base
     if xml_lang is not None:
@@ -278,6 +280,8 @@ def forward_common(
         kwargs["font_kerning"] = font_kerning
     if font_variant_ligatures is not None:
         kwargs["font_variant_ligatures"] = font_variant_ligatures
+    if paint_order is not None:
+        kwargs["paint_order"] = paint_order
     if glyph_orientation_horizontal is not None:
         kwargs["glyph_orientation_horizontal"] = glyph_orientation_horizontal
     if glyph_orientation_vertical is not None:

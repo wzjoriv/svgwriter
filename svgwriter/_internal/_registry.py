@@ -17,7 +17,7 @@ from ._errors import UnknownNameError
 from ._generation import bump
 from ._typing import P
 
-__all__ = ["Catalogue", "Registry", "chainable", "owner_of"]
+__all__ = ["Catalog", "Registry", "chainable", "owner_of"]
 
 T = TypeVar("T")
 S = TypeVar("S")
@@ -320,7 +320,7 @@ class Registry(Generic[T], Drawable):
         return f"<{self.kind} registry: {', '.join(self.list())}>"
 
 
-class Catalogue(Generic[T], Drawable):
+class Catalog(Generic[T], Drawable):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
@@ -373,9 +373,9 @@ class Catalogue(Generic[T], Drawable):
         >>> svg.themes.swatches().width > 0
         True
         """
-        from ._presets import catalogue_sheet
+        from ._presets import catalog_sheet
 
-        return catalogue_sheet(self._registry)
+        return catalog_sheet(self._registry)
 
     def __getattr__(self, name: str) -> T:
         if name.startswith("_"):
@@ -398,7 +398,7 @@ class Catalogue(Generic[T], Drawable):
         return len(self._registry)
 
     def __repr__(self) -> str:
-        return f"<{self._registry.kind} catalogue: {', '.join(self.list())}>"
+        return f"<{self._registry.kind} catalog: {', '.join(self.list())}>"
 
 
 def chainable(method: Callable[Concatenate[S, P], object]) -> Callable[Concatenate[S, P], S]:

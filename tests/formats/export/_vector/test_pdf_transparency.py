@@ -122,7 +122,7 @@ def test_runs_on_one_baseline_become_one_text_with_spans() -> None:
     doc = svg.Document(300, 40)
     line = doc.text("Hello ", x=10, y=25, font_size=16)
     line.span("Bold", font_weight="bold", fill="red")
-    line.append(" again")
+    line.add(" again")
     (text,) = texts(read(exported(doc, "pdf")))
     assert text.text_content == "Hello Bold again"
     (span,) = [e for e in text.iter() if e.tag == "tspan"]

@@ -21,7 +21,7 @@ from .._constants import (
 )
 from .._registry import Registry
 from ._animations import AnimationPresets, is_per_frame, takes_progress
-from ._catalogue import BROWSING, browsing, catalogue, catalogue_sheet
+from ._catalog import BROWSING, browsing, catalog, catalog_sheet
 from ._converters import Converter, ConverterPresets
 from ._definitions import DefinitionPresets, _types
 from ._effects import EffectPresets
@@ -70,8 +70,8 @@ __all__ = [
     "browsing",
     "is_per_frame",
     "takes_progress",
-    "catalogue",
-    "catalogue_sheet",
+    "catalog",
+    "catalog_sheet",
 ]
 
 ANIMATIONS: Final = AnimationPresets("animation", lambda: [importlib.import_module(f"svgwriter.{name}")

@@ -21,18 +21,18 @@ def test_the_animation_moves_the_shape():
 
 def test_plus_returns_a_shape_holding_the_animations():
     dot = svg.circle(1, 1, 1)
-    grown = dot + [svg.Set(attribute_name="r", to=3, begin=1), svg.Animate(attribute_name="cx", to=5, dur=1)]
+    grown = dot + [svg.elements.Set(attribute_name="r", to=3, begin=1), svg.Animate(attribute_name="cx", to=5, dur=1)]
     assert grown.tag == "circle" and [child.tag for child in grown] == ["set", "animate"]
 
 
 def test_plus_keeps_a_shape_in_a_tree_where_it_is():
     doc = svg.Document(10, 10)
     dot = doc.circle(1, 1, 1)
-    copy = dot + svg.Set(attribute_name="r", to=3)
+    copy = dot + svg.elements.Set(attribute_name="r", to=3)
     assert copy is not dot and len(dot) == 0
 
 
 def test_other_elements_still_group():
     assert (svg.circle(1, 1, 1) + svg.text("x")).tag == "g"
-    mixed = svg.circle(1, 1, 1) + [svg.Set(attribute_name="r", to=3), svg.text("x")]
+    mixed = svg.circle(1, 1, 1) + [svg.elements.Set(attribute_name="r", to=3), svg.text("x")]
     assert mixed.tag == "g"

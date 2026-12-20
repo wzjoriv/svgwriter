@@ -73,7 +73,7 @@ def _track(spec: Any, declared: Control | None) -> Track | None:
 class Sweep(Scene):
     """A drawing function called with parameters that change over time; :func:`sweep` makes one.
 
-    A :class:`~svgwriter.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and
+    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and
     PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's
     drawing, so elements that keep their place change attributes smoothly in the baked SVG.
 
@@ -198,7 +198,7 @@ class Sweep(Scene):
         Parameters
         ----------
         path : str or path-like, optional
-            Output file; the extension picks the format as for :meth:`Scene.save <svgwriter.Scene.save>`.
+            Output file; the extension picks the format as for :meth:`Scene.save <svgwriter.video.Scene.save>`.
             Defaults to ``<name>.mp4``.
         fps : float, optional
             Overrides the sweep's ``fps``.

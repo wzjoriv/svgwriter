@@ -27,7 +27,7 @@ class Box:
         self.width = width
 
 
-class BoxConverter(svg.Converter):
+class BoxConverter(svg.formats.Converter):
     def reads(self, item: object) -> bool:
         return isinstance(item, Box)
 
@@ -206,7 +206,7 @@ def test_custom_converter_in_and_out(box):
 
 def test_yours_are_tried_before_the_built_in_ones():
     @CONVERTERS(name="zz_arrays")
-    class Arrays(svg.Converter):
+    class Arrays(svg.formats.Converter):
         def reads(self, item: object) -> bool:
             return isinstance(item, np.ndarray)
 
@@ -221,10 +221,10 @@ def test_yours_are_tried_before_the_built_in_ones():
 
 
 def test_registration_forms_and_errors():
-    class Named(svg.Converter):
+    class Named(svg.formats.Converter):
         name = "zz_named"
 
-    class Plain(svg.Converter):
+    class Plain(svg.formats.Converter):
         pass
 
     assert CONVERTERS(Named) is Named and CONVERTERS.register(Plain) is Plain
@@ -235,13 +235,13 @@ def test_registration_forms_and_errors():
     finally:
         CONVERTERS.unregister("zz_named")
         CONVERTERS.unregister("plain")
-    with pytest.raises(TypeError, match="svg.Converter subclass or instance"):
+    with pytest.raises(TypeError, match="svg.formats.Converter subclass or instance"):
         CONVERTERS(name="zz_bad")(lambda item: item)
 
 
 def test_a_converter_must_read_into_an_element():
     @CONVERTERS(name="zz_wrong")
-    class Wrong(svg.Converter):
+    class Wrong(svg.formats.Converter):
         def reads(self, item: object) -> bool:
             return isinstance(item, Box)
 

@@ -63,7 +63,7 @@ def matches(element: Element, selector: str) -> bool:
     >>> import svgwriter as svg
     >>> from svgwriter.model.attributes.cascade import matches
     >>> g = svg.Group(class_="icon")
-    >>> rect = g.append(svg.Rect(width=1, height=1))
+    >>> rect = g.add(svg.Rect(width=1, height=1))
     >>> matches(rect, "g.icon > rect")
     True
     >>> matches(rect, ".other rect")
@@ -233,7 +233,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     >>> import svgwriter as svg
     >>> from svgwriter.model.attributes.cascade import computed
     >>> g = svg.Group(fill="green", opacity=0.5)
-    >>> rect = g.append(svg.Rect(width=1, height=1))
+    >>> rect = g.add(svg.Rect(width=1, height=1))
     >>> computed(rect, "fill")
     'green'
     >>> computed(rect, "opacity", "1")

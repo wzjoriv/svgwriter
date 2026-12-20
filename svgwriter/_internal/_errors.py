@@ -113,7 +113,7 @@ class UnknownAttributeError(AttributeError):
 
 
 class UnknownKeywordError(UnknownAttributeError, TypeError):
-    """An unknown keyword argument (likely a typo); custom attributes go in ``attrs={...}``.
+    """An unknown keyword argument (likely a typo); custom attributes go in ``attributes={...}``.
 
     Parameters
     ----------
@@ -138,7 +138,7 @@ class UnknownKeywordError(UnknownAttributeError, TypeError):
         hint = difflib.get_close_matches(self.attribute, _python_names(), n=1)
         suggestion = f"; did you mean {hint[0]!r}?" if hint else ""
         return (f"{self.owner}() got an unknown attribute keyword {self.attribute!r}{suggestion} "
-                "(custom attributes: attrs={...} or data_* keywords)")
+                "(custom attributes: attributes={...} or data_* keywords)")
 
 
 def _python_names() -> list[str]:
@@ -211,8 +211,9 @@ class ThemeError(ValueError):
     Examples
     --------
     >>> import svgwriter as svg
+    >>> from svgwriter.model.theme import Palette
     >>> try:
-    ...     svg.theme.Palette({"a": "{palette.b}"})
+    ...     Palette({"a": "{palette.b}"})
     ... except svg.errors.ThemeError as error:
     ...     print(error)
     palette.a: unknown reference {palette.b}

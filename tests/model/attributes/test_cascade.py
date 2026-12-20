@@ -9,8 +9,8 @@ from svgwriter.model.attributes.rules import parse_css
 
 def tree() -> tuple[svg.Svg, svg.Group, svg.Rect]:
     root = svg.Svg()
-    g = root.append(svg.Group(id="outer", class_="box", fill="blue", font_size=20))
-    r = g.append(svg.Rect(0, 0, 1, 1, id="r", class_="a b", data_kind="x"))
+    g = root.add(svg.Group(id="outer", class_="box", fill="blue", font_size=20))
+    r = g.add(svg.Rect(0, 0, 1, 1, id="r", class_="a b", data_kind="x"))
     return root, g, r
 
 
@@ -46,7 +46,7 @@ class TestComputed:
 
     def test_precedence_inline_over_css_over_attribute(self) -> None:
         root, _, r = tree()
-        root.append(svg.StyleTag("rect { fill: green } #r { stroke: red } .a { stroke: lime }"))
+        root.add(svg.StyleTag("rect { fill: green } #r { stroke: red } .a { stroke: lime }"))
         assert r.computed("fill") == "green" and r.computed("stroke") == "red"
         r.set("fill", "orange")
         assert r.computed("fill") == "green"
@@ -55,7 +55,7 @@ class TestComputed:
 
     def test_important_wins_over_specificity(self) -> None:
         root, _, r = tree()
-        root.append(svg.StyleTag(".a { fill: red !important } #r { fill: green }"))
+        root.add(svg.StyleTag(".a { fill: red !important } #r { fill: green }"))
         assert r.computed("fill") == "red"
 
     def test_inherit_keyword_for_non_inherited_property(self) -> None:
@@ -70,7 +70,7 @@ class TestComputed:
 
 def test_resolve_styles_bakes_css_into_attributes() -> None:
     root, _, r = tree()
-    root.append(svg.StyleTag("rect { fill: green; stroke-width: 3 }"))
+    root.add(svg.StyleTag("rect { fill: green; stroke-width: 3 }"))
     r.style = {"stroke": "red"}
     resolve_styles(root)
     assert r.get("fill") == "green" and r.get("stroke") == "red" and not r.has("style")

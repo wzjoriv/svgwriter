@@ -157,12 +157,12 @@ at most two lines.
 ```python
 badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
                 fill="accent", corner_radius=8)
-display.append(badge)
+display.add(badge)
 display.pin(badge, ("center", "top-right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
-card.append(note)
+card.add(note)
 doc.save("01_calculator_note.svg")
 doc
 ```

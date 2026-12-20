@@ -23,7 +23,7 @@ class Converter:
     (``doc.to_object(name, **options)``); :meth:`reads` says whether :meth:`read` takes an object, which
     ``doc.add(obj)``, ``group.add(obj)`` and ``svg.Document.from_object(obj)`` then turn into an element or
     document; :meth:`draws_on` says whether :meth:`draw_on` paints onto a target (a canvas, axes, ...),
-    which ``doc.draw_on(target, **options)`` then does. File formats stay :class:`~svgwriter.Format` subclasses (files and bytes); converters deal in
+    which ``doc.draw_on(target, **options)`` then does. File formats stay :class:`~svgwriter.formats.Format` subclasses (files and bytes); converters deal in
     live objects such as images, canvases and figures.
 
     Attributes
@@ -38,7 +38,7 @@ class Converter:
     ...     def __init__(self, width):
     ...         self.width = width
     >>> @svg.registry.converter(name="box")
-    ... class BoxConverter(svg.Converter):
+    ... class BoxConverter(svg.formats.Converter):
     ...     def reads(self, item):
     ...         return isinstance(item, Box)
     ...     def read(self, item):
@@ -110,12 +110,12 @@ class Converter:
 class ConverterPresets(Registry[Converter]):
     """Converters: Python objects in and out of documents, by name.
 
-    Decorate a :class:`~svgwriter.Converter` subclass (bare, or with ``name=`` and ``replace=``; the name
+    Decorate a :class:`~svgwriter.formats.Converter` subclass (bare, or with ``name=`` and ``replace=``; the name
     defaults to its ``name`` attribute, else the class name in lower case); the registry keeps one instance
     and the decorator returns the class. ``doc.to_object(name, **options)`` calls its
-    :meth:`~svgwriter.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each
-    converter whether it :meth:`~svgwriter.Converter.reads` the object, and ``doc.draw_on(target)`` whether
-    it :meth:`~svgwriter.Converter.draws_on` the target, yours first (newest first), then the built-in ones
+    :meth:`~svgwriter.formats.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each
+    converter whether it :meth:`~svgwriter.formats.Converter.reads` the object, and ``doc.draw_on(target)`` whether
+    it :meth:`~svgwriter.formats.Converter.draws_on` the target, yours first (newest first), then the built-in ones
     in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA array out,
     pixel arrays in), ``matplotlib`` (draws onto axes and figures as artists; figures in), ``pil``
     (``PIL.Image`` out and in), ``skia`` (``skia.Picture`` out; draws onto a ``skia.Canvas``;
@@ -158,7 +158,7 @@ class ConverterPresets(Registry[Converter]):
     def _prepare(self, name: str, item: Any) -> Converter:
         converter = item() if isinstance(item, type) and issubclass(item, Converter) else item
         if not isinstance(converter, Converter):
-            raise TypeError(f"converter {name!r} must be an svg.Converter subclass or instance")
+            raise TypeError(f"converter {name!r} must be an svg.formats.Converter subclass or instance")
         converter.name = name
         return converter
 

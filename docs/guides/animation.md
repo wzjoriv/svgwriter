@@ -21,7 +21,7 @@ doc.save("ball.svg")
 doc.snapshot(1.0)        # the ball halfway along, as a still
 ```
 
-`+=` puts an animation inside the shape it animates (`ball.append(...)` does the same).
+`+=` puts an animation inside the shape it animates (`ball.add(...)` does the same).
 
 ## Presets
 
@@ -233,8 +233,8 @@ default, and it returns the motion so calls chain:
 
 ```python
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
-        ease: svg.types.EaseLike | None = None) -> svg.Motion:
+def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
+        ease: svg.types.EaseLike | None = None) -> svg.types.Motion:
     """Rise by *height* and come back down."""
     half = duration / 2
     return motion.translate(0, -height, duration=half, begin=begin, ease=ease).translate(0, height, duration=half, begin=begin + half,
@@ -257,7 +257,7 @@ The shape is checked when the function is decorated, so a mistake fails at once 
 showing the expected signature. Returning None is accepted too; `pipe` returns the motion either way.
 `@svg.registry.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
 the function that owns it, built-in presets included; `replace=True` replaces one on purpose (a
-replacement can still call the original as `svg.Motion.spin(motion, ...)`), and unregistering the
+replacement can still call the original as `svg.types.Motion.spin(motion, ...)`), and unregistering the
 replacement brings the built-in back. `svg.registry.animation.list()` lists the built-in presets and
 yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
 `el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
@@ -312,7 +312,7 @@ To give each step its own feel, pass a list with one name or bézier per interva
 ```python
 hop = svg.Document(60, 60)
 ball = hop.circle(30, 50, 6, fill="tomato")
-ball.append(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
+ball.add(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
                         ease=["ease-out", "ease-in"]))     # slows at the top, speeds into the floor
 ```
 

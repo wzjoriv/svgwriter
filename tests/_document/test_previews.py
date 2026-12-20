@@ -125,7 +125,7 @@ def _objects() -> dict[str, object]:
         "corner": corners("M0 0 L10 0 L10 10")[0],
         "motion": dot.animate,
         "batch_motion": dots.animate,
-        "event_start": svg.EventStart(svg.rect(0, 0, 10, 10, id="key"), "click", 0.25),
+        "event_start": svg.types.EventStart(svg.rect(0, 0, 10, 10, id="key"), "click", 0.25),
         "iri": IRI("#sunset", sunset),
         "iri_unresolved": IRI("#nowhere"),
         "func_iri": FuncIRI("#sunset", sunset),
@@ -166,7 +166,7 @@ def _objects() -> dict[str, object]:
         "pattern": svg.registry.pattern.get("stripes")(),
         "marker": svg.registry.marker.get("arrow")(),
         "themes": svg.themes,
-        "footage": svg.Footage.from_array([[[0.2, 0.5, 0.8]] * 4] * 3, fps=1),
+        "footage": svg.video.Footage.from_array([[[0.2, 0.5, 0.8]] * 4] * 3, fps=1),
     }
     for name in ("animation", "converter", "effect", "event", "filter", "font", "gradient", "interaction",
                  "interpolator", "marker", "path_effect", "pattern", "shape", "size"):
@@ -194,7 +194,7 @@ def test_add_draws_the_preview(name):
 
 
 def test_scene_adds_its_drawing():
-    class Still(svg.Scene):
+    class Still(svg.video.Scene):
         width, height, duration = 20, 10, 1.0
 
         def build(self, doc: svg.Document) -> None:

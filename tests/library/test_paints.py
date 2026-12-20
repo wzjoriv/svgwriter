@@ -22,7 +22,7 @@ class TestPatterns:
     def test_lands_in_defs(self) -> None:
         doc = svg.Document(20, 20)
         doc.rect(0, 0, 20, 20, fill=svg.patterns.checker())
-        assert doc.root.defs()[0].tag == "pattern"
+        assert doc.root.defs[0].tag == "pattern"
 
     def test_background_and_angle(self) -> None:
         tile = svg.patterns.hatch(angle=30, background="white")
@@ -93,7 +93,7 @@ class TestFilters:
         results = {p.get("result") for p in shadow.primitives if p.has("result")}
         inputs = ({p.get("in") for p in shadow.iter() if p.has("in")}
                   | {p.get("in2") for p in shadow.iter() if p.has("in2")})
-        assert inputs <= results | {svg.StandardInput.SOURCE_ALPHA, svg.StandardInput.SOURCE_GRAPHIC}
+        assert inputs <= results | {svg.types.StandardInput.SOURCE_ALPHA, svg.types.StandardInput.SOURCE_GRAPHIC}
 
     def test_shadow_color_follows_the_theme(self) -> None:
         doc = svg.Document(20, 20, theme="dark")

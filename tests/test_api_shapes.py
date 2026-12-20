@@ -8,10 +8,11 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+import svgwriter.model.theme
 from svgwriter.model.pathdata import PathData
 
 
-def test_catalogue_modules_are_exported() -> None:
+def test_catalog_modules_are_exported() -> None:
     for name in ("paths", "units", "sizes", "themes", "types"):
         assert name in svg.__all__ and getattr(svg, name) is not None
 
@@ -19,8 +20,8 @@ def test_catalogue_modules_are_exported() -> None:
 @pytest.mark.parametrize(("owner", "name"), [
     (svg, "page_size"), (svg, "size"), (svg, "Child"), (svg, "FilterInput"), (svg, "resolve_input"),
     (svg.ops, "Typeface"), (svg.ops, "resolve_operator"), (svg.video, "resolve_renderer"),
-    (svg.theme, "themes"), (svg.Text, "run_style"), (svg.Text, "visible_bbox"),
-    (svg.Document, "content_bounds"), (svg.Scene, "render"), (svg.Matrix, "apply"), (svg.Matrix, "apply_points"),
+    (svgwriter.model.theme, "themes"), (svg.Text, "run_style"), (svg.Text, "visible_bbox"),
+    (svg.Document, "content_bounds"), (svg.video.Scene, "render"), (svg.Matrix, "apply"), (svg.Matrix, "apply_points"),
     (svg.Transform, "apply"), (PathData, "normalized"), (svg.Circle, "bbox_exact"),
 ])
 def test_old_names_are_gone(owner: object, name: str) -> None:
@@ -65,7 +66,7 @@ def test_content_bbox() -> None:
 
 
 def test_scene_still_as_png() -> None:
-    assert svg.Scene(svg.Document(4, 4)).snapshot(0.0).export("png")[:4] == b"\x89PNG"
+    assert svg.video.Scene(svg.Document(4, 4)).snapshot(0.0).export("png")[:4] == b"\x89PNG"
 
 
 @pytest.mark.parametrize(("call", "message"), [
@@ -81,7 +82,7 @@ def test_scene_still_as_png() -> None:
     (lambda: svg.Matrix().isclose(svg.Matrix(), 1e-3), "positional"),
     (lambda: list(svg.video.frames(svg.Document(2, 2), 2, 1, "raster")), "positional"),
     (lambda: svg.Document(2, 2).to_video(2), "positional"),
-    (lambda: svg.Footage.from_array([[[0]]], 2), "positional"),
+    (lambda: svg.video.Footage.from_array([[[0]]], 2), "positional"),
     (lambda: svg.Matrix.rotate(90, 5, 5), "positional"),
     (lambda: svg.Transform.rotate(90, 5, 5), "positional"),
 ])
@@ -115,7 +116,7 @@ def test_map_takes_every_point_form(transform: svg.Matrix | svg.Transform) -> No
         transform.map(np.zeros((2, 3)))
 
 
-def test_sizes_catalogue() -> None:
+def test_sizes_catalog() -> None:
     page = svg.sizes.get("a4-landscape")
     assert isinstance(page, svg.PageSize) and (page.width, page.height) == (297.0, 210.0)
     assert svg.sizes.a4 == svg.registry.size.get("a4") and "a4" in svg.sizes.list()

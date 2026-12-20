@@ -47,7 +47,7 @@ def test_bad_lists_say_why(ease, message):
 def test_plays_each_interval_along_its_curve():
     doc = svg.Document(50, 50)
     dot = doc.circle(25, 0, 4, id="dot")
-    dot.append(svg.Animate(attribute_name="cy", values=[0, 40, 0], dur=2, ease=["ease-in", "ease-out"]))
+    dot.add(svg.Animate(attribute_name="cy", values=[0, 40, 0], dur=2, ease=["ease-in", "ease-out"]))
     early = float(doc.snapshot(0.5).root.get_element_by_id("dot").get("cy"))
     late = float(doc.snapshot(1.5).root.get_element_by_id("dot").get("cy"))
     assert 0 < early < 20 and 0 < late < 20

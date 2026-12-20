@@ -51,7 +51,7 @@ class LightSource(CoreAttributes, ABC, category=Category.LIGHT_SOURCE, content=C
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeDistantLight(0, 0).directional
+    >>> svg.elements.FeDistantLight(0, 0).directional
     True
     """
 
@@ -63,7 +63,7 @@ class LightSource(CoreAttributes, ABC, category=Category.LIGHT_SOURCE, content=C
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FePointLight().directional
+        >>> svg.elements.FePointLight().directional
         False
         """
 
@@ -84,7 +84,7 @@ class LightSource(CoreAttributes, ABC, category=Category.LIGHT_SOURCE, content=C
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FePointLight(0, 0, 10).light_vector(0, 0, 0)
+        >>> svg.elements.FePointLight(0, 0, 10).light_vector(0, 0, 0)
         (0.0, 0.0, 1.0)
         """
 
@@ -104,7 +104,7 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeDistantLight(45, 60))
+    >>> str(svg.elements.FeDistantLight(45, 60))
     '<feDistantLight azimuth="45" elevation="60"/>'
     """
 
@@ -118,7 +118,7 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feDistantLight>`` element.
@@ -127,14 +127,14 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
         ----------
         azimuth, elevation
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(**kwargs)
@@ -152,7 +152,7 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeDistantLight(45, 60).directional
+        >>> svg.elements.FeDistantLight(45, 60).directional
         True
         """
         return True
@@ -173,7 +173,7 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeDistantLight(0, 0).light_vector(5, 5, 0)
+        >>> svg.elements.FeDistantLight(0, 0).light_vector(5, 5, 0)
         (1.0, 0.0, 0.0)
         """
         azimuth = math.radians(_num(self, "azimuth"))
@@ -198,7 +198,7 @@ class FePointLight(LightSource, tag="fePointLight"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FePointLight(1, 2, 3))
+    >>> str(svg.elements.FePointLight(1, 2, 3))
     '<fePointLight x="1" y="2" z="3"/>'
     """
 
@@ -215,7 +215,7 @@ class FePointLight(LightSource, tag="fePointLight"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<fePointLight>`` element.
@@ -224,14 +224,14 @@ class FePointLight(LightSource, tag="fePointLight"):
         ----------
         x, y, z
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(**kwargs)
@@ -244,7 +244,7 @@ class FePointLight(LightSource, tag="fePointLight"):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> light = svg.FePointLight(1, 2, 3)
+        >>> light = svg.elements.FePointLight(1, 2, 3)
         >>> light.z = 4
         >>> light.z, str(light)
         (4, '<fePointLight x="1" y="2" z="4"/>')
@@ -267,7 +267,7 @@ class FePointLight(LightSource, tag="fePointLight"):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FePointLight(1, 2, 3).directional
+        >>> svg.elements.FePointLight(1, 2, 3).directional
         False
         """
         return False
@@ -288,7 +288,7 @@ class FePointLight(LightSource, tag="fePointLight"):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FePointLight(0, 10, 0).light_vector(0, 0, 0)
+        >>> svg.elements.FePointLight(0, 10, 0).light_vector(0, 0, 0)
         (0.0, 1.0, 0.0)
         """
         return _normalize(_num(self, "x") - x, _num(self, "y") - y, _num(self, "z") - z)
@@ -313,7 +313,7 @@ class FeSpotLight(FePointLight, tag="feSpotLight"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeSpotLight(1, 2, 3, points_at_x=4))
+    >>> str(svg.elements.FeSpotLight(1, 2, 3, points_at_x=4))
     '<feSpotLight x="1" y="2" z="3" pointsAtX="4" pointsAtY="0" pointsAtZ="0"/>'
     """
 
@@ -333,7 +333,7 @@ class FeSpotLight(FePointLight, tag="feSpotLight"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feSpotLight>`` element.
@@ -342,14 +342,14 @@ class FeSpotLight(FePointLight, tag="feSpotLight"):
         ----------
         x, y, z, points_at_x, points_at_y, points_at_z, specular_exponent, limiting_cone_angle
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(x, y, z, **kwargs)

@@ -23,7 +23,7 @@ def test_stack_converts_what_document_add_accepts():
 @pytest.mark.parametrize("layout", [svg.VStack, svg.HStack, svg.Overlay, lambda *c: svg.Grid(*c, columns=2)])
 def test_every_layout_converts_on_append_and_insert(layout):
     frame = layout(svg.rect(0, 0, 4, 4))
-    added = frame.append(Drawing())
+    added = frame.add(Drawing())
     inserted = frame.insert(0, np.ones((2, 2, 3)))
     assert added.tag == "g" and inserted.tag == "image"
     assert frame.slots[0] is inserted and frame.slots[-1] is added
@@ -105,7 +105,7 @@ def test_box_edits_survive_box_parameters_and_arranging():
     box.stroke_dasharray = "4 2"
     card.corner_radius = 3
     card.stroke = "black"
-    card.append(svg.rect(0, 0, 4, 4))
+    card.add(svg.rect(0, 0, 4, 4))
     assert card.box is box and box.stroke_dasharray == "4 2" and box.rx == 3 and box.bbox.height == 12
     assert box not in card.slots and card.children[0] is box
     card.fill = card.stroke = None

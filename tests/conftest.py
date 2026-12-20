@@ -22,7 +22,7 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 REQUIRED_ARGS: dict[str, Callable[[], Element]] = {
     "hkern": lambda: svg.elements.HKern(-10, u1="A", u2="V"),
     "vkern": lambda: svg.elements.VKern(5, g1="a", g2="b"),
-    "color-profile": lambda: svg.ColorProfile("sRGB", href="srgb.icc"),
+    "color-profile": lambda: svg.elements.ColorProfile("sRGB", href="srgb.icc"),
     "rect": lambda: svg.Rect(0, 0, 1, 1),
     "circle": lambda: svg.Circle(0, 0, 1),
     "ellipse": lambda: svg.Ellipse(0, 0, 1, 1),

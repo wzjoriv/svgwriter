@@ -10,8 +10,9 @@ from collections.abc import Callable, Mapping, Sequence
 from contextlib import nullcontext
 from functools import cached_property
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
+from ..._internal._registry import Catalog
 from ...document import Document
 from ...errors import ProjectError
 from ...model.theme import Theme
@@ -35,7 +36,9 @@ from ._entry import (
 )
 from ._gallery import Preview
 from ._notebook import headless, kernel_object, run_notebook
+from ._presets import Preset as _Preset
 from ._presets import SizeChoice, create
+from ._presets import presets as _presets
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -64,7 +67,7 @@ class Project:
 
     Notes
     -----
-    The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.Scene` class, or a
+    The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.video.Scene` class, or a
     list of either (one slide or page each), or a dict of them (each page's files named after its key), and may
     live in a notebook (``"main.ipynb:build"``). Modules the
     project imports, and the animations and sizes they register, are forgotten after each build, so a build
@@ -78,6 +81,11 @@ class Project:
     ...     print([path.name for path in project.build()])
     ['card.svg', 'card.png']
     """
+
+    presets: ClassVar[Catalog[_Preset]] = _presets
+    """The starter folders :meth:`new` takes by name (``svg.Project.presets.list()``)."""
+    Preset: ClassVar[type[_Preset]] = _Preset
+    """A starter folder, as ``svg.registry.project_preset.register(svg.Project.Preset(...))`` takes it."""
 
     def __init__(self, config: ProjectConfig) -> None:
         self.config = config

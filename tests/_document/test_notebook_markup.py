@@ -11,7 +11,7 @@ def _drawing(color: str) -> svg.Document:
     doc.rect(0, 0, 40, 20, fill=svg.LinearGradient.horizontal(color, "white"))
     dot = doc.circle(10, 10, 4, id="dot")
     dot.animate.fade_in(1)
-    doc.circle(30, 10, 4).append(svg.Animate(attribute_name="r", from_=4, to=8, dur="1s", begin="dot.end"))
+    doc.circle(30, 10, 4).add(svg.Animate(attribute_name="r", from_=4, to=8, dur="1s", begin="dot.end"))
     return doc
 
 
@@ -82,7 +82,7 @@ def _as_github_shows(markup: str) -> str:
 
 def test_filtered_elements_show_unfiltered_where_filters_are_emptied():
     doc = svg.Document(width=60, height=30)
-    doc.text("Hi", x=5, y=20, fill="red", filter=svg.Filter(svg.FeGaussianBlur(std_deviation=2)))
+    doc.text("Hi", x=5, y=20, fill="red", filter=svg.Filter(svg.elements.FeGaussianBlur(std_deviation=2)))
     markup = doc._repr_svg_()
     assert not re.search(r'<text[^>]* filter=', markup)
     name = re.search(r'<text[^>]* class="([^"]+)"', markup)[1]

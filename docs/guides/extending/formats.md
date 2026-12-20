@@ -10,7 +10,7 @@ doc.rect(10, 10, 100, 40, rx=6)
 ## Formats
 
 ```python
-class Count(svg.Format, name="count", extensions=(".count",), binary=False):
+class Count(svg.formats.Format, name="count", extensions=(".count",), binary=False):
     """The number of top-level elements."""
 
     def write(self, document, **options):
@@ -28,7 +28,7 @@ A format that reads can also recognize its files, so `Document.open` finds it wi
 included, in descending `priority`:
 
 ```python
-class Tally(svg.Format, name="tally", extensions=(".tally",), priority=50):
+class Tally(svg.formats.Format, name="tally", extensions=(".tally",), priority=50):
     def recognizes(self, data):
         return data.startswith(b"TALLY ")
 
@@ -74,7 +74,7 @@ class Swatch:
 
 
 @svg.registry.converter(name="swatch")
-class SwatchConverter(svg.Converter):
+class SwatchConverter(svg.formats.Converter):
     def reads(self, item):
         return isinstance(item, Swatch)
 
@@ -105,7 +105,7 @@ class Plotter:
 
 
 @svg.registry.converter(name="plotter")
-class PlotterConverter(svg.Converter):
+class PlotterConverter(svg.formats.Converter):
     def draws_on(self, target):
         return isinstance(target, Plotter)
 

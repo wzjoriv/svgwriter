@@ -17,7 +17,7 @@ def _fresh_rng(monkeypatch):
 
 def looped(batch):
     """The same items made one by one with the element classes, in a group like the batch's ``<g>``."""
-    group = svg.Group(attrs=dict(batch.attributes))
+    group = svg.Group(attributes=dict(batch.attributes))
     for item in batch.clone().items:
         group.add(item.clone())
     return group

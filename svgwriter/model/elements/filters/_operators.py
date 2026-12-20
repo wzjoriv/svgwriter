@@ -233,7 +233,7 @@ def layer(*operands: FilterLike) -> Filter:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.elements.filters._operators import layer
-    >>> both = layer(svg.FeGaussianBlur(3), svg.FeOffset(2, 2))
+    >>> both = layer(svg.elements.FeGaussianBlur(3), svg.elements.FeOffset(2, 2))
     >>> [p.tag for p in both.primitives]
     ['feGaussianBlur', 'feOffset', 'feMerge']
     """
@@ -281,7 +281,7 @@ def blend(bottom: FilterLike, top: FilterLike,
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.elements.filters._operators import blend
-    >>> mixed = blend(svg.FeGaussianBlur(3), svg.FeOffset(2, 2), "multiply")
+    >>> mixed = blend(svg.elements.FeGaussianBlur(3), svg.elements.FeOffset(2, 2), "multiply")
     >>> str(mixed.primitives[-1].get("mode"))
     'multiply'
     """
@@ -339,10 +339,10 @@ def chain(first: FilterLike, second: FilterLike) -> Filter:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.elements.filters._operators import chain
-    >>> soft = svg.Filter(svg.FeGaussianBlur(1, id="soft"))
+    >>> soft = svg.Filter(svg.elements.FeGaussianBlur(1, id="soft"))
     >>> [p.get("id") for p in chain(soft, soft).primitives]
     ['soft', 'soft-2']
-    >>> shadow = svg.Filter(svg.FeOffset(2, 2, in_="SourceAlpha"))
+    >>> shadow = svg.Filter(svg.elements.FeOffset(2, 2, in_="SourceAlpha"))
     >>> [p.tag for p in chain(soft, shadow).primitives]
     ['feGaussianBlur', 'feColorMatrix', 'feOffset']
     """
@@ -391,7 +391,7 @@ class FilterOperators:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> glow = svg.filters.blur(4) + svg.FeOffset(0, 0)
+    >>> glow = svg.filters.blur(4) + svg.elements.FeOffset(0, 0)
     >>> glow.primitives[-1].tag
     'feMerge'
     """
@@ -500,7 +500,7 @@ class FilterOperators:
         if not isinstance(self, Filter):
             return combined
         self.clear()
-        self.extend(list(combined.children))
+        self.add_all(list(combined.children))  # type: ignore[arg-type]
         self.attributes.update({k: v for k, v in combined.attributes.items() if k != "id"})
         return self
 

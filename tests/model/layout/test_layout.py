@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+import svgwriter.model.layout._measure
 from svgwriter.model.layout._tracks import auto_place, parse_tracks, size_tracks
 
 
@@ -106,7 +107,8 @@ def test_box_fill_role_wins_over_a_system_color_of_the_same_name():
 def test_text_is_measured_by_its_line_box():
     labels = [svg.text(t, font_size=20) for t in "7-"]
     row = svg.HStack(*labels, gap=4)
-    first, second = (svg.layout._measure.text_box(t) for t in labels)
+    first, second = (svgwriter.model.layout._measure.text_box(t) for t in labels)
+    assert first is not None and second is not None
     assert first.height == second.height
     assert row.bbox.height == pytest.approx(first.height)
     assert labels[1].bbox.x > labels[0].bbox.x

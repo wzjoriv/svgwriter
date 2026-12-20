@@ -45,7 +45,7 @@ def test_save_and_open_all(tmp_path):
 def test_time_applies_to_every_page():
     doc = svg.Document(100, 20)
     ball = doc.circle(10, 10, 5, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
+    ball.add(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
     back = svg.formats.reader("pdf").read(svg.Document.export_all([doc, doc], "pdf", seconds=1.0), page=None)
     assert all(page[0].bbox.x == pytest.approx(45, abs=1) for page in back)
 

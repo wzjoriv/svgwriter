@@ -97,7 +97,7 @@ class TestBasicShapes:
         assert rect is not None
         assert rect.x == Length(2, svg.Unit.MM)
         assert rect.width == 5.0 and isinstance(rect.width, float)
-        assert rect.fill == PaintRef(svg.FuncIRI("#g"), Color(1, 0, 0))
+        assert rect.fill == PaintRef(svg.types.FuncIRI("#g"), Color(1, 0, 0))
         assert rect.y is None
         del rect.x
         assert rect.x is None
@@ -127,15 +127,15 @@ class TestKeywordForwarding:
         assert rect.transform.isclose(Transform().rotate(5))
 
     def test_unknown_presentation_attributes_pass_through(self) -> None:
-        g = svg.Group(shape_rendering="crispEdges", marker_end="url(#m)", attrs={"data:x": "1"})
+        g = svg.Group(shape_rendering="crispEdges", marker_end="url(#m)", attributes={"data:x": "1"})
         assert g.get("shape-rendering") == "crispEdges"
         assert g.get("marker-end") == "url(#m)"
         assert g.get("data:x") == "1"
 
     def test_kwargs_pop_before_forwarding(self) -> None:
-        t = svg.Text("x", decoration=svg.TextDecoration.LINE_THROUGH | svg.TextDecoration.BLINK)
+        t = svg.Text("x", decoration=svg.types.TextDecoration.LINE_THROUGH | svg.types.TextDecoration.BLINK)
         assert t.to_string(pretty=False, xml_declaration=False) == '<text text-decoration="line-through blink">x</text>'
-        assert svg.TextDecoration.NONE.svg_value() == "none"
+        assert svg.types.TextDecoration.NONE.svg_value() == "none"
 
     def test_mro_has_every_group(self) -> None:
         names = [c.__name__ for c in svg.Rect.__mro__]
@@ -148,9 +148,9 @@ class TestElementApi:
         grad = svg.LinearGradient()
         rect = svg.Rect(0, 0, 1, 1, fill=grad)
         assert grad.id is not None
-        assert rect.get("fill") == svg.FuncIRI("#" + grad.id)
+        assert rect.get("fill") == svg.types.FuncIRI("#" + grad.id)
         use = svg.Use.of(rect)
-        assert use.get("xlink:href") == svg.IRI("#" + str(rect.ensure_id()))
+        assert use.get("xlink:href") == svg.types.IRI("#" + str(rect.ensure_id()))
         assert use.target == rect.id
         with pytest.raises(ValueError):
             rect.id = "1bad id"
@@ -201,7 +201,7 @@ class TestElementApi:
         assert list(g) == [a, b]
         assert g[1] is b and g[:1] == [a]
         other = svg.Group()
-        other.append(a)
+        other.add(a)
         assert a.parent is other and len(g) == 1
         g.insert(0, a)
         assert g[0] is a
@@ -212,11 +212,11 @@ class TestElementApi:
 
     def test_content_model_enforced(self) -> None:
         with pytest.raises(TypeError):
-            svg.Rect(0, 0, 1, 1).append("text")
+            svg.Rect(0, 0, 1, 1).add("text")
         with pytest.raises(TypeError):
-            svg.GlyphRef().append(svg.Rect(0, 0, 1, 1))
+            svg.elements.GlyphRef().add(svg.Rect(0, 0, 1, 1))
         with pytest.raises(TypeError):
-            svg.Group().append(42)  # type: ignore[type-var]
+            svg.Group().add(42)  # type: ignore[type-var]
         assert ContentModel.MIXED == ContentModel.TEXT | ContentModel.ELEMENTS
 
     def test_iteration_and_search(self) -> None:
@@ -277,14 +277,14 @@ class TestStructure:
 
     def test_defs_created_once(self) -> None:
         root = svg.Svg(svg.Rect(0, 0, 1, 1))
-        assert root.defs() is root.defs()
-        assert root[0] is root.defs()
+        assert root.defs is root.defs
+        assert root[0] is root.defs
 
     def test_symbol_use_switch_a(self) -> None:
         sym = svg.Symbol(svg.Circle(5, 5, 5), id="dot", view_box=(0, 0, 10, 10))
         use = svg.Use(sym, 3, 4, width=10)
         assert str(use) == '<use xmlns:xlink="http://www.w3.org/1999/xlink" x="3" y="4" width="10" xlink:href="#dot"/>'
-        sw = svg.Switch(svg.Text("fr", system_language="fr"), svg.Text("other"))
+        sw = svg.elements.Switch(svg.Text("fr", system_language="fr"), svg.Text("other"))
         assert len(sw) == 2
         link = svg.A(svg.Rect(0, 0, 1, 1), href="https://example.org", target="_blank")
         assert link.get("target") == "_blank"
@@ -295,18 +295,18 @@ class TestStructure:
         assert str(svg.Title()) == "<title/>"
 
     def test_style_tag_accepts_style_sheet(self) -> None:
-        sheet = svg.StyleSheet().rule("rect", fill="red")
+        sheet = svg.types.StyleSheet().rule("rect", fill="red")
         el = svg.StyleTag(sheet)
         assert el.css == "rect { fill:red }"
         el.css = "circle { fill: blue }"
         assert str(el) == '<style type="text/css">circle { fill: blue }</style>'
 
     def test_external_elements(self) -> None:
-        img = svg.Image("pic.png", 0, 0, 10, 10, preserve_aspect_ratio=svg.PreserveAspectRatio(svg.Align.NONE))
+        img = svg.Image("pic.png", 0, 0, 10, 10, preserve_aspect_ratio=svg.PreserveAspectRatio(svg.types.Align.NONE))
         assert 'preserveAspectRatio="none"' in str(img)
-        view = svg.View(id="zoom", view_box="0 0 5 5", view_target="r")
+        view = svg.elements.View(id="zoom", view_box="0 0 5 5", view_target="r")
         assert 'viewTarget="r"' in str(view)
-        profile = svg.ColorProfile("cmyk", "cmyk.icc", rendering_intent="perceptual")
+        profile = svg.elements.ColorProfile("cmyk", "cmyk.icc", rendering_intent="perceptual")
         assert profile.get("rendering-intent") == "perceptual"
 
     def test_web_only_content_is_gone(self) -> None:
@@ -319,7 +319,7 @@ class TestStructure:
         assert isinstance(parsed.children[0], UnknownElement)
         assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
         with pytest.raises(svg.errors.SvgParseError):
-            svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
+            svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.types.Strictness.STRICT)
 
 
 class TestText:
@@ -331,12 +331,12 @@ class TestText:
         curve = svg.Path("M0 0 C10 10 20 10 30 0", id="curve")
         tp = svg.TextPath("along", href=curve, start_offset=svg.percent(50), method="align")
         assert str(tp) == '<textPath xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#curve" startOffset="50%" method="align">along</textPath>'
-        assert str(svg.TRef("#t")) == '<tref xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#t"/>'
-        alt = svg.AltGlyph("x", href="#g", glyph_ref="g1", format="svg")
+        assert str(svg.elements.TRef("#t")) == '<tref xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#t"/>'
+        alt = svg.elements.AltGlyph("x", href="#g", glyph_ref="g1", format="svg")
         assert 'glyphRef="g1"' in str(alt)
-        item = svg.AltGlyphItem()
-        item.add(svg.GlyphRef("#a", glyph_ref="a"))
-        definition = svg.AltGlyphDef(item, id="def")
+        item = svg.elements.AltGlyphItem()
+        item.add(svg.elements.GlyphRef("#a", glyph_ref="a"))
+        definition = svg.elements.AltGlyphDef(item, id="def")
         assert len(definition) == 1
 
     def test_mixed_content_stays_inline(self) -> None:
@@ -449,7 +449,7 @@ def test_notebook_html_keeps_text_selectable() -> None:
     assert "<text" in doc._repr_html_()
 
 
-@pytest.mark.parametrize("element", [svg.Title("t"), svg.Desc("d"), svg.Metadata(), svg.Filter(), svg.Marker()])
+@pytest.mark.parametrize("element", [svg.Title("t"), svg.Desc("d"), svg.elements.Metadata(), svg.Filter(), svg.Marker()])
 def test_bbox_of_an_element_without_geometry_raises(element: Element) -> None:
     with pytest.raises(AttributeError, match="no geometry"):
         _ = element.bbox

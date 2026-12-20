@@ -23,11 +23,11 @@ from tests.conftest import SVG_NS, wellformed
 
 def sample() -> svg.Svg:
     root = svg.Svg.with_size(100, 100)
-    grad = root.defs().add(svg.LinearGradient.horizontal("red", "blue", id="g"))
-    root.append(svg.Title("Sample & <test>"))
+    grad = root.defs.add(svg.LinearGradient.horizontal("red", "blue", id="g"))
+    root.add(svg.Title("Sample & <test>"))
     with_quotes = svg.Text('say "hi"\nnow', x=1, y=2)
-    root.append(svg.Group(svg.Rect(0, 0, 50, 50, fill=grad), with_quotes, id="layer", transform="translate(1.23456 2)"))
-    root.append(svg.Path("M0 0 L0.5 0.25 L-0.5 -0.25 Z"))
+    root.add(svg.Group(svg.Rect(0, 0, 50, 50, fill=grad), with_quotes, id="layer", transform="translate(1.23456 2)"))
+    root.add(svg.Path("M0 0 L0.5 0.25 L-0.5 -0.25 Z"))
     return root
 
 

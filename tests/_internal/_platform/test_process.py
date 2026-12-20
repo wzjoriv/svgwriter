@@ -86,5 +86,5 @@ def test_hung_ffmpeg_is_stopped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     import svgwriter as svg
 
     with pytest.raises(FFmpegError, match="was stopped"):
-        len(svg.Footage(video, ffmpeg=str(fake)))
+        len(svg.video.Footage(video, ffmpeg=str(fake)))
     assert time.monotonic() - started < 20

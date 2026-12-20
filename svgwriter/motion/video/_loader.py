@@ -104,7 +104,7 @@ def load_scenes(source: str | Path, names: Sequence[str] = ()) -> list[Scene]:
     if not wanted:
         scenes = _defined(namespace)
         if not scenes:
-            raise SceneError(f"{head} defines no svgwriter.Scene subclass")
+            raise SceneError(f"{head} defines no svgwriter.video.Scene subclass")
         return scenes
     scenes = []
     for name in wanted:

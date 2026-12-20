@@ -351,7 +351,7 @@ import svgwriter as svg
 card = svg.VStack(svg.text("Draft", font_size=14), padding=12, fill="surface", stroke="#a1a1aa", corner_radius=8)
 card.box.stroke_dasharray = "4 2"                       # anything the parameters do not cover
 card.box.effect.glass()
-card.append(svg.text("grows, the box follows", font_size=11))
+card.add(svg.text("grows, the box follows", font_size=11))
 ```
 
 Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.
@@ -463,14 +463,14 @@ everything inside it, each group once.
 
 Since nothing is remembered between reads, each read lays the tree out again. Reading many children in a
 loop (`[key.bbox for key in keys]`) therefore costs one layout per child; wrap the loop in
-`svg.layout.settled(...)` to lay out once and reuse it while you read (don't change the tree inside it).
+`svg.ops.settled(...)` to lay out once and reuse it while you read (don't change the tree inside it).
 A group's own `bbox`, `visual_bbox` and outline already do this for their children.
 
 ```python
 import svgwriter as svg
 
 grid = svg.Grid(*(svg.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2)
-with svg.layout.settled(grid):
+with svg.ops.settled(grid):
     corners = [(key.bbox.x, key.bbox.y) for key in grid]
 print(corners[21])                             # (12.0, 12.0)
 ```

@@ -28,7 +28,7 @@ for x, color in ((70, "#fde68a"), (200, "#a5f3fc"), (330, "#f9a8d4")):
 sky
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="400"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Reuse" width="400"></p>
 
 A copy is an element like any other: it moves, scales, turns and takes its own style, while the sparkle it
 shows stays as it was.
@@ -39,7 +39,7 @@ for x, y, size, turn in ((125, 40, 0.5, 45), (140, 120, 0.35, 0), (265, 120, 0.6
 sky
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="400"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Reuse" width="400"></p>
 
 The file holds the sparkle's outline once and each copy is one short line, so the file stays small. And
 since every copy shows the same shape, one edit changes them all: turn the sparkle and every copy turns.
@@ -49,7 +49,7 @@ sparkle.rotate(45)
 sky
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="400"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Reuse" width="400"></p>
 
 For thousands of copies, `svg.batch.instances` places them all in one call from arrays of positions,
 sizes, turns and colors (lesson 9.5 covers batches in full). Fifteen hundred sparkles, from a seeded random
@@ -67,7 +67,7 @@ field.add(svg.batch.instances(sparkle, rng.uniform(0, WIDTH, count), rng.uniform
 svg.Image(field.rasterize())
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="404"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Reuse" width="404"></p>
 
 ## Choosing a way to copy
 
@@ -103,9 +103,9 @@ for x, y, rx, ry, color, strength in ((430, 150, 220, 130, "#db2777", 0.5), (530
                                        (290, 230, 240, 120, "#0d9488", 0.45), (170, 110, 150, 90, "#6366f1", 0.35)):
     glow = svg.RadialGradient(svg.Stop(0, color, stop_opacity=strength), svg.Stop(1, color, stop_opacity=0))
     deep.ellipse(x, y, rx, ry, fill=glow, filter=haze)
-noise = svg.FeTurbulence(0.011, 5, seed=3, type=svg.TurbulenceType.FRACTAL_NOISE)
-patches = svg.FeColorMatrix(values=[0] * 15 + [2.2, 0, 0, 0, -0.75])
-clouds = svg.Filter(noise, patches, svg.FeComposite(svg.CompositeOperator.IN, in_=svg.StandardInput.SOURCE_GRAPHIC,
+noise = svg.elements.FeTurbulence(0.011, 5, seed=3, type=svg.types.TurbulenceType.FRACTAL_NOISE)
+patches = svg.elements.FeColorMatrix(values=[0] * 15 + [2.2, 0, 0, 0, -0.75])
+clouds = svg.Filter(noise, patches, svg.elements.FeComposite(svg.types.CompositeOperator.IN, in_=svg.types.StandardInput.SOURCE_GRAPHIC,
                                                     in2=patches), x=0, y=0, width="100%", height="100%")
 for x, y, rx, ry, color in ((450, 160, 250, 150, "#f472b6"), (540, 250, 150, 120, "#fb923c"),
                             (270, 220, 230, 130, "#2dd4bf")):
@@ -114,7 +114,7 @@ for x, y, rx, ry, color in ((450, 160, 250, 150, "#f472b6"), (540, 250, 150, 120
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/12-1.png" alt="Output of cell 12" width="324"></p>
+<p align="center"><img src="outputs/12-1.png" alt="Figure 5 of Reuse" width="324"></p>
 
 Thousands of faint stars, each a copy of one small dot. Most are tiny, a few larger; their colors follow
 star temperatures, from hot blue-white to cool orange.
@@ -130,7 +130,7 @@ deep.add(svg.batch.instances(dot, rng.uniform(0, WIDTH, count), rng.uniform(0, H
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/14-1.png" alt="Output of cell 14" width="324"></p>
+<p align="center"><img src="outputs/14-1.png" alt="Figure 6 of Reuse" width="324"></p>
 
 Bright stars in a big telescope show sharp spikes, made by its mirror and struts: six long ones and two short
 ones. One bright star, drawn once: a halo that takes its color from the copy, a white core and the spikes,
@@ -151,7 +151,7 @@ for x, y, size, color in ((470, 110, 1.3, "#93c5fd"), (150, 290, 0.9, "#fde68a")
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/16-1.png" alt="Output of cell 16" width="324"></p>
+<p align="center"><img src="outputs/16-1.png" alt="Figure 7 of Reuse" width="324"></p>
 
 Far behind the stars sit galaxies: a spiral with two arms round a warm core, and a plain glowing oval. Each
 is drawn once and reused at many sizes and angles, squashed to show it tilted away from us.
@@ -171,7 +171,7 @@ for shape in [spiral] * 9 + [oval] * 7:
 svg.Image(deep.rasterize())
 ```
 
-<p align="center"><img src="outputs/18-1.png" alt="Output of cell 18" width="480"></p>
+<p align="center"><img src="outputs/18-1.png" alt="Figure 8 of Reuse" width="480"></p>
 
 Save it. Next: [2.3 Measuring](../03_measuring/) measures paths and finds points on them.
 

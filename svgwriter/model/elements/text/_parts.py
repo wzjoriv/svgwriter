@@ -69,7 +69,7 @@ def type_out(texts: Sequence[Element], shown: Callable[[float], float]) -> None:
                 if any(hidden(char) for char in chars[start:stop]):
                     continue
                 span = CharacterRange(copy, start, stop).wrap(visibility=HIDDEN)  # type: ignore[arg-type]
-                span.append(Set(attribute_name="visibility", to="visible", begin=shown((first + start) / total),
+                span.add(Set(attribute_name="visibility", to="visible", begin=shown((first + start) / total),
                                 fill="freeze"))
         first += count
 
@@ -108,7 +108,7 @@ def part_layers(text: Element, ranges: Sequence[tuple[int, int]]) -> list[Elemen
     boxes = text.glyph_boxes()  # type: ignore[attr-defined]
     layers: list[Element] = []
     for start, stop in ranges:
-        layer = Text("", attrs=_own(text))
+        layer = Text("", attributes=_own(text))
         layer.__dict__[PART_LAYER] = True
         run: TSpan | None = None
         chain: tuple[Element, ...] = ()
@@ -123,8 +123,8 @@ def part_layers(text: Element, ranges: Sequence[tuple[int, int]]) -> list[Elemen
                 style: dict[str, object] = {}
                 for node in reversed(chain[:-1]):  # outermost span first, so inner ones win
                     style.update(_own(node))
-                run = TSpan("", attrs=style)
-                layer.append(run)
+                run = TSpan("", attributes=style)
+                layer.add(run)
                 xs, ys, angles = [], [], []
             run.children[0] = str(run.children[0]) + char.char if run.children else char.char
             xs.append(format_number(box.x))

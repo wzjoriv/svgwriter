@@ -39,7 +39,7 @@ class Tape:
         self.drawn: list[tuple[float, float]] = []
 
 
-class TapeConverter(svg.Converter):
+class TapeConverter(svg.formats.Converter):
     def draws_on(self, target: object) -> bool:
         return isinstance(target, Tape)
 
@@ -66,7 +66,7 @@ def test_unknown_target_lists_the_drawing_converters():
     with pytest.raises(TypeError, match=re.escape("no converter draws on builtins.object; converters that draw: "
                                                   "matplotlib, skia (svg.registry.converter adds one)")):
         svg.Document(4, 2).draw_on(object())
-    assert not svg.Converter().drawing and CONVERTERS.get("skia").drawing
+    assert not svg.formats.Converter().drawing and CONVERTERS.get("skia").drawing
     with pytest.raises(TypeError, match="draws on nothing"):
         CONVERTERS.get("numpy").draw_on(svg.Document(4, 2), object())
 

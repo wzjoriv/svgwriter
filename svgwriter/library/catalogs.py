@@ -17,20 +17,20 @@ from __future__ import annotations
 from typing import Any, Final
 
 from .._internal import _presets
-from .._internal._registry import Catalogue
+from .._internal._registry import Catalog
 from .paths import OUTLINES
 
 __all__ = ["animations", "callouts", "converters", "events", "interpolators", "shapes3d"]
 
-animations: Final[Catalogue[Any]] = Catalogue(_presets.ANIMATIONS)
+animations: Final[Catalog[Any]] = Catalog(_presets.ANIMATIONS)
 """Keyframe and per-frame animations by name, as ``el.animate.<name>()`` takes them."""
-callouts: Final[Catalogue[Any]] = Catalogue(OUTLINES)
+callouts: Final[Catalog[Any]] = Catalog(OUTLINES)
 """Callout outlines by name, as ``svg.Callout(shape=)`` takes them."""
-converters: Final[Catalogue[Any]] = Catalogue(_presets.CONVERTERS)
+converters: Final[Catalog[Any]] = Catalog(_presets.CONVERTERS)
 """Converters between documents and Python objects, as ``doc.to_object(name)`` takes them."""
-events: Final[Catalogue[Any]] = Catalogue(_presets.EVENTS)
+events: Final[Catalog[Any]] = Catalog(_presets.EVENTS)
 """Events that start animations, as ``el.animate.on(name)`` takes them."""
-interpolators: Final[Catalogue[Any]] = Catalogue(_presets.INTERPOLATORS)
+interpolators: Final[Catalog[Any]] = Catalog(_presets.INTERPOLATORS)
 """Interpolators by name, as ``svg.ops.interpolate`` and tweens use them."""
-shapes3d: Final[Catalogue[Any]] = Catalogue(_presets.SHAPES3D)
+shapes3d: Final[Catalog[Any]] = Catalog(_presets.SHAPES3D)
 """3D meshes by name, as ``svg.scene3d.<name>()`` makes them."""

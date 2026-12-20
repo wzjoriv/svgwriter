@@ -107,7 +107,7 @@ def _element(item: dict[str, Any], files: dict[str, Any]) -> Element | None:
         lines = str(item.get("text", "")).split("\n")
         group = Group()
         for index, line in enumerate(lines):
-            group.append(Text(line, x=ax, y=y + ASCENT * size + index * line_height, font_size=size,
+            group.add(Text(line, x=ax, y=y + ASCENT * size + index * line_height, font_size=size,
                               font_family=FONTS.get(int(item.get("fontFamily", 1)), FONTS[1]), text_anchor=anchor,
                               fill=_paint(item.get("strokeColor", "#1e1e1e")), xml_space="preserve",
                               opacity=style.get("opacity")))

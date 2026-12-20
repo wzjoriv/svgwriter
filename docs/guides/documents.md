@@ -71,10 +71,10 @@ its siblings, in a document or in any group, and returns itself:
 - `group.sort(key=..., reverse=False)` (or `doc.sort(...)`) reorders every child, back to front. The key is a
   function or an attribute name, and the sort is stable.
 
-Each element also has a `z`: a depth that stays on the Python object and is never written to the SVG.
-It is 0 unless set, so `group.sort(key="z")` brings the higher values to the front and leaves the rest in
+Each element also has a `z_index`: a depth that stays on the Python object and is never written to the SVG.
+It is 0 unless set, so `group.sort(key="z_index")` brings the higher values to the front and leaves the rest in
 their order. A batch takes one depth per item as a vectorized column, `batch.item_z`. Sorting a compact
-batch with `sort(key="z")` reorders its columns without expanding it.
+batch with `sort(key="z_index")` reorders its columns without expanding it.
 
 ```python
 import svgwriter as svg
@@ -88,8 +88,8 @@ for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
 Each new circle covers the one before it, and all three cover the label. Reorder them:
 
 ```python
-doc[1].z = 1                            # the gold circle (doc[0] is the label): in front of the others
-doc.sort(key="z")                       # gold moves to the front; the rest keep their order
+doc[1].z_index = 1                         # the gold circle (doc[0] is the label): in front of the others
+doc.sort(key="z_index")                       # gold moves to the front; the rest keep their order
 label.to_front()                        # the text was drawn first; now it is on top of everything
 ```
 
@@ -240,7 +240,7 @@ picture of how they look (`fallback="drop"` keeps them as plain shapes, `dpi=` s
 resolution). Text is drawn above the shapes with matplotlib's fonts. Anything matplotlib cannot show is
 named in one `ExportLossWarning`.
 
-Add a converter of your own by decorating a `svg.Converter` subclass with `@svg.registry.converter` (see
+Add a converter of your own by decorating a `svg.formats.Converter` subclass with `@svg.registry.converter` (see
 [Formats, converters and renderers](extending/formats.md)); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
 adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to_object("pil")` makes a picture
 of just that element.
@@ -423,7 +423,7 @@ doc.save("links.pdf")
 ## Attributes
 
 Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
-custom attributes go through `attrs={...}`, `data_*` keywords or `el.set(name, value)`.
+custom attributes go through `attributes={...}`, `data_*` keywords or `el.set(name, value)`.
 
 ```python
 r = svg.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")

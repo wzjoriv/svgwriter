@@ -26,7 +26,7 @@ E = TypeVar("E", bound=Element)
 Insertable = Element | str | Iterable[Element]
 
 class Container(Element, Generic[ChildT]):
-    """Adds typed ``add``/iteration and ``+=`` for elements with a known child type.
+    """Adds typed iteration and ``+=`` for elements with a known child type.
 
     Examples
     --------
@@ -37,59 +37,9 @@ class Container(Element, Generic[ChildT]):
     (2, 'circle')
     """
 
-    def add(self, child: ChildT) -> ChildT:
-        """Append a child and return it.
-
-        Parameters
-        ----------
-        child : Element
-            The child to append.
-
-        Returns
-        -------
-        Element
-            The appended child.
-
-        See Also
-        --------
-        add_all : Append several children.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.group().add(svg.circle(0, 0, 1)).tag
-        'circle'
-        """
-        if not isinstance(child, (Element, str)):
-            from ...._document.ingest import to_element
-
-            child = to_element(child)
-        return self.append(child)
-
-    def add_all(self, children: Iterable[ChildT]) -> list[ChildT]:
-        """Append every child and return them as a list.
-
-        Parameters
-        ----------
-        children : iterable of Element
-            The children to append, in order.
-
-        Returns
-        -------
-        list of Element
-            The appended children.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> len(svg.group().add_all([svg.circle(0, 0, 1), svg.circle(1, 1, 1)]))
-        2
-        """
-        return [self.append(child) for child in children]
-
     def __iadd__(self, children: ChildT | Iterable[ChildT]) -> Self:
         """``container += child`` or ``container += [a, b]`` appends."""
-        self.extend(element_list(children))
+        self.add_all(element_list(children))  # type: ignore[arg-type]
         return self
 
     def __iter__(self) -> Iterator[ChildT]:
@@ -180,20 +130,21 @@ class GraphicsContainer(  # type: ignore[misc]
 
     def _place(self, element: E) -> E:
         attach_cursor(element, cursor_of(self))
-        return self.append(element)
+        return self.add(element)
 
     def _define(self, element: E) -> E:
         element.ensure_id()
-        defs = self.definitions()
+        defs = self.defs
         root = defs.root
         if root.tag == "svg" and foreign_definition(element, root):
             share_definition(element, root)
         elif element.parent is not defs:
-            defs.append(element)
+            defs.add(element)
         attach_cursor(element, cursor_of(self))
         return element
 
-    def definitions(self) -> Defs:
+    @property
+    def defs(self) -> Defs:
         """The ``<defs>`` used by definition shortcuts.
 
         The root ``<svg>``'s when this container is inside one, otherwise a
@@ -207,14 +158,14 @@ class GraphicsContainer(  # type: ignore[misc]
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.group().definitions().tag
+        >>> svg.group().defs.tag
         'defs'
         """
         from ..structure import Defs, Svg
 
         root = self.root
         if isinstance(root, Svg):
-            return root.defs()
+            return root.defs
         if isinstance(self, Defs):
             return self
         for child in self:

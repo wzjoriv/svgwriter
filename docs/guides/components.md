@@ -111,12 +111,12 @@ edit:
 
 ```python
 doc = svg.Document(120, 60)
-doc.add(svg.VStack(svg.paths.Star(0, 0, 12, points=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
+doc.add(svg.VStack(svg.paths.Star(0, 0, 12, tips=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
 doc.save("card.svg")
 
 card = svg.Document.open("card.svg")[0]
 star = card.slots[0]
-star.points = 7          # still a Star: it redraws with seven tips
+star.tips = 7          # still a Star: it redraws with seven tips
 card.gap = 10           # still a VStack: it lays out again
 ```
 
@@ -318,7 +318,7 @@ In a [scene](scenes-and-video.md) that owns the component, the scene redraws it 
 SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in `step` bakes the same:
 
 ```python
-class Fill(svg.Scene):
+class Fill(svg.video.Scene):
     width, height, duration = 120, 20, 1.0
 
     def build(self, doc):

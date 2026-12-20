@@ -139,8 +139,8 @@ class Access:
         >>> _ = doc.circle(5, 5, 4), doc.circle(5, 5, 2)
         >>> [c.r for c in doc.sort(key="r")]
         [2.0, 4.0]
-        >>> doc[0].z = 1
-        >>> [c.r for c in doc.sort(key="z")]
+        >>> doc[0].z_index = 1
+        >>> [c.r for c in doc.sort(key="z_index")]
         [4.0, 2.0]
         """
         self.root.sort(key, reverse=reverse)

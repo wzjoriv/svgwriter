@@ -94,8 +94,8 @@ A package adds entries for everyone who installs it through entry points in the 
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.format` | an `svg.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | {doc}`../guides/extending/formats` |
-| `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | {doc}`../guides/extending/formats` |
+| `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | {doc}`../guides/extending/formats` |
+| `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | {doc}`../guides/extending/formats` |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | {doc}`../guides/clipboard` |
 
@@ -110,7 +110,7 @@ A package adds entries for everyone who installs it through entry points in the 
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.project_preset` | an `svg.project.Preset` starter folder | `svgwriter new --preset`, `svg.project.presets` | {doc}`../guides/extending/project-presets` |
+| `svg.registry.project_preset` | an `svg.Project.Preset` starter folder | `svgwriter new --preset`, `svg.Project.presets` | {doc}`../guides/extending/project-presets` |
 
 Each registry's entry-point group is `svgwriter.<kind>` (`svgwriter.theme`, `svgwriter.format`, ...).
 Component names from a package start with the package's import name (`avatar.face`); fonts take a path,

@@ -65,7 +65,7 @@ def test_eps_draws_images_in_place():
     back = svg.formats.reader("eps").read(eps)
     assert isinstance(back, svg.Document)
     (image,) = [e for e in back.root.iter() if isinstance(e, svg.Image)]
-    assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.01)
+    assert image.to_array(alpha=True)[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.01)
 
 
 @pytest.mark.parametrize("fmt", ["eps", "tikz"])

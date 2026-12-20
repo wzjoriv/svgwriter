@@ -24,7 +24,7 @@ E = TypeVar("E", bound="Element")
 
 
 class SceneMotion:
-    """Per-frame animations and baking, mixed into :class:`~svgwriter.Scene`."""
+    """Per-frame animations and baking, mixed into :class:`~svgwriter.video.Scene`."""
 
     fps: float
     duration: float | None
@@ -75,7 +75,7 @@ class SceneMotion:
         >>> def slide(element: svg.Element, seconds: float, *, speed: float = 10) -> None:
         ...     element.matrix = element.home.matrix
         ...     element.translate(speed * seconds)
-        >>> class Train(svg.Scene):
+        >>> class Train(svg.video.Scene):
         ...     width, height, duration = 60, 20, 2.0
         ...     def build(self, doc):
         ...         self.car = self.attach(doc.rect(0, 5, 10, 10), slide, speed=20)
@@ -89,7 +89,7 @@ class SceneMotion:
 
         >>> def grow(element: svg.Element, progress: float, *, width: float = 40) -> None:
         ...     element.width = 10 + width * progress
-        >>> class Bar(svg.Scene):
+        >>> class Bar(svg.video.Scene):
         ...     width, height, duration = 60, 20, 2.0
         ...     def build(self, doc):
         ...         self.bar = self.attach(doc.rect(0, 5, 10, 10), grow, begin=1, duration=0.5)
@@ -195,7 +195,7 @@ class SceneMotion:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Slide(svg.Scene):
+        >>> class Slide(svg.video.Scene):
         ...     width, height, fps, duration = 100, 20, 10, 1.0
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 5, 10, 10, fill="red")

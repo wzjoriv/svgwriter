@@ -25,7 +25,7 @@ def test_text_outlines_keep_paint_order() -> None:
     def yellow(order: str) -> int:
         doc = svg.Document(60, 60)
         doc.text("H", x=5, y=50, font_size=50, fill="yellow", stroke="black", stroke_width=6,
-                 attrs={"paint-order": order})
+                 attributes={"paint-order": order})
         pixels = doc.rasterize(scale=2)
         return int(((pixels[..., 0] > 0.9) & (pixels[..., 2] < 0.1) & (pixels[..., 3] > 0.9)).sum())
 

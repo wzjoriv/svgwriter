@@ -58,17 +58,17 @@ def test_every_attribute_enum_is_covered():
 
 
 def test_constructor_keywords():
-    assert 'type="fractalNoise"' in str(svg.FeTurbulence(type="fractal_noise"))
-    assert 'in="SourceAlpha"' in str(svg.FeOffset(in_="source_alpha"))
-    assert 'mode="color-dodge"' in str(svg.FeBlend(mode="color_dodge"))
-    assert 'type="hueRotate"' in str(svg.FeColorMatrix(type="hue_rotate", values=90))
-    assert 'xChannelSelector="R"' in str(svg.FeDisplacementMap(x_channel_selector="r"))
+    assert 'type="fractalNoise"' in str(svg.elements.FeTurbulence(type="fractal_noise"))
+    assert 'in="SourceAlpha"' in str(svg.elements.FeOffset(in_="source_alpha"))
+    assert 'mode="color-dodge"' in str(svg.elements.FeBlend(mode="color_dodge"))
+    assert 'type="hueRotate"' in str(svg.elements.FeColorMatrix(type="hue_rotate", values=90))
+    assert 'xChannelSelector="R"' in str(svg.elements.FeDisplacementMap(x_channel_selector="r"))
     assert 'fill-rule="evenodd"' in str(svg.rect(0, 0, 1, 1, fill_rule="even_odd"))
     assert 'gradientUnits="userSpaceOnUse"' in str(svg.LinearGradient(gradient_units="user_space_on_use"))
 
 
 def test_open_inputs_keep_result_names_and_css_wide_keywords_pass():
-    assert svg.FeOffset(in_="shadow").get("in") == "shadow"
+    assert svg.elements.FeOffset(in_="shadow").get("in") == "shadow"
     assert svg.rect(0, 0, 1, 1, fill_rule="inherit").get("fill-rule") == "inherit"
     with pytest.raises(ValueError, match="not a valid mode for <feBlend>"):
-        svg.FeBlend(mode="sparkle")
+        svg.elements.FeBlend(mode="sparkle")

@@ -70,7 +70,7 @@ def test_srgb_only_pdf_is_unchanged() -> None:
 
 def test_filtered_ink_keeps_its_srgb_view() -> None:
     doc = svg.Document(10, 10)
-    blur = doc.add(svg.Filter(svg.FeGaussianBlur(std_deviation=1)))
+    blur = doc.add(svg.Filter(svg.elements.FeGaussianBlur(std_deviation=1)))
     doc.rect(0, 0, 10, 10, fill=INK, filter=blur)
     assert b"0 0.6 0.9 0 k" not in _streams(doc.export("pdf"))
 

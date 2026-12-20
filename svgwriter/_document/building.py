@@ -59,23 +59,23 @@ class Building:
         >>> doc.defs.tag, len(doc.defs)
         ('defs', 1)
         """
-        return self.root.defs()
+        return self.root.defs
 
     @defs.setter
     def defs(self, value: Defs) -> None:
-        if value is not self.root.defs():
+        if value is not self.root.defs:
             raise AttributeError("use doc.defs += element to add definitions")
 
     def _place(self, element: E) -> E:
         attach_cursor(element, self._stack)
-        return self.current.append(element)
+        return self.current.add(element)
 
     def _define(self, element: E) -> E:
         element.ensure_id()
         if foreign_definition(element, self.root):
             share_definition(element, self.root)
         elif element.parent is not self.defs:
-            self.defs.append(element)
+            self.defs.add(element)
         attach_cursor(element, self._stack)
         return element
 

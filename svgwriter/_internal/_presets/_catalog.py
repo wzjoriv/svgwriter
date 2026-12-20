@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 
-def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any], Callable[[], list[str]]]:
+def catalog(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any], Callable[[], list[str]]]:
     """``__getattr__`` and ``__dir__`` for a catalog module answering with *registry*'s presets by name.
 
     Looking presets up at access time keeps replacements (``replace=True``) and user presets visible.
@@ -38,7 +38,7 @@ BROWSING: Final = ("get", "list", "swatches")
 """The browsing functions every catalog module has: ``list()``, ``get(name)`` and ``swatches()``."""
 
 
-def catalogue_sheet(registry: Registry[Any]) -> Document:
+def catalog_sheet(registry: Registry[Any]) -> Document:
     """A document showing each entry of *registry* under its name, sized to fit."""
     from ...document import Document
     from .._previews import registry_picture
@@ -71,7 +71,7 @@ def browsing(registry: Registry[Any], module: str, path: str | None = None) -> t
         return registry.get(name)
 
     def swatches() -> Document:
-        return catalogue_sheet(registry)
+        return catalog_sheet(registry)
 
     list_.__doc__ = f"""Every {kind} name, built-in and registered, alphabetically.
 

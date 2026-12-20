@@ -51,7 +51,7 @@ def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: s
 
 def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
     """A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""
-    pixels = svg.Image.open(path).rgba()
+    pixels = svg.Image.open(path).to_array(alpha=True)
     rows, cols = pixels.shape[:2]
     keep_rows, keep_cols = min(rows, round(cols * height / width)), min(cols, round(rows * width / height))
     top, left = round((rows - keep_rows) * focus), (cols - keep_cols) // 2
@@ -72,7 +72,7 @@ cover.text("April 2026", x=MARGIN, y=HEIGHT - 24, font_family=FONT, font_size=10
 cover
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 1 of Project: a slide deck" width="480"></p>
 
 A map slide drawn from GeoJSON, as in lesson 6. The island and its towns share one scale in one group,
 so placing the group keeps every town where it belongs.
@@ -96,7 +96,7 @@ where.add(island).place(330, 140)
 where
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project: a slide deck" width="480"></p>
 
 A big-number slide: one figure, as large as the slide allows, and one quiet line to explain it. The unit
 goes just after the number, wherever its `bbox` ends.
@@ -112,7 +112,7 @@ stat.text("metres we climbed on the second day, from the lake to the top hut.", 
 stat
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project: a slide deck" width="480"></p>
 
 A chart slide: a matplotlib figure added like any shape. The bars are gray, with the biggest count in the
 accent color. Without matplotlib the slide draws its own bars.
@@ -145,7 +145,7 @@ else:
 seen
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project: a slide deck" width="480"></p>
 
 A formula slide: how fast we climbed. With LaTeX missing, the formula is written as plain text.
 
@@ -160,7 +160,7 @@ except Exception:  # noqa: BLE001 - no LaTeX on this computer
 speed
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: a slide deck" width="480"></p>
 
 A quote slide: a photo fills the left half, the quote sits on the dark right half, 28 units from the photo,
 each line under the one before.
@@ -178,7 +178,7 @@ said.text("MIA, AGE 9  ·  OUR LAST NIGHT", font_family=FONT, font_size=8, font_
 said
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.png" alt="Figure 6 of Project: a slide deck" width="480"></p>
 
 A contact sheet of the six slides in a `Grid`, to check the whole deck at a glance. Each slide is a whole
 document and goes into the grid as it is.
@@ -190,7 +190,7 @@ sheet += svg.Grid(*DECK, columns=2, gap=12, padding=12, fill="#d1d5db")
 sheet
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="480"></p>
+<p align="center"><img src="outputs/17-1.png" alt="Figure 7 of Project: a slide deck" width="480"></p>
 
 Save the deck: one PDF page and one PowerPoint slide per document, every shape and line of text still
 editable. Next: [10.1 Diagrams and graphs](../../10_data_graphics/01_diagrams/) opens

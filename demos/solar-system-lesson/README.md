@@ -12,7 +12,7 @@ A four-slide classroom lesson on the Solar System, written as `Scene` classes:
 
 What it shows:
 
-- `svg.Scene` classes in a `scenes/` package on a shared base, `LessonSlide` (`scenes/base.py`), which holds
+- `svg.video.Scene` classes in a `scenes/` package on a shared base, `LessonSlide` (`scenes/base.py`), which holds
   the size, frame rate, background, heading and `speed`, so each slide only draws its content.
 - A project per-frame animation (`animations/orbit.py`), attached to every planet, and per-frame `step` for the counter.
 - One PowerPoint deck for all scenes (`pptx = { deck = true }` in `svgwriter.toml`): animations become slide

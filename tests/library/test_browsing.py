@@ -30,6 +30,6 @@ def test_swatches(module):
     assert any(f">{name}<" in text for name in module.list())
 
 
-def test_catalogue_swatches():
+def test_catalog_swatches():
     sheet = svg.themes.swatches()
     assert isinstance(sheet, svg.Document) and "dark" in sheet.to_string()

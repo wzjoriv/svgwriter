@@ -75,7 +75,7 @@ def _check_motion(name: str, function: Callable[..., object]) -> None:
         shape = f"def {name}(element: svg.Element, seconds: float, *, option: float = 1.0) -> None"
     else:
         leading, lead = 1, "the Motion as its first positional parameter"
-        shape = f"def {name}(motion: svg.Motion, *, option: float = 1.0) -> svg.Motion"
+        shape = f"def {name}(motion: svg.types.Motion, *, option: float = 1.0) -> svg.types.Motion"
     parameters = list(inspect.signature(function).parameters.values())
     if len(parameters) < leading or any(parameter.kind not in _POSITIONAL for parameter in parameters[:leading]):
         raise TypeError(f"animation {name!r} takes {lead}: {shape}")
@@ -92,19 +92,19 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     Two kinds share the registry, the names and ``element.animate``:
 
     - A keyframe animation, ``function(motion, *, option=default, ...) -> Motion``: the first positional
-      parameter is the element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and
+      parameter is the element's :class:`~svgwriter.types.Motion`, every option is keyword-only with a default, and
       it returns the motion for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
-      function stays an ordinary typed function, so :meth:`Motion.pipe <svgwriter.Motion.pipe>` calls it
-      with full completion, and :meth:`Motion.stagger <svgwriter.Motion.stagger>` takes its name.
+      function stays an ordinary typed function, so :meth:`Motion.pipe <svgwriter.types.Motion.pipe>` calls it
+      with full completion, and :meth:`Motion.stagger <svgwriter.types.Motion.stagger>` takes its name.
     - A per-frame animation (``per_frame=True``), ``function(element, seconds, *, option=default, ...)``:
-      Python that a :class:`~svgwriter.Scene` runs before every frame. Name the second parameter ``progress``
+      Python that a :class:`~svgwriter.video.Scene` runs before every frame. Name the second parameter ``progress``
       instead and the scene passes 0..1 over the call's ``duration=`` (default: the scene's), eased by ``ease=``
       and starting at ``begin=``. ``element.animate.<name>(...)``
-      attaches it to the scene owning the element (:meth:`Scene.attach <svgwriter.Scene.attach>` does it
+      attaches it to the scene owning the element (:meth:`Scene.attach <svgwriter.video.Scene.attach>` does it
       typed); saving the scene as SVG or PowerPoint bakes the motion into keyframes.
 
     Use bare, or with ``name=``, ``replace=`` and ``per_frame=``; a replaced built-in stays reachable as a
-    class attribute (``svg.Motion.spin(motion, ...)``), so a replacement can wrap it. A package declares a
+    class attribute (``svg.types.Motion.spin(motion, ...)``), so a replacement can wrap it. A package declares a
     per-frame entry of the ``svgwriter.animation`` group through the function's ``per_frame`` attribute,
     which the decorator sets.
 
@@ -113,7 +113,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     >>> import math
     >>> import svgwriter as svg
     >>> @svg.registry.animation
-    ... def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> svg.Motion:
+    ... def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> svg.types.Motion:
     ...     return motion.translate(0, -height, duration=duration / 2, begin=begin).translate(0, height, duration=duration / 2, begin=begin + duration / 2)
     >>> dot = svg.circle(10, 10, 4)
     >>> _ = dot.animate.pipe(rise, height=4).fade_out(begin=1)
@@ -132,7 +132,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     ... def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     ...     element.matrix = element.home.matrix
     ...     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
-    >>> class Flag(svg.Scene):
+    >>> class Flag(svg.video.Scene):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)

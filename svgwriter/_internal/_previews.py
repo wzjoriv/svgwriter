@@ -65,15 +65,15 @@ TEXT_ROLES = ("title", "subtitle", "text", "caption", "code", "label")
 STRIP = ("primary", "secondary", "accent", "success", "warning", "error")
 
 
-def _group(**attributes: Any) -> Any:
+def _group(**properties: Any) -> Any:
     from ..model.elements.structure import Group
 
-    return Group(**attributes)
+    return Group(**properties)
 
 
-def _label(parent: Any, text: str, x: float, y: float, size: float = LABEL_SIZE, **attributes: Any) -> Any:
-    attributes.setdefault("fill", OUTLINE)
-    return parent.text(text, x=x, y=y, font_family=PREVIEW_FONT, font_size=size, **attributes)
+def _label(parent: Any, text: str, x: float, y: float, size: float = LABEL_SIZE, **properties: Any) -> Any:
+    properties.setdefault("fill", OUTLINE)
+    return parent.text(text, x=x, y=y, font_family=PREVIEW_FONT, font_size=size, **properties)
 
 
 def _number(value: float) -> str:

@@ -85,7 +85,7 @@ def profile_table(root: Element) -> dict[str, ProfileRef]:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._color._profiles import profile_table
     >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.ColorProfile("print", "data:,", id="p"))
+    >>> _ = doc.add(svg.elements.ColorProfile("print", "data:,", id="p"))
     >>> sorted(profile_table(doc.root))
     ['#p', 'print']
     """

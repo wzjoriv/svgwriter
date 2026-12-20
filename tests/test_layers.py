@@ -13,7 +13,7 @@ LAYERS = {
     "errors": 0,
     "model": 1,
     "types": 2,
-    "aliases": 2,
+    "_aliases": 2,
     "ops": 3,
     "library": 4,
     "motion": 5,

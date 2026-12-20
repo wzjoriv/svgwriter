@@ -66,8 +66,8 @@ class DrawingOrder:
     _z: float = 0
 
     @property
-    def z(self) -> float:
-        """A depth for ordering, 0 unless set; ``parent.sort(key="z")`` draws higher values in front.
+    def z_index(self) -> float:
+        """A depth for ordering, 0 unless set; ``parent.sort(key="z_index")`` draws higher values in front.
 
         It lives on the Python object only and is never written to the SVG output. Assigning
         None resets it to 0.
@@ -76,16 +76,16 @@ class DrawingOrder:
         --------
         >>> import svgwriter as svg
         >>> dot = svg.circle(0, 0, 1)
-        >>> dot.z
+        >>> dot.z_index
         0
-        >>> dot.z = 2
-        >>> dot.z, "z=" in str(dot)
+        >>> dot.z_index = 2
+        >>> dot.z_index, "z=" in str(dot)
         (2, False)
         """
         return self._z
 
-    @z.setter
-    def z(self, value: float | None) -> None:
+    @z_index.setter
+    def z_index(self, value: float | None) -> None:
         object.__setattr__(self, "_z", 0 if value is None else value)
 
     def _move(self, index: int) -> Self:
@@ -299,14 +299,14 @@ class DrawingOrder:
         """Reorder the children by *key*, back to front, and return this element.
 
         The sort is stable: children with equal keys keep their order. Text nodes and
-        non-drawing children (``<defs>``, ``<style>``, ...) keep their places. ``key="z"`` orders
+        non-drawing children (``<defs>``, ``<style>``, ...) keep their places. ``key="z_index"`` orders
         by :attr:`z`, children without one counting as 0.
 
         Parameters
         ----------
         key : callable or str, optional
             A function of a child, or the name of an attribute read from each child
-            (``"z"``, ``"r"``, ...). Defaults to None, which compares the children themselves.
+            (``"z_index"``, ``"r"``, ...). Defaults to None, which compares the children themselves.
         reverse : bool, optional
             Sort front to back instead. Defaults to False.
 
@@ -327,8 +327,8 @@ class DrawingOrder:
         >>> [child.r for child in g]
         [3.0, 2.0, 1.0]
         >>> near, far, plain = svg.circle(0, 0, 1), svg.circle(0, 0, 2), svg.circle(0, 0, 3)
-        >>> near.z, far.z = 5, -1
-        >>> [child.r for child in svg.group(near, far, plain).sort(key="z")]
+        >>> near.z_index, far.z_index = 5, -1
+        >>> [child.r for child in svg.group(near, far, plain).sort(key="z_index")]
         [2.0, 3.0, 1.0]
         """
         this: Element = self  # type: ignore[assignment]

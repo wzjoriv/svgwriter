@@ -190,6 +190,7 @@ def test_bbox_edges_and_other_boxes_convert() -> None:
     _, g1, g2 = _two_groups()
     a = g1.add(svg.rect(10, 10))
     b = g2.add(svg.rect(4, 4))
+    assert a.bbox is not None and a.exact_bbox is not None and a.visual_bbox is not None
     b.top = a.bbox.bottom
     assert _close((b.to_page(b.top_center)[1],), (20,))
     b.center = a.exact_bbox.center
@@ -229,7 +230,7 @@ def test_polyline_shapes_text_and_functions_convert_when_added() -> None:
     assert _close(poly.to_page(tuple(poly.points[1])), (70, 20))
     star = g2.add(svg.paths.Star(a.center, 6, 3))
     assert _close(star.to_page((star.cx, star.cy)), (60, 10))
-    polygon = g2.add(svg.paths.RegularPolygon(a.center, 5, sides=6))
+    polygon = g2.add(svg.paths.RegularPolygon(a.center, 5, sides=6))  # pyright: ignore[reportArgumentType]
     params = polygon.to_params()
     assert _close(polygon.to_page((params["cx"], params["cy"])), (60, 10))
     arrow = g2.add(svg.paths.Arrow(a.center, a.bottom_right))

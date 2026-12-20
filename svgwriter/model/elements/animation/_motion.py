@@ -69,7 +69,7 @@ class MPath(XLinkAttributes, ExternalResourcesAttribute, CoreAttributes, tag="mp
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<mpath>`` element.
@@ -78,15 +78,15 @@ class MPath(XLinkAttributes, ExternalResourcesAttribute, CoreAttributes, tag="mp
         ----------
         href
             See the class docstring.
-        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, external_resources_required, None,
-            xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, external_resources_required,
+            None, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole
         )
         # endregion
         super().__init__(href=href, **kwargs)
@@ -165,7 +165,7 @@ class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", cont
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<animateMotion>`` element.
@@ -174,7 +174,7 @@ class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", cont
         ----------
         *children, path, key_points, rotate, origin, ease, begin, dur, end, min, max, restart, repeat_count, repeat_dur, fill, values, from_, to, by, calc_mode, key_times, key_splines, additive, accumulate
             See the class docstring.
-        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -217,7 +217,7 @@ class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", cont
         if accumulate is not None:
             kwargs["accumulate"] = accumulate
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, required_features, required_extensions,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
             system_language, external_resources_required, href, xlink_title, xlink_show, xlink_actuate, xlink_role,
             xlink_arcrole
         )

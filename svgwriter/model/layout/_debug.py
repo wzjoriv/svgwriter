@@ -30,7 +30,7 @@ def _size(width: float, height: float) -> str:
 
 def _rect(box: BBox, kind: str, title: str) -> Rect:
     shape = Rect(box.x, box.y, box.width, box.height, fill=DEBUG_COLORS[kind], fill_opacity=DEBUG_OPACITY)
-    shape.append(Title(title))
+    shape.add(Title(title))
     return shape
 
 
@@ -55,17 +55,17 @@ def _layer(layout: Layout, labels: bool) -> Group:
                     f"M{format_number(inner.x)} {format_number(inner.y)}h{format_number(inner.width)}"
                     f"v{format_number(inner.height)}h{format_number(-inner.width)}Z",
                     fill=DEBUG_COLORS["padding"], fill_opacity=DEBUG_OPACITY, fill_rule="evenodd")
-        ring.append(Title(f"{name} padding {_sides(pad)}"))
-        layer.append(ring)
-    layer.append(_rect(inner, "content", f"{name} content {_size(inner.width, inner.height)}"))
+        ring.add(Title(f"{name} padding {_sides(pad)}"))
+        layer.add(ring)
+    layer.add(_rect(inner, "content", f"{name} content {_size(inner.width, inner.height)}"))
     for gap in _gaps(layout, inner):
-        layer.append(_rect(gap, "gap", f"{name} gap {_size(gap.width, gap.height)}"))
+        layer.add(_rect(gap, "gap", f"{name} gap {_size(gap.width, gap.height)}"))
         if labels:
             along = gap.width if gap.height >= inner.height - TOLERANCE else gap.height
-            layer.append(_label(format_number(along, 2), gap.x, gap.y, scale))
-    layer.append(Rect(0, 0, width, height, fill="none", stroke=DEBUG_COLORS["outline"], stroke_width=0.5 * scale))
+            layer.add(_label(format_number(along, 2), gap.x, gap.y, scale))
+    layer.add(Rect(0, 0, width, height, fill="none", stroke=DEBUG_COLORS["outline"], stroke_width=0.5 * scale))
     if labels:
-        layer.append(_label(f"{name} {_size(width, height)}", 1 * scale, 1 * scale, scale))
+        layer.add(_label(f"{name} {_size(width, height)}", 1 * scale, 1 * scale, scale))
     return layer
 
 
@@ -158,5 +158,5 @@ def overlay(layout: Layout, labels: bool = True) -> Group:
             matrix = layout.matrix @ matrix
         layer = _layer(item, labels)  # type: ignore[arg-type]
         layer.matrix = matrix
-        view.append(layer)
+        view.add(layer)
     return view

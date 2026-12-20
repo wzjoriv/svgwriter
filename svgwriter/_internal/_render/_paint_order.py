@@ -43,7 +43,7 @@ def stroke_first(element: Element) -> bool:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter._internal._render._paint_order import stroke_first
-    >>> stroke_first(svg.Text("a", attrs={"paint-order": "stroke"})), stroke_first(svg.Text("a"))
+    >>> stroke_first(svg.Text("a", attributes={"paint-order": "stroke"})), stroke_first(svg.Text("a"))
     (True, False)
     """
     order = _order(element)
@@ -67,7 +67,7 @@ def stroke_under_fill(root: Element) -> None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter._internal._render._paint_order import stroke_under_fill
-    >>> group = svg.group(svg.Rect(width=4, height=4, fill="gold", stroke="black", attrs={"paint-order": "stroke"}))
+    >>> group = svg.group(svg.Rect(width=4, height=4, fill="gold", stroke="black", attributes={"paint-order": "stroke"}))
     >>> stroke_under_fill(group)
     >>> [(e.get("fill"), e.get("stroke")) for e in group[0]]
     [('none', 'black'), ('gold', 'none')]
@@ -90,8 +90,8 @@ def stroke_under_fill(root: Element) -> None:
         under, over = shape.clone(), shape.clone()
         under.attributes["fill"] = NONE
         over.attributes["stroke"] = NONE
-        group.append(under)
-        group.append(over)
+        group.add(under)
+        group.add(over)
         index = parent.children.index(shape)
         parent.remove(shape)
         parent.insert(index, group)

@@ -23,7 +23,7 @@ for x, y in ((60, 60), (90, 45), (120, 70), (250, 190), (290, 175)):
 trail
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="360"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Paths" width="360"></p>
 
 `trail.path()` starts an empty path and each step adds to it. `move_to` puts the pen at the start;
 `curve_to(x1, y1, x2, y2, x, y)` curves to `(x, y)`, pulled towards the two control points before it; and
@@ -39,7 +39,7 @@ path = (
 trail
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="360"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Paths" width="360"></p>
 
 A marker puts a shape on the end of a line: `marker_end="arrow"` adds an arrow head in the line's color to
 show where the route goes.
@@ -47,12 +47,12 @@ show where the route goes.
 ```python
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-summit = trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
+summit = trail.add(svg.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
 trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d").above(summit, gap=4)
 trail
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="360"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Paths" width="360"></p>
 
 ## A pie chart
 
@@ -83,7 +83,7 @@ for share, color in SHARES.values():
 pie
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Paths" width="360"></p>
 
 A legend finishes the chart, placed as you would describe it (lesson 1.4): a column of swatches 30 units right
 of the pie, each 18 units under the one before, with its name 8 units to its right.
@@ -101,7 +101,7 @@ for name, (share, color) in SHARES.items():
 pie
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Paths" width="360"></p>
 
 Save both. Next: [2.2 Reuse](../02_reuse/) draws a shape once and places copies of it.
 

@@ -337,7 +337,7 @@ def test_dib_round_trip_keeps_pixels_and_alpha():
     rgba[0, 0] = (1, 0, 0, 1)
     rgba[2, 3] = (0, 0, 1, 0.5)
     png = svg.Image(rgba[..., :3], alpha=rgba[..., 3]).encode()
-    back = svg.Image._decoded(png_from_dib(dib_from_png(png))).rgba()
+    back = svg.Image._decoded(png_from_dib(dib_from_png(png))).to_array(alpha=True)
     assert back.shape == (3, 4, 4)
     assert np.allclose(back[0, 0], (1, 0, 0, 1)) and np.isclose(back[2, 3, 3], 0.5, atol=0.01)
 
@@ -348,7 +348,7 @@ def test_plain_24_bit_dib_decodes():
     width, height = 2, 2
     row = bytes([0, 0, 255] * width) + b"\x00\x00"  # red pixels, rows padded to four bytes
     header = struct.pack("<IiiHHIIiiII", 40, width, height, 1, 24, 0, len(row) * height, 0, 0, 0, 0)
-    pixels = svg.Image._decoded(png_from_dib(header + row * height)).rgba()
+    pixels = svg.Image._decoded(png_from_dib(header + row * height)).to_array(alpha=True)
     assert np.allclose(pixels[..., 0], 1) and np.allclose(pixels[..., 3], 1)
 
 

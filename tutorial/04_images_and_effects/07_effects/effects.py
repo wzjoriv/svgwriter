@@ -41,7 +41,7 @@ shapes = svg.Document(500, 110)
 frame = shapes.rect(0, 0, 500, 110, fill="#0f172a")
 star = None
 for effect in ("fire", "ice", "metal", "neon", "glitch"):
-    previous, star = star, shapes.add(svg.paths.star(0, 0, 34, points=5))
+    previous, star = star, shapes.add(svg.paths.star(0, 0, 34, tips=5))
     if previous is None:
         star.align(frame, "center_left", offset=(16, 0))
     else:
@@ -101,7 +101,7 @@ goo
 # %%
 strokes = svg.Document(420, 110)
 strokes.rect(0, 0, 420, 110, fill="#f8fafc")
-star = svg.paths.star(70, 55, 40, points=5, fill="none", stroke="#1e3a8a", stroke_width=2)
+star = svg.paths.star(70, 55, 40, tips=5, fill="none", stroke="#1e3a8a", stroke_width=2)
 strokes += star.roughen(6, 2)
 strokes += svg.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dash(6, 4)
 wave = svg.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")

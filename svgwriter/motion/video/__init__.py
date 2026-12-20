@@ -10,7 +10,7 @@ animations. :class:`Footage` reads video files lazily, and :class:`Video` places
 Example
 -------
 >>> import svgwriter as svg
->>> class Grow(svg.Scene):
+>>> class Grow(svg.video.Scene):
 ...     width, height, duration = 64, 64, 1.0
 ...     def build(self, doc):
 ...         self.dot = doc.circle(32, 32, 4, fill="tomato")

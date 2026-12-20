@@ -86,7 +86,7 @@ def subpath_layers(path: Element) -> list[Element]:
             if key not in ("id", "d")}
     layers = []
     for piece in pieces:
-        layer = Path(str(piece), attrs=keep)
+        layer = Path(str(piece), attributes=keep)
         vars(layer)[PART_LAYER] = True
         layers.append(layer)
     path.set("visibility", "hidden")
@@ -128,7 +128,7 @@ def soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, An
     def sweep(shape: Element, name: str, start: float, end: float) -> None:
         first, last = (end, start) if out else (start, end)
         shape.set(name, first)
-        shape.append(Animate(attribute_name=name, from_=first, to=last, **clock))
+        shape.add(Animate(attribute_name=name, from_=first, to=last, **clock))
 
     pad = max(box.width, box.height) * WIPE_PAD
     if side == "center":
@@ -173,9 +173,9 @@ def create_part(element: Element, length: float, paint: tuple[bool, float], dura
         stroke, fade = (dash, 0, begin), (0, opacity, begin + drawing)
         if filled:
             element.set("fill-opacity", 0)
-    element.append(Animate(attribute_name="stroke-dashoffset", from_=stroke[0], to=stroke[1],
+    element.add(Animate(attribute_name="stroke-dashoffset", from_=stroke[0], to=stroke[1],
                            **timing(drawing, stroke[2], None, freeze, ease)))
     if filled:
-        element.append(Animate(attribute_name="fill-opacity", from_=fade[0], to=fade[1],
+        element.add(Animate(attribute_name="fill-opacity", from_=fade[0], to=fade[1],
                                **timing(duration - drawing, fade[2], None, freeze, ease)))
 

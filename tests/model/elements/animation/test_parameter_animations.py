@@ -180,7 +180,7 @@ def test_chart_data_animates_quietly() -> None:
 
 
 def test_in_a_scene_the_scene_redraws_each_frame(meter_class: type[svg.Group]) -> None:
-    class Fill(svg.Scene):
+    class Fill(svg.video.Scene):
         width, height, fps, duration = 100, 30, 4, 1.0
 
         def build(self, doc: svg.Document) -> None:

@@ -44,7 +44,7 @@ def data_uri(data: bytes, kind: str = "application/vnd.iccprofile") -> str:
 
 def icc_page(fill: str) -> svg.Document:
     doc = svg.Document(4, 4)
-    doc.add(svg.ColorProfile("adobe", data_uri(adobe()), rendering_intent="relative-colorimetric"))
+    doc.add(svg.elements.ColorProfile("adobe", data_uri(adobe()), rendering_intent="relative-colorimetric"))
     doc.rect(0, 0, 4, 4, fill=fill)
     return doc
 
@@ -95,7 +95,7 @@ def test_image_color_profile_property(tmp_path) -> None:
     (tmp_path / "swatch.png").write_bytes(plain)
     (tmp_path / "adobe.icc").write_bytes(adobe())
     doc = svg.Document(4, 4)
-    doc.add(svg.ColorProfile("adobe", "adobe.icc"))
+    doc.add(svg.elements.ColorProfile("adobe", "adobe.icc"))
     doc.add(svg.Image("swatch.png", 0, 0, 4, 4, color_profile="adobe"))
     doc.save(tmp_path / "page.svg")
     pixel = svg.Document.open(tmp_path / "page.svg").rasterize()[2, 2, :3]

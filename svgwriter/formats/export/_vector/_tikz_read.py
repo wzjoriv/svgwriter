@@ -139,7 +139,7 @@ def _joined_lines(shapes: list[Any]) -> list[Any]:
             for name in previous.attributes:
                 if name in LINE_RESETS and name not in shape.attributes:
                     changes[name] = LINE_RESETS[name]
-            previous.append(" ")
+            previous.add(" ")
             span = previous.span(shape.text_content, x=float(shape.get("x")))
             for name, value in changes.items():
                 span.set(name, value)

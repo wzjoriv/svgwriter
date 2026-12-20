@@ -193,13 +193,13 @@ class TestEps:
         back = formats.reader("eps").read(doc.export("eps"))
         image = next(e for e in back.root.iter() if e.tag == "image")
         assert image.bbox == pytest.approx(original.bbox, abs=0.5)
-        assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
-        assert image.rgba()[3, 5].tolist() == pytest.approx([0, 0, 1, 1], abs=0.02)
+        assert image.to_array(alpha=True)[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
+        assert image.to_array(alpha=True)[3, 5].tolist() == pytest.approx([0, 0, 1, 1], abs=0.02)
 
     def test_image_from_procedure(self) -> None:
         program = b"%!PS\n%%BoundingBox: 0 0 20 10\n20 10 scale 2 1 8 [2 0 0 1 0 0] {<ff00>} image"
         image = next(e for e in formats.reader("eps").read(program).root.iter() if e.tag == "image")
-        assert image.rgba()[0, :, 0].tolist() == pytest.approx([1, 0])
+        assert image.to_array(alpha=True)[0, :, 0].tolist() == pytest.approx([1, 0])
 
     def test_text_font_and_position(self) -> None:
         program = b"%!PS\n%%BoundingBox: 0 0 100 50\n/Helvetica-Bold findfont 12 scalefont setfont 10 10 moveto (Hi) show"
@@ -275,7 +275,7 @@ class TestPdfContent:
         assert "image" in tags and "clipPath" in tags
         image = next(e for e in back.root.iter() if e.tag == "image")
         assert image.bbox == pytest.approx((10, 10, 30, 20), abs=0.5)
-        assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
+        assert image.to_array(alpha=True)[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
 
     def test_text_position_and_font(self) -> None:
         page = b"BT /F2 20 Tf 1 0 0 1 10 30 Tm (Hi) Tj ET"

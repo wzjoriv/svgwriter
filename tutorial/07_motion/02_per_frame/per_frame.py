@@ -32,7 +32,7 @@ def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
 # `wiggle`. `step` still runs on every frame for anything else, here a clock showing the time.
 
 # %%
-class Workshop(svg.Scene):
+class Workshop(svg.video.Scene):
     width, height, fps, duration = 320, 180, 24, 2.0
 
     def build(self, doc: svg.Document) -> None:

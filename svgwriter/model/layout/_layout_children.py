@@ -71,8 +71,8 @@ class SlotList(list[Element]):
 class LayoutChildren(LayoutBox):
     """The children of :class:`Layout`."""
 
-    def append(self, child: C) -> C:
-        """Append a child, which takes the last layout slot, and return it.
+    def add(self, child: C) -> C:
+        """Add a child, which takes the last layout slot, and return it.
 
         Parameters
         ----------
@@ -88,11 +88,11 @@ class LayoutChildren(LayoutBox):
         --------
         >>> import svgwriter as svg
         >>> row = svg.HStack(svg.rect(0, 0, 4, 4))
-        >>> late = row.append(svg.rect(0, 0, 4, 4))
+        >>> late = row.add(svg.rect(0, 0, 4, 4))
         >>> late.bbox.x
         4.0
         """
-        child = super().append(child)
+        child = super().add(child)  # type: ignore[assignment, arg-type]
         if isinstance(child, Element) and not self._is_frame(child):
             slots = self._slot_list()
             if slots.holds(child):
@@ -343,7 +343,7 @@ class LayoutChildren(LayoutBox):
             raise ValueError(f"<{child.tag}> belongs to another element; remove it there first, or pin a clone()")
         set_pin(child, point, offset)
         if child.parent is None:
-            self.append(child)
+            self.add(child)
         bump()
         return child
 
@@ -396,4 +396,4 @@ class LayoutChildren(LayoutBox):
         super().clear()
         for part in (box, border):
             if part is not None:
-                self.append(part)
+                self.add(part)

@@ -27,7 +27,7 @@ city
 (471, 800) (533, 800)
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Photos" width="480"></p>
 
 ## A word filled with a photo
 
@@ -45,7 +45,7 @@ filled += svg.Image(city.pixels & word)
 filled
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Photos" width="480"></p>
 
 ## A knockout poster
 
@@ -53,7 +53,7 @@ filled
 the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.
 
 ```python
-sky = svg.Image(mountain.rgba()[:ROWS]).pixels
+sky = svg.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
 title = svg.text("FUJI", font_size=210, **BOLD)
 title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)
@@ -61,7 +61,7 @@ poster += svg.Image((sky - title) | city.pixels)
 poster
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Photos" width="480"></p>
 
 ## Duotone
 
@@ -78,7 +78,7 @@ print_ += svg.Image(duotone)
 print_
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Photos" width="480"></p>
 
 ## Halftone
 
@@ -106,7 +106,7 @@ halftone
 6700 circles
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Photos" width="480"></p>
 
 Save them. Next: [4.3 Photo colors](../03_photo_colours/) changes a photo's colors in OKLCH.
 

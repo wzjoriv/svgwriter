@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any, Final
 
 from .._internal._drawable import Drawable
 from .._internal._presets import SIZES
-from .._internal._registry import Catalogue
+from .._internal._registry import Catalog
 from ..model.units.lengths import Length, Unit
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
 
@@ -119,7 +119,7 @@ class PageSize(Drawable):
         return f"{width} x {height}"
 
 
-class _Sizes(Catalogue[PageSize]):
+class _Sizes(Catalog[PageSize]):
     """The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.<your own>``.
 
     A catalog of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every

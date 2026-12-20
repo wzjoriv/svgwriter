@@ -63,7 +63,7 @@ def _install(component: Element, tape: Tape, kept: list[Element], drawn: dict[st
     for name, value in baked.attributes.items():
         component.attributes[name] = value
     for child in [*content, *kept]:
-        component.append(child)
+        component.add(child)
     top = next(iter(tape.elements))
     component.__dict__[PARTS] = {name: tape.baked.get((top, name), part)
                                  for name, part in component.__dict__.get(PARTS, {}).items()}

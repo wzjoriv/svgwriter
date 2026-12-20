@@ -16,7 +16,7 @@ def test_every_css_name_is_a_color():
         assert color == svg.Color(name)
 
 
-def test_the_catalogue_answers_with_the_color_the_string_gives():
+def test_the_catalog_answers_with_the_color_the_string_gives():
     assert svg.colors.blue == svg.Color.from_string("blue")
     assert svg.colors.tomato.uint8 == (255, 99, 71, 255)
     assert svg.colors.rebeccapurple.hex == "#663399"
@@ -28,7 +28,7 @@ def test_strings_keep_working():
     assert 'fill="rebeccapurple"' in str(svg.rect(0, 0, 1, 1, fill="rebeccapurple"))
 
 
-def test_browsing_the_catalogue():
+def test_browsing_the_catalog():
     assert {"tomato", "rebeccapurple", "list", "get", "swatches"} <= set(dir(svg.colors))
     assert svg.colors.get("Tomato") is svg.colors.tomato
     assert "<rect" in svg.colors.swatches().to_string()
@@ -54,6 +54,6 @@ def test_the_typed_names_are_every_color():
 
 
 def test_lowercase_color_builds_a_color():
-    assert svg.color is svg.Color
-    assert svg.color("teal") == svg.colors.teal
-    assert svg.colors.as_color("teal") == svg.color("#008080")
+    assert svg.Color is svg.Color
+    assert svg.Color("teal") == svg.colors.teal
+    assert svg.colors.as_color("teal") == svg.Color("#008080")

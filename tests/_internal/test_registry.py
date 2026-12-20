@@ -94,11 +94,11 @@ class TestRegistry:
         assert {"format", "theme", "renderer", "project_preset", "event", "converter"} <= set(_kinds())
         assert {"format", "theme", "renderer", "project_preset"} <= set(dir(svg.registry))
 
-    def test_catalogues_look_up_but_do_not_register(self) -> None:
-        for catalogue, registry in ((svg.themes, svg.registry.theme), (svg.renderers, svg.registry.renderer),
-                                    (svg.project.presets, svg.registry.project_preset)):
-            assert catalogue.list() == registry.list() and not hasattr(catalogue, "register")
-            assert catalogue.get(catalogue.list()[0]) is registry.get(registry.list()[0])
+    def test_catalogs_look_up_but_do_not_register(self) -> None:
+        for catalog, registry in ((svg.themes, svg.registry.theme), (svg.renderers, svg.registry.renderer),
+                                    (svg.Project.presets, svg.registry.project_preset)):
+            assert catalog.list() == registry.list() and not hasattr(catalog, "register")
+            assert catalog.get(catalog.list()[0]) is registry.get(registry.list()[0])
         assert svg.themes.dark is svg.themes.get("dark") and "dark" in dir(svg.themes)
         with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'dark'"):
             svg.themes.drak  # noqa: B018

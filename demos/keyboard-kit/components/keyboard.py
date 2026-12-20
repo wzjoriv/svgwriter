@@ -67,7 +67,7 @@ def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, 
     grid = svg.Grid(columns=[quarter] * columns, gap=gap, sizing="geometry")
     found: dict[str, list[svg.Element]] = {}
     for key in keys:
-        cell = grid.append(svg.Spacer() if key["kind"] == "gap" else make_key(key))
+        cell = grid.add(svg.Spacer() if key["kind"] == "gap" else make_key(key))
         grid.span(cell, columns=round(float(key["width"]) * QUARTERS), rows=int(key["height"]))
         if key["kind"] != "gap":
             found.setdefault(key["label"].upper(), []).append(cell)

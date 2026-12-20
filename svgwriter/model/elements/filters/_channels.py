@@ -32,7 +32,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeFuncR.table(0, 1))
+    >>> str(svg.elements.FeFuncR.table(0, 1))
     '<feFuncR type="table" tableValues="0 1"/>'
     """
 
@@ -51,7 +51,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feFuncR>`` element.
@@ -60,7 +60,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
         ----------
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -79,7 +79,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
         if offset is not None:
             kwargs["offset"] = offset
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         super().__init__(type, **kwargs)
     # endregion
@@ -93,7 +93,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncG.tag
+    >>> svg.elements.FeFuncG.tag
     'feFuncG'
     """
 
@@ -112,7 +112,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feFuncG>`` element.
@@ -121,7 +121,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
         ----------
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -140,7 +140,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
         if offset is not None:
             kwargs["offset"] = offset
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         super().__init__(type, **kwargs)
     # endregion
@@ -154,7 +154,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncB.tag
+    >>> svg.elements.FeFuncB.tag
     'feFuncB'
     """
 
@@ -173,7 +173,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feFuncB>`` element.
@@ -182,7 +182,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
         ----------
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -201,7 +201,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
         if offset is not None:
             kwargs["offset"] = offset
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         super().__init__(type, **kwargs)
     # endregion
@@ -215,7 +215,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncA.tag
+    >>> svg.elements.FeFuncA.tag
     'feFuncA'
     """
 
@@ -234,7 +234,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<feFuncA>`` element.
@@ -243,7 +243,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
         ----------
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -262,7 +262,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
         if offset is not None:
             kwargs["offset"] = offset
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         super().__init__(type, **kwargs)
     # endregion

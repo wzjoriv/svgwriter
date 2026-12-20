@@ -196,9 +196,9 @@ class TestClip:
 
     def test_clip_follows_size_and_turns_off(self):
         window = svg.VStack(square(50), width=20, clip=True)
-        svg.layout.settle(window)
+        svg.ops.settle(window)
         window.width = 35
-        svg.layout.settle(window)
+        svg.ops.settle(window)
         assert window.clip_region.children[0].get("width") == 35
         window.clipped = False
         assert window.clip_region is None
@@ -264,7 +264,7 @@ class TestTextBlock:
 
     def test_align_center_and_end(self):
         block = svg.TextBlock("a\nbb", width=100, align="end")
-        svg.layout.settle(block)
+        svg.ops.settle(block)
         assert block.slots[0].get("text-anchor") == "end"
         assert block.slots[0].children[0].get("x") == 100
         with pytest.raises(ValueError):

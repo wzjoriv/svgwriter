@@ -1,5 +1,5 @@
 """
-Lengths, angles and their units: ``svg.mm(5)``, ``5 * svg.inch``, ``svg.Length``, ``svg.Angle``, ``svg.Quantity``.
+Lengths, angles and their units: ``svg.mm(5)``, ``5 * svg.inch``, ``svg.Length``, ``svg.Angle``, ``svg.types.Quantity``.
 
 Units SVG has no suffix for (meters, feet, miles, ...) are written in the nearest SVG unit, so every value
 converts back to SVG.

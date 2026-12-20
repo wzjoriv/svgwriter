@@ -170,9 +170,9 @@ class TestShapeToPath:
 
     def test_rounded_rect_and_radius_rules(self) -> None:
         rect = svg.Rect(0, 0, 10, 4, rx=3)
-        assert rect.corner_radii() == (3, 2)
+        assert rect.corner_radii == (3, 2)
         assert str(rect.to_path().d).count("A") == 4
-        assert svg.Rect(0, 0, 10, 10, ry=2).corner_radii() == (2, 2)
+        assert svg.Rect(0, 0, 10, 10, ry=2).corner_radii == (2, 2)
 
     def test_to_path_copies_presentation_not_geometry(self) -> None:
         circle = svg.Circle(5, 5, 2, id="c", fill="red", class_="dot", transform="translate(10)")

@@ -96,9 +96,9 @@ for x, y, rx, ry, color, strength in ((430, 150, 220, 130, "#db2777", 0.5), (530
                                        (290, 230, 240, 120, "#0d9488", 0.45), (170, 110, 150, 90, "#6366f1", 0.35)):
     glow = svg.RadialGradient(svg.Stop(0, color, stop_opacity=strength), svg.Stop(1, color, stop_opacity=0))
     deep.ellipse(x, y, rx, ry, fill=glow, filter=haze)
-noise = svg.FeTurbulence(0.011, 5, seed=3, type=svg.TurbulenceType.FRACTAL_NOISE)
-patches = svg.FeColorMatrix(values=[0] * 15 + [2.2, 0, 0, 0, -0.75])
-clouds = svg.Filter(noise, patches, svg.FeComposite(svg.CompositeOperator.IN, in_=svg.StandardInput.SOURCE_GRAPHIC,
+noise = svg.elements.FeTurbulence(0.011, 5, seed=3, type=svg.types.TurbulenceType.FRACTAL_NOISE)
+patches = svg.elements.FeColorMatrix(values=[0] * 15 + [2.2, 0, 0, 0, -0.75])
+clouds = svg.Filter(noise, patches, svg.elements.FeComposite(svg.types.CompositeOperator.IN, in_=svg.types.StandardInput.SOURCE_GRAPHIC,
                                                     in2=patches), x=0, y=0, width="100%", height="100%")
 for x, y, rx, ry, color in ((450, 160, 250, 150, "#f472b6"), (540, 250, 150, 120, "#fb923c"),
                             (270, 220, 230, 130, "#2dd4bf")):

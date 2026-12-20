@@ -81,11 +81,11 @@ def test_declared_references_expand_to_keyword_parameters() -> None:
 
 
 def test_a_plugin_taking_any_option_stays_unchecked_unless_it_declares() -> None:
-    class Loose(svg.Format, name="loose-test", extensions=(".loose",), binary=False):
+    class Loose(svg.formats.Format, name="loose-test", extensions=(".loose",), binary=False):
         def write(self, document: Any, **options: Any) -> str:
             return ",".join(sorted(options))
 
-    class Strict(svg.Format, name="strict-test", extensions=(".strict",), binary=False,
+    class Strict(svg.formats.Format, name="strict-test", extensions=(".strict",), binary=False,
                  write_options=("depth",), limits={"depth": (1, 3)}):
         def write(self, document: Any, *, width: int = 1, **options: Any) -> str:
             return str(width + options.get("depth", 0))

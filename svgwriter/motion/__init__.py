@@ -9,13 +9,13 @@ video
 
 Notes
 -----
-The top-level package re-exports this, so ``svg.video``, ``svg.Scene``, ``svg.Footage`` and ``svg.Video``
+The top-level package re-exports this, so ``svg.video``, ``svg.video.Scene``, ``svg.video.Footage`` and ``svg.Video``
 work without this path. The group itself imports nothing.
 
 Examples
 --------
 >>> from svgwriter.motion.video import Scene
 >>> import svgwriter as svg
->>> Scene is svg.Scene
+>>> Scene is svg.video.Scene
 True
 """

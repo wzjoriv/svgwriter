@@ -20,7 +20,7 @@ import svgwriter as svg
 ORBIT = 50
 
 
-class Orbit(svg.Scene):
+class Orbit(svg.video.Scene):
     width = height = 160
     fps = 24
     duration = 2.0
@@ -62,7 +62,7 @@ PAPER = "#f8fafc"
 ACCENT = "#0ea5e9"
 
 
-class _Card(svg.Scene):
+class _Card(svg.video.Scene):
     width, height = 320, 180
     fps = 24
 

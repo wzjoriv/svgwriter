@@ -35,7 +35,7 @@ def test_per_frame_and_smil_play_together():
         element.matrix = element.home.matrix
         element.translate(speed * seconds, 0)
 
-    class Both(svg.Scene):
+    class Both(svg.video.Scene):
         width, height, fps, duration = 100, 40, 4, 2.0
 
         def build(self, doc: svg.Document) -> None:

@@ -55,7 +55,7 @@ def star(
     outer: float,
     inner: float | None = ...,
     *,
-    points: int = ...,
+    tips: int = ...,
     corner_radius: float = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -66,7 +66,7 @@ def star(
     outer: float,
     inner: float | None = ...,
     *,
-    points: int = ...,
+    tips: int = ...,
     corner_radius: float = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -76,7 +76,7 @@ def star(
     outer: float,
     inner: float | None = ...,
     *,
-    points: int = ...,
+    tips: int = ...,
     corner_radius: float = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -88,7 +88,7 @@ def star(
     outer: NumbersLike,
     inner: NumbersLike | None = ...,
     *,
-    points: NumbersLike = ...,
+    tips: NumbersLike = ...,
     corner_radius: NumbersLike = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -98,7 +98,7 @@ def star(
     outer: NumbersLike,
     inner: NumbersLike | None = ...,
     *,
-    points: NumbersLike = ...,
+    tips: NumbersLike = ...,
     corner_radius: NumbersLike = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -110,12 +110,12 @@ def star(
     outer: float,
     inner: float | None = None,
     *,
-    points: int = DEFAULT_STAR_POINTS,
+    tips: int = DEFAULT_STAR_POINTS,
     corner_radius: float = 0,
     parametric: bool = False,
     **kwargs: Any,
 ) -> Polygon | Path:
-    """Build a star with *points* tips, pointing up.
+    """Build a star with *tips* tips, pointing up.
 
     Parameters
     ----------
@@ -125,7 +125,7 @@ def star(
         Radius of the tips.
     inner : float, optional
         Radius of the notches. Defaults to half of `outer`.
-    points : int, optional
+    tips : int, optional
         Number of tips. Defaults to 5.
     corner_radius : float, optional
         Radius of the circular fillet at every tip and notch; it shrinks where the star is too small
@@ -175,10 +175,12 @@ def star(
     >>> len(star((5, 5), 10, 4).points)
     10
     """
+    if "points" in kwargs:
+        raise TypeError("star() takes tips= for the number of tips; points are the vertices")
     inner = outer * DEFAULT_INNER_RATIO if inner is None else inner
     if parametric:
-        return _parametric_star(cx, cy, outer, inner, points, -QUARTER_TURN, corner_radius, flatsided=False, **kwargs)
-    vertices = _ring(cx, cy, [outer, inner] * points, -QUARTER_TURN)
+        return _parametric_star(cx, cy, outer, inner, tips, -QUARTER_TURN, corner_radius, flatsided=False, **kwargs)
+    vertices = _ring(cx, cy, [outer, inner] * tips, -QUARTER_TURN)
     if corner_radius > 0:
         return rounded_outline(vertices, [corner_radius] * len(vertices), **kwargs)
     return Polygon(vertices, **kwargs)

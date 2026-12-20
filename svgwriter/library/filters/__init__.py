@@ -14,7 +14,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(80, 40)
 >>> card = doc.rect(10, 10, 50, 20, fill="white", filter=svg.filters.drop_shadow(2, 3, blur=2))
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'filter'
 """
 
@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import FILTERS, browsing, catalogue
+from ..._internal._presets import FILTERS, browsing, catalog
 from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _surface  # noqa: F401
 
 if TYPE_CHECKING:
@@ -99,5 +99,5 @@ __all__ = [
 ]
 
 FILTERS.seal()
-__getattr__, __dir__ = catalogue(FILTERS, __name__)
+__getattr__, __dir__ = catalog(FILTERS, __name__)
 list, get, swatches = browsing(FILTERS, __name__)

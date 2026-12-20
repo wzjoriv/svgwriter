@@ -27,6 +27,10 @@ if TYPE_CHECKING:
 # -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)
 if TYPE_CHECKING:
     import svgwriter
+    import svgwriter.library.charts
+    import svgwriter.library.paths
+    import svgwriter.library.scene3d.view
+    import svgwriter.model.layout
 
     class _ChartsComponents:
         """The built-in components under ``charts.``."""

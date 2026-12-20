@@ -54,5 +54,5 @@ def apply_view(document: Document, fragment: str) -> None:
             content = Group(transform=value)
             for child in list(root):
                 root.remove(child)
-                content.append(child)
-            root.append(content)
+                content.add(child)
+            root.add(content)

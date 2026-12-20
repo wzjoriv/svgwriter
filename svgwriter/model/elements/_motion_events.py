@@ -45,11 +45,11 @@ class EventStart:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "click", 0.25))
+    >>> str(svg.types.EventStart(svg.rect(0, 0, 1, 1, id="key"), "click", 0.25))
     'key.click+0.25s'
-    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover"))
+    >>> str(svg.types.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover"))
     'key.mouseover'
-    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover", back=True))
+    >>> str(svg.types.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover", back=True))
     'key.mouseout'
     """
 
@@ -171,7 +171,7 @@ class Triggered:
 
     def tween(self, attribute: str, start: Any, end: Any, *, duration: float | None = None, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Triggered:
-        """:meth:`Motion.tween <svgwriter.Motion.tween>` started by the event, a component parameter too.
+        """:meth:`Motion.tween <svgwriter.types.Motion.tween>` started by the event, a component parameter too.
 
         Examples
         --------

@@ -241,14 +241,14 @@ class _Characters(RangeEffects):
         path.update(**kwargs)
         return path
 
-    def wrap(self, **attributes: Any) -> TSpan:
+    def wrap(self, **properties: Any) -> TSpan:
         """Wrap these characters in a ``<tspan>`` and return it.
 
-        The characters are replaced in place by a span carrying *attributes*.
+        The characters are replaced in place by a span carrying *properties*.
 
         Parameters
         ----------
-        **attributes
+        **properties
             Attributes of the new :class:`TSpan`.
 
         Returns
@@ -284,7 +284,7 @@ class _Characters(RangeEffects):
         owner = first.chain[0]
         string = owner.children[first.child]
         assert isinstance(string, str)
-        span = TSpan(string[first.offset:last.offset + 1], **attributes)
+        span = TSpan(string[first.offset:last.offset + 1], **properties)
         span.parent = owner
         pieces = [part for part in (string[:first.offset], span, string[last.offset + 1:]) if part]
         owner.children[first.child:first.child + 1] = pieces

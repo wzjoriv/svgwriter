@@ -255,7 +255,7 @@ def test_animated_documents_export_animated_gifs():
 
     doc = svg.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     animated = doc.export("gif", fps=5)
     assert animated.count(b"NETSCAPE2.0") == 1 and animated.count(bytes([0x2C, 0, 0, 0, 0])) == 5
     still = doc.export("gif", animate=False)
@@ -270,7 +270,7 @@ def test_time_option_picks_the_frame_for_still_formats():
 
     doc = svg.Document(40, 20)
     ball = doc.circle(5, 10, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=5, to=35, dur=1, fill="freeze"))
+    ball.add(svg.Animate(attribute_name="cx", from_=5, to=35, dur=1, fill="freeze"))
     start = Pixels.decode(doc.export("png")).rgba()
     end = Pixels.decode(doc.export("png", seconds=1)).rgba()
     assert np.argmax(start[10, :, 3]) < 10 < 30 < np.argmax(end[10, :, 3]) + 5
@@ -283,7 +283,7 @@ def test_animated_png_and_webp_on_request():
 
     doc = svg.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     apng = doc.export("png", animate=True, fps=4)
     assert apng.count(b"fcTL") == 4 and apng.count(b"acTL") == 1
     webp = doc.export("webp", animate=True, fps=4)

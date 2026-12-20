@@ -7,7 +7,7 @@ JPEG, WebP, GIF, BMP, PNM), PDF, TikZ and EPS (their vector paths), DXF, HPGL, G
 Excalidraw, GeoJSON, WKT, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
 when their command-line tools are installed; with the ``office`` extra, PPTX (editable shapes,
 in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclassing
-:class:`~svgwriter.Format`; ``svg.formats`` lists them.
+:class:`~svgwriter.formats.Format`; ``svg.formats`` lists them.
 
 Example
 -------

@@ -20,7 +20,7 @@ A scene is a class: its settings give the size, frame rate and length, and `buil
 ORBIT = 50
 
 
-class Orbit(svg.Scene):
+class Orbit(svg.video.Scene):
     width = height = 160
     fps = 24
     duration = 2.0
@@ -44,7 +44,7 @@ orbit = Orbit()
 orbit
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="160"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Scenes" width="160"></p>
 
 Shown in a notebook, a scene plays. `step(seconds)` moves things to one moment, and `scene.document` is
 the drawing as it is now: a quarter of the way through, the planet is a quarter round.
@@ -54,7 +54,7 @@ orbit.step(Orbit.duration / 4)
 orbit.document
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="160"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Scenes" width="160"></p>
 
 ## Several scenes in one file
 
@@ -66,7 +66,7 @@ PAPER = "#f8fafc"
 ACCENT = "#0ea5e9"
 
 
-class _Card(svg.Scene):
+class _Card(svg.video.Scene):
     width, height = 320, 180
     fps = 24
 
@@ -89,7 +89,7 @@ class Title(_Card):
 Title()
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Scenes" width="320"></p>
 
 `Bars` draws a ready-made chart, `svg.charts.Bar`, and animates its bars: they sit in the chart's
 `series` part, and each wipes up from the baseline a little after the one before. These are the same
@@ -113,7 +113,7 @@ bars = Bars()
 bars
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Scenes" width="320"></p>
 
 `scene.save("orbit.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
 the same for every scene in the file. Here each scene is saved as an SVG still.

@@ -131,7 +131,7 @@ def test_flattening_formats_warn_about_dropped_effects(effect):
         doc.rect(10, 10, 80, 80, fill="red", mask=mask)
     else:
         blur = doc.define(svg.Filter())
-        blur.add(svg.FeGaussianBlur(std_deviation=3))
+        blur.add(svg.elements.FeGaussianBlur(std_deviation=3))
         doc.rect(10, 10, 80, 80, fill="red", filter=blur)
     with pytest.warns(UserWarning, match=effect):
         doc.export("eps")

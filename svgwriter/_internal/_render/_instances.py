@@ -173,7 +173,7 @@ def _swap(use: Element, group: Element, places: dict[int, dict[int, int]]) -> No
     if explicit is not None:
         use.discard("id")
         group.id = explicit
-    parent.append(group)
+    parent.add(group)
     children[index] = children.pop()
     use.parent = None
 

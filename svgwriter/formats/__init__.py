@@ -5,7 +5,7 @@ Sub-packages
 ------------
 export
     Format registry by name or extension: vector, raster, plotter, office
-    and exchange formats; a :class:`~svgwriter.Format` subclass adds more.
+    and exchange formats; a :class:`~svgwriter.formats.Format` subclass adds more.
 io
     Serialization options, writers (string, file, stream, async) and the
     parser.
@@ -16,7 +16,7 @@ The catalog
 -------------
 The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
 ``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` finds the reader from the
-content itself. A :class:`~svgwriter.Format` subclass registers
+content itself. A :class:`~svgwriter.formats.Format` subclass registers
 itself in the registry, ``svg.registry.format``, which also takes ``register(instance)`` and
 ``unregister(name)``.
 
@@ -37,10 +37,11 @@ Examples
 
 from __future__ import annotations
 
+from .._internal._presets import Converter
 from ._format import FORMATS as _FORMATS
 from ._format import Format, FormatRegistry
 
-__all__ = ["Format", "FormatRegistry", "detect", "find", "get", "list", "reader", "readers", "writer", "writers"]
+__all__ = ["Converter", "Format", "FormatRegistry", "detect", "find", "get", "list", "reader", "readers", "writer", "writers"]
 
 list = _FORMATS.list  # noqa: A001
 get = _FORMATS.get

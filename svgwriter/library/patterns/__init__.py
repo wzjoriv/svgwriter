@@ -11,7 +11,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(60, 40)
 >>> box = doc.rect(0, 0, 60, 40, fill=svg.patterns.hatch(gap=4, color="slategray"))
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'pattern'
 """
 
@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import PATTERNS, browsing, catalogue
+from ..._internal._presets import PATTERNS, browsing, catalog
 from . import _geometric, _organic  # noqa: F401
 
 if TYPE_CHECKING:
@@ -29,5 +29,5 @@ if TYPE_CHECKING:
 __all__ = ["get", "list", "swatches", "checker", "crosshatch", "dots", "grid", "hatch", "noise", "stripes", "waves", "zigzag"]
 
 PATTERNS.seal()
-__getattr__, __dir__ = catalogue(PATTERNS, __name__)
+__getattr__, __dir__ = catalog(PATTERNS, __name__)
 list, get, swatches = browsing(PATTERNS, __name__)
