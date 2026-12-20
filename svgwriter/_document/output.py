@@ -235,7 +235,9 @@ class Output:
         '0.5'
         """
         from .._internal._animation._smil import snapshot
+        from .._internal._follow import follow
 
+        follow()
         return snapshot(cast("Document", self), seconds, events)
 
     def _repr_png_(self) -> bytes:

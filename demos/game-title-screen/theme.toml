@@ -1,29 +1,91 @@
-# A night sky: a deep blue panel, pale ink, a book serif, a warm prompt and dark labels on lit buttons.
+# Moonlit night: violet hills, a near-black castle and pines, pale ink and a warm gold for the prompt and the choice.
 name = "game-title-screen"
 extends = "dark"
 
 [palette]
-background = "#070b14"
-surface = "#0f172a"
-foreground = "#e2e8f0"
-muted = "#64748b"
-border = "#1e293b"
-star = "#ffffff"
-prompt = "#fde68a"     # the blinking "Press start"
-ink = "#0f172a"        # labels on the lit menu buttons
+background = "#05060f"
+foreground = "#e8e6f5"
+muted = "#a59fc8"
+gold = "#ffd166"          # the prompt, the chosen entry and the cursor
+far = "#3a2f68"           # the farther mountains, pale in the haze
+near = "#271f4d"
+castle = "#120e26"
+light = "#ffcf6b"         # lit castle windows
+pines = "#0c1a26"
+grass = "#14352b"
+soil = "#0b1d18"
+window = "#100d24"        # the menu window
+frame = "#e8e6f5"
 
 [fonts]
 family = "Georgia, 'Times New Roman', serif"
 
 [fonts.sizes]
-text = 30
 caption = 13
 
-[roles.star]
-fill = "{palette.star}"
+[roles.title]
+font-size = 88
+font-weight = "bold"
+
+[roles.tagline]
+font-family = "{fonts.family}"
+fill = "{palette.muted}"
+font-size = 20
+font-style = "italic"
 
 [roles.prompt]
-fill = "{palette.prompt}"
+font-family = "{fonts.family}"
+fill = "{palette.gold}"
+font-size = 22
+font-weight = "bold"
 
-[roles.label]
-fill = "{palette.ink}"
+[roles.menu]
+font-family = "{fonts.family}"
+fill = "{palette.foreground}"
+
+[roles.menu_selected]
+font-family = "{fonts.family}"
+fill = "{palette.gold}"
+font-weight = "bold"
+
+[roles.window_fill]
+fill = "{palette.window}"
+opacity = 0.86
+
+[roles.window_outer]
+fill = "none"
+stroke = "{palette.frame}"
+
+[roles.window_inner]
+fill = "none"
+stroke = "{palette.muted}"
+
+[roles.far_range]
+fill = "{palette.far}"
+
+[roles.near_range]
+fill = "{palette.near}"
+
+[roles.castle]
+fill = "{palette.castle}"
+
+[roles.pennant]
+fill = "#c0392b"
+
+[roles.window]
+fill = "{palette.light}"
+
+[roles.pines]
+fill = "{palette.pines}"
+
+[roles.grass]
+fill = "{palette.grass}"
+
+[roles.soil]
+fill = "{palette.soil}"
+
+[roles.stone]
+fill = "#2a3b44"
+
+[roles.flower]
+fill = "#e9a1c0"

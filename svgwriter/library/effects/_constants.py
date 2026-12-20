@@ -87,8 +87,8 @@ REGION_EXTENT: Final = "220%"
 LIGHT_ELEVATION: Final = 35.0
 
 FIRE_COLORS: Final = ("#fff3b0", "#ffb703", "#fb5607", "#c1121f", "#6a040f")
-FIRE_FREQUENCIES: Final = ((0.025, 0.07), (0.03, 0.1), (0.022, 0.085), (0.025, 0.07))
-FIRE_HEAT: Final = 5.0
+FIRE_FREQUENCIES: Final = ((0.02, 0.05), (0.024, 0.065), (0.018, 0.058), (0.02, 0.05))
+FIRE_HEAT: Final = 3.0
 FIRE_GLOW: Final = ("#ff7b00", 4.0)
 FIRE_DURATION: Final = 1.2
 

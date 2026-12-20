@@ -1,4 +1,4 @@
-# A retro game title screen: effects on the title, a blinking "Press start" and a menu; SVG plays in a browser, GIF anywhere.
+# The title screen of a made-up knight adventure: a parallax night, effects on the title, a pixel knight and a menu.
 [project]
 name = "game-title-screen"
 entry = "main:title_screen"
@@ -7,11 +7,11 @@ theme = "theme.toml"
 
 [outputs]
 formats = ["svg", "gif"]
-gif = { fps = 12, expected_losses = ["hover", "links"] }   # a GIF plays; hovers and links stay in the SVG
+gif = { fps = 8, duration = 6, scale = 0.75, expected_losses = ["hover", "links"] }   # one 6 s loop; hovers and links stay in the SVG
 
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]
 stills = [
-    {first = "ice", second = "neon"},
-    {title = "Neon Ruins", first = "glass", second = "neon", buttons = "fire"},
+    {first = "ice", second = "neon", banner = "#2d6cdf"},
+    {title = "Ashen Vale", first = "smoke", second = "embossed_metal", banner = "#2f9e44"},
 ]
