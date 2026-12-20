@@ -14,13 +14,13 @@ __all__ = ["dots", "group", "outline", "shape"]
 
 
 def outline(data: str | Sequence[Segment]) -> Path:
-    """A stroked path; naming its own stroke lets a color set on the piece reach it in every renderer."""
-    return Path(data if isinstance(data, str) else path_data(data), stroke=INK)
+    """A stroked path in the current color."""
+    return Path(data if isinstance(data, str) else path_data(data))
 
 
 def shape(data: str | Sequence[Segment], filled: bool, *, holes: bool = False) -> Path:
     """A closed path, filled in the current color when *filled*; *holes* cuts its inner loops out."""
-    path = Path(data if isinstance(data, str) else path_data(data, closed=True), stroke=INK)
+    path = Path(data if isinstance(data, str) else path_data(data, closed=True))
     if filled:
         path.fill = INK
         if holes:

@@ -256,7 +256,7 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1340" height="1504.9021" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ab8d8f3fa0e95277">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7b59da110380de8f">
     <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a55c3c42407cb1b4">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="537a5fa7b1c7ec8d">
         <a xlink:href="https://example.org" target="_top" transform="translate(-2.7227 25.168)">
@@ -267,8 +267,8 @@
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
       <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 35.8423)">Today  ·  7 days  ·  Radar</text>
     </g>
-    <g transform="translate(31.25 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="b2b4b883c2842c57">
-      <g transform="translate(4.25 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="4f4cddfa181bb41c">
+    <g transform="translate(31.25 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="406d3a4615ac9611">
+      <g transform="translate(4.25 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="ecd6e31892b87551">
         <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
@@ -280,7 +280,7 @@
           <g transform="translate(14 14)">
             <g>
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
-              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="42939e9d2c47721e">
+              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8b376757267b9212">
                 <g transform="translate(108.8682 64)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cff1ac7e46b6afeb">
                   <text style="letter-spacing:2px;font-size:12px" class="role-screen-muted" transform="translate(20.3477 10.8633)">MY LOCATION</text>
                   <a xlink:href="https://example.org" target="_top" transform="translate(-1.8916 36.0176)">
@@ -292,7 +292,7 @@
                 </g>
                 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(122 261.502)">
                   <g transform="scale(4.8333)">
-                    <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
+                    <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
                   </g>
                   <rect x="0" y="0" width="116" height="116" fill="none" stroke="none"/>
                   <line x1="34.8" y1="81.2" x2="28.8" y2="95.12" style="stroke-width:4;opacity:0" class="role-icon-rain">
@@ -317,69 +317,69 @@
                   </line>
                 </g>
                 <text style="font-size:14px" class="role-screen-muted" transform="translate(55.4937 408.4158)">Rain easing by 5 PM, clear skies tonight</text>
-                <g transform="translate(20 425.8826)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="037fa81a44796e8e">
+                <g transform="translate(20 425.8826)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="67369e8fb455dfc3">
                   <rect x="0" y="0" width="320" height="111.5156" rx="22" class="role-card" filter="url(#filter2)"/>
-                  <g transform="translate(16 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3d93b0a6e00eba99">
+                  <g transform="translate(16 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9ba203cdda733390">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(3.9968 11.7686)">Now</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">61°</text>
                   </g>
-                  <g transform="translate(66.8 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="33eab46b8285156c">
+                  <g transform="translate(66.8 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fc4d36d42910bc50">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(1.8291 11.7686)">1 PM</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">62°</text>
                   </g>
-                  <g transform="translate(117.6 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7527e298246cf1fe">
+                  <g transform="translate(117.6 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d64284f0f0fd821b">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(1.8291 11.7686)">2 PM</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M6.5493 14.9682 Q6.4186 14.949 6.2902 14.9184 Q6.1617 14.8878 6.0365 14.8461 Q5.9112 14.8043 5.7901 14.7517 Q5.669 14.6991 5.553 14.6361 Q5.4369 14.573 5.3269 14.5 Q5.2169 14.427 5.1137 14.3447 Q5.0105 14.2623 4.9149 14.1712 Q4.8193 14.0801 4.7322 13.9809 Q4.6263 13.8604 4.5338 13.7294 Q4.4414 13.5983 4.3634 13.4582 Q4.2855 13.318 4.2229 13.1704 Q4.1603 13.0227 4.1139 12.8692 Q4.0674 12.7157 4.0376 12.5581 Q4.0077 12.4005 3.9949 12.2407 Q3.982 12.0808 3.9863 11.9205 Q3.9905 11.7602 4.0118 11.6012 Q4.0332 11.4423 4.0713 11.2865 Q4.1094 11.1307 4.164 10.9799 Q4.2185 10.8291 4.2888 10.6849 Q4.3591 10.5408 4.4444 10.405 Q4.5297 10.2691 4.6289 10.1432 Q4.7282 10.0172 4.8403 9.9025 Q4.9525 9.7879 5.0762 9.6858 Q5.1999 9.5838 5.3338 9.4955 Q5.4677 9.4072 5.6102 9.3337 Q5.7527 9.2602 5.9023 9.2023 Q6.0519 9.1444 6.2068 9.1028 Q6.3616 9.0612 6.5201 9.0363 Q6.6785 9.0114 6.8387 9.0036 Q6.9989 8.9958 7.159 9.0051 Q7.3191 9.0144 7.4773 9.0407 Q7.6355 9.067 7.79 9.11 Q7.7539 8.8741 7.7416 8.6357 Q7.7294 8.3974 7.741 8.159 Q7.7527 7.9206 7.7882 7.6846 Q7.8238 7.4486 7.8828 7.2173 Q7.9418 6.9861 8.0236 6.7619 Q8.1055 6.5377 8.2095 6.3229 Q8.3134 6.108 8.4383 5.9047 Q8.5633 5.7013 8.708 5.5115 Q8.8527 5.3217 9.0157 5.1474 Q9.1787 4.9731 9.3584 4.8159 Q9.538 4.6588 9.7325 4.5205 Q9.927 4.3822 10.1344 4.2641 Q10.3418 4.1459 10.56 4.0492 Q10.7782 3.9525 11.005 3.8781 Q11.2317 3.8037 11.4648 3.7524 Q11.6979 3.7011 11.935 3.6735 Q12.1721 3.6458 12.4107 3.6421 Q12.6493 3.6383 12.8871 3.6585 Q13.125 3.6787 13.3595 3.7226 Q13.5941 3.7666 13.8231 3.8338 Q14.0522 3.901 14.2733 3.9908 Q14.4944 4.0807 14.7054 4.1922 Q14.9164 4.3038 15.1151 4.4359 Q15.3139 4.568 15.4984 4.7194 Q15.6829 4.8708 15.8513 5.04 Q16.0197 5.2091 16.1703 5.3942 Q16.3209 5.5794 16.4522 5.7787 Q16.5835 5.978 16.6941 6.1895 Q16.8047 6.401 16.8936 6.6225 Q16.9825 6.844 17.0488 7.0733 Q17.115 7.3025 17.1579 7.5373 Q17.2008 7.7721 17.22 8.01 Q17.3953 7.9967 17.5711 8.0011 Q17.7469 8.0055 17.9213 8.0275 Q18.0958 8.0495 18.2671 8.0888 Q18.4385 8.1282 18.6051 8.1845 Q18.7716 8.2408 18.9317 8.3135 Q19.0918 8.3863 19.2438 8.4747 Q19.3958 8.5631 19.5381 8.6663 Q19.6805 8.7695 19.8118 8.8864 Q19.9431 9.0034 20.062 9.1329 Q20.1809 9.2624 20.2863 9.4032 Q20.3916 9.544 20.4823 9.6946 Q20.573 9.8452 20.6481 10.0042 Q20.7233 10.1632 20.7821 10.3289 Q20.841 10.4946 20.8829 10.6653 Q20.9248 10.8361 20.9494 11.0102 Q20.974 11.1843 20.9811 11.36 Q20.9881 11.5356 20.9775 11.7111 Q20.9669 11.8867 20.9388 12.0602 Q20.9106 12.2338 20.8652 12.4037 Q20.8198 12.5735 20.7577 12.738 Q20.6955 12.9024 20.6171 13.0598 Q20.5387 13.2172 20.445 13.366 Q20.3513 13.5148 20.2431 13.6534 Q20.1349 13.792 20.0134 13.9191 Q19.9759 13.9582 19.9373 13.9962 Q19.8987 14.0341 19.8589 14.0709 Q19.8191 14.1076 19.7782 14.1431 Q19.7373 14.1786 19.6954 14.2129 Q19.6534 14.2471 19.6104 14.28 Q19.5674 14.3129 19.5233 14.3444 Q19.4793 14.376 19.4344 14.4062 Q19.3894 14.4364 19.3435 14.4651 Q19.2525 14.1709 19.1112 13.8967 Q18.9533 13.5903 18.7386 13.3205 Q18.524 13.0508 18.2608 12.8281 Q18.1435 12.7289 18.0179 12.6402 Q17.9839 12.6163 17.9494 12.5931 Q17.9624 12.5177 17.9721 12.4414 Q18.0155 12.0994 17.9915 11.7555 Q17.9674 11.4117 17.8767 11.0791 Q17.786 10.7465 17.6321 10.438 Q17.4783 10.1295 17.2672 9.857 Q17.0562 9.5844 16.796 9.3583 Q16.5358 9.1322 16.2365 8.9611 Q16.1379 8.9048 16.0358 8.8549 Q15.9337 8.8051 15.8286 8.762 Q15.7235 8.7188 15.6158 8.6826 Q15.5081 8.6464 15.3983 8.6173 Q15.2885 8.5881 15.1771 8.5661 Q15.0656 8.5441 14.953 8.5294 Q14.8403 8.5147 14.727 8.5074 Q14.6136 8.5 14.5 8.5 L13.5 8.5 Q13.3062 8.5 13.1136 8.5214 Q12.921 8.5428 12.7319 8.5853 Q12.5428 8.6279 12.3596 8.691 Q12.1763 8.7542 12.0012 8.8372 Q11.8261 8.9202 11.6612 9.022 Q11.4963 9.1238 11.3436 9.2432 Q11.1909 9.3626 11.0524 9.4981 Q10.9139 9.6337 10.7911 9.7837 L6.5493 14.9682 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud-dark"/>
-                        <path d="M13.5 12 L9 17.5 L12.5 17.5 L10.5 22 L16 15.5 L12.5 15.5 L14.5 12 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-bolt"/>
+                        <path d="M6.5493 14.9682 Q6.4186 14.949 6.2902 14.9184 Q6.1617 14.8878 6.0365 14.8461 Q5.9112 14.8043 5.7901 14.7517 Q5.669 14.6991 5.553 14.6361 Q5.4369 14.573 5.3269 14.5 Q5.2169 14.427 5.1137 14.3447 Q5.0105 14.2623 4.9149 14.1712 Q4.8193 14.0801 4.7322 13.9809 Q4.6263 13.8604 4.5338 13.7294 Q4.4414 13.5983 4.3634 13.4582 Q4.2855 13.318 4.2229 13.1704 Q4.1603 13.0227 4.1139 12.8692 Q4.0674 12.7157 4.0376 12.5581 Q4.0077 12.4005 3.9949 12.2407 Q3.982 12.0808 3.9863 11.9205 Q3.9905 11.7602 4.0118 11.6012 Q4.0332 11.4423 4.0713 11.2865 Q4.1094 11.1307 4.164 10.9799 Q4.2185 10.8291 4.2888 10.6849 Q4.3591 10.5408 4.4444 10.405 Q4.5297 10.2691 4.6289 10.1432 Q4.7282 10.0172 4.8403 9.9025 Q4.9525 9.7879 5.0762 9.6858 Q5.1999 9.5838 5.3338 9.4955 Q5.4677 9.4072 5.6102 9.3337 Q5.7527 9.2602 5.9023 9.2023 Q6.0519 9.1444 6.2068 9.1028 Q6.3616 9.0612 6.5201 9.0363 Q6.6785 9.0114 6.8387 9.0036 Q6.9989 8.9958 7.159 9.0051 Q7.3191 9.0144 7.4773 9.0407 Q7.6355 9.067 7.79 9.11 Q7.7539 8.8741 7.7416 8.6357 Q7.7294 8.3974 7.741 8.159 Q7.7527 7.9206 7.7882 7.6846 Q7.8238 7.4486 7.8828 7.2173 Q7.9418 6.9861 8.0236 6.7619 Q8.1055 6.5377 8.2095 6.3229 Q8.3134 6.108 8.4383 5.9047 Q8.5633 5.7013 8.708 5.5115 Q8.8527 5.3217 9.0157 5.1474 Q9.1787 4.9731 9.3584 4.8159 Q9.538 4.6588 9.7325 4.5205 Q9.927 4.3822 10.1344 4.2641 Q10.3418 4.1459 10.56 4.0492 Q10.7782 3.9525 11.005 3.8781 Q11.2317 3.8037 11.4648 3.7524 Q11.6979 3.7011 11.935 3.6735 Q12.1721 3.6458 12.4107 3.6421 Q12.6493 3.6383 12.8871 3.6585 Q13.125 3.6787 13.3595 3.7226 Q13.5941 3.7666 13.8231 3.8338 Q14.0522 3.901 14.2733 3.9908 Q14.4944 4.0807 14.7054 4.1922 Q14.9164 4.3038 15.1151 4.4359 Q15.3139 4.568 15.4984 4.7194 Q15.6829 4.8708 15.8513 5.04 Q16.0197 5.2091 16.1703 5.3942 Q16.3209 5.5794 16.4522 5.7787 Q16.5835 5.978 16.6941 6.1895 Q16.8047 6.401 16.8936 6.6225 Q16.9825 6.844 17.0488 7.0733 Q17.115 7.3025 17.1579 7.5373 Q17.2008 7.7721 17.22 8.01 Q17.3953 7.9967 17.5711 8.0011 Q17.7469 8.0055 17.9213 8.0275 Q18.0958 8.0495 18.2671 8.0888 Q18.4385 8.1282 18.6051 8.1845 Q18.7716 8.2408 18.9317 8.3135 Q19.0918 8.3863 19.2438 8.4747 Q19.3958 8.5631 19.5381 8.6663 Q19.6805 8.7695 19.8118 8.8864 Q19.9431 9.0034 20.062 9.1329 Q20.1809 9.2624 20.2863 9.4032 Q20.3916 9.544 20.4823 9.6946 Q20.573 9.8452 20.6481 10.0042 Q20.7233 10.1632 20.7821 10.3289 Q20.841 10.4946 20.8829 10.6653 Q20.9248 10.8361 20.9494 11.0102 Q20.974 11.1843 20.9811 11.36 Q20.9881 11.5356 20.9775 11.7111 Q20.9669 11.8867 20.9388 12.0602 Q20.9106 12.2338 20.8652 12.4037 Q20.8198 12.5735 20.7577 12.738 Q20.6955 12.9024 20.6171 13.0598 Q20.5387 13.2172 20.445 13.366 Q20.3513 13.5148 20.2431 13.6534 Q20.1349 13.792 20.0134 13.9191 Q19.9759 13.9582 19.9373 13.9962 Q19.8987 14.0341 19.8589 14.0709 Q19.8191 14.1076 19.7782 14.1431 Q19.7373 14.1786 19.6954 14.2129 Q19.6534 14.2471 19.6104 14.28 Q19.5674 14.3129 19.5233 14.3444 Q19.4793 14.376 19.4344 14.4062 Q19.3894 14.4364 19.3435 14.4651 Q19.2525 14.1709 19.1112 13.8967 Q18.9533 13.5903 18.7386 13.3205 Q18.524 13.0508 18.2608 12.8281 Q18.1435 12.7289 18.0179 12.6402 Q17.9839 12.6163 17.9494 12.5931 Q17.9624 12.5177 17.9721 12.4414 Q18.0155 12.0994 17.9915 11.7555 Q17.9674 11.4117 17.8767 11.0791 Q17.786 10.7465 17.6321 10.438 Q17.4783 10.1295 17.2672 9.857 Q17.0562 9.5844 16.796 9.3583 Q16.5358 9.1322 16.2365 8.9611 Q16.1379 8.9048 16.0358 8.8549 Q15.9337 8.8051 15.8286 8.762 Q15.7235 8.7188 15.6158 8.6826 Q15.5081 8.6464 15.3983 8.6173 Q15.2885 8.5881 15.1771 8.5661 Q15.0656 8.5441 14.953 8.5294 Q14.8403 8.5147 14.727 8.5074 Q14.6136 8.5 14.5 8.5 L13.5 8.5 Q13.3062 8.5 13.1136 8.5214 Q12.921 8.5428 12.7319 8.5853 Q12.5428 8.6279 12.3596 8.691 Q12.1763 8.7542 12.0012 8.8372 Q11.8261 8.9202 11.6612 9.022 Q11.4963 9.1238 11.3436 9.2432 Q11.1909 9.3626 11.0524 9.4981 Q10.9139 9.6337 10.7911 9.7837 L6.5493 14.9682 Z" style="fill:currentColor" class="role-icon-cloud-dark"/>
+                        <path d="M13.5 12 L9 17.5 L12.5 17.5 L10.5 22 L16 15.5 L12.5 15.5 L14.5 12 Z" style="fill:currentColor" class="role-icon-bolt"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">63°</text>
                   </g>
-                  <g transform="translate(168.4 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ebf3fc2e3adb0343">
+                  <g transform="translate(168.4 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="851ae5fe4eb8d487">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(1.8291 11.7686)">3 PM</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">62°</text>
                   </g>
-                  <g transform="translate(219.2 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bcf1895e50570c1c">
+                  <g transform="translate(219.2 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="46545679ce1017d6">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(1.8291 11.7686)">4 PM</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                        <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                        <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">61°</text>
                   </g>
-                  <g transform="translate(270 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2a6232a19af332aa">
+                  <g transform="translate(270 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fdf89cd3de479195">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(1.8291 11.7686)">5 PM</text>
                     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 22.5234)">
                       <g transform="scale(1.4167)">
-                        <path d="M11.57 6.72 A4.25 4.25 0 1 1 19.88 8.5 A2.5 2.5 0 0 1 19.75 13.5 L19.37 13.5 A6.5 6.5 0 0 0 17.04 11.63 A7.75 7.75 0 0 0 11.57 6.72 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud-dark"/>
-                        <path d="M5.25 20.5 A2.75 2.75 0 1 1 5.57 15.02 A4.25 4.25 0 1 1 13.99 14.51 A3 3 0 1 1 14.25 20.5 L5.25 20.5 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
+                        <path d="M11.57 6.72 A4.25 4.25 0 1 1 19.88 8.5 A2.5 2.5 0 0 1 19.75 13.5 L19.37 13.5 A6.5 6.5 0 0 0 17.04 11.63 A7.75 7.75 0 0 0 11.57 6.72 Z" style="fill:currentColor" class="role-icon-cloud-dark"/>
+                        <path d="M5.25 20.5 A2.75 2.75 0 1 1 5.57 15.02 A4.25 4.25 0 1 1 13.99 14.51 A3 3 0 1 1 14.25 20.5 L5.25 20.5 Z" style="fill:currentColor" class="role-icon-cloud"/>
                       </g>
                       <rect x="0" y="0" width="34" height="34" fill="none" stroke="none"/>
                     </g>
@@ -424,12 +424,12 @@
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <g transform="scale(0.75)">
-                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5" stroke="currentColor"/>
+                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
               </g>
             </g>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)">
               <g transform="scale(0.75)">
-                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95" stroke="currentColor"/>
+                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
                 <g>
                   <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
                 </g>
@@ -437,8 +437,8 @@
             </g>
             <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)">
               <g transform="scale(1.0833)">
-                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z" stroke="currentColor"/>
-                <path d="M22 10.5 V13.5" stroke="currentColor"/>
+                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+                <path d="M22 10.5 V13.5"/>
                 <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
               </g>
             </g>
@@ -446,7 +446,7 @@
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status-dark"/>
         </g>
       </g>
-      <g transform="translate(444.75 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="224a87aa6200bc12">
+      <g transform="translate(444.75 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="4fd584ea691621af">
         <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
@@ -458,23 +458,23 @@
           <g transform="translate(14 14)">
             <g>
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
-              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7cfe7cec5c28818b">
+              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a88657c18846e4b1">
                 <g transform="translate(95.5847 64)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="99f06412e9626c77">
                   <text style="font-size:26px;font-weight:bold" class="role-screen-text" transform="translate(11.4617 23.5371)">Port Halden</text>
                   <text style="font-size:15px" class="role-screen-muted" transform="translate(0 46.626)">Warming to 74° by Friday</text>
                 </g>
-                <g transform="translate(20 128.3047)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="583ad7e72487e162">
+                <g transform="translate(20 128.3047)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="35e738fcc6970855">
                   <rect x="0" y="0" width="320" height="476.4062" rx="22" class="role-card" filter="url(#filter2)"/>
                   <text style="letter-spacing:2px;font-size:12px" class="role-screen-muted" transform="translate(16 26.8633)">7-DAY FORECAST</text>
-                  <g transform="translate(16 38.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b3531dde01c146d3">
+                  <g transform="translate(16 38.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4175c0b864537120">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="12ba6cb9ba0d0312">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Today</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b9fb21b2fae4e375">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="afbb8440cd0c6771">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                          <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                          <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                          <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -495,16 +495,16 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 91.4062)"/>
-                  <g transform="translate(16 101.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dd8c80f7fe0d65b9">
+                  <g transform="translate(16 101.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="84c846e450456764">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="18ac9ab40229af1f">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Wed</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2e1ae7dd4082e998">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8e7160b426aa101d">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M3.69 11.2 L2.07 11.87 M3.69 6.8 L2.07 6.13 M6.8 3.69 L6.13 2.07 M11.2 3.69 L11.87 2.07" style="stroke:currentColor" class="role-icon-ray"/>
-                          <path d="M7.14 11.66 A3.25 3.25 0 1 1 11.74 7.26 A7.75 7.75 0 0 0 7.32 11.58 A6.5 6.5 0 0 0 7.14 11.66 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-sun"/>
-                          <path d="M10 20.5 A3 3 0 1 1 10.25 14.51 A4.25 4.25 0 0 1 18.72 14.01 A3.25 3.25 0 0 1 18.5 20.5 L10 20.5 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
+                          <path d="M3.69 11.2 L2.07 11.87 M3.69 6.8 L2.07 6.13 M6.8 3.69 L6.13 2.07 M11.2 3.69 L11.87 2.07" class="role-icon-ray"/>
+                          <path d="M7.14 11.66 A3.25 3.25 0 1 1 11.74 7.26 A7.75 7.75 0 0 0 7.32 11.58 A6.5 6.5 0 0 0 7.14 11.66 Z" style="fill:currentColor" class="role-icon-sun"/>
+                          <path d="M10 20.5 A3 3 0 1 1 10.25 14.51 A4.25 4.25 0 0 1 18.72 14.01 A3.25 3.25 0 0 1 18.5 20.5 L10 20.5 Z" style="fill:currentColor" class="role-icon-cloud"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -525,15 +525,15 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 154.4062)"/>
-                  <g transform="translate(16 164.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a4f5c10d7b3961c2">
+                  <g transform="translate(16 164.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="43064db157a04bc3">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="c375782326fe14ea">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Thu</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ecee029a7e5d7825">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="396cbc52633cb48c">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28" style="stroke:currentColor" class="role-icon-ray"/>
-                          <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-sun"/>
+                          <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28" class="role-icon-ray"/>
+                          <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z" style="fill:currentColor" class="role-icon-sun"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -554,15 +554,15 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 217.4062)"/>
-                  <g transform="translate(16 227.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1374596752c3cd63">
+                  <g transform="translate(16 227.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6fae62ef52f12e93">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="844738094d2d1004">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Fri</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ecee029a7e5d7825">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="396cbc52633cb48c">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28" style="stroke:currentColor" class="role-icon-ray"/>
-                          <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-sun"/>
+                          <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28" class="role-icon-ray"/>
+                          <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z" style="fill:currentColor" class="role-icon-sun"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -583,15 +583,15 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 280.4062)"/>
-                  <g transform="translate(16 290.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ef4e06210cb9eb12">
+                  <g transform="translate(16 290.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="09f3e24e797fe7d2">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="7251211c8c46dcb6">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Sat</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="baaa20691d2f45fc">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1d3f382b8fb3981f">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M11.57 6.72 A4.25 4.25 0 1 1 19.88 8.5 A2.5 2.5 0 0 1 19.75 13.5 L19.37 13.5 A6.5 6.5 0 0 0 17.04 11.63 A7.75 7.75 0 0 0 11.57 6.72 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud-dark"/>
-                          <path d="M5.25 20.5 A2.75 2.75 0 1 1 5.57 15.02 A4.25 4.25 0 1 1 13.99 14.51 A3 3 0 1 1 14.25 20.5 L5.25 20.5 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
+                          <path d="M11.57 6.72 A4.25 4.25 0 1 1 19.88 8.5 A2.5 2.5 0 0 1 19.75 13.5 L19.37 13.5 A6.5 6.5 0 0 0 17.04 11.63 A7.75 7.75 0 0 0 11.57 6.72 Z" style="fill:currentColor" class="role-icon-cloud-dark"/>
+                          <path d="M5.25 20.5 A2.75 2.75 0 1 1 5.57 15.02 A4.25 4.25 0 1 1 13.99 14.51 A3 3 0 1 1 14.25 20.5 L5.25 20.5 Z" style="fill:currentColor" class="role-icon-cloud"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -612,15 +612,15 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 343.4062)"/>
-                  <g transform="translate(16 353.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="352f193dfa0111b7">
+                  <g transform="translate(16 353.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d9fec044cb357dd1">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="036aecdffdb66395">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Sun</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="849f6536ec9bf81f">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="75ea52fd643c3f25">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M6.5493 14.9682 Q6.4186 14.949 6.2902 14.9184 Q6.1617 14.8878 6.0365 14.8461 Q5.9112 14.8043 5.7901 14.7517 Q5.669 14.6991 5.553 14.6361 Q5.4369 14.573 5.3269 14.5 Q5.2169 14.427 5.1137 14.3447 Q5.0105 14.2623 4.9149 14.1712 Q4.8193 14.0801 4.7322 13.9809 Q4.6263 13.8604 4.5338 13.7294 Q4.4414 13.5983 4.3634 13.4582 Q4.2855 13.318 4.2229 13.1704 Q4.1603 13.0227 4.1139 12.8692 Q4.0674 12.7157 4.0376 12.5581 Q4.0077 12.4005 3.9949 12.2407 Q3.982 12.0808 3.9863 11.9205 Q3.9905 11.7602 4.0118 11.6012 Q4.0332 11.4423 4.0713 11.2865 Q4.1094 11.1307 4.164 10.9799 Q4.2185 10.8291 4.2888 10.6849 Q4.3591 10.5408 4.4444 10.405 Q4.5297 10.2691 4.6289 10.1432 Q4.7282 10.0172 4.8403 9.9025 Q4.9525 9.7879 5.0762 9.6858 Q5.1999 9.5838 5.3338 9.4955 Q5.4677 9.4072 5.6102 9.3337 Q5.7527 9.2602 5.9023 9.2023 Q6.0519 9.1444 6.2068 9.1028 Q6.3616 9.0612 6.5201 9.0363 Q6.6785 9.0114 6.8387 9.0036 Q6.9989 8.9958 7.159 9.0051 Q7.3191 9.0144 7.4773 9.0407 Q7.6355 9.067 7.79 9.11 Q7.7539 8.8741 7.7416 8.6357 Q7.7294 8.3974 7.741 8.159 Q7.7527 7.9206 7.7882 7.6846 Q7.8238 7.4486 7.8828 7.2173 Q7.9418 6.9861 8.0236 6.7619 Q8.1055 6.5377 8.2095 6.3229 Q8.3134 6.108 8.4383 5.9047 Q8.5633 5.7013 8.708 5.5115 Q8.8527 5.3217 9.0157 5.1474 Q9.1787 4.9731 9.3584 4.8159 Q9.538 4.6588 9.7325 4.5205 Q9.927 4.3822 10.1344 4.2641 Q10.3418 4.1459 10.56 4.0492 Q10.7782 3.9525 11.005 3.8781 Q11.2317 3.8037 11.4648 3.7524 Q11.6979 3.7011 11.935 3.6735 Q12.1721 3.6458 12.4107 3.6421 Q12.6493 3.6383 12.8871 3.6585 Q13.125 3.6787 13.3595 3.7226 Q13.5941 3.7666 13.8231 3.8338 Q14.0522 3.901 14.2733 3.9908 Q14.4944 4.0807 14.7054 4.1922 Q14.9164 4.3038 15.1151 4.4359 Q15.3139 4.568 15.4984 4.7194 Q15.6829 4.8708 15.8513 5.04 Q16.0197 5.2091 16.1703 5.3942 Q16.3209 5.5794 16.4522 5.7787 Q16.5835 5.978 16.6941 6.1895 Q16.8047 6.401 16.8936 6.6225 Q16.9825 6.844 17.0488 7.0733 Q17.115 7.3025 17.1579 7.5373 Q17.2008 7.7721 17.22 8.01 Q17.3953 7.9967 17.5711 8.0011 Q17.7469 8.0055 17.9213 8.0275 Q18.0958 8.0495 18.2671 8.0888 Q18.4385 8.1282 18.6051 8.1845 Q18.7716 8.2408 18.9317 8.3135 Q19.0918 8.3863 19.2438 8.4747 Q19.3958 8.5631 19.5381 8.6663 Q19.6805 8.7695 19.8118 8.8864 Q19.9431 9.0034 20.062 9.1329 Q20.1809 9.2624 20.2863 9.4032 Q20.3916 9.544 20.4823 9.6946 Q20.573 9.8452 20.6481 10.0042 Q20.7233 10.1632 20.7821 10.3289 Q20.841 10.4946 20.8829 10.6653 Q20.9248 10.8361 20.9494 11.0102 Q20.974 11.1843 20.9811 11.36 Q20.9881 11.5356 20.9775 11.7111 Q20.9669 11.8867 20.9388 12.0602 Q20.9106 12.2338 20.8652 12.4037 Q20.8198 12.5735 20.7577 12.738 Q20.6955 12.9024 20.6171 13.0598 Q20.5387 13.2172 20.445 13.366 Q20.3513 13.5148 20.2431 13.6534 Q20.1349 13.792 20.0134 13.9191 Q19.9759 13.9582 19.9373 13.9962 Q19.8987 14.0341 19.8589 14.0709 Q19.8191 14.1076 19.7782 14.1431 Q19.7373 14.1786 19.6954 14.2129 Q19.6534 14.2471 19.6104 14.28 Q19.5674 14.3129 19.5233 14.3444 Q19.4793 14.376 19.4344 14.4062 Q19.3894 14.4364 19.3435 14.4651 Q19.2525 14.1709 19.1112 13.8967 Q18.9533 13.5903 18.7386 13.3205 Q18.524 13.0508 18.2608 12.8281 Q18.1435 12.7289 18.0179 12.6402 Q17.9839 12.6163 17.9494 12.5931 Q17.9624 12.5177 17.9721 12.4414 Q18.0155 12.0994 17.9915 11.7555 Q17.9674 11.4117 17.8767 11.0791 Q17.786 10.7465 17.6321 10.438 Q17.4783 10.1295 17.2672 9.857 Q17.0562 9.5844 16.796 9.3583 Q16.5358 9.1322 16.2365 8.9611 Q16.1379 8.9048 16.0358 8.8549 Q15.9337 8.8051 15.8286 8.762 Q15.7235 8.7188 15.6158 8.6826 Q15.5081 8.6464 15.3983 8.6173 Q15.2885 8.5881 15.1771 8.5661 Q15.0656 8.5441 14.953 8.5294 Q14.8403 8.5147 14.727 8.5074 Q14.6136 8.5 14.5 8.5 L13.5 8.5 Q13.3062 8.5 13.1136 8.5214 Q12.921 8.5428 12.7319 8.5853 Q12.5428 8.6279 12.3596 8.691 Q12.1763 8.7542 12.0012 8.8372 Q11.8261 8.9202 11.6612 9.022 Q11.4963 9.1238 11.3436 9.2432 Q11.1909 9.3626 11.0524 9.4981 Q10.9139 9.6337 10.7911 9.7837 L6.5493 14.9682 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud-dark"/>
-                          <path d="M13.5 12 L9 17.5 L12.5 17.5 L10.5 22 L16 15.5 L12.5 15.5 L14.5 12 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-bolt"/>
+                          <path d="M6.5493 14.9682 Q6.4186 14.949 6.2902 14.9184 Q6.1617 14.8878 6.0365 14.8461 Q5.9112 14.8043 5.7901 14.7517 Q5.669 14.6991 5.553 14.6361 Q5.4369 14.573 5.3269 14.5 Q5.2169 14.427 5.1137 14.3447 Q5.0105 14.2623 4.9149 14.1712 Q4.8193 14.0801 4.7322 13.9809 Q4.6263 13.8604 4.5338 13.7294 Q4.4414 13.5983 4.3634 13.4582 Q4.2855 13.318 4.2229 13.1704 Q4.1603 13.0227 4.1139 12.8692 Q4.0674 12.7157 4.0376 12.5581 Q4.0077 12.4005 3.9949 12.2407 Q3.982 12.0808 3.9863 11.9205 Q3.9905 11.7602 4.0118 11.6012 Q4.0332 11.4423 4.0713 11.2865 Q4.1094 11.1307 4.164 10.9799 Q4.2185 10.8291 4.2888 10.6849 Q4.3591 10.5408 4.4444 10.405 Q4.5297 10.2691 4.6289 10.1432 Q4.7282 10.0172 4.8403 9.9025 Q4.9525 9.7879 5.0762 9.6858 Q5.1999 9.5838 5.3338 9.4955 Q5.4677 9.4072 5.6102 9.3337 Q5.7527 9.2602 5.9023 9.2023 Q6.0519 9.1444 6.2068 9.1028 Q6.3616 9.0612 6.5201 9.0363 Q6.6785 9.0114 6.8387 9.0036 Q6.9989 8.9958 7.159 9.0051 Q7.3191 9.0144 7.4773 9.0407 Q7.6355 9.067 7.79 9.11 Q7.7539 8.8741 7.7416 8.6357 Q7.7294 8.3974 7.741 8.159 Q7.7527 7.9206 7.7882 7.6846 Q7.8238 7.4486 7.8828 7.2173 Q7.9418 6.9861 8.0236 6.7619 Q8.1055 6.5377 8.2095 6.3229 Q8.3134 6.108 8.4383 5.9047 Q8.5633 5.7013 8.708 5.5115 Q8.8527 5.3217 9.0157 5.1474 Q9.1787 4.9731 9.3584 4.8159 Q9.538 4.6588 9.7325 4.5205 Q9.927 4.3822 10.1344 4.2641 Q10.3418 4.1459 10.56 4.0492 Q10.7782 3.9525 11.005 3.8781 Q11.2317 3.8037 11.4648 3.7524 Q11.6979 3.7011 11.935 3.6735 Q12.1721 3.6458 12.4107 3.6421 Q12.6493 3.6383 12.8871 3.6585 Q13.125 3.6787 13.3595 3.7226 Q13.5941 3.7666 13.8231 3.8338 Q14.0522 3.901 14.2733 3.9908 Q14.4944 4.0807 14.7054 4.1922 Q14.9164 4.3038 15.1151 4.4359 Q15.3139 4.568 15.4984 4.7194 Q15.6829 4.8708 15.8513 5.04 Q16.0197 5.2091 16.1703 5.3942 Q16.3209 5.5794 16.4522 5.7787 Q16.5835 5.978 16.6941 6.1895 Q16.8047 6.401 16.8936 6.6225 Q16.9825 6.844 17.0488 7.0733 Q17.115 7.3025 17.1579 7.5373 Q17.2008 7.7721 17.22 8.01 Q17.3953 7.9967 17.5711 8.0011 Q17.7469 8.0055 17.9213 8.0275 Q18.0958 8.0495 18.2671 8.0888 Q18.4385 8.1282 18.6051 8.1845 Q18.7716 8.2408 18.9317 8.3135 Q19.0918 8.3863 19.2438 8.4747 Q19.3958 8.5631 19.5381 8.6663 Q19.6805 8.7695 19.8118 8.8864 Q19.9431 9.0034 20.062 9.1329 Q20.1809 9.2624 20.2863 9.4032 Q20.3916 9.544 20.4823 9.6946 Q20.573 9.8452 20.6481 10.0042 Q20.7233 10.1632 20.7821 10.3289 Q20.841 10.4946 20.8829 10.6653 Q20.9248 10.8361 20.9494 11.0102 Q20.974 11.1843 20.9811 11.36 Q20.9881 11.5356 20.9775 11.7111 Q20.9669 11.8867 20.9388 12.0602 Q20.9106 12.2338 20.8652 12.4037 Q20.8198 12.5735 20.7577 12.738 Q20.6955 12.9024 20.6171 13.0598 Q20.5387 13.2172 20.445 13.366 Q20.3513 13.5148 20.2431 13.6534 Q20.1349 13.792 20.0134 13.9191 Q19.9759 13.9582 19.9373 13.9962 Q19.8987 14.0341 19.8589 14.0709 Q19.8191 14.1076 19.7782 14.1431 Q19.7373 14.1786 19.6954 14.2129 Q19.6534 14.2471 19.6104 14.28 Q19.5674 14.3129 19.5233 14.3444 Q19.4793 14.376 19.4344 14.4062 Q19.3894 14.4364 19.3435 14.4651 Q19.2525 14.1709 19.1112 13.8967 Q18.9533 13.5903 18.7386 13.3205 Q18.524 13.0508 18.2608 12.8281 Q18.1435 12.7289 18.0179 12.6402 Q17.9839 12.6163 17.9494 12.5931 Q17.9624 12.5177 17.9721 12.4414 Q18.0155 12.0994 17.9915 11.7555 Q17.9674 11.4117 17.8767 11.0791 Q17.786 10.7465 17.6321 10.438 Q17.4783 10.1295 17.2672 9.857 Q17.0562 9.5844 16.796 9.3583 Q16.5358 9.1322 16.2365 8.9611 Q16.1379 8.9048 16.0358 8.8549 Q15.9337 8.8051 15.8286 8.762 Q15.7235 8.7188 15.6158 8.6826 Q15.5081 8.6464 15.3983 8.6173 Q15.2885 8.5881 15.1771 8.5661 Q15.0656 8.5441 14.953 8.5294 Q14.8403 8.5147 14.727 8.5074 Q14.6136 8.5 14.5 8.5 L13.5 8.5 Q13.3062 8.5 13.1136 8.5214 Q12.921 8.5428 12.7319 8.5853 Q12.5428 8.6279 12.3596 8.691 Q12.1763 8.7542 12.0012 8.8372 Q11.8261 8.9202 11.6612 9.022 Q11.4963 9.1238 11.3436 9.2432 Q11.1909 9.3626 11.0524 9.4981 Q10.9139 9.6337 10.7911 9.7837 L6.5493 14.9682 Z" style="fill:currentColor" class="role-icon-cloud-dark"/>
+                          <path d="M13.5 12 L9 17.5 L12.5 17.5 L10.5 22 L16 15.5 L12.5 15.5 L14.5 12 Z" style="fill:currentColor" class="role-icon-bolt"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -641,15 +641,15 @@
                     </g>
                   </g>
                   <rect x="0" y="0" width="288" height="1" class="role-screen-rule" transform="translate(16 406.4062)"/>
-                  <g transform="translate(16 416.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3050988e8f063a67">
+                  <g transform="translate(16 416.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a7bc6b5d02c265c8">
                     <g transform="translate(0 12.5039)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:52,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="b6f4bd5b40258e38">
                       <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(0 15.3896)">Mon</text>
                     </g>
-                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4989d980167bec42">
+                    <g transform="translate(62)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ff0033a56d6b22fd">
                       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2)">
                         <g transform="scale(1.25)">
-                          <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="stroke:currentColor;fill:currentColor" class="role-icon-cloud"/>
-                          <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" style="stroke:currentColor" class="role-icon-rain"/>
+                          <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" style="fill:currentColor" class="role-icon-cloud"/>
+                          <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5" class="role-icon-rain"/>
                         </g>
                         <rect x="0" y="0" width="30" height="30" fill="none" stroke="none"/>
                       </g>
@@ -688,12 +688,12 @@
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <g transform="scale(0.75)">
-                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5" stroke="currentColor"/>
+                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
               </g>
             </g>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)">
               <g transform="scale(0.75)">
-                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95" stroke="currentColor"/>
+                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
                 <g>
                   <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
                 </g>
@@ -701,8 +701,8 @@
             </g>
             <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)">
               <g transform="scale(1.0833)">
-                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z" stroke="currentColor"/>
-                <path d="M22 10.5 V13.5" stroke="currentColor"/>
+                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+                <path d="M22 10.5 V13.5"/>
                 <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
               </g>
             </g>
@@ -710,7 +710,7 @@
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status-dark"/>
         </g>
       </g>
-      <g transform="translate(885.25 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="0b12d1dfadf9ba3a">
+      <g transform="translate(885.25 0.75)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;dark&quot;:true}" svgwriter:hash="9bb2096b8e35f28a">
         <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
         <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel-dark"/>
@@ -793,14 +793,14 @@
                   <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
                   <text style="font-size:13px" class="role-screen-muted" transform="translate(241.3037 26.8857)">Rain radar</text>
                 </g>
-                <g transform="translate(20 590)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d421da81070c8c32">
+                <g transform="translate(20 590)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7b7a75a4ade7f25d">
                   <rect x="0" y="0" width="320" height="102.8125" rx="22" class="role-glass"/>
-                  <g transform="translate(15.5 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:18,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a4a6f6160b4964be">
+                  <g transform="translate(15.5 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:18,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e4ea8ba4b2c605f5">
                     <g transform="translate(0 0.7031)">
                       <circle cx="18" cy="18" r="18" class="role-screen-accent"/>
                       <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-screen-on_accent" transform="translate(8.5 8)">
                         <g transform="scale(0.8333)">
-                          <path d="M7.5 4.5 L19 12 L7.5 19.5 Z" stroke="currentColor" fill="currentColor"/>
+                          <path d="M7.5 4.5 L19 12 L7.5 19.5 Z" fill="currentColor"/>
                         </g>
                       </g>
                     </g>
@@ -837,12 +837,12 @@
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <g transform="scale(0.75)">
-                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5" stroke="currentColor"/>
+                <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
               </g>
             </g>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)">
               <g transform="scale(0.75)">
-                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95" stroke="currentColor"/>
+                <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
                 <g>
                   <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
                 </g>
@@ -850,8 +850,8 @@
             </g>
             <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)">
               <g transform="scale(1.0833)">
-                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z" stroke="currentColor"/>
-                <path d="M22 10.5 V13.5" stroke="currentColor"/>
+                <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+                <path d="M22 10.5 V13.5"/>
                 <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
               </g>
             </g>
