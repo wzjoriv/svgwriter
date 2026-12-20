@@ -72,7 +72,7 @@ def default_ink(root: Element, theme: Theme) -> Generator[None, None, None]:
     drawn = {Theme.class_name(role) for role, style in theme._styles.items()
              if "stroke" in style and role_state(role) is None}
     rules = rule_set(rules_of(root))
-    added: list[tuple[Element, object]] = []
+    added: list[tuple[Element, object, object]] = []
     for element in candidates:
         if not _open(element) or _animated(element):
             continue
@@ -86,13 +86,14 @@ def default_ink(root: Element, theme: Theme) -> Generator[None, None, None]:
         if skip or computed(element, "stroke", None, rules) is not None:
             continue
         old = element.attributes.get("class")
-        added.append((element, old))
+        added.append((element, old, getattr(element.attributes, "stamp", None)))
         element.attributes["class"] = f"{old} {Theme.class_name(INK_ROLE)}" if old else Theme.class_name(INK_ROLE)
     try:
         yield
     finally:
-        for element, old in added:
+        for element, old, stamp in added:
             if old is None:
                 element.attributes.pop("class", None)
             else:
                 element.attributes["class"] = old
+            element.attributes.stamp = stamp  # type: ignore[attr-defined]

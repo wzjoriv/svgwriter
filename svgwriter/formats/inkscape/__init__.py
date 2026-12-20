@@ -4,7 +4,7 @@ Files saved by Inkscape read and write back with their ``inkscape:`` and
 ``sodipodi:`` data intact. What other editors share works without this
 package: layers are :class:`~svgwriter.Layer` (``doc.layer``, ``doc.layers``),
 guides are :class:`~svgwriter.Guide` (``doc.guides``), connectors are
-:class:`~svgwriter.Connector` (``doc.connector``), object names are
+:class:`~svgwriter.Connector` (``doc.line(a, b)``), object names are
 ``el.label`` (``doc["Logo"]``), and editable stars and arcs are
 :class:`~svgwriter.library.paths.Star` and :class:`~svgwriter.library.paths.Arc`.
 """

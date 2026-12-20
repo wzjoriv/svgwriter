@@ -13,7 +13,7 @@ from collections.abc import Iterable
 from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "id_epoch", "set_generation",
+__all__ = ["LAYOUT_PASS", "Attributes", "Children", "attributes_stamp", "bump", "generation", "id_epoch", "set_generation",
            "tracked_attributes", "tracked_children"]
 
 T = TypeVar("T")
@@ -101,6 +101,30 @@ def id_epoch() -> object:
     return current
 
 
+def attributes_stamp(attributes: Any) -> object:
+    """A marker for the current contents of a tracked attribute dict; the same object means no write since.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import Attributes, attributes_stamp
+    >>> attributes = Attributes(width=1)
+    >>> before = attributes_stamp(attributes)
+    >>> attributes_stamp(attributes) is before
+    True
+    >>> attributes["width"] = 2
+    >>> attributes_stamp(attributes) is before
+    False
+    """
+    marker = getattr(attributes, "stamp", None)
+    if marker is None:
+        marker = object()
+        try:
+            attributes.stamp = marker
+        except AttributeError:
+            return marker
+    return marker
+
+
 def set_generation(marker: object) -> None:
     """Put the generation back to *marker*, after work that changed only throwaway elements.
 
@@ -119,6 +143,9 @@ def set_generation(marker: object) -> None:
 class Attributes(dict[str, Any]):
     """An element's attribute dict that bumps the generation on every write.
 
+    Each write also clears its own :attr:`stamp`, so :func:`attributes_stamp` tells whether this one dict
+    changed (followers check their sources this way without measuring them).
+
     Examples
     --------
     >>> from svgwriter._internal._generation import Attributes, generation
@@ -129,30 +156,30 @@ class Attributes(dict[str, Any]):
     True
     """
 
-    __slots__ = ()
+    __slots__ = ("stamp",)
 
     def __setitem__(self, key: str, value: Any) -> None:
         dict.__setitem__(self, key, value)
-        _CURRENT[0] = None
+        _CURRENT[0] = self.stamp = None
         if key == "id":
             _IDS[0] = None
 
     def __delitem__(self, key: str) -> None:
         dict.__delitem__(self, key)
-        _CURRENT[0] = None
+        _CURRENT[0] = self.stamp = None
         if key == "id":
             _IDS[0] = None
 
     def __ior__(self, other: Any) -> Attributes:  # type: ignore[override,misc]
         dict.update(self, other)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _IDS[0] = self.stamp = None
         return self
 
     def pop(self, *args: Any) -> Any:  # type: ignore[override]
         try:
             return dict.pop(self, *args)
         finally:
-            _CURRENT[0] = None
+            _CURRENT[0] = self.stamp = None
             if args and args[0] == "id":
                 _IDS[0] = None
 
@@ -160,16 +187,16 @@ class Attributes(dict[str, Any]):
         try:
             return dict.popitem(self)
         finally:
-            _CURRENT[0] = _IDS[0] = None
+            _CURRENT[0] = _IDS[0] = self.stamp = None
 
     def clear(self) -> None:
         dict.clear(self)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _IDS[0] = self.stamp = None
 
     def update(self, *args: Any, **kwargs: Any) -> None:
         items = dict(*args, **kwargs)
         dict.update(self, items)
-        _CURRENT[0] = None
+        _CURRENT[0] = self.stamp = None
         if "id" in items:
             _IDS[0] = None
 
@@ -177,7 +204,7 @@ class Attributes(dict[str, Any]):
         try:
             return dict.setdefault(self, key, default)
         finally:
-            _CURRENT[0] = None
+            _CURRENT[0] = self.stamp = None
             if key == "id":
                 _IDS[0] = None
 

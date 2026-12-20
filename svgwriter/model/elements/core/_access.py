@@ -438,7 +438,7 @@ class AttributeAccess(_Host):
         elif style is None or key not in style:
             if value is not None:
                 _set_item(self.attributes, key, value)  # the tracked dict's write, without its extra call
-                _CURRENT[0] = None
+                _CURRENT[0] = self.attributes.stamp = None  # type: ignore[attr-defined]
             return
         style[key] = value
         if style:

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import io
 import zipfile
 from pathlib import Path
@@ -20,7 +22,7 @@ def _slide(doc: svg.Document) -> object:
     return pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]
 
 
-def _wired(**marks: object) -> svg.Document:
+def _wired(**marks: Any) -> svg.Document:
     doc = svg.Document(200, 100)
     a, b = doc.rect(10, 10, 40, 30, fill="red", id="a"), doc.circle(150, 70, 20, fill="blue", id="b")
     doc.connector(a, b, stroke="black", stroke_width=2, **marks)

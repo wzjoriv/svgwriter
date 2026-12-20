@@ -15,6 +15,7 @@ __all__ = [
     "INLINE_STYLE",
     "GEOMETRY_PROPERTIES",
     "INSTANCE_FIELDS",
+    "JOINING",
     "LAZY_TAGS",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
@@ -23,6 +24,10 @@ __all__ = [
     "REPR_WIDTH",
     "XML_NAME_RE",
 ]
+
+JOINING: Final = {"line": None, "path": "elbow"}
+"""The shortcuts that join two elements with a connector when given them, and the kind each draws by default
+(None: straight only)."""
 
 LAZY_TAGS: Final = {
     **dict.fromkeys(("animate", "animateColor", "animateMotion", "animateTransform", "mpath", "set"),

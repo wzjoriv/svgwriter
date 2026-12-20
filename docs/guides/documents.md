@@ -378,10 +378,20 @@ for x1, y1, x2, y2 in [(20, 0, 20, 100), (0, 50, 200, 50), (50, 0, 150, 100)]:  
 
 ## Connectors
 
-A {class}`~svgwriter.Connector` is a line that joins two objects and stays attached to them in editors.
-`doc.connector(a, b)` draws it from the edge of one object's box to the edge of the other's, straight or,
-with `kind="elbow"`, as horizontal and vertical runs; it takes every `Path` attribute (`stroke`,
-`marker_end`, ...). `start`, `end` and `kind` can be reassigned, and `redraw()` follows objects that moved.
+Give `doc.line` or `doc.path` two objects instead of coordinates and they join them with a
+{class}`~svgwriter.Connector`: a line that follows the objects when they move and stays attached to them in
+editors. `doc.line(a, b)` is straight; `doc.path(a, b, kind=...)` is `"elbow"` (horizontal and vertical runs,
+the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles and
+diamonds included), or a named point of its box with `start=` and `end=` (`"right"`, `"top"`,
+`"bottom_left"`, `"center"`, ... the names `place` and `align` take). `label="yes"` sets text beside the
+middle of the line; `wire.label` is that text element. Connectors take every `Path` attribute (`stroke`,
+`marker_end`, ...), and `source`, `target`, `start`, `end`, `kind` and `label` can be reassigned.
+
+Following is lazy: moving an object changes nothing until the document is saved, rendered or the connector
+measured, and then only connectors whose ends moved are drawn again. `wire.redraw()` does it at once, for
+reading `wire.d` straight after a move. Placements follow the same way with `keep=True`
+(`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~svgwriter.Callout` with
+`target=` points its tail at an object wherever it goes.
 
 SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
 with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
@@ -395,10 +405,9 @@ import svgwriter as svg
 doc = svg.Document(200, 100)
 a = doc.rect(10, 10, 50, 30, rx=4, fill="gold")
 b = doc.circle(160, 70, 20, fill="teal")
-wire = doc.connector(a, b, kind="elbow", stroke="crimson", stroke_width=3, fill="none")
-print(wire.start is a, wire.end is b, wire.d)
-b.translate(0, -30)
-wire.redraw()                            # follow the moved circle
+wire = doc.path(a, b, stroke="crimson", stroke_width=3, fill="none", label="next")
+print(wire.source is a, wire.target is b, wire.kind)
+b.translate(0, -30)                      # the wire follows when the document is saved or shown
 ```
 
 
