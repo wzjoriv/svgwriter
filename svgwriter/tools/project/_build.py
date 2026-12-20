@@ -24,6 +24,7 @@ from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
 from ..._internal._losses import expecting
 from ...document import Document
+from ...errors import ProjectError
 from ...formats import find as find_format
 from ...formats.export._exchange import save
 from ...model.theme import Theme
@@ -58,9 +59,24 @@ def _extension(format: str) -> str:
     return exporter.extensions[0] if exporter is not None and exporter.extensions else f".{format}"
 
 
+def _scene_names() -> frozenset[str]:
+    """The names a scene owns: its public attributes and methods, and its ``name``."""
+    return frozenset(name for name in dir(Scene) if not name.startswith("_")) | {"name"}
+
+
 def control_arguments(function: Any, values: Mapping[str, Any]) -> dict[str, Any]:
-    """Keyword arguments for the controls *function* declares: *values* where given, else the starting values."""
+    """Keyword arguments for the controls *function* declares: *values* where given, else the starting values.
+
+    Raises ProjectError when *function* is a scene class with a control named like a scene attribute, which the
+    control's value would replace on the scene.
+    """
     controls = controls_of(function, infer=False)
+    if isinstance(function, type) and issubclass(function, Scene):
+        clash = sorted(controls.keys() & _scene_names())
+        if clash:
+            raise ProjectError(f"{function.__name__} has a control named {clash[0]!r}, which is also a svg.video.Scene "
+                               f"attribute that the control's value would replace; rename the control "
+                               f"(for example {'scene_' + clash[0]!r})")
     return {name: control.argument(control.check(values[name]) if name in values else control.initial)
             for name, control in controls.items()}
 

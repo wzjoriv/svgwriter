@@ -4,7 +4,7 @@ Building a document: the insertion point, ``<defs>``, adding, defining and nesti
 
 from __future__ import annotations
 
-from collections.abc import Generator
+from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
@@ -122,6 +122,32 @@ class Building:
         True
         """
         return self._place(to_element(element))  # type: ignore[arg-type]
+
+    def add_all(self, elements: Iterable[object]) -> list[Element]:
+        """Add every item of *elements* at the insertion point and return them as a list.
+
+        Parameters
+        ----------
+        elements : iterable of Element or object
+            The elements, in order; each goes through :meth:`add`, so foreign objects convert.
+
+        Returns
+        -------
+        list of Element
+            The added elements (converted ones for foreign objects).
+
+        See Also
+        --------
+        add : Add one element.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(10, 10)
+        >>> len(doc.add_all([svg.circle(2, 2, 1), svg.circle(6, 6, 1)])), len(doc.root)
+        (2, 2)
+        """
+        return [self.add(element) for element in elements]
 
     def remove(self, element: Element) -> None:
         """Take *element* out of the document, wherever it is in the tree.

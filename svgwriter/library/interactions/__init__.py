@@ -39,7 +39,8 @@ def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike 
     element : Element
         The element.
     fill, stroke : ColorLike, optional
-        Paint under the pointer: a color, a ``url(#id)`` reference to paint already in the document, or a gradient or
+        Paint under the pointer: a color, a theme palette name (``"foreground"``) or role name (``"outline"``), a
+        ``url(#id)`` reference to paint already in the document, or a gradient or
         pattern element, which joins ``<defs>``.
     stroke_width : LengthLike, optional
         Stroke width under the pointer.

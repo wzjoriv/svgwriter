@@ -75,3 +75,11 @@ def test_hero_banner_html_page_links_to_example_org(tmp_path: Path) -> None:
     page = project.build(["html"])[0].read_text(encoding="utf-8")
     assert page.count("https://example.org") >= 10
     assert "example.org/signup" in page and "example.org/docs" in page
+
+
+def test_parenthesized_imports_move_whole(tool) -> None:
+    source = "from math import (\n    pi,\n    tau,\n)\nimport json\nvalue = pi + tau"
+    found, body = tool._split_imports(source)
+    assert found == ["from math import (\n    pi,\n    tau,\n)", "import json"]
+    assert body == "value = pi + tau"
+    compile("\n".join(found) + "\n" + body, "cell", "exec")
