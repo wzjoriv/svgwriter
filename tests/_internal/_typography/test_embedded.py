@@ -91,7 +91,7 @@ def test_texts_of_a_drawn_document_reuse_its_faces(monkeypatch: pytest.MonkeyPat
     for row in range(20):
         doc.text(f"line {row}", x=0, y=10 * row)
     doc.rasterize()
-    assert 1 <= len(calls) <= 2
+    assert 1 <= len([root for root in calls if root is doc.root]) <= 2
 
 
 def test_laying_out_a_document_reads_its_faces_once(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -103,4 +103,4 @@ def test_laying_out_a_document_reads_its_faces_once(monkeypatch: pytest.MonkeyPa
     read = _embedded._faces
     monkeypatch.setattr(_embedded, "_faces", lambda root: calls.append(root) or read(root))
     svg.ops.settle(doc.root)
-    assert len(calls) == 1
+    assert len([root for root in calls if root is doc.root]) == 1

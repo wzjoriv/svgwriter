@@ -136,12 +136,13 @@ def test_measuring_a_frame_arranges_each_group_once(monkeypatch, measure):
     monkeypatch.setattr(Layout, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
     keys = [svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="box") for _ in range(40)]
     grid = svg.Grid(*keys, columns=8, gap=2)
-    svg.VStack(grid, padding=4)
+    outer = svg.VStack(grid, padding=4)
     calls.clear()
     result = getattr(grid, measure)
     result = result() if callable(result) else result
+    tree = {id(node) for node in outer.iter()}
     assert result is not None
-    assert len(calls) <= len(keys) + 2
+    assert len([frame for frame in calls if id(frame) in tree]) <= len(keys) + 2
 
 
 def test_slots_find_their_members_by_identity_and_survive_copies():

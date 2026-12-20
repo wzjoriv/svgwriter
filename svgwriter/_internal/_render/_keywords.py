@@ -26,7 +26,9 @@ def resolve_keywords(root: Element) -> None:
     Works in place on a tree whose styles are already presentation attributes (see
     :func:`~svgwriter.model.attributes.cascade.resolve_styles`), so renderers that know neither
     keyword for a property (``stop-color`` and ``stop-opacity`` above all) draw it right.
-    An ``inherit`` with nothing to inherit is dropped, leaving the initial value.
+    An ``inherit`` with nothing to inherit is dropped, leaving the initial value. An inherited
+    ``currentColor`` resolves against each element's own ``color``, as in browsers, so a descendant
+    that sets ``color`` gets its own paint.
 
     Parameters
     ----------
@@ -42,10 +44,21 @@ def resolve_keywords(root: Element) -> None:
     >>> rect = group[0]
     >>> str(rect.get("fill")), str(rect.get("stroke"))
     ('red', 'blue')
+    >>> group = svg.Group(svg.Path("M0 0 L1 1", color="blue"), stroke="currentColor", color="red")
+    >>> resolve_keywords(group)
+    >>> str(group[0].get("stroke"))
+    'blue'
     """
     from ...model.attributes.cascade import computed
 
-    for element in list(root.iter()):
+    elements = list(root.iter())
+    current = [(element, name, computed(element, "color", "black", []))
+               for element in elements if element is root or "color" in element.attributes or COLOR_PROPERTIES & element.attributes.keys()
+               for name in COLOR_PROPERTIES
+               if _text(computed(element, name, None, [])) == CURRENT_COLOR]
+    for element, name, color in current:
+        element.attributes[name] = color
+    for element in elements:
         for name, value in list(element.attributes.items()):
             text = _text(value)
             if text == INHERIT:

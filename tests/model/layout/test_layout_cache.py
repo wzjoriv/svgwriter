@@ -22,6 +22,12 @@ def arranged(monkeypatch):
     return calls
 
 
+def within(calls, root):
+    """The arrangements of frames in *root*'s tree, leaving out any other test's or build's documents."""
+    tree = {id(node) for node in root.iter()}
+    return [frame for frame in calls if id(frame) in tree]
+
+
 def keyboard(count=100):
     keys = [svg.VStack(svg.text(f"K{i}", font_size=12), svg.rect(0, 0, 40, 40), padding=2) for i in range(count)]
     return svg.Grid(*keys, columns=10, gap=2), keys
@@ -35,11 +41,10 @@ def fresh_boxes(grid):
 def test_reading_every_child_arranges_each_group_once(arranged):
     grid, keys = keyboard()
     boxes = [key.bbox for key in keys]
-    assert len(arranged) <= len(keys) + 1
+    assert len(within(arranged, grid)) <= len(keys) + 1
     arranged.clear()
     _ = [key.bbox for key in keys], grid.bbox, str(grid)
-    tree = {id(node) for node in grid.iter()}
-    assert [frame for frame in arranged if id(frame) in tree] == []
+    assert within(arranged, grid) == []
     assert boxes == fresh_boxes(grid)
 
 
@@ -47,7 +52,7 @@ def test_settled_still_holds_the_arrangement(arranged):
     grid, keys = keyboard(20)
     with svg.ops.settled(grid):
         boxes = [key.bbox for key in keys]
-    assert len(arranged) == 21 and boxes == fresh_boxes(grid)
+    assert len(within(arranged, grid)) == 21 and boxes == fresh_boxes(grid)
 
 
 def edit_add_child(grid, keys, doc):
@@ -115,12 +120,12 @@ def test_a_theme_switch_lays_out_again(arranged):
     arranged.clear()
     with svg.themes.dark:
         _ = keys[0].bbox
-        assert arranged
+        assert within(arranged, grid)
         arranged.clear()
         _ = keys[1].bbox
-        assert arranged == []
+        assert within(arranged, grid) == []
     _ = keys[0].bbox
-    assert arranged
+    assert within(arranged, grid)
 
 
 def big_titles():
