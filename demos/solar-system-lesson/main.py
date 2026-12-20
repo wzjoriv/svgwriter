@@ -1,14 +1,15 @@
 """# Solar System lesson
 
-A four-slide classroom lesson on the Solar System, written as `Scene` classes: a title slide with the lesson's
-goals, "Eight planets" (the orbits to scale while each planet circles the Sun), "700× wider" (the Sun beside
+A five-slide classroom lesson on the Solar System, written as `Scene` classes: a title slide with the lesson's
+goals, "Eight planets" (the orbits to scale while each planet circles the Sun), "The planets in 3D" (`scene3d`
+spheres on tilted rings, labeled through projected anchors), "700× wider" (the Sun beside
 Betelgeuse with a row of 100 Suns counted up) and a quiz whose answers appear when their question is clicked.
 The PowerPoint deck has one slide per scene, its animations as slide effects and the quiz answers on click
 triggers; the video and the animated SVGs show the same slides.
 """
 
 # %%
-from scenes import Betelgeuse, Planets, Quiz, TitleSlide
+from scenes import Betelgeuse, Orbits3D, Planets, Quiz, TitleSlide
 
 import svgwriter as svg
 
@@ -22,8 +23,8 @@ import svgwriter as svg
 # scenes through a function that bakes the chosen one, which `svg.explore` shows in a notebook.
 
 # %%
-scenes = [TitleSlide, Planets, Betelgeuse, Quiz]
-CLIPS = {"Title": TitleSlide, "Eight planets": Planets, "700× wider": Betelgeuse, "Quiz": Quiz}
+scenes = [TitleSlide, Planets, Orbits3D, Betelgeuse, Quiz]
+CLIPS = {"Title": TitleSlide, "Eight planets": Planets, "In 3D": Orbits3D, "700× wider": Betelgeuse, "Quiz": Quiz}
 
 
 @svg.widgets.controls(

@@ -1,4 +1,4 @@
-"""``orbit``: circle a centre, faster when closer, as Kepler's third law says."""
+"""``orbit``: circle a center, faster when closer, as Kepler's third law says."""
 
 import svgwriter as svg
 

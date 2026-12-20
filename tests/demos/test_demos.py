@@ -150,7 +150,7 @@ def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
     (deck,) = _written(built("solar-system-lesson")[1], ".pptx")
     slides = sorted(name for name in zipfile.ZipFile(deck).namelist()
                     if name.startswith("ppt/slides/slide") and name.endswith(".xml"))
-    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 4
+    assert deck.name == "solar-system-lesson.pptx" and len(slides) == 5
     assert "interactiveSeq" in zipfile.ZipFile(deck).read(slides[-1]).decode()
 
 

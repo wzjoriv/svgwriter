@@ -51,11 +51,11 @@ Outputs: animated SVG and GIF · [Notebook](https://github.com/wzjoriv/svgwriter
 (solar-system-lesson)=
 **[Solar System lesson](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson)**
 
-```{svg-figure} solar-system-lesson-Planets
-:alt: The eight planets with their orbits to scale
+```{svg-figure} solar-system-lesson-Orbits3D
+:alt: The eight planets as shaded spheres on tilted orbit rings
 ```
 
-A four-slide classroom lesson written as scenes: goals, the orbits to scale, the Sun beside Betelgeuse, and a quiz answered on click.
+A five-slide classroom lesson written as scenes: goals, the orbits to scale, the planets in 3D, the Sun beside Betelgeuse, and a quiz answered on click.
 
 Outputs: animated SVG, GIF and PowerPoint · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb)
 :::

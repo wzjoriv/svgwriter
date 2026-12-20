@@ -1,4 +1,4 @@
-# The lesson: four scenes, written as an animated SVG and a GIF per scene and one PowerPoint deck (a slide each).
+# The lesson: five scenes, written as an animated SVG and a GIF per scene and one PowerPoint deck (a slide each).
 # GIF is the clip format because it builds anywhere; with ffmpeg, `svgwriter build --format mp4` writes video.
 [project]
 name = "solar-system-lesson"
@@ -13,6 +13,7 @@ pptx = { deck = true }   # all scenes in one deck, one slide each
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]
 stills = [
+    {scene = "In 3D"},
     {scene = "Quiz"},
     {scene = "700× wider"},
 ]

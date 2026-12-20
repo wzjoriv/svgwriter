@@ -111,7 +111,7 @@ DEMO_GALLERY = {
         (2, 1)),
     "game-title-screen": DemoPicture("game-title-screen", "gif", "game-title-screen.gif",
                                      {"fps": 8, "duration": 6, "scale": 0.5}),
-    "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Planets.gif",
+    "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Orbits3D.gif",
                                        {"fps": 8, "scale": 0.375}),
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 12, "scale": 0.75}),
     "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}, (
