@@ -106,7 +106,7 @@ title = Title()
 title.snapshot(3.0)
 
 # %% [markdown]
-# A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
+# A still of any moment with `snapshot(seconds)`: here the first half second, while the ring is drawing.
 
 # %%
 title.snapshot(0.5)
