@@ -163,6 +163,13 @@ def test_fit_to_content_keeps_a_clipped_pattern_to_its_clip():
     assert doc.fit_to_content(padding=2).root.view_box == svg.ViewBox(-2, -2, 104, 64)
 
 
+def test_a_group_paints_only_what_its_clipped_children_show():
+    rings = svg.group(*(svg.circle(50, 50, r, fill="none", stroke="red") for r in (20, 60, 100)))
+    card = svg.group(svg.rect(0, 0, 100, 100), rings.clip(svg.rect(0, 0, 100, 100, rx=5)))
+    assert card.visual_bbox == svg.BBox(0, 0, 100, 100)
+    assert card.bbox == svg.BBox(-50, -50, 200, 200)
+
+
 def test_editing_the_clip_moves_the_box():
     doc = svg.Document()
     region = svg.ClipPath(svg.rect(0, 0, 10, 10))

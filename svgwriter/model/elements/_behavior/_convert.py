@@ -302,12 +302,19 @@ class Convertible(Transformable):
         if self.tag in CONTAINER_TAGS:
             from ...layout import settled
 
-            painted = geometry
+            own = getattr(type(self), "_arranges_children", False)    # a layout's own box counts; a group's is its children's
+            painted, members = geometry if own else None, False
             with settled(self):    # each child settles its parent: arrange every layout group once, not per child
                 for child in self.children:
-                    part = getattr(child, "visual_bbox", None) if isinstance(child, Element) else None
+                    if not isinstance(child, Element):
+                        continue
+                    members = True
+                    measure = "visual_bbox" if hasattr(type(child), "visual_bbox") else "bbox"
+                    part = getattr(child, measure, None)
                     if part is not None:
                         painted = part if painted is None else painted.union(part)
+            if not members:
+                painted = geometry    # content kept as columns (a compact batch) has no child elements
         else:
             painted = None if geometry is None else painted_box(self, geometry)
         box = clipped_box(self, filter_box(self, geometry, painted))
