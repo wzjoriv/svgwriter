@@ -205,6 +205,12 @@ class Placement(Points, _Host):
         --------
         align : Place relative to another element.
 
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -285,6 +291,12 @@ class Placement(Points, _Host):
         --------
         place : Move to a coordinate.
         BBox.point : The point names.
+
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
 
         Examples
         --------
