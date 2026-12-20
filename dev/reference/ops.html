@@ -1752,6 +1752,52 @@ steps that do not repeat the start; an open one includes both ends.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.ops.smooth">
+<span class="sig-name descname"><span class="pre">smooth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.CornerFilter" title="svgwriter.types.CornerFilter"><span class="pre">CornerFilter</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/smooth.html#smooth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.smooth" title="Link to this definition">¶</a></dt>
+<dd><p>A smooth curve through the vertices of <em>item</em>: a cardinal spline drawn as cubic Bézier curves.</p>
+<p>Each subpath passes through every vertex of the outline (the ends of its segments), leaving each one in the
+direction from the vertex before it to the vertex after it, so a polyline of samples becomes a flowing line
+and a polygon a rounded blob. Open subpaths stay open and closed ones close smoothly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline; its vertices are the points the curve runs through.</p></li>
+<li><p><strong>tension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – How tight the curve is, 0 to 1: 0 swings widest through the points (a Catmull-Rom spline), 1 draws the
+straight lines between them. Defaults to 0.</p></li>
+<li><p><strong>keep</strong> (<em>callable</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>iterable</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em><em>, </em><em>optional</em>) – Corners kept sharp: None for none, a predicate taking a <a class="reference internal" href="#svgwriter.ops.Corner" title="svgwriter.ops.Corner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Corner</span></code></a>, or one or more vertex numbers
+(<code class="docutils literal notranslate"><span class="pre">Corner.index</span></code>); the curve meets a kept corner from each side along the straight line to its
+neighbor. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>PathData</em> – The smooth outline, all cubic curves.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>tension</em> is outside 0 to 1, or a vertex in <em>keep</em> is not a corner.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.ops.round_corners" title="svgwriter.ops.round_corners"><code class="xref py py-obj docutils literal notranslate"><span class="pre">round_corners</span></code></a></dt><dd><p>Round only the corners, keeping the straight sides.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.ops.corners" title="svgwriter.ops.corners"><code class="xref py py-obj docutils literal notranslate"><span class="pre">corners</span></code></a></dt><dd><p>The corners and their vertex numbers.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s2">"M0 0 L10 10 L20 0"</span><span class="p">))</span>
+<span class="go">'M0 0 C3.3333 3.3333 6.6667 10 10 10 C13.3333 10 16.6667 3.3333 20 0'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s2">"M0 0 L10 10 L20 0"</span><span class="p">,</span> <span class="n">tension</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">'M0 0 C0 0 10 10 10 10 C10 10 20 0 20 0'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">corners</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">keep</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.stamp">
 <span class="sig-name descname"><span class="pre">stamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.StampOrient" title="svgwriter.types.StampOrient"><span class="pre">StampOrient</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'rotate'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/_path_effects.html#stamp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.stamp" title="Link to this definition">¶</a></dt>
 <dd><p>Copies of <em>shape</em> placed every <em>spacing</em> along the outline of <em>item</em>.</p>
@@ -1935,7 +1981,7 @@ children’s transforms (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-45-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-46-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1971,7 +2017,7 @@ Joins an enclosing block.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-46-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-47-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2167,9 +2213,9 @@ page size.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-ops-51-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-51-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-ops-52-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-52-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-ops-51-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-51-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-ops-52-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-52-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -2256,7 +2302,7 @@ None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-53-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-54-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Typeface.from_files">
@@ -2601,6 +2647,7 @@ next to its fonts stays small.</p></li>
 <li><a class="reference internal" href="#svgwriter.ops.sample"><code class="docutils literal notranslate"><span class="pre">sample()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.sample_frames"><code class="docutils literal notranslate"><span class="pre">sample_frames()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.simplify"><code class="docutils literal notranslate"><span class="pre">simplify()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.smooth"><code class="docutils literal notranslate"><span class="pre">smooth()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.stamp"><code class="docutils literal notranslate"><span class="pre">stamp()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.stroked"><code class="docutils literal notranslate"><span class="pre">stroked()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.tangent_at"><code class="docutils literal notranslate"><span class="pre">tangent_at()</span></code></a></li>

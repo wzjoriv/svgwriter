@@ -256,6 +256,40 @@ with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`
 `svg.colors.red.over(img.color, opacity=0.25)`. Raw arrays are not colors here; wrap them with
 `svg.Color(array, space="srgb")` first.
 
+### Ramps
+
+A `svg.colors.Ramp` places colors along a line of values and blends between them, so it turns numbers into
+colors: a temperature scale, a heat map, a brand ramp. `stops=` puts each color at a value in your own units
+(evenly from 0 to 1 by default; two equal stops make a hard edge) and `space=` is the color space it blends in,
+OKLCH by default so the middle stays vivid. `ramp.at(values)` reads it at a number or a whole array (values
+past the ends take the end colors), `ramp.gradient(angle=)` draws it as a linear gradient, and
+`rescale(low, high)`, `between(low, high)` and `reverse()` return new ramps stretched, cut to a part or run
+backwards:
+
+```python
+heat = svg.colors.Ramp(["#3b4cc0", "#9fe0c8", "#f6e27a", "#d9483b"], stops=[-10, 5, 15, 30])
+print(heat.at(15).hex, heat.at([-20, 0, 40]).hex.tolist())
+temperatures = np.random.default_rng(4).uniform(-10, 30, (24, 36))
+image = svg.Image(heat.at(temperatures))                      # one color per value
+bar = svg.rect(0, 0, 240, 14, rx=7, fill=heat.gradient())      # the ramp as a bar
+today = svg.rect(0, 20, 240, 14, rx=7, fill=heat.between(4, 22).gradient())  # just today's range
+```
+
+The same ramp colors everything that takes one: `svg.batch.colormap(heat, values, vmin=, vmax=)` colors a
+[batch](batches.md#colors-and-colormaps) (stretching the ramp to `vmin..vmax`), `svg.gradients.blend(heat)`
+is its gradient, `svg.charts.Scatter(..., colormap=heat)` colors dots and `svg.charts.ColorBar(heat)` draws its
+key beside a chart or map ([Color bars](charts.md#color-bars)).
+
+The built-in colormaps are ramps in the catalog `svg.colors.ramps` (`svg.colors.ramps.viridis`, `turbo`,
+`grays`, ...; `list()` names them). Register your own under a name with `svg.registry.ramp`, and every place
+that takes a ramp takes the name; packages ship them through the `svgwriter.ramp` entry-point group:
+
+```python
+svg.registry.ramp(svg.colors.Ramp(["#08306b", "#6baed6", "#f7fbff"]), name="ice")
+dots = svg.batch.circles(np.arange(10) * 12, 0, 5, fill=svg.batch.colormap("ice", np.arange(10)))
+svg.registry.ramp.unregister("ice")
+```
+
 ### Your own color spaces and profiles
 
 `svg.registry.color_space` holds every color space by name: the CSS ones and `"cmyk"` are built in, and you

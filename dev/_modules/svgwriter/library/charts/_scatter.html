@@ -465,6 +465,7 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._data</span><span class="w"> </span><span class="kn">import</span> <span class="n">plain</span><span class="p">,</span> <span class="n">times_of</span><span class="p">,</span> <span class="n">values_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">Frame</span><span class="p">,</span> <span class="n">locate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorBar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">nan_range</span><span class="p">,</span> <span class="n">value_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._scale</span><span class="w"> </span><span class="kn">import</span> <span class="n">seconds</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">series_role</span><span class="p">,</span> <span class="n">text</span>
@@ -489,8 +490,9 @@
 <span class="sd">        theme's first series color).</span>
 <span class="sd">    width, height : float, optional</span>
 <span class="sd">        Size of the whole chart. Defaults to 360 by 220.</span>
-<span class="sd">    colormap : str, optional</span>
-<span class="sd">        Color map for `color` values (``svg.batch.colormaps()`` lists them). Defaults to "viridis".</span>
+<span class="sd">    colormap : Ramp or str or sequence of color, optional</span>
+<span class="sd">        The ramp for `color` values: a :class:`~svgwriter.colors.Ramp`, a registered one by name</span>
+<span class="sd">        (``svg.colors.ramps.list()`` lists them) or two or more colors. Defaults to "viridis".</span>
 <span class="sd">    x_scale, y_scale : {"linear", "log"}, optional</span>
 <span class="sd">        Axis scales. Defaults to ``"linear"``.</span>
 <span class="sd">    x_label, y_label : str, optional</span>
@@ -518,7 +520,7 @@
     <span class="n">color</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CHART_WIDTH</span>
     <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CHART_HEIGHT</span>
-    <span class="n">colormap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"viridis"</span>
+    <span class="n">colormap</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"viridis"</span>
     <span class="n">x_scale</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"linear"</span>
     <span class="n">y_scale</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"linear"</span>
     <span class="n">x_label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -547,6 +549,40 @@
 <span class="sd">        ['trials']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Scatter.colorbar">
+<a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Scatter.colorbar">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">colorbar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ColorBar</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The key of the dot colors: a :class:`ColorBar` of `colormap` over the range of the `color` values.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **options</span>
+<span class="sd">            Forwarded to :class:`ColorBar` (``direction=``, ``size=``, ``label=``, ``format=``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ColorBar</span>
+<span class="sd">            The bar, a separate component to place with a layout.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the dots are not colored by values.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; chart = svg.charts.Scatter([1, 2, 3], [3, 1, 2], color=[10, 20, 40], colormap="plasma")</span>
+<span class="sd">        &gt;&gt;&gt; chart.colorbar().domain</span>
+<span class="sd">        (10.0, 40.0)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Scatter has no color values for a color bar; pass one value per point as color="</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">shown</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_points</span><span class="p">()</span>
+        <span class="n">amounts</span> <span class="o">=</span> <span class="n">values_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="s2">"Scatter"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">)[</span><span class="n">shown</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">ColorBar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">colormap</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">amounts</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">amounts</span><span class="p">))),</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>

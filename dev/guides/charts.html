@@ -481,10 +481,10 @@ of them on shared axes, with a second value axis, reference lines and notes. Eac
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bar(data,</span> <span class="pre">direction=&quot;vertical&quot;,</span> <span class="pre">stacked=False)</span></code></p></td>
 <td><p>bars on a zero baseline; several series side by side or stacked</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Line(data,</span> <span class="pre">x=None,</span> <span class="pre">markers=False)</span></code></p></td>
-<td><p>one line per series, over categories or numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>; NaN breaks a line</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Line(data,</span> <span class="pre">x=None,</span> <span class="pre">markers=False,</span> <span class="pre">curve=&quot;linear&quot;)</span></code></p></td>
+<td><p>one line per series, over categories or numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>; NaN breaks a line; <code class="docutils literal notranslate"><span class="pre">curve=&quot;smooth&quot;</span></code> curves it through the points</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Area(data,</span> <span class="pre">stacked=False)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Area(data,</span> <span class="pre">stacked=False,</span> <span class="pre">curve=&quot;linear&quot;)</span></code></p></td>
 <td><p>lines with the space under them filled</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Scatter(x,</span> <span class="pre">y,</span> <span class="pre">size=None,</span> <span class="pre">color=None)</span></code></p></td>
@@ -719,6 +719,31 @@ chart’s series names in the same colors, and <code class="docutils literal not
 <img alt="What the code above draws" src="../_images/guides-charts-9-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">legend(direction=&quot;horizontal&quot;)</span></code> puts the entries in a row; a pie’s legend names its slices.</p>
+<section id="color-bars">
+<h3>Color bars<a class="headerlink" href="#color-bars" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar</span></code> is the key of a <a class="reference internal" href="colors-and-images.html#ramps"><span class="std std-ref">color ramp</span></a>: a bar of its colors with tick
+labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a ramp, a
+registered ramp’s name (<code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>) or a list of colors, and <code class="docutils literal notranslate"><span class="pre">domain=</span></code> for the values at its ends (the ramp’s
+own stops by default); <code class="docutils literal notranslate"><span class="pre">direction=&quot;vertical&quot;</span></code> stands it up with the labels to its right. A scatter colored by
+values gives its own bar with <code class="docutils literal notranslate"><span class="pre">chart.colorbar()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Ramp</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">400</span><span class="p">))</span>
+<span class="n">scatter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="mi">10</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="n">heat</span><span class="p">)</span>
+<span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">scatter</span><span class="p">,</span> <span class="n">scatter</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="s2">"vertical"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.0f}</span><span class="s2">°"</span><span class="p">),</span>
+                              <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">),</span>
+                   <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">ColorBar</span><span class="p">(</span><span class="n">heat</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">260</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Temperature (°C)"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">340</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">board</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-10-0.svg" />
+</figure>
+</section>
 </section>
 <section id="editing-a-chart">
 <h2>Editing a chart<a class="headerlink" href="#editing-a-chart" title="Link to this heading">¶</a></h2>
@@ -734,8 +759,8 @@ redraw and saved with the file:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-10-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-10-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-11-1.svg" />
 </figcaption>
 </figure>
 <p>Other changes (<code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">chart[0]</span></code>, adding a child, editing a child by position) are undone by the next redraw
@@ -745,7 +770,7 @@ and save the chart as plain SVG. To edit freely, take a plain copy, which no lon
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-12-0.svg" />
 </figure>
 </section>
 <section id="colors-themes-and-highlight">
@@ -796,7 +821,7 @@ the accent color and grays the rest; <code class="docutils literal notranslate">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-13-0.svg" />
 </figure>
 </section>
 <section id="many-points">
@@ -812,7 +837,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-14-0.svg" />
 </figure>
 </section>
 <section id="exporting">
@@ -886,7 +911,10 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 <li><a class="reference internal" href="#annotations">Annotations</a></li>
 <li><a class="reference internal" href="#time-axes">Time axes</a></li>
 <li><a class="reference internal" href="#small-multiples">Small multiples</a></li>
-<li><a class="reference internal" href="#legends-titles-and-layouts">Legends, titles and layouts</a></li>
+<li><a class="reference internal" href="#legends-titles-and-layouts">Legends, titles and layouts</a><ul>
+<li><a class="reference internal" href="#color-bars">Color bars</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#editing-a-chart">Editing a chart</a></li>
 <li><a class="reference internal" href="#colors-themes-and-highlight">Colors, themes and highlight</a></li>
 <li><a class="reference internal" href="#many-points">Many points</a></li>
