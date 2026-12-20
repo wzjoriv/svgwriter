@@ -8,6 +8,7 @@ import math
 import re
 from typing import TYPE_CHECKING
 
+from ...._internal._constants import MM_PER_INCH
 from ._constants import (
     ARC_STEP_DEGREES,
     DXF_DEFPOINTS,
@@ -433,7 +434,7 @@ def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
             if letter == "G" and value in (0, 1, 2, 3):
                 motion = int(value)
             elif letter == "G" and value == 20:
-                scale = 25.4
+                scale = MM_PER_INCH
             elif letter == "G" and value == 21:
                 scale = 1.0
             elif letter == "G" and value in (90, 91):

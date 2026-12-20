@@ -5,7 +5,6 @@ from __future__ import annotations
 import subprocess
 import sys
 import types
-from importlib import metadata
 
 import numpy as np
 import pytest
@@ -255,13 +254,8 @@ def test_a_converter_must_read_into_an_element():
         CONVERTERS.unregister("zz_wrong")
 
 
-def test_plugins_load_from_entry_points(monkeypatch):
-    module = types.ModuleType("svgwriter_zz_converter")
-    module.BoxConverter = BoxConverter  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, module.__name__, module)
-    point = metadata.EntryPoint("zz_box", f"{module.__name__}:BoxConverter", CONVERTERS.group)
-    monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == CONVERTERS.group else [])
-    monkeypatch.setattr(CONVERTERS, "_plugins_loaded", False)
+def test_plugins_load_from_entry_points(entry_point):
+    entry_point(CONVERTERS, "zz_box", BoxConverter)
     try:
         assert svg.Document(30, 10).add(Box(7)).get("width") == 7
         assert svg.Document(30, 10).to_object("zz_box").width == 30

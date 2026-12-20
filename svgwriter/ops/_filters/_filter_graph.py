@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import skia
 
+from ..._internal._constants import LINEAR_RGB, SOURCE_GRAPHIC
 from .._constants import (
     ALPHA_ONLY,
     CHANNELS,
@@ -15,9 +16,7 @@ from .._constants import (
     DISPLACEMENT,
     FRAMED,
     LIGHTING,
-    LINEAR_RGB,
     SOURCE_ALPHA,
-    SOURCE_GRAPHIC,
 )
 from ._image_effects import deviations, primitive_filter
 from ._lighting import lighting_filter

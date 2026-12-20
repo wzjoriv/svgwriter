@@ -15,6 +15,7 @@ from ._constants import (
     GRID,
     GRID_STEP,
     ID_ATTRIBUTE_RE,
+    INLINE_STYLE,
     OUTLINE,
     ROLE_CLASS_RE,
     STROKE,
@@ -22,7 +23,7 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["VIEWERS", "Drawable", "notebook_markup", "shows_on_github"]
+__all__ = ["VIEWERS", "Drawable", "inline_html", "notebook_markup", "shows_on_github"]
 
 VIEWERS: Final[dict[str, Callable[..., Any]]] = {}
 """How drawings are shown, filled in by ``svgwriter.tools.show``: ``"show"`` is :func:`svgwriter.show`."""
@@ -142,6 +143,11 @@ def shows_on_github(markup: str) -> bool:
     False
     """
     return GITHUB_UNSAFE_RE.search(markup) is None
+
+
+def inline_html(markup: str) -> str:
+    """*markup* inside the inline block a notebook shows a drawing in, so its text stays selectable."""
+    return f'<div style="{INLINE_STYLE}">{markup}</div>'
 
 
 def notebook_markup(markup: str) -> str:

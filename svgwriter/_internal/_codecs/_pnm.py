@@ -13,12 +13,12 @@ from .._constants import (
     CHANNEL_MAX,
 )
 from ._codec_constants import (
-    LUMA,
     PNM_BINARY_FROM,
     PNM_BITMAP,
     PNM_COMMENT,
     PNM_MAGIC,
     PNM_WHITESPACE,
+    REC601_LUMA,
     UINT16_MAX,
     WHITE,
 )
@@ -73,7 +73,7 @@ def encode_pnm(rgba: np.ndarray, *, gray: bool | None = None, background: Sequen
     if gray is None:
         gray = bool(np.all(color[..., 0] == color[..., 1]) and np.all(color[..., 1] == color[..., 2]))
     if gray:
-        luma = color[..., 0] if np.all(color == color[..., :1]) else np.rint(color @ LUMA)
+        luma = color[..., 0] if np.all(color == color[..., :1]) else np.rint(color @ REC601_LUMA)
         body = np.clip(luma, 0, CHANNEL_MAX).astype(np.uint8)
     else:
         body = color

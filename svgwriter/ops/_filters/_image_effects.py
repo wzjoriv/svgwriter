@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 import skia
 
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
-from ..._internal._numbers import number_values
+from ..._internal._numbers import clamp01, number_values
 from ...model.transform.matrix import Matrix
 from .._constants import (
     BLEND,
@@ -19,7 +19,7 @@ from .._constants import (
     CONVOLVE_ORDER,
     COVERAGE_WHITE,
     EDGE_MODES,
-    LUMA,
+    LUMINANCE_TO_ALPHA,
     MASK_CANVAS,
 )
 
@@ -31,7 +31,7 @@ __all__ = ["deviations", "paint_mask", "primitive_filter"]
 
 
 def _saturate(s: float) -> list[float]:
-    r, g, b = LUMA
+    r, g, b = LUMINANCE_TO_ALPHA
     return [r + (1 - r) * s, g - g * s, b - b * s, 0, 0,
             r - r * s, g + (1 - g) * s, b - b * s, 0, 0,
             r - r * s, g - g * s, b + (1 - b) * s, 0, 0,
@@ -53,7 +53,7 @@ def _color_matrix(primitive: Element) -> list[float] | None:
     if kind == "hueRotate":
         return _hue_rotate(values[0] if values else 0.0)
     if kind == "luminanceToAlpha":
-        return [0.0] * 15 + [*LUMA, 0.0, 0.0]
+        return [0.0] * 15 + [*LUMINANCE_TO_ALPHA, 0.0, 0.0]
     return values if len(values) == 20 else None
 
 
@@ -80,7 +80,7 @@ def _table_transfer(primitive: Element) -> Any:
     tables: dict[str, list[int] | None] = dict.fromkeys(("feFuncA", "feFuncR", "feFuncG", "feFuncB"))
     for func in primitive:
         if isinstance(func, FeFunc) and func.tag in tables:
-            tables[func.tag] = [round(min(max(func.evaluate(i / CHANNEL_MAX), 0.0), 1.0) * CHANNEL_MAX)
+            tables[func.tag] = [round(clamp01(func.evaluate(i / CHANNEL_MAX)) * CHANNEL_MAX)
                                 for i in range(int(CHANNEL_MAX) + 1)]
     return skia.TableColorFilter.MakeARGB(*tables.values())
 

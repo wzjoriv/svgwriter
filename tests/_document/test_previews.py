@@ -246,11 +246,11 @@ def test_png_preview():
 
 def test_font_registry_sheet_samples_each_registered_family():
     from svgwriter._internal._presets import FONTS
-    from tests.ops.test_fonts import _box_font
+    from tests.conftest import box_font
 
     state = FONTS.state()
     try:
-        svg.registry.font(_box_font("SvgwPreviewBox"))
+        svg.registry.font(box_font("SvgwPreviewBox"))
         markup = svg.registry.font._repr_svg_()
     finally:
         FONTS.restore(state)

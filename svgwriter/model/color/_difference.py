@@ -8,6 +8,7 @@ import math
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Literal
 
+from ..._internal._constants import HALF_TURN
 from ._channels import ColorChannels
 from ._constants import (
     DE2000_L_MID,
@@ -29,7 +30,6 @@ if TYPE_CHECKING:
 
 __all__ = ["ColorDifference", "ciede2000"]
 
-HALF_TURN = DEGREES / 2
 
 
 def _hue(b: float, a: float) -> float:

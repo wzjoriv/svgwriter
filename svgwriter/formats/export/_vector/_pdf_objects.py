@@ -6,11 +6,13 @@ from __future__ import annotations
 
 import re
 import zlib
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
+from ...._internal._numbers import format_number
 from ._constants import (
+    CMYK_PRECISION,
     DEFAULT_MEDIABOX,
     ENDSTREAM_RE,
     FLATE,
@@ -271,6 +273,18 @@ def _media_box(objects: dict[int, Any], page: dict[str, Any]) -> tuple[float, fl
     except (TypeError, ValueError):
         return DEFAULT_MEDIABOX
     return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
+
+
+def number_operands(values: Iterable[float]) -> bytes:
+    """*values* as PDF number operands: ``(0.5, 1)`` is ``b"0.5 1"``.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._pdf_objects import number_operands
+    >>> number_operands((0.5, 1.0, 0))
+    b'0.5 1 0'
+    """
+    return " ".join(format_number(float(v), CMYK_PRECISION) for v in values).encode("ascii")
 
 
 def pdf_text(value: bytes) -> str:

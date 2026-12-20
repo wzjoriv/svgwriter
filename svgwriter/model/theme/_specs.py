@@ -12,8 +12,9 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._constants import ROLE_CLASS_PREFIX
 from ...errors import ThemeError
-from ._constants import EFFECT_LIBRARY, PAINT_KINDS, PATH_EFFECT_LIBRARY, ROLE_CLASS_PREFIX
+from ._constants import EFFECT_LIBRARY, PAINT_KINDS, PATH_EFFECT_LIBRARY
 from ._validate import suggest
 
 if TYPE_CHECKING:

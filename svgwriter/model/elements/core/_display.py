@@ -7,10 +7,10 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, cast
 
-from ...._internal._drawable import notebook_markup
+from ...._internal._drawable import inline_html, notebook_markup
 from ...attributes.protocols import TextSink
 from ...attributes.values import format_value
-from ._constants import INLINE_STYLE, PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVIEW_SCALE, REPR_WIDTH
+from ._constants import PREVIEW_MIN_PIXELS, PREVIEW_PADDING, PREVIEW_SCALE, REPR_WIDTH
 
 if TYPE_CHECKING:
     from ....types import PathLike
@@ -184,7 +184,7 @@ class Displayable(_Host):
     def _repr_html_(self) -> str | None:
         """Jupyter display as inline SVG in the page, so text stays selectable and copyable."""
         markup = self._repr_svg_()
-        return f'<div style="{INLINE_STYLE}">{markup}</div>' if markup else None
+        return inline_html(markup) if markup else None
 
     def _draws_something(self) -> bool:
         """Whether the element has any visible extent (a zero-radius circle has none)."""

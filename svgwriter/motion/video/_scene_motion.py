@@ -8,6 +8,7 @@ import warnings
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Concatenate, TypeVar
 
+from ..._internal._numbers import clamp01
 from ..._internal._presets import takes_progress
 from ..._internal._typing import P
 from ._animation import animation_duration
@@ -115,7 +116,7 @@ class SceneMotion:
 
         def run(element: Element, seconds: float, *args: Any, **kwargs: Any) -> None:
             length = duration if duration is not None else self._total()
-            progress = 1.0 if length <= 0 else min(max((seconds - begin) / length, 0.0), 1.0)
+            progress = 1.0 if length <= 0 else clamp01((seconds - begin) / length)
             animation(element, curve(progress) if curve is not None else progress, *args, **kwargs)
 
         return run

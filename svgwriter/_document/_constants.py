@@ -19,7 +19,6 @@ __all__ = [
     "GUIDE_VERTICAL",
     "HEADING_LEVELS",
     "IDENTIFIER_SEPARATORS",
-    "INLINE_STYLE",
     "LANDSCAPE_SUFFIX",
     "LINETO",
     "MATPLOTLIB_CAPS",
@@ -59,8 +58,6 @@ EFFECT_DPI: Final = 192.0
 """Resolution of the pictures filters and masks become in matplotlib."""
 EFFECT_PIXELS: Final = 4096
 """Most pixels across the page those pictures may take, whatever the resolution."""
-
-INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 
 IDENTIFIER_SEPARATORS: Final = re.compile(r"\W+")
 

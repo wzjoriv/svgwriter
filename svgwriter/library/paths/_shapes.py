@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
+from ..._internal._constants import FULL_TURN
 from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path, Polygon
@@ -17,7 +18,6 @@ from ._constants import (
     DEFAULT_INNER_RATIO,
     DEFAULT_STAR_POINTS,
     DEFAULT_TEETH,
-    FULL_TURN,
     MIN_SIDES,
     QUARTER_TURN,
     TOOTH_DEPTH_RATIO,

@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from ..._internal._numbers import clamp01
 from ..._internal._typing import Opacity
 from ._channels import ColorChannels
 from ._constants import IDENTITY, MIN_POSTERIZE_STEPS, SEPIA
@@ -38,7 +39,7 @@ class ColorTones(ColorChannels):
             values = self.rgb
         else:
             values = convert(self.rgb, "srgb", str(target))
-        r, g, b = (min(max(c, 0.0), 1.0) for c in convert(change(values), str(target), "srgb"))
+        r, g, b = (clamp01(c) for c in convert(change(values), str(target), "srgb"))
         return Color(r, g, b, self.a)
 
     def tint(self, amount: Opacity, *, space: ColorSpaceName = "oklab") -> Color:

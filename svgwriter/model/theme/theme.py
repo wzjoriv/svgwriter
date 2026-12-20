@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
+from ..._internal._constants import ROLE_CLASS_PREFIX
 from ..._internal._drawable import Drawable
 from ..._internal._generation import bump
 from ..._internal._registry import Catalog, Registry
@@ -23,7 +24,6 @@ from ._constants import (
     MOTION_DEFAULTS,
     PATH_EFFECT_KEY,
     ROLE_ATTRIBUTES,
-    ROLE_CLASS_PREFIX,
     ROLE_STATES,
 )
 from ._files import ThemeFiles

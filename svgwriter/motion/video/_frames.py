@@ -9,7 +9,8 @@ import struct
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
-from ._constants import PNG_SIGNATURE, PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
+from ..._internal._magic import PNG_SIGNATURE
+from ._constants import PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
 if TYPE_CHECKING:
     from ...types import FrameData

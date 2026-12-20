@@ -6,9 +6,9 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ElementTree
 from typing import Any
-from xml.sax.saxutils import escape, quoteattr
 
 from .._errors import OfficeExtraError
+from .._escape import escape_text, quote_attribute
 from .._platform import missing
 from ._constants import BAR_CHARS, GROUP_CHARS, M_NS, MATHML_NS, NARY_CHARS, OMML_ACCENTS
 
@@ -221,7 +221,7 @@ class _Writer:
             style = "<m:rPr><m:nor/></m:rPr>"
         elif node.get("mathvariant") == "normal" or (name == "mi" and len(text) > 1) or name == "mo" and len(text) > 1:
             style = '<m:rPr><m:sty m:val="p"/></m:rPr>'
-        return f'<m:r>{style}{self.run_properties}<m:t xml:space="preserve">{escape(text)}</m:t></m:r>'
+        return f'<m:r>{style}{self.run_properties}<m:t xml:space="preserve">{escape_text(text)}</m:t></m:r>'
 
     def _fenced(self, children: list[Any]) -> str | None:
         """A ``\\left ... \\right`` row as an ``<m:d>`` delimiter, or None."""
@@ -229,7 +229,7 @@ class _Writer:
                                         for c in (children[0], children[-1])):
             return None
         begin, end = _text(children[0]), _text(children[-1])
-        return (f"<m:d><m:dPr><m:begChr m:val={quoteattr(begin)}/><m:endChr m:val={quoteattr(end)}/></m:dPr>"
+        return (f"<m:d><m:dPr><m:begChr m:val={quote_attribute(begin)}/><m:endChr m:val={quote_attribute(end)}/></m:dPr>"
                 f"{self._e_row(children[1:-1])}</m:d>")
 
     def _nary_base(self, node: Any) -> str | None:
@@ -251,7 +251,7 @@ class _Writer:
             upper = self.node(children[2])
         location = "undOvr" if name.startswith("mu") else "subSup"
         hide = ('<m:subHide m:val="1"/>' if lower is None else "") + ('<m:supHide m:val="1"/>' if upper is None else "")
-        return (f"<m:nary><m:naryPr><m:chr m:val={quoteattr(self._nary_base(node) or '')}/>"
+        return (f"<m:nary><m:naryPr><m:chr m:val={quote_attribute(self._nary_base(node) or '')}/>"
                 f'<m:limLoc m:val="{location}"/>{hide}</m:naryPr><m:sub>{lower or ""}</m:sub>'
                 f"<m:sup>{upper or ''}</m:sup><m:e>{body}</m:e></m:nary>")
 
@@ -261,10 +261,10 @@ class _Writer:
         if mark in BAR_CHARS:
             return f'<m:bar><m:barPr><m:pos m:val="{position}"/></m:barPr>{self._e(children[0])}</m:bar>'
         if mark in GROUP_CHARS:
-            return (f"<m:groupChr><m:groupChrPr><m:chr m:val={quoteattr(mark or '')}/>"
+            return (f"<m:groupChr><m:groupChrPr><m:chr m:val={quote_attribute(mark or '')}/>"
                     f'<m:pos m:val="{position}"/></m:groupChrPr>{self._e(children[0])}</m:groupChr>')
         if name == "mover" and mark is not None and (len(mark) == 1 or mark in OMML_ACCENTS):
             mark = OMML_ACCENTS.get(mark, mark)
-            return f"<m:acc><m:accPr><m:chr m:val={quoteattr(mark)}/></m:accPr>{self._e(children[0])}</m:acc>"
+            return f"<m:acc><m:accPr><m:chr m:val={quote_attribute(mark)}/></m:accPr>{self._e(children[0])}</m:acc>"
         tag = "limUpp" if name == "mover" else "limLow"
         return f"<m:{tag}>{self._e(children[0])}<m:lim>{self.node(children[1])}</m:lim></m:{tag}>"

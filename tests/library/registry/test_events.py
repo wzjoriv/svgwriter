@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 import warnings
 import zipfile
-from importlib import metadata
 
 import pytest
 
@@ -156,13 +155,8 @@ def test_a_custom_format_reads_the_event_name(swipe):
         svg.registry.format.unregister("zz-events")
 
 
-def test_plugins_load_from_entry_points(monkeypatch, tmp_path):
-    (tmp_path / "svgwriter_tap.py").write_text(
-        "import svgwriter as svg\ntap = svg.types.Event('tap', 'click')\n", encoding="utf-8")
-    monkeypatch.syspath_prepend(str(tmp_path))
-    point = metadata.EntryPoint("tap", "svgwriter_tap:tap", EVENTS.group)
-    monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == EVENTS.group else [])
-    monkeypatch.setattr(EVENTS, "_plugins_loaded", False)
+def test_plugins_load_from_entry_points(entry_point):
+    entry_point(EVENTS, "tap", Event("tap", "click"))
     try:
         assert EVENTS.get("tap") == Event("tap", "click")
         assert 'begin="key.click+0.25s"' in str(_keyed("tap")[0])

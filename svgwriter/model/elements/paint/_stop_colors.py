@@ -9,6 +9,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
+from ...._internal._constants import LINEAR_RGB
+
 if TYPE_CHECKING:
     from ....types import ArrayLike
     from ...color import Color
@@ -16,8 +18,6 @@ if TYPE_CHECKING:
 
 __all__ = ["sample_stops", "stops_from_colors"]
 
-LINEAR_RGB = "linearRGB"
-"""The ``color-interpolation`` value that blends gradient stops in linear light."""
 
 
 def _stop_list(colors: Color) -> Color:

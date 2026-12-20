@@ -31,7 +31,6 @@ __all__ = [
     "DASH_INTERVALS",
     "DEFAULT_FAMILY",
     "DEFAULT_FONT_SIZE",
-    "DEFAULT_QUALITY",
     "DEFAULT_STROKE_WIDTH",
     "DISPLACEMENT",
     "DISPLAY",
@@ -52,8 +51,7 @@ __all__ = [
     "LIGATURE_FORMS",
     "LIGHTING",
     "LIGHT_SOURCES",
-    "LINEAR_RGB",
-    "LUMA",
+    "LUMINANCE_TO_ALPHA",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
     "MISSING_GLYPH",
@@ -71,7 +69,6 @@ __all__ = [
     "SEARCHABLE_ALPHA",
     "SERIAL_LIMIT",
     "SOURCE_ALPHA",
-    "SOURCE_GRAPHIC",
     "SPOT_CUTOFF",
     "STAMP_SPACING",
     "STAMP_STYLES",
@@ -88,7 +85,6 @@ __all__ = [
     "WIREFRAME_WIDTH_SHARE",
 ]
 
-SOURCE_GRAPHIC: Final = "SourceGraphic"
 SOURCE_ALPHA: Final = "SourceAlpha"
 BACKGROUND_IMAGE: Final = "BackgroundImage"
 BACKGROUND_ALPHA: Final = "BackgroundAlpha"
@@ -100,7 +96,7 @@ ENABLE_BACKGROUND: Final = "enable-background"
 NEW_BACKGROUND: Final = "new"
 ALPHA_ONLY: Final = [0.0] * 15 + [0.0, 0.0, 0.0, 1.0, 0.0]
 COVERAGE_WHITE: Final = [0.0, 0.0, 0.0, 0.0, 1.0] * 3 + [0.0, 0.0, 0.0, 1.0, 0.0]
-LUMA: Final = (0.2125, 0.7154, 0.0721)
+LUMINANCE_TO_ALPHA: Final = (0.2125, 0.7154, 0.0721)
 BLEND: Final = {"normal": skia.BlendMode.kSrcOver, "multiply": skia.BlendMode.kMultiply,
                 "screen": skia.BlendMode.kScreen, "darken": skia.BlendMode.kDarken,
                 "lighten": skia.BlendMode.kLighten, "overlay": skia.BlendMode.kOverlay,
@@ -118,7 +114,6 @@ ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": skia.ColorChannel.kR, "G": skia.ColorChannel.kG, "B": skia.ColorChannel.kB,
                    "A": skia.ColorChannel.kA}
-LINEAR_RGB: Final = "linearRGB"
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
 BOX_BLUR_SIGMA: Final = 4.0
@@ -162,7 +157,6 @@ JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0
 
-DEFAULT_QUALITY: Final = 90
 DISPLAY: Final = "display"
 OPACITY: Final = "opacity"
 TRANSFER_CHANNELS: Final = (("feFuncR", "r"), ("feFuncG", "g"), ("feFuncB", "b"), ("feFuncA", "a"))

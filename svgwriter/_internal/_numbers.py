@@ -7,9 +7,9 @@ from __future__ import annotations
 import math
 from numbers import Real
 
-from ._constants import DEFAULT_PRECISION, INDEFINITE
+from ._constants import DEFAULT_PRECISION, INDEFINITE, PERCENT
 
-__all__ = ["format_number", "is_real", "number_values", "user_units"]
+__all__ = ["clamp01", "format_number", "is_real", "number_values", "unit_fraction", "user_units"]
 
 
 def format_number(value: float, precision: int = DEFAULT_PRECISION) -> str:
@@ -24,6 +24,31 @@ def format_number(value: float, precision: int = DEFAULT_PRECISION) -> str:
         return str(int(value))
     text = f"{value:.{precision}f}".rstrip("0").rstrip(".")
     return "0" if text in ("-0", "") else text
+
+
+def clamp01(value: float) -> float:
+    """*value* kept within 0 and 1.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._numbers import clamp01
+    >>> clamp01(-0.5), clamp01(0.25), clamp01(3)
+    (0.0, 0.25, 1.0)
+    """
+    return min(max(value, 0.0), 1.0)
+
+
+def unit_fraction(text: object) -> float:
+    """A number or percentage (``"0.5"``, ``"50%"``) as a fraction clamped to 0..1; ValueError when it is neither.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._numbers import unit_fraction
+    >>> unit_fraction("50%"), unit_fraction(" 0.25 "), unit_fraction(7)
+    (0.5, 0.25, 1.0)
+    """
+    token = str(text).strip()
+    return clamp01(float(token[:-1]) / PERCENT if token.endswith("%") else float(token))
 
 
 def number_values(value: object) -> list[float]:

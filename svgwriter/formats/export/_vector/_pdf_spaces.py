@@ -8,6 +8,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._numbers import clamp01
 from ._constants import DEVICE_SPACES, PDF_MAX_DEPTH
 from ._pdf_functions import pdf_function
 from ._pdf_objects import Name, Stream, _decode, _resolve
@@ -135,7 +136,7 @@ def _spot(objects: dict[int, Any], resources: dict[str, Any], value: list[Any], 
     size = len(inks)
     profile = _ink_profile(objects, value[2], inks)
     if profile is not None:
-        return Space(size, lambda values: Color([min(max(v, 0.0), 1.0) for v in values[:size]], profile=profile),
+        return Space(size, lambda values: Color([clamp01(v) for v in values[:size]], profile=profile),
                      (1.0,) * size)
     alternate = color_space(objects, resources, value[2], depth + 1)
     tint = pdf_function(objects, value[3])

@@ -10,8 +10,8 @@ import warnings
 from dataclasses import replace
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
-from xml.sax.saxutils import escape
 
+from ...._internal._escape import escape_quoted, escape_text
 from ._constants import (
     A14_NS,
     A_NS,
@@ -31,7 +31,7 @@ from ._constants import (
     UNDERLINE_SINGLE,
     WIN_METRICS,
 )
-from ._drawingml import _a
+from ._drawingml import _a, srgb_hex
 
 if TYPE_CHECKING:
     from ...._internal._flat._text_runs import TextRun as PlacedRun
@@ -115,8 +115,7 @@ def _outline(properties: Any, run: Any, scale: float) -> None:
     """Give the run properties *properties* an ``<a:ln>`` in the stroke of *run*, before any fill as the schema orders."""
     line = properties.makeelement(_a("ln"), {"w": str(round(run.stroke_width * scale))})
     fill = line.makeelement(_a("solidFill"), {})
-    red, green, blue = run.stroke.uint8[:3]
-    color = fill.makeelement(_a("srgbClr"), {"val": f"{red:02X}{green:02X}{blue:02X}"})
+    color = fill.makeelement(_a("srgbClr"), {"val": srgb_hex(run.stroke)})
     if run.stroke_opacity < 1:
         color.append(color.makeelement(_a("alpha"), {"val": str(round(run.stroke_opacity * ALPHA_SCALE))}))
     fill.append(color)
@@ -196,7 +195,7 @@ def _paragraph_xml(paragraph: TextParagraph, scale: float) -> str:
     if paragraph.space_after:
         inner += f'<a:spcAft><a:spcPts val="{points(paragraph.space_after)}"/></a:spcAft>'
     if paragraph.bullet is not None:
-        inner += f'<a:buChar char="{escape(paragraph.bullet, {chr(34): "&quot;"})}"/>'
+        inner += f'<a:buChar char="{escape_quoted(paragraph.bullet)}"/>'
     elif paragraph.numbering is not None:
         start = f' startAt="{paragraph.start_at}"' if paragraph.start_at != 1 else ""
         inner += f'<a:buAutoNum type="{paragraph.numbering}"{start}/>'
@@ -204,7 +203,7 @@ def _paragraph_xml(paragraph: TextParagraph, scale: float) -> str:
         inner += "<a:buNone/>"
     runs = "".join(_run_xml(run, points) for run in paragraph.runs)
     last = next((run.family for run in reversed(paragraph.runs) if run.family), None)
-    typeface = f'<a:latin typeface="{escape(office_family(last), {chr(34): "&quot;"})}"/>' if last else ""
+    typeface = f'<a:latin typeface="{escape_quoted(office_family(last))}"/>' if last else ""
     end = f'<a:endParaRPr lang="en-US" sz="{points(paragraph.size)}" dirty="0">{typeface}</a:endParaRPr>'
     return f'<a:p xmlns:a="{A_NS}"><a:pPr{attributes}>{inner}</a:pPr>{runs}{end}</a:p>'
 
@@ -217,15 +216,14 @@ def _run_xml(run: TextRun, points: Any) -> str:
         f' strike="{STRIKE_SINGLE}"' if "line-through" in run.decorations else "")
     inner = ""
     if run.fill is not None:
-        red, green, blue, _ = run.fill.uint8
         alpha = f'<a:alpha val="{round(run.fill.a * ALPHA_SCALE)}"/>' if run.fill.a < 1 else ""
-        inner += f'<a:solidFill><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}</a:srgbClr></a:solidFill>'
+        inner += f'<a:solidFill><a:srgbClr val="{srgb_hex(run.fill)}">{alpha}</a:srgbClr></a:solidFill>'
     if run.family:
-        inner += f'<a:latin typeface="{escape(office_family(run.family), {chr(34): "&quot;"})}"/>'
+        inner += f'<a:latin typeface="{escape_quoted(office_family(run.family))}"/>'
     properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} kern="{KERN_ALL if run.kerning else KERN_NONE}" dirty="0">{inner}</a:rPr>'
     if tag == "br":
         return f"<a:br>{properties}</a:br>"
-    return f"<a:r>{properties}<a:t>{escape(run.text)}</a:t></a:r>"
+    return f"<a:r>{properties}<a:t>{escape_text(run.text)}</a:t></a:r>"
 
 
 def text_box(run: Any, share: float | None = None) -> tuple[float, float, float, float, float, float]:
@@ -288,7 +286,7 @@ def equation_box(slide: Any, equation: Equation, place: Place) -> None:
     paragraph._p.append(parse_xml(
         f'<mc:AlternateContent xmlns:mc="{MC_NS}" xmlns:a14="{A14_NS}"><mc:Choice Requires="a14"><a14:m>{math}'
         f'</a14:m></mc:Choice><mc:Fallback><a:r xmlns:a="{A_NS}"><a:rPr lang="en-US" sz="{size}"/>'
-        f"<a:t>{escape(equation.alt_text)}</a:t></a:r></mc:Fallback></mc:AlternateContent>"))
+        f"<a:t>{escape_text(equation.alt_text)}</a:t></a:r></mc:Fallback></mc:AlternateContent>"))
 
 
 @lru_cache(maxsize=SHARE_CACHE)

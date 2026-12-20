@@ -8,9 +8,7 @@ from typing import Final
 
 __all__ = [
     "DISCRETE_SWITCH",
-    "FULL_TURN",
     "GEOMETRY_SKIP",
-    "HALF_TURN",
     "MORPH_CORNER",
     "MORPH_FLATNESS",
     "MORPH_MAX_POINTS",
@@ -18,8 +16,6 @@ __all__ = [
     "MORPH_SPACING",
 ]
 
-HALF_TURN: Final = 180.0
-FULL_TURN: Final = 360.0
 DISCRETE_SWITCH: Final = 0.5
 GEOMETRY_SKIP: Final = frozenset({"id", "transform", "d", "points"})
 MORPH_SPACING: Final = 0.012

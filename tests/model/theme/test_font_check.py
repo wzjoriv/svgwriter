@@ -7,7 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._presets import FONTS
 from svgwriter.model.theme import _font_check
-from tests.ops.test_fonts import _box_font
+from tests.conftest import box_font
 
 
 @pytest.fixture(autouse=True)
@@ -26,7 +26,7 @@ def _document(family: str) -> svg.Document:
 
 
 def test_unknown_family_warns_once_with_a_suggestion() -> None:
-    svg.registry.font(_box_font("SvgwThemeBox"))
+    svg.registry.font(box_font("SvgwThemeBox"))
     doc = _document("SvgwThemeBx, sans-serif")
     with pytest.warns(UserWarning, match=r"role 'text': font family 'SvgwThemeBx' .* did you mean 'SvgwThemeBox'"):
         doc.to_string()
@@ -41,7 +41,7 @@ def test_nothing_available_warns() -> None:
 
 
 def test_available_or_generic_families_are_quiet() -> None:
-    svg.registry.font(_box_font("SvgwQuietBox"))
+    svg.registry.font(box_font("SvgwQuietBox"))
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         _document("SvgwQuietBox").to_string()
@@ -52,6 +52,6 @@ def test_available_or_generic_families_are_quiet() -> None:
 def test_registered_theme_font_is_used_in_pdf(tmp_path) -> None:
     before, after = tmp_path / "before.pdf", tmp_path / "after.pdf"
     _document("SvgwPdfBox").save(before)
-    svg.registry.font(_box_font("SvgwPdfBox"))
+    svg.registry.font(box_font("SvgwPdfBox"))
     _document("SvgwPdfBox").save(after)
     assert after.read_bytes() != before.read_bytes()   # skia on macOS draws the box glyphs without naming the font

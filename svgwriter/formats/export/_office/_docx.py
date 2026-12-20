@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import io
 from typing import TYPE_CHECKING, Any
-from xml.sax.saxutils import escape, quoteattr
 
+from ...._internal._escape import escape_quoted, escape_text, quote_attribute
 from . import require
 from ._constants import (
     A_NS,
@@ -32,7 +32,7 @@ from ._constants import (
     WPS,
     Z_ORDER_BASE,
 )
-from ._drawingml import gradient_xml, line_style
+from ._drawingml import gradient_xml, line_style, srgb_hex
 from ._pptx_shapes import geometry_xml
 from ._pptx_textbox import kerns, office_family, text_box
 from ._stable import stable_zip, stamp_properties
@@ -98,7 +98,7 @@ def _anchor(number: int, name: str, x: float, y: float, width: float, height: fl
     rotation = f' rot="{round(angle * ANGLE_UNIT)}"' if angle else ""
     graphic = shape.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
     uri = PIC if graphic.startswith("<pic:") else WPS
-    description = f" descr={quoteattr(alt_text)}" if alt_text else ""
+    description = f" descr={quote_attribute(alt_text)}" if alt_text else ""
     drawing = (
         f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
         f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
@@ -153,23 +153,21 @@ def _solid_xml(color: Color | None, opacity: float) -> str:
     """``<a:solidFill>`` with alpha, or ``<a:noFill/>``."""
     if color is None or opacity <= 0:
         return f'<a:noFill xmlns:a="{A_NS}"/>'
-    red, green, blue, _ = color.uint8
     alpha = f'<a:alpha val="{round(opacity * ALPHA_SCALE)}"/>' if opacity < 1 else ""
-    return (f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}'
+    return (f'<a:solidFill xmlns:a="{A_NS}"><a:srgbClr val="{srgb_hex(color)}">{alpha}'
             f"</a:srgbClr></a:solidFill>")
 
 
 def _text_run(number: int, run: Any) -> str:
     """One text run as an unwrapped, borderless text box whose first baseline sits on the run's baseline."""
     left, top, width, height, angle, size = text_box(run, ASCENT / LINE_HEIGHT)
-    family = escape(office_family(run.family), {'"': "&quot;"})
+    family = escape_quoted(office_family(run.family))
     properties = (f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}"/>'
                   f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}'
                   f'{"<w:strike/>" if "line-through" in run.decorations else ""}'
                   f"{WORD_UNDERLINE if 'underline' in run.decorations else ''}")
     if run.fill is not None:
-        red, green, blue, _ = run.fill.uint8
-        properties += f'<w:color w:val="{red:02X}{green:02X}{blue:02X}"/>'
+        properties += f'<w:color w:val="{srgb_hex(run.fill)}"/>'
     if run.source is None or kerns(run.source):
         properties += f'<w:kern w:val="{WORD_KERN_ALL}"/>'
     properties += f'<w:sz w:val="{max(round(size * HALF_POINTS_PER_UNIT), 1)}"/>'
@@ -178,7 +176,7 @@ def _text_run(number: int, run: Any) -> str:
         properties += f'<w14:ligatures xmlns:w14="{W14_NS}" w14:val="{ligatures}"/>'
     content = (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="{round(height * TWIPS_PER_UNIT)}" '
                f'w:lineRule="exact"/></w:pPr><w:r><w:rPr>{properties}</w:rPr>'
-               f'<w:t xml:space="preserve">{escape(run.text)}</w:t></w:r></w:p>')
+               f'<w:t xml:space="preserve">{escape_text(run.text)}</w:t></w:r></w:p>')
     return _anchor(number, "Text", left, top, width, height, angle, _text_shape(content, "t"))
 
 

@@ -7,8 +7,8 @@ from __future__ import annotations
 import warnings
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._constants import XLINK_HREF
 from ...model.elements.structure import Image
-from ._constants import IMAGE_HREF
 from ._footage import Footage
 from ._media import address, footage_at, stand_in
 
@@ -350,7 +350,7 @@ class Video(Image):
 
     @time.setter
     def time(self, value: float) -> None:
-        self.attributes[IMAGE_HREF] = Image(self.footage._array_at(value)).pixels
+        self.attributes[XLINK_HREF] = Image(self.footage._array_at(value)).pixels
         self.__dict__["_time"] = float(value)
 
     def _play_at(self, seconds: float) -> None:

@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
+from .._numbers import clamp01
 from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE
 from ._transforms import apply, srgb_profile
 
@@ -106,7 +107,7 @@ def color_to_srgb(profile: Any, components: list[float], intent: str | None = No
         out = apply(profile, _srgb(), values, intent=_intent(intent))
     except Exception:
         return None
-    r, g, b = (min(max(float(c), 0.0), 1.0) for c in np.ravel(out)[:3])
+    r, g, b = (clamp01(float(c)) for c in np.ravel(out)[:3])
     return r, g, b
 
 

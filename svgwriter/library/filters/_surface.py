@@ -28,7 +28,7 @@ from ._constants import (
     GRAIN_FREQUENCY,
     LIGHT_AZIMUTH,
     LIGHT_ELEVATION,
-    LUMA,
+    REC709_LUMA,
     SPECULAR_CONSTANT,
     SPECULAR_EXPONENT,
     SURFACE_SCALE,
@@ -116,7 +116,7 @@ def duotone(dark: ColorLike | None = None, light: ColorLike | None = None, **kwa
     high = as_color(light if light is not None else palette.accent)
     rows: list[float] = []
     for start, stop in zip((low.r, low.g, low.b), (high.r, high.g, high.b), strict=True):
-        rows += [(stop - start) * weight for weight in LUMA] + [0.0, start]
+        rows += [(stop - start) * weight for weight in REC709_LUMA] + [0.0, start]
     return region(FeColorMatrix(ColorMatrixType.MATRIX, rows + list(ALPHA_ROW)), **kwargs)
 
 

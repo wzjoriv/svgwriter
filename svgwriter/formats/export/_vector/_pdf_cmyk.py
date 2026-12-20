@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ...._internal._numbers import format_number
+from ...._internal._numbers import clamp01
 from ._constants import (
     ADOBE_INVERTED_DECODE,
     CMYK_PRECISION,
@@ -22,7 +22,7 @@ from ._constants import (
     STITCHING,
 )
 from ._pdf_masks import gray_masks
-from ._pdf_objects import Name, Ref, Stream, _decode
+from ._pdf_objects import Name, Ref, Stream, _decode, number_operands
 from ._pdf_rewrite import (
     Edit,
     color_edits,
@@ -227,15 +227,11 @@ def _apply(content: bytes, edits: list[Edit], separation: _Separation) -> bytes:
         if edit.rgb is None:
             replacement = b"/DeviceCMYK " + edit.suffix
         else:
-            replacement = _numbers(separation.numbers(edit.rgb)) + b" " + edit.suffix
+            replacement = number_operands(separation.numbers(edit.rgb)) + b" " + edit.suffix
         parts += [content[last:edit.start], replacement]
         last = edit.end
     parts.append(content[last:])
     return b"".join(parts)
-
-
-def _numbers(values: Iterable[float]) -> bytes:
-    return " ".join(format_number(v, CMYK_PRECISION) for v in values).encode("ascii")
 
 
 def _cmyk_group(group: Any) -> Any:
@@ -264,7 +260,7 @@ def _cmyk_shading(objects: dict[int, Any], value: dict[str, Any], separation: _S
     converted = {**shading, "ColorSpace": _CMYK, "Function": function}
     background = shading.get("Background")
     if isinstance(background, list) and len(background) == 3:
-        red, green, blue = (min(max(float(v), 0.0), 1.0) for v in background)
+        red, green, blue = (clamp01(float(v)) for v in background)
         converted["Background"] = separation.numbers((red, green, blue))
     return {**value, "Shading": converted} if "Shading" in value else converted
 

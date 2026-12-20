@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._constants import ELEVATION_ROLES
+from ..._internal._constants import ELEVATION_ROLES, ROLE_CLASS_PREFIX
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -264,8 +264,6 @@ class LayoutBox(LayoutSizing):
 BOX_MAKERS = ("fill", "stroke", "shadow")
 BOX_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d"})
 """The attributes arranging sets on the box, dropped when it turns from a rect into a path or back."""
-ROLE_PREFIX = "role-"
-"""The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""
 """The box parameters that make a :attr:`Layout.box` (`stroke_width` and `corner_radius` only style one)."""
 
 
@@ -330,7 +328,7 @@ def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
     """Give *rect* the roles, paints and corner radius of the box *options*, leaving its other attributes alone."""
     fill, shadow = options.get("fill"), options.get("shadow")
     role = fill if isinstance(fill, str) and not _is_color(fill) else None
-    kept = [name for name in rect.classes if not name.startswith(ROLE_PREFIX)]
+    kept = [name for name in rect.classes if not name.startswith(ROLE_CLASS_PREFIX)]
     if kept:
         rect.attributes["class"] = " ".join(kept)
     else:

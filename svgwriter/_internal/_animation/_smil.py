@@ -8,7 +8,9 @@ import math
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
-from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, NUMBER_RE, PLAY_HOOK
+from ..._internal._constants import NUMBER_RE
+from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, PLAY_HOOK
+from .._numbers import clamp01
 from ._easing import spline_progress
 from ._pointer import hit
 from ._timing import Fired, bubbling, expand, iteration, timing
@@ -116,7 +118,7 @@ def blend(a: str, b: str, fraction: float) -> str:
     if fraction == 0:
         return a
     try:
-        return interpolate(as_color(a), as_color(b), min(max(fraction, 0.0), 1.0)).hex  # type: ignore[no-any-return]
+        return interpolate(as_color(a), as_color(b), clamp01(fraction)).hex  # type: ignore[no-any-return]
     except ValueError:
         pass
     left, right = _numbers(a), _numbers(b)

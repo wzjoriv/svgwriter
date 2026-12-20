@@ -8,6 +8,7 @@ import colorsys
 import warnings
 from typing import Any
 
+from ...._internal._numbers import clamp01
 from ._constants import ALPHA_SCALE, EMU_PER_UNIT, ROUND_RECT_ADJUST, SCHEME_ALIASES, STYLE_LINE_WIDTH
 from ._drawingml import _a, read_gradient, read_line_style
 from ._pptx_curved import preset_data
@@ -124,7 +125,7 @@ def _modified(value: Any, source: Any) -> Any:
         name, amount = local_name(change), int(change.get("val", ALPHA_SCALE)) / ALPHA_SCALE
         if name in ("lumMod", "lumOff"):
             hue, lightness, saturation = colorsys.rgb_to_hls(red, green, blue)
-            lightness = min(max(lightness * amount if name == "lumMod" else lightness + amount, 0.0), 1.0)
+            lightness = clamp01(lightness * amount if name == "lumMod" else lightness + amount)
             red, green, blue = colorsys.hls_to_rgb(hue, lightness, saturation)
         elif name == "tint":
             red, green, blue = (channel + (1 - channel) * (1 - amount) for channel in (red, green, blue))
