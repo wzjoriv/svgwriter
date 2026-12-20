@@ -44,6 +44,20 @@ def _batched(count: int) -> svg.Document:
     return doc
 
 
+def _cards(t: float = 0.0) -> svg.Document:
+    """A table of text cards turned by *t*: the frame an animated sweep draws, with layouts, clips and text."""
+    doc = svg.Document(800, 400)
+    for index in range(12):
+        card = svg.VStack(svg.text(f"Card {index}", font_size=18, font_weight=700),
+                          svg.text("Text on every card, laid out each frame.", font_size=9),
+                          svg.text(f"{index:02d}/12", font_size=8), padding=8, gap=4, width=180, fill="#ffffff",
+                          stroke="#334155", corner_radius=8)
+        band = svg.rect(0, 0, 60, 300, fill="#ffffff", opacity=0.4).translate(-80 + 300 * t, 0)
+        doc.add(svg.group(card, band).clip(svg.rect(0, 0, 180, 120, rx=8))
+                .translate(index % 4 * 200, index // 4 * 130).rotate(10 * t))
+    return doc
+
+
 def run(count: int = 100_000, figures: int = 100) -> list[Timing]:
     """Time each scenario; *count* elements for the tree benchmarks, *figures* small documents for batches."""
     timings: list[Timing] = []
@@ -77,4 +91,7 @@ def run(count: int = 100_000, figures: int = 100) -> list[Timing]:
     docs = [_scene(50) for _ in range(figures)]
     record(f"rasterize {figures} figures", lambda: [d.rasterize() for d in docs], figures)
     record(f"PNG export {figures} figures", lambda: [d.export("png") for d in docs], figures)
+    frames = 10
+    record(f"animated frames: {frames} frames of 12 text cards",
+           lambda: [_cards(step / frames).snapshot(0.0).rasterize() for step in range(frames)], frames)
     return timings

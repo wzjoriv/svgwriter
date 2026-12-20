@@ -260,3 +260,20 @@ def test_color_strings_are_checked_on_assignment():
     rect = svg.rect(0, 0, 1, 1, fill="url(#g) red", stroke="currentColor")
     assert rect.get("fill") == "url(#g) red"
     assert svg.Animate(attribute_name="x", fill="freeze").get("fill") == "freeze"
+
+
+def test_only_a_rotation_measures_the_element_for_its_transform(monkeypatch: pytest.MonkeyPatch) -> None:
+    measured: list[str] = []
+    real = svg.Group._local_bbox
+
+    def counting(self: svg.Group) -> svg.BBox | None:
+        measured.append(self.id or "")
+        return real(self)
+
+    moved = svg.Group(svg.Rect(0, 0, 10, 10), id="moved").translate(5, 5).scale(2, about=(0, 0))
+    turned = svg.Group(svg.Rect(0, 0, 10, 10), id="turned").rotate(30, about=(100, 100))
+    monkeypatch.setattr(svg.Group, "_local_bbox", counting)
+    text = svg.Svg(moved, turned, width=10).to_string()
+    assert "rotate(30 5 5)" in text
+    assert "moved" not in measured
+    assert "turned" in measured

@@ -48,8 +48,8 @@ RADIUS = 16
 # drawings (one module per animal), the habitat icons, the stat bars, the foil and the face come from
 # `components/card/`. The face is one `VStack`, so nothing is placed by hand. A rare card has a silver foil
 # border and a legendary one a gold border; both get a holographic art panel and a glint of light that
-# sweeps across the card every few seconds in the SVG. The glint joins after the page is fitted to the card,
-# so the band waiting off the card's edge does not widen the page.
+# sweeps across the card every few seconds in the SVG. The glint is clipped to the card, so the band waiting
+# off the card's edge does not widen the page.
 
 # %%
 @svg.widgets.controls(
@@ -65,10 +65,9 @@ def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", rad
     face = doc.add(svg.Group(card_face(animal, ANIMALS[animal], svg.Color.from_string(accent), width=WIDTH,
                                        height=HEIGHT, radius=radius, rarity=printed)))
     face.animate.pipe(deal)
-    doc.fit_to_content(padding=MARGIN)
     if is_foil(printed):
         face.add(glint(WIDTH, HEIGHT, radius))
-    return doc
+    return doc.fit_to_content(padding=MARGIN)
 
 
 # %% [markdown]
@@ -87,9 +86,8 @@ def flat_card(animal: str) -> Callable[[svg.Document], svg.Document]:
 
 def back(doc: svg.Document) -> svg.Document:
     """The card back, on a page sized to the card: its pattern runs past the edge, cut off by a clip."""
-    doc.add(card_back(width=WIDTH, height=HEIGHT, radius=RADIUS).translate(MARGIN, MARGIN))
-    doc.width, doc.height = WIDTH + 2 * MARGIN, HEIGHT + 2 * MARGIN
-    return doc
+    doc.add(card_back(width=WIDTH, height=HEIGHT, radius=RADIUS))
+    return doc.fit_to_content(padding=MARGIN)
 
 
 def accent_of(animal: str) -> svg.Color:

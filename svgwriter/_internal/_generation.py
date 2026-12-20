@@ -9,12 +9,13 @@ the cascade and layouts read (class rules, document themes, layout options, regi
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Generator, Iterable
+from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["LAYOUT_PASS", "Attributes", "Children", "attributes_stamp", "bump", "generation", "id_epoch", "set_generation",
-           "tracked_attributes", "tracked_children"]
+__all__ = ["FROZEN_RULES", "LAYOUT_PASS", "Attributes", "Children", "attributes_stamp", "bump", "frozen_rules",
+           "generation", "id_epoch", "set_generation", "tracked_attributes", "tracked_children"]
 
 T = TypeVar("T")
 
@@ -32,6 +33,10 @@ Attribute writes other than ``id`` leave it alone, so a document's id index surv
 
 LAYOUT_PASS: ContextVar[Any] = ContextVar("svgwriter_layout_pass", default=None)
 """The open layout pass (set by the layout package), during which arranging changes the tree as it measures."""
+
+FROZEN_RULES: ContextVar[dict[int, Any] | None] = ContextVar("svgwriter_frozen_rules", default=None)
+"""Each tree's style rules while a :func:`frozen_rules` block is open, by root id; the root is kept so a reused id
+never matches."""
 
 
 def bump() -> None:
@@ -138,6 +143,36 @@ def set_generation(marker: object) -> None:
     True
     """
     _CURRENT[0] = marker
+
+
+
+@contextmanager
+def frozen_rules() -> Generator[None, None, None]:
+    """Collect each tree's style rules once for the block, for many lookups while no ``<style>`` changes.
+
+    Joins an enclosing block, so nesting is free.
+
+    Yields
+    ------
+    None
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.attributes.rules import frozen_rules, rules_of
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
+    >>> with frozen_rules():
+    ...     rules_of(doc) is rules_of(doc)
+    True
+    """
+    if FROZEN_RULES.get() is not None:
+        yield
+        return
+    token = FROZEN_RULES.set({})
+    try:
+        yield
+    finally:
+        FROZEN_RULES.reset(token)
 
 
 class Attributes(dict[str, Any]):
