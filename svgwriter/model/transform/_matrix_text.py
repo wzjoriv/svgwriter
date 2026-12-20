@@ -9,43 +9,12 @@ from typing import Any, cast
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 
-__all__ = ["MatrixText", "is_rotation"]
+__all__ = ["MatrixText"]
 
 
 def _inside(box: Any, x: float, y: float) -> bool:
     """Whether ``(x, y)`` lies within the box (edges included)."""
     return box.x <= x <= box.x + box.width and box.y <= y <= box.y + box.height
-
-
-def _zero(value: float, precision: int) -> bool:
-    return format_number(value, precision) in ("0", "-0")
-
-
-def is_rotation(matrix: Any, precision: int = DEFAULT_PRECISION) -> bool:
-    """Whether *matrix* writes as a rotation, the only form an element's anchor and box can change.
-
-    Parameters
-    ----------
-    matrix : Matrix
-        The transform.
-    precision : int, optional
-        Decimal places it is written with. Defaults to the library default precision.
-
-    Returns
-    -------
-    bool
-        True when it turns without scaling or skewing, as written at *precision*.
-
-    Examples
-    --------
-    >>> from svgwriter.model.transform import Matrix
-    >>> from svgwriter.model.transform._matrix_text import is_rotation
-    >>> is_rotation(Matrix.rotate(30, about=(5, 5))), is_rotation(Matrix.translate(3, 4))
-    (True, False)
-    """
-    _, _, angle, skew, sx, sy = matrix.decompose()
-    return (_zero(sx - 1, precision) and _zero(sy - 1, precision) and _zero(skew, precision)
-            and not _zero(angle, precision))
 
 
 class MatrixText:
@@ -94,11 +63,11 @@ class MatrixText:
             return format_number(value, precision)
 
         def zero(value: float) -> bool:
-            return _zero(value, precision)
+            return num(value) in ("0", "-0")
 
         matrix = cast("Matrix", self)
         tx, ty, angle, skew, sx, sy = matrix.decompose()
-        if is_rotation(matrix, precision):
+        if zero(sx - 1) and zero(sy - 1) and zero(skew) and not zero(angle):
             rotation = Matrix.rotate(angle)
             denominator = (1 - rotation.a) ** 2 + rotation.b ** 2
             cx = ((1 - rotation.a) * tx - rotation.b * ty) / denominator
