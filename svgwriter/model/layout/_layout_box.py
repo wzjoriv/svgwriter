@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_CLASS_PREFIX
+from ..._internal._constants import ANIMATION_TAGS, ELEVATION_ROLES, ROLE_CLASS_PREFIX
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -56,8 +56,9 @@ class LayoutBox(LayoutSizing):
         return child if child is not None and child.parent is self else None
 
     def _is_frame(self, child: object) -> bool:
-        """Whether *child* is the layout's own box or border rather than content."""
-        return child is not None and (child is self._box_child or child is self._border_child)
+        """Whether *child* is the layout's own box or border, or an animation of the layout, rather than content."""
+        return child is not None and (child is self._box_child or child is self._border_child
+                                      or getattr(child, "tag", None) in ANIMATION_TAGS)
 
     def _build_box(self) -> None:
         """Make, restyle or remove the :attr:`box` for the box parameters; a kept box keeps its other attributes."""

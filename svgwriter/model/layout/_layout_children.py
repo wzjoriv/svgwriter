@@ -129,7 +129,7 @@ class LayoutChildren(LayoutBox):
         return (child for child in self.children if isinstance(child, Element) and not self._is_frame(child))
 
     def __len__(self) -> int:
-        return len(self.children) - (self.box is not None) - (self._border is not None)
+        return sum(1 for _ in self)
 
     def _slot_list(self) -> SlotList:
         slots: SlotList = vars(self).setdefault("_slots", SlotList())

@@ -339,3 +339,12 @@ def test_grid_placement_errors():
         _ = grid.bbox
         assert _ is not None
     assert auto_place([(1, 1), (1, 1)], 2, [(None, 0), (None, 0)]) == [(0, 0), (1, 0)]
+
+
+def test_animations_of_a_layout_take_no_slot():
+    grid = svg.Grid(*boxes((10, 10), (10, 10)), columns=2, gap=2)
+    grid.animate.spin(1)
+    grid.insert(0, svg.Animate(attribute_name="opacity", values="0;1", dur=1))
+    late = grid.add(svg.rect(0, 0, 10, 10))
+    assert len(grid) == 3 and all(child.tag == "rect" for child in grid.slots)
+    assert corner(late) == (0, 12)
