@@ -29,6 +29,7 @@ from ...model.attributes.values import format_value
 from ...model.color import Color
 from ...model.elements.core import Element
 from ...model.pathdata.data import PathData
+from ...model.transform._matrix_text import is_rotation
 from ...model.transform.matrix import Matrix
 from ._color_profiles import paint_fallback, paint_ink, profile_plan, uses_ink
 from ._constants import INK_SUFFIX
@@ -86,7 +87,8 @@ class Writer:
 
     def _transform(self, element: Element, value: Any) -> str:
         """A matrix written relative to the element's own anchor when that reads better."""
-        if not isinstance(value, Matrix) or not hasattr(element, "anchor"):
+        rotates = isinstance(value, Matrix) and is_rotation(value, self.options.precision)
+        if not rotates or not hasattr(element, "anchor"):
             return self._value("transform", value)
         return value.svg_value(self.options.precision, anchor=element.anchor,
                                box=element.local_bbox)  # type: ignore[attr-defined]
