@@ -97,6 +97,14 @@ def test_colormaps():
         svg.batch.colormap("rainbow", [1])
 
 
+def test_a_colormap_of_your_own_colors_spaces_them_evenly():
+    ramp = svg.batch.colormap(["black", "#ff0000", "white"], [0, 5, 10, 20], vmax=10)
+    assert ramp.tolist() == [[0, 0, 0], [1, 0, 0], [1, 1, 1], [1, 1, 1]]
+    assert svg.batch.colormap((svg.colors.navy, "navy"), [3]).tolist() == [list(svg.colors.navy.rgb)]
+    with pytest.raises(ValueError, match="at least two"):
+        svg.batch.colormap(["red"], [1])
+
+
 def test_unknown_keywords_are_rejected():
     with pytest.raises(TypeError, match="fil"):
         svg.batch.circles(0, 0, 1, fil="red")

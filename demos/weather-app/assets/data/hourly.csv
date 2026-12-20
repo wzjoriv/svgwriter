@@ -1,0 +1,25 @@
+hour,condition,temperature,rain
+Now,rain,61,0.06
+1 PM,rain,62,0.09
+2 PM,storm,63,0.14
+3 PM,rain,62,0.11
+4 PM,rain,61,0.07
+5 PM,cloudy,60,0.03
+6 PM,cloudy,58,0.01
+7 PM,partly,56,0
+8 PM,partly,54,0
+9 PM,clear-night,52,0
+10 PM,clear-night,51,0
+11 PM,cloudy,50,0.01
+12 AM,cloudy,50,0.02
+1 AM,rain,49,0.04
+2 AM,rain,49,0.05
+3 AM,cloudy,48,0.02
+4 AM,cloudy,48,0.01
+5 AM,partly,47,0
+6 AM,partly,48,0
+7 AM,sunny,50,0
+8 AM,sunny,53,0
+9 AM,sunny,56,0
+10 AM,partly,59,0
+11 AM,partly,61,0

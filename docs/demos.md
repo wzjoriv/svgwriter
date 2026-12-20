@@ -86,6 +86,19 @@ An A4 print poster in millimeters with gradients, patterns, a marked route, draw
 Outputs: true-size PDF, 300 dpi PNG and SVG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb)
 :::
 
+:::{container} demo-card
+(weather-app)=
+**[Weather app](https://github.com/wzjoriv/svgwriter/tree/main/demos/weather-app)**
+
+```{svg-figure} weather-app
+:alt: A weather app concept: three phone screens with today's weather, the week ahead and a rain radar, above an hourly chart and a 3D map of the region colored by temperature
+```
+
+A weather app concept: phone screens with drawn icons, a week of temperature range bars and a rain radar, an hourly chart with rain on a second axis, and a 3D height-field map colored by temperature with its towns pinned on it. Rain falls and drifts on a seamless loop.
+
+Outputs: animated SVG, GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
+:::
+
 ::::
 
 Each demo's `output/` folder holds its built files, so you can open the results without running anything.

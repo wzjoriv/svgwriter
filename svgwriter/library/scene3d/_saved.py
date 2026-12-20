@@ -219,6 +219,8 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         faces = node.faces  # type: ignore[attr-defined]
         data.update(vertices=_array_data(node.vertices, _FLOAT),  # type: ignore[attr-defined]
                     faces=_array_data(faces, _index_type(faces)), material=index)
+        if node.face_colors is not None:  # type: ignore[attr-defined]
+            data["face_colors"] = _array_data(node.face_colors, _FLOAT)  # type: ignore[attr-defined]
         if node.render_order:  # type: ignore[attr-defined]
             data["render_order"] = node.render_order  # type: ignore[attr-defined]
     if kind in ("perspective", "orthographic"):
@@ -274,7 +276,9 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
     elif cls.__name__ == "Mesh":
         vertices = _read_array(data["vertices"], _FLOAT)
         faces = _read_array(data["faces"], "<i8")
+        tint = data.get("face_colors")
         node = cls(vertices, faces, material=materials[int(data["material"])], name=name, visible=visible,
+                   face_colors=None if tint is None else _read_array(tint, _FLOAT),
                    render_order=int(data.get("render_order", 0)))
     elif "near" in data:
         lens = {"fov": float(data["fov"])} if "fov" in data else {"height": float(data["height"])}

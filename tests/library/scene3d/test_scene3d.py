@@ -214,3 +214,35 @@ def test_previews(item: Any) -> None:
     assert item._repr_svg_().startswith("<svg")
     doc = svg.Document()
     assert doc.add(item).visual_bbox is not None
+
+
+def test_surface_is_a_height_grid_facing_up() -> None:
+    heights = np.array([[0.0, 0.2, 0.0], [0.1, 1.0, 0.3]])
+    mesh = scene3d.surface(heights, 4, 2)
+    assert "surface" in svg.registry.shape3d.list()
+    assert mesh.vertices.shape == (6, 3) and mesh.faces.shape == (4, 3)
+    assert mesh.vertices[:, 1].reshape(2, 3).tolist() == heights.tolist()
+    assert (mesh.face_normals[:, 1] > 0).all() and mesh.material.double_sided
+    with pytest.raises(ValueError, match="2 by 2"):
+        scene3d.surface([[0, 1, 2]])
+    with pytest.raises(ValueError, match="one color per cell"):
+        scene3d.surface(heights, face_colors=["red"])
+
+
+def _fills(view: scene3d.View3D) -> list[str]:
+    return [svg.Color.from_string(str(face.fill)).hex for face in view.faces]
+
+
+def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=0, elevation=60, distance=5)
+    flat = scene3d.View3D(scene3d.surface([[0, 0, 0], [0, 0, 0]], 2, 1, material="flat",
+                                          face_colors=["red", "blue"]), camera)
+    assert set(_fills(flat)) == {"#ff0000", "#0000ff"}
+    lit = scene3d.View3D(scene3d.surface([[0, 0], [0, 0]], face_colors=np.array([[1.0, 1.0, 1.0]])), camera)
+    plain = scene3d.View3D(scene3d.surface([[0, 0], [0, 0]], material=scene3d.Lambert("white")), camera)
+    assert _fills(lit) == _fills(plain)
+    with pytest.raises(ValueError, match="one color per face"):
+        scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], face_colors=["red", "blue"])
+    box = scene3d.box()
+    moved = scene3d.Mesh(box.vertices, box.faces, face_colors=["red"] * 6).transformed(svg.Matrix3D.scale(2, 2, 2))
+    assert moved.face_colors is not None and moved.face_colors.shape == (6, 3)

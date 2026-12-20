@@ -22,7 +22,7 @@ Stack3D, Grid3D, Arc3D, Layout3D
 
 Functions
 ---------
-box, sphere, plane
+box, sphere, plane, surface
     Mesh primitives centered on the origin (also ``svg.registry.shape3d``).
 
 Notes
@@ -53,17 +53,17 @@ if TYPE_CHECKING:
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
     from .mesh import Mesh
-    from .mesh.primitives import box, plane, sphere
+    from .mesh.primitives import box, plane, sphere, surface
     from .view import View3D
     from .world import Group3D, Node, World
 
 __all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Group3D", "Lambert", "Layout3D", "Material", "Mesh", "Node",
-           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "plane", "sphere"]
+           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "plane", "sphere", "surface"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
-    "Mesh": "mesh", "box": "mesh.primitives", "plane": "mesh.primitives", "sphere": "mesh.primitives",
+    "Mesh": "mesh", "box": "mesh.primitives", "plane": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives",
     "Arc3D": "layout", "Grid3D": "layout", "Layout3D": "layout", "Stack3D": "layout",
     "View3D": "view", "Group3D": "world", "Node": "world", "World": "world",
 }

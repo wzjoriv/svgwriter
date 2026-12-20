@@ -4,15 +4,22 @@ Built-in mesh primitives, centered on the origin: ``box``, ``sphere`` and ``plan
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
 from .._constants import SPHERE_RINGS, SPHERE_SEGMENTS
 from .._math import face_normals
 from ..materials import Lambert, Material
-from . import Mesh
+from . import Mesh, as_face_colors
 
-__all__ = ["box", "plane", "sphere"]
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from ....types import ArrayLike, ColorLike
+
+__all__ = ["box", "plane", "sphere", "surface"]
 
 _BOX_FACES = np.array([[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]])
 
@@ -154,6 +161,66 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
     vertices = np.array([[-half_x, 0, half_z], [half_x, 0, half_z], [half_x, 0, -half_z], [-half_x, 0, -half_z]])
     return Mesh(vertices, [[0, 1, 2, 3]], material=Lambert(double_sided=True) if material is None else material,
                 name=name)
+
+
+@SHAPES3D.register
+def surface(heights: ArrayLike, width: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
+            face_colors: Sequence[ColorLike] | ArrayLike | None = None, name: str | None = None) -> Mesh:
+    """A height field: a grid of heights over the ground (the xz plane), facing up; terrain, a sea, a plot.
+
+    Parameters
+    ----------
+    heights : array_like
+        Heights along y, shape ``(rows, columns)``, at least 2 by 2: rows run from back to front along z,
+        columns from left to right along x, spread evenly over *width* by *depth*.
+    width, depth : float, optional
+        Sizes along x and z. Default to 1.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a double-sided
+        :class:`~svgwriter.scene3d.Lambert`, so the surface shows from below too.
+    face_colors : sequence of color or array_like, optional
+        A base color for each cell, row by row: ``(rows - 1) * (columns - 1)`` colors, or an array of that
+        many red, green and blue rows from 0 to 1 (a color ramp by height or by any value). Both triangles
+        of a cell take its color. Defaults to None, the material's color.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        ``rows * columns`` vertices and two triangles per cell, cell ``k`` (row by row) making faces
+        ``2k`` and ``2k + 1``.
+
+    Raises
+    ------
+    ValueError
+        If a size is not positive, the grid is smaller than 2 by 2 or the colors do not match the cells.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> hill = scene3d.surface([[0, 0, 0], [0, 1, 0], [0, 0, 0]], 4, 4)
+    >>> hill.faces.shape, np.ptp(hill.vertices, axis=0).tolist()
+    ((8, 3), [4.0, 1.0, 4.0])
+    >>> scene3d.surface([[0, 1], [1, 2]], face_colors=["teal"]).face_colors.shape
+    (2, 3)
+    """
+    _positive(width, depth)
+    grid = np.array(heights, dtype=float)
+    if grid.ndim != 2 or min(grid.shape) < 2:
+        raise ValueError(f"heights is a grid of at least 2 by 2, got shape {grid.shape}")
+    rows, columns = grid.shape
+    x, z = np.meshgrid(np.linspace(-width / 2, width / 2, columns), np.linspace(-depth / 2, depth / 2, rows))
+    vertices = np.stack([x, grid, z], axis=-1).reshape(-1, 3)
+    row, column = np.meshgrid(np.arange(rows - 1), np.arange(columns - 1), indexing="ij")
+    here = (row * columns + column).ravel()
+    below, right = here + columns, here + 1
+    faces = np.stack([np.stack([here, below, below + 1], axis=-1), np.stack([here, below + 1, right], axis=-1)],
+                     axis=1).reshape(-1, 3)
+    tint = None if face_colors is None else np.repeat(as_face_colors(face_colors, len(here), "cell"), 2, axis=0)
+    return Mesh(vertices, faces, material=Lambert(double_sided=True) if material is None else material,
+                face_colors=tint, name=name)
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402

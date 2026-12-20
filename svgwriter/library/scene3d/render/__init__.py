@@ -116,7 +116,9 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         parts.append(Polygons.from_faces(faces, np.arange(total, total + count)))
         planes.append(here)
         shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
-        colors.append(np.clip(material.shade(normals, light), 0.0, 1.0))
+        tint = mesh.face_colors
+        colors.append(np.clip(material.shade(normals, light) if tint is None else material.shade(normals, light, tint),
+                              0.0, 1.0))
         opacity.append(np.full(count, material.opacity))
         orders.append(np.full(count, mesh.render_order))
         priorities.append(np.full(count, material.render_order))
