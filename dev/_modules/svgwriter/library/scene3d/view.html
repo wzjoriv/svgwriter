@@ -458,7 +458,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform_points</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">HiddenFaces</span><span class="p">,</span> <span class="n">Visibility3D</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">HiddenFaces</span><span class="p">,</span> <span class="n">Point3DLike</span><span class="p">,</span> <span class="n">Visibility3D</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.camera</span><span class="w"> </span><span class="kn">import</span> <span class="n">Camera</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">Material</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.world</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
@@ -663,7 +664,49 @@
 <span class="sd">        &gt;&gt;&gt; len(scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera()).faces) &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Path</span><span class="p">)]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Path</span><span class="p">)]</span>
+
+<div class="viewcode-block" id="View3D.project">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.View3D.project">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">Point3DLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Where a world point shows in the view, in the view's parent coordinates.</span>
+
+<span class="sd">        Use it to put flat elements (labels, callouts, shadows) on things in the world: the result</span>
+<span class="sd">        follows the camera and the view's own transform, as the faces do.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        point : (float, float, float)</span>
+<span class="sd">            A point in world coordinates.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Point</span>
+<span class="sd">            The point on the page; inside the view's box when the camera sees it.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *point* does not have three numbers.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(distance=5)</span>
+<span class="sd">        &gt;&gt;&gt; view = scene3d.View3D(scene3d.box(), camera, width=200, height=100)</span>
+<span class="sd">        &gt;&gt;&gt; view.project((0, 0, 0))</span>
+<span class="sd">        Point(x=100.0, y=50.0)</span>
+<span class="sd">        &gt;&gt;&gt; view.translate(10, 0).project((0, 0, 0))</span>
+<span class="sd">        Point(x=110.0, y=50.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_point_3d</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_viewport</span>
+
+        <span class="n">across</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
+        <span class="n">eye</span> <span class="o">=</span> <span class="n">transform_points</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="o">.</span><span class="n">world_matrix</span><span class="p">)),</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">point</span><span class="p">)[</span><span class="kc">None</span><span class="p">])</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">to_viewport</span><span class="p">(</span><span class="n">eye</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="p">,</span> <span class="n">across</span> <span class="o">/</span> <span class="n">down</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">))</span></div>
+</div>
 
 
 

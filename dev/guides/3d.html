@@ -526,14 +526,25 @@ target: azimuth 0 looks from the front, 90 from the right. <code class="docutils
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.View3D(world,</span> <span class="pre">camera,</span> <span class="pre">width=,</span> <span class="pre">height=)</span></code> renders once, when made. It is a group the size of the
 view, with the background (if any) as its first child and the faces after it; <code class="docutils literal notranslate"><span class="pre">view.faces</span></code> lists the
 face paths.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">view.project(point)</span></code> is where a world point shows, in the view’s parent coordinates: put labels,
+callouts and shadows on things in the world with it.</p></li>
 </ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ball</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">)))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">))</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">project</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">top</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">top</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="mi">6</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-2-0.svg" />
+</figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">iso</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">OrthographicCamera</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">35.264</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">iso</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-3-0.svg" />
 </figure>
 <p>Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (<code class="docutils literal notranslate"><span class="pre">doc.add(scene3d.sphere())</span></code>).</p>
@@ -566,7 +577,7 @@ anti-aliasing leaves between neighbors; <code class="docutils literal notranslat
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-4-0.svg" />
 </figure>
 <p>Faces in the same plane (a label on a wall, two floors) would otherwise fight. Between coplanar faces
 of different meshes, the mesh with the higher <code class="docutils literal notranslate"><span class="pre">render_order</span></code> paints on top, then the material with the
@@ -590,9 +601,9 @@ its options (<code class="docutils literal notranslate"><span class="pre">visibi
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-5-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-5-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-6-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-6-2.svg" />
 </figcaption>
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
