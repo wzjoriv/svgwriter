@@ -1,16 +1,15 @@
-# A website hero banner with goo blobs: a looping scene, written as a GIF and as an animated SVG (the motion baked into SMIL).
+# A product home page with a goo hero: a web page with live links, a looping animated SVG and a GIF.
 [project]
 name = "hero-banner"
-entry = "main:hero_banner"
+entry = "main:home_page"
 theme = "theme.toml"
 
 [outputs]
-formats = ["gif", "svg"]
-gif = { fps = 15, expected_losses = ["hover"] }   # a GIF plays, it cannot react to the pointer
+formats = ["html", "gif", "svg"]
+gif = { fps = 10, scale = 0.4, expected_losses = ["hover", "links"] }
 
-# The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]
 stills = [
     {count = 3, melt = 8},
-    {count = 9, melt = 24, speed = 2.0},
+    {count = 9, melt = 24, speed = 2.0, brand = "Tidepool"},
 ]
