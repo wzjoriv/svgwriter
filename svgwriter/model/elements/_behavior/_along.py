@@ -234,6 +234,42 @@ class AlongPath:
 
         return self._result(round_corners(self, to_page(radius, self), where=where, fillet=fillet))  # type: ignore[arg-type, attr-defined, no-any-return]
 
+    def smooth(self, tension: float = 0.0, *, keep: CornerFilter = None) -> Path:
+        """A ``<path>`` curving smoothly through this outline's vertices: a polyline of samples drawn as a flowing line.
+
+        Parameters
+        ----------
+        tension : float, optional
+            How tight the curve is, 0 to 1: 0 swings widest through the points, 1 draws the straight lines
+            between them. Defaults to 0.
+        keep : callable, int, iterable of int or None, optional
+            Corners kept sharp: None for none, a predicate on `Corner`, or one or more vertex numbers from
+            :meth:`corners`. Defaults to None.
+
+        Returns
+        -------
+        Path
+            The smooth outline, with this element's presentation attributes.
+
+        Raises
+        ------
+        ValueError
+            If *tension* is outside 0 to 1, or a vertex in *keep* is not a corner.
+
+        See Also
+        --------
+        svgwriter.ops.smooth : The same curve as path data.
+        round_corners : Round the corners and keep the straight sides.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> wave = svg.polyline([(0, 10), (10, 0), (20, 10), (30, 0)], fill="none", stroke="black").smooth()
+        >>> wave.tag, len(wave.corners())
+        ('path', 0)
+        """
+        return self.path_effect("smooth", tension, keep=keep)  # type: ignore[no-any-return]
+
     def roughen(self, segment: LengthLike | None = None, deviation: LengthLike | None = None, *,
                 seed: int = 0) -> Path:
         """A hand-drawn version: the outline broken into short pieces whose ends wobble at random.
