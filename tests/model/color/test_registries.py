@@ -133,7 +133,7 @@ def test_profile_name_in_exports(press):
     doc.rect(0, 0, 10, 10, fill="red")
     data = doc.export("pdf", icc="press", standard="pdf/x-4")
     assert b"/GTS_PDFXVersion (PDF/X-4)" in data
-    svg.registry.profile("wide", Profile.builtin("Display P3"))
+    svg.registry.profile("wide", Profile.get("Display P3"))
     try:
         png = doc.export("png", icc="wide")
         stored = svg.Pixels.decode(png, profile="srgb").to_array()
@@ -192,7 +192,7 @@ PROFILE_TOLERANCE = 2e-3
 """How far LittleCMS's profile math may sit from svgwriter's own math for the same space (channel units)."""
 
 
-@pytest.mark.parametrize("profile", ["display-p3", Profile.builtin("Display P3")], ids=["name", "profile"])
+@pytest.mark.parametrize("profile", ["display-p3", Profile.get("Display P3")], ids=["name", "profile"])
 def test_space_from_a_profile_matches_the_built_in(profile):
     svg.registry.color_space("p3-icc", profile=profile)
     try:

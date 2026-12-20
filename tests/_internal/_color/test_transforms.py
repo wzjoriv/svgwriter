@@ -26,7 +26,7 @@ def test_black_preserving_transform_keeps_black_ink_only():
 
 
 def test_space_ends_stay_unbounded():
-    p3_red = apply(Profile.builtin("Display P3"), spaces.srgb, np.array([1.0, 0.0, 0.0]))
+    p3_red = apply(Profile.get("Display P3"), spaces.srgb, np.array([1.0, 0.0, 0.0]))
     assert p3_red[0] > 1
 
 

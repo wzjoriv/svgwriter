@@ -104,7 +104,7 @@ def test_cmyk_profile_goes_through_littlecms(cmyk_profile):
 
 
 def test_rgb_profile_matches_the_css_space_in_gamut():
-    p3 = lcms2.Profile.builtin("Display P3").to_bytes()
+    p3 = lcms2.Profile.get("Display P3").to_bytes()
     values = np.array([[[0.6, 0.4, 0.3]]])
     by_profile = svg.Image(values, profile=p3).to_array()
     assert by_profile == pytest.approx(svg.Image(values, space="display-p3").to_array(), abs=2e-3)
@@ -134,7 +134,7 @@ class TestUnboundedCore:
         from svgwriter._internal._color._icc_embedded import embed_profile
 
         png = svg.Image(np.array([[[1.0, 0.0, 0.0]]])).encode()
-        tagged = embed_profile(png, lcms2.Profile.builtin("Display P3").to_bytes())
+        tagged = embed_profile(png, lcms2.Profile.get("Display P3").to_bytes())
         assert Pixels.decode(tagged).to_array()[0, 0, 0] > 1
 
     def test_raising_chroma_in_oklch_round_trips(self):

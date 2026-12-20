@@ -155,7 +155,7 @@ def test_tiff_takes_a_rendering_intent(cmyk_profile):
 def test_srgb_below_zero_mirrors_like_css():
     from svgwriter._internal._color._icc import pixels_to_srgb
 
-    p3 = lcms2.Profile.builtin("Display P3")
+    p3 = lcms2.Profile.get("Display P3")
     red = pixels_to_srgb(p3, np.array([[[255, 0, 0, 255]]], np.uint8))[0, 0]
     assert red[0] > 1 and -0.3 < red[1] < 0 and -0.3 < red[2] < 0
 

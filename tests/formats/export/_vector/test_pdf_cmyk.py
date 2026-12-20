@@ -222,7 +222,7 @@ def test_edited_jpeg_is_separated_again(tmp_path, cmyk_press):
 
 
 def test_rgb_jpeg_is_separated_from_its_own_profile(tmp_path, cmyk_press):
-    p3 = Profile.builtin("Display P3")
+    p3 = Profile.get("Display P3")
     out = io.BytesIO()
     ImageFile.new("RGB", (8, 8), (0, 200, 0)).save(out, "jpeg", quality=100, icc_profile=p3.to_bytes())
     doc = svg.Document(20, 20)
