@@ -157,3 +157,13 @@ def test_layouts_are_saved_with_their_options() -> None:
         assert isinstance(left, scene3d.Layout3D) and isinstance(right, scene3d.Layout3D)
         assert left.settings() == right.settings()
     assert opened.to_string() == view.to_string()
+
+
+def test_face_colors_are_saved() -> None:
+    world = scene3d.World()
+    world.add(scene3d.surface(np.zeros((3, 3)), 2, 2, face_colors=["red", "lime", "blue", "white"]))
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=20, elevation=50, distance=5)
+    opened, view = _saved(world, camera)
+    mesh = opened.world.children[0]
+    assert mesh.face_colors is not None and mesh.face_colors.shape == (8, 3)
+    assert opened.to_string() == view.to_string()

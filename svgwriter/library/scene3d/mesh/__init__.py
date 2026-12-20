@@ -16,8 +16,10 @@ from ..materials import Material, as_material
 from ..world import Node
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from ....model.transform.matrix3d import Matrix3D
-    from ....types import ArrayLike
+    from ....types import ArrayLike, ColorLike
 
 __all__ = ["Mesh"]
 
@@ -39,6 +41,10 @@ class Mesh(Node):
         A material, or the name of a registered one. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
         A name to find the mesh by. Defaults to None.
+    face_colors : sequence of color or array_like, optional
+        A base color for each face in place of the material's color, which still shades them: one color per
+        face, or an ``(M, 3)`` array of red, green and blue from 0 to 1 (a color ramp over a terrain, a
+        heat map on a part). Defaults to None, the material's color on every face.
     visible : bool, optional
         Whether the mesh is drawn. Defaults to True.
     render_order : int, optional
@@ -49,7 +55,8 @@ class Mesh(Node):
     Raises
     ------
     ValueError
-        If the arrays have the wrong shape or a face names a missing vertex.
+        If the arrays have the wrong shape, a face names a missing vertex or the face colors do not match
+        the faces.
 
     Examples
     --------
@@ -57,10 +64,13 @@ class Mesh(Node):
     >>> triangle = scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], material="flat")
     >>> triangle.face_normals.tolist()
     [[0.0, 0.0, 1.0]]
+    >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], face_colors=["red"]).face_colors.tolist()
+    [[1.0, 0.0, 0.0]]
     """
 
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
-                 name: str | None = None, visible: bool = True, render_order: int = 0) -> None:
+                 name: str | None = None, face_colors: Sequence[ColorLike] | ArrayLike | None = None,
+                 visible: bool = True, render_order: int = 0) -> None:
         super().__init__(name=name, visible=visible)
         self.render_order: int = int(render_order)
         points = np.array(vertices, dtype=float)
@@ -76,6 +86,7 @@ class Mesh(Node):
         self._vertices = points
         self._faces = corners
         self.material: Material = as_material(material)
+        self._face_colors = None if face_colors is None else as_face_colors(face_colors, len(corners))
 
     def __repr__(self) -> str:
         label = f" {self.name!r}" if self.name else ""
@@ -104,6 +115,18 @@ class Mesh(Node):
         (6, 4)
         """
         return self._faces
+
+    @property
+    def face_colors(self) -> np.ndarray | None:
+        """Base color of each face ``(M, 3)``, red, green and blue from 0 to 1, or None for the material's (read-only).
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().face_colors is None
+        True
+        """
+        return self._face_colors
 
     @property
     def face_normals(self) -> np.ndarray:
@@ -140,5 +163,19 @@ class Mesh(Node):
         grid = np.asarray(as_matrix_3d(matrix))
         points = transform_points(grid, self._vertices)
         faces = self._faces if np.linalg.det(grid[:3, :3]) >= 0 else self._faces[:, ::-1]
-        return Mesh(points, faces, material=self.material, name=self.name, visible=self.visible,
-                    render_order=self.render_order)
+        return Mesh(points, faces, material=self.material, name=self.name, face_colors=self._face_colors,
+                    visible=self.visible, render_order=self.render_order)
+
+
+def as_face_colors(values: Sequence[ColorLike] | ArrayLike, count: int, unit: str = "face") -> np.ndarray:
+    """*values*, one color per *unit*, as a read-only ``(count, 3)`` array of red, green and blue from 0 to 1."""
+    from ....model.color import as_color
+
+    if isinstance(values, np.ndarray) and values.dtype.kind in "fiu":
+        rgb = np.array(values, dtype=float)
+    else:
+        rgb = np.array([as_color(value).rgb for value in values], dtype=float)  # type: ignore[union-attr]
+    if rgb.shape != (count, 3):
+        raise ValueError(f"face_colors has one color per {unit}, shape ({count}, 3), got {rgb.shape}")
+    rgb.setflags(write=False)
+    return rgb

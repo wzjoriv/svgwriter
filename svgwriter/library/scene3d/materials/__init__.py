@@ -89,7 +89,7 @@ class Material(Pictured):
         red, green, blue = (color if isinstance(color, Color) else Color(color)).rgb  # type: ignore[arg-type]
         return (float(red), float(green), float(blue))
 
-    def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
+    def shade(self, normals: np.ndarray, light: np.ndarray, colors: np.ndarray | None = None) -> np.ndarray:
         """Face colors ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.
 
         Parameters
@@ -98,6 +98,9 @@ class Material(Pictured):
             Unit normals of the faces, turned towards the camera.
         light : numpy.ndarray
             Unit vector towards the light, in the same frame.
+        colors : numpy.ndarray, optional
+            Base color of each face ``(M, 3)``, red, green and blue from 0 to 1, in place of the material's
+            color (a mesh's :attr:`~svgwriter.scene3d.Mesh.face_colors`). Defaults to None, the material's color.
 
         Returns
         -------
@@ -111,6 +114,8 @@ class Material(Pictured):
         >>> scene3d.Flat("red").shade(np.array([[0.0, 0.0, 1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
         [[1.0, 0.0, 0.0]]
         """
+        if colors is not None:
+            return np.array(colors, dtype=float)
         return np.broadcast_to(np.asarray(self.rgb), (len(normals), 3)).copy()
 
 
@@ -173,10 +178,11 @@ class Lambert(Material):
         super().__init__(color, opacity=opacity, double_sided=double_sided, render_order=render_order)
         self.ambient: float = float(ambient)
 
-    def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
+    def shade(self, normals: np.ndarray, light: np.ndarray, colors: np.ndarray | None = None) -> np.ndarray:
         lit = np.clip(normals @ light, 0.0, 1.0)
         brightness = self.ambient + (1.0 - self.ambient) * lit
-        return np.asarray(self.rgb)[None, :] * brightness[:, None]
+        base = np.asarray(self.rgb)[None, :] if colors is None else np.asarray(colors, dtype=float)
+        return base * brightness[:, None]
 
 
 def as_material(value: Material | str | None) -> Material:
