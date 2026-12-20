@@ -1,6 +1,6 @@
 """Inkscape effect: style the drawing with an svgwriter theme.
 
-Elements carrying svgwriter roles (``role-*`` classes) take the colours and
+Elements carrying svgwriter roles (``role-*`` classes) take the colors and
 fonts of a built-in theme or of a ``theme.toml``; the selection can be given a
 role first.
 """

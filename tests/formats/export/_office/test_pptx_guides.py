@@ -56,7 +56,7 @@ def test_guides_sit_after_the_slide_timing() -> None:
     assert [etree.QName(child).localname for child in slide][-2:] == ["timing", "extLst"]
 
 
-def test_guides_read_back_with_labels_and_colours() -> None:
+def test_guides_read_back_with_labels_and_colors() -> None:
     doc = svg.Document(200, 100)
     doc.rect(0, 0, 10, 10)
     doc.guides = [svg.Guide.horizontal(40, label="base"), svg.Guide.vertical(100, color="#00ff00")]

@@ -68,7 +68,7 @@ cut = tile - svg.paths.star(48, 48, 40, tips=5)
 label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
                  fill="white")
 label.center = (TILE / 2, TILE / 2)
-labelled = tile.on_grid(label) | tile
+labeled = tile.on_grid(label) | tile
 
 
 
@@ -87,7 +87,7 @@ def row(*results: svg.Pixels) -> svg.Document:
     return strip
 
 
-board = row(tile, masked, cut, labelled)
+board = row(tile, masked, cut, labeled)
 board
 ```
 

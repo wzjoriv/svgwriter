@@ -102,11 +102,11 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
         shape = f'<a:lin ang="{angle}" scaled="0"/>'
     else:
         cx, cy, radius = shading.coords[3:6]
-        centre_x, centre_y = matrix.map(cx, cy)
-        reach = max(math.hypot(x - centre_x, y - centre_y) for x, y in corners) or 1.0
+        center_x, center_y = matrix.map(cx, cy)
+        reach = max(math.hypot(x - center_x, y - center_y) for x, y in corners) or 1.0
         placed = _reposition(stops, 0.0, reach / (radius * math.sqrt(abs(matrix.determinant)) or 1.0))
-        left = round((centre_x - box.x) / (box.width or 1.0) * ALPHA_SCALE)
-        top = round((centre_y - box.y) / (box.height or 1.0) * ALPHA_SCALE)
+        left = round((center_x - box.x) / (box.width or 1.0) * ALPHA_SCALE)
+        top = round((center_y - box.y) / (box.height or 1.0) * ALPHA_SCALE)
         shape = (f'<a:path path="circle"><a:fillToRect l="{left}" t="{top}" r="{ALPHA_SCALE - left}" '
                  f'b="{ALPHA_SCALE - top}"/></a:path>')
     entries = "".join(
@@ -278,17 +278,17 @@ def read_gradient(fill: Any, left: float, top: float, width: float, height: floa
                           stop_opacity=int(alpha.get("val")) / ALPHA_SCALE if alpha is not None else None))
     if not stops:
         return None
-    centre_x, centre_y = left + width / 2, top + height / 2
+    center_x, center_y = left + width / 2, top + height / 2
     shade = fill.find(_a("path"))
     if shade is not None:
         rect = shade.find(_a("fillToRect"))
-        fx = left + int(rect.get("l", ALPHA_SCALE // 2)) / ALPHA_SCALE * width if rect is not None else centre_x
-        fy = top + int(rect.get("t", ALPHA_SCALE // 2)) / ALPHA_SCALE * height if rect is not None else centre_y
+        fx = left + int(rect.get("l", ALPHA_SCALE // 2)) / ALPHA_SCALE * width if rect is not None else center_x
+        fy = top + int(rect.get("t", ALPHA_SCALE // 2)) / ALPHA_SCALE * height if rect is not None else center_y
         reach = max(math.hypot(x - fx, y - fy) for x in (left, left + width) for y in (top, top + height))
         return RadialGradient(*stops, cx=fx, cy=fy, r=reach, gradient_units="userSpaceOnUse")
     linear = fill.find(_a("lin"))
     turn = math.radians(int(linear.get("ang", 0)) / ANGLE_UNIT) if linear is not None else 0.0
     ux, uy = math.cos(turn), math.sin(turn)
     half = (abs(width * ux) + abs(height * uy)) / 2
-    return LinearGradient(*stops, x1=centre_x - ux * half, y1=centre_y - uy * half, x2=centre_x + ux * half,
-                          y2=centre_y + uy * half, gradient_units="userSpaceOnUse")
+    return LinearGradient(*stops, x1=center_x - ux * half, y1=center_y - uy * half, x2=center_x + ux * half,
+                          y2=center_y + uy * half, gradient_units="userSpaceOnUse")

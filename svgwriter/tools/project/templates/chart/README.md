@@ -24,4 +24,4 @@ svgwriter build      # output/{{ project_name }}.svg, .png and .pdf
 
 - The numbers: edit `assets/data/visits.csv` (keep the `month,visits` header, or change `data.py`); the value
   axis rounds up to the next tick.
-- Colours and fonts: edit `theme.toml`; the code only names roles.
+- Colors and fonts: edit `theme.toml`; the code only names roles.

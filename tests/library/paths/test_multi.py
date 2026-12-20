@@ -111,8 +111,8 @@ class TestBroadcast:
     def test_arrays_broadcast_against_each_other(self) -> None:
         grid = svg.paths.dot(np.arange(3)[:, None] * 10, np.arange(4) * 10, 1)
         assert len(grid.d.subpaths()) == 12
-        centres = [part.bbox.x + 1 for part in grid.d.subpaths()]
-        assert centres[:4] == pytest.approx([0, 0, 0, 0]) and centres[4] == pytest.approx(10)
+        centers = [part.bbox.x + 1 for part in grid.d.subpaths()]
+        assert centers[:4] == pytest.approx([0, 0, 0, 0]) and centers[4] == pytest.approx(10)
 
     def test_keyword_and_integer_arguments_broadcast(self) -> None:
         stars = svg.paths.star(0, 0, 10, tips=[4, 5, 6])

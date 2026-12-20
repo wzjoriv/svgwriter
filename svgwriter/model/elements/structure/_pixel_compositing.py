@@ -78,8 +78,8 @@ class PixelCompositing:
 
         A color tints every pixel, here a multiply with orange:
 
-        >>> grey = svg.Pixels.from_array(np.full((2, 2, 3), 0.5))
-        >>> [round(v, 3) for v in grey.composite("orange", "multiply").rgba()[0, 0].tolist()]
+        >>> gray = svg.Pixels.from_array(np.full((2, 2, 3), 0.5))
+        >>> [round(v, 3) for v in gray.composite("orange", "multiply").rgba()[0, 0].tolist()]
         [0.5, 0.324, 0.0, 1.0]
         """
         from ....ops.composite import composite_rgba

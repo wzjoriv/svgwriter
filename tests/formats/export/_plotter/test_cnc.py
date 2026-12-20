@@ -81,7 +81,7 @@ class TestImport:
         assert len(back) == 2 and box is not None
         assert box.width == pytest.approx(original.width, abs=1.5) and box.height == pytest.approx(original.height, abs=1.5)
 
-    def test_dxf_colours_from_layers(self, tmp_path) -> None:
+    def test_dxf_colors_from_layers(self, tmp_path) -> None:
         drawing().save(tmp_path / "x.dxf")
         back = svg.Document.open(tmp_path / "x.dxf")
         assert {str(p.get("stroke")) for p in back} == {"#ff0000", "#0000ff"}

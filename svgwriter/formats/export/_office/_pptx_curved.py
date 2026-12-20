@@ -71,9 +71,9 @@ class _Pen:
     def arc(self, rx: float, ry: float, start: float, sweep: float) -> _Pen:
         """DrawingML ``arcTo``: from the current point, an ellipse arc of *sweep* degrees clockwise from *start*."""
         t0 = _parametric(rx, ry, math.radians(start))
-        centre_x, centre_y = self.at[0] - rx * math.cos(t0), self.at[1] - ry * math.sin(t0)
+        center_x, center_y = self.at[0] - rx * math.cos(t0), self.at[1] - ry * math.sin(t0)
         t1 = _parametric(rx, ry, math.radians(start + sweep))
-        end = (centre_x + rx * math.cos(t1), centre_y + ry * math.sin(t1))
+        end = (center_x + rx * math.cos(t1), center_y + ry * math.sin(t1))
         self.builder.arc_to(rx * self.sx, ry * self.sy, 0, abs(sweep) > 180, sweep > 0, *self._map(*end))
         self.at = end
         return self

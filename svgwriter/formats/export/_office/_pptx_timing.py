@@ -34,7 +34,7 @@ def _ms(seconds: float) -> int:
     return round(seconds * MS_PER_SECOND)
 
 
-def _behaviour(ids: Iterator[int], spid: int, dur: int, attributes: tuple[str, ...] = (), delay: int = 0) -> str:
+def _behavior(ids: Iterator[int], spid: int, dur: int, attributes: tuple[str, ...] = (), delay: int = 0) -> str:
     names = "".join(f"<p:attrName>{name}</p:attrName>" for name in attributes)
     return (f'<p:cBhvr><p:cTn id="{next(ids)}" dur="{dur}" fill="hold"><p:stCondLst><p:cond delay="{delay}"/>'
             f'</p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
@@ -42,7 +42,7 @@ def _behaviour(ids: Iterator[int], spid: int, dur: int, attributes: tuple[str, .
 
 
 def _visibility(ids: Iterator[int], spid: int, value: str, delay: int = 0) -> str:
-    return (f"<p:set>{_behaviour(ids, spid, _INSTANT, ('style.visibility',), delay)}"
+    return (f"<p:set>{_behavior(ids, spid, _INSTANT, ('style.visibility',), delay)}"
             f'<p:to><p:strVal val="{value}"/></p:to></p:set>')
 
 
@@ -51,27 +51,27 @@ def _path(points: tuple[tuple[float, float], ...], size: tuple[float, float]) ->
     return "M " + " L ".join(steps) + " E"
 
 
-def _behaviours(effect: Effect, ids: Iterator[int], spid: int, dur: int, size: tuple[float, float]) -> str:
+def _behaviors(effect: Effect, ids: Iterator[int], spid: int, dur: int, size: tuple[float, float]) -> str:
     kind = effect.kind
     if kind in ("appear", "disappear"):
         return _visibility(ids, spid, "visible" if kind == "appear" else "hidden")
     if kind in ("fade_in", "fade_out"):
         if kind == "fade_in":
             shown = _visibility(ids, spid, "visible")
-            return f'{shown}<p:animEffect transition="in" filter="fade">{_behaviour(ids, spid, dur)}</p:animEffect>'
-        fade = f'<p:animEffect transition="out" filter="fade">{_behaviour(ids, spid, dur)}</p:animEffect>'
+            return f'{shown}<p:animEffect transition="in" filter="fade">{_behavior(ids, spid, dur)}</p:animEffect>'
+        fade = f'<p:animEffect transition="out" filter="fade">{_behavior(ids, spid, dur)}</p:animEffect>'
         return fade + _visibility(ids, spid, "hidden", max(dur - _INSTANT, 0))
     if kind == "motion":
         return (f'<p:animMotion origin="layout" path="{_path(effect.points, size)}" pathEditMode="relative">'
-                f"{_behaviour(ids, spid, dur, ('ppt_x', 'ppt_y'))}</p:animMotion>")
+                f"{_behavior(ids, spid, dur, ('ppt_x', 'ppt_y'))}</p:animMotion>")
     if kind == "rotate":
-        return f'<p:animRot by="{round(effect.angle * ANGLE_UNIT)}">{_behaviour(ids, spid, dur, ("r",))}</p:animRot>'
+        return f'<p:animRot by="{round(effect.angle * ANGLE_UNIT)}">{_behavior(ids, spid, dur, ("r",))}</p:animRot>'
     if kind == "scale":
         def point(tag: str, pair: tuple[float, float]) -> str:
             return f'<p:{tag} x="{round(pair[0] * PERCENT_SCALE)}" y="{round(pair[1] * PERCENT_SCALE)}"/>'
-        return f"<p:animScale>{_behaviour(ids, spid, dur)}{point('from', effect.start)}{point('to', effect.end)}</p:animScale>"
+        return f"<p:animScale>{_behavior(ids, spid, dur)}{point('from', effect.start)}{point('to', effect.end)}</p:animScale>"
     attribute = COLOR_ATTRIBUTES[effect.attribute]
-    return (f'<p:animClr clrSpc="rgb" dir="cw">{_behaviour(ids, spid, dur, (attribute,))}'
+    return (f'<p:animClr clrSpc="rgb" dir="cw">{_behavior(ids, spid, dur, (attribute,))}'
             f'<p:to><a:srgbClr val="{effect.color.lstrip("#").upper()}"/></p:to></p:animClr>')
 
 
@@ -90,7 +90,7 @@ def _effect(effect: Effect, spid: int, ids: Iterator[int], first: bool, size: tu
     node = "afterEffect" if first else "withEffect"
     head = (f'<p:par><p:cTn id="{next(ids)}" presetID="{preset_id}" presetClass="{preset_class}" presetSubtype="0" '
             f'{" ".join(extra)} nodeType="{node}"><p:stCondLst><p:cond delay="{_ms(effect.begin)}"/></p:stCondLst>')
-    return f"{head}<p:childTnLst>{_behaviours(effect, ids, spid, dur, size)}</p:childTnLst></p:cTn></p:par>"
+    return f"{head}<p:childTnLst>{_behaviors(effect, ids, spid, dur, size)}</p:childTnLst></p:cTn></p:par>"
 
 
 def _sequence(effects: list[tuple[int, Effect]], ids: Iterator[int], size: tuple[float, float]) -> str:

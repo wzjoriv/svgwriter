@@ -35,7 +35,7 @@ def test_mix_in_oklch_from_python_and_toml_agree():
 
 
 @pytest.mark.parametrize("icc", [None, "display-p3"])
-def test_png_paints_every_wide_gamut_colour(icc):
+def test_png_paints_every_wide_gamut_color(icc):
     image = pytest.importorskip("PIL.Image")
     options = {} if icc is None else {"icc": icc}
     pixels = image.open(io.BytesIO(drawing().export("png", **options))).convert("RGB")
@@ -47,7 +47,7 @@ def test_png_paints_every_wide_gamut_colour(icc):
         assert "icc_profile" in image.open(io.BytesIO(drawing().export("png", **options))).info
 
 
-def test_pdf_paints_wide_gamut_colours_not_black():
+def test_pdf_paints_wide_gamut_colors_not_black():
     doc = drawing()
     doc.rect(0, 0, 10, 10, fill=GREEN)
     pdf = svg.Document.from_string(doc.export("pdf"), "pdf")

@@ -204,7 +204,7 @@ def decode_tiff(data: bytes) -> tuple[np.ndarray, str, bytes | None]:
     if photometric == TIFF_PHOTOMETRIC["CMYK"]:
         return np.ascontiguousarray(pixels[..., :5]), "CMYK", profile
     if photometric in _PHOTOMETRIC_GRAY:
-        grey = pixels[..., :1] if photometric else 255 - pixels[..., :1]
+        gray = pixels[..., :1] if photometric else 255 - pixels[..., :1]
         rest = pixels[..., 1:2]
-        return np.concatenate([np.repeat(grey, 3, axis=2), rest], axis=2), "RGB", profile
+        return np.concatenate([np.repeat(gray, 3, axis=2), rest], axis=2), "RGB", profile
     return np.ascontiguousarray(pixels[..., :4]), "RGB", profile

@@ -199,7 +199,7 @@ def _tile(pixels: np.ndarray | None, size: tuple[int, int], label: str) -> Image
 
 
 def contact_sheet(reference: np.ndarray, results: list[Result], width: int = 400) -> Image.Image:
-    """Lay out the reference, each export and each round trip in labelled rows of three.
+    """Lay out the reference, each export and each round trip in labeled rows of three.
 
     Parameters
     ----------

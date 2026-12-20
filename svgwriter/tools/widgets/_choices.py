@@ -27,7 +27,7 @@ def hex_color(value: Any) -> str:
     try:
         return parse_color(value).hex
     except (ValueError, TypeError) as error:
-        raise ValueError(f"not a colour: {value!r}") from error
+        raise ValueError(f"not a color: {value!r}") from error
 
 
 @dataclass(frozen=True)
@@ -238,7 +238,7 @@ class SwatchPicker(Dropdown):
         for _, color in _pairs(self.options):
             chip = hex_color(color)
             if chip in seen:
-                raise ValueError(f"{color!r} is the same colour as {seen[chip]!r}; each swatch must differ")
+                raise ValueError(f"{color!r} is the same color as {seen[chip]!r}; each swatch must differ")
             seen[chip] = color
         super().__post_init__()
 

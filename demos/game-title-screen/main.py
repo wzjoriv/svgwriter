@@ -35,7 +35,7 @@ def scene(width: float, height: float) -> svg.Group:
 
 # %% [markdown]
 # The front layer is laid out, not positioned by hand: a `VStack` holds the title, the menu window and the
-# prompt, centred on the panel with `place`; the knight keeps to the menu's left with `left_of(..., keep=True)`,
+# prompt, centerd on the panel with `place`; the knight keeps to the menu's left with `left_of(..., keep=True)`,
 # and the version tag sits at the panel's bottom-left corner.
 
 # %%

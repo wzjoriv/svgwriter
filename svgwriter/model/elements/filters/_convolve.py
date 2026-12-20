@@ -1,5 +1,5 @@
 """
-Neighbourhood primitives: ``feConvolveMatrix`` and ``feGaussianBlur``.
+Neighborhood primitives: ``feConvolveMatrix`` and ``feGaussianBlur``.
 """
 
 from __future__ import annotations

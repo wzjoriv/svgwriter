@@ -32,13 +32,13 @@ def _attributes(**values: Any) -> str:
                    if value is not None and value is not False)
 
 
-def _labelled(name: str) -> str:
+def _labeled(name: str) -> str:
     return _attributes(aria_labelledby=f"label-{name}")
 
 
 def _range(name: str, control: Slider | RangeSlider, value: float) -> str:
     bounds = _attributes(min=control.min, max=control.max, step=control.step, value=value)
-    return f"<input type='range'{bounds}{_labelled(name)}>"
+    return f"<input type='range'{bounds}{_labeled(name)}>"
 
 
 def _radios(name: str, control: Dropdown, value: Any, chips: tuple[str, ...] | None = None) -> str:
@@ -52,17 +52,17 @@ def _radios(name: str, control: Dropdown, value: Any, chips: tuple[str, ...] | N
                  f"{named}>")
         buttons.append(f"<label{_attributes(title=None if chips else label)}>{radio}{mark}</label>")
     if chips:
-        return f"<span class='segmented swatches' role='radiogroup'{_labelled(name)}>{''.join(buttons)}</span>"
+        return f"<span class='segmented swatches' role='radiogroup'{_labeled(name)}>{''.join(buttons)}</span>"
     widest = max(map(len, control.labels), default=0) * OPTION_CHARACTER
     style = f" style='--option:calc({widest:.1f}ch + {OPTION_PADDING}px)'"
-    return f"<span class='segmented' role='radiogroup'{style}{_labelled(name)}>{''.join(buttons)}</span>"
+    return f"<span class='segmented' role='radiogroup'{style}{_labeled(name)}>{''.join(buttons)}</span>"
 
 
 def _options(name: str, control: Dropdown, chosen: set[int], multiple: bool) -> str:
     items = "".join(f"<option{_attributes(value=position, selected=position in chosen)}>{html.escape(label)}</option>"
                     for position, label in enumerate(control.labels))
     size = f" multiple{_attributes(size=min(len(control.labels), MULTI_ROWS))}" if multiple else ""
-    return f"<select{size}{_labelled(name)}>{items}</select>"
+    return f"<select{size}{_labeled(name)}>{items}</select>"
 
 
 def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
@@ -73,9 +73,9 @@ def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
         return "number", _range(name, control, value)
     if isinstance(control, NumberInput):
         bounds = _attributes(min=control.min, max=control.max, step=control.step or "any", value=value)
-        return "number", f"<input type='number'{bounds}{_labelled(name)}>"
+        return "number", f"<input type='number'{bounds}{_labeled(name)}>"
     if isinstance(control, Toggle):
-        return "bool", f"<input type='checkbox' class='switch'{_attributes(checked=bool(value))}{_labelled(name)}>"
+        return "bool", f"<input type='checkbox' class='switch'{_attributes(checked=bool(value))}{_labeled(name)}>"
     if isinstance(control, SwatchPicker):
         return "index", _radios(name, control, value, control.chips)
     if isinstance(control, MultiSelect):
@@ -85,9 +85,9 @@ def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
     if isinstance(control, Dropdown):
         return "index", _options(name, control, {control.index(value)}, multiple=False)
     if isinstance(control, ColorPicker):
-        return "text", f"<input type='color'{_attributes(value=value[:7])}{_labelled(name)}>"
+        return "text", f"<input type='color'{_attributes(value=value[:7])}{_labeled(name)}>"
     if isinstance(control, TextInput):
-        return "text", f"<input type='text'{_attributes(value=value)}{_labelled(name)}>"
+        return "text", f"<input type='text'{_attributes(value=value)}{_labeled(name)}>"
     raise TypeError(f"no preview input for {type(control).__name__}")
 
 
@@ -108,7 +108,7 @@ def controls_form(controls: Mapping[str, Control], values: Mapping[str, Any], sc
     for name, control in controls.items():
         ident = f"{scope}{name}"
         kind, inputs = _input(ident, control, values.get(name, control.initial))
-        fields.append(f"<div class='field' role='group'{_attributes(data_name=name, data_kind=kind)}{_labelled(ident)}>"
+        fields.append(f"<div class='field' role='group'{_attributes(data_name=name, data_kind=kind)}{_labeled(ident)}>"
                       f"<div class='head'><span class='name'{_attributes(id=f'label-{ident}')}>"
                       f"{html.escape(control.label or name)}</span><output>{html.escape(shown[name])}</output></div>"
                       f"{inputs}</div>")

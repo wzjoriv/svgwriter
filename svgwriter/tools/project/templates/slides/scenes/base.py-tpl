@@ -12,7 +12,7 @@ class Slide(svg.video.Scene):
     """A 16:9 slide on the theme's background with, when set, a small label above a bold heading.
 
     Subclasses set `label`, `title` and `subtitle` and draw their content in :meth:`draw`; `dark` paints the
-    slide in the theme's primary colour instead.
+    slide in the theme's primary color instead.
     """
 
     size = "slide-16:9"   # 1280 x 720, PowerPoint's default slide size

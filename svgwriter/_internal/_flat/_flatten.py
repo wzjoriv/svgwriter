@@ -488,7 +488,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             layer=_layer_of(leaf, refs),
         ))
     if color_glyphs and not text and _has_emoji(document):
-        skipped.append("colour emoji")
+        skipped.append("color emoji")
     skipped += sorted(effect_owners)
     _report(skipped, effect_owners, handled)
     if text and keep_text is None:

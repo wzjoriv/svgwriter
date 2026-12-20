@@ -234,10 +234,10 @@ def _head_kind(marker: Element, name: str) -> str | None:
         return None
     orient = str(marker.get("orient") or "0")
     if shape.tag == "circle":
-        centre = ((float(shape.get("cx") or 0) - left) / width, (float(shape.get("cy") or 0) - top) / height)
+        center = ((float(shape.get("cx") or 0) - left) / width, (float(shape.get("cy") or 0) - top) / height)
         radius = float(shape.get("r") or 0)
         whole = math.isclose(2 * radius, width, rel_tol=HEAD_TOLERANCE) and math.isclose(width, height)
-        return "oval" if whole and all(math.isclose(c, 0.5, abs_tol=HEAD_TOLERANCE) for c in centre) else None
+        return "oval" if whole and all(math.isclose(c, 0.5, abs_tol=HEAD_TOLERANCE) for c in center) else None
     if shape.tag != "polygon" or orient not in AUTO_ORIENTS:
         return None
     corners = [((x - left) / width, (y - top) / height) for x, y in shape.points.tolist()]

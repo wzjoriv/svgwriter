@@ -98,7 +98,7 @@ def test_paint_references_carry_a_representative_fallback():
     assert 'stroke="url(#missing)"' in markup
 
 
-def test_pattern_fallback_is_its_most_used_colour():
+def test_pattern_fallback_is_its_most_used_color():
     markup = notebook_markup(
         '<svg xmlns="http://www.w3.org/2000/svg"><pattern id="p" width="4" height="4">'
         '<rect fill="red"/><rect fill="red"/><rect fill="blue"/></pattern><rect fill="url(#p)"/></svg>')

@@ -25,15 +25,15 @@ def test_srgb_proof_looks_like_the_screen():
     assert pixels[5, 5, :3].tolist() == pytest.approx([0.0, 1.0, 0.0], abs=0.01)
 
 
-def test_proof_dulls_colours_the_press_cannot_print(cmyk_press):
+def test_proof_dulls_colors_the_press_cannot_print(cmyk_press):
     pixels = swatches().proof(cmyk_press).rasterize()
-    green, grey = pixels[5, 5, :3], pixels[5, -5, :3]
+    green, gray = pixels[5, 5, :3], pixels[5, -5, :3]
     assert green[1] - green[0] < 0.8
-    assert grey.tolist() == pytest.approx([0.5, 0.5, 0.5], abs=0.02)
+    assert gray.tolist() == pytest.approx([0.5, 0.5, 0.5], abs=0.02)
 
 
 @pytest.mark.parametrize(("warning", "expected"), [(True, [1.0, 0.0, 1.0]), ("#00ffff", [0.0, 1.0, 1.0])])
-def test_gamut_warning_paints_only_unprintable_colours(cmyk_press, warning, expected):
+def test_gamut_warning_paints_only_unprintable_colors(cmyk_press, warning, expected):
     pixels = swatches().proof(cmyk_press, gamut_warning=warning).rasterize()
     assert pixels[5, 5, :3].tolist() == pytest.approx(expected, abs=0.01)
     assert pixels[5, -5, :3].tolist() == pytest.approx([0.5, 0.5, 0.5], abs=0.02)

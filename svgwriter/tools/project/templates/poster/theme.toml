@@ -1,4 +1,4 @@
-# The poster's look. Sizes are millimetres, because the page is drawn in millimetres.
+# The poster's look. Sizes are millimeters, because the page is drawn in millimeters.
 name = "{{ project_name }}"
 extends = "print"
 

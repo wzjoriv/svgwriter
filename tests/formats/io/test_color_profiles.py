@@ -21,7 +21,7 @@ def _rect(root: svg.Element) -> svg.Element:
     return next(iter(root.iter("rect")))
 
 
-def test_ink_and_profile_colours_write_spec_and_profile() -> None:
+def test_ink_and_profile_colors_write_spec_and_profile() -> None:
     text = _document().to_string()
     assert text.count("<color-profile ") == 1
     assert 'xlink:href="data:application/vnd.iccprofile;base64,' in text
@@ -47,7 +47,7 @@ def test_plain_keeps_the_fallback_alone() -> None:
     assert 'stroke="#ed862e"' in text
 
 
-def test_style_colours_write_the_fallback() -> None:
+def test_style_colors_write_the_fallback() -> None:
     rect = svg.rect(0, 0, 1, 1, style={"fill": INK})
     assert 'style="fill:#ed862e"' in rect.to_string()
 

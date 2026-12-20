@@ -66,7 +66,7 @@ def check_xref(data: bytes) -> None:
             assert re.match(rb"\d+ 0 obj", data[offset:offset + 20]), offset
 
 
-def test_solid_colours_become_ink(cmyk_press):
+def test_solid_colors_become_ink(cmyk_press):
     data = poster().export("pdf", icc=cmyk_press)
     ops = operators(data)
     assert "rg" not in ops and "RG" not in ops
@@ -74,7 +74,7 @@ def test_solid_colours_become_ink(cmyk_press):
     check_xref(data)
 
 
-def test_ink_reads_back_as_the_same_colour(cmyk_press):
+def test_ink_reads_back_as_the_same_color(cmyk_press):
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=BLUE)
     ink = [v for v in operators(doc.export("pdf", icc=cmyk_press))["k"] if any(v)][0]
@@ -135,10 +135,10 @@ def test_images_become_four_channel_cmyk(cmyk_press):
     doc.add(svg.Image(rng.random((4, 5, 3)), 0, 0, 20, 20))
     doc.add(svg.Image(rng.random((4, 5, 4)), 20, 0, 20, 20))
     found = images(doc.export("pdf", icc=cmyk_press))
-    colour = [s for s in found if s.info["ColorSpace"] != "DeviceGray"]
-    assert len(colour) == 2 and all(s.info["ColorSpace"] == "DeviceCMYK" for s in colour)
-    assert all(len(_decode(s)) == 4 * 5 * 4 for s in colour)
-    assert sum("SMask" in s.info for s in colour) == 1
+    color = [s for s in found if s.info["ColorSpace"] != "DeviceGray"]
+    assert len(color) == 2 and all(s.info["ColorSpace"] == "DeviceCMYK" for s in color)
+    assert all(len(_decode(s)) == 4 * 5 * 4 for s in color)
+    assert sum("SMask" in s.info for s in color) == 1
 
 
 def test_masks_hold_no_ink(cmyk_press):

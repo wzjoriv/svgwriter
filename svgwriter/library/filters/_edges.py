@@ -98,8 +98,8 @@ def emboss(amount: float = 1.0, **kwargs: Any) -> Filter:
     >>> svg.filters.emboss().children[0].tag
     'feConvolveMatrix'
     """
-    centre = len(EMBOSS_KERNEL) // 2
-    kernel = [value * amount if index != centre else 1.0 for index, value in enumerate(EMBOSS_KERNEL)]
+    center = len(EMBOSS_KERNEL) // 2
+    kernel = [value * amount if index != center else 1.0 for index, value in enumerate(EMBOSS_KERNEL)]
     return region(FeConvolveMatrix(kernel, 3, divisor=1, preserve_alpha=True), **kwargs)
 
 

@@ -127,7 +127,7 @@ def animation() -> svg.Document:
     return doc
 
 
-def millimetres() -> svg.Document:
+def millimeters() -> svg.Document:
     doc = svg.Document(100 * svg.mm, 60 * svg.mm)
     doc.rect(10, 10, 50, 30, fill="sienna")
     doc.circle(80, 30, 12, fill="none", stroke="black", stroke_width=2)
@@ -137,7 +137,7 @@ def millimetres() -> svg.Document:
 FEATURES: dict[str, Callable[[], svg.Document]] = {
     "shapes": shapes, "curves": curves, "transforms": transforms, "styles": styles, "text": text,
     "gradients": gradients, "patterns": patterns, "markers": markers, "clipping": clipping, "images": images,
-    "links": links, "animation": animation, "millimetres": millimetres,
+    "links": links, "animation": animation, "millimetres": millimeters,
 }
 
 # Texts each feature drawing holds, which formats that keep text must give back.

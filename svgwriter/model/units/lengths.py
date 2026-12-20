@@ -139,7 +139,7 @@ class Length(Drawable):
             spelling = LENGTH_SPELLINGS.get(str(unit).lower())
             if spelling is None:
                 raise ValueError(f"unknown length unit {unit!r}; use one of {', '.join(filter(None, LENGTH_UNITS))} "
-                                 "or a spelled-out name (\"inches\", \"metres\", ...)")
+                                 "or a spelled-out name (\"inches\", \"meters\", ...)")
             suffix, scale, _ = LENGTH_UNITS[spelling]
             value, unit = value * scale, Unit(suffix)
         object.__setattr__(self, "value", value)

@@ -16,7 +16,7 @@ svgwriter build      # every file below, into output/
 | `{{ project_name }}-192.png`, `-512.png` | Web app icons, listed in the manifest |
 | `{{ project_name }}.ico` | The classic favicon, 16, 32 and 48 pixels in one file |
 | `{{ project_name }}.icns` | The macOS app icon |
-| `{{ project_name }}.webmanifest` | The web app manifest: name, colours and icons |
+| `{{ project_name }}.webmanifest` | The web app manifest: name, colors and icons |
 
 In a web page's `<head>`:
 
@@ -39,6 +39,6 @@ In a web page's `<head>`:
 
 ## Changing it
 
-- Colours: edit `theme.toml`; the manifest's `theme_color` and `background_color` follow it.
+- Colors: edit `theme.toml`; the manifest's `theme_color` and `background_color` follow it.
 - Sizes: the `sizes` lists in `svgwriter.toml`.
 - Manifest fields: add keys to `webmanifest = { ... }` in `svgwriter.toml`.

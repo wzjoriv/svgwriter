@@ -13,7 +13,7 @@ def body_of(data: bytes) -> bytes:
     return zlib.decompress(data[start:data.rindex(b"\nendstream")])
 
 
-def test_colours_become_gray_of_the_same_luminosity():
+def test_colors_become_gray_of_the_same_luminosity():
     form = Stream({"Subtype": Name("Form"), "Group": {"S": Name("Transparency"), "CS": Name("DeviceRGB")}},
                   b"/DeviceRGB cs 1 0 0 sc 0 0 1 rg 0 1 0 RG")
     data = gray_masks({3: form}, {3}, lambda body: Ref(9))[3]

@@ -20,7 +20,7 @@ FORMATS = rt.VECTOR + rt.PLOTTER + rt.RASTER
 # What each feature costs a format that keeps it only approximately: the loss report it must give.
 REPORTED = {
     ("eps", "styles"): "translucent shapes written opaque",
-    ("excalidraw", "gradients"): "gradients drawn as their average colours",
+    ("excalidraw", "gradients"): "gradients drawn as their average colors",
 }
 # Mean pixel difference allowed between a read-back drawing and the original, by format (0 to 1).
 TOLERANCE = {"svg": 0.001, "svgz": 0.001, "html": 0.001, "pdf": 0.01, "eps": 0.01, "pptx": 0.01, "docx": 0.01,
@@ -112,15 +112,15 @@ def _ink_box(pixels: np.ndarray) -> tuple[int, int, int, int]:
 
 
 @pytest.mark.parametrize("fmt", rt.VECTOR + rt.PLOTTER)
-def test_a_page_in_millimetres_keeps_its_physical_size(fmt: str) -> None:
+def test_a_page_in_millimeters_keeps_its_physical_size(fmt: str) -> None:
     _need(fmt)
     back = _single(rt.trip("millimetres", fmt).back)
-    width, height = (_millimetres(back.root.get(side)) for side in ("width", "height"))
+    width, height = (_millimeters(back.root.get(side)) for side in ("width", "height"))
     assert height == pytest.approx(60, abs=0.5)
     assert width == pytest.approx(100, abs=0.5) if fmt not in FITTED_WIDTH else width <= 100
 
 
-def _millimetres(value: object) -> float:
+def _millimeters(value: object) -> float:
     text = str(value)
     if text.endswith("mm"):
         return float(text[:-2])
@@ -223,6 +223,6 @@ def test_a_tiff_reads_back_in_either_byte_order_and_compression() -> None:
     ifd = struct.pack(">H", len(entries)) + b"".join(
         struct.pack(">HHI", tag, kind, count) + (struct.pack(">HH", value, 0) if kind == 3 else struct.pack(">I", start if tag == 273 else value))
         for tag, kind, count, value in entries) + bytes(4)
-    grey = decode_tiff(head + ifd + raw[:6])[0]
-    assert grey.shape == (2, 3, 3) and (grey[..., 0].ravel() == list(raw[:6])).all()
+    gray = decode_tiff(head + ifd + raw[:6])[0]
+    assert gray.shape == (2, 3, 3) and (gray[..., 0].ravel() == list(raw[:6])).all()
     assert zlib.decompress(little[-len(zlib.compress(raw)):]) == raw

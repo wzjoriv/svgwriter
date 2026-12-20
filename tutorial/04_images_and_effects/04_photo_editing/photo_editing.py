@@ -78,7 +78,7 @@ inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
 
 # %%
 ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
-false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
+false_color = svg.Image(ramp.at(colors.to("oklab")["l"]))
 
 # %% [markdown]
 # Units take arrays too: `svg.mm(...)` turns millimeters into pixels, here the tile width and gap of a strip
@@ -87,12 +87,12 @@ false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
 # %%
 TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
 tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
-         "false colour": false_colour}
-maths = strip_of(tiles, TILE, MARGIN)
-maths
+         "false color": false_color}
+math = strip_of(tiles, TILE, MARGIN)
+math
 
 # %% [markdown]
 # Save it. Next: [4.5 Filters](../05_filters/filters.py) adds shadows and glows.
 
 # %%
-maths.save("04_colour_maths.svg")
+math.save("04_colour_maths.svg")

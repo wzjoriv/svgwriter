@@ -23,7 +23,7 @@ MATHML = ('<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>a</mi><ms
           "<mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>")
 
 
-def _grey(group: svg.Group) -> np.ndarray:
+def _gray(group: svg.Group) -> np.ndarray:
     doc = svg.Document(160, 90)
     doc.rect(0, 0, 160, 90, fill="white")
     doc.add(group).place(80, 45)
@@ -48,7 +48,7 @@ def test_as_text_renders_like_the_outlines(source):
     outlines = svg.math.latex(source, engine="ziamath", display=True)
     text = svg.math.latex(source, engine="ziamath", display=True, as_text=True)
     assert text.find(svg.Text) is not None and text.find(svg.StyleTag) is not None
-    assert np.abs(_grey(outlines) - _grey(text)).mean() < PIXEL_TOLERANCE
+    assert np.abs(_gray(outlines) - _gray(text)).mean() < PIXEL_TOLERANCE
 
 
 def test_as_text_is_searchable_text_with_its_characters():
@@ -90,7 +90,7 @@ def test_mathml_alttext_labels_the_equation():
 
 def test_mathml_renders_like_its_latex():
     latex = svg.math.latex(r"\frac{a}{\sqrt{b}} = x^2", engine="ziamath", display=True)
-    assert np.abs(_grey(svg.math.mathml(MATHML, display=True)) - _grey(latex)).mean() < PIXEL_TOLERANCE
+    assert np.abs(_gray(svg.math.mathml(MATHML, display=True)) - _gray(latex)).mean() < PIXEL_TOLERANCE
 
 
 @pytest.mark.parametrize("source", ["<mrow><mi>x</mi></mrow>", "<math><mi>x</math>"])
@@ -215,7 +215,7 @@ def test_environments_only_tex_handles_say_so(monkeypatch):
 
 
 @pytest.mark.parametrize("engine", [pytest.param("tex", marks=TEX), "ziamath", "mathtext"])
-def test_equations_take_the_colour_set_on_them(engine):
+def test_equations_take_the_color_set_on_them(engine):
     doc = svg.Document(60, 30)
     doc.rect(0, 0, 60, 30, fill="white")
     doc.add(svg.math.latex(r"\frac{1}{n^2}", engine=engine, display=True).update(fill="#ff0000")).place(30, 15)

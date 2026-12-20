@@ -32,8 +32,8 @@ def read_transform_centers(root: Element) -> None:
             dx, dy = float(attributes.get(CENTER_X, 0)), float(attributes.get(CENTER_Y, 0))
         except ValueError:
             continue
-        centre = box.center
-        element.anchor = element.matrix.inverse().map(centre.x + dx, centre.y - dy)  # type: ignore[attr-defined]
+        center = box.center
+        element.anchor = element.matrix.inverse().map(center.x + dx, center.y - dy)  # type: ignore[attr-defined]
         attributes.pop(CENTER_X, None)
         attributes.pop(CENTER_Y, None)
 

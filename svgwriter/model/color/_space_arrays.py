@@ -156,8 +156,8 @@ def _srgb_to_hsl(rgb: np.ndarray) -> np.ndarray:
 def _hwb_to_srgb(hwb: np.ndarray) -> np.ndarray:
     white, black = hwb[..., 1:2], hwb[..., 2:3]
     total = white + black
-    grey = white / np.where(total > 0, total, 1.0)
-    return np.where(total >= 1, grey, _hue_to_rgb(hwb[..., 0]) * (1 - total) + white)
+    gray = white / np.where(total > 0, total, 1.0)
+    return np.where(total >= 1, gray, _hue_to_rgb(hwb[..., 0]) * (1 - total) + white)
 
 
 def _srgb_to_hwb(rgb: np.ndarray) -> np.ndarray:
@@ -226,7 +226,7 @@ def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target
     data = np.asarray(values)
     data = data.astype(np.float32 if data.dtype == np.float32 else np.float64)
     if data.ndim == 0 or data.shape[-1] != 3:
-        raise ValueError(f"expected colours along a last axis of 3, got shape {data.shape}")
+        raise ValueError(f"expected colors along a last axis of 3, got shape {data.shape}")
     up, down = _lineage(color_space(source)), _lineage(color_space(target))
     common = next(space for space in up if space in down)
     for space in up[:up.index(common)]:

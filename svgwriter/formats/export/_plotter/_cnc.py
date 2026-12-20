@@ -279,7 +279,7 @@ def to_gcode(
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
     >>> to_gcode(doc).splitlines()[:3]
-    ['G21 (millimetres)', 'G90 (absolute)', 'G17']
+    ['G21 (millimeters)', 'G90 (absolute)', 'G17']
 
     A slower pass for one layer:
 
@@ -289,7 +289,7 @@ def to_gcode(
     True
     """
     scene = flatten(document)
-    out = ["G21 (millimetres)", "G90 (absolute)", "G17",
+    out = ["G21 (millimeters)", "G90 (absolute)", "G17",
            f"(page {_n(scene.width * unit_mm)} x {_n(scene.height * unit_mm)} mm)"]
     up = ["M5"] if mode == "laser" else [f"G0 Z{_n(travel_z)}"]
     out += up

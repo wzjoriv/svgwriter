@@ -91,7 +91,7 @@ def by_label(root: Element, label: str) -> Element | None:
     """
     matches = [element for element in root.iter() if element.attributes.get(INKSCAPE_LABEL) == label]
     if len(matches) > 1:
-        raise KeyError(f"{len(matches)} elements are labelled {label!r}; give them ids to tell them apart")
+        raise KeyError(f"{len(matches)} elements are labeled {label!r}; give them ids to tell them apart")
     return matches[0] if matches else None
 
 

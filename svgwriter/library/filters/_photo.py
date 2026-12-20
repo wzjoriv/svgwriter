@@ -233,14 +233,14 @@ def sketch(amount: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
     >>> [child.tag for child in svg.filters.sketch().children]
     ['feColorMatrix', 'feConvolveMatrix', 'feColorMatrix']
     """
-    grey = FeColorMatrix(ColorMatrixType.MATRIX, list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0]
+    gray = FeColorMatrix(ColorMatrixType.MATRIX, list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0]
                          + list(ALPHA_ROW))
     edge = -amount
     edges = FeConvolveMatrix([edge, edge, edge, edge, 8 * amount, edge, edge, edge, edge], 3, divisor=1,
-                             preserve_alpha=True, in_=grey)
+                             preserve_alpha=True, in_=gray)
     paper = FeColorMatrix(ColorMatrixType.MATRIX, [-1, 0, 0, 0, 1, 0, -1, 0, 0, 1, 0, 0, -1, 0, 1] + list(ALPHA_ROW),
                           in_=edges)
-    return region(grey, edges, paper, margin="0%", extent="100%", **kwargs)
+    return region(gray, edges, paper, margin="0%", extent="100%", **kwargs)
 
 
 @filter

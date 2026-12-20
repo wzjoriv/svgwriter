@@ -19,7 +19,7 @@ def test_a_parsed_marker_with_a_view_box_renders_like_the_original():
     assert np.abs(again.rasterize() - doc.rasterize()).max() < 1e-6
 
 
-def test_a_pdf_colour_after_a_pattern_fill_paints_solid_again():
+def test_a_pdf_color_after_a_pattern_fill_paints_solid_again():
     doc = svg.Document(100, 50)
     dots = doc.define(svg.Pattern(svg.circle(5, 5, 3, fill="blue"), width=10, height=10, pattern_units="userSpaceOnUse"))
     doc.rect(0, 0, 40, 40, fill=dots, stroke="blue")
@@ -64,14 +64,14 @@ def test_an_excalidraw_image_keeps_its_place_among_the_shapes():
     assert [element["type"] for element in scene["elements"]] == ["line", "image", "line"]
 
 
-def test_a_gradient_without_a_vector_form_becomes_its_average_colour():
+def test_a_gradient_without_a_vector_form_becomes_its_average_color():
     doc = svg.Document(40, 40)
     doc.circle(20, 20, 15, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#000000")))
     element = json.loads(doc.export("excalidraw"))["elements"][0]
     assert element["backgroundColor"] == "#808080"
 
 
-def test_a_pptx_equation_reads_back_centred_in_its_box_at_its_size():
+def test_a_pptx_equation_reads_back_centerd_in_its_box_at_its_size():
     pytest.importorskip("pptx")
     doc = svg.Document(200, 100)
     formula = doc.add(svg.latex("x+1", display=True).translate(20, 30))

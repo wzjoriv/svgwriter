@@ -265,7 +265,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
 
     def __hash__(self) -> int:
         if self._channels.ndim != 1:
-            raise TypeError(f"unhashable: a colour array of shape {self.shape}")
+            raise TypeError(f"unhashable: a color array of shape {self.shape}")
         return hash(self._key())
 
     def __str__(self) -> str:
@@ -277,15 +277,15 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     def __svgwriter__(self) -> Any:
         """A swatch of this color over a checkerboard (``doc.add(color)``, notebook display)."""
         if self._channels.ndim != 1:
-            raise TypeError(f"a colour array of shape {self.shape} has no single swatch; index one colour first")
+            raise TypeError(f"a color array of shape {self.shape} has no single swatch; index one color first")
         return color_swatch(self)
 
     def _repr_svg_(self) -> str | None:
-        """The swatch in a notebook; a colour array shows as text (its ``repr``)."""
+        """The swatch in a notebook; a color array shows as text (its ``repr``)."""
         return None if self._channels.ndim != 1 else super()._repr_svg_()
 
     def _repr_png_(self) -> bytes | None:
-        """The swatch as PNG; None for a colour array."""
+        """The swatch as PNG; None for a color array."""
         return None if self._channels.ndim != 1 else super()._repr_png_()
 
 

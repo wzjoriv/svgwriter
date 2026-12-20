@@ -74,7 +74,7 @@ def test_arguments_broadcast_with_numpy_rules():
     (np.array([[255, 0, 0, 255], [0, 0, 255, 51]]), ["#ff0000", "#0000ff"], [1.0, 0.2]),
     ([svg.Color.from_string("#00000080"), "white"], ["#000000", "#ffffff"], [128 / 255, 1.0]),
 ])
-def test_colour_columns(fill, expected, alpha):
+def test_color_columns(fill, expected, alpha):
     batch = svg.batch.circles([0, 1], 0, 1, fill=fill)
     assert batch.column("fill").tolist() == expected
     if alpha is None:

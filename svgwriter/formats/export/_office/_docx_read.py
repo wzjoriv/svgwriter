@@ -265,7 +265,7 @@ def _run_style(properties: Any, scheme: dict[str, str] | None = None) -> tuple[d
     size = int(half_points) / HALF_POINTS_PER_UNIT if half_points else None
     if size is not None:
         style["font_size"] = size
-    color = _colour(properties.find(_w("color")), scheme or {})
+    color = _color(properties.find(_w("color")), scheme or {})
     if color:
         style["fill"] = color
     fonts = properties.find(_w("rFonts"))
@@ -345,7 +345,7 @@ def _shape(holder: Any, scheme: dict[str, str], x: float, y: float, width: float
     return outline(properties, x, y, width, height, scheme=scheme, style=next(holder.iter(f"{{{WPS}}}style"), None))
 
 
-def _colour(node: Any, scheme: dict[str, str]) -> str | None:
+def _color(node: Any, scheme: dict[str, str]) -> str | None:
     """A run's ``<w:color>`` as ``#rrggbb``: its theme color (with ``themeTint`` and ``themeShade``) or its value."""
     if node is None:
         return None
