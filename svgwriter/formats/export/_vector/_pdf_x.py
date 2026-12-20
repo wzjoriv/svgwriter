@@ -7,8 +7,8 @@ from __future__ import annotations
 import hashlib
 import uuid
 from typing import Literal, TypeAlias
-from xml.sax.saxutils import escape
 
+from ...._internal._escape import escape_text
 from ._constants import (
     CATALOG_METADATA_RE,
     MEDIA_BOX_ARRAY_RE,
@@ -138,8 +138,8 @@ def with_standard(data: bytes, standard: str, *, title: str | None = None, autho
     producer = producer_match.group(1).decode("latin-1") if producer_match else "svgwriter"
     title = title or PDF_STANDARD_TITLE
     pdf_date = b"(D:" + moment.replace("-", "").replace(":", "").replace("T", "").encode("ascii") + b")"
-    creator = f"\n<dc:creator><rdf:Seq><rdf:li>{escape(author)}</rdf:li></rdf:Seq></dc:creator>" if author else ""
-    xmp = XMP_PACKET.format(title=escape(title), creator=creator, date=moment, producer=escape(producer),
+    creator = f"\n<dc:creator><rdf:Seq><rdf:li>{escape_text(author)}</rdf:li></rdf:Seq></dc:creator>" if author else ""
+    xmp = XMP_PACKET.format(title=escape_text(title), creator=creator, date=moment, producer=escape_text(producer),
                             version=version.decode("ascii"), uuid=uuid.UUID(bytes=digest)).encode("utf-8")
     size = max(int(match.group(1)) for match in OBJECT_RE.finditer(data)) + 1
     catalog = CATALOG_METADATA_RE.sub(b"", object_body(data, root))

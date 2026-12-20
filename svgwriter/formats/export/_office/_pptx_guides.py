@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import math
 from typing import TYPE_CHECKING, Any
-from xml.sax.saxutils import quoteattr
 
+from ...._internal._escape import quote_attribute
 from ...._internal._losses import lost
 from ._constants import (
     A_NS,
@@ -96,7 +96,7 @@ def slide_guides(slide: Any, guides: list[SlideGuide], place: Place) -> None:
     entries = []
     for number, (orient, position, guide) in enumerate(guides, start=1):
         offset = place.dy if orient == GUIDE_ORIENT[0] else place.dx
-        name = f" name={quoteattr(guide.label)}" if guide.label else ""
+        name = f" name={quote_attribute(guide.label)}" if guide.label else ""
         color = ""
         if guide.color is not None:
             color = f'<p15:clr><a:srgbClr val="{srgb_hex(as_color(guide.color))}"/></p15:clr>'
