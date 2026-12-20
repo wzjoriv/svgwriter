@@ -169,6 +169,36 @@ class TestFollowing:
         doc.to_string()
         assert calls == [1] and wire is not None
 
+    def test_settling_one_document_leaves_another_alone(self, doc: svg.Document,
+                                                         monkeypatch: pytest.MonkeyPatch) -> None:
+        other = svg.Document(200, 100)
+        c, d = other.rect(0, 0, 20, 20), other.rect(100, 0, 20, 20)
+        far = other.line(c, d)
+        a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
+        near = doc.line(a, b)
+        redrawn: list[svg.Element] = []
+        redo = svg.Connector._follow_redo
+        monkeypatch.setattr(svg.Connector, "_follow_redo", lambda self: (redrawn.append(self), redo(self))[1])
+        d.translate(0, 40)
+        b.translate(20, 0)
+        svg.ops.settle(doc.root)
+        assert redrawn == [near] and str(near.d) == "M20 10 L120 10"
+        doc.to_string()
+        assert redrawn == [near]
+        other.to_string()
+        assert redrawn == [near, far] and str(far.d) == "M20 14 L100 46"
+
+    def test_follows_again_after_a_pass_over_its_document(self, doc: svg.Document) -> None:
+        a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
+        wire = doc.line(a, b)
+        svg.ops.settle(doc.root)
+        b.translate(20, 0)
+        svg.ops.settle(doc.root)
+        assert str(wire.d) == "M20 10 L120 10"
+        late = doc.line(b, a)
+        b.translate(20, 0)
+        assert str(late.d).startswith("M140") and "L140" in doc.to_string()
+
     def test_follows_ends_in_moved_groups(self, doc: svg.Document) -> None:
         group = doc.add(svg.Group())
         a, b = doc.rect(0, 0, 20, 20), group.rect(100, 0, 20, 20)

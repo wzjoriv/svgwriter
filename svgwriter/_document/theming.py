@@ -88,7 +88,7 @@ class Theming:
         from ..model.layout import settle
         from ..model.theme.sheet import applied, role_rules
 
-        with holding():
+        with holding(self.root):
             refresh_shared(self.root)
             follow_strokes(self.root)
             scheme = self.color_scheme
