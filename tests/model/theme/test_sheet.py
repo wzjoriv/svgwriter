@@ -149,3 +149,19 @@ def test_a_role_with_uninherited_properties_stays_on_the_definition():
     card = doc.define(svg.rect(0, 0, 10, 10).as_role("card"))
     doc.use(card, (5, 5), fill="red")
     assert "inherit" not in doc.to_string()
+
+
+def test_text_outside_a_document_measures_at_its_role_size() -> None:
+    caption = svg.text("Hello world").as_role("caption")
+    placed = svg.Document(200, 100).text("Hello world").as_role("caption")
+    assert caption.bbox == placed.bbox
+    assert caption.bbox.height < svg.text("Hello world").bbox.height
+
+
+def test_an_active_theme_styles_text_measured_outside_a_document() -> None:
+    big = svg.themes.get("light").replace(fonts={"sizes": {"caption": 40}})
+    with big:
+        caption = svg.text("Hi").as_role("caption")
+        loose = caption.bbox
+    assert loose == svg.Document(100, 100, theme=big).add(svg.text("Hi").as_role("caption")).bbox
+    assert loose.height > svg.text("Hi").bbox.height

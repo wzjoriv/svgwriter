@@ -259,7 +259,9 @@ def rules_of(root: Element) -> RuleSet:
     """Collect the rules of every ``<style>`` element under an element.
 
     Rules a document attaches to its root by class name (its theme's role styles) come first, for the
-    classes the tree uses, so measuring before output sees the same styles as the output.
+    classes the tree uses, so measuring before output sees the same styles as the output. A tree outside
+    any ``<svg>`` uses the role styles of the theme in effect (an active ``with theme:`` block, else the
+    default theme), so a layout built before it joins a document measures themed text at its role's size.
 
     Parameters
     ----------
@@ -288,6 +290,8 @@ def rules_of(root: Element) -> RuleSet:
     if known is not None and known[0] is root:
         return known[1]
     marker, attached = generation(), root.__dict__.get(ROOT_RULES)
+    if attached is None and root.tag != "svg":
+        attached = _loose_rules()
     kept = root.__dict__.get(RULES_KEPT)
     if kept is not None and kept[0] is marker and kept[1] is attached:
         shared: RuleSet = kept[2]
@@ -297,6 +301,15 @@ def rules_of(root: Element) -> RuleSet:
     if cache is not None:
         cache[id(root)] = (root, shared)
     return shared
+
+
+def _loose_rules() -> dict[str, list[Rule]]:
+    """The role rules of the theme in effect, for a tree that is not in a document."""
+    from ..theme._constants import DEFAULT_THEME
+    from ..theme.sheet import role_rules
+    from ..theme.theme import active_theme, themes
+
+    return role_rules(active_theme() or themes.get(DEFAULT_THEME))
 
 
 def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
