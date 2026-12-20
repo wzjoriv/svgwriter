@@ -24,7 +24,8 @@ What it shows:
 - 3D with `scene3d` (`components/product.py`): each keycap is two rounded, tapered blocks (a `Mesh` built
   from a ring of corner points) on a plate in a rounded case, tilted to a typing angle and seen through a
   `PerspectiveCamera`. The legends are the flat keyboard's own `legends` stacks, mapped onto each cap's top
-  face with `View3D.project`, which also places the badge text and the blurred contact shadow.
+  face with `View3D.project`, which also places the badge text and the blurred contact shadow. The three
+  status lights are a `Stack3D` row.
 - `@svg.widgets.controls` with `ThemePicker`, `Segmented`, `Dropdown`, `SwatchPicker`, `Slider`, `Toggle`,
   `ColorPicker` and `TextInput`; the function's keyword defaults are the starting values, so no control repeats one.
 - Theme files listed under `[themes]` in `svgwriter.toml` (`theme.toml`, `theme-dark.toml`, and

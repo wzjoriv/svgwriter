@@ -1,12 +1,12 @@
 """The two hands: the player's held up close and fanned towards the viewer, the opponent's held up across the mat
 with the backs towards us."""
 
-import math
 from collections.abc import Sequence
 
 import svgwriter as svg
+from svgwriter import scene3d
 
-from .stage import CARD, FRAME, MAT, Placement, Stage, vec
+from .stage import CARD, FRAME, MAT, Stage, upright, vec
 
 FAN = 9.0
 """Degrees between two neighbors in a fan."""
@@ -14,6 +14,8 @@ NEAR_SCALE = 0.78
 """Size of a card in the player's hand, as a share of the card drawing."""
 SHOWN = 0.72
 """Share of the middle card of the player's hand above the bottom edge of the picture."""
+LEAN = 18
+"""Degrees the opponent's hand leans back from upright."""
 REACH = 2.0
 """Distance from the player's cards to the point they fan about, in card heights."""
 
@@ -39,15 +41,9 @@ def player_hand(cards: Sequence[svg.Element], width: float, height: float) -> sv
 
 def opponent_hand(stage: Stage, backs: Sequence[svg.Element], width: float, height: float) -> svg.Group:
     """*backs* held up past the far edge of the mat, fanned, leaning back a little, seen from behind."""
+    held = scene3d.Group3D().translate(0, -1.05, -MAT[1] / 2 - 0.5).rotate_x(-LEAN)
+    fan = held.add(scene3d.Arc3D(*(scene3d.Node() for _ in backs), axis="z", radius=CARD[1] * 1.15, step=FAN * 1.2))
     hand = svg.Group()
-    count = len(backs)
-    lean = math.radians(18)
-    up = vec(0, math.cos(lean), -math.sin(lean))
-    pivot = vec(0, -1.05, -MAT[1] / 2 - 0.5)
-    for index, back in enumerate(backs):
-        angle = math.radians((index - (count - 1) / 2) * FAN * 1.2)
-        rise = up * math.cos(angle) + vec(math.sin(angle), 0, 0)
-        across = vec(math.cos(angle), 0, 0) - up * math.sin(angle)
-        center = pivot + rise * (CARD[1] * 1.15) + vec(0, 0, -0.004 * index)
-        hand.add(stage.decal(back, width, height, Placement(center, across, -rise)))
+    for index, (back, slot) in enumerate(zip(backs, fan, strict=True)):
+        hand.add(stage.decal(back, width, height, upright(slot, nudge=vec(0, 0, -0.004 * index))))
     return hand

@@ -62,6 +62,14 @@ def flat(x: float, z: float, *, y: float = MAT_TOP, turned: bool = False, size: 
     return Placement(vec(x, y, z), vec(sign, 0, 0), vec(0, 0, sign), size)
 
 
+def upright(node: scene3d.Node, *, nudge: Vector | None = None, size: tuple[float, float] = CARD) -> Placement:
+    """A rectangle standing where *node* is in the world, facing its +z: its top edge along the node's +y,
+    moved by *nudge*."""
+    matrix = np.asarray(node.world_matrix)
+    center = matrix[:3, 3] if nudge is None else matrix[:3, 3] + nudge
+    return Placement(center, matrix[:3, 0], -matrix[:3, 1], size)
+
+
 class Stage:
     """The rendered table, mat and deck piles, and the projection from the world to the picture."""
 
