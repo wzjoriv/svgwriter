@@ -94,6 +94,19 @@ def test_markers_count():
     assert box.x <= 10 - 4 and box.x + box.width >= 50 + 4
 
 
+def test_markers_on_a_group_grow_only_the_shapes_that_take_markers():
+    arrow = svg.Marker(svg.path("M0,0 L4,2 L0,4 z"), marker_width=4, marker_height=4, ref_x=0, ref_y=2,
+                       id="tip")
+    doc = svg.Document(100, 100)
+    doc.add(arrow)
+    group = doc.add(svg.group(svg.rect(10, 10, 40, 20), svg.circle(70, 70, 5), marker_end=arrow, stroke="black"))
+    rect, circle = group.children
+    assert rect.visual_bbox == svg.BBox(9.5, 9.5, 41, 21)
+    assert circle.visual_bbox == svg.BBox(64.5, 64.5, 11, 11)
+    group.add(svg.line(10, 90, 50, 90))
+    assert group.visual_bbox.x + group.visual_bbox.width >= 50 + 4
+
+
 def test_none_without_extent():
     assert svg.group().visual_bbox is None
 

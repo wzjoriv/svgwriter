@@ -7,6 +7,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
+from ._constants import MARKABLE
+
 if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.pathdata.data import BBox
@@ -85,6 +87,8 @@ def _markers(element: Element) -> float:
     from ._tree import resolve
 
     reach = 0.0
+    if element.tag not in MARKABLE:
+        return reach
     for name in MARKER_PROPERTIES:
         marker = resolve(element, element.computed(name))
         if marker is None or marker.tag != "marker":
