@@ -1,6 +1,5 @@
 import subprocess
 import sys
-from importlib import metadata
 
 import numpy as np
 import pytest
@@ -110,12 +109,8 @@ def test_registering_needs_a_kind_or_attribute():
         svg.registry.interpolator(lambda a, b, t: a, kind=int, name="number")
 
 
-def test_plugins_load_from_entry_points(monkeypatch, tmp_path):
-    (tmp_path / "svgwriter_halfway.py").write_text(PLUGIN, encoding="utf-8")
-    monkeypatch.syspath_prepend(str(tmp_path))
-    point = metadata.EntryPoint("halfway", "svgwriter_halfway:halfway", INTERPOLATORS.group)
-    monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == INTERPOLATORS.group else [])
-    monkeypatch.setattr(INTERPOLATORS, "_plugins_loaded", False)
+def test_plugins_load_from_entry_points(monkeypatch, entry_point):
+    entry_point(INTERPOLATORS, "halfway", source=PLUGIN, attr="halfway")
     monkeypatch.setattr(INTERPOLATORS, "_rules", None)
     state = INTERPOLATORS.state()
     try:

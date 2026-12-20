@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import io
 import os
 import sys
+import types
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from importlib import metadata
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -18,6 +22,7 @@ import svgwriter as svg  # noqa: E402
 from svgwriter.model.elements import Element  # noqa: E402
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
+FONT_EM = 1000
 
 REQUIRED_ARGS: dict[str, Callable[[], Element]] = {
     "hkern": lambda: svg.elements.HKern(-10, u1="A", u2="V"),
@@ -46,7 +51,56 @@ def roundtrip(element: Element, **options: object) -> tuple[str, str]:
     return first, second
 
 
+def box_font(family: str) -> bytes:
+    """A one-glyph TrueType font: 'A' is a 600 x 700 box."""
+    builder = pytest.importorskip("fontTools.fontBuilder")
+    pens = pytest.importorskip("fontTools.pens.ttGlyphPen")
+    fb = builder.FontBuilder(FONT_EM, isTTF=True)
+    fb.setupGlyphOrder([".notdef", "A"])
+    fb.setupCharacterMap({ord("A"): "A"})
+    pen = pens.TTGlyphPen(None)
+    pen.moveTo((0, 0))
+    pen.lineTo((0, 700))
+    pen.lineTo((600, 700))
+    pen.lineTo((600, 0))
+    pen.closePath()
+    fb.setupGlyf({".notdef": pens.TTGlyphPen(None).glyph(), "A": pen.glyph()})
+    fb.setupHorizontalMetrics({".notdef": (500, 0), "A": (700, 0)})
+    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    fb.setupNameTable({"familyName": family, "styleName": "Regular"})
+    fb.setupOS2()
+    fb.setupPost()
+    buffer = io.BytesIO()
+    fb.save(buffer)
+    return buffer.getvalue()
+
+
 ALL_TAGS = sorted(svg.Element.registered())
+
+
+@pytest.fixture
+def entry_point(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Callable[..., None]:
+    """Offer one plugin to *registry* as an entry point, the way an installed package would.
+
+    ``entry_point(registry, name, entry)`` serves the object *entry*; ``entry_point(registry, name,
+    source="...", attr="plugin")`` writes *source* as a module in ``tmp_path`` and serves its *attr*.
+    The registry loads its plugins again on its next lookup.
+    """
+
+    def install(registry: Any, name: str, entry: object = None, *, source: str | None = None, attr: str = "entry") -> None:
+        module_name = "svgwriter_zz_" + "".join(char if char.isalnum() else "_" for char in name)
+        if source is None:
+            module = types.ModuleType(module_name)
+            setattr(module, attr, entry)
+            monkeypatch.setitem(sys.modules, module_name, module)
+        else:
+            (tmp_path / f"{module_name}.py").write_text(source, encoding="utf-8")
+            monkeypatch.syspath_prepend(str(tmp_path))
+        point = metadata.EntryPoint(name, f"{module_name}:{attr}", registry.group)
+        monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == registry.group else [])
+        monkeypatch.setattr(registry, "_plugins_loaded", False)
+
+    return install
 
 
 @pytest.fixture(params=ALL_TAGS)

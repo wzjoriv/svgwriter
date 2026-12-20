@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import sys
-import types
-from importlib import metadata
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -108,14 +106,9 @@ def test_sizes_register_by_call() -> None:
 
 
 @pytest.mark.parametrize("kind", list(ENTRIES))
-def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_plugins_load_from_entry_points(kind: str, entry_point: Callable[..., None]) -> None:
     registry = getattr(svg.registry, kind)
-    module = types.ModuleType("svgwriter_zz_plugin")
-    module.entry = ENTRIES[kind]  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, module.__name__, module)
-    point = metadata.EntryPoint("zz_plugin", f"{module.__name__}:entry", registry.group)
-    monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == registry.group else [])
-    monkeypatch.setattr(registry, "_plugins_loaded", False)
+    entry_point(registry, "zz_plugin", ENTRIES[kind])
     try:
         assert "zz_plugin" in registry.list() and registry.get("zz_plugin") is not None
     finally:
