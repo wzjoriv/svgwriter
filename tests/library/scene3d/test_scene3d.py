@@ -169,6 +169,36 @@ def test_theme_palette_names_follow_the_active_theme() -> None:
     assert material.rgb == svg.themes.light.palette["accent"].rgb
 
 
+def test_palette_names_follow_the_document_theme_when_written() -> None:
+    dark, light = svg.themes.dark.palette["accent"].hex, svg.themes.light.palette["accent"].hex
+    doc = svg.Document(100, 100, theme="dark")
+    view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _orbit(), width=100, height=100))
+    view.translate(5, 0)
+    written = doc.to_string()
+    assert "translate" in written and light.lower() not in written.lower()
+    assert {face.fill.hex for face in view.faces} != set() and doc.to_string() == written
+    flat = svg.Document(100, 100, theme="dark")
+    flat.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
+    assert dark.lower() in flat.to_string().lower()
+
+
+def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
+    class Night(svg.video.Scene):
+        width, height, theme = 100, 100, "dark"
+
+        def build(self, doc: svg.Document) -> None:
+            doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
+
+    written = Night().document.to_string().lower()
+    assert svg.themes.dark.palette["accent"].hex.lower() in written
+    assert svg.themes.light.palette["accent"].hex.lower() not in written
+
+
+def test_plain_colors_are_not_redrawn_for_another_theme() -> None:
+    view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), _orbit())
+    assert "_painted" not in view.__dict__
+
+
 def test_view_is_a_group_sized_to_the_viewport() -> None:
     world = scene3d.World(background="white")
     world.add(scene3d.sphere(segments=12, rings=6))

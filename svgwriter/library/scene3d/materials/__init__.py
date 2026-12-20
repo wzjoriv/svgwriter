@@ -15,7 +15,7 @@ import numpy as np
 from ...._internal._pictured import Pictured
 from ...._internal._presets import MATERIALS
 from ....model.color import Color
-from ....model.theme.theme import THEMES, active_theme
+from ....model.theme.theme import THEMES, active_theme, note_theme_read
 from .._constants import AMBIENT, DEFAULT_COLOR
 
 if TYPE_CHECKING:
@@ -73,6 +73,9 @@ class Material(Pictured):
     def rgb(self) -> tuple[float, float, float]:
         """The base color as red, green and blue from 0 to 1, palette names read from the active theme.
 
+        A :class:`~svgwriter.scene3d.View3D` drawn with a palette name follows the theme of the document it is
+        written in: a dark document redraws it with the dark palette.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -85,6 +88,7 @@ class Material(Pictured):
         if isinstance(color, str):
             palette = (active_theme() or THEMES.get("light")).palette
             if color in palette.keys():
+                note_theme_read()
                 color = palette[color]
         red, green, blue = (color if isinstance(color, Color) else Color(color)).rgb  # type: ignore[arg-type]
         return (float(red), float(green), float(blue))

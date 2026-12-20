@@ -28,7 +28,7 @@ from ._constants import (
 )
 from ._files import ThemeFiles
 from ._motion import check_motion, motion_defaults, motion_of
-from ._recipes import note_theme_read, remember_definition, remember_effect, theme_probe
+from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from ._validate import suggest
@@ -41,7 +41,7 @@ if TYPE_CHECKING:
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
-           "remember_effect", "role_state", "set_document_theme", "theme_probe"]
+           "note_theme_read", "remember_effect", "remember_redraw", "role_state", "set_document_theme", "theme_probe"]
 
 
 def _builtin_themes() -> None:

@@ -46,7 +46,9 @@ class View3D(Group):
     The view is a group: one ``<path>`` per visible face, painted back to front, over a rectangle the size
     of the view when a background paints it (a view with nothing to draw keeps an unpainted one, so it still has
     its size), so it places, aligns, scales and exports like any element; without a background it measures as the
-    faces it shows. It renders once, when made; make a new view to see later changes to the world.
+    faces it shows. It renders once, when made; make a new view to see later changes to the world. Materials
+    named by palette color (``Lambert("accent")``) follow the theme of the document the view is written in, so a
+    view made before that theme is in effect (in :meth:`Scene.build <svgwriter.video.Scene.build>`) paints with it.
 
     Parameters
     ----------
@@ -123,7 +125,8 @@ class View3D(Group):
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, **kwargs: Any) -> None:
-        from .render import check_modes, render
+        from ...model.theme.theme import remember_redraw, theme_probe
+        from .render import check_modes, render_shaded
         from .render.emit import face_path
 
         across, down = float(width), float(height)
@@ -136,11 +139,16 @@ class View3D(Group):
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
-        faces = render(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam))
+        with theme_probe() as themed:
+            faces, sources, shade = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden,
+                                                  seam=float(seam))
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
         for face in faces:
             self.add(face_path(face))
+        if themed[0]:
+            self._painted = (faces, sources, shade)
+            remember_redraw(self, _repaint)
         self._world = world
         self._camera = camera
         self._size = (across, down)
@@ -285,6 +293,31 @@ class View3D(Group):
         eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
+
+
+def _repaint(view: View3D) -> None:
+    """Paint *view*'s faces again from their materials, under the theme in effect (a document's, as it is written).
+
+    A view whose face paths were added or removed since it was drawn keeps its colors.
+    """
+    from dataclasses import replace
+
+    from ...model.color import Color
+    from .render.emit import face_path
+
+    faces, sources, shade = view.__dict__["_painted"]
+    children = list(view.children)
+    places = [number for number, child in enumerate(children) if isinstance(child, Path)]
+    if len(places) != len(faces):
+        return
+    hexes = np.ravel(Color(shade()).hex)
+    for place, face, source in zip(places, faces, sources, strict=True):
+        children[place] = face_path(replace(face, fill=str(hexes[source])))
+    for child in view.children:
+        child.parent = None
+    view.children = []
+    for child in children:
+        view.add(child)
 
 
 def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
