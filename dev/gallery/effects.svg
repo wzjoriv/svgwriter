@@ -90,10 +90,10 @@
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
     <filter id="filter4" x="0.3703" y="-0.9" width="0.1927" height="2.8" color-interpolation-filters="sRGB">
-      <feTurbulence id="feTurbulence2" baseFrequency="0.0315 0.0882" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
-        <animate attributeName="baseFrequency" values="0.0315 0.0882;0.0378 0.126;0.0277 0.1071;0.0315 0.0882" dur="1.2s" repeatCount="indefinite"/>
+      <feTurbulence id="feTurbulence2" baseFrequency="0.0252 0.063" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
+        <animate attributeName="baseFrequency" values="0.0252 0.063;0.0302 0.0819;0.0227 0.0731;0.0252 0.063" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="3.967" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
+      <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="2.38" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
       <feGaussianBlur id="feGaussianBlur5" in="feDisplacementMap2-out" stdDeviation="3.174" result="feGaussianBlur5-out"/>
       <feFlood id="feFlood3" flood-color="#ff7b00" flood-opacity="1" result="feFlood3-out"/>
       <feComposite id="feComposite5" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite5-out"/>
