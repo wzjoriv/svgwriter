@@ -375,3 +375,13 @@ def test_format_and_renderer_names_match_their_registries():
     names = typing.get_args(typing.get_args(svg.types.FormatName)[0])
     assert set(names) == set(svg.formats.list())
     assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)
+
+
+@pytest.mark.parametrize("preset", ["filters.drop_shadow", "markers.arrow", "patterns.dots", "gradients.sunset"])
+def test_preset_runtime_signatures_spell_out_keywords(preset):
+    import inspect
+
+    module, name = preset.split(".")
+    parameters = inspect.signature(getattr(getattr(svg, module), name)).parameters
+    assert "stroke_width" in parameters and "id" in parameters
+    assert list(parameters.values())[-1].kind is inspect.Parameter.VAR_KEYWORD

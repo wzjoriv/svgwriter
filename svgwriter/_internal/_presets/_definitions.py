@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
@@ -78,7 +79,36 @@ class DefinitionPresets(Registry[Callable[..., D]]):
                 remember_definition(result, item, args, kwargs)
             return result
 
+        wrapper.__signature__ = with_keywords(item, types()[0])  # type: ignore[attr-defined]
         return wrapper
+
+
+@functools.cache
+def _keywords(cls: type) -> tuple[inspect.Parameter, ...]:
+    return tuple(p for p in inspect.signature(cls).parameters.values() if p.kind is inspect.Parameter.KEYWORD_ONLY)
+
+
+def with_keywords(function: Callable[..., Any], cls: type) -> inspect.Signature:
+    """*function*'s signature with the keyword-only parameters of *cls* its ``**kwargs`` passes on spelled out.
+
+    Notebooks and editors without stubs (Jupyter's Shift-Tab, jedi) then list ``stroke_width=``, ``filter_units=``
+    and the rest, as the stubs do.
+
+    Examples
+    --------
+    >>> from svgwriter.model.elements import Marker
+    >>> def tip(size: float = 4, **kwargs): ...
+    >>> signature = with_keywords(tip, Marker)
+    >>> list(signature.parameters)[:2], "marker_width" in signature.parameters, list(signature.parameters)[-1]
+    (['size', 'ref_x'], True, 'kwargs')
+    """
+    own = inspect.signature(function)
+    params = list(own.parameters.values())
+    if not params or params[-1].kind is not inspect.Parameter.VAR_KEYWORD:
+        return own
+    names = {p.name for p in params}
+    extra = [p for p in _keywords(cls) if p.name not in names]
+    return own.replace(parameters=[*params[:-1], *extra, params[-1]])
 
 
 def _types(*names: str) -> Callable[[], tuple[type, ...]]:
