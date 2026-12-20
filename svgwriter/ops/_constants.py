@@ -74,6 +74,7 @@ __all__ = [
     "STAMP_STYLES",
     "STANDARD_INPUTS",
     "STROKE_PAINT",
+    "SMOOTH_TENSION",
     "TAPER_SAMPLES",
     "TAPER_WIDTHS",
     "TRANSFER_CHANNELS",
@@ -189,6 +190,8 @@ WIREFRAME_DROPPED: Final = ("filter", "mask", "clip-path", "opacity", "fill-opac
 STAMP_STYLES: Final = {"rotate": "kRotate_Style", "translate": "kTranslate_Style", "morph": "kMorph_Style"}
 """How a stamped shape follows its path, and the skia style for each."""
 TAPER_SAMPLES: Final = 64
+SMOOTH_TENSION: Final = 0.0
+"""Tension of a smoothed outline: the loosest curve through its vertices."""
 """Points a tapered stroke takes along each part of its line."""
 TAPER_WIDTHS: Final = (1.0, 6.0, 1.0)
 """Default ``taper`` widths, in CSS pixels: thin at both ends, full in the middle."""

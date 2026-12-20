@@ -103,12 +103,13 @@ The Guide column links to the section that shows each registry in use.
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | [Renderers](../guides/extending/formats.md#renderers) |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | [Formats of your own](../guides/clipboard.md#formats-of-your-own) |
 
-**Color**: spaces and ICC profiles, browsed as `svg.colors.spaces` and `svg.colors.profiles`.
+**Color**: spaces, ICC profiles and ramps, browsed as `svg.colors.spaces`, `svg.colors.profiles` and `svg.colors.ramps`.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
 | `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
+| `svg.registry.ramp` | an `svg.colors.Ramp`: colors at stops, blended in a color space (`svg.registry.ramp(ramp, name=)`); the built-in colormaps (`viridis`, `turbo`, ...) are ramps | `svg.batch.colormap(name, values)`, `svg.charts.ColorBar`, `svg.charts.Scatter(colormap=)`, `svg.gradients.blend(ramp)`; `svg.colors.ramps` | [Ramps](../guides/colors-and-images.md#ramps) |
 
 **Tools**
 

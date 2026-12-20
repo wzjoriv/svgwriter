@@ -8,6 +8,11 @@ import re
 from typing import Final
 
 __all__ = [
+    "RAMPS",
+    "RAMP_PREVIEW",
+    "RAMP_SAMPLES",
+    "RAMP_SPACE",
+    "STOP_DECIMALS",
     "A98_GAMMA",
     "A98_TO_XYZ",
     "BRADFORD_D50_TO_D65",
@@ -382,3 +387,28 @@ LMS_TO_OKLAB: Final = ((0.2104542683093140, 0.7936177747023054, -0.0040720430116
 OKLAB_TO_LMS: Final = ((1.0, 0.3963377773761749, 0.2158037573099136),
                        (1.0, -0.1055613458156586, -0.0638541728258133),
                        (1.0, -0.0894841775298119, -1.2914855480194092))
+
+RAMPS: Final[dict[str, tuple[str, ...]]] = {
+    "viridis": ("#440154", "#482878", "#3e4989", "#31688e", "#26828e", "#1f9e89", "#35b779", "#6ece58",
+                "#b5de2b", "#fde725"),
+    "plasma": ("#0d0887", "#46039f", "#7201a8", "#9c179e", "#bd3786", "#d8576b", "#ed7953", "#fb9f3a",
+               "#fdca26", "#f0f921"),
+    "inferno": ("#000004", "#1b0c41", "#4a0c6b", "#781c6d", "#a52c60", "#cf4446", "#ed6925", "#fb9b06",
+                "#f7d13d", "#fcffa4"),
+    "magma": ("#000004", "#180f3d", "#440f76", "#721f81", "#9e2f7f", "#cd4071", "#f1605d", "#fd9668",
+              "#feca8d", "#fcfdbf"),
+    "cividis": ("#00224e", "#123570", "#3b496c", "#575d6d", "#707173", "#8a8678", "#a59c74", "#c3b369",
+                "#e1cc55", "#fee838"),
+    "turbo": ("#30123b", "#4662d7", "#36aaf9", "#1ae4b6", "#72fe5e", "#c8ef34", "#faba39", "#f66b19",
+              "#ca2a04", "#7a0403"),
+    "grays": ("#000000", "#ffffff"),
+}
+"""The built-in ramps: perceptual colormaps as evenly spaced colors, blended in sRGB."""
+RAMP_SPACE: Final = "oklch"
+"""The color space ramps blend in unless told otherwise."""
+RAMP_SAMPLES: Final = 4
+"""Extra gradient stops read between each pair of ramp colors."""
+RAMP_PREVIEW: Final = (120.0, 16.0)
+"""Width and height of a ramp's preview bar."""
+STOP_DECIMALS: Final = 4
+"""Decimals of gradient stop offsets and ends."""

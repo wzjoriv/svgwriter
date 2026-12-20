@@ -46,6 +46,8 @@ if TYPE_CHECKING:
         Band: type[svgwriter.library.charts.Band]
         bar: type[svgwriter.library.charts.Bar]
         Bar: type[svgwriter.library.charts.Bar]
+        colorbar: type[svgwriter.library.charts.ColorBar]
+        ColorBar: type[svgwriter.library.charts.ColorBar]
         donut: type[svgwriter.library.charts.Donut]
         Donut: type[svgwriter.library.charts.Donut]
         histogram: type[svgwriter.library.charts.Histogram]

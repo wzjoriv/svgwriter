@@ -10,14 +10,16 @@ What it shows:
 
 - The screens as layouts inside a phone frame (`components/phone.py`): a big temperature, an icon and an hourly
   strip in an `HStack`, with detail tiles in a `Grid` (`components/today.py`); the week as rows with range bars
-  whose colors come from `svg.batch.colormap` over a ramp of your own colors (`components/forecast.py`); and a
-  rain radar with blurred rain cells, towns, a time line and a legend (`components/radar.py`).
+  whose colors come from a `svg.colors.Ramp` of your own colors (`components/forecast.py`); and a rain radar with
+  blurred rain cells, towns, a time line and a legend over a coastline drawn with `smooth()` through points along
+  the shore (`components/radar.py`).
 - Weather icons from circles merged with `svg.ops.union` and cut with `svg.ops.difference` (`components/icons.py`).
-- The next 24 hours as a `svg.charts.Plot`: the temperature as a line with markers over the rain as bars on a
-  second axis (`right=`), with a horizontal legend (`components/hourly.py`).
+- The next 24 hours as a `svg.charts.Plot`: the temperature as a smooth line (`curve="smooth"`) with markers
+  over the rain as bars on a second axis (`right=`), with a horizontal legend (`components/hourly.py`).
 - The region in 3D (`components/terrain.py`): one `scene3d.surface` height field whose cells take a temperature
-  color (`face_colors=`), a flat sea plane that draws the coastline where it meets the hills, and the towns
-  pinned on the ground with `View3D.project`.
+  color read from the same ramp (`ramp.at(temperatures)` as `face_colors=`, keyed by a `svg.charts.ColorBar`), a
+  flat sea plane that draws the coastline where it meets the hills, and the towns pinned on the ground with
+  `View3D.project`.
 - `fall` and `drift`, per-frame animations from `animations/`, attached to the rain streaks and the rain cells.
 - The data in `assets/data/`: `hourly.csv`, `daily.csv` and `towns.csv`; every color is a palette entry or role
   in `theme.toml`.

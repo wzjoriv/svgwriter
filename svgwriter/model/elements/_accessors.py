@@ -301,6 +301,7 @@ class PathEffects(PresetAccessor["Path"]):
     if TYPE_CHECKING:
         dash = _preset(_path_effects.dash)
         roughen = _preset(_path_effects.roughen)
+        smooth = _preset(_path_effects.smooth)
         stamp = _preset(_path_effects.stamp)
         taper = _preset(_path_effects.taper)
 

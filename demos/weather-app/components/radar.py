@@ -23,14 +23,12 @@ def to_screen(x: float, z: float) -> tuple[float, float]:
 
 
 def coast() -> svg.Path:
-    """The land: everything above a wavy coastline."""
+    """The land: everything above a wavy coastline, a smooth curve through points along the shore."""
     width, height = SCREEN
     shore = to_screen(0, COAST)[1]
     points = [(width * step / 12, shore + 16 * math.sin(step * 1.3) + 6 * math.sin(step * 2.9 + 1)) for step in range(13)]
-    outline = svg.path().move_to(0, 0).line_to(width, 0).line_to(*points[-1])
-    for (x1, y1), (x2, y2) in zip(reversed(points[1:]), reversed(points[:-1]), strict=True):
-        outline.quad_to(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2)
-    return outline.line_to(*points[0]).close().as_role("map.land")
+    land = svg.polygon([(0, 0), (width, 0), *reversed(points)])
+    return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("map.land")
 
 
 def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:

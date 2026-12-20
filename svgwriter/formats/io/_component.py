@@ -58,6 +58,7 @@ from ..._internal._numbers import format_number
 from ..._internal._parts import PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
+from ...model.color.ramp import Ramp
 from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
@@ -347,6 +348,9 @@ class _Encoder:
             return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
         if isinstance(value, Length):
             return {"$length": [value.value, value.unit.value]}
+        if isinstance(value, Ramp):
+            return {"$ramp": [self.encode(color, depth + 1) for color in value.colors], "stops": list(value.stops),
+                    "space": value.space, "name": value.name}
         raise _Unsupported(_describe(value))
 
 
@@ -418,6 +422,13 @@ class _Decoder:
             from ...model.units import length
 
             return length(float(body[0]), str(body[1]))
+        if tag == "$ramp" and isinstance(body, list):
+            try:
+                space = {"space": str(value["space"])} if "space" in value else {}
+                return Ramp([self.decode(color, depth + 1) for color in body], value.get("stops"),
+                            name=value.get("name"), **space)
+            except (TypeError, ValueError) as error:
+                raise _Damaged(f"a ramp is not valid: {error}") from None
         raise _Damaged(f"unknown value {tag!r}")
 
 

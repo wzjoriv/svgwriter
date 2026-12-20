@@ -273,6 +273,9 @@ class Line(Chart):
         Size of the whole chart. Defaults to 360 by 220.
     markers : bool, optional
         Draw a dot on each point. Defaults to False.
+    curve : {"linear", "smooth"}, optional
+        Straight lines between the points, or a smooth curve through them (:func:`svgwriter.ops.smooth`).
+        Defaults to "linear".
     highlight : int, str or list, optional
         Series to draw in the accent color, the rest grayed. Defaults to None.
     values : bool, optional
@@ -294,6 +297,9 @@ class Line(Chart):
     >>> chart = svg.charts.Line({"north": [3, 5, 4], "south": [2, 4, 6]}, labels=["Jan", "Feb", "Mar"], markers=True)
     >>> len(chart.find_all("path"))
     2
+    >>> smooth = svg.charts.Line([3, 5, 4, 6], curve="smooth")
+    >>> "C" in str(smooth.find_all("path")[0].d)
+    True
     """
 
     data: Any
@@ -302,6 +308,7 @@ class Line(Chart):
     width: float = CHART_WIDTH
     height: float = CHART_HEIGHT
     markers: bool = False
+    curve: Literal["linear", "smooth"] = "linear"
     highlight: Any = None
     values: bool = False
     value_scale: Literal["linear", "log"] = "linear"
@@ -371,6 +378,7 @@ class Line(Chart):
         given = self._positions(table)
         xs = frame.left + (locate(frame.x, table.categories) if given is None else frame.x.map(given))
         picked = highlighted(self.highlight, table.names, type(self).__name__)
+        smooth = _choice(self.curve, ("linear", "smooth"), "curve") == "smooth"
         order = sorted(range(len(table.names)), key=lambda index: index in picked)
         layers: list[list[Element]] = [[], [], []]
         for index in order:
@@ -378,12 +386,13 @@ class Line(Chart):
             shown = np.isfinite(tops[index])
             if self._area:
                 floor = frame.top + frame.y.map(bases[index])
-                outline = [*zip(xs, ys, strict=True), *reversed(list(zip(xs, floor, strict=True)))]
-                fill = paint(Polygon([(float(a), float(b)) for a, b in outline]), index, "series", picked or None,
-                             self.colors, start=start)
+                outline = [(float(a), float(b)) for a, b in
+                           (*zip(xs, ys, strict=True), *reversed(list(zip(xs, floor, strict=True))))]
+                shape = Path(_smooth_area(outline)) if smooth else Polygon(outline)
+                fill = paint(shape, index, "series", picked or None, self.colors, start=start)
                 fill.set("fill-opacity", STACKED_AREA_OPACITY if getattr(self, "stacked", False) else AREA_OPACITY)
                 layers[0].append(fill)
-            layers[1].append(paint(Path(_polyline(xs, ys, shown)), index, "line", picked or None, self.colors,
+            layers[1].append(paint(Path(_polyline(xs, ys, shown, smooth=smooth)), index, "line", picked or None, self.colors,
                                    start=start))
             if self.markers:
                 layers[2] += _dots(xs[shown], ys[shown], index, picked or None, self.colors, start)
@@ -394,8 +403,8 @@ class Line(Chart):
         return layers[0] + layers[1] + layers[2]
 
 
-def _polyline(xs: np.ndarray, ys: np.ndarray, shown: np.ndarray) -> str:
-    """Path data through the shown points, starting a new run after each gap."""
+def _polyline(xs: np.ndarray, ys: np.ndarray, shown: np.ndarray, *, smooth: bool = False) -> str:
+    """Path data through the shown points, starting a new run after each gap; curved through them when *smooth*."""
     parts, pen = [], False
     for x, y, ok in zip(xs, ys, shown, strict=True):
         if not ok:
@@ -403,7 +412,21 @@ def _polyline(xs: np.ndarray, ys: np.ndarray, shown: np.ndarray) -> str:
             continue
         parts.append(f"{'L' if pen else 'M'}{x:.2f} {y:.2f}")
         pen = True
-    return " ".join(parts)
+    data = " ".join(parts)
+    if not smooth or not data:
+        return data
+    from ...ops.smooth import smooth as smoothed
+
+    return str(smoothed(data))
+
+
+def _smooth_area(outline: list[tuple[float, float]]) -> str:
+    """Path data of an area outline (top run, then the floor back) curved along both runs, square at the ends."""
+    from ...ops.smooth import smooth as smoothed
+
+    half = len(outline) // 2
+    ends = {0, half - 1, half, len(outline) - 1}
+    return str(smoothed(Polygon(outline), keep=lambda corner: corner.index in ends))
 
 
 def _dots(xs: np.ndarray, ys: np.ndarray, index: int, highlight: set[int] | None, colors: Any,
