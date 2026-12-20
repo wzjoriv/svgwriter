@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._constants import ROLE_CLASS_PREFIX
 from ...errors import ThemeError
-from ..color.color import Color
+from ..color.color import Color, parse_color
 from ._constants import (
     DARK_HOSTS,
     DARK_MEDIA,
     LIGHT_HOSTS,
+    PAINT_PROPERTIES,
     PAGE_UNIT_RE,
     ROLE_ATTRIBUTES,
     SHEET_THEME_NAME,
@@ -77,11 +78,29 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
     return [role for role in theme.roles if role in found or (role_state(role) or ("",))[0] in found]
 
 
-def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> dict[str, str]:
-    """CSS *properties* with ``{palette.name}`` references and ``=`` expressions resolved against *theme*.
+def _named_paint(theme: Theme, name: str, value: str) -> str:
+    """*value* as a ``{palette.x}`` reference when it names a palette color, or the paint of the role it names."""
+    text = value.strip()
+    if name not in PAINT_PROPERTIES or not text or text.startswith("url(") or "{" in text or is_expression(text):
+        return value
+    try:
+        parse_color(text)
+    except ValueError:
+        pass
+    else:
+        return value
+    if text in theme.palette:
+        return "{palette." + text + "}"
+    paint = theme._style_texts().get(text, {}).get(name)
+    return value if paint is None else paint
 
-    Values are checked like a role's; errors start with *where*. Properties without references come
-    back unchanged.
+
+def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> dict[str, str]:
+    """CSS *properties* with palette names, role names, ``{palette.name}`` references and ``=`` expressions resolved against *theme*.
+
+    A paint property (``fill``, ``stroke``, ...) given a palette color's name takes that color; given a role's
+    name it takes the role's paint for that property. Values are checked like a role's; errors start with
+    *where*. Properties without references come back unchanged.
 
     Examples
     --------
@@ -89,7 +108,10 @@ def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> d
     >>> from svgwriter.model.theme.sheet import themed_properties
     >>> themed_properties(svg.themes.get("light"), "hover", {"fill": "{palette.accent}"})
     {'fill': '#fbbf24'}
+    >>> themed_properties(svg.themes.get("light"), "hover", {"fill": "foreground", "stroke": "outline"})
+    {'fill': '#1f2933', 'stroke': '#bcbfc2'}
     """
+    properties = {name: _named_paint(theme, name, value) for name, value in properties.items()}
     if not any("{" in value or is_expression(value) for value in properties.values()):
         return properties
     resolved = resolve_role(theme, where, properties, where)
