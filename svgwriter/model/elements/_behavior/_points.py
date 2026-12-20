@@ -124,6 +124,12 @@ class Points(_Host):
         above, right_of, left_of : The other sides.
         align : Line up any two named points.
 
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -165,6 +171,12 @@ class Points(_Host):
         --------
         below : The same, underneath.
 
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -203,6 +215,12 @@ class Points(_Host):
         See Also
         --------
         left_of : The other side.
+
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
 
         Examples
         --------
@@ -245,6 +263,12 @@ class Points(_Host):
         See Also
         --------
         right_of : The other side.
+
+        Notes
+        -----
+        The element is measured now, with the theme in effect: text placed before it joins a document is measured
+        with that theme's sizes and fonts, so it can end up off once the document's own theme applies. Place after
+        adding it, or pass ``keep=True`` to place it again when the document is saved or measured.
 
         Examples
         --------

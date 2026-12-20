@@ -118,6 +118,21 @@ def _import_rank(line: str, local: set[str]) -> int:
     return 0 if top in sys.stdlib_module_names else 2 if top in local else 1
 
 
+def _split_imports(source: str) -> tuple[list[str], str]:
+    """The top-level import statements of *source* (a parenthesized one stays whole) and the code without them."""
+    lines = source.splitlines()
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        found = [line for line in lines if line.startswith(IMPORT_STARTS)]
+        return found, "\n".join(line for line in lines if not line.startswith(IMPORT_STARTS)).strip("\n")
+    spans = [(node.lineno, node.end_lineno or node.lineno) for node in tree.body
+             if isinstance(node, ast.Import | ast.ImportFrom)]
+    taken = {number for first, last in spans for number in range(first, last + 1)}
+    found = ["\n".join(lines[first - 1:last]) for first, last in spans]
+    return found, "\n".join(line for number, line in enumerate(lines, 1) if number not in taken).strip("\n")
+
+
 def _one_import_cell(cells: list[dict[str, Any]], name: str) -> list[dict[str, Any]]:
     """Move every import of every code cell into one code cell after the title, each import once."""
     imports: list[str] = list(IMPORTS)
@@ -126,9 +141,8 @@ def _one_import_cell(cells: list[dict[str, Any]], name: str) -> list[dict[str, A
         if cell["cell_type"] != "code":
             kept.append(cell)
             continue
-        lines = cell["source"].splitlines()
-        imports += [line for line in lines if line.startswith(IMPORT_STARTS) and line not in imports]
-        body = "\n".join(line for line in lines if not line.startswith(IMPORT_STARTS)).strip("\n")
+        found, body = _split_imports(cell["source"])
+        imports += [line for line in found if line not in imports]
         if body:
             kept.append({**cell, "source": body})
     local = {path.name for path in (DEMOS / name).iterdir() if path.is_dir()}
