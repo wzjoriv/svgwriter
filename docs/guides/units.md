@@ -36,6 +36,12 @@ by physical size, and a user-unit length equals the plain number: `svg.Length(5)
 `svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
 gets `viewBox="0 0 60 40"` and counts in millimeters, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
 
+The page size reads back as a length: `svg.Document(size="a4").width` is `svg.mm(210)`. Keep it a
+length to draw with it (`doc.width / 2` is `svg.mm(105)`, the middle of the page), or read the number
+in the unit you want: `doc.width.to("mm").value` is 210, and `doc.root.view_box.width` is the width in
+user units. `float()` of a length always gives CSS pixels (`float(svg.mm(210))` is 793.7), which on a
+millimeter page are not the user units.
+
 ## Default units
 
 Next to a length, a plain number (or unitless text such as `"5"`) is in user units; next to an
