@@ -22,7 +22,7 @@ trail = (doc.path(fill="none", stroke="#b45309", stroke_width=4, stroke_linecap=
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="360"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Measuring" width="360"></p>
 
 `length` is how long the trail is, measured along its curves rather than in a straight line.
 
@@ -47,7 +47,7 @@ for km in range(1, int(length // KM) + 1):
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="360"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Measuring" width="360"></p>
 
 `contains` tests points against a shape, many at once. Forty spots near the lake are picked at random as
 campsites; the ones that fall in the water are grayed out, the dry ones stay green.
@@ -66,7 +66,7 @@ doc
 25 of 40 campsites are in the lake
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Measuring" width="360"></p>
 
 Save it. Next: [2.4 Booleans](../04_booleans/) merges and cuts shapes.
 

@@ -23,7 +23,7 @@ card
 viewBox: ViewBox(min_x=0, min_y=0, width=148.0, height=105.0) | width: 148mm
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Print sizes and units" width="480"></p>
 
 Lengths in other units convert to the page's millimeters when you pass them, like this 1-point border.
 To do sums with one, convert it first: `.to("mm").value` gives the quarter-inch margin as a plain number.
@@ -35,7 +35,7 @@ card.rect(margin, margin, width - 2 * margin, height - 2 * margin, fill="none", 
 card
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Print sizes and units" width="480"></p>
 
 Font sizes work the same way: an 18-point title.
 
@@ -45,7 +45,7 @@ card.text("Greetings from 148 x 105 mm", x=width / 2, y=30, font_size=svg.pt(18)
 card
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Print sizes and units" width="480"></p>
 
 Angles take degrees (`svg.deg`) or turns (`svg.turn`): eight rays, each an eighth of a turn apart.
 
@@ -58,7 +58,7 @@ card += svg.Polygon.regular(width - 22, height - 22, 6, 3, fill="#0ea5e9").rotat
 card
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Print sizes and units" width="480"></p>
 
 `dpi=300` saves the real size at print quality. Rarer units live in `svg.units` (such as `svg.units.km`).
 Next: [9.3 PowerPoint](../03_powerpoint/) makes PowerPoint decks.

@@ -60,7 +60,7 @@ with cover.group() as river:
 cover
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="360"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a book cover" width="360"></p>
 
 The title is a `TextBlock`, so it wraps to the cover's width; its heaviest weight comes from the variable
 font.
@@ -72,7 +72,7 @@ cover.add(title).place(30, 40, at="top_left")
 cover
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="360"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project: a book cover" width="360"></p>
 
 A line of letters under the river that ride the waves: each letter moves up or down on its own.
 
@@ -84,7 +84,7 @@ for index, letter in enumerate(tagline):
 cover
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project: a book cover" width="360"></p>
 
 The blurb goes 16 units under the tagline and stops after three lines with an ellipsis, so a longer blurb can
 never spill off the cover.
@@ -96,7 +96,7 @@ cover.add(blurb).below(tagline, gap=16)
 cover
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project: a book cover" width="360"></p>
 
 The author's name is centered on a gold bar along the bottom and cut out of it like a stencil, so the cover
 shows through the letters.
@@ -109,7 +109,7 @@ cover += (bar - name).update(fill=GOLD)
 cover
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="360"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: a book cover" width="360"></p>
 
 Save the cover. Next: [6.1 Layout](../../06_layout/01_layout/) builds designs that size themselves.
 

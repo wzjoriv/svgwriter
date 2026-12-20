@@ -4,18 +4,18 @@
     <g transform="translate(16 16)">
       <svg width="260" height="320" viewBox="0 0 260 320">
         <defs>
-          <clipPath id="s07232b_clipPath1">
+          <clipPath id="s64804f_clipPath1">
             <rect x="0" y="0" width="260" height="320" rx="18"/>
           </clipPath>
-          <linearGradient id="s07232b_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="s64804f_linearGradient1" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#0f766e"/>
             <stop offset="1" stop-color="#043f3a"/>
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#ffffff;stroke:none" fill="#ffffff" stroke="none"/>
-        <rect x="0" y="0" width="260" height="110" fill="url(#s07232b_linearGradient1) #0a5a54" clip-path="url(#s07232b_clipPath1)"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient1) #0a5a54" clip-path="url(#s64804f_clipPath1)"/>
         <text x="20" y="60" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
-        <text fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7905 85.0059)">Serves 4  &#183;  30 min</text>
+        <text fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7909 85.0059)">Serves 4  &#183;  30 min</text>
         <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <circle cx="0" cy="0" r="13" fill="#a7c7c2" transform="translate(42 162)"/>
         <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(39.0896 166.6021)">1</text>
@@ -36,18 +36,18 @@
     <g transform="translate(292 16)">
       <svg width="260" height="320" viewBox="0 0 260 320">
         <defs>
-          <clipPath id="s07232b_clipPath2">
+          <clipPath id="s64804f_clipPath2">
             <rect x="0" y="0" width="260" height="320" rx="18"/>
           </clipPath>
-          <linearGradient id="s07232b_linearGradient2" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="s64804f_linearGradient2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#99f6e4"/>
             <stop offset="1" stop-color="#538a7f"/>
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#111827;stroke:none" fill="#111827" stroke="none"/>
-        <rect x="0" y="0" width="260" height="110" fill="url(#s07232b_linearGradient2) #76c0b2" clip-path="url(#s07232b_clipPath2)"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient2) #76c0b2" clip-path="url(#s64804f_clipPath2)"/>
         <text x="20" y="60" fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
-        <text fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7905 85.0059)">Serves 4  &#183;  30 min</text>
+        <text fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7909 85.0059)">Serves 4  &#183;  30 min</text>
         <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
         <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 162)"/>
         <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(39.0896 166.6021)">1</text>
@@ -68,16 +68,16 @@
     <g transform="translate(568 16)">
       <svg width="260" height="320" viewBox="0 0 260 320">
         <defs>
-          <clipPath id="s07232b_clipPath3">
+          <clipPath id="s64804f_clipPath3">
             <rect x="0" y="0" width="260" height="320" rx="18"/>
           </clipPath>
-          <linearGradient id="s07232b_linearGradient3" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="s64804f_linearGradient3" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#ae412d"/>
             <stop offset="1" stop-color="#602014"/>
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#f5f5f4;stroke:none" fill="#f5f5f4" stroke="none"/>
-        <rect x="0" y="0" width="260" height="110" fill="url(#s07232b_linearGradient3) #873020" clip-path="url(#s07232b_clipPath3)"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient3) #873020" clip-path="url(#s64804f_clipPath3)"/>
         <text x="20" y="60" fill="white" font-family="Georgia, serif" font-size="26" font-weight="bold">Tomato soup</text>
         <text fill="white" font-family="Georgia, serif" font-size="13" transform="translate(19.5684 85.2534)">Serves 4  &#183;  30 min</text>
         <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:white;stroke:#e58500;stroke-width:1px" fill="white" stroke="#e58500" stroke-width="1px"/>

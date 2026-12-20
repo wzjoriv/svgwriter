@@ -51,7 +51,7 @@ for row in range(5):
 weights
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="420"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Fonts and variable fonts" width="420"></p>
 
 Width works the same way when the font has a `wdth` axis: narrow letters fit more words on a line.
 
@@ -65,7 +65,7 @@ for row, width in enumerate((narrow, wide)):
 widths
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="420"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Fonts and variable fonts" width="420"></p>
 
 Settings work on part of a line too: `text[a:b].wrap(...)` styles some letters. Each letter of "HEAVY" gets
 a little more weight than the one before.
@@ -81,7 +81,7 @@ for index in range(len(word)):
 ramp
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="420"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Fonts and variable fonts" width="420"></p>
 
 Measure before you draw: `face.measure(text, font_size=size)` gives the width of a line, so you can check it fits.
 
@@ -111,7 +111,7 @@ for picture in (weights, widths, ramp):
 specimen
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="460"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 4 of Fonts and variable fonts" width="460"></p>
 
 Save the specimen. Next: [5.4 Making fonts](../04_making_fonts/) makes fonts of your
 own.

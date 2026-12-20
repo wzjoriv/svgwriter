@@ -45,7 +45,7 @@ plot.save("05_scatter.png")
 svg.Image(plot.rasterize(scale=0.4))
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="204"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 1 of Batches" width="204"></p>
 
 A particle field: one arrow repeated 1,500 times with `svg.batch.instances`. Each copy sits on a spiral,
 turns along it and takes a color from the plasma map.
@@ -62,7 +62,7 @@ particles = field.add(svg.batch.instances(arrow, 250 + radius * np.cos(turn), 25
 field
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Batches" width="480"></p>
 
 Vectorized transforms move every particle by its own amount: a radial push that grows outwards, a
 random turn and a size that shrinks towards the center. `set` fades the inner particles.
@@ -77,7 +77,7 @@ field.save("05_field.png")
 field
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Batches" width="480"></p>
 
 Reading an item turns the batch into real elements, which then edit and animate like any other. Here
 30 large particles on the outer turn fade in one after another with a staggered preset, and the first
@@ -100,4 +100,4 @@ field
 30 arrows; the first is gold
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Batches" width="480"></p>

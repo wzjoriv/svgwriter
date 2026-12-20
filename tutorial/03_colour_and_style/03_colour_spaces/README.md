@@ -57,7 +57,7 @@ display-p3 False oklch(0.8488 0.3685 145.645)
 color(display-p3 0.4515 0.9712 0.3319) True
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="200"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 1 of Color spaces and profiles" width="200"></p>
 
 Print uses ink, not light. `to("cmyk")` gives the cyan, magenta, yellow and black amounts, and the color's
 `hex` is then a preview of the printed ink. Bright screen colors come out duller on paper: the press cannot
@@ -76,7 +76,7 @@ press
 device-cmyk(0.9129 0.4811 0 0)
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="388"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Color spaces and profiles" width="388"></p>
 
 A press is described by an ICC profile. `svg.colors.profiles` lists the ones registered by name, and
 `to(profile=...)` converts through one. `svg.registry.profile("press", "press.icc")` adds the profile your
@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#e64a22 icc-color(coated-cmyk-0f4f64, 0, 0.8729, 1, 0)
+#e64a22 icc-color(coated-cmyk-b325c0, 0, 0.8729, 1, 0)
 ```
 
 ## A color space of your own
@@ -117,7 +117,7 @@ svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels
                          ranges=[(0, 1), (-0.5, 0.5), (-0.5, 0.5)])
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="200"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 3 of Color spaces and profiles" width="200"></p>
 
 The name now works anywhere a space does. Holding brightness `y` fixed and stepping the red difference `cr`
 gives a row of colors that differ only in their red-green balance.
@@ -128,7 +128,7 @@ balance = svg.HStack(*(swatch(color, f"cr {color['cr']:+.2f}") for color in step
 balance
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="464"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 4 of Color spaces and profiles" width="464"></p>
 
 Everything on one card. Next: [3.4 Themes](../04_themes/) restyles a whole drawing at once.
 
@@ -142,4 +142,4 @@ svg.registry.color_space.unregister("ycc")
 card
 ```
 
-<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="480"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Figure 5 of Color spaces and profiles" width="480"></p>

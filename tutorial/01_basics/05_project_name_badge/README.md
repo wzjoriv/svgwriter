@@ -37,7 +37,7 @@ doc.text(EVENT, font_size=16, font_weight="bold", fill="white", font_family=FONT
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="240"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a name badge" width="240"></p>
 
 The photo spot sits on the edge of the header: its center goes on the header's bottom edge.
 The initials go in its center.
@@ -50,7 +50,7 @@ doc.text(initials, font_size=32, font_weight="bold", fill=MAIN, font_family=FONT
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="240"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project: a name badge" width="240"></p>
 
 The name goes 30 units under the photo (room for the stars later) and the role 6 units under the name, both centered on the card.
 
@@ -60,7 +60,7 @@ role = doc.text(ROLE.upper(), font_size=13, letter_spacing=3, fill=MAIN, font_fa
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="240"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project: a name badge" width="240"></p>
 
 A ring of stars round the photo: one star, drawn once, and twelve linked clones of it. Each clone is placed
 60 units straight above the photo's center and turned about that center with `rotate`, a further 30 degrees
@@ -74,7 +74,7 @@ for index in range(STARS):
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="240"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project: a name badge" width="240"></p>
 
 A pill 18 units under the role says where to go, with a thin line on each side of it.
 
@@ -86,7 +86,7 @@ doc.line(pill.center_right + (8, 0), (card.right - 24, pill.center.y), stroke="#
 doc
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="240"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: a name badge" width="240"></p>
 
 Save the badge. Try your own name, role and colors at the top and run it again.
 Next: [2.1 Paths](../../02_shapes_and_paths/01_paths/) draws your own shapes, line by line and curve by

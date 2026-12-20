@@ -32,7 +32,7 @@ ruler = doc.rect(5, 8, 110, 24, rx=1.5, fill="#fef9c3", stroke="#a16207", stroke
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Units" width="480"></p>
 
 Ticks every millimeter, longer every 5 mm, with a number every centimeter. A length in another unit still
 fits in: the numbers are 7 points tall and the tick lines 0.5 points thick, and svgwriter converts both to
@@ -50,7 +50,7 @@ doc.text("cm", font_size=svg.pt(7), fill="#713f12", font_family=FONT).align(rule
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Units" width="480"></p>
 
 Angles have units as well: `svg.deg`, `svg.rad` and `svg.turn`, where one turn is a full circle. A plain
 number in `rotate` is degrees; any angle works too. The compass needle turns an eighth of a turn, 45 degrees,
@@ -72,7 +72,7 @@ compass
 45deg 179.9998deg
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="120"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Units" width="120"></p>
 
 `svg.units.default` changes what a plain number means next to a length or an angle. Inside a `with` block
 it applies only there, which suits a calculation done in one unit.

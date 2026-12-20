@@ -26,7 +26,7 @@ lamp.align(panel, "center_right", offset=(-40, 0))
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="260"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Events" width="260"></p>
 
 `animate.on(event, element)` starts an animation when something happens to *element*, instead of at a
 time: the lamp brightens when "On" is clicked and dims when "Off" is. Neither needs a script: the saved SVG
@@ -74,7 +74,7 @@ svg.show(*frames)
 [0.25, 0.25, 1.0, 0.25]
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Events" width="480"></p>
 
 Save the panel and open it in a browser to click it. Next: [8.3 Widgets](../03_widgets/) puts
 sliders and buttons beside a drawing.

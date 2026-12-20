@@ -21,7 +21,7 @@ doc.rect(0, 170, WIDTH, 30, fill="seagreen")
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Your first drawing" width="320"></p>
 
 Keep a shape in a variable and you can change it later: the sky fades to white and the sun gets an orange rim.
 
@@ -32,7 +32,7 @@ sun.stroke_width = 4
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Your first drawing" width="320"></p>
 
 A group keeps shapes together: everything drawn inside the `with` block shares the group's settings, here a
 brown outline.
@@ -47,7 +47,7 @@ with doc.group(stroke="saddlebrown", stroke_width=2):
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Your first drawing" width="320"></p>
 
 Shapes are painted in the order you draw them, so a later shape covers an earlier one. This cloud, drawn last,
 passes in front of the sun.
@@ -60,7 +60,7 @@ with doc.group(fill="white"):
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Your first drawing" width="320"></p>
 
 Text is a shape too. `text_anchor="middle"` centers it on its `x`.
 
@@ -69,7 +69,7 @@ doc.text("Home", x=WIDTH / 2, y=30, text_anchor="middle", font_family="Georgia, 
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Your first drawing" width="320"></p>
 
 Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/) measures in
 millimeters, points and inches.

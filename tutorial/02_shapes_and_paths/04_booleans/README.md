@@ -24,7 +24,7 @@ tangle = doc.group(*[p.clone().update(fill="none", stroke="orchid") for p in pet
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="400"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Booleans" width="400"></p>
 
 `union` merges shapes into one new shape with a single clean edge. It replaces the tangle, which is removed.
 
@@ -35,7 +35,7 @@ doc += flower.update(fill=svg.LinearGradient.vertical("orchid", "indigo"), strok
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="400"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Booleans" width="400"></p>
 
 Subtracting a shape (`-`) cuts it away: a hole through the middle of the flower.
 
@@ -44,7 +44,7 @@ flower -= svg.circle(CENTER_X, CENTER_Y, 30)
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="400"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Booleans" width="400"></p>
 
 Text can be cut out too: a gold coin with the letter "A" punched through it, sitting in the hole.
 
@@ -56,7 +56,7 @@ doc += (coin - letter).update(fill="gold")
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="400"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Booleans" width="400"></p>
 
 `stroked(width)` turns a shape's outline into a filled shape of its own: a circle becomes a thin ring that
 frames the sticker and could be cut or merged like any other shape.
@@ -66,7 +66,7 @@ doc += svg.circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="400"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Booleans" width="400"></p>
 
 Save it. Next: [2.5 Path effects](../05_path_effects/) makes outlines wobble, dash and taper.
 
