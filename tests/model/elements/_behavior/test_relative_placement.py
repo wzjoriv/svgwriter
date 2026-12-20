@@ -200,7 +200,9 @@ class TestKeep:
         tag.right_of(base, gap=4, keep=True)
         doc.add(base.translate(50, 50))
         doc.add(tag)
-        assert doc.snapshot(0).get_element_by_id("tag").bbox.x == 94
+        placed = doc.snapshot(0).get_element_by_id("tag")
+        assert placed is not None
+        assert placed.bbox.x == 94
 
     def test_place_keep_with_an_offset_point(self) -> None:
         doc = svg.Document(200, 200)
