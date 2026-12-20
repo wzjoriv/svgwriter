@@ -158,7 +158,7 @@ class TestConnectors:
     def test_write(self) -> None:
         doc = svg.Document(100, 40)
         a, b = doc.rect(0, 0, 10, 10), doc.rect(80, 0, 10, 10)
-        wire = doc.connector(a, b)
+        wire = doc.line(a, b)
         assert wire.get("inkscape:connection-start") == f"#{a.id}"
         assert svg.Document.from_string(doc.to_string())[2].target.id == b.id
 

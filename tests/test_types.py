@@ -126,9 +126,12 @@ def test_animations_start_on_an_event_object():
 ENTRY_TYPES = {"ColorSpaceDefinition", "Event"}
 """Classes a registry stores, built by hand to register one."""
 
+KEYWORD_TYPES = {"StyleKeywords"}
+"""Typed dicts of keyword arguments, defined beside the elements that take them."""
+
 
 def test_types_exports_every_alias():
-    assert set(svg.types.__all__) == ALIASES | ENTRY_TYPES
+    assert set(svg.types.__all__) == ALIASES | ENTRY_TYPES | KEYWORD_TYPES
     assert "types" in svg.__all__
     for name in ALIASES:
         assert getattr(svg.types, name) is not None

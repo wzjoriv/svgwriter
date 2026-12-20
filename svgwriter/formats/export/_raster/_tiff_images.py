@@ -106,7 +106,7 @@ def exact_images(document: Document, options: dict[str, Any], rendered: np.ndarr
         ink = _press_ink(element, target) if isinstance(element, Image) else None
         if ink is None or total + ink.shape[0] * ink.shape[1] >= CODE_SPAN:
             continue
-        rgba = element._rgba()
+        rgba = element.to_array(mode="rgba")
         preview = np.clip(np.rint(rgba * 255.0), 0, 255).astype(np.uint8)
         preview[rgba[..., 3] < 1.0] = 0
         images.append(element)

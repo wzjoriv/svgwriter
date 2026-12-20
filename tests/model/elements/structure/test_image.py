@@ -39,7 +39,7 @@ class TestConstruction:
         assert g.to_array().shape == (2, 3, 1)
         ga = svg.Image(np.dstack([np.zeros((2, 3)), np.eye(2, 3)]))
         assert ga.to_array().shape == (2, 3, 1) and ga.alpha.shape == (2, 3, 1)
-        assert g._rgba().shape == (2, 3, 4)
+        assert g.to_array(mode="rgba").shape == (2, 3, 4)
 
     @pytest.mark.parametrize("alpha", [0.5, np.full((2, 3), 0.5), np.full((2, 3, 1), 0.5), np.full((1, 3), 0.5)])
     def test_uniform_alpha_compacts_to_float(self, alpha: object) -> None:
@@ -62,7 +62,7 @@ class TestConstruction:
         assert img.alpha.shape == stored and img.alpha.dtype == np.float32
         full = np.broadcast_to(alpha.reshape(stored) if alpha.ndim < 3 else alpha, (2, 3, 1))
         expected = svg.Image(np.dstack([color, full[..., 0]]))
-        assert np.array_equal(img._rgba(), expected._rgba())
+        assert np.array_equal(img.to_array(mode="rgba"), expected.to_array(mode="rgba"))
         assert img.encode("png") == expected.encode("png")
         assert (img.to_array() * img.alpha).shape == (2, 3, 3)
         assert img.pixels.clone() == img.pixels
@@ -99,7 +99,7 @@ class TestEditing:
         values[0, 0] = (1, 0, 0)
         img.color = svg.Color(values)
         img.alpha = np.array([[1, 0.5], [1, 1]])
-        assert np.allclose(img._rgba()[0, 1, 3], 0.5) and np.allclose(img._rgba()[0, 0], (1, 0, 0, 1))
+        assert np.allclose(img.to_array(mode="rgba")[0, 1, 3], 0.5) and np.allclose(img.to_array(mode="rgba")[0, 0], (1, 0, 0, 1))
         img.color = svg.Color(np.ones((2, 2, 3)))
         assert np.allclose(img.to_array(), 1) and img.alpha.shape == (2, 2, 1)
 
@@ -117,7 +117,7 @@ class TestRoundTrip:
         text = str(img)
         assert 'xlink:href="data:image/png;base64,' in text
         back = svg.io.parse(text)
-        assert isinstance(back.pixels, Pixels) and np.allclose(back._rgba(), img._rgba(), atol=1 / 255)
+        assert isinstance(back.pixels, Pixels) and np.allclose(back.to_array(mode="rgba"), img.to_array(mode="rgba"), atol=1 / 255)
 
     def test_unmodified_parsed_uri_is_written_verbatim(self) -> None:
         uri = svg.Image(np.zeros((1, 1, 3))).pixels.svg_value()
@@ -300,3 +300,49 @@ class TestAspectFromOneSide:
         path.write_bytes(svg.Image(np.zeros((2, 4, 3))).encode())
         img = svg.Image.open(path, width=40)
         assert img.height == 20.0
+
+
+class TestToArrayMode:
+    SOURCES = {
+        "grey": lambda: svg.Image(np.full((2, 3), 0.25)),
+        "grey_alpha": lambda: svg.Image(np.dstack([np.full((2, 3), 0.25), np.full((2, 3), 0.5)])),
+        "rgb": lambda: svg.Image(np.full((2, 3, 3), [1.0, 0.0, 0.0])),
+        "rgba": lambda: svg.Image(np.full((2, 3, 4), [1.0, 0.0, 0.0, 0.5])),
+    }
+    ALPHA = {"grey": 1.0, "grey_alpha": 0.5, "rgb": 1.0, "rgba": 0.5}
+
+    @pytest.mark.parametrize("kind", SOURCES)
+    @pytest.mark.parametrize("mode", ["rgba", "rgb", "la", "l"])
+    def test_shapes_and_alpha(self, kind: str, mode: str) -> None:
+        img = self.SOURCES[kind]()
+        out = img.to_array(mode=mode)  # type: ignore[arg-type]
+        assert out.shape == (2, 3, len(mode)) and out.dtype == np.float32
+        if mode.endswith("a"):
+            assert np.allclose(out[..., -1], self.ALPHA[kind])
+        assert np.array_equal(img.to_array(mode=mode.upper()), out)  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize("kind", ["grey", "grey_alpha"])
+    def test_grey_repeats_into_rgb(self, kind: str) -> None:
+        out = self.SOURCES[kind]().to_array(mode="rgba")
+        assert np.allclose(out[..., :3], 0.25)
+        assert np.allclose(self.SOURCES[kind]().to_array(mode="l"), 0.25)
+
+    def test_colour_to_grey_is_lightness(self) -> None:
+        img = self.SOURCES["rgb"]()
+        assert np.allclose(img.to_array(mode="l"), img.grayscale().to_array())
+        assert np.allclose(img.to_array(mode="rgba")[..., :3], [1.0, 0.0, 0.0])
+
+    def test_none_keeps_own_channels(self) -> None:
+        assert self.SOURCES["grey"]().to_array(mode=None).shape == (2, 3, 1)
+
+    def test_rejects_unknown_and_combined(self) -> None:
+        img = self.SOURCES["rgb"]()
+        with pytest.raises(ValueError, match="mode must be"):
+            img.to_array(mode="xyz")  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="cannot be combined"):
+            img.to_array("oklch", mode="rgb")
+        with pytest.raises(ValueError, match="cannot be combined"):
+            img.to_array(alpha=True, mode="rgb")
+
+    def test_pixels(self) -> None:
+        assert svg.Pixels.from_array([[0.5]]).to_array(mode="la").tolist() == [[[0.5, 1.0]]]

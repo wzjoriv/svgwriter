@@ -30,6 +30,7 @@ from ._behavior import (
     Positioned,
     PresentationAttributes,
     StyleAttributes,
+    StyleKeywords,
     Transformable,
     XLinkAttributes,
     XmlSpace,
@@ -148,6 +149,7 @@ _LAZY: dict[str, str] = {
 
 __all__ = [
     "A",
+    "StyleKeywords",
     "Motion",
     "EventStart",
     "Accumulate",

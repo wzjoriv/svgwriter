@@ -80,7 +80,7 @@ def is_wire(source: Element | None, drawn: set[str]) -> bool:
     >>> import svgwriter as svg
     >>> from svgwriter.formats.export._office._pptx_connect import is_wire
     >>> doc = svg.Document(100, 20)
-    >>> wire = doc.connector(doc.circle(10, 10, 5), doc.circle(90, 10, 5))
+    >>> wire = doc.line(doc.circle(10, 10, 5), doc.circle(90, 10, 5))
     >>> is_wire(wire, {wire.source.id, wire.target.id}), is_wire(wire, {wire.source.id})
     (True, False)
     """
@@ -100,7 +100,7 @@ def connector(slide: Any, item: Item, place: Place) -> Any:
     >>> import io, pptx
     >>> import svgwriter as svg
     >>> doc = svg.Document(100, 40)
-    >>> _ = doc.connector(doc.rect(0, 0, 20, 20), doc.rect(80, 0, 20, 20), stroke="black")
+    >>> _ = doc.line(doc.rect(0, 0, 20, 20), doc.rect(80, 0, 20, 20), stroke="black")
     >>> slide = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]
     >>> [shape.shape_type for shape in slide.shapes][-1]
     <MSO_SHAPE_TYPE.LINE: 9>
@@ -167,7 +167,7 @@ def line_end(item: Item, wires: dict[int, tuple[Any, Item]]) -> bool:
     >>> import io, pptx
     >>> import svgwriter as svg
     >>> doc = svg.Document(100, 40)
-    >>> _ = doc.connector(doc.rect(0, 0, 20, 20), doc.rect(80, 0, 20, 20), stroke="black", marker_end="arrow")
+    >>> _ = doc.line(doc.rect(0, 0, 20, 20), doc.rect(80, 0, 20, 20), stroke="black", marker_end="arrow")
     >>> slide = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]
     >>> len(slide.shapes), "tailEnd" in slide.shapes[-1]._element.xml
     (3, True)

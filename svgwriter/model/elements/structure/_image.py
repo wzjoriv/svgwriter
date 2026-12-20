@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
     from ....types import AlphaLike, LengthLike, PathLike, Pivot, PointLike, StyleLike, TransformLike
     from ...color import Color
-    from ._pixel_arrays import PixelSpace
+    from ._pixel_arrays import PixelMode, PixelSpace
 else:
     np = lazy_numpy(globals())
 
@@ -455,7 +455,7 @@ class Image(
         return int(self._require()._raw().shape[2])
 
     def to_array(self, space: PixelSpace | None = None, *, alpha: bool = False, profile: bytes | None = None,
-                 channel: str | None = None) -> np.ndarray:
+                 channel: str | None = None, mode: PixelMode | None = None) -> np.ndarray:
         """Read the pixels back as an array in a color space.
 
         Parameters
@@ -470,6 +470,10 @@ class Image(
         channel : str, optional
             Return just this channel as an ``(H, W)`` plane, by name: ``"k"`` for CMYK, ``"lightness"`` for OKLCH,
             an ink name for an nCLR `profile`. Defaults to None, all channels.
+        mode : {"rgba", "rgb", "la", "l"}, optional
+            Return sRGB in exactly these channels, in any case: ``"rgba"`` (straight RGBA, alpha 1 when opaque),
+            ``"rgb"``, ``"la"`` (grey and alpha) or ``"l"`` (grey). Grayscale repeats into color channels.
+            Defaults to None, the image's own channels. Excludes `space`, `alpha`, `profile` and `channel`.
 
         Returns
         -------
@@ -482,7 +486,7 @@ class Image(
         TypeError
             If the image links to a file rather than embedding pixels.
         ValueError
-            If the space or profile is unknown.
+            If the space, profile or mode is unknown, or `mode` is combined with another selector.
 
         See Also
         --------
@@ -500,8 +504,10 @@ class Image(
         True
         >>> img.to_array("cmyk", channel="k").shape
         (4, 4)
+        >>> img.to_array(mode="rgba").shape, img.to_array(mode="l").shape
+        ((4, 4, 4), (4, 4, 1))
         """
-        return self._require().to_array(space, alpha=alpha, profile=profile, channel=channel)
+        return self._require().to_array(space, alpha=alpha, profile=profile, channel=channel, mode=mode)
 
     def grayscale(self) -> Image:
         """A grayscale copy: each pixel keeps its perceived (OKLab) lightness and alpha.
@@ -529,11 +535,6 @@ class Image(
         copy = self.clone()
         copy.attributes[HREF] = grey
         return copy
-
-
-    def _rgba(self) -> np.ndarray:
-        """The embedded pixels as straight ``(H, W, 4)`` RGBA; raises for a linked file."""
-        return self._require().rgba()
 
     def encode(self, format: str = "png", *, quality: int = 90) -> bytes:
         """Encode the pixels as an image file.
