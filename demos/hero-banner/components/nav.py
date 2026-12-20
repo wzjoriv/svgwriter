@@ -18,10 +18,10 @@ def nav(name: str, *, href: str, width: float) -> svg.HStack:
     links = []
     for label in LINKS:
         link = svg.text(label, font_size=17).as_role("nav.link")
-        link.link(f"{href}/{label.lower()}")
+        link.link(f"{href}/{label.lower()}", target="_top")
         link.interact.hover(opacity=0.6)
         links.append(svg.Overlay(link, height=24, align="top_left"))
     home = logo(name)
-    home.link(href)
+    home.link(href, target="_top")
     return svg.HStack(home, svg.Spacer(), *links, cta_button("Sign up", href=f"{href}/signup", role="button.small",
                       height=40, size=16), width=width, padding=(22, 56), gap=34, align="center")

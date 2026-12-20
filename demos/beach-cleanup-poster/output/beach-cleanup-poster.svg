@@ -162,14 +162,14 @@
     <text style="font-family:Arial" class="role-text" transform="translate(25.3418 29.4961)">Tea and a group photo</text>
   </g>
   <text style="font-family:Arial;font-weight:bold" class="role-text" transform="translate(15.8086 273.8402)">Gloves, bags and tea are provided.</text>
-  <g transform="translate(16 281.8831)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:178.0,&quot;gap&quot;:4,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="6d1480d2e707bbba">
+  <g transform="translate(16 281.8831)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:178.0,&quot;gap&quot;:4,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="12fd228fe2729fe9">
     <line x1="0" y1="0" x2="178" y2="0" style="stroke-width:0.3" class="role-rule" transform="translate(0.15 0.15)"/>
-    <g transform="translate(0 4.3)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:178.0}" svgwriter:hash="df9bc421bfe0961f">
-      <a xlink:href="https://example.org/cleanups" transform="translate(-0.145 2.1855)">
+    <g transform="translate(0 4.3)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:178.0}" svgwriter:hash="62251efdabcc7135">
+      <a xlink:href="https://example.org/cleanups" target="_top" transform="translate(-0.145 2.1855)">
         <text style="font-family:Arial" class="role-caption">Organized by Shoreline Volunteers  ·  find a clean-up near you at example.org</text>
       </a>
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-      <a xlink:href="https://wzjoriv.github.io/svgwriter" transform="translate(151.4512 2.1475)">
+      <a xlink:href="https://wzjoriv.github.io/svgwriter" target="_top" transform="translate(151.4512 2.1475)">
         <text style="font-family:Arial" class="role-caption">made with svgwriter</text>
       </a>
     </g>
