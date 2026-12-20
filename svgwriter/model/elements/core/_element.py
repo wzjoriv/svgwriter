@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overlo
 
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
-from ...._internal._component import declare, to_plain
+from ...._internal._component import CALL, MADE_BY, declare, to_plain
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -456,6 +456,12 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 node.__dict__[HOVER_STYLE] = {key: _follow_copy(value, placed) for key, value in hover.items()}
             if "id" in node.attributes:
                 node.__dict__["_copied_id"] = True
+            made = node.__dict__.get(MADE_BY)
+            if made is not None:
+                node.__dict__[MADE_BY] = (made[0], *_follow_arguments(made[1:], placed))
+            call = node.__dict__.get(CALL)
+            if call is not None:
+                node.__dict__[CALL] = _follow_arguments(call, placed)
         return duplicate
 
     def _duplicate(self) -> Element:
@@ -513,6 +519,15 @@ def _follow_copy(value: Any, placed: dict[int, Element]) -> Any:
         if isinstance(target, Element) and id(target) in placed and dataclasses.is_dataclass(value):
             return dataclasses.replace(value, **{name: placed[id(target)]})  # type: ignore[type-var]
     return value
+
+
+def _follow_arguments(value: Any, placed: dict[int, Element]) -> Any:
+    """The arguments of a component call (in tuples, lists and dicts) pointing at the copies in a cloned subtree."""
+    if isinstance(value, (tuple, list)):
+        return type(value)(_follow_arguments(item, placed) for item in value)
+    if isinstance(value, dict):
+        return {key: _follow_arguments(item, placed) for key, item in value.items()}
+    return placed.get(id(value), value) if isinstance(value, Element) else value
 
 
 @format_value.register(Element)
