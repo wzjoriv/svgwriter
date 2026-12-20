@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -434,16 +434,17 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">listed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ALIGN_SHARE</span><span class="p">,</span>
-    <span class="n">ALIGNMENTS</span><span class="p">,</span>
+    <span class="n">BASELINE</span><span class="p">,</span>
     <span class="n">DISTRIBUTIONS</span><span class="p">,</span>
     <span class="n">STACK_ALIGN</span><span class="p">,</span>
+    <span class="n">STACK_ALIGNMENTS</span><span class="p">,</span>
     <span class="n">START</span><span class="p">,</span>
     <span class="n">STRETCH</span><span class="p">,</span>
     <span class="n">VISUAL</span><span class="p">,</span>
@@ -456,6 +457,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._spacer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spacer</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">SizingMode</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HStack"</span><span class="p">,</span> <span class="s2">"Stack"</span><span class="p">,</span> <span class="s2">"VStack"</span><span class="p">,</span> <span class="s2">"check_choice"</span><span class="p">]</span>
@@ -513,10 +515,12 @@
 <span class="sd">        The content, in order; :class:`Spacer` children take the free space.</span>
 <span class="sd">    gap : length, optional</span>
 <span class="sd">        Space between neighbors. Defaults to 0.</span>
-<span class="sd">    align : {"start", "center", "end", "stretch"}, optional</span>
+<span class="sd">    align : {"start", "center", "end", "stretch", "baseline"}, optional</span>
 <span class="sd">        Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,</span>
 <span class="sd">        images and layout groups to the stack's cross size; other children stay at the start.</span>
-<span class="sd">        Defaults to ``"start"``.</span>
+<span class="sd">        ``"baseline"`` (an :class:`HStack` only) lines the first baseline of text children up, so labels of</span>
+<span class="sd">        different sizes or with descenders sit on one line; children without text sit on that line with their</span>
+<span class="sd">        bottom edge. Defaults to ``"start"``.</span>
 <span class="sd">    justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional</span>
 <span class="sd">        Distribution of free space along the axis when the stack is larger than its content,</span>
 <span class="sd">        like CSS ``justify-content``. Defaults to ``"start"``.</span>
@@ -549,10 +553,10 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span> <span class="o">|</span> <span class="n">Document</span><span class="p">,</span>
         <span class="n">gap</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">align</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">STACK_ALIGN</span><span class="p">,</span>
-        <span class="n">justify</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">START</span><span class="p">,</span>
+        <span class="n">align</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">,</span> <span class="s2">"baseline"</span><span class="p">]</span> <span class="o">=</span> <span class="n">STACK_ALIGN</span><span class="p">,</span>
+        <span class="n">justify</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"space_between"</span><span class="p">,</span> <span class="s2">"space_around"</span><span class="p">,</span> <span class="s2">"space_evenly"</span><span class="p">,</span> <span class="s2">"space-between"</span><span class="p">,</span> <span class="s2">"space-around"</span><span class="p">,</span> <span class="s2">"space-evenly"</span><span class="p">]</span> <span class="o">=</span> <span class="n">START</span><span class="p">,</span>
         <span class="n">sizing</span><span class="p">:</span> <span class="n">SizingMode</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -582,7 +586,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Placement across the axis (the `align` argument): start, center, end or stretch.</span>
+<span class="w">        </span><span class="sd">"""Placement across the axis (the `align` argument): start, center, end, stretch or baseline.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -596,7 +600,10 @@
 
     <span class="nd">@align_items</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">)</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">STACK_ALIGNMENTS</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">choice</span> <span class="o">==</span> <span class="n">BASELINE</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"align='baseline' lines up the text of a row: use it on an HStack"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">choice</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">justify_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -615,6 +622,23 @@
     <span class="nd">@justify_content</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">justify_content</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DISTRIBUTIONS</span><span class="p">,</span> <span class="s2">"justify"</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_baseline_drops</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""How far each child sits below the top of the row so the first baselines line up.</span>
+
+<span class="sd">        A child without text counts its bottom edge as its baseline.</span>
+<span class="sd">        """</span>
+        <span class="n">rises</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">):</span>
+                <span class="n">rises</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">_has_baseline</span><span class="p">():</span>  <span class="c1"># type: ignore[attr-defined]</span>
+                <span class="n">rises</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="o">*</span><span class="n">child</span><span class="o">.</span><span class="n">_baseline_point</span><span class="p">())</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rises</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">rises</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">line</span> <span class="o">-</span> <span class="n">rise</span> <span class="k">for</span> <span class="n">rise</span> <span class="ow">in</span> <span class="n">rises</span><span class="p">]</span>
 
 <div class="viewcode-block" id="Stack.arrange">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Stack.arrange">[docs]</a>
@@ -636,7 +660,9 @@
         <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
             <span class="n">child</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">SLOT_EXTRA</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">):</span>
-                <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">child</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">grow</span><span class="p">])</span>
+                <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">side</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">resolve</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">height</span><span class="p">)]</span>
+                <span class="n">fixed</span> <span class="o">=</span> <span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">height</span><span class="p">)[</span><span class="n">main</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">child</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="n">sizes</span><span class="p">),</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">fixed</span> <span class="k">else</span> <span class="n">child</span><span class="o">.</span><span class="n">grow</span><span class="p">])</span>
                 <span class="k">continue</span>
             <span class="n">prepare</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
             <span class="n">box</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">measure</span><span class="p">)</span>
@@ -649,10 +675,12 @@
         <span class="k">if</span> <span class="n">given_along</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_flex</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">given_along</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_content</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">gap</span><span class="p">),</span> <span class="n">given</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">measure</span><span class="p">)</span>
         <span class="n">sizes</span> <span class="o">=</span> <span class="p">[(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">]</span>
-        <span class="n">across</span> <span class="o">=</span> <span class="n">given_across</span> <span class="k">if</span> <span class="n">given_across</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">((</span><span class="n">size</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">drops</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_baseline_drops</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">==</span> <span class="n">BASELINE</span> <span class="k">else</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+        <span class="n">across</span> <span class="o">=</span> <span class="n">given_across</span> <span class="k">if</span> <span class="n">given_across</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">size</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="o">+</span> <span class="n">drop</span> <span class="k">for</span> <span class="n">size</span><span class="p">,</span> <span class="n">drop</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span> <span class="n">drops</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
             <span class="n">child</span><span class="p">,</span> <span class="n">box</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">!=</span> <span class="n">STRETCH</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">resizable</span><span class="p">(</span><span class="n">child</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">!=</span> <span class="n">STRETCH</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">resizable</span><span class="p">(</span><span class="n">child</span><span class="p">):</span>
                 <span class="k">continue</span>
             <span class="n">target</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">(</span><span class="n">across</span><span class="p">,</span> <span class="n">limits</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">cross</span><span class="p">,</span> <span class="n">given_across</span><span class="p">,</span> <span class="n">scale</span><span class="p">))</span>
             <span class="n">sides</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
@@ -669,13 +697,15 @@
         <span class="n">lead</span><span class="p">,</span> <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">growth</span> <span class="k">else</span> <span class="n">distribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_justify</span><span class="p">,</span> <span class="n">free</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span>
         <span class="n">origin</span> <span class="o">=</span> <span class="p">(</span><span class="n">pad</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">pad</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">origin</span><span class="p">[</span><span class="n">main</span><span class="p">]</span> <span class="o">+</span> <span class="n">lead</span>
-        <span class="k">for</span> <span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">grow</span><span class="p">),</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">cursor</span> <span class="o">+=</span> <span class="nb">max</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">grow</span> <span class="o">/</span> <span class="n">growth</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">extra</span>
-                <span class="k">continue</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">grow</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">drop</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">drops</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
             <span class="n">length</span><span class="p">,</span> <span class="n">thickness</span> <span class="o">=</span> <span class="n">size</span><span class="p">[</span><span class="n">main</span><span class="p">],</span> <span class="n">size</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">):</span>
+                <span class="n">cursor</span> <span class="o">+=</span> <span class="n">length</span> <span class="o">+</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">grow</span> <span class="o">/</span> <span class="n">growth</span> <span class="k">if</span> <span class="n">grow</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">extra</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
             <span class="n">share</span> <span class="o">=</span> <span class="n">ALIGN_SHARE</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_align</span><span class="p">]</span>
-            <span class="n">offset</span> <span class="o">=</span> <span class="n">origin</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">across</span> <span class="o">-</span> <span class="n">thickness</span><span class="p">)</span> <span class="o">*</span> <span class="n">share</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="n">origin</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">across</span> <span class="o">-</span> <span class="n">thickness</span><span class="p">)</span> <span class="o">*</span> <span class="n">share</span> <span class="o">+</span> <span class="n">drop</span>
             <span class="n">move</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="o">*</span><span class="p">((</span><span class="n">cursor</span><span class="p">,</span> <span class="n">offset</span><span class="p">)</span> <span class="k">if</span> <span class="n">main</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">offset</span><span class="p">,</span> <span class="n">cursor</span><span class="p">)))</span>
             <span class="n">cursor</span> <span class="o">+=</span> <span class="n">length</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">extra</span> <span class="o">+</span> <span class="n">child</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SLOT_EXTRA</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="n">across</span><span class="p">)</span> <span class="k">if</span> <span class="n">main</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">across</span><span class="p">,</span> <span class="n">along</span><span class="p">)</span></div>
@@ -695,6 +725,13 @@
 <span class="sd">    &gt;&gt;&gt; row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=4, padding=2)</span>
 <span class="sd">    &gt;&gt;&gt; row.bbox, row[1].bbox.x</span>
 <span class="sd">    (BBox(x=0.0, y=0.0, width=28.0, height=14.0), 16.0)</span>
+
+<span class="sd">    Labels of different sizes share a baseline with ``align="baseline"``:</span>
+
+<span class="sd">    &gt;&gt;&gt; small, large = svg.text("Pricing", font_size=12), svg.text("Plan", font_size=30)</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.HStack(small, large, gap=4, align="baseline")</span>
+<span class="sd">    &gt;&gt;&gt; small.baseline_left.y == large.baseline_left.y</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
 
     <span class="n">axis</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span></div>
@@ -750,7 +787,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

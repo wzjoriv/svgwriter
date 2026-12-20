@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -438,8 +438,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClipboardError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span>
@@ -453,7 +453,7 @@
 <div class="viewcode-block" id="ClipItem">
 <a class="viewcode-back" href="../../../../reference/clipboard.html#svgwriter.tools.clipboard.ClipItem">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ClipItem</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClipItem</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One format on the clipboard: its MIME type, the system's name for it and its size in bytes.</span>
 
 <span class="sd">    Parameters</span>
@@ -487,7 +487,7 @@
 
 <div class="viewcode-block" id="Clip">
 <a class="viewcode-back" href="../../../../reference/clipboard.html#svgwriter.tools.clipboard.Clip">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Clip</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Clip</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The clipboard as :func:`~svgwriter.tools.clipboard.paste` found it: every format on offer, raw.</span>
 
 <span class="sd">    Nothing is read or converted until asked for: ``clip[mime]`` reads one format (once; later reads</span>
@@ -694,7 +694,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

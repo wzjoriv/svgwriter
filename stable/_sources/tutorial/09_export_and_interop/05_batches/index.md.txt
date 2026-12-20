@@ -48,7 +48,7 @@ svg.Image(plot.rasterize(scale=0.4))
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 1 of Batches
 :width: 204px
 :align: center
 ```
@@ -69,7 +69,7 @@ field
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Batches
 :width: 480px
 :align: center
 ```
@@ -88,7 +88,7 @@ field
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Batches
 :width: 480px
 :align: center
 ```
@@ -115,7 +115,7 @@ field
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Batches
 :width: 480px
 :align: center
 ```

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -438,8 +438,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeAlias</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">Keyword</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.reference</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuncIRI</span><span class="p">,</span> <span class="n">parse_func_iri</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">parse_color</span>
 
@@ -505,8 +505,8 @@
 
         <span class="k">return</span> <span class="n">reference_picture</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">iri</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fallback</span><span class="p">)</span>
 
-    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_svg_</span>
-    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
+    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_svg_</span>
+    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_png_</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">svg_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_PRECISION</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Serialize the reference and its fallback.</span>
@@ -620,7 +620,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

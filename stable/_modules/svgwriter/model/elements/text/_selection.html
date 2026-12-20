@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -438,11 +438,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._character</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterRange</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontKerning</span><span class="p">,</span> <span class="n">FontVariantLigatures</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PaintLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathEffects</span><span class="p">,</span> <span class="n">SelectionEffects</span><span class="p">,</span> <span class="n">SelectionInteractions</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motion</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -487,7 +489,7 @@
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"motions"</span><span class="p">,)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">motions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Motion</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">motions</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">motions</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">motions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Motion</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">motions</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SelectionMotion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run the animation registered as *name* on every run: ``sel.animate("fade_in", 1)``."""</span>
@@ -568,8 +570,8 @@
             <span class="k">return</span> <span class="n">_group</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">characters_picture</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="p">[(</span><span class="n">run</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">stop</span><span class="p">)</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">],</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
 
-    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_svg_</span>
-    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
+    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_svg_</span>
+    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_png_</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ranges</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CharacterRange</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"ranges"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">ranges</span><span class="p">))</span>
@@ -717,6 +719,104 @@
         <span class="k">return</span> <span class="n">path</span></div>
 
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Tight box around every selected character, in the text's parent coordinates.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BBox or None</span>
+<span class="sd">            ``None`` when no selected character has an outline.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; line = svg.text("Hello", x=0, y=20, font_size=20)</span>
+<span class="sd">        &gt;&gt;&gt; line[[0, 4]].bbox.width &gt; line[0].bbox.width</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="n">boxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">box</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span> <span class="k">if</span> <span class="p">(</span><span class="n">box</span> <span class="o">:=</span> <span class="n">run</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">functools</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">total</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">total</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">box</span><span class="p">),</span> <span class="n">boxes</span><span class="p">)</span> <span class="k">if</span> <span class="n">boxes</span> <span class="k">else</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="CharacterSelection.translate">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.translate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Move only the selected characters, as :meth:`CharacterRange.translate` does for each run.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dx : float</span>
+<span class="sd">            Horizontal shift in user units.</span>
+<span class="sd">        dy : float, optional</span>
+<span class="sd">            Vertical shift in user units. Defaults to 0.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        CharacterSelection</span>
+<span class="sd">            This selection, for chaining.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; t = svg.text("abc", x=0, y=10)</span>
+<span class="sd">        &gt;&gt;&gt; _ = t[[0, 2]].translate(0, -4)</span>
+<span class="sd">        &gt;&gt;&gt; t.dy</span>
+<span class="sd">        (-4.0, 4.0, -4.0)</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">:</span>
+            <span class="n">run</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="CharacterSelection.rotate">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.rotate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rotate each selected character about its own baseline origin.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        degrees : float</span>
+<span class="sd">            Rotation to add, clockwise in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        CharacterSelection</span>
+<span class="sd">            This selection, for chaining.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; t = svg.text("abc", x=0, y=10)</span>
+<span class="sd">        &gt;&gt;&gt; _ = t[[0, 2]].rotate(20)</span>
+<span class="sd">        &gt;&gt;&gt; t.rotate_</span>
+<span class="sd">        (20.0, 0.0, 20.0)</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">:</span>
+            <span class="n">run</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="CharacterSelection.isolate">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.isolate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isolate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Text</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Move each run onto its own copy of the text, as :meth:`CharacterRange.isolate` does, and return the copies.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of Text</span>
+<span class="sd">            One copy per run, in text order.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(200, 40)</span>
+<span class="sd">        &gt;&gt;&gt; line = doc.text("Hello world", x=0, y=30)</span>
+<span class="sd">        &gt;&gt;&gt; [layer.tag for layer in line[[0, 6]].isolate()]</span>
+<span class="sd">        ['text', 'text']</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">run</span><span class="o">.</span><span class="n">isolate</span><span class="p">()</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">]</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"CharacterSelection(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="si">!r}</span><span class="s2">, runs=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span></div>
 
@@ -752,7 +852,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

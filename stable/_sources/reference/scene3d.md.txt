@@ -16,6 +16,14 @@ is imported until first used.
    :members:
 .. autoclass:: svgwriter.library.scene3d.Mesh
    :members:
+.. autoclass:: svgwriter.library.scene3d.Stack3D
+   :members:
+.. autoclass:: svgwriter.library.scene3d.Grid3D
+   :members:
+.. autoclass:: svgwriter.library.scene3d.Arc3D
+   :members:
+.. autoclass:: svgwriter.library.scene3d.Layout3D
+   :members:
 .. autofunction:: svgwriter.library.scene3d.box
 .. autofunction:: svgwriter.library.scene3d.sphere
 .. autofunction:: svgwriter.library.scene3d.plane

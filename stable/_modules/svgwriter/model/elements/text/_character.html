@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -437,13 +437,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">NoReturn</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSS_PROPERTIES</span><span class="p">,</span> <span class="n">PRESENTATION_ATTRIBUTES</span><span class="p">,</span> <span class="n">svg_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._clusters</span><span class="w"> </span><span class="kn">import</span> <span class="n">cluster_bounds</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._isolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">RangeEffects</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._textlayout</span><span class="w"> </span><span class="kn">import</span> <span class="n">collect</span><span class="p">,</span> <span class="n">number_list</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....ops._text_ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontKerning</span><span class="p">,</span> <span class="n">FontVariantLigatures</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PaintLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
@@ -459,6 +460,10 @@
 <span class="w">    </span><span class="sd">"""Shared behavior of the characters ``[start, stop)`` of a text."""</span>
 
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">)</span>
+
+    <span class="n">text</span><span class="p">:</span> <span class="n">Text</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">stop</span><span class="p">:</span> <span class="nb">int</span>
 
     <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span>
     <span class="n">stroke</span><span class="p">:</span> <span class="n">PaintLike</span>
@@ -482,8 +487,8 @@
 
         <span class="k">return</span> <span class="n">characters_picture</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">)],</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
 
-    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_svg_</span>
-    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
+    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_svg_</span>
+    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Pictured</span><span class="o">.</span><span class="n">_repr_png_</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="n">Text</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">stop</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
@@ -536,7 +541,7 @@
             <span class="n">values</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">if</span> <span class="n">values</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Move only these characters, leaving the rest where they are.</span>
 
 <span class="sd">        The move is written into the text's ``dx`` and ``dy`` lists, so the</span>
@@ -570,7 +575,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_shift</span><span class="p">(</span><span class="s2">"dy"</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Rotate each of these characters about its own baseline origin.</span>
 
 <span class="sd">        The angle is added to the text's per-character ``rotate`` list.</span>
@@ -917,7 +922,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180.9307" height="49.4408" viewBox="-14.478 -15.2716 180.9307 49.4408" version="1.1">
+  <g>
+    <circle cx="0" cy="0" r="2" transform="matrix(1 0 0 1 0 0)"/>
+    <circle cx="37.7953" cy="18.8976" r="2" transform="matrix(0.809 0.5878 -0.5878 0.809 18.326 -18.6064)"/>
+    <circle cx="75.5906" cy="0" r="2" transform="matrix(0.309 0.9511 -0.9511 0.309 52.2318 -71.8909)"/>
+    <circle cx="113.3858" cy="18.8976" r="2" transform="matrix(-0.309 0.9511 -0.9511 -0.309 166.3967 -83.099)"/>
+    <circle cx="151.1811" cy="0" r="2" transform="matrix(-0.809 0.5878 -0.5878 -0.809 273.4892 -88.862)"/>
+  </g>
+</svg>

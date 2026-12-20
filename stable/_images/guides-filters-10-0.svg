@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <style type="text/css">.scd9b89_filtered-1{filter:url(#scd9b89_filter1)}.scd9b89_filtered-2{filter:url(#scd9b89_filter2)}</style>
+  <defs>
+    <filter id="scd9b89_filter1">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <filter id="scd9b89_filter2">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <circle cx="40" cy="30" r="20" fill="#0ea5e9" class="scd9b89_filtered-1"/>
+  <circle cx="90" cy="30" r="20" fill="#0ea5e9" class="scd9b89_filtered-2"/>
+</svg>

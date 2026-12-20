@@ -29,7 +29,7 @@ Point(x=180.0, y=146.0) Point(x=100.0, y=36.0) Point(x=260.0, y=256.0)
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Alignment
 :width: 360px
 :align: center
 ```
@@ -51,7 +51,7 @@ points
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Alignment
 :width: 360px
 :align: center
 ```
@@ -85,7 +85,7 @@ guide(card.top_center, shade.bottom_center, stem.bottom_center)
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Alignment
 :width: 360px
 :align: center
 ```
@@ -104,7 +104,7 @@ guide(photo.bottom_left, card.bottom_center)
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Alignment
 :width: 360px
 :align: center
 ```
@@ -120,7 +120,7 @@ guide(card.top_right)
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 5 of Alignment
 :width: 360px
 :align: center
 ```
@@ -141,7 +141,7 @@ shelf
 ```
 
 ```{image} outputs/15-1.svg
-:alt: Output of cell 15
+:alt: Figure 6 of Alignment
 :width: 480px
 :align: center
 ```

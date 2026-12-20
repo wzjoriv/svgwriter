@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="12.1178" height="15.3538" viewBox="-1.0589 -1.0589 12.1178 15.3538" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="16272c7071e8df17">
-    <rect x="0" y="0" width="10" height="4"/>
-    <path d="M5 1 L6.1756 3.382 L8.8042 3.7639 L6.9021 5.618 L7.3511 8.2361 L5 7 L2.6489 8.2361 L3.0979 5.618 L1.1958 3.7639 L3.8244 3.382 Z" sodipodi:type="star" sodipodi:sides="5" sodipodi:cx="5" sodipodi:cy="5" sodipodi:r1="4" sodipodi:r2="2" sodipodi:arg1="-1.570796327" sodipodi:arg2="-0.942477796" inkscape:flatsided="false" inkscape:rounded="0" inkscape:randomized="0" transform="translate(-1.1958 5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="109.0909" viewBox="-2 -2 44 24" version="1.1">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;pin&quot;:[&quot;center&quot;,&quot;top_right&quot;,{&quot;$tuple&quot;:[0,0]}]}}]}" svgwriter:hash="253f9751cfdf79ac">
+    <rect x="0" y="0" width="40" height="20"/>
+    <circle cx="0" cy="0" r="5" transform="translate(40)"/>
   </g>
 </svg>

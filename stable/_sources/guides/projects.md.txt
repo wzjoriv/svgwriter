@@ -264,6 +264,8 @@ print(svg.Project.presets.list())
 svg.registry.project_preset.unregister("badge")
 ```
 
+Packages ship presets through the `svgwriter.project_preset` entry-point group (see [Write an extension](extending/packages.md)).
+
 In a preset folder, a `-tpl` suffix is dropped from file names (`main.py-tpl` becomes `main.py`, so the
 templates are not importable modules), a `dot-` prefix becomes a dot (`dot-gitignore`), and
 `{{ project_name }}` and `{{ preset }}` are replaced in text files.

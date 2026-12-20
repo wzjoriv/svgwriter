@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="322" height="114" viewBox="0 0 322 114" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:10,&quot;fill&quot;:&quot;#f8fafc&quot;,&quot;gap&quot;:10}" svgwriter:hash="bcad541fa22b3165">
+    <rect x="0" y="0" width="322" height="114" fill="#f8fafc"/>
+    <g transform="translate(7 7)" svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.25,&quot;color&quot;:&quot;#f43f5e&quot;}" svgwriter:hash="91c0d8fef45a7686">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="10" stroke-dasharray="65.9734 263.8938" transform="rotate(-90 50 50)"/>
+      <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.3285 57.7183)">25%</text>
+    </g>
+    <g transform="translate(111 7)" svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.6,&quot;color&quot;:&quot;#f59e0b&quot;}" svgwriter:hash="f0436e039ca8e23e">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="10" stroke-dasharray="158.3363 263.8938" transform="rotate(-90 50 50)"/>
+      <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.2471 57.7183)">60%</text>
+    </g>
+    <g transform="translate(215 7)" svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.9,&quot;color&quot;:&quot;#10b981&quot;}" svgwriter:hash="5b166ee879063bb5">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="10" stroke-dasharray="237.5044 263.8938" transform="rotate(-90 50 50)"/>
+      <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.2041 57.7183)">90%</text>
+    </g>
+  </g>
+</svg>

@@ -24,7 +24,7 @@ doc
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Your first drawing
 :width: 320px
 :align: center
 ```
@@ -39,7 +39,7 @@ doc
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Your first drawing
 :width: 320px
 :align: center
 ```
@@ -58,7 +58,7 @@ doc
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Your first drawing
 :width: 320px
 :align: center
 ```
@@ -75,7 +75,7 @@ doc
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 4 of Your first drawing
 :width: 320px
 :align: center
 ```
@@ -88,7 +88,7 @@ doc
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 5 of Your first drawing
 :width: 320px
 :align: center
 ```

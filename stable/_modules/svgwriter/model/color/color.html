@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -434,12 +434,12 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">overload</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span><span class="p">,</span> <span class="n">color_swatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span><span class="p">,</span> <span class="n">color_swatch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">N</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._adjust</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorAdjustments</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._blending</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorBlending</span>
@@ -466,6 +466,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">ColorSpaceName</span><span class="p">,</span> <span class="n">ProfileLike</span>
 <span class="k">else</span><span class="p">:</span>
@@ -503,7 +504,7 @@
 <div class="viewcode-block" id="Color">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.Color">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">ColorConstructors</span><span class="p">,</span> <span class="n">ColorMath</span><span class="p">,</span> <span class="n">ColorText</span><span class="p">,</span> <span class="n">ColorBlending</span><span class="p">,</span> <span class="n">ColorAdjustments</span><span class="p">,</span> <span class="n">ColorTones</span><span class="p">,</span> <span class="n">ColorDifference</span><span class="p">,</span>
-            <span class="n">Drawable</span><span class="p">,</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">VectorShapes</span><span class="p">):</span>
+            <span class="n">Pictured</span><span class="p">,</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">VectorShapes</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A color, or many at once: channels in one color space with straight alpha kept apart.</span>
 
 <span class="sd">    ``Color(r, g, b, a=1.0)`` is one sRGB color, every channel in ``0..1``. ``Color(values, space="srgb", *,</span>
@@ -592,6 +593,19 @@
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_alpha"</span><span class="p">,</span> <span class="s2">"_channels"</span><span class="p">,</span> <span class="s2">"_hex"</span><span class="p">,</span> <span class="s2">"_icc"</span><span class="p">,</span> <span class="s2">"_memo"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_owner"</span><span class="p">,</span> <span class="s2">"_space"</span><span class="p">)</span>
     <span class="n">__array_ufunc__</span> <span class="o">=</span> <span class="kc">None</span>
 
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="n">ProfileLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">profiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ProfileLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
+                 <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]],</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">profile</span><span class="p">:</span> <span class="n">ProfileLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+    <span class="nd">@overload</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cmyk"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">profile</span><span class="p">:</span> <span class="n">ProfileLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">profiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ProfileLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cmyk"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">profile</span><span class="p">:</span> <span class="n">ProfileLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">profiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ProfileLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -795,7 +809,7 @@
 <span class="sd">    space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take</span>
 <span class="sd">    ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.</span>
 <span class="sd">    ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space, also after an sRGB fallback</span>
-<span class="sd">    (``"#ed862e device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as</span>
+<span class="sd">    (``"#f68733 device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as</span>
 <span class="sd">    text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels</span>
 <span class="sd">    instead. Results are cached.</span>
 
@@ -865,6 +879,11 @@
     <span class="k">if</span> <span class="n">icc</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">color</span>
     <span class="k">return</span> <span class="n">Color</span><span class="o">.</span><span class="n">_single</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">_channels</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">icc</span><span class="p">)</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>
@@ -897,7 +916,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../../../../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1208,7 +1208,9 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
 (<code class="docutils literal notranslate"><span class="pre">svg.sizes.slide_16_9</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes.instagram_story</span></code>), so an editor completes it; <code class="docutils literal notranslate"><span class="pre">.landscape</span></code> and <code class="docutils literal notranslate"><span class="pre">.portrait</span></code>
-turn it. <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> and a project’s <code class="docutils literal notranslate"><span class="pre">size</span></code> take a name or a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code>.</p>
+turn it. <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> and a project’s <code class="docutils literal notranslate"><span class="pre">size</span></code> take a name or a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.sizes.list()</span></code> lists them, as above; <code class="docutils literal notranslate"><span class="pre">svg.registry.size.unregister(name)</span></code> removes yours, and packages ship sizes
+through the <code class="docutils literal notranslate"><span class="pre">svgwriter.size</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1423,7 +1425,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

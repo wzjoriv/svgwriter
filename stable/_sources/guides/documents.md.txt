@@ -258,7 +258,9 @@ resolution). Text is drawn above the shapes with matplotlib's fonts. Anything ma
 named in one `ExportLossWarning`.
 
 Add a converter of your own by decorating a `svg.formats.Converter` subclass with `@svg.registry.converter` (see
-[Formats, converters and renderers](extending/formats.md)); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
+[Formats, converters and renderers](extending/formats.md); `svg.converters.list()` lists them,
+`svg.registry.converter.unregister(name)` removes one, and packages ship them through the `svgwriter.converter`
+entry-point group (see [Write an extension](extending/packages.md))); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
 adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to_object("pil")` makes a picture
 of just that element.
 

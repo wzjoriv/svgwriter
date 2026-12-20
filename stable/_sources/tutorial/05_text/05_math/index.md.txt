@@ -27,7 +27,7 @@ euler.scale(2)
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Math
 :width: 200px
 :align: center
 ```
@@ -50,7 +50,7 @@ formulas
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Math
 :width: 420px
 :align: center
 ```
@@ -67,7 +67,7 @@ svg.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Math
 :width: 253px
 :align: center
 ```
@@ -112,7 +112,7 @@ sheet
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Math
 :width: 227px
 :align: center
 ```

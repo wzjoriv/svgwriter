@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120" version="1.1">
+  <defs>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceGraphic" stdDeviation="10" result="feGaussianBlur1-out"/>
+      <feColorMatrix id="feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
+      <feComposite in="SourceGraphic" in2="feColorMatrix1-out" operator="atop"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="240" height="120" fill="#f8fafc"/>
+  <g fill="#7c3aed" filter="url(#filter1)">
+    <circle cx="120" cy="60" r="26"/>
+    <circle cx="120" cy="60" r="18">
+      <animateTransform attributeName="transform" from="0 0" to="-70 0" additive="sum" begin="0s" dur="1.5s" fill="freeze" type="translate"/>
+      <animateTransform attributeName="transform" from="0 0" to="70 0" additive="sum" begin="1.5s" dur="1.5s" fill="freeze" type="translate"/>
+    </circle>
+    <circle cx="120" cy="60" r="18">
+      <animateTransform attributeName="transform" from="0 0" to="70 0" additive="sum" begin="0s" dur="1.5s" fill="freeze" type="translate"/>
+      <animateTransform attributeName="transform" from="0 0" to="-70 0" additive="sum" begin="1.5s" dur="1.5s" fill="freeze" type="translate"/>
+    </circle>
+  </g>
+</svg>

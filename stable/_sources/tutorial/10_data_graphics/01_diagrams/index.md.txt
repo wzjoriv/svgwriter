@@ -22,7 +22,7 @@ flow
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Diagrams and graphs
 :width: 480px
 :align: center
 ```
@@ -36,7 +36,7 @@ sketch
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Diagrams and graphs
 :width: 340px
 :align: center
 ```
@@ -57,7 +57,7 @@ graph_doc
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Diagrams and graphs
 :width: 260px
 :align: center
 ```

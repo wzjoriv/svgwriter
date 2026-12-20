@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -865,7 +865,8 @@ with <code class="docutils literal notranslate"><span class="pre">svg.registry.c
 <h2>Categories and browsing<a class="headerlink" href="#categories-and-browsing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code> browses every component like the other catalogs: <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>
 returns the class or function, and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> draws a sheet of them, one section per category.
-Only <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> classes and functions are listed. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small
+Only <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> classes and functions are listed. A component is listed under its qualified name (<code class="docutils literal notranslate"><span class="pre">avatar.parts.face</span></code>, or <code class="docutils literal notranslate"><span class="pre">__main__.dot</span></code> in a script), and
+<code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(name)</span></code> removes it. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small
 preview for the sheet:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"labels"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pill</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">pill</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
@@ -1020,7 +1021,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

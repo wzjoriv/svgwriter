@@ -36,19 +36,19 @@ for size in (40, 70, 100):
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Live preview
 :width: 120px
 :align: center
 ```
 
 ```{image} outputs/03-2.svg
-:alt: Output of cell 3
+:alt: Figure 2 of Live preview
 :width: 120px
 :align: center
 ```
 
 ```{image} outputs/03-3.svg
-:alt: Output of cell 3
+:alt: Figure 3 of Live preview
 :width: 120px
 :align: center
 ```
@@ -60,7 +60,7 @@ svg.show(badge(80, "#2563eb"), badge(80, "#16a34a"), badge(80, "#dc2626"))
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 4 of Live preview
 :width: 480px
 :align: center
 ```
@@ -76,7 +76,7 @@ doc.show(seconds=0.125)
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 5 of Live preview
 :width: 120px
 :align: center
 ```
@@ -110,7 +110,7 @@ dot
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 6 of Live preview
 :width: 200px
 :align: center
 ```

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.44.0</span>
+  <span class="sidebar-versions-label">2.45.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -752,7 +752,9 @@ picture of how they look (<code class="docutils literal notranslate"><span class
 resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything matplotlib cannot show is
 named in one <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
 <p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.formats.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
-<a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>); one that overrides <code class="docutils literal notranslate"><span class="pre">draws_on(target)</span></code> and <code class="docutils literal notranslate"><span class="pre">draw_on(document,</span> <span class="pre">target,</span> <span class="pre">**options)</span></code>
+<a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>; <code class="docutils literal notranslate"><span class="pre">svg.converters.list()</span></code> lists them,
+<code class="docutils literal notranslate"><span class="pre">svg.registry.converter.unregister(name)</span></code> removes one, and packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code>
+entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>)); one that overrides <code class="docutils literal notranslate"><span class="pre">draws_on(target)</span></code> and <code class="docutils literal notranslate"><span class="pre">draw_on(document,</span> <span class="pre">target,</span> <span class="pre">**options)</span></code>
 adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to_object(&quot;pil&quot;)</span></code> makes a picture
 of just that element.</p>
 </section>
@@ -1280,7 +1282,7 @@ outline. The original is not changed.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=7a7a948f"></script>
+</div><script src="../_static/documentation_options.js?v=1eb544cb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
