@@ -124,8 +124,8 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
     >>> import svgwriter as svg
     >>> doc = svg.Document(48, 48)
     >>> rain = doc.add(svg.icon("rain", size=48, color="steelblue"))
-    >>> rain.bbox.width, str(rain.get("color"))
-    (48.0, 'steelblue')
+    >>> rain.name, str(rain.get("color"))
+    ('weather.rain', 'steelblue')
     >>> svg.icon("heart", filled=True)["heart"].get("fill")
     'currentColor'
     """

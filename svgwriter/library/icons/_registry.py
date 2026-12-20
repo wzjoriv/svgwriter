@@ -11,6 +11,7 @@ from typing import Any
 
 from ..._internal._constants import SUGGESTIONS
 from ..._internal._registry import Registry
+from ._constants import PREVIEW_COLOR, PREVIEW_SIZE
 
 __all__ = ["ICONS", "IconDrawing", "IconRegistry"]
 
@@ -61,6 +62,29 @@ class IconRegistry(Registry[IconDrawing]):
     def _endings(name: str, names: builtins.list[str]) -> builtins.list[str]:
         """The names whose last dotted part is *name*."""
         return [] if "." in name else [full for full in names if full.rsplit(".", 1)[-1] == name]
+
+    def preview(self, name: str) -> Any:
+        """A small picture of the icon *name* for the catalog sheet, drawn 48 units wide in slate gray.
+
+        Parameters
+        ----------
+        name : str
+            The icon's full name or the last part of it.
+
+        Returns
+        -------
+        Icon
+            The icon.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.icon.preview("sun").name
+        'weather.sun'
+        """
+        from ._icon import icon
+
+        return icon(name, PREVIEW_SIZE, color=PREVIEW_COLOR)
 
     def find(self, name: str, *, plugins: bool = True) -> IconDrawing | None:
         """The icon registered as *name*, or as the one full name ending with it; None when there is none."""

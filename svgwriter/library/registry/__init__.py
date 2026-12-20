@@ -67,7 +67,7 @@ if TYPE_CHECKING:
     from ...motion.video._animation import RENDERERS as renderer
     from ...tools.clipboard import ClipboardFormats
     from ...tools.project import Preset
-    from ..icons._registry import ICONS as icon
+    from ..icons import ICONS as icon
     from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
@@ -79,7 +79,7 @@ _LAZY: Final = {
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
     "renderer": ("svgwriter.motion.video._animation", "RENDERERS"),
     "callout": ("svgwriter.library.paths", "OUTLINES"),
-    "icon": ("svgwriter.library.icons._registry", "ICONS"),
+    "icon": ("svgwriter.library.icons", "ICONS"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
 }

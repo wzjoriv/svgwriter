@@ -12,8 +12,9 @@ __all__ = [
     "INK",
     "NAME",
     "PART",
+    "PREVIEW_COLOR",
+    "PREVIEW_SIZE",
     "SAMPLES",
-    "SHEET_COLUMNS",
     "STROKE",
     "STYLE",
 ]
@@ -35,5 +36,7 @@ NAME: Final = "_icon_name"
 """Instance field holding the full name of the icon an :class:`Icon` draws."""
 PART: Final = "_icon_part"
 """Instance field naming the part an element of an icon is."""
-SHEET_COLUMNS: Final = 10
-"""Icons per row on the swatch sheet."""
+PREVIEW_SIZE: Final = 48.0
+"""Width of an icon on the catalog sheet."""
+PREVIEW_COLOR: Final = "#334155"
+"""Color of the icons on the catalog sheet."""

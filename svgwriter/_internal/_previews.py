@@ -491,9 +491,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
     if kind == "component":
         return registry.preview(name)
     if kind == "icon":
-        from ..library.icons import icon
-
-        return icon(name, SAMPLE_SIZE, color=OUTLINE)
+        return registry.preview(name)
     if kind == "callout":
         from ..model.layout import Callout
 
