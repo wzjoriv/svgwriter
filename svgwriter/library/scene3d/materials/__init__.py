@@ -151,7 +151,8 @@ class Flat(Material):
 class Lambert(Material):
     """A matte surface: faces turned to the light are bright, faces turned away keep the ambient share.
 
-    Until lights arrive, the light is a fixed key light above, to the left of and in front of the camera.
+    The light is a key light above, to the left of and in front of the camera, or the direction a view's
+    ``light=`` gives in the world.
 
     Parameters
     ----------

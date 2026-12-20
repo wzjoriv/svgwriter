@@ -276,3 +276,20 @@ def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
     box = scene3d.box()
     moved = scene3d.Mesh(box.vertices, box.faces, face_colors=["red"] * 6).transformed(svg.Matrix3D.scale(2, 2, 2))
     assert moved.face_colors is not None and moved.face_colors.shape == (6, 3)
+
+
+def test_a_world_light_stays_put_as_the_camera_turns() -> None:
+    ball = scene3d.sphere(material=scene3d.Lambert("white", ambient=0.0), segments=12, rings=6)
+
+    def lit_side(azimuth: float, light: tuple[float, float, float] | None) -> float:
+        view = scene3d.View3D(ball, _orbit(azimuth=azimuth, elevation=0), width=100, height=100, light=light)
+        brightest = max(view.faces, key=lambda face: sum(face.fill.rgb))
+        return brightest.bbox.center.x - view.project((0, 0, 0)).x
+
+    assert lit_side(0, (1, 0, 0)) > 0 and lit_side(180, (1, 0, 0)) < 0
+    assert lit_side(0, None) < 0 and lit_side(180, None) < 0
+    saved = scene3d.View3D(ball, _orbit(), light=(1, 0, 0))
+    assert saved.to_params()["light"] == [1.0, 0.0, 0.0]
+    assert scene3d.View3D.from_params(saved.to_params()).to_string() == saved.to_string()
+    with pytest.raises(ValueError, match="light direction"):
+        scene3d.View3D(ball, _orbit(), light=(1, 0))

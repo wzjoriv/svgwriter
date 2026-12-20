@@ -21,7 +21,7 @@ from ._constants import (
     PREVIEW_SIZE,
     SEAM_WIDTH,
 )
-from ._math import transform_points
+from ._math import as_point_3d, transform_points
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -71,7 +71,11 @@ class View3D(Group):
         for editing the drawing later (``"keep"``). Defaults to ``"drop"``.
     seam : float, optional
         Width in user units of the same-color stroke around opaque faces that hides hairline gaps
-        between neighbors; 0 for none. See-through faces never get it. Defaults to 0.25.
+        between neighbors; 0 for none. See-through faces never get it. Defaults to 0.75.
+    light : (float, float, float), optional
+        Direction towards the light in world coordinates, so the lit side stays put as the camera moves
+        (``(1, 0, 0)``: light from the right of the world). Defaults to None, the key light that moves with
+        the camera (above, to the left of and in front of it).
     fit : bool, Node or list of Node, optional
         Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
         same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
@@ -82,7 +86,8 @@ class View3D(Group):
     Raises
     ------
     ValueError
-        If the size is not positive, the seam is negative, a mode is unknown, or `fit` finds nothing to frame.
+        If the size is not positive, the seam is negative, a mode is unknown, `fit` finds nothing to frame,
+        or the light direction is not three numbers.
 
     Examples
     --------
@@ -124,7 +129,8 @@ class View3D(Group):
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
-                 fit: bool | Node | Iterable[Node] = False, **kwargs: Any) -> None:
+                 fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
+                 **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
         from .render import check_modes, render_shaded
         from .render.emit import face_path
@@ -141,7 +147,7 @@ class View3D(Group):
         paint = background if background is not None else getattr(world, "background", None)
         with theme_probe() as themed:
             faces, sources, shade = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden,
-                                                  seam=float(seam))
+                                                  seam=float(seam), light=light)
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
         for face in faces:
@@ -154,6 +160,8 @@ class View3D(Group):
         self._size = (across, down)
         self._background = background
         self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
+        if light is not None:
+            self._options["light"] = [float(value) for value in as_point_3d(light, "light direction")]
 
     def to_params(self) -> dict[str, Any] | None:
         """The world, camera, size, background and options as data (saved in SVG files, so the view opens as itself).
@@ -286,7 +294,6 @@ class View3D(Group):
         >>> view.translate(10, 0).project((0, 0, 0))
         Point(x=110.0, y=50.0)
         """
-        from ._math import as_point_3d
         from .render import to_viewport
 
         across, down = self._size

@@ -23,7 +23,7 @@ import numpy as np
 
 from ....model.color import Color
 from .._constants import JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
-from .._math import transform_points, unit
+from .._math import as_point_3d, transform_points, unit
 from .bsp import build, cached, convex, face_planes, geometry_key
 from .clip import clip, view_planes
 from .polygons import Polygons
@@ -31,7 +31,7 @@ from .project import collect
 from .visibility import facing, paint_order
 
 if TYPE_CHECKING:
-    from ....types import HiddenFaces, Visibility3D
+    from ....types import HiddenFaces, Point3DLike, Visibility3D
     from ..camera import Camera
     from ..materials import Material
     from ..world import Node
@@ -93,7 +93,7 @@ def check_modes(visibility: str, hidden: str) -> None:
 
 
 def render(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
-           hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH) -> list[Face]:
+           hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH, light: Point3DLike | None = None) -> list[Face]:
     """The visible faces of *root* and the nodes below it, farthest first, in viewport coordinates.
 
     Parameters
@@ -110,7 +110,10 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     hidden : {"drop", "keep"}, optional
         Leave out faces that end up wholly covered, or keep them beneath. Defaults to ``"drop"``.
     seam : float, optional
-        Width of the same-color stroke around opaque faces. Defaults to 0.25.
+        Width of the same-color stroke around opaque faces. Defaults to 0.75.
+    light : (float, float, float), optional
+        Direction towards the light in world coordinates. Defaults to None, the key light that moves with
+        the camera (above, to the left of and in front of it).
 
     Returns
     -------
@@ -120,13 +123,14 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     Raises
     ------
     ValueError
-        If a mode is unknown.
+        If a mode is unknown or the light direction is not three numbers.
     """
-    return render_shaded(root, camera, width, height, visibility=visibility, hidden=hidden, seam=seam)[0]
+    return render_shaded(root, camera, width, height, visibility=visibility, hidden=hidden, seam=seam, light=light)[0]
 
 
 def render_shaded(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
-                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH) -> tuple[list[Face], list[int], Shading]:
+                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
+                  light: Point3DLike | None = None) -> tuple[list[Face], list[int], Shading]:
     """:func:`render`, with the world face each painted face shows and a way to shade the faces again.
 
     The shading reads the materials' colors when called, so calling it under another theme gives that
@@ -150,7 +154,10 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
 
     check_modes(visibility, hidden)
     view = np.linalg.inv(np.asarray(camera.world_matrix))
-    light = unit(np.asarray(KEY_LIGHT, dtype=float))
+    if light is None:
+        toward = unit(np.asarray(KEY_LIGHT, dtype=float))
+    else:
+        toward = unit(view[:3, :3] @ as_point_3d(light, "light direction"))
     aspect = width / height
     parts: list[Polygons] = []
     solids: list[np.ndarray] = []
@@ -189,7 +196,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
                      mesh.render_order, material.render_order))
         total += count
-    shade = Shading(shading, light)
+    shade = Shading(shading, toward)
     if not total:
         return [], [], shade
     world = Polygons.join(parts)
