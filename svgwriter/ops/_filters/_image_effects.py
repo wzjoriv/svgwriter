@@ -19,7 +19,7 @@ from .._constants import (
     CONVOLVE_ORDER,
     COVERAGE_WHITE,
     EDGE_MODES,
-    LUMA,
+    LUMINANCE_TO_ALPHA,
     MASK_CANVAS,
 )
 
@@ -31,7 +31,7 @@ __all__ = ["deviations", "paint_mask", "primitive_filter"]
 
 
 def _saturate(s: float) -> list[float]:
-    r, g, b = LUMA
+    r, g, b = LUMINANCE_TO_ALPHA
     return [r + (1 - r) * s, g - g * s, b - b * s, 0, 0,
             r - r * s, g + (1 - g) * s, b - b * s, 0, 0,
             r - r * s, g - g * s, b + (1 - b) * s, 0, 0,
@@ -53,7 +53,7 @@ def _color_matrix(primitive: Element) -> list[float] | None:
     if kind == "hueRotate":
         return _hue_rotate(values[0] if values else 0.0)
     if kind == "luminanceToAlpha":
-        return [0.0] * 15 + [*LUMA, 0.0, 0.0]
+        return [0.0] * 15 + [*LUMINANCE_TO_ALPHA, 0.0, 0.0]
     return values if len(values) == 20 else None
 
 

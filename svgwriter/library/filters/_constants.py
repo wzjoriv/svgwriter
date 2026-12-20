@@ -42,7 +42,7 @@ __all__ = [
     "LIGHT_HEIGHT",
     "LONG_SHADOW_EXTENT",
     "LONG_SHADOW_LENGTH",
-    "LUMA",
+    "REC709_LUMA",
     "MORPHOLOGY_RADIUS",
     "MOSAIC_DOT",
     "MOSAIC_SIZE",
@@ -109,7 +109,7 @@ GOO_CUTOFF: Final = -7.0
 GRAIN_AMOUNT: Final = 0.25
 GRAIN_FREQUENCY: Final = 0.8
 
-LUMA: Final = (0.2126, 0.7152, 0.0722)
+REC709_LUMA: Final = (0.2126, 0.7152, 0.0722)
 ALPHA_ROW: Final = (0.0, 0.0, 0.0, 1.0, 0.0)
 
 LIGHT_AZIMUTH: Final = 225.0

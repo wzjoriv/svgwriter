@@ -51,7 +51,7 @@ __all__ = [
     "LIGATURE_FORMS",
     "LIGHTING",
     "LIGHT_SOURCES",
-    "LUMA",
+    "LUMINANCE_TO_ALPHA",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
     "MISSING_GLYPH",
@@ -96,7 +96,7 @@ ENABLE_BACKGROUND: Final = "enable-background"
 NEW_BACKGROUND: Final = "new"
 ALPHA_ONLY: Final = [0.0] * 15 + [0.0, 0.0, 0.0, 1.0, 0.0]
 COVERAGE_WHITE: Final = [0.0, 0.0, 0.0, 0.0, 1.0] * 3 + [0.0, 0.0, 0.0, 1.0, 0.0]
-LUMA: Final = (0.2125, 0.7154, 0.0721)
+LUMINANCE_TO_ALPHA: Final = (0.2125, 0.7154, 0.0721)
 BLEND: Final = {"normal": skia.BlendMode.kSrcOver, "multiply": skia.BlendMode.kMultiply,
                 "screen": skia.BlendMode.kScreen, "darken": skia.BlendMode.kDarken,
                 "lighten": skia.BlendMode.kLighten, "overlay": skia.BlendMode.kOverlay,

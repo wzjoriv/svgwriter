@@ -34,7 +34,7 @@ from ._constants import (
     ALPHA_ROW,
     FADE_AMOUNT,
     FROST_AMOUNT,
-    LUMA,
+    REC709_LUMA,
     SKETCH_STRENGTH,
     TINT_AMOUNT,
     VINTAGE_AMOUNT,
@@ -168,7 +168,7 @@ def noir(amount: float = 1.6, **kwargs: Any) -> Filter:
     >>> [child.tag for child in svg.filters.noir().children]
     ['feColorMatrix']
     """
-    row = [round(amount * weight, 6) for weight in LUMA] + [0.0, round(0.5 - amount / 2, 6)]
+    row = [round(amount * weight, 6) for weight in REC709_LUMA] + [0.0, round(0.5 - amount / 2, 6)]
     return region(FeColorMatrix(ColorMatrixType.MATRIX, row * 3 + list(ALPHA_ROW)), margin="0%", extent="100%",
                   **kwargs)
 
@@ -233,7 +233,7 @@ def sketch(amount: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
     >>> [child.tag for child in svg.filters.sketch().children]
     ['feColorMatrix', 'feConvolveMatrix', 'feColorMatrix']
     """
-    grey = FeColorMatrix(ColorMatrixType.MATRIX, list(LUMA) + [0, 0] + list(LUMA) + [0, 0] + list(LUMA) + [0, 0]
+    grey = FeColorMatrix(ColorMatrixType.MATRIX, list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0]
                          + list(ALPHA_ROW))
     edge = -amount
     edges = FeConvolveMatrix([edge, edge, edge, edge, 8 * amount, edge, edge, edge, edge], 3, divisor=1,

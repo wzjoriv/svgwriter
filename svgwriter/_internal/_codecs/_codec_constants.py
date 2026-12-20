@@ -42,7 +42,7 @@ __all__ = [
     "GIF_OPAQUE_THRESHOLD",
     "GIF_PALETTE_FLAG",
     "GIF_TRAILER",
-    "LUMA",
+    "REC601_LUMA",
     "PNM_BINARY_FROM",
     "PNM_BITMAP",
     "PNM_COMMENT",
@@ -64,7 +64,7 @@ __all__ = [
     "WHITE",
 ]
 
-LUMA: Final = np.array([0.299, 0.587, 0.114], np.float64)
+REC601_LUMA: Final = np.array([0.299, 0.587, 0.114], np.float64)
 PNM_BINARY_FROM: Final = 4
 PNM_BITMAP: Final = (1, 4)
 PNM_COMMENT: Final = re.compile(rb"#[^\r\n]*")
