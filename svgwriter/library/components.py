@@ -31,6 +31,7 @@ if TYPE_CHECKING:
 if TYPE_CHECKING:
     import svgwriter
     import svgwriter.library.charts
+    import svgwriter.library.components
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
     import svgwriter.model.layout
@@ -79,6 +80,14 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
+    class _FramesComponents:
+        """The built-in components under ``frames.``."""
+
+        browser: svgwriter.library.components.FunctionComponent[..., Any]
+        phone: svgwriter.library.components.FunctionComponent[..., Any]
+
+        def __getattr__(self, name: str) -> Any: ...
+
     class _Scene3DComponents:
         """The built-in components under ``scene3d.``."""
 
@@ -124,6 +133,7 @@ if TYPE_CHECKING:
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
     formats: _FormatsComponents
+    frames: _FramesComponents
     scene3d: _Scene3DComponents
 # -- end of built-in component names
 

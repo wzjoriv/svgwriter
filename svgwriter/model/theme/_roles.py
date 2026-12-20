@@ -16,6 +16,10 @@ from ._constants import (
     CHART_LINE_WIDTH,
     CHART_SERIES,
     ELEVATION_ROLES,
+    FRAME_CAMERA,
+    FRAME_CHROME_MIX,
+    FRAME_DARK,
+    FRAME_FIELD_MIX,
     HEADING_LEVELS,
     HEADING_TOP_STEPS,
     LINE_WIDTH,
@@ -81,6 +85,34 @@ def _stroke(color: str, width: float = LINE_WIDTH) -> dict[str, object]:
     return {"fill": "none", "stroke": color, "stroke-width": width}
 
 
+def _frame_roles() -> dict[str, dict[str, object]]:
+    """The device frame roles (``frame.bezel``, ...), each with a ``.dark`` twin for ``dark=True`` frames."""
+    def ink(color: str, weight: str) -> dict[str, object]:
+        return {"fill": color, "color": color, "stroke": "none", "font-family": "{fonts.family}",
+                "font-weight": "{fonts.weights." + weight + "}"}
+
+    light: dict[str, dict[str, object]] = {
+        "bezel": {"fill": "{palette.surface}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},
+        "edge": _stroke("{palette.border}", THIN_LINE_WIDTH),
+        "screen": _fill("{palette.background}"),
+        "chrome": _fill(f"=mix({{palette.foreground}}, {{palette.background}}, {FRAME_CHROME_MIX})"),
+        "toolbar": _fill("{palette.background}"),
+        "field": _fill(f"=mix({{palette.foreground}}, {{palette.background}}, {FRAME_FIELD_MIX})"),
+        "status": ink("{palette.foreground}", "bold"),
+        "text": ink("{palette.foreground}", "regular"),
+        "icon": ink("{palette.muted}", "regular"),
+        "control": _fill("{palette.border}"),
+    }
+    dark = {"bezel": {"fill": FRAME_DARK["bezel"], "stroke": FRAME_DARK["edge"], "stroke-width": THIN_LINE_WIDTH},
+            "edge": _stroke(FRAME_DARK["edge"], THIN_LINE_WIDTH),
+            **{name: _fill(FRAME_DARK[name]) for name in ("screen", "chrome", "toolbar", "field", "control")},
+            "status": ink(FRAME_DARK["text"], "bold"), "text": ink(FRAME_DARK["text"], "regular"),
+            "icon": ink(FRAME_DARK["icon"], "regular")}
+    return {**{f"frame.{name}": style for name, style in light.items()},
+            **{f"frame.{name}.dark": style for name, style in dark.items()},
+            "frame.camera": _fill(FRAME_CAMERA)}
+
+
 STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     **{role: _elevated(role) for role in ELEVATION_ROLES},
     "background": _fill("{palette.background}"),
@@ -139,4 +171,5 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "chart.note": _text("{palette.foreground}", "caption"),
     "chart.arrow": {**_stroke("{palette.muted}", THIN_LINE_WIDTH), "stroke-linecap": "round"},
     "chart.edge": {"stroke": "{palette.background}", "stroke-width": CHART_EDGE_WIDTH},
+    **_frame_roles(),
 }

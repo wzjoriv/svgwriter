@@ -26,7 +26,7 @@ model
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
-    Ready-made content: ``paths``, ``charts``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
+    Ready-made content: ``paths``, ``charts``, ``frames``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
     ``markers``, ``colors``, ``math``, ``space``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
@@ -138,7 +138,7 @@ if TYPE_CHECKING:
     from . import formats, ops, types
     from ._aliases import *  # noqa: F403
     from ._internal._platform import capabilities
-    from .library import charts, geo, graphs, icons, math, path_effects, scene3d
+    from .library import charts, frames, geo, graphs, icons, math, path_effects, scene3d
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.icons import icon
     from .library.math import latex
@@ -167,6 +167,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "ops": ("ops", None),
     "types": ("types", None),
     "charts": ("library.charts", None),
+    "frames": ("library.frames", None),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
     "icons": ("library.icons", None),
@@ -383,6 +384,7 @@ __all__ = [
     "filters",
     "fonts",
     "formats",
+    "frames",
     "geo",
     "gradients",
     "graphs",
