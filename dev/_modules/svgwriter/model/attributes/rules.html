@@ -447,14 +447,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Iterable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span><span class="p">,</span> <span class="n">generation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">FROZEN_RULES</span> <span class="k">as</span> <span class="n">_FROZEN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span><span class="p">,</span> <span class="n">frozen_rules</span><span class="p">,</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AT_BLOCK_RE</span><span class="p">,</span>
     <span class="n">CLASS_KEY</span><span class="p">,</span>
@@ -477,9 +476,6 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rule"</span><span class="p">,</span> <span class="s2">"RuleSet"</span><span class="p">,</span> <span class="s2">"forget_rules"</span><span class="p">,</span> <span class="s2">"frozen_rules"</span><span class="p">,</span> <span class="s2">"parse_css"</span><span class="p">,</span> <span class="s2">"rule_set"</span><span class="p">,</span> <span class="s2">"rules_of"</span><span class="p">,</span> <span class="s2">"set_class_rules"</span><span class="p">]</span>
-
-<span class="n">_FROZEN</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">RuleSet</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_frozen_rules"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="sd">"""Each tree's rules for the open block, by root id; the root is kept so a reused id never matches."""</span>
 
 
 <div class="viewcode-block" id="Rule">
@@ -688,38 +684,6 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">rules</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">RuleSet</span><span class="p">)</span> <span class="k">else</span> <span class="n">_shared</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">rules</span><span class="p">))</span></div>
-
-
-
-<div class="viewcode-block" id="frozen_rules">
-<a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.rules.frozen_rules">[docs]</a>
-<span class="nd">@contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">frozen_rules</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Collect each tree's style rules once for the block, for many lookups while no ``&lt;style&gt;`` changes.</span>
-
-<span class="sd">    Joins an enclosing block, so nesting is free.</span>
-
-<span class="sd">    Yields</span>
-<span class="sd">    ------</span>
-<span class="sd">    None</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.rules import frozen_rules, rules_of</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
-<span class="sd">    &gt;&gt;&gt; with frozen_rules():</span>
-<span class="sd">    ...     rules_of(doc) is rules_of(doc)</span>
-<span class="sd">    True</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">_FROZEN</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">yield</span>
-        <span class="k">return</span>
-    <span class="n">token</span> <span class="o">=</span> <span class="n">_FROZEN</span><span class="o">.</span><span class="n">set</span><span class="p">({})</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">yield</span>
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="n">_FROZEN</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span></div>
 
 
 

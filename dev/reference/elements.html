@@ -3429,12 +3429,13 @@ path with a boolean intersection.</p>
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">visual_bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements._behavior.Convertible.visual_bbox" title="Link to this definition">¶</a></dt>
 <dd><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> plus the effects.</p>
 <p>The geometric box grows by half the stroke width, by markers and by the filter’s effects
-(shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
-union of their children’s visual boxes. Layouts and <code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.fit_to_content()</span></code> measure this box,
-so shadows and glows keep clear of neighbors; <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> stays the geometry.</p>
+(shadow offsets, blurs, dilation, glows), clipped to the filter region, then cut to the box of
+its <code class="docutils literal notranslate"><span class="pre">clip-path</span></code>. Groups take the union of their children’s visual boxes. Layouts and
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.fit_to_content()</span></code> measure this box, so shadows and glows keep clear of neighbors and
+content a clip hides takes no room; <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> stays the geometry.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The box, or None when <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> is unknown and no child paints.</p>
+<dd class="field-odd"><p><em>BBox or None</em> – The box, or None when <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> is unknown, no child paints or the clip hides everything.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -3456,6 +3457,8 @@ region (<code class="docutils literal notranslate"><span class="pre">-10%</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="n">dx</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">visual_bbox</span>
 <span class="go">(BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span><span class="o">.</span><span class="n">visual_bbox</span>
+<span class="go">BBox(x=10.0, y=10.0, width=20.0, height=20.0)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

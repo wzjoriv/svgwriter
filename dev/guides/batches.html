@@ -575,9 +575,6 @@ matrices).</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-batches-3-0.svg" />
-</figure>
 <p><code class="docutils literal notranslate"><span class="pre">batch.to_path()</span></code> joins every item’s outline into one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> without merging them (fast, a few
 milliseconds per thousand items), and <code class="docutils literal notranslate"><span class="pre">batch.union()</span></code> merges them into one outline without overlaps.</p>
 <p>The 3D transforms (<code class="docutils literal notranslate"><span class="pre">rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_z</span></code>, <code class="docutils literal notranslate"><span class="pre">perspective</span></code>…) act
