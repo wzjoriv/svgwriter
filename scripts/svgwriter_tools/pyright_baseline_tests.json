@@ -625,7 +625,6 @@
   "reportCallIssue": 4
  },
  "tests/model/theme/test_theme.py": {
-  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 4
  },
  "tests/model/theme/test_validate.py": {

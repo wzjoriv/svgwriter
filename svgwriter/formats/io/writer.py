@@ -86,8 +86,9 @@ class Writer:
 
     def _transform(self, element: Element, value: Any) -> str:
         """A matrix written relative to the element's own anchor when that reads better."""
-        if not isinstance(value, Matrix) or not hasattr(element, "anchor"):
-            return self._value("transform", value)
+        text = self._value("transform", value)
+        if not isinstance(value, Matrix) or not text.startswith("rotate(") or not hasattr(element, "anchor"):
+            return text
         return value.svg_value(self.options.precision, anchor=element.anchor,
                                box=element.local_bbox)  # type: ignore[attr-defined]
 

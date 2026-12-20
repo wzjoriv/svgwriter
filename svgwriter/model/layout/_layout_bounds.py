@@ -68,7 +68,7 @@ class LayoutBounds(LayoutArranging):
         if not any(held) and not self._clip and not self._line_boxes and not any(
                 isinstance(child, Element) and pin_points(child) is not None for child in self.children):
             return super()._visual_bbox()
-        from ..._internal._visual import filter_box
+        from ..._internal._visual import clipped_box, filter_box
 
         geometry = self._local_bbox()
         painted = geometry
@@ -91,7 +91,7 @@ class LayoutBounds(LayoutArranging):
                     painted = BBox(own.x, painted.y, own.width, painted.height)
                 if held[1]:
                     painted = BBox(painted.x, own.y, painted.width, own.height)
-        box = filter_box(self, geometry, painted)
+        box = clipped_box(self, filter_box(self, geometry, painted))
         if box is None:
             return None
         m = self.matrix

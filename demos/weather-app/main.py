@@ -2,7 +2,7 @@
 
 *Breezely*, a weather app concept: three phone screens (today, the week ahead and a rain radar), the next 24
 hours as a chart, and the region in 3D. The screens are layouts (`VStack`, `HStack`, `Grid`, `Overlay`) inside
-a phone frame drawn from rounded rectangles; the icons come from the built-in catalog (`svg.icon`), filled,
+the built-in phone frame (`svg.frames.phone`, dark); the icons come from the built-in catalog (`svg.icon`), filled,
 each named part colored by a theme role. The chart is a `svg.charts.Plot` with the rain on a second axis, and the 3D map is one `scene3d.surface` height field whose
 cells take a temperature color from a `svg.colors.Ramp`, keyed by a `svg.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
 falls under the big icon and the radar's rain cells drift, on a seamless loop.

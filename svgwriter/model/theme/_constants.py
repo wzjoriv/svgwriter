@@ -10,6 +10,10 @@ from typing import Final
 from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
 
 __all__ = [
+    "FRAME_CAMERA",
+    "FRAME_DARK",
+    "FRAME_FIELD_MIX",
+    "FRAME_CHROME_MIX",
     "ROLE_ATTRIBUTES",
     "ABSOLUTE_UNITS",
     "ARRAY_CHANNELS",
@@ -224,6 +228,16 @@ RULE_DASH: Final = "4 3"
 BAND_ALPHA: Final = 0.15
 """Opacity of the shaded ranges of charts (``chart.band``)."""
 HEAVY_LINE_WIDTH: Final = 2.0
+FRAME_CHROME_MIX: Final = 0.92
+"""How far a browser frame's tab strip (``frame.chrome``) blends the foreground into the background."""
+FRAME_FIELD_MIX: Final = 0.94
+"""How far a browser frame's address field (``frame.field``) blends the foreground into the background."""
+FRAME_CAMERA: Final = "#0b0c0f"
+"""The black of a phone's front glass and camera (``frame.camera``), the same in every theme."""
+FRAME_DARK: Final = {"bezel": "#1b1d22", "edge": "#3a3e46", "screen": "#0e1014", "chrome": "#1f2228",
+                     "toolbar": "#2a2d34", "field": "#1b1d22", "text": "#f2f3f5", "icon": "#a3a9b3",
+                     "control": "#4a4f58"}
+"""The colors of the dark device frames (the ``frame.*.dark`` roles), the same in every theme."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

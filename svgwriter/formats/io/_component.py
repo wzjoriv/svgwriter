@@ -49,6 +49,7 @@ from ..._internal._constants import (
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
     SVG_NS,
+    URL_REFERENCE_RE,
 )
 from ..._internal._errors import ComponentWarning
 from ..._internal._generation import generation, set_generation
@@ -765,15 +766,57 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     return _Reopened(first.rebuilt if first else None, False, differs)
 
 
-def _swap(old: Element, new: Element) -> Element | None:
-    """Put *new* where *old* is in its parent; returns *new* when *old* was the root."""
+def _pointed(node: Element) -> Iterator[str]:
+    """The ids *node*'s attributes point at, written (``url(#id)``, ``#id``) or as element references."""
+    for key, value in node.attributes.items():
+        for item in value.values() if isinstance(value, dict) else (value,):
+            target = getattr(item, "element", None)
+            if target is not None:
+                if target.id:
+                    yield str(target.id)
+            elif isinstance(item, str):
+                yield from URL_REFERENCE_RE.findall(item)
+                if key.endswith("href") and item.startswith("#"):
+                    yield item[1:]
+
+
+class _References(Counter[str]):
+    """How many elements of a tree point at each id, kept up to date as components are swapped in."""
+
+    def __init__(self, root: Element) -> None:
+        super().__init__(ref for node in root.iter() for ref in _pointed(node))
+
+    def count(self, subtree: Element, sign: int) -> set[str]:
+        """Add (*sign* 1) or take away (*sign* -1) what *subtree* points at; returns those ids."""
+        found: set[str] = set()
+        for node in subtree.iter():
+            for ref in _pointed(node):
+                self[ref] += sign
+                found.add(ref)
+        return found
+
+
+def _swap(old: Element, new: Element, references: _References, *, final: bool = False) -> Element | None:
+    """Put *new* where *old* is in its parent; returns *new* when *old* was the root.
+
+    With *final*, the definitions in ``<defs>`` that only *old* pointed at go before *new*'s join: a rebuilt
+    component draws its own clip paths and gradients, and they take the ids the old ones had, so saving the
+    opened file writes it unchanged.
+    """
     parent = old.parent
     if parent is None:
         return new
+    gone = references.count(old, -1)
     index = next(i for i, child in enumerate(parent.children) if child is old)
     parent.children[index] = new
     object.__setattr__(new, "parent", parent)
+    if final:
+        orphans = {ref for ref in gone if references[ref] <= 0}
+        for defs in [child for child in parent.root.children if isinstance(child, Element) and child.tag == "defs"]:
+            for target in [child for child in defs.children if isinstance(child, Element) and str(child.id) in orphans]:
+                defs.remove(target)
     parent._define_references(new)  # gradients and markers the rebuilt object made join the file's <defs>
+    references.count(new, 1)
     return None
 
 
@@ -788,6 +831,7 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
     notes: Counter[str] = Counter()
     component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
+    references = _References(root)
     for element, node in reversed(found):
         _strip(element, prefixes)
         if plain:
@@ -797,16 +841,16 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
         inner = pending.pop(id(element), [])
         outer = next((id(parent) for parent in _parents(element) if id(parent) in component_ids), None)
         if outcome.rebuilt is not None and outcome.verified:
-            root = _swap(element, outcome.rebuilt) or root
+            root = _swap(element, outcome.rebuilt, references, final=True) or root
             if outcome.note is not None:
                 notes[outcome.note] += 1
             continue
         if outcome.rebuilt is not None and outer is not None:
-            root = _swap(element, outcome.rebuilt) or root
+            root = _swap(element, outcome.rebuilt, references) or root
             pending.setdefault(outer, []).extend([*inner, (element, outcome.rebuilt, outcome.note or "")])
             continue
         for original, tentative, note in reversed(inner):
-            root = _swap(tentative, original) or root
+            root = _swap(tentative, original, references) or root
             notes[note] += 1
         if outcome.note is not None:
             notes[outcome.note] += 1

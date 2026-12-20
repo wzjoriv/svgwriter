@@ -18,6 +18,7 @@ __all__ = [
     "FULL_CIRCLE",
     "FULL_TURN",
     "IMPLIED",
+    "NORMALIZED",
     "QUARTER_TURN",
     "SEPARATORS",
 ]
@@ -26,6 +27,9 @@ FULL_TURN: Final = 2.0 * math.pi
 
 FULL_CIRCLE: Final = 360.0
 QUARTER_TURN: Final = 90.0
+
+NORMALIZED: Final = "_normalized"
+"""The instance field keeping a path's :meth:`~svgwriter.model.pathdata.PathData.normalize` result (paths never change)."""
 
 CURVE_SAMPLES: Final = 16
 ARC_SAMPLES: Final = 32

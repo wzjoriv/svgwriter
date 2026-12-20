@@ -256,14 +256,15 @@ class Convertible(Transformable):
         """Bounding box of what is painted, in parent coordinates: :attr:`bbox` plus the effects.
 
         The geometric box grows by half the stroke width, by markers and by the filter's effects
-        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
-        union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,
-        so shadows and glows keep clear of neighbors; :attr:`bbox` stays the geometry.
+        (shadow offsets, blurs, dilation, glows), clipped to the filter region, then cut to the box of
+        its ``clip-path``. Groups take the union of their children's visual boxes. Layouts and
+        :meth:`Document.fit_to_content` measure this box, so shadows and glows keep clear of neighbors and
+        content a clip hides takes no room; :attr:`bbox` stays the geometry.
 
         Returns
         -------
         BBox or None
-            The box, or None when :attr:`bbox` is unknown and no child paints.
+            The box, or None when :attr:`bbox` is unknown, no child paints or the clip hides everything.
 
         See Also
         --------
@@ -284,6 +285,8 @@ class Convertible(Transformable):
         >>> card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
         >>> card.bbox, card.visual_bbox
         (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))
+        >>> svg.rect(0, 0, 100, 100).clip(svg.rect(10, 10, 20, 20)).visual_bbox
+        BBox(x=10.0, y=10.0, width=20.0, height=20.0)
         """
         from ...._internal._boxes import cached_box
 
@@ -292,23 +295,30 @@ class Convertible(Transformable):
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
         from ...._internal._tree import settle_parent
-        from ...._internal._visual import CONTAINER_TAGS, filter_box, painted_box
+        from ...._internal._visual import CONTAINER_TAGS, clipped_box, filter_box, painted_box
 
         settle_parent(self)
         geometry = self.local_bbox
         if self.tag in CONTAINER_TAGS:
             from ...layout import settled
 
-            painted = geometry
+            own = getattr(type(self), "_arranges_children", False)    # a layout's own box counts; a group's is its children's
+            painted, members = geometry if own else None, False
             with settled(self):    # each child settles its parent: arrange every layout group once, not per child
                 for child in self.children:
-                    part = getattr(child, "visual_bbox", None) if isinstance(child, Element) else None
+                    if not isinstance(child, Element):
+                        continue
+                    members = True
+                    measure = "visual_bbox" if hasattr(type(child), "visual_bbox") else "bbox"
+                    part = getattr(child, measure, None)
                     if part is not None:
                         painted = part if painted is None else painted.union(part)
+            if not members:
+                painted = geometry    # content kept as columns (a compact batch) has no child elements
         else:
             painted = None if geometry is None else painted_box(self, geometry)
-        box = filter_box(self, geometry, painted)
-        if box is None:
+        box = clipped_box(self, filter_box(self, geometry, painted))
+        if box is None or not box.width and not box.height and "clip-path" in self.attributes:
             return None
         m = self.matrix
         if m.is_identity:

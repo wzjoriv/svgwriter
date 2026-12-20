@@ -8,11 +8,11 @@ a seamless loop.
 
 What it shows:
 
-- The screens as layouts inside a phone frame (`components/phone.py`): a big temperature, an icon and an hourly
-  strip in an `HStack`, with detail tiles in a `Grid` (`components/today.py`); the week as rows with range bars
-  whose colors come from a `svg.colors.Ramp` of your own colors (`components/forecast.py`); and a rain radar with
-  blurred rain cells, towns, a time line and a legend over a coastline drawn with `smooth()` through points along
-  the shore (`components/radar.py`).
+- The screens as layouts inside the built-in dark phone frame, `svg.frames.phone` (`components/phone.py`): a big
+  temperature, an icon and an hourly strip in an `HStack`, with detail tiles in a `Grid` (`components/today.py`);
+  the week as rows with range bars whose colors come from a `svg.colors.Ramp` of your own colors
+  (`components/forecast.py`); and a rain radar with blurred rain cells, towns, a time line and a legend over a
+  coastline drawn with `smooth()` through points along the shore (`components/radar.py`).
 - Weather icons from circles merged with `svg.ops.union` and cut with `svg.ops.difference` (`components/icons.py`).
 - The next 24 hours as a `svg.charts.Plot`: the temperature as a smooth line (`curve="smooth"`) with markers
   over the rain as bars on a second axis (`right=`), with a horizontal legend (`components/hourly.py`).
