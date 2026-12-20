@@ -230,3 +230,11 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
             assert box.x >= 0 and box.y >= 0, label
             assert box.x + box.width <= frame.width and box.y + box.height <= frame.height, label
     monkeypatch.delitem(sys.modules, "components", raising=False)
+
+
+@pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)
+def test_links_leave_the_embedded_picture(path: Path) -> None:
+    """Every link names a target, so a click in a picture shown inside a docs page opens the whole page."""
+    text = path.read_text(encoding="utf-8")
+    links = re.findall(r"<a\b[^>]*>", text)
+    assert [link for link in links if "target=" not in link] == []

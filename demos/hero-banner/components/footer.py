@@ -14,7 +14,7 @@ def column(title: str, names: tuple[str, ...], *, href: str) -> svg.VStack:
     entries = []
     for name in names:
         entry = svg.text(name, font_size=16).as_role("nav.link")
-        entry.link(f"{href}/{name.lower()}")
+        entry.link(f"{href}/{name.lower()}", target="_top")
         entry.interact.hover(opacity=0.6)
         entries.append(svg.Overlay(entry, height=20, align="top_left"))
     return svg.VStack(svg.text(title, font_size=16, font_weight="bold").as_role("text"), *entries, gap=10)
@@ -25,5 +25,5 @@ def footer(name: str, *, href: str, width: float) -> svg.VStack:
     columns = svg.HStack(*(column(title, names, href=href) for title, names in COLUMNS.items()), gap=80)
     rule = svg.line(0, 0, width, 0).as_role("rule")
     small = svg.text(f"© 2026 {name}, Inc. A made-up product for a demo.", font_size=14).as_role("caption")
-    small.link(href)
+    small.link(href, target="_top")
     return svg.VStack(columns, rule, small, gap=28, align="stretch", width=width)

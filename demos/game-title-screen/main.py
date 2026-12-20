@@ -61,7 +61,7 @@ def title_screen(doc: svg.Document, *, title: str = "Ember Keep", first: str = "
     frame = svg.rect(INSET, INSET, width, height)
     doc += svg.text("v0.9.3").as_role("caption").place(frame.bottom_left + (24, -18), at="bottom_left")
     credit = svg.text("made with svgwriter").as_role("caption").place(frame.bottom_right + (-24, -18), at="bottom_right")
-    doc += svg.A(credit, href=PROJECT_URL)
+    doc += svg.A(credit, href=PROJECT_URL, target="_top")
     return doc
 
 
