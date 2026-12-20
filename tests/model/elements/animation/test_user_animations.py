@@ -84,10 +84,11 @@ class TestAnimationPreset:
 
         try:
             dot = svg.circle(0, 0, 2)
-            dot.animate.flash(color="gold", begin=1)
-            assert (dot.children[0].get("to"), dot.children[0].get("begin")) == ("gold", "1s")
+            dot.animate("flash", color="gold", begin=1)
+            animation = dot.find(svg.Animate)
+            assert animation is not None and (animation.get("to"), animation.get("begin")) == ("gold", "1s")
             with pytest.raises(TypeError, match="color"):
-                dot.animate.flash()
+                dot.animate("flash")
         finally:
             svg.registry.animation.unregister("flash")
 

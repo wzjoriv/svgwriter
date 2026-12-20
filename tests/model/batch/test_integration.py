@@ -81,8 +81,8 @@ def test_whole_batch_animates_as_one_unit():
     assert "whole" in dir(batch.animate)
     batch.animate.whole.spin(2).fade_in(1)
     assert batch.compact and len(batch) == 3
-    assert [child.tag for child in batch.children[:2]] == ["animateTransform", "animate"]
-    assert batch.children[0].get("from") == "0 30 50"
+    spin, fade = (child for child in batch.children[:2] if isinstance(child, svg.Element))
+    assert (spin.tag, fade.tag, spin.get("from")) == ("animateTransform", "animate", "0 30 50")
     rendered = page(batch).to_string()
     assert rendered.count("<circle") == 3 and rendered.count("<animate") == 2
 
