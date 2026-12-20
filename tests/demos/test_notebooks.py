@@ -16,7 +16,7 @@ CONTROLLED = {
     "keyboard-kit": {"theme", "layout", "iso", "profile", "accent", "highlight", "brand", "typed", "font", "weight", "legend",
                      "position", "shifted", "unit", "gap", "radius", "padding", "case_radius", "backlight", "glow"},
     "beach-cleanup-poster": {"theme", "hue", "title"},
-    "game-title-screen": {"title", "first", "second", "buttons"},
+    "game-title-screen": {"title", "first", "second", "banner"},
 }
 
 

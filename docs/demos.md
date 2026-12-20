@@ -39,10 +39,10 @@ Outputs: SVG (the keys type a word) and PNG · [Notebook](https://github.com/wzj
 **[Game title screen](https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen)**
 
 ```{svg-figure} game-title-screen
-:alt: A retro game title screen with fire and metal title words and glowing menu buttons
+:alt: A retro knight adventure title screen: a moonlit castle, scrolling pines, a fire and metal title and a pixel knight beside the menu
 ```
 
-A retro title screen with fire and metal title words that stay selectable text, a blinking "Press start" and menu buttons that glow on hover.
+The title screen of a made-up knight adventure: a parallax night with a castle and scrolling pines, a fire and metal title that stays selectable text, a pixel knight with a banner beside the menu and a blinking "Press start".
 
 Outputs: animated SVG and GIF · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb)
 :::
