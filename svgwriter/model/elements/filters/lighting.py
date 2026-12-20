@@ -360,3 +360,8 @@ class FeSpotLight(FePointLight, tag="feSpotLight"):
             specular_exponent=specular_exponent,
             limiting_cone_angle=limiting_cone_angle,
         )
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

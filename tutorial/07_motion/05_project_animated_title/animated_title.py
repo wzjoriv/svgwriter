@@ -49,7 +49,7 @@ def half_ring(front: bool) -> str:
 
 # %%
 @svg.registry.animation(per_frame=True)
-def orbit(element: svg.Element, seconds: float, *, front: bool = True, period: float = 4.0) -> None:
+def orbit(element: svg.types.Drawable, seconds: float, *, front: bool = True, period: float = 4.0) -> None:
     """Circle round the planet, one turn per *period*, shown only on the near or the far half."""
     angle = 2 * math.pi * seconds / period
     element.matrix = element.home.matrix

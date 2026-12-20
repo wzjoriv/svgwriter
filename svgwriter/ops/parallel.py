@@ -81,3 +81,8 @@ def rasterize_many(documents: Iterable[Document], *, processes: int | None = Non
         return [_render(job) for job in jobs]
     with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
         return list(pool.map(_render, jobs, chunksize=max(len(jobs) // (workers * 4), 1)))
+
+
+from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

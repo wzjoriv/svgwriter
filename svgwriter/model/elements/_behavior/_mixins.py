@@ -23,7 +23,8 @@ from ._styling import PresentationMethods, StyleMethods
 from ._transformable import Transformable
 
 if TYPE_CHECKING:
-    from ....types import Child, LengthLike, PaintLike, StyleLike
+    from ....ops.typeface import Typeface
+    from ....types import Child, Display, LengthLike, PaintLike, StyleLike, TextAnchor, Visibility
 
 __all__ = [
     "ConditionalAttributes",
@@ -205,8 +206,12 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         The ``currentColor`` value. Defaults to None.
     clip_path, mask, filter : str or Element, optional
         Reference to a clip path, mask or filter. Defaults to None.
-    font_family, font_weight, text_anchor : str, optional
-        Text properties; *font_weight* may also be an int. Defaults to None.
+    font_family : str or Typeface, optional
+        CSS font-family list, or a typeface whose family name is written. Defaults to None.
+    font_weight : str or int, optional
+        Weight keyword or number. Defaults to None.
+    text_anchor : {"start", "middle", "end", "inherit"}, optional
+        Which end of the text sits on its ``x``. Defaults to None.
     font_size : length, optional
         Text size. Defaults to None.
     **kwargs
@@ -240,16 +245,16 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         stroke_dasharray: Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
-        display: str | None = None,
-        visibility: str | None = None,
+        display: Display | None = None,
+        visibility: Visibility | None = None,
         color: str | None = None,
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | None = None,
+        font_family: str | Typeface | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
-        text_anchor: str | None = None,
+        text_anchor: TextAnchor | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)

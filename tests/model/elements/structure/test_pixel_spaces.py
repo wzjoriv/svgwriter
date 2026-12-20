@@ -33,7 +33,7 @@ def test_every_space_round_trips(space):
 def test_known_values_in_each_direction():
     red = svg.Image(np.array([[[1.0, 0.0, 0.0]]]))
     assert red.to_array("oklch")[0, 0] == pytest.approx([0.628, 0.2577, 29.234], abs=1e-3)
-    assert red.to_array("cmyk")[0, 0] == pytest.approx([0.0, 0.99, 1.0, 0.0], abs=0.02)
+    assert red.to_array("cmyk")[0, 0] == pytest.approx([0.0, 0.96, 1.0, 0.0], abs=0.02)
     black = svg.Image(np.zeros((1, 1, 3)))
     assert black.to_array("cmyk")[0, 0].tolist() == [0.0, 0.0, 0.0, 1.0]
     assert svg.Image([[[50.0, 0.0, 0.0]]], space="lab").to_array("srgb")[0, 0] == pytest.approx([0.4663] * 3, abs=1e-3)

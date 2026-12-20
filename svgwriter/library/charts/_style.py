@@ -5,7 +5,7 @@ Theme roles for chart marks and text: role names by series, role-styled elements
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from ..._internal._roles import with_role
 from ...model.elements.core import Element
@@ -13,6 +13,9 @@ from ...model.elements.text import Text
 from ...model.pathdata import BBox
 from ...model.theme.theme import Theme
 from ._constants import SERIES, TEXT_MIDDLE
+
+if TYPE_CHECKING:
+    from ...types import TextAnchor
 
 __all__ = ["box", "font_size", "highlighted", "role", "series_role", "text", "text_width"]
 
@@ -75,7 +78,7 @@ def text_width(content: str, role_name: str) -> float:
     return measure(content, font_family=str(fonts.family), font_size=font_size(role_name), font_weight=weight)
 
 
-def text(content: str, x: float, y: float, role_name: str, anchor: str = "start", *, middle: bool = False,
+def text(content: str, x: float, y: float, role_name: str, anchor: TextAnchor = "start", *, middle: bool = False,
          rotate: float = 0.0) -> Text:
     """Real text with a chart role; *middle* centers the line on *y* rather than sitting on it."""
     if middle:

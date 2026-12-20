@@ -11,8 +11,8 @@ from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._constants import ROLE_CLASS_PREFIX
-from ..._internal._drawable import Drawable
 from ..._internal._generation import bump
+from ..._internal._pictured import Pictured
 from ..._internal._registry import Catalog, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
@@ -110,7 +110,7 @@ def role_chain(role: str, roles: Mapping[str, object]) -> tuple[str, ...]:
 
 
 @dataclass(frozen=True)
-class ResolvedRole(Drawable):
+class ResolvedRole(Pictured):
     """A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).
 
     Attributes
@@ -155,7 +155,7 @@ def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, An
     return merged
 
 
-class Theme(ThemeFiles, Drawable):
+class Theme(ThemeFiles, Pictured):
     """Colors, fonts and the styles of named roles, applied to documents as CSS classes.
 
     Parameters
@@ -787,3 +787,8 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
         if role not in theme.roles:
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
                              f"{suggest(role, theme.roles)}")
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -82,3 +82,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         click.secho(f"svgwriter: error: {error}", fg="red", err=True)
         return EXIT_ERROR
     return status if isinstance(status, int) else 0
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

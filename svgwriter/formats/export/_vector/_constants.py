@@ -7,9 +7,12 @@ from __future__ import annotations
 import math
 import re
 import struct
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
+
+if TYPE_CHECKING:
+    from ....types import TextAnchor
 
 __all__ = [
     "PDF_LAYER_VERSION",
@@ -502,7 +505,7 @@ PDF_DESTINATION_KEY: Final = "SkAnnotationKey_Define_Named_Dest"
 PDF_JUMP_KEY: Final = "SkAnnotationKey_Link_Named_Dest"
 LINK_SLACK: Final = 1.0
 """User units an element may reach past a PDF link rectangle and still be read as inside the link."""
-BASE_ANCHORS: Final = {"base west": "start", "base": "middle", "base east": "end"}
+BASE_ANCHORS: Final[dict[str, TextAnchor]] = {"base west": "start", "base": "middle", "base east": "end"}
 TIKZ_FONT_COMMENT: Final = "font-family: "
 """Opens the comment after a TikZ text node that names its font, which LaTeX picks only by kind."""
 TEX_FAMILIES: Final = {r"\sffamily": "sans-serif", r"\rmfamily": "serif", r"\ttfamily": "monospace"}

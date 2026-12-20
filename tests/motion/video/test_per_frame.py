@@ -10,7 +10,7 @@ import svgwriter as svg
 from svgwriter.motion.video.per_frame import bob, breathe, wiggle
 
 
-def sway(element: svg.Element, seconds: float, *, angle: float = 10.0) -> None:
+def sway(element: svg.types.Drawable, seconds: float, *, angle: float = 10.0) -> None:
     element.matrix = element.home.matrix
     element.rotate(angle * math.sin(math.tau * seconds))
 
@@ -37,10 +37,10 @@ class TestRegistry:
 
     def test_named_and_replace(self) -> None:
         @svg.registry.animation(name="rock", per_frame=True)
-        def rocking(element: svg.Element, seconds: float, *, angle: float = 1.0) -> None:
+        def rocking(element: svg.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
-        def rolling(element: svg.Element, seconds: float, *, angle: float = 1.0) -> None:
+        def rolling(element: svg.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
         try:
@@ -80,7 +80,7 @@ class TestRegistry:
 
         from svgwriter._internal._presets import AnimationPresets
 
-        def drift(element: svg.Element, seconds: float, *, speed: float = 1.0) -> None:
+        def drift(element: svg.types.Drawable, seconds: float, *, speed: float = 1.0) -> None:
             element.matrix = element.home.matrix
             element.translate(speed * seconds)
 
@@ -179,7 +179,7 @@ class TestBuiltins:
         assert scene.box.matrix.decompose().angle == pytest.approx(90)
 
 
-def widen(element: svg.Element, progress: float, *, extra: float = 10.0) -> None:
+def widen(element: svg.types.Drawable, progress: float, *, extra: float = 10.0) -> None:
     element.width = 20 + extra * progress
 
 
@@ -225,7 +225,7 @@ class TestProgress:
             svg.registry.animation.unregister("widen")
 
     def test_seconds_animations_keep_duration_as_an_option(self) -> None:
-        def slide(element: svg.Element, seconds: float, *, duration: float = 1.0) -> None:
+        def slide(element: svg.types.Drawable, seconds: float, *, duration: float = 1.0) -> None:
             element.width = 20 + duration * seconds
 
         scene = Stage()

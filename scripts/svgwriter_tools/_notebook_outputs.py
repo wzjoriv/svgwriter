@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from svgwriter._internal._drawable import shows_on_github
+from svgwriter._internal._pictured import shows_on_github
 
 __all__ = ["github_view"]
 

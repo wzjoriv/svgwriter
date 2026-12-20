@@ -398,3 +398,8 @@ def set_class_rules(root: Element, rules: dict[str, list[Rule]]) -> None:
     object.__setattr__(root, ROOT_RULES, rules)
     forget_rules(root)
     bump()
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

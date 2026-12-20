@@ -16,6 +16,8 @@ from ..._internal._presets import browsing
 from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_SECONDS
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ...model.elements.core import Element
     from ...types import ColorLike, LengthLike
 
@@ -118,6 +120,7 @@ def highlight(element: Element, *, stroke: ColorLike = "#f59e0b", stroke_width: 
     add_hover_style(element, stroke=stroke, stroke_width=stroke_width)
 
 
+get: Callable[[str], Callable[..., None]]
 list, get = browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

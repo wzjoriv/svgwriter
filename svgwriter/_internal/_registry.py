@@ -12,9 +12,9 @@ from collections.abc import Callable, Iterator
 from typing import Any, Concatenate, Generic, TypeVar, overload
 
 from ._constants import ENTRY_POINT_PREFIX, LIST_ALL_NAMES, SUGGESTIONS
-from ._drawable import Drawable
 from ._errors import UnknownNameError
 from ._generation import bump
+from ._pictured import Pictured
 from ._typing import P
 
 __all__ = ["Catalog", "Registry", "chainable", "owner_of"]
@@ -44,7 +44,7 @@ def importing_library(item: object) -> bool:
     return bool(getattr(spec, "_initializing", False))
 
 
-class Registry(Generic[T], Drawable):
+class Registry(Generic[T], Pictured):
     """Entries of one kind by name: built-in ones, and user ones that add to or replace them.
 
     Every registry works the same way: :meth:`register` as a decorator (bare or with ``name=`` and
@@ -320,7 +320,7 @@ class Registry(Generic[T], Drawable):
         return f"<{self.kind} registry: {', '.join(self.list())}>"
 
 
-class Catalog(Generic[T], Drawable):
+class Catalog(Generic[T], Pictured):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry

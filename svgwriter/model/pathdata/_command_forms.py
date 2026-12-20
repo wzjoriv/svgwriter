@@ -9,8 +9,8 @@ from dataclasses import fields, replace
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._constants import DEFAULT_PRECISION
-from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 from ..._internal._typing import Self
 from ..transform.matrix import Point
 
@@ -118,7 +118,7 @@ class XYEnd:
         return _values(self)
 
 
-class PathCommand(CommandForms, ABC, Drawable):
+class PathCommand(CommandForms, ABC, Pictured):
     """One segment of path data.
 
     Base class of the ten SVG path commands. Each command knows its letter, its

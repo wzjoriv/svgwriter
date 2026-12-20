@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
-from ...._internal._drawable import Drawable, pixels_picture
 from ...._internal._lazy import lazy_numpy
+from ...._internal._pictured import Pictured, pixels_picture
 from ._pixel_arrays import PixelArrays
 from ._pixel_compositing import PixelCompositing
 from ._pixel_files import PixelFiles, data_uri_bytes
@@ -25,7 +25,7 @@ else:
 __all__ = ["Pixels"]
 
 
-class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
+class Pixels(PixelArrays, PixelFiles, PixelCompositing, Pictured):
     """Image data: color channels plus a broadcastable alpha.
 
     The channels are ``(H, W, C)`` with ``C`` in {1, 3} (:meth:`to_array`) and ``alpha`` broadcasts

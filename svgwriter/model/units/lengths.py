@@ -20,9 +20,9 @@ from ..._internal._constants import (
     PX_PER_INCH,
     Q_PER_INCH,
 )
-from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
+from ..._internal._pictured import Pictured
 from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SPELLINGS, LENGTH_UNITS
 from ._default import default_unit
 from .quantities import Quantity, relative_error
@@ -83,7 +83,7 @@ _ABSOLUTE_PER_INCH: Final = {
 
 
 @dataclass(frozen=True, slots=True, eq=False, init=False)
-class Length(Drawable):
+class Length(Pictured):
     """A number with an optional unit.
 
     The unit may be spelled out (``"millimetres"``, ``"inches"``); meters and
@@ -505,3 +505,8 @@ def _parse_cached(text: str) -> Length:
         raise ValueError(f"invalid length: {text!r}")
     number, unit = match.groups()
     return Length(float(number), unit or "")
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

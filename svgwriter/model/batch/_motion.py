@@ -8,8 +8,8 @@ import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._drawable import Drawable
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured
 
 if TYPE_CHECKING:
     import numpy as np
@@ -63,8 +63,8 @@ class BatchMotion:
 
         return motion_picture([self.batch], "batch.animate")
 
-    _repr_svg_ = Drawable._repr_svg_
-    _repr_png_ = Drawable._repr_png_
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> BatchMotion:
         """Run the preset registered as *name* on every item: ``batch.animate("fade_in", 1, stagger=0.1)``.

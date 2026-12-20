@@ -4,12 +4,12 @@ RGBA colors with channels in ``0..1`` and the SVG/CSS color syntaxes.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, overload
 
-from ..._internal._drawable import Drawable, color_swatch
 from ..._internal._lazy import lazy_numpy
+from ..._internal._pictured import Pictured, color_swatch
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
 from ._blending import ColorBlending
@@ -36,6 +36,7 @@ from ._vector_shapes import VectorShapes
 
 if TYPE_CHECKING:
     import numpy as np
+    import numpy.typing as npt
 
     from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName, ProfileLike
 else:
@@ -71,7 +72,7 @@ def clamp(value: N, low: N, high: N) -> N:
 
 
 class Color(ColorConstructors, ColorMath, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
-            Drawable, ColorArrays, VectorShapes):
+            Pictured, ColorArrays, VectorShapes):
     """A color, or many at once: channels in one color space with straight alpha kept apart.
 
     ``Color(r, g, b, a=1.0)`` is one sRGB color, every channel in ``0..1``. ``Color(values, space="srgb", *,
@@ -160,6 +161,19 @@ class Color(ColorConstructors, ColorMath, ColorText, ColorBlending, ColorAdjustm
     __slots__ = ("_alpha", "_channels", "_hex", "_icc", "_memo", "_name", "_owner", "_space")
     __array_ufunc__ = None
 
+    @overload
+    def __init__(self, color: ColorLike, /, *, profile: ProfileLike | None = None,
+                 profiles: Mapping[str, ProfileLike] | None = None, alpha: AlphaLike | None = None) -> None: ...
+    @overload
+    def __init__(self, r: float, g: float, b: float, a: float = 1.0) -> None: ...
+    @overload
+    def __init__(self, values: npt.NDArray[Any] | Sequence[float] | Sequence[Sequence[float]]
+                 | Sequence[Sequence[Sequence[float]]], space: ColorSpaceName, /, *,
+                 profile: ProfileLike | None = None, alpha: AlphaLike | None = None) -> None: ...
+    @overload
+    def __init__(self, values: ArrayLike, /, *, space: ColorSpaceName | Literal["cmyk"] | None = None,
+                 profile: ProfileLike | None = None, profiles: Mapping[str, ProfileLike] | None = None,
+                 alpha: AlphaLike | None = None) -> None: ...
     def __init__(self, r: float | ArrayLike | ColorLike, g: float | ColorSpaceName | None = None,
                  b: float | None = None, a: float = 1.0, *, space: ColorSpaceName | Literal["cmyk"] | None = None,
                  profile: ProfileLike | None = None, profiles: Mapping[str, ProfileLike] | None = None,
@@ -356,7 +370,7 @@ def parse_color(text: str) -> Color:
     space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take
     ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.
     ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space, also after an sRGB fallback
-    (``"#ed862e device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as
+    (``"#f68733 device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as
     text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels
     instead. Results are cached.
 
@@ -426,3 +440,8 @@ def _tagged(color: Color, icc: str | None, name: str | None = None) -> Color:
     if icc is None and name is None:
         return color
     return Color._single(color._channels, color._alpha, color._space, name, icc)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

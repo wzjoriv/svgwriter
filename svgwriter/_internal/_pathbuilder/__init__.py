@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any
 
-from .._drawable import Drawable
+from .._pictured import Pictured
 from .._registry import chainable
 from .._typing import Self
 from . import _curves
@@ -33,7 +33,7 @@ def _bind() -> None:
         setattr(_curves, name, value)
 
 
-class PathBuilder(CurveCommands, Drawable):
+class PathBuilder(CurveCommands, Pictured):
     """Accumulate path commands with chained method calls.
 
     Every drawing method returns the builder and accepts ``relative=True`` to

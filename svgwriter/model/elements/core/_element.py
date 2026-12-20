@@ -297,7 +297,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         return wireframe(self, stroke=stroke, stroke_width=stroke_width, bounds=bounds)
 
     @property
-    def home(self) -> Element:
+    def home(self) -> Self:
         """The element as it was when its first per-frame animation was attached: a detached copy to start each frame from.
 
         A per-frame animation that sets the state from :attr:`home` (``element.matrix = element.home.matrix``, then a relative move)
@@ -305,7 +305,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
         Returns
         -------
-        Element
+        Self
             The copy :meth:`Scene.attach <svgwriter.video.Scene.attach>` took.
 
         Raises

@@ -171,7 +171,7 @@ print(str(ink), ink.svg_value())
   built-in "Coated CMYK" press of LittleCMS, and a profile color through its own profile.
 - `str(color)` and `to_css()` write the color's own space, such as `device-cmyk(0 0.6 0.9 0)`.
 - In SVG the paint holds the sRGB fallback, so every browser draws it, and the ink goes beside it:
-  `fill="#ed862e" svgwriter:fill-ink="device-cmyk(0 0.6 0.9 0)"`, or `icc-color(name, ...)` with the
+  `fill="#f68733" svgwriter:fill-ink="device-cmyk(0 0.6 0.9 0)"`, or `icc-color(name, ...)` with the
   profile embedded once as a `<color-profile>`. Opening the file gives the same colors back. A color in a
   `style` keeps the fallback alone. `save(..., plain=True)` writes the fallback alone.
 
