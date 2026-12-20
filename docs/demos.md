@@ -9,6 +9,7 @@ cell. See {doc}`guides/projects` for how projects work.
 ::::{container} demo-grid
 
 :::{container} demo-card
+(animal-card)=
 **[Animal card](https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card)**
 
 ```{svg-figure} animal-card
@@ -21,6 +22,7 @@ Outputs: SVG, PNG, PDF and a GIF sweep · [Notebook](https://github.com/wzjoriv/
 :::
 
 :::{container} demo-card
+(keyboard-kit)=
 **[Keyboard kit](https://github.com/wzjoriv/svgwriter/tree/main/demos/keyboard-kit)**
 
 ```{svg-figure} keyboard-kit
@@ -33,6 +35,7 @@ Outputs: SVG (the keys type a word) and PNG · [Notebook](https://github.com/wzj
 :::
 
 :::{container} demo-card
+(game-title-screen)=
 **[Game title screen](https://github.com/wzjoriv/svgwriter/tree/main/demos/game-title-screen)**
 
 ```{svg-figure} game-title-screen
@@ -45,6 +48,7 @@ Outputs: animated SVG and GIF · [Notebook](https://github.com/wzjoriv/svgwriter
 :::
 
 :::{container} demo-card
+(solar-system-lesson)=
 **[Solar System lesson](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson)**
 
 ```{svg-figure} solar-system-lesson-Planets
@@ -57,6 +61,7 @@ Outputs: animated SVG, GIF and PowerPoint · [Notebook](https://github.com/wzjor
 :::
 
 :::{container} demo-card
+(hero-banner)=
 **[Hero banner](https://github.com/wzjoriv/svgwriter/tree/main/demos/hero-banner)**
 
 ```{svg-figure} hero-banner
@@ -69,6 +74,7 @@ Outputs: GIF and animated SVG · [Notebook](https://github.com/wzjoriv/svgwriter
 :::
 
 :::{container} demo-card
+(beach-cleanup-poster)=
 **[Beach clean-up poster](https://github.com/wzjoriv/svgwriter/tree/main/demos/beach-cleanup-poster)**
 
 ```{svg-figure} beach-cleanup-poster
