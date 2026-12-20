@@ -25,6 +25,9 @@ __all__ = [
     "IMPLICIT_TRACK",
     "LINE_HEIGHT",
     "MEASURES",
+    "OVERFLOW_TOLERANCE",
+    "OVERFLOW_NEED",
+    "OVERFLOW_WARNED",
     "BOX_ALIGN",
     "CALLOUT_PADDING",
     "CALLOUT_RADIUS",
@@ -145,5 +148,12 @@ DEBUG_FONT_SIZE: Final = 7.0
 """Font size of the debug overlay's size labels, in CSS pixels."""
 DEBUG_CLASS: Final = "svgwriter-debug"
 """Class of the debug overlay's group, to find or style it."""
+OVERFLOW_TOLERANCE: Final = 1e-6
+"""Children wider or taller than a fixed layout size by more than this share of it overflow it."""
+OVERFLOW_NEED: Final = "_overflow_need"
+"""Instance field of a layout: the content size its last arrangement needed and the size it had."""
+OVERFLOW_WARNED: Final = "_overflow_warned"
+"""Instance field of a layout that has warned it overflows, so it warns once."""
+
 TRACKS: Final = "_drawn_tracks"
 """Instance field of a grid: the start and size of each column and row it last drew, for the debug overlay."""

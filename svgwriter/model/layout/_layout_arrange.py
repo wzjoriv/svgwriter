@@ -16,6 +16,7 @@ from ._layout_children import LayoutChildren
 from ._layout_state import LayoutState
 from ._lengths import Edges, edges, relative, resolve, user_scale
 from ._measure import _child_bbox, move
+from ._overflow import check_overflow
 from ._pass import current, layout_pass, open_pass
 from ._pins import PIN, pin_points
 from ._sizing import constrain, prepare
@@ -162,20 +163,42 @@ class LayoutArranging(LayoutChildren):
         size = [outer[0] if outer[0] is not None else content[0] + pad.horizontal,
                 outer[1] if outer[1] is not None else content[1] + pad.vertical]
         if constrained and None in outer:
-            fitted = self._constrain_fit(size, outer, bounds)
-            if any(abs(a - b) > TOLERANCE for a, b in zip(fitted, size, strict=True)):
-                self._lay_out(flowing, [fitted[0], fitted[1]], pad, scale)
-                size = fitted
+            size = self._refit(flowing, size, outer, bounds, pad, scale)
         self._size = (size[0], size[1])
         if box is not None:
             self._fit_box(box)
         if len(flowing) != len(items):
             self._place_pinned([child for child in items if pin_points(child) is not None], pad, scale)
+        check_overflow(self)
         if self._clip:
             self._clip_to_box()
         for child in items:
             if isinstance(child, LayoutState):
                 child.settle()
+
+    def _refit(self, flowing: list[Element], size: list[float], outer: list[float | None],
+               bounds: list[Any], pad: Edges, scale: float) -> list[float]:
+        """The size within the limits, laying out again when a limit changed it.
+
+        Only the sides a limit changed are fixed for the second pass, so wrapped text that grows taller at a
+        narrower width still sizes the free side.
+        """
+        fitted = self._constrain_fit(size, outer, bounds)
+        moved = [abs(a - b) > TOLERANCE for a, b in zip(fitted, size, strict=True)]
+        if not any(moved):
+            return size
+        if self._aspect_ratio is not None:
+            self._lay_out(flowing, [fitted[0], fitted[1]], pad, scale)
+            return fitted
+        tried = [fitted[axis] if outer[axis] is not None or moved[axis] else None for axis in (0, 1)]
+        content = self._lay_out(flowing, tried, pad, scale)
+        grown = [side if side is not None else content[axis] + (pad.horizontal, pad.vertical)[axis]
+                 for axis, side in enumerate(tried)]
+        again = self._constrain_fit(grown, tried, bounds)
+        if any(abs(a - b) > TOLERANCE for a, b in zip(again, grown, strict=True)):
+            self._lay_out(flowing, [again[0], again[1]], pad, scale)
+            return again
+        return grown
 
     def _lay_out(self, items: list[Element], outer: list[float | None], pad: Edges,
                  scale: float) -> tuple[float, float]:

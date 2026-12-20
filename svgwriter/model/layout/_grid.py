@@ -18,6 +18,7 @@ from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, TRACKS, VI
 from ._layout import Layout
 from ._lengths import pair
 from ._measure import _child_bbox, move, resizable, resize
+from ._overflow import note_need
 from ._sizing import clamp, constrain, limits, prepare
 from ._spacer import Spacer
 from ._stack import check_choice
@@ -348,6 +349,7 @@ class Grid(Layout):
                 box = BBox(box.x, box.y, extent_[0], extent_[1])
             move(child, box, corner[0], corner[1])
         content = [sum(axis_sizes) + gap * max(len(axis_sizes) - 1, 0) for axis_sizes, gap in zip(sizes, gaps, strict=True)]
+        note_need(self, (content[0], content[1]), (width, height))
         return (width if width is not None else content[0], height if height is not None else content[1])
 
 
