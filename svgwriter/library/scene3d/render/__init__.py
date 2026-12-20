@@ -153,6 +153,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
     light = unit(np.asarray(KEY_LIGHT, dtype=float))
     aspect = width / height
     parts: list[Polygons] = []
+    solids: list[np.ndarray] = []
     planes: list[np.ndarray] = []
     shown: list[np.ndarray] = []
     shading: list[tuple[Material, np.ndarray, np.ndarray | None]] = []
@@ -167,13 +168,17 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         if not count:
             continue
         faces = transform_points(matrix, mesh.vertices)[mesh.faces]
+        sizes = mesh.face_sizes
+        corners = None if (sizes == faces.shape[1]).all() else np.arange(faces.shape[1]) < sizes[:, None]
         if np.linalg.det(matrix[:3, :3]) < 0:
             faces = faces[:, ::-1]
+            corners = None if corners is None else corners[:, ::-1]
         keep, normals = facing(transform_points(view, faces.reshape(-1, 3)).reshape(faces.shape), camera,
                                double_sided=mesh.material.double_sided)
         here = face_planes(faces)
         material = mesh.material
-        parts.append(Polygons.from_faces(faces, np.arange(total, total + count)))
+        parts.append(Polygons.from_faces(faces, np.arange(total, total + count), corners))
+        solids.append(faces)
         planes.append(here)
         shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
         shading.append((material, normals, mesh.face_colors))
@@ -181,7 +186,8 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         orders.append(np.full(count, mesh.render_order))
         priorities.append(np.full(count, material.render_order))
         clusters.append(np.arange(total, total + count))
-        keys.append((mesh.vertices, mesh.faces, matrix, mesh.render_order, material.render_order))
+        keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
+                     mesh.render_order, material.render_order))
         total += count
     shade = Shading(shading, light)
     if not total:
@@ -193,8 +199,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
     epsilon = PLANE_TOLERANCE * max(float(np.ptp(world.points, axis=0).max()), 1.0)
     if visibility == "exact":
         def make() -> object:
-            for part, plane, group in zip(parts, planes, clusters, strict=True):
-                faces = part.points.reshape(len(part), -1, 3)
+            for faces, plane, group in zip(solids, planes, clusters, strict=True):
                 if convex(faces, plane, epsilon):
                     group[:] = group[0]
             ranks = np.empty(total, dtype=np.intp)
