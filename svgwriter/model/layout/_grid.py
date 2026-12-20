@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from fractions import Fraction
 from itertools import accumulate
 from math import lcm
-from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar
 
 from ..._internal._component import CHILD_STATES, component
 from ..._internal._generation import bump
@@ -113,8 +113,8 @@ class Grid(Layout):
         columns: TracksLike,
         rows: TracksLike | None = None,
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,
-        align: str = GRID_ALIGN,
-        justify: str = GRID_ALIGN,
+        align: Literal["start", "center", "end", "stretch"] = GRID_ALIGN,
+        justify: Literal["start", "center", "end", "stretch"] = GRID_ALIGN,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:

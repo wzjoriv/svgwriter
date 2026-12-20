@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Image, Svg
     from ..motion.video import Footage
-    from ..types import ColorLike, EventLike, PathLike, PointLike, Renderer
+    from ..types import ColorLike, EventLike, FormatName, PathLike, PointLike, Renderer, RendererName
 else:
     np = lazy_numpy(globals())
 
@@ -418,12 +418,12 @@ class Output:
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
 
     @overload
-    def save(self, target: PathLike, *, format: str | None = None, **options: Any) -> FilePath: ...
+    def save(self, target: PathLike, *, format: FormatName | None = None, **options: Any) -> FilePath: ...
 
     @overload
-    def save(self, target: TextSink, *, format: str | None = None, **options: Any) -> None: ...
+    def save(self, target: TextSink, *, format: FormatName | None = None, **options: Any) -> None: ...
 
-    def save(self, target: PathLike | TextSink, *, format: str | None = None, **options: Any) -> FilePath | None:
+    def save(self, target: PathLike | TextSink, *, format: FormatName | None = None, **options: Any) -> FilePath | None:
         """Write to a path or text stream; the format follows *format* or the file extension.
 
         ``.svg`` (and text streams) write SVG text with :class:`~svgwriter.formats.io.SerializeOptions`;
@@ -477,8 +477,8 @@ class Output:
     @overload
     def export(self, format: Literal["png", "pdf"], **options: Any) -> bytes: ...
     @overload
-    def export(self, format: str, **options: Any) -> bytes | str: ...
-    def export(self, format: str, **options: Any) -> bytes | str:
+    def export(self, format: FormatName, **options: Any) -> bytes | str: ...
+    def export(self, format: FormatName, **options: Any) -> bytes | str:
         """This document in *format* (``"png"``, ``"pdf"``, ``"tikz"``, ... or an extension).
 
         ``svg.formats.writers()`` lists the formats.
@@ -511,7 +511,7 @@ class Output:
         return export(cast("Document", self), format, **options)
 
     @classmethod
-    def save_all(cls, documents: Iterable[Document], target: PathLike, *, format: str | None = None,
+    def save_all(cls, documents: Iterable[Document], target: PathLike, *, format: FormatName | None = None,
                  **options: Any) -> FilePath:
         """Write several documents to one file: a PDF page, a PowerPoint slide or a sprite ``<symbol>`` each.
 
@@ -555,7 +555,7 @@ class Output:
         return save(list(documents), target, format, **options)
 
     @classmethod
-    def export_all(cls, documents: Iterable[Document], format: str, **options: Any) -> bytes | str:
+    def export_all(cls, documents: Iterable[Document], format: FormatName, **options: Any) -> bytes | str:
         """Several documents in one multi-page *format* (``"pdf"``, ``"pptx"``, ``"sprite"``, ...).
 
         Parameters
@@ -743,7 +743,7 @@ class Output:
         return converter.draw_on(cast("Document", self), target, **options)
 
     @classmethod
-    def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
+    def open(cls, path: PathLike, *, format: FormatName | None = None, **options: Any) -> Document:
         """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by content and extension.
 
         An SVG path may end in a view fragment, as a link would: ``"map.svg#north"`` shows the ``<view
@@ -797,7 +797,7 @@ class Output:
         return result
 
     @classmethod
-    def open_all(cls, path: PathLike, *, format: str | None = None, **options: Any) -> list[Document]:
+    def open_all(cls, path: PathLike, *, format: FormatName | None = None, **options: Any) -> list[Document]:
         """Read every page of a PDF, every slide of a PowerPoint deck, or the one drawing of other formats.
 
         Parameters
@@ -873,7 +873,7 @@ class Output:
         *,
         fps: float = DEFAULT_FPS,
         duration: float | None = None,
-        renderer: Renderer | str = "raster",
+        renderer: Renderer | RendererName = "raster",
         format: str = "mp4",
         ffmpeg: str | None = None,
         cache: bool = True,

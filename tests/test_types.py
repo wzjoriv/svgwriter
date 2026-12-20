@@ -25,6 +25,9 @@ ALIASES = {
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
+    "TextAnchor", "DominantBaseline", "AlignmentBaseline", "Display", "Visibility", "Overflow", "PointerEvents", "Direction", "UnicodeBidi",
+    "WritingMode", "FontVariant", "FontStretch", "ColorInterpolation", "RenderingHint", "ImageRendering", "ShapeRendering", "TextRendering", "Cursor",
+    "FormatName", "RendererName",
 }
 
 ANY_ALLOWED = {
@@ -313,6 +316,12 @@ SWEEP = [
     ("reveal_type(line[[0, 2]].isolate())", '"list[Text]"'),
     ("reveal_type(dot.cx)", '"float | Length | None"'),
     ('dot.cx = "5mm"', ""),
+    ('svg.text("a", text_anchor="midle")', None),
+    ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
+    ('svg.text("a", font_family=svg.Document(1, 1).theme.fonts.family)', ""),
+    ('svg.rect(0, 0, 1, 1).below(dot, align="middle")', None),
+    ('svg.HStack(dot, justify="between")', None),
+    ('svg.Document(1, 1).export("png")', ""),
 ]
 """Each line of the editor sweep and what its ``reveal_type`` shows; "" means it type-checks, None that it must not."""
 
@@ -352,3 +361,9 @@ def test_editor_sweep(tmp_path):
         if errors or not revealed or expected not in revealed[0] or "Unknown" in revealed[0]:
             problems.append(f"{line}: {errors or revealed}")
     assert not problems, "\n".join(problems)
+
+
+def test_format_and_renderer_names_match_their_registries():
+    names = typing.get_args(typing.get_args(svg.types.FormatName)[0])
+    assert set(names) == set(svg.formats.list())
+    assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)

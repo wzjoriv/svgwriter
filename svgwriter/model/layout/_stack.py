@@ -4,7 +4,7 @@ Stacks: ``VStack``, ``HStack`` and the ``Spacer`` that fills their free space.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar
 
 from ..._internal._component import listed
 from ..elements.core import Element
@@ -119,8 +119,8 @@ class Stack(Layout, StackFlow):
         self,
         *children: Child,
         gap: LayoutLength = 0,
-        align: str = STACK_ALIGN,
-        justify: str = START,
+        align: Literal["start", "center", "end", "stretch"] = STACK_ALIGN,
+        justify: Literal["start", "center", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly"] = START,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
