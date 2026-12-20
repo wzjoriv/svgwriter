@@ -39,6 +39,7 @@ _RENAMED_METHODS: dict[str, str] = {
     "style": "doc.add_style(css)",
     "at": "doc.snapshot(seconds)",
     "to": "doc.to_object(name)",
+    "connector": "doc.line(a, b) or doc.path(a, b, kind=) to join two elements",
 }
 """Document methods of earlier versions and what to write instead."""
 

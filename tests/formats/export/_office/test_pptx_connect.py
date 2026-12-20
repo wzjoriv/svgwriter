@@ -24,7 +24,7 @@ def _slide(doc: svg.Document) -> object:
 def _wired(**marks: Any) -> svg.Document:
     doc = svg.Document(200, 100)
     a, b = doc.rect(10, 10, 40, 30, fill="red", id="a"), doc.circle(150, 70, 20, fill="blue", id="b")
-    doc.connector(a, b, stroke="black", stroke_width=2, **marks)
+    (doc.path if "kind" in marks else doc.line)(a, b, stroke="black", stroke_width=2, **marks)
     return doc
 
 
@@ -76,7 +76,7 @@ def test_connectors_glue_to_shapes_drawn_after_them() -> None:
     a = svg.Rect(10, 10, 40, 30, fill="red")
     b = svg.Rect(140, 60, 40, 30, fill="blue")
     doc.add(a)
-    doc.connector(a, b, stroke="black")
+    doc.line(a, b, stroke="black")
     doc.add(b)
     slide = _slide(doc)
     wire = slide.shapes[1]
@@ -88,7 +88,7 @@ def test_connectors_glue_to_shapes_drawn_after_them() -> None:
 def test_a_connector_to_an_undrawn_end_is_a_freeform() -> None:
     doc = svg.Document(200, 100)
     a, b = doc.rect(10, 10, 40, 30, fill="red"), doc.rect(140, 60, 40, 30, fill="blue")
-    doc.connector(a, b, stroke="black", marker_end="arrow")
+    doc.line(a, b, stroke="black", marker_end="arrow")
     b.attributes["display"] = "none"
     slide = _slide(doc)
     assert all(shape.shape_type != pptx.enum.shapes.MSO_SHAPE_TYPE.LINE for shape in slide.shapes)

@@ -33,7 +33,7 @@ R = TypeVar("R")
 PLACED: Final = {
     "rect": ("shapes", "Rect"), "circle": ("shapes", "Circle"), "ellipse": ("shapes", "Ellipse"),
     "line": ("shapes", "Line"), "polyline": ("shapes", "Polyline"), "polygon": ("shapes", "Polygon"),
-    "path": ("shapes", "Path"), "connector": ("shapes", "Connector"), "text": ("text", "Text"), "group": ("structure", "Group"),
+    "path": ("shapes", "Path"), "text": ("text", "Text"), "group": ("structure", "Group"),
     "link": ("structure", "A"), "switch": ("structure", "Switch"), "use": ("structure", "Use"),
     "image": ("structure", "Image"), "video": ("svgwriter.motion.video", "Video"),
 }
@@ -45,7 +45,7 @@ DEFINED: Final = {
 ARGUMENTS: Final = {
     "rect": "10, 10, 30, 20", "circle": "50, 50, 10", "ellipse": "50, 50, 20, 10", "line": "0, 0, 100, 100",
     "polyline": "[(0, 0), (50, 20), (100, 0)]", "polygon": "[(0, 0), (50, 20), (100, 0)]", "path": '"M0 0 L100 100"',
-    "connector": "doc.circle(10, 10, 5), doc.circle(90, 10, 5)", "text": '"Hello", x=10, y=20', "link": 'href="https://example.com"',
+    "text": '"Hello", x=10, y=20', "link": 'href="https://example.com"',
     "use": '"#logo"', "image": '"photo.png", width=40, height=30', "video": '"clip.mp4", width=40, height=30',
     "linear_gradient": "x2=0, y2=1", "pattern": "width=10, height=10",
 }
@@ -221,7 +221,6 @@ class ElementFactory:
         polyline = _typed(Polyline)
         polygon = _typed(Polygon)
         path = _joining(Path)
-        connector = _typed(Connector)
         text = _typed(Text)
         group = _typed(Group)
         link = _typed(A)
