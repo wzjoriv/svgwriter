@@ -12,13 +12,13 @@ cell. See {doc}`guides/projects` for how projects work.
 (animal-card)=
 **[Animal card](https://github.com/wzjoriv/svgwriter/tree/main/demos/animal-card)**
 
-```{svg-figure} animal-card
-:alt: An animal trading card
+```{svg-figure} animal-card-table
+:alt: Animal trading cards in play on a 3D table: a play mat with marked zones, cards dealt to them, a hand fanned in front and the opponent's hand held up across the mat
 ```
 
-A trading card drawn from flat shapes, with a menu of ten animals, accent swatches, stat bars and a fun fact.
+The cards of a made-up trading card game, drawn from flat shapes: ten animals with a habitat icon, stat bars, a fun fact, a card number and a rarity shown by a plain, silver or gold foil border, with a glint that sweeps across the foil cards. The same cards then play on a 3D table, dealt one by one onto a marked play mat while they stay vector.
 
-Outputs: SVG, PNG, PDF and a GIF sweep · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb)
+Outputs: SVG, PNG and PDF for the card and every card on its own, and the sweep and the table as GIF and animated SVG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb)
 :::
 
 :::{container} demo-card

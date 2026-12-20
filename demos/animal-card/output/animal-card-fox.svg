@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="265" height="361" viewBox="-12.5 -12.5 265 361" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" id="fox" width="265" height="361" viewBox="-12.5 -12.5 265 361" version="1.1" font-family="sans-serif">
   <style id="svgwriter-theme" type="text/css">.role-card { fill:#ffffff;stroke:#d6d8dc;stroke-width:1px }
 .role-surface { fill:#ffffff;stroke:none }
 .role-filter-shadow { flood-color:#1e293b;flood-opacity:0.2 }
 .role-text { fill:#1e293b;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }
 .role-title { fill:#0f766e;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:22px;font-weight:700 }
-.role-caption { fill:#565e6c;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+.role-caption { fill:#565e6c;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.role-fine { font-size:8.5px }</style>
   <defs>
+    <linearGradient id="linearGradient1" x1="0.25" y1="0.067" x2="0.75" y2="0.933">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#818c9f"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#acb4c0"/>
+      <stop offset="0.72" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#667386"/>
+    </linearGradient>
+    <linearGradient id="linearGradient2" x1="0.1464" y1="0.1464" x2="0.8536" y2="0.8536">
+      <stop offset="0" stop-color="#4cdbe3"/>
+      <stop offset="0.1667" stop-color="#86caff"/>
+      <stop offset="0.3333" stop-color="#d0b2ff"/>
+      <stop offset="0.5" stop-color="#ffa3cf"/>
+      <stop offset="0.6667" stop-color="#ffa988"/>
+      <stop offset="0.8333" stop-color="#e2c162"/>
+      <stop offset="1" stop-color="#9ad78c"/>
+    </linearGradient>
     <filter id="filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
       <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
@@ -24,19 +42,26 @@
       </feMerge>
     </filter>
   </defs>
-  <g>
-    <rect x="0" y="0" width="240" height="336" rx="16" class="role-card role-surface" style="stroke:#dbe2ea;stroke-width:1" filter="url(#filter1)"/>
-    <g transform="translate(18 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a82c74945d739c25">
+  <g transform="translate(3 3)">
+    <rect x="0" y="0" width="234" height="330" rx="13" class="role-card role-surface" style="stroke:url(#linearGradient1);stroke-width:7" filter="url(#filter1)"/>
+    <g transform="translate(15 15)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ba984420c97083b7">
       <text style="fill:#1e293b;font-weight:bold" class="role-title" transform="translate(0 21.3125)">Fox</text>
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-      <g transform="translate(150.6348 3.6548)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,10]},&quot;fill&quot;:{&quot;$color&quot;:[0.050980392156862744,0.5803921568627451,0.5333333333333333,0.14],&quot;name&quot;:null},&quot;corner_radius&quot;:10}" svgwriter:hash="d957aa79c3224416">
-        <rect x="0" y="0" width="53.3652" height="19.3096" rx="10" fill-opacity="0.14" fill="#0d9488"/>
-        <text style="fill:#0d9488;font-weight:600" class="role-caption" transform="translate(10 13.6562)">Forest</text>
+      <g transform="translate(137.6348 3.6548)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,9]},&quot;fill&quot;:{&quot;$color&quot;:[0.050980392156862744,0.5803921568627451,0.5333333333333333,0.14],&quot;name&quot;:null},&quot;corner_radius&quot;:10}" svgwriter:hash="7bc2e3c846d6426b">
+        <rect x="0" y="0" width="66.3652" height="19.3096" rx="10" fill-opacity="0.14" fill="#0d9488"/>
+        <g transform="translate(9 3)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b971ea69172fbbb6">
+          <g transform="translate(0 1.1548) scale(0.4583)">
+            <rect x="0" y="0" width="24" height="24" fill="none"/>
+            <polygon points="12,2 20,15 4,15" fill="#0d9488"/>
+            <rect x="10" y="15" width="4" height="7" fill="#0d9488"/>
+          </g>
+          <text style="fill:#0d9488;font-weight:600" class="role-caption" transform="translate(15 10.6562)">Forest</text>
+        </g>
       </g>
     </g>
-    <g transform="translate(18 54.6191)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:204,&quot;height&quot;:138.72,&quot;fill&quot;:{&quot;$color&quot;:[0.050980392156862744,0.5803921568627451,0.5333333333333333,0.12],&quot;name&quot;:null},&quot;corner_radius&quot;:10.0}" svgwriter:hash="3c1e18f33947f447">
-      <rect x="0" y="0" width="204" height="138.72" rx="10" fill-opacity="0.12" fill="#0d9488"/>
-      <g transform="translate(43.7376 11.0976) scale(0.971)">
+    <g transform="translate(15 50.6191)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:204,&quot;height&quot;:130.56,&quot;fill&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient2\&quot; x1=\&quot;0.1464\&quot; y1=\&quot;0.1464\&quot; x2=\&quot;0.8536\&quot; y2=\&quot;0.8536\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#4cdbe3\&quot;/&gt;&lt;stop offset=\&quot;0.1667\&quot; stop-color=\&quot;#86caff\&quot;/&gt;&lt;stop offset=\&quot;0.3333\&quot; stop-color=\&quot;#d0b2ff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#ffa3cf\&quot;/&gt;&lt;stop offset=\&quot;0.6667\&quot; stop-color=\&quot;#ffa988\&quot;/&gt;&lt;stop offset=\&quot;0.8333\&quot; stop-color=\&quot;#e2c162\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#9ad78c\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;opacity&quot;:0.55}}}" svgwriter:hash="0af93e748c7cd17f">
+      <rect x="0" y="0" width="204" height="130.56" rx="10" fill="url(#linearGradient2)" opacity="0.55"/>
+      <g transform="translate(47.1648 10.4448) scale(0.9139)">
         <rect x="0" y="0" width="120" height="120" fill="none"/>
         <polygon points="20,46 28,8 54,32" fill="#f97316"/>
         <polygon points="92,8 100,46 66,32" fill="#f97316"/>
@@ -49,7 +74,7 @@
         <circle cx="60" cy="98" r="5" fill="#1e293b"/>
       </g>
     </g>
-    <g transform="translate(18 203.3391)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;gap&quot;:4}" svgwriter:hash="49473bfbea900863">
+    <g transform="translate(15 190.1791)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;gap&quot;:4}" svgwriter:hash="49473bfbea900863">
       <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0cc54af0c64d900e">
         <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="704f2f00b61f40a4">
           <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">speed</text>
@@ -78,11 +103,15 @@
         </g>
       </g>
     </g>
-    <rect x="0" y="0" width="204" height="1" fill="#dbe2ea" transform="translate(18 264.8977)"/>
-    <g style="font-style:italic" class="role-caption" transform="translate(18 275.8977)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:204,&quot;text&quot;:&quot;Uses the Earth's magnetic field to aim its pounce.&quot;,&quot;max_lines&quot;:3,&quot;line_height&quot;:1.45,&quot;text_fill&quot;:&quot;#64748b&quot;}" svgwriter:hash="ebf0bfa9a9d74a68">
-      <text fill="#64748b"><tspan x="0" y="11.9765">Uses the Earth's magnetic field to aim</tspan><tspan x="0" y="27.9265">its pounce.</tspan></text>
+    <rect x="0" y="0" width="204" height="1" fill="#dbe2ea" transform="translate(15 250.7377)"/>
+    <g style="font-style:italic" class="role-caption" transform="translate(15 260.7377)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:204,&quot;text&quot;:&quot;Uses the Earth's magnetic field to aim its pounce.&quot;,&quot;max_lines&quot;:2,&quot;line_height&quot;:1.4,&quot;text_fill&quot;:&quot;#64748b&quot;}" svgwriter:hash="0ecd3249ad90795f">
+      <text fill="#64748b"><tspan x="0" y="11.7015">Uses the Earth's magnetic field to aim</tspan><tspan x="0" y="27.1015">its pounce.</tspan></text>
     </g>
-    <animateTransform attributeName="transform" from="0 -40" to="0 0" additive="sum" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
-    <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>
+    <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+    <g transform="translate(15 309.5377)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e551aebb75100b87">
+      <text style="letter-spacing:1px;fill:#64748b;font-weight:700" class="role-fine" transform="translate(0 7.6948)">RARE</text>
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <text style="fill:#64748b;font-weight:600" class="role-fine" transform="translate(182.7292 7.6948)">01/10</text>
+    </g>
   </g>
 </svg>

@@ -155,17 +155,20 @@ def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
 
 
 @pytest.mark.slow
-def test_animal_card_has_controls_and_a_sweep(
+def test_animal_card_has_controls_flat_cards_a_sweep_and_a_table(
     built: Callable[[str], tuple[svg.Project, list[Path]]], tmp_path: Path,
 ) -> None:
     _, written = built("animal-card")
     names = [path.name for path in _written(written, ".gif")]
-    assert names == ["animal-card.gif", "animal-card-sweep.gif"]
+    assert names == ["animal-card-card.gif", "animal-card-sweep.gif", "animal-card-table.gif"]
+    flat = {path.name for path in _written(written, ".svg")}
+    assert {"animal-card-fox.svg", "animal-card-hedgehog.svg", "animal-card-back.svg"} <= flat
     project = _quick_copy("animal-card", tmp_path)
-    assert {"animal", "accent", "radius"} <= set(project.controls())
+    assert {"animal", "accent", "radius", "rarity"} <= set(project.controls())
     fox, turtle = (project.build(["svg"], values={"animal": animal})[0].read_text(encoding="utf-8")
                    for animal in ("Fox", "Turtle"))
     assert "Forest" in fox and "Pond" in turtle
+    assert "01/10" in fox and "03/10" in turtle
 
 
 def test_light_outputs_are_committed() -> None:
