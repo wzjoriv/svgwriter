@@ -318,9 +318,22 @@ def single_length(value: Any) -> Any:
     return value[0] if _is_sequence(value) else value
 
 
+def _stroke_paint(options: dict[str, Any]) -> Any:
+    """The box stroke, with a palette color name or a role name read as that color or the role's stroke."""
+    from ..theme.theme import Theme
+
+    stroke = options.get("stroke")
+    if not isinstance(stroke, str) or _is_color(stroke) or stroke.startswith("url("):
+        return stroke
+    theme = Theme.current()
+    if stroke in theme.palette:
+        return theme.palette[stroke]
+    return theme._style_texts().get(stroke, {}).get("stroke", stroke)
+
+
 def style_border(path: Path, options: dict[str, Any]) -> None:
     """Paint *path*, a box border with a width per side, in the stroke paint of the box *options*."""
-    path.fill = options.get("stroke")
+    path.fill = _stroke_paint(options)
     path.stroke = "none"
 
 
@@ -342,7 +355,7 @@ def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
         rect.stroke = "none" if options.get("stroke") is not None else None
         rect.stroke_width = None
     else:
-        rect.stroke = options.get("stroke")
+        rect.stroke = _stroke_paint(options)
         rect.stroke_width = single_length(width)
     if isinstance(rect, Rect):
         rect.rx = single_length(options.get("corner_radius"))
