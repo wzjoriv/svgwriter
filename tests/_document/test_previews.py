@@ -36,6 +36,7 @@ SKIPPED = {
     "ExportHints": "Inkscape export metadata; nothing to draw",
     "Attr": "an attribute descriptor on element classes",
     "LengthAttr": "an attribute descriptor on element classes",
+    "StyleKeywords": "a typed dict of presentation keywords; nothing to draw",
     "Rule": "a CSS rule; its text is the clearest view",
     "RuleSet": "CSS rules; their text is the clearest view",
     "Style": "CSS declarations; their text is the clearest view",

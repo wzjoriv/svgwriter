@@ -315,11 +315,11 @@ class TestToArrayMode:
     @pytest.mark.parametrize("mode", ["rgba", "rgb", "la", "l"])
     def test_shapes_and_alpha(self, kind: str, mode: str) -> None:
         img = self.SOURCES[kind]()
-        out = img.to_array(mode=mode)
+        out = img.to_array(mode=mode)  # type: ignore[arg-type]
         assert out.shape == (2, 3, len(mode)) and out.dtype == np.float32
         if mode.endswith("a"):
             assert np.allclose(out[..., -1], self.ALPHA[kind])
-        assert np.array_equal(img.to_array(mode=mode.upper()), out)
+        assert np.array_equal(img.to_array(mode=mode.upper()), out)  # type: ignore[arg-type]
 
     @pytest.mark.parametrize("kind", ["grey", "grey_alpha"])
     def test_grey_repeats_into_rgb(self, kind: str) -> None:

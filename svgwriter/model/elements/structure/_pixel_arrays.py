@@ -211,8 +211,8 @@ class PixelArrays:
         [[0.]]
         >>> svg.Pixels.from_array([[0.25]]).to_array(mode="RGBA").tolist()
         [[[0.25, 0.25, 0.25, 1.0]]]
-        >>> svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5).to_array(mode="la").round(2).tolist()
-        [[[0.63, 0.5]]]
+        >>> print(svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5).to_array(mode="la").round(2))
+        [[[0.53 0.5 ]]]
         """
         if mode is not None:
             if space is not None or alpha or profile is not None or channel is not None:

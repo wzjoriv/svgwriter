@@ -8,14 +8,18 @@ import functools
 import importlib
 import inspect
 from abc import abstractmethod
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, Protocol, TypeVar, overload
 
 from ...._internal._component_state import constructor_signature
-from ._constants import JOINING
+from ._constants import CONTAINER_SHORTCUTS, JOINING
 
 if TYPE_CHECKING:
+    from typing_extensions import Unpack
+
     from ....motion.video import Video
+    from .._behavior._presentation import StyleKeywords
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
     from ..shapes import Circle, Connector, ConnectorKind, Ellipse, Line, Path, Polygon, Polyline, Rect
@@ -88,6 +92,8 @@ class _Shortcut(Generic[P, R]):
 
         @functools.wraps(cls)
         def shortcut(owner: Any, *args: Any, **kwargs: Any) -> Any:
+            if not self.define and self.attribute not in CONTAINER_SHORTCUTS and (kept := owner.__dict__.get("_defaults")):
+                kwargs = {**kept, **kwargs}
             if self.attribute in JOINING and _joins(args):
                 return _join(owner, self.attribute, *args, **kwargs)
             return getattr(owner, place)(cls(*args, **kwargs))
@@ -182,6 +188,49 @@ class ElementFactory:
     @abstractmethod
     def _define(self, element: E) -> E:
         """Add *element* to the applicable ``<defs>`` and return it."""
+
+    @contextmanager
+    def defaults(self, **attrs: Unpack[StyleKeywords]) -> Iterator[None]:
+        """Give every element built here inside the block these attributes, unless a call passes its own.
+
+        Parameters
+        ----------
+        **attrs
+            Presentation keywords as in :class:`~svgwriter.types.StyleKeywords`: ``fill``, ``stroke``,
+            ``stroke_width``, ``opacity``, ``font_family``, and so on.
+
+        Notes
+        -----
+        Only this document's or container's own shortcuts (``doc.rect``, ``group.circle``, ``doc.text``,
+        ``doc.line(a, b)``, ...) apply them; elements built with ``svg.rect(...)`` and added later, definitions
+        (gradients, filters, symbols) and the containers ``group``, ``link`` and ``switch`` do not. Blocks nest and
+        merge, the inner one winning, and leaving a block restores the outer defaults.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 100)
+        >>> with doc.defaults(fill="tomato", stroke="black"):
+        ...     a = doc.rect(0, 0, 10, 10)
+        ...     with doc.defaults(fill="navy"):
+        ...         b = doc.circle(50, 50, 5)
+        ...     c = doc.circle(70, 50, 5, stroke="none")
+        >>> d = doc.rect(0, 20, 10, 10)
+        >>> [e.get("fill") for e in (a, b, c, d)]
+        ['tomato', 'navy', 'tomato', None]
+        >>> [b.get("stroke"), c.get("stroke"), d.get("stroke")]
+        ['black', 'none', None]
+        """
+        state = self.__dict__
+        before = state.get("_defaults")
+        state["_defaults"] = {**before, **attrs} if before else dict(attrs)
+        try:
+            yield
+        finally:
+            if before:
+                state["_defaults"] = before
+            else:
+                state.pop("_defaults", None)
 
     @property
     def paths(self) -> AddedPaths:
