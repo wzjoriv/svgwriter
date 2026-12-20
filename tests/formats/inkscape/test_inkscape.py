@@ -152,7 +152,7 @@ class TestConnectors:
     def test_read(self, doc: svg.Document) -> None:
         wire = doc["wire"]
         assert isinstance(wire, svg.Connector)
-        assert wire.start is doc["pie"] and wire.end is doc["star"]
+        assert wire.source is doc["pie"] and wire.target is doc["star"]
         assert not isinstance(doc["curve"], svg.Connector)
 
     def test_write(self) -> None:
@@ -160,7 +160,7 @@ class TestConnectors:
         a, b = doc.rect(0, 0, 10, 10), doc.rect(80, 0, 10, 10)
         wire = doc.connector(a, b)
         assert wire.get("inkscape:connection-start") == f"#{a.id}"
-        assert svg.Document.from_string(doc.to_string())[2].end.id == b.id
+        assert svg.Document.from_string(doc.to_string())[2].target.id == b.id
 
 
 class TestGuidesAndHints:

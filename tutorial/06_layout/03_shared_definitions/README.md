@@ -22,7 +22,7 @@ doc.line(160, 40, 280, 40, stroke=INK, stroke_width=2, marker_start="dot", marke
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="300"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Shared definitions" width="300"></p>
 
 Ten lines with the same arrow still write one arrow definition: svgwriter notices they are equal and shares
 it. `to_string()` shows the file, so you can count.
@@ -40,7 +40,7 @@ fan
 1 arrow definition for 10 arrows
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="300"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Shared definitions" width="300"></p>
 
 The same goes for gradients: every box below gets its own `LinearGradient`, made fresh each time, but
 equal gradients are written once. The boxes are placed as you would say it: Sketch right of Idea, Draw right
@@ -67,7 +67,7 @@ boxes["Ship"].below(boxes["Draw"], gap=46)
 chart
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="460"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Shared definitions" width="460"></p>
 
 Join the boxes with arrows from side to side, using the points you met in module 1.
 
@@ -92,10 +92,10 @@ chart
 1 gradient and 1 arrow for 5 boxes and 4 arrows
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="460"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Shared definitions" width="460"></p>
 
-Save the chart. Next: [6.4 Project: dashboard card](../04_project_dashboard/) puts this module together
-in a dashboard card.
+Save the chart. Next: [6.4 Connectors](../04_connectors/) joins boxes with arrows that follow them
+when they move.
 
 ```python
 chart.save("03_flowchart.svg")

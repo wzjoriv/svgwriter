@@ -29,6 +29,7 @@ __all__ = [
     "CALLOUT_RADIUS",
     "CALLOUT_TAIL",
     "CALLOUT_TAIL_OFFSET",
+    "CALLOUT_TARGET_GAP",
     "CASCADE_OFFSET",
     "DEBUG_CLASS",
     "DEBUG_COLORS",
@@ -107,6 +108,8 @@ BOX_ALIGN: Final = "center"
 CALLOUT_TAIL: Final = "bottom-left"
 """Default point of a callout's box its tail starts from."""
 CALLOUT_TAIL_OFFSET: Final = (16, 14)
+CALLOUT_TARGET_GAP: Final = 4
+"""Space between a callout's tail tip and the element it points at."""
 """Default place of a callout's tail tip from that point, right and down."""
 CALLOUT_PADDING: Final = 8
 """Default space between a callout's outline and its content."""

@@ -8,6 +8,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
+from .._internal._follow import holding
 from .._internal._hover import hover_sheet
 from .._internal._ink import default_ink
 from .._internal._typography._default_family import default_family
@@ -87,18 +88,19 @@ class Theming:
         from ..model.layout import settle
         from ..model.theme.sheet import applied, role_rules
 
-        refresh_shared(self.root)
-        follow_strokes(self.root)
-        scheme = self.color_scheme
-        shown = self._theme.dark if scheme == "dark" and self._theme.dark is not None else self._theme
-        if shown is not self._theme:
-            set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
-        try:
-            with (document_fonts(self.root), default_ink(self.root, shown), applied(self._theme, self.root, scheme),
-                  default_family(self.root), hover_sheet(self.root, shown)):
-                settle(self.root)
-                with self._sized():
-                    yield
-        finally:
+        with holding():
+            refresh_shared(self.root)
+            follow_strokes(self.root)
+            scheme = self.color_scheme
+            shown = self._theme.dark if scheme == "dark" and self._theme.dark is not None else self._theme
             if shown is not self._theme:
-                set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]
+                set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
+            try:
+                with (document_fonts(self.root), default_ink(self.root, shown), applied(self._theme, self.root, scheme),
+                      default_family(self.root), hover_sheet(self.root, shown)):
+                    settle(self.root)
+                    with self._sized():
+                        yield
+            finally:
+                if shown is not self._theme:
+                    set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]

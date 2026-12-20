@@ -9,15 +9,16 @@ import importlib
 import inspect
 from abc import abstractmethod
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, TypeVar
+from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, Protocol, TypeVar, overload
 
 from ...._internal._component_state import constructor_signature
+from ._constants import JOINING
 
 if TYPE_CHECKING:
     from ....motion.video import Video
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
-    from ..shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect
+    from ..shapes import Circle, Connector, ConnectorKind, Ellipse, Line, Path, Polygon, Polyline, Rect
     from ..structure import A, Group, Image, Switch, Symbol, Use
     from ..text import Text
     from ._adding import AddedComponents, AddedPaths
@@ -60,6 +61,15 @@ def _example(attribute: str, define: bool) -> str:
             f">>> added.parent is {home}{skip}\nTrue\n")
 
 
+def _joining_note(attribute: str) -> str:
+    """The paragraph on joining two elements, for the shortcuts that do."""
+    if attribute not in JOINING:
+        return ""
+    kinds = "a straight line" if JOINING[attribute] is None else f"``kind=`` (default ``{JOINING[attribute]!r}``)"
+    return (f"\n\nGiven two elements instead, ``{attribute}(a, b, start=, end=, label=, ...)`` joins them with a "
+            f":class:`~svgwriter.Connector` drawn as {kinds}, which follows them when they move.")
+
+
 class _Shortcut(Generic[P, R]):
     """A method that builds one element class, adds it and returns it; resolved on first use."""
 
@@ -78,12 +88,14 @@ class _Shortcut(Generic[P, R]):
 
         @functools.wraps(cls)
         def shortcut(owner: Any, *args: Any, **kwargs: Any) -> Any:
+            if self.attribute in JOINING and _joins(args):
+                return _join(owner, self.attribute, *args, **kwargs)
             return getattr(owner, place)(cls(*args, **kwargs))
 
         shortcut.__name__ = shortcut.__qualname__ = self.attribute
         shortcut.__doc__ = (f"Add a :class:`~svgwriter.{self.name}` built from the same arguments, {where}.\n\n"
                             f"Returns the new element; see :class:`~svgwriter.{self.name}` for the parameters."
-                            + _example(self.attribute, self.define))
+                            + _joining_note(self.attribute) + _example(self.attribute, self.define))
         signature = constructor_signature(cls)
         shortcut.__signature__ = signature.replace(  # type: ignore[attr-defined]
             parameters=[inspect.Parameter("self", inspect.Parameter.POSITIONAL_ONLY), *signature.parameters.values()],
@@ -97,8 +109,41 @@ class _Shortcut(Generic[P, R]):
 
 
 
+def _joins(args: tuple[Any, ...]) -> bool:
+    """Whether a shortcut's arguments start with two elements, so they ask for a connector."""
+    from ._element import Element
+
+    return len(args) >= 2 and isinstance(args[0], Element) and isinstance(args[1], Element)
+
+
+def _join(owner: Any, attribute: str, source: Any, target: Any, *rest: Any, **kwargs: Any) -> Any:
+    """A :class:`~svgwriter.Connector` from *source* to *target*, added at *owner*'s insertion point with its label."""
+    from ..shapes import Connector
+
+    if rest:
+        raise TypeError(f"{attribute}() joining two elements takes no more positional arguments; got {rest!r}")
+    default = JOINING[attribute]
+    if default is None and kwargs.get("kind", "straight") != "straight":
+        raise TypeError(f"line() draws straight connectors; use path(a, b, kind={kwargs['kind']!r})")
+    kwargs.setdefault("kind", default or "straight")
+    label = kwargs.pop("label", None)
+    wire = owner._place(Connector(source, target, **kwargs))
+    if label is not None:
+        wire.label = label
+    return wire
+
+
 if TYPE_CHECKING:
     def _typed(cls: Callable[P, R]) -> Callable[Concatenate[Any, P], R]: ...
+
+    class _Joining(Protocol[P, R]):
+        @overload
+        def __call__(self, source: Element, target: Element, /, *, start: str | None = None, end: str | None = None,
+                     kind: ConnectorKind = ..., label: str | Text | None = None, **kwargs: Any) -> Connector: ...
+        @overload
+        def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
+
+    def _joining(cls: Callable[P, R]) -> _Joining[P, R]: ...
 
 
 class ElementFactory:
@@ -172,10 +217,10 @@ class ElementFactory:
         rect = _typed(Rect)
         circle = _typed(Circle)
         ellipse = _typed(Ellipse)
-        line = _typed(Line)
+        line = _joining(Line)
         polyline = _typed(Polyline)
         polygon = _typed(Polygon)
-        path = _typed(Path)
+        path = _joining(Path)
         connector = _typed(Connector)
         text = _typed(Text)
         group = _typed(Group)

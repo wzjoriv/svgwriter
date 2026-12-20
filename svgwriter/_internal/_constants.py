@@ -122,8 +122,12 @@ __all__ = [
     "CONNECTION_START",
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
+    "CONNECTOR_CURVED",
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
+    "FOLLOW_KEY",
+    "FOLLOW_LEAF_TAGS",
+    "FOLLOW_LOST",
     "GUIDE_COLOR",
     "GUIDE_LOCKED",
     "GUIDE_ORIENTATION",
@@ -363,7 +367,16 @@ CONNECTION_START: Final = "inkscape:connection-start"
 CONNECTION_END: Final = "inkscape:connection-end"
 CONNECTOR_CURVATURE: Final = "inkscape:connector-curvature"
 CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END)
-CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal"}
+CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
+"""Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
+CONNECTOR_CURVED: Final = 1
+FOLLOW_KEY: Final = "_follow_key_seen"
+"""The instance field holding what a follower was last drawn from."""
+FOLLOW_LOST: Final = "_follow_lost"
+"""The instance field set while a follower has warned that a source left its document."""
+FOLLOW_LEAF_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image"})
+"""Elements whose box follows from their own attributes and their ancestors', so a follower tells they moved
+without measuring them."""
 KNOWN_NAMESPACES: Final = {
     "xlink": XLINK_NS,
     "inkscape": INKSCAPE_NS,

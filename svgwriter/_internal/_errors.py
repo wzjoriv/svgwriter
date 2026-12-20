@@ -13,6 +13,8 @@ __all__ = [
     "ExportLossWarning",
     "FFmpegError",
     "FFmpegNotFoundError",
+    "FollowCycleError",
+    "FollowWarning",
     "HostError",
     "OfficeExtraError",
     "OtherDocumentError",
@@ -261,6 +263,48 @@ class ComponentWarning(UserWarning):
     ...     doc = svg.Document.from_string(text)
     >>> type(doc[0]).__name__, caught[0].category.__name__
     ('Group', 'ComponentWarning')
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class FollowCycleError(ValueError):
+    """Elements set to follow each other in a loop (a kept placement or connector that ends up following itself).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(100, 40)
+    >>> a, b = doc.rect(0, 0, 10, 10), doc.rect(40, 0, 10, 10)
+    >>> _ = b.align(a, "center_left", to="center_right", keep=True)
+    >>> try:
+    ...     _ = a.align(b, "center_left", to="center_right", keep=True)
+    ... except svg.errors.FollowCycleError as error:
+    ...     print(error)
+    <rect> follows itself through <rect>; drop keep=True on one of them
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class FollowWarning(UserWarning):
+    """Something an element follows (a connector's end, a kept placement's target) left its document.
+
+    The follower stays where it was drawn last; give it a new end or place it again.
+
+    Examples
+    --------
+    >>> import warnings
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(100, 40)
+    >>> a, b = doc.rect(0, 0, 10, 10), doc.rect(40, 0, 10, 10)
+    >>> wire = doc.line(a, b)
+    >>> doc.remove(b)
+    >>> with warnings.catch_warnings(record=True) as caught:
+    ...     warnings.simplefilter("always")
+    ...     _ = doc.to_string()
+    >>> caught[0].category.__name__
+    'FollowWarning'
     """
 
     __module__ = "svgwriter.errors"

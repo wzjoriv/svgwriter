@@ -4,6 +4,7 @@ Placement for a nested ``<svg>``: its named points, ``place`` and ``align`` move
 
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING, Any, overload
 
 from ...._internal._frames import convert, convert_edge, space_of, spaced
@@ -43,7 +44,10 @@ class ViewportPlacement(Points, _Host):
         return Point(*box.point(name))
 
     def _read_point(self, name: str) -> Point:
-        return spaced(self._named_point(name), self.parent)
+        point = spaced(self._named_point(name), self.parent)
+        if self.parent is not None:
+            point._origin = (weakref.ref(self), name, 0.0, 0.0)  # type: ignore[attr-defined]
+        return point
 
     def _shift(self, dx: float, dy: float) -> None:
         x, y = user_units(self.get("x"), self, "x"), user_units(self.get("y"), self, "y")
@@ -67,10 +71,11 @@ class ViewportPlacement(Points, _Host):
         self._shift(shift, 0.0) if side in ("left", "right") else self._shift(0.0, shift)
 
     @overload
-    def place(self, point: PointLike, /, *, at: str = "top_left") -> Self: ...
+    def place(self, point: PointLike, /, *, at: str = "top_left", keep: bool = False) -> Self: ...
     @overload
-    def place(self, x: float, y: float, /, *, at: str = "top_left") -> Self: ...
-    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str = "top_left") -> Self:
+    def place(self, x: float, y: float, /, *, at: str = "top_left", keep: bool = False) -> Self: ...
+    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str = "top_left",
+              keep: bool = False) -> Self:
         """Move the viewport so its named point *at* lands on a point.
 
         Parameters
@@ -79,6 +84,8 @@ class ViewportPlacement(Points, _Host):
             Target in parent coordinates, or one point in their place.
         at : str, optional
             A named point of :attr:`bbox`. Defaults to ``"top_left"``.
+        keep : bool, optional
+            Keep following the element the point was read from. Defaults to False.
 
         Returns
         -------
@@ -93,11 +100,16 @@ class ViewportPlacement(Points, _Host):
         BBox(x=40.0, y=45.0, width=20.0, height=10.0)
         """
         point = x if is_point(x) else (x, y)
-        self._move_point(at, point)  # type: ignore[arg-type]
+        origin = getattr(point, "_origin", None) if keep else None
+        if not self._keep(keep, None if origin is None else ("place", *origin, at)):
+            self._place_at(point, at)
         return self
 
+    def _place_at(self, point: Any, at: str | None) -> None:
+        self._move_point(at or "top_left", point)
+
     def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
-              offset: PointLike = (0.0, 0.0)) -> Self:
+              offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self:
         """Move the viewport so its point *at* meets the point *to* of *target*.
 
         Parameters
@@ -110,6 +122,8 @@ class ViewportPlacement(Points, _Host):
             Named point of the target. Defaults to `at`.
         offset : (float, float), optional
             Extra shift after aligning. Defaults to ``(0, 0)``.
+        keep : bool, optional
+            Keep following `target` (an element). Defaults to False.
 
         Returns
         -------
@@ -123,6 +137,12 @@ class ViewportPlacement(Points, _Host):
         >>> scene[1].align(scene[0], "top", to="bottom", offset=(0, 2)).bbox
         BBox(x=15.0, y=12.0, width=10.0, height=10.0)
         """
+        held = (weakref.ref(target), at, to, offset) if keep and isinstance(target, Points) else None
+        if not self._keep(keep, None if held is None else ("align", *held)):
+            self._align_to(target, at, to, offset)
+        return self
+
+    def _align_to(self, target: Any, at: str, to: str | None, offset: Any) -> None:
         name = to or at
         if isinstance(target, BBox):
             goal = target.point(name)
@@ -132,4 +152,3 @@ class ViewportPlacement(Points, _Host):
             goal = target
         goal = convert(goal, self.parent)
         self._move_point(at, (float(goal[0]) + float(offset[0]), float(goal[1]) + float(offset[1])))
-        return self
