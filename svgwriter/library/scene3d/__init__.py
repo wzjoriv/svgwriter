@@ -17,6 +17,8 @@ Flat, Lambert, Material
     How faces are painted: one color, or matte under the key light.
 View3D
     The rendered element.
+Stack3D, Grid3D, Arc3D, Layout3D
+    Groups that place their children from their bounds: a line, rows and columns, a fan or a circle.
 
 Functions
 ---------
@@ -48,19 +50,21 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .camera import Camera, OrthographicCamera, PerspectiveCamera
+    from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
     from .mesh import Mesh
     from .mesh.primitives import box, plane, sphere
     from .view import View3D
     from .world import Group3D, Node, World
 
-__all__ = ["Camera", "Flat", "Group3D", "Lambert", "Material", "Mesh", "Node", "OrthographicCamera",
-           "PerspectiveCamera", "View3D", "World", "box", "plane", "sphere"]
+__all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Group3D", "Lambert", "Layout3D", "Material", "Mesh", "Node",
+           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "plane", "sphere"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
     "Mesh": "mesh", "box": "mesh.primitives", "plane": "mesh.primitives", "sphere": "mesh.primitives",
+    "Arc3D": "layout", "Grid3D": "layout", "Layout3D": "layout", "Stack3D": "layout",
     "View3D": "view", "Group3D": "world", "Node": "world", "World": "world",
 }
 

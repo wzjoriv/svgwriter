@@ -38,7 +38,8 @@ What it shows:
   repeats forever. The back is drawn once, in `back.py`.
 - The table (`components/table/`) in 3D: `svg.scene3d` renders the table, the mat and the deck piles once; every
   card, zone outline and label is drawn flat and mapped onto its spot in the world with an affine transform from
-  `View3D.project`, so the cards stay vector. Shadows are the projected footprints, blurred.
+  `View3D.project`, so the cards stay vector. Shadows are the projected footprints, blurred. The opponent's
+  fanned hand is an `Arc3D` of empty nodes, each card mapped onto where its node ends up.
 - `svg.sweep` for both animations: the card stepped over its controls, and the table stepped over the clock of
   its timeline (`animations/table.py`). The table keeps the same elements on every frame and only moves them,
   so the animated SVG animates each card instead of storing every frame.

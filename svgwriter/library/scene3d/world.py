@@ -19,12 +19,12 @@ from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ...model.units import Angle
 from ._constants import DEFAULT_UP
-from ._math import as_matrix_3d, as_point_3d, frame_at
+from ._math import as_matrix_3d, as_point_3d, frame_at, transform_points
 
 if TYPE_CHECKING:
     from ...types import AngleLike, ArrayLike, ColorLike, Point3DLike
 
-__all__ = ["Group3D", "Node", "World"]
+__all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
 
 
 class Node(Pictured):
@@ -178,11 +178,49 @@ class Node(Pictured):
         (1.0, 2.0)
         """
         matrix = self.t
-        node = self.parent
+        child, node = self, self.parent
         while node is not None:
-            matrix = node.t @ matrix
-            node = node.parent
+            slot = node._slot(child)
+            matrix = node.t @ (matrix if slot is None else Matrix3D.from_array(slot) @ matrix)
+            child, node = node, node.parent
         return matrix
+
+    @property
+    def bounds(self) -> tuple[tuple[float, float, float], tuple[float, float, float]] | None:
+        """The smallest box around the node's visible meshes, in its parent's coordinates.
+
+        The box includes the node's transform and, inside a layout such as :class:`~svgwriter.scene3d.Stack3D`,
+        where the layout places it.
+
+        Returns
+        -------
+        tuple of (float, float, float), or None
+            The lowest and the highest corner, or None when nothing visible is at or below the node.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box(2, 1, 1).translate(0, 0.5, 0).bounds
+        ((-1.0, 0.0, -0.5), (1.0, 1.0, 0.5))
+        >>> scene3d.Group3D().bounds is None
+        True
+        """
+        slot = None if self.parent is None else self.parent._slot(self)
+        points = mesh_points(self, np.eye(4) if slot is None else slot)
+        if points is None:
+            return None
+        low, high = points.min(axis=0), points.max(axis=0)
+        return (tuple(float(v) + 0.0 for v in low), tuple(float(v) + 0.0 for v in high))  # type: ignore[return-value]
+
+    def _slots(self) -> list[np.ndarray] | None:
+        """Where this node places each child on top of the child's own transform, or None to leave them be."""
+        return None
+
+    def _slot(self, child: Node) -> np.ndarray | None:
+        slots = self._slots()
+        if slots is None:
+            return None
+        return next(slot for each, slot in zip(self.children, slots, strict=True) if each is child)
 
     @property
     def position(self) -> tuple[float, float, float]:
@@ -446,6 +484,46 @@ class World(Group3D):
     def __init__(self, *, background: ColorLike | None = None, name: str | None = None) -> None:
         super().__init__(name=name)
         self.background = background
+
+
+def placed(node: Node, matrix: np.ndarray) -> Iterator[tuple[Node, np.ndarray]]:
+    """Every visible node at or below *node* with the matrix to the frame *matrix* maps *node*'s parent into.
+
+    Hidden nodes hide their children; layouts add where they place each child.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.world import placed
+    >>> group = scene3d.Group3D()
+    >>> _ = group.add(scene3d.Node()).translate(1, 0, 0)
+    >>> [matrix[0, 3].item() for _, matrix in placed(group, np.eye(4))]
+    [0.0, 1.0]
+    """
+    if not node.visible:
+        return
+    matrix = matrix @ np.asarray(node.t)
+    yield node, matrix
+    slots = node._slots()
+    for number, child in enumerate(node.children):
+        yield from placed(child, matrix if slots is None else matrix @ slots[number])
+
+
+def mesh_points(node: Node, matrix: np.ndarray) -> np.ndarray | None:
+    """The corners of every visible mesh at or below *node*, mapped by *matrix* after *node*'s transform.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.world import mesh_points
+    >>> mesh_points(scene3d.box(), np.eye(4)).shape
+    (8, 3)
+    """
+    clouds = [transform_points(at, item.vertices) for item, at in placed(node, matrix)  # type: ignore[attr-defined]
+              if hasattr(item, "vertices")]
+    return np.concatenate(clouds) if clouds else None
 
 
 def _degrees(value: AngleLike) -> float:

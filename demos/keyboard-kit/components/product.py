@@ -88,10 +88,9 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color
     board.add(rounded_block(across + 0.12, deep + 0.12, PLATE, 0.08, material=well))
     badge = board.add(rounded_block(plate_w, 0.42, 0.03, 0.14, material=scene3d.Lambert(palette["badge"])))
     badge.translate(-across / 2 + plate_w / 2, 0, back)
-    for index in range(3):
-        light = board.add(scene3d.sphere(0.08, segments=12, rings=6,
-                                         material=scene3d.Flat(lights[0] if index == 0 else lights[1])))
-        light.translate(across / 2 - 0.1 - 0.3 * (2 - index), 0.0, back)
+    leds = board.add(scene3d.Stack3D(*(scene3d.sphere(0.08, segments=12, rings=6, material=scene3d.Flat(color))
+                                       for color in (lights[0], lights[1], lights[1])), gap=0.14))
+    leds.translate(across / 2 - 0.4, 0.0, back)
     tops = []
     for key, x, z in keys:
         w, d = float(key["width"]), float(key["height"])
