@@ -73,7 +73,7 @@ press
 ```
 
 ```text
-device-cmyk(0.9129 0.4811 0 0)
+device-cmyk(0.9156 0.5114 0.0001 0)
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Color spaces and profiles" width="388"></p>
@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#e64a22 icc-color(coated-cmyk-b325c0, 0, 0.8729, 1, 0)
+#eb4f23 icc-color(coated-cmyk-935bed, 0.0013, 0.8533, 0.9998, 0)
 ```
 
 ## A color space of your own
