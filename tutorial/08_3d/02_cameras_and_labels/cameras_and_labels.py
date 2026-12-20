@@ -85,14 +85,14 @@ lenses
 # Text in a 3D view is best kept flat, so it stays sharp and selectable. `view.project(point)` tells where
 # a point of the world shows on the page, in the coordinates of the view's parent. Each label sits above a
 # point just over its roof, joined to it by a short line. `town[name]` finds a node by its name, and
-# `node.bounds` gives its lowest and highest corners in the world.
+# `node.world_point(y="end")` is the middle of the top of its box in the world.
 
 # %%
 map_card = svg.Document(560, 400)
 view = map_card.add(scene3d.View3D(town, iso, width=560, height=400))
 for name in ("Library", "Café", "School"):
-    (low_x, _, low_z), (high_x, high_y, high_z) = town[name].bounds
-    tip = view.project(((low_x + high_x) / 2, high_y + 0.1, (low_z + high_z) / 2))
+    x, top, z = town[name].world_point(y="end")
+    tip = view.project((x, top + 0.1, z))
     map_card.line(tip.x, tip.y, tip.x, tip.y - 30, stroke="#334155", stroke_width=1.5)
     map_card.circle(tip.x, tip.y, 3, fill="#334155")
     map_card.text(name, x=tip.x, y=tip.y - 36, font_size=16, font_weight="bold", fill="#0f172a",

@@ -59,8 +59,9 @@ world
 The scene draws the stage once in `build` and, at each moment, `step` turns the camera a little further
 round and renders a new view in its place. A view renders once, when made, so the old one is cleared
 from its group and a new one added. The names are flat text, moved with `project` to a point over each
-medal, and the place numbers sit on the front of the steps. A step's `bounds` are in its parent's
-coordinates, the stack's, which here are the world's as well, since the stack itself never moves.
+medal, and the place numbers sit on the front of the steps. A step's `world_bounds` are its lowest and
+highest corners in the world, wherever the stack it stands in has put it (its `bounds` are in the stack's
+coordinates).
 
 ```python
 class Podium(svg.video.Scene):
@@ -73,9 +74,8 @@ class Podium(svg.video.Scene):
         self.stage = doc.group()
         self.labels = []
         for name, place, _, _ in WINNERS:
-            (low_x, _, low_z), (high_x, top, high_z) = self.world[name].bounds
+            (low_x, bottom, low_z), (high_x, top, high_z) = self.world[name].world_bounds
             middle_x, middle_z = (low_x + high_x) / 2, (low_z + high_z) / 2
-            (_, bottom, _), _ = self.world[name].bounds
             label = doc.text(name, font_size=16, font_weight="bold", fill=INK, font_family=FONT,
                              text_anchor="middle")
             number = doc.text(place, font_size=22, font_weight="bold", fill=NIGHT, font_family=FONT,
