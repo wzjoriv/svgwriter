@@ -99,12 +99,13 @@ def test_markers_on_a_group_grow_only_the_shapes_that_take_markers():
                        id="tip")
     doc = svg.Document(100, 100)
     doc.add(arrow)
-    group = doc.add(svg.group(svg.rect(10, 10, 40, 20), svg.circle(70, 70, 5), marker_end=arrow, stroke="black"))
-    rect, circle = group.children
+    rect, circle = svg.rect(10, 10, 40, 20), svg.circle(70, 70, 5)
+    group = doc.add(svg.group(rect, circle, marker_end=arrow, stroke="black"))
     assert rect.visual_bbox == svg.BBox(9.5, 9.5, 41, 21)
     assert circle.visual_bbox == svg.BBox(64.5, 64.5, 11, 11)
     group.add(svg.line(10, 90, 50, 90))
-    assert group.visual_bbox.x + group.visual_bbox.width >= 50 + 4
+    box = group.visual_bbox
+    assert box is not None and box.x + box.width >= 50 + 4
 
 
 def test_none_without_extent():
@@ -172,10 +173,10 @@ def test_a_group_paints_only_what_its_clipped_children_show():
 
 def test_editing_the_clip_moves_the_box():
     doc = svg.Document()
-    region = svg.ClipPath(svg.rect(0, 0, 10, 10))
-    art = doc.add(svg.rect(0, 0, 100, 100).clip(region))
+    shape = svg.rect(0, 0, 10, 10)
+    art = doc.add(svg.rect(0, 0, 100, 100).clip(svg.ClipPath(shape)))
     assert art.visual_bbox == svg.BBox(0, 0, 10, 10)
-    region.children[0].width = 30
+    shape.width = 30
     assert art.visual_bbox == svg.BBox(0, 0, 30, 10)
     art.unclip()
     assert art.visual_bbox == svg.BBox(0, 0, 100, 100)

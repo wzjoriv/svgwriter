@@ -10,7 +10,7 @@ from svgwriter.ops._text_ops import GlyphBox
 SHEET = '<style>.big { font-size: 40px }</style>'
 
 
-def _page(texts: str) -> svg.Document:
+def _page(texts: str) -> svg.Element:
     return svg.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">{SHEET}{texts}</svg>')
 
 
@@ -29,6 +29,7 @@ def test_outlined_text_keeps_its_sheet_size() -> None:
     doc = _page('<text x="0" y="50" class="big">W</text><text x="100" y="50">W</text>')
     copy = renderable_copy(doc.root)
     big, small = [group.bbox for group in copy.find_all(svg.Group) if group.children]
+    assert big is not None and small is not None
     assert big.height > small.height * 2
 
 
