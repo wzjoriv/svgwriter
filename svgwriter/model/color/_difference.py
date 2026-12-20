@@ -15,7 +15,7 @@ from ._constants import (
     DE2000_L_WIDTH,
     DE2000_POW7,
     DE2000_ROTATION_ANGLE,
-    DE2000_ROTATION_CENTRE,
+    DE2000_ROTATION_CENTER,
     DE2000_ROTATION_WIDTH,
     DE2000_SC,
     DE2000_SH,
@@ -88,7 +88,7 @@ def ciede2000(first: Sequence[float], second: Sequence[float]) -> float:
     s_l = 1 + DE2000_SL * lightness_offset / math.sqrt(DE2000_L_WIDTH + lightness_offset)
     s_c = 1 + DE2000_SC * mean_c
     s_h = 1 + DE2000_SH * mean_c * t
-    rotation = DE2000_ROTATION_ANGLE * math.exp(-(((mean_h - DE2000_ROTATION_CENTRE) / DE2000_ROTATION_WIDTH) ** 2))
+    rotation = DE2000_ROTATION_ANGLE * math.exp(-(((mean_h - DE2000_ROTATION_CENTER) / DE2000_ROTATION_WIDTH) ** 2))
     r_t = -2 * math.sqrt(mean_c ** 7 / (mean_c ** 7 + DE2000_POW7)) * math.sin(math.radians(rotation))
     terms = ((l2 - l1) / s_l, (c2 - c1) / s_c, d_hue / s_h)
     return math.sqrt(terms[0] ** 2 + terms[1] ** 2 + terms[2] ** 2 + r_t * terms[1] * terms[2])

@@ -26,7 +26,7 @@ from ._constants import (
 from ._construct import ColorConstructors
 from ._css import ColorText
 from ._difference import ColorDifference
-from ._maths import ColorMaths
+from ._math import ColorMath
 from ._named import NAMED_COLORS, standard_name
 from ._parsing import color_function, icc_parts, profiled_color
 from ._space import SRGB, ColorSpace, space_of
@@ -70,7 +70,7 @@ def clamp(value: N, low: N, high: N) -> N:
     return max(low, min(high, value))
 
 
-class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
+class Color(ColorConstructors, ColorMath, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
             Drawable, ColorArrays, VectorShapes):
     """A color, or many at once: channels in one color space with straight alpha kept apart.
 

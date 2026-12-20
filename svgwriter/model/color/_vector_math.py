@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["VectorMaths"]
+__all__ = ["VectorMath"]
 
 ArrayOperation = Callable[["np.ndarray", "np.ndarray"], "np.ndarray"]
 
@@ -102,7 +102,7 @@ def gamut_map(oklch: np.ndarray, gamut: ColorSpaceName | ColorSpace) -> np.ndarr
     return result
 
 
-class VectorMaths:
+class VectorMath:
     """Arithmetic and compositing of color arrays, overriding the single-color forms."""
 
     __slots__ = ()
