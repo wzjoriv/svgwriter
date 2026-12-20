@@ -1,17 +1,17 @@
-"""Three feature cards in a row: a drawn icon, a title and two lines of words."""
+"""Three feature cards in a row: an icon from the catalog, a title and two lines of words."""
 
 import svgwriter as svg
 
 CARDS = (
-    ("Sketch", "Describe a picture in plain Python and see it appear as you type.", "M-10 8 L-6 -8 L8 -12 L10 4 Z"),
-    ("Iterate", "Change a number and the whole layout follows: nothing is placed by hand.", "M-10 0 A10 10 0 1 1 0 10"),
-    ("Ship", "Export the same drawing as a web page, a deck, a print or a clip.", "M-10 10 L0 -12 L10 10 L0 5 Z"),
+    ("Sketch", "Describe a picture in plain Python and see it appear as you type.", "edit"),
+    ("Iterate", "Change a number and the whole layout follows: nothing is placed by hand.", "refresh"),
+    ("Ship", "Export the same drawing as a web page, a deck, a print or a clip.", "upload"),
 )
 
 
-def card(title: str, words: str, outline: str, *, href: str, width: float) -> svg.VStack:
+def card(title: str, words: str, symbol: str, *, href: str, width: float) -> svg.VStack:
     """One card *width* wide: its icon in a soft circle, the *title* and the *words*, linking to *href*."""
-    icon = svg.Overlay(svg.path(outline, fill="none").as_role("icon"), width=52, height=52, corner_radius=26, fill="badge")
+    icon = svg.Overlay(svg.icon(symbol, 28).as_role("icon"), width=52, height=52, corner_radius=26, fill="badge")
     body = svg.VStack(icon, svg.text(title, font_size=24, font_weight="bold").as_role("heading"),
                       svg.TextBlock(words, font_size=17, line_height=1.5).as_role("text"),
                       gap=14, width=width, height=232, padding=28, corner_radius=20, fill="card")

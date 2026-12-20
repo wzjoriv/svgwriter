@@ -90,6 +90,7 @@ fill = "{palette.accent}"
 stroke = "none"
 
 [roles.icon]
+color = "{palette.light}"
 stroke = "{palette.light}"
 stroke-width = 2.5
 stroke-linecap = "round"

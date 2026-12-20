@@ -41,6 +41,8 @@ def today(city: str, now: dict[str, str], hours: list[dict[str, str]], *, low: s
     hero = icon(now["condition"], HERO)
     streaks = [svg.line(HERO * x, HERO * 0.7, HERO * x - 6, HERO * 0.82, stroke_width=4).as_role("icon.rain")
                for x, _ in STREAKS] if now["condition"] in ("rain", "storm") else []
+    if streaks:
+        hero["drops"].remove()
     for streak in streaks:
         hero.add(streak)
     header = svg.VStack(svg.text("MY LOCATION", font_size=12, letter_spacing=2).as_role("screen.muted"), place,
