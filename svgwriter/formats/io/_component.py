@@ -53,6 +53,7 @@ from ..._internal._errors import ComponentWarning
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
+from ..._internal._numbers import format_number
 from ..._internal._parts import PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
@@ -114,8 +115,7 @@ def _number(text: str) -> str:
     value = round(float(text), _DIGITS)
     if not math.isfinite(value):
         return text
-    out = f"{value:.{_DIGITS}f}".rstrip("0").rstrip(".")
-    return "0" if out in ("-0", "") else out
+    return format_number(value, _DIGITS)
 
 
 def _value(name: str, value: str, numbers: list[float] | None) -> str:
