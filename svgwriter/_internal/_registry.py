@@ -348,15 +348,70 @@ class Catalog(Generic[T], Drawable):
         self._registry = registry
 
     def get(self, name: str) -> T:
-        """The entry named *name*; an unknown name raises :class:`UnknownNameError` with the closest names."""
+        """The entry named *name*.
+
+        Parameters
+        ----------
+        name : str
+            The entry's name.
+
+        Returns
+        -------
+        object
+            The entry.
+
+        Raises
+        ------
+        UnknownNameError
+            No entry has that name; the message lists the closest names.
+
+        See Also
+        --------
+        find : The same lookup, returning None for an unknown name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.get("dark") is svg.themes.dark
+        True
+        """
         return self._registry.get(name)
 
     def find(self, name: str) -> T | None:
-        """The entry named *name*, or None."""
+        """The entry named *name*, or None.
+
+        Parameters
+        ----------
+        name : str
+            The entry's name.
+
+        Returns
+        -------
+        object or None
+            The entry, or None when no entry has that name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.find("no-such-theme") is None
+        True
+        """
         return self._registry.find(name)
 
     def list(self) -> builtins.list[str]:
-        """Every name, built-in and registered."""
+        """Every name, built-in and registered.
+
+        Returns
+        -------
+        list of str
+            The entry names.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> "dark" in svg.themes.list()
+        True
+        """
         return self._registry.list()
 
     def swatches(self) -> Any:
