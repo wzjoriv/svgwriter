@@ -232,6 +232,7 @@ __all__ = [
     "RTL_ANCHORS",
     "SUGGESTIONS",
     "MEMBER_HINTS",
+    "METHOD_HINTS",
     "LIST_ALL_NAMES",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
@@ -696,6 +697,8 @@ FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
 MEMBER_HINTS: Final = {"text": "text_content"}
 """Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
+METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
+"""Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
 """A registry with at most this many names lists them all in its unknown-name message."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
