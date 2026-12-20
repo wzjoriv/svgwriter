@@ -118,3 +118,20 @@ def test_pptx_keeps_text_batches_editable():
     slide = zipfile.ZipFile(io.BytesIO(data)).read("ppt/slides/slide1.xml").decode()
     assert "<a:t>alpha</a:t>" in slide and "<a:t>beta</a:t>" in slide
     assert labels.compact
+
+
+def test_batch_lengths_count_in_the_page_unit_like_single_elements():
+    page = svg.Document(size="a4")
+    dots = page.add(svg.batch.circles([10, 20], 30, "2mm"))
+    bars = page.add(svg.batch.rects([0, 5], 0, svg.mm(3), [svg.cm(1), 4]))
+    loose = page.add(svg.batch.circles([1, 2], 3, ["1mm", 4]).expand())
+    assert dots.column("r").tolist() == [2.0, 2.0] == [page.circle(0, 0, "2mm").get("r")] * 2
+    assert bars.column("width").tolist() == [3.0, 3.0] and bars.column("height").tolist() == [10.0, 4.0]
+    assert [item.get("r") for item in loose] == [1.0, 4.0]
+    screen = svg.Document(50, 50).add(svg.batch.circles([1], 1, "2mm"))
+    assert screen.column("r")[0] == pytest.approx(svg.mm(2).to_user_units())
+
+
+def test_setting_a_column_drops_its_pending_page_length():
+    dots = svg.batch.circles([1, 2], 3, "2mm").set(r=[1, 5])
+    assert svg.Document(size="a4").add(dots).column("r").tolist() == [1.0, 5.0]
