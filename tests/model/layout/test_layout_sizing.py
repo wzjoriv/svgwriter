@@ -204,6 +204,12 @@ class TestClip:
         assert window.clip_region is None
 
 
+def _width(element):
+    box = element.bbox
+    assert box is not None
+    return box.width
+
+
 class TestExplicitWidth:
     TEXT = "The quick brown fox jumps over the lazy dog"
 
@@ -211,27 +217,27 @@ class TestExplicitWidth:
     def test_text_block_keeps_width_beside_short_sibling(self, align):
         block = svg.TextBlock(self.TEXT, width=120)
         svg.VStack(svg.text("Fox"), block, align=align)
-        assert block.bbox.width == 120
+        assert _width(block) == 120
 
     def test_stretch_keeps_width_in_a_wider_stack(self):
         block = svg.TextBlock(self.TEXT, width=120)
         svg.VStack(svg.text("Fox"), block, align="stretch", width=300)
-        assert block.bbox.width == 120
+        assert _width(block) == 120
 
     def test_block_without_width_still_follows_siblings(self):
         block = svg.TextBlock(self.TEXT)
         svg.VStack(svg.text("Fox"), block)
-        assert block.bbox.width < 60
+        assert _width(block) < 60
 
     def test_stretch_still_widens_block_without_width(self):
         block = svg.TextBlock(self.TEXT)
         svg.VStack(svg.rect(0, 0, 200, 4), block, align="stretch")
-        assert block.bbox.width == 200
+        assert _width(block) == 200
 
     def test_layout_with_width_is_not_stretched(self):
         inner = svg.VStack(svg.rect(0, 0, 10, 10), width=50)
         svg.VStack(svg.rect(0, 0, 200, 4), inner, align="stretch")
-        assert inner.bbox.width == 50
+        assert _width(inner) == 50
 
 
 class TestTextBlock:
