@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import base64
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Any
 
 from ..._internal import _platform
@@ -14,7 +15,10 @@ from ...document import Document
 from ._constants import TITLE, TK_HINT
 from ._pictures import document_of, side_by_side
 
-__all__ = ["show"]
+__all__ = ["REDIRECT", "show"]
+
+REDIRECT: ContextVar[Callable[[Document], Any] | None] = ContextVar("REDIRECT", default=None)
+"""The viewer every ``show`` without one goes to while set; ``svgwriter run`` keeps the pictures instead."""
 
 
 def _inline(document: Document) -> None:
@@ -100,6 +104,7 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     if not items:
         raise TypeError("show() needs something to show, such as show(doc) or show(shape, other_shape)")
     document = side_by_side([document_of(item, seconds) for item in items])
+    viewer = viewer if viewer is not None else REDIRECT.get()
     if viewer is not None:
         viewer(document)
     elif window:
