@@ -302,14 +302,14 @@ def test_effects_grow_frames_unless_measured_by_geometry():
     def key(measure):
         legend = svg.text("A", font_size=12)
         legend.filter = svg.filters.glow(radius=3)
-        return svg.VStack(legend, padding=6, fill="box", sizing=measure)
+        return svg.VStack(legend, padding=6, fill="white", sizing=measure)
 
     visual, geometry = key("visual"), key("geometry")
     assert visual.bbox.height > geometry.bbox.height
     assert geometry.visual_bbox == geometry.bbox
 
 
-@pytest.mark.parametrize(("size", "spacing"), [({}, 40), ({"fill": "box"}, 22), ({"width": 20}, 22),
+@pytest.mark.parametrize(("size", "spacing"), [({}, 40), ({"fill": "white"}, 22), ({"width": 20}, 22),
                                                ({"width": 20, "height": 20}, 22)])
 def test_backgrounded_or_fixed_frames_keep_their_size_in_a_parent(size, spacing):
     def cap():

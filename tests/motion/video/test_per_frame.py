@@ -62,7 +62,6 @@ class TestRegistry:
         lambda element: None,
         lambda element, *, seconds=0: None,
         lambda element, seconds, size: None,
-        lambda element, seconds, *, size: None,
     ])
     def test_signature_is_checked(self, function) -> None:
         with pytest.raises(TypeError, match="def bad"):

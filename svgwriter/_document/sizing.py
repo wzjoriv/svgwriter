@@ -39,6 +39,10 @@ class Sizing:
         ``size=`` make it) follows, so the drawing keeps its scale and the canvas grows or shrinks; any other
         ``viewBox`` is kept, so the drawing scales. None removes the attribute.
 
+        On a page sized in a physical unit the width is a length; ``doc.width.to("mm").value`` is the number
+        of millimeters and ``doc.root.view_box.width`` the number of user units, while ``float(doc.width)`` is
+        CSS pixels.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -48,8 +52,11 @@ class Sizing:
         >>> doc.width = 200
         >>> doc.root.get("width"), doc.root.view_box
         (200, ViewBox(min_x=0, min_y=0, width=200.0, height=50))
-        >>> svg.Document(size="a4").width
+        >>> a4 = svg.Document(size="a4")
+        >>> a4.width
         Length(value=210.0, unit=<Unit.MM: 'mm'>)
+        >>> a4.width.to("mm").value, a4.root.view_box.width, round(float(a4.width), 1)
+        (210.0, 210.0, 793.7)
         """
         return self.root.width
 

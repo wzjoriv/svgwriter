@@ -12,6 +12,7 @@ from ._channels import ColorChannels
 from ._vector_math import VectorMath, mixed_spaces
 
 if TYPE_CHECKING:
+    from ..._internal._color._icc_output import IccLike
     from ...types import ArrayLike, ColorLike, ColorSpaceName
 
 __all__ = ["ColorMath"]
@@ -145,6 +146,50 @@ class ColorMath(ColorChannels, VectorMath):
         (False, True, '#00fb29')
         """
         return VectorMath.to_gamut(self, gamut)
+
+    def in_gamut_of(self, gamut: ColorSpaceName | IccLike | Any) -> Any:
+        """Whether the color fits an RGB space or a printer's gamut, color by color.
+
+        An RGB space (``"display-p3"``, ``"rec2020"``, ...) is checked exactly, as
+        :attr:`in_gamut` checks sRGB. A profile is checked as ``doc.proof(gamut_warning=True)``
+        marks pixels: the color goes to the device and back, and it fits when it comes back
+        within a just-visible difference in chroma and hue. Lightness is left out, since black
+        point compensation maps it, and pure black fits a CMYK press, which prints it as black
+        ink only.
+
+        Parameters
+        ----------
+        gamut : str, bytes, os.PathLike or lcms2.Profile
+            An RGB color space name, a name from ``svg.colors.profiles`` (``"coated-cmyk"`` or
+            one you registered), a profile file or its bytes, or a loaded ``lcms2.Profile``.
+
+        Returns
+        -------
+        bool or numpy.ndarray
+            One bool for one color, booleans shaped like the colors for an array.
+
+        Raises
+        ------
+        UnknownNameError
+            If a name is neither a color space nor a registered profile.
+        ValueError
+            If the space is not RGB or the bytes are not a profile.
+
+        See Also
+        --------
+        in_gamut : The same for sRGB.
+        to_gamut : Bring colors inside an RGB gamut.
+        svgwriter.Document.out_of_gamut : Every color of a document a profile cannot print.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.colors.gold.in_gamut_of("coated-cmyk"), svg.colors.lime.in_gamut_of("coated-cmyk")
+        (True, False)
+        >>> svg.Color(["teal", "color(display-p3 0 1 0)"]).in_gamut_of("display-p3").tolist()
+        [True, True]
+        """
+        return VectorMath.in_gamut_of(self, gamut)
 
     def composite(self, backdrop: Any, operator: str = "over", *, k: Sequence[float] = (),
                   opacity: ArrayLike | None = None) -> Any:

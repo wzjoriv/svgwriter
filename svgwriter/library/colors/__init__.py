@@ -12,6 +12,8 @@ A :class:`Ramp` places colors along a line of values (``svg.colors.Ramp(["navy",
 ``ramp.at(values)`` reads it, ``ramp.gradient()`` draws it, and ``svg.colors.ramps`` browses the registered ones,
 the built-in colormaps (``svg.colors.ramps.viridis``) among them. Add to them through ``svg.registry.ramp``.
 
+:func:`to_cube` writes a color grading look as a ``.cube`` 3D LUT, which ``image.grade`` applies.
+
 Examples
 --------
 >>> import svgwriter as svg
@@ -27,14 +29,18 @@ from __future__ import annotations
 
 import builtins
 import difflib
-from typing import TYPE_CHECKING, Any
+from collections.abc import Callable
+from os import PathLike
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._color._icc_constants import CUBE_SIZE
 from ..._internal._errors import UnknownNameError
 from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
 from ...model.color.ramp import RAMP_REGISTRY, Ramp
 
-__all__ = ["Ramp", "as_color", "convert_array", "get", "list", "profiles", "ramps", "spaces", "swatches"]
+__all__ = ["Ramp", "as_color", "convert_array", "get", "list", "profiles", "ramps", "spaces", "swatches", "to_cube"]
 
 spaces: Catalog[Any] = Catalog(SPACES)
 """Every color space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
@@ -286,6 +292,65 @@ def swatches(columns: int = 6) -> Any:
         doc.rect(x, y, cell_width, 20, fill=get(name), stroke="#00000022")
         doc.text(name, x=x, y=y + 31, font_size=10).as_role("text")
     return doc
+
+
+@overload
+def to_cube(look: Callable[[Color], Any] | Any, path: None = None, *, size: int = CUBE_SIZE,
+            title: str | None = None) -> str: ...
+@overload
+def to_cube(look: Callable[[Color], Any] | Any, path: str | PathLike[str], *, size: int = CUBE_SIZE,
+            title: str | None = None) -> Path: ...
+def to_cube(look: Callable[[Color], Any] | Any, path: str | PathLike[str] | None = None, *, size: int = CUBE_SIZE,
+            title: str | None = None) -> Path | str:
+    """Write a color grading look as a ``.cube`` 3D LUT, for image editors and :meth:`Image.grade`.
+
+    The look is sampled on a ``size`` cubed grid of sRGB colors; results are clipped to ``0..1``.
+
+    Parameters
+    ----------
+    look : callable, str, os.PathLike, bytes or lcms2.Profile
+        A function taking a :class:`~svgwriter.Color` array and returning the graded colors (a
+        Color in any space, or sRGB values ``(..., 3)``), or an existing look (a ``.cube`` file,
+        an RGB device link or a registered profile name), resampled at *size*.
+    path : str or os.PathLike, optional
+        The file to write. Defaults to None, which returns the text instead.
+    size : int, optional
+        Grid points per axis, 2 to 65; 17, 33 and 65 are usual. Defaults to 33.
+    title : str, optional
+        The ``TITLE`` line, shown by editors as the look's name. Defaults to None, no title.
+
+    Returns
+    -------
+    pathlib.Path or str
+        The path written, or the ``.cube`` text when *path* is None.
+
+    Raises
+    ------
+    ValueError
+        If *size* is outside 2..65, the function does not return one color per color, or the
+        look is a profile that is not RGB to RGB.
+
+    See Also
+    --------
+    svgwriter.Image.grade : Apply a look to an image.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> text = svg.colors.to_cube(lambda c: c.mix("orange", 0.15), size=17, title="Warm")
+    >>> text.splitlines()[:2]
+    ['TITLE "Warm"', 'LUT_3D_SIZE 17']
+    >>> len(text.splitlines())
+    4915
+    """
+    from ...model.color import cube_text
+
+    text = cube_text(look, size, title)
+    if path is None:
+        return text
+    target = Path(path)
+    target.write_text(text, encoding="utf-8")
+    return target
 
 
 def __getattr__(name: str) -> Color:

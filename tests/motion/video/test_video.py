@@ -77,6 +77,18 @@ class TestFrames:
         frame = to_frame(0, 0, FakeArray(4, 3, 9))
         assert (frame.width, frame.height, frame.png, len(frame.data)) == (4, 3, False, 48)
 
+    def test_frames_export_and_save_as_images(self, tmp_path: Path) -> None:
+        raw = to_frame(0, 0, FakeArray(4, 3, 9))
+        encoded = raw.export()
+        assert encoded[:4] == bytes.fromhex("89504e47")
+        stored = to_frame(1, 0, encoded)
+        assert stored.export() == encoded
+        assert stored.export("jpeg")[:2] == bytes.fromhex("ffd8")
+        assert raw.save(tmp_path / "frame.webp").read_bytes()[8:12] == b"WEBP"
+        assert raw.save(tmp_path / "frame.bin", format="png").read_bytes() == encoded
+        with pytest.raises(ValueError, match="unknown image format"):
+            raw.export("bmp")
+
     @pytest.mark.parametrize(
         ("data", "error", "match"),
         [

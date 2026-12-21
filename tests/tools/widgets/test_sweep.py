@@ -109,3 +109,24 @@ def test_a_swept_layout_bakes_only_what_moves() -> None:
 
     baked = svg.sweep(column, x=(0, 20), duration=1, fps=4).bake(4).to_string()
     assert baked.count("<animateTransform") == 1
+
+
+def test_parameters_named_like_sweep_options_go_through_params() -> None:
+    def badge(name: str = "Fox", duration: float = 1.0) -> svg.Text:
+        return svg.text(f"{name} {duration:g}")
+
+    swept = svg.sweep(badge, name="badges", duration=2, params={"name": ["Fox", "Owl"], "duration": (1, 3)})
+    assert (swept.name, swept.duration) == ("badges", 2)
+    assert swept.values_at(2) == {"name": "Owl", "duration": 3.0}
+    with pytest.raises(TypeError, match="both in params= and as a keyword"):
+        svg.sweep(bar, params={"width": (10, 20)}, width=(30, 40))
+
+
+def test_sweeping_only_a_text_block_text_bakes_each_wrapping() -> None:
+    def note(doc: svg.Document, *, text: str = "Short") -> svg.Document:
+        doc.add(svg.TextBlock(text, font_size=11, width=120))
+        return doc
+
+    long = "A much longer text that wraps onto several lines"
+    baked = svg.sweep(note, text=["Short one", long], duration=2, fps=4).bake(duration=2).to_string()
+    assert baked.count("<tspan") == 3 and "several" in baked and "Short one" in baked
