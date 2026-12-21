@@ -451,9 +451,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_QUALITY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_skia</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._render._rendering</span><span class="w"> </span><span class="kn">import</span> <span class="n">view_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.attributes.viewbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
@@ -461,8 +461,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._raster</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_surface</span><span class="p">,</span> <span class="n">paint_svg</span><span class="p">,</span> <span class="n">paint_tree</span><span class="p">,</span> <span class="n">read_pixels</span><span class="p">,</span> <span class="n">render_tree</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
+
     <span class="kn">from</span><span class="w"> </span><span class="nn">..document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">skia</span> <span class="o">=</span> <span class="n">lazy_skia</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"raster output"</span><span class="p">)</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"DEFAULT_SIZE"</span><span class="p">,</span>
@@ -735,7 +739,7 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">kind</span> <span class="o">=</span> <span class="n">FORMATS</span><span class="p">[</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">skia</span><span class="p">,</span> <span class="n">FORMATS</span><span class="p">[</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()])</span>
     <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown image format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">; expected one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">FORMATS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">encodeToData</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">quality</span><span class="p">)</span>
