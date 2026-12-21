@@ -83,7 +83,7 @@ class DemoVariant(NamedTuple):
 class DemoPicture(NamedTuple):
     """One demo tile: the demo folder, the output format and file that make it, and that format's options.
 
-    The options replace the demo's own for the tile, so animations come out small enough for the README. A PNG
+    The options replace the demo's own for the tile (keeping its ``expected_losses``), so animations come out small enough for the README. A PNG
     tile with ``variants`` is several builds of the demo (other control values or theme) side by side on one
     wide picture, so the row of tiles keeps one landscape shape. ``columns`` stacks the panels instead: how many
     go in each column, top to bottom, so wide panels can share a column and keep the tile near 2:1.
@@ -157,7 +157,9 @@ def _build_demo(work: str, picture: DemoPicture, variant: DemoVariant | None = N
                     ignore=shutil.ignore_patterns("output", "__pycache__"))
     manifest = root / "svgwriter.toml"
     document = tomlkit.parse(manifest.read_text(encoding="utf-8"))
-    document["outputs"][picture.format] = picture.options
+    own = document["outputs"].get(picture.format, {})
+    kept = {key: own[key] for key in ("expected_losses",) if key in own}
+    document["outputs"][picture.format] = {**kept, **picture.options}
     if variant.theme:
         document["project"]["theme"] = variant.theme
     manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
