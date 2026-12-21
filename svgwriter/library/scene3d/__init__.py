@@ -9,6 +9,10 @@ Classes
 -------
 World, Group3D, Node
     The scene graph: the root, a holder of nodes, and what every node shares (transform, children).
+Ground
+    The level a world stands on, which catches shadows (``World(ground=)``).
+Label3D
+    Flat text in the world, facing the camera.
 Mesh
     Vertices and polygon faces painted with a material.
 PerspectiveCamera, OrthographicCamera, Camera
@@ -50,14 +54,16 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .camera import Camera, OrthographicCamera, PerspectiveCamera
+    from .label import Label3D
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
     from .mesh import Mesh
     from .mesh.primitives import box, extrude, plane, prism, sphere, surface, text
     from .view import View3D
-    from .world import Group3D, Node, World
+    from .world import Ground, Group3D, Node, World
 
-__all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Group3D", "Lambert", "Layout3D", "Material", "Mesh", "Node",
+__all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
+           "Node",
            "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "extrude", "plane", "prism", "sphere",
            "surface", "text"]
 
@@ -67,7 +73,7 @@ _LAZY = {
     "Mesh": "mesh", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
     "prism": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives", "text": "mesh.primitives",
     "Arc3D": "layout", "Grid3D": "layout", "Layout3D": "layout", "Stack3D": "layout",
-    "View3D": "view", "Group3D": "world", "Node": "world", "World": "world",
+    "View3D": "view", "Ground": "world", "Group3D": "world", "Node": "world", "World": "world", "Label3D": "label",
 }
 
 

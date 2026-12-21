@@ -1,0 +1,191 @@
+"""
+:class:`Label3D`: flat text placed in a world, painted in order with the faces around it.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+
+from ._constants import LABEL_COLOR, LABEL_ORDER, LABEL_SIZE
+from .world import Node
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
+    from .camera import Camera
+    from .mesh import Mesh
+
+__all__ = ["Label3D"]
+
+
+class Label3D(Node):
+    """Flat text in the world: a name on a part, a value over a bar, a caption beside a planet.
+
+    The label is the outline of its letters, centered on its node's origin and painted with the faces
+    around it, so what stands in front of it hides it. It turns to face the camera wherever it looks
+    from (``face_camera``), or lies in its node's xy plane, readable from the front (+z), like a sign;
+    ``on_top`` paints it over everything else in the view.
+
+    Parameters
+    ----------
+    text : str
+        The words, one line.
+    size : float, optional
+        The font size in world units. Defaults to 0.25.
+    color : color, optional
+        The text color: any color, or a palette name of the theme (followed like a material's).
+        Defaults to ``"foreground"``, the theme's text color.
+    face_camera : bool, optional
+        Turn to face the camera (keeping the node's position and scale). Defaults to True.
+    on_top : bool, optional
+        Paint over every face of the view, even those in front of it. Defaults to False.
+    name : str, optional
+        A name to find the node by. Defaults to None.
+    visible : bool, optional
+        Whether the label is drawn. Defaults to True.
+    **font
+        Font attributes in Python spelling (``font_family``, ``font_weight``...), as for :class:`~svgwriter.Text`.
+
+    Raises
+    ------
+    ValueError
+        If the size is not positive or the text draws nothing (empty or only spaces).
+
+    See Also
+    --------
+    text : Words as a solid.
+    View3D.project : A world point on the page, for 2D labels and callouts over the view.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter import scene3d
+    >>> world = scene3d.World()
+    >>> _ = world.add(scene3d.box())
+    >>> tag = world.add(scene3d.Label3D("box", size=0.3)).translate(0, 0.8, 0)
+    >>> tag.text, tag.position
+    ('box', (0.0, 0.8, 0.0))
+    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=5)
+    >>> view = scene3d.View3D(world, camera, width=200, height=150)
+    >>> len(view.faces)   # the box's three faces and one path per letter
+    6
+
+    A label always in view, even behind the box:
+
+    >>> hidden = scene3d.Label3D("back", on_top=True)
+    >>> hidden.on_top
+    True
+    """
+
+    def __init__(self, text: str, *, size: float = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
+                 face_camera: bool = True, on_top: bool = False, name: str | None = None, visible: bool = True,
+                 **font: Any) -> None:
+        from ...model.elements import Text
+        from .materials import Flat
+        from .mesh import Mesh
+        from .mesh._outlines import caps, nest
+        from .mesh.primitives import _outline_contours
+
+        if not size > 0:
+            raise ValueError(f"a label's size is positive, got {size}")
+        super().__init__(name=name, visible=visible)
+        pieces = nest(_outline_contours(Text(str(text), font_size=float(size), **font).outline()))
+        if not pieces:
+            raise ValueError(f"the label {text!r} draws nothing")
+        flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])
+        faces: list[list[int]] = []
+        start = 0
+        for outer, holes in pieces:
+            rings = []
+            for contour in (outer, *holes):
+                rings.append(np.arange(start, start + len(contour)))
+                start += len(contour)
+            faces.append(caps(flat, rings[0], rings[1:]))
+        middle = (flat.max(axis=0) + flat.min(axis=0)) / 2
+        vertices = np.column_stack([flat - middle, np.zeros(len(flat))]) + 0.0
+        self._text = str(text)
+        self._size = float(size)
+        self._font = dict(font)
+        self._mesh: Mesh = Mesh(vertices, faces, material=Flat(color, double_sided=True, render_order=LABEL_ORDER))
+        self.face_camera = bool(face_camera)
+        self.on_top = bool(on_top)
+
+    def __repr__(self) -> str:
+        return f"<Label3D {self._text!r}>"
+
+    @property
+    def text(self) -> str:
+        """The words.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("Mars").text
+        'Mars'
+        """
+        return self._text
+
+    @property
+    def size(self) -> float:
+        """The font size in world units.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("Mars", size=0.5).size
+        0.5
+        """
+        return self._size
+
+    @property
+    def color(self) -> ColorLike:
+        """The text color, as given.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("Mars", color="tomato").color
+        'tomato'
+        """
+        return self._mesh.material.color
+
+    @property
+    def font(self) -> dict[str, Any]:
+        """The font attributes, as given.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("Mars", font_weight="bold").font
+        {'font_weight': 'bold'}
+        """
+        return dict(self._font)
+
+    @property
+    def vertices(self) -> np.ndarray:
+        """Corners of the letters ``(N, 3)`` in the label's own xy plane (read-only).
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("I").vertices[:, 2].max().item()
+        0.0
+        """
+        return self._mesh.vertices
+
+    def _drawn(self, matrix: np.ndarray, camera: Camera | None) -> tuple[Mesh, np.ndarray]:
+        """The letters and their ``(4, 4)`` world matrix: *matrix*, turned to face *camera* when the label does."""
+        if not self.face_camera or camera is None:
+            return self._mesh, matrix
+        turn = np.asarray(camera.world_matrix)[:3, :3]
+        turn = turn / np.linalg.norm(turn, axis=0)
+        facing = np.eye(4)
+        facing[:3, :3] = turn * np.linalg.norm(matrix[:3, :3], axis=0)
+        facing[:3, 3] = matrix[:3, 3]
+        return self._mesh, facing
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

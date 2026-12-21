@@ -19,6 +19,13 @@ __all__ = [
     "CENTER",
     "CURVE_STEPS",
     "DEFAULT_COLOR",
+    "LABEL_COLOR",
+    "LABEL_ORDER",
+    "LABEL_SIZE",
+    "SHADOW_BLUR",
+    "SHADOW_KINDS",
+    "SHADOW_OPACITY",
+    "SHADOW_SEGMENTS",
     "DEFAULT_DISTANCE",
     "DEFAULT_FAR",
     "DEFAULT_FOV",
@@ -117,6 +124,22 @@ PRISM_SIDES: Final = 6
 """Sides of a prism: a hexagonal column."""
 CURVE_STEPS: Final = 8
 """Straight pieces each curve of an extruded outline becomes."""
+
+LABEL_SIZE: Final = 0.25
+"""Font size of a :class:`Label3D` in world units."""
+LABEL_COLOR: Final = "foreground"
+"""Color of a :class:`Label3D`: the theme's text color."""
+LABEL_ORDER: Final = 1
+"""Material render order of labels, so a label laid on a face paints over it."""
+
+SHADOW_KINDS: Final = ("planar", "contact")
+"""Shadows a :class:`Ground` casts: each mesh's outline along the light, or a soft spot under each object."""
+SHADOW_OPACITY: Final = 0.3
+"""Opacity of ground shadows."""
+SHADOW_BLUR: Final = 2.0
+"""Blur of ground shadows: the standard deviation in user units of the view."""
+SHADOW_SEGMENTS: Final = 32
+"""Corners of the ellipse of a contact shadow."""
 SPHERE_RINGS: Final = 16
 """Rings from a sphere's south pole to its north pole."""
 

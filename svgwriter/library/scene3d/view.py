@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
     from .materials import Material
-    from .world import Node
+    from .world import Ground, Node
 
 __all__ = ["View3D"]
 
@@ -136,9 +136,10 @@ class View3D(Group):
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
-        from .render import check_modes, render_shaded
         from .materials import later_names
+        from .render import check_modes, render_shaded
         from .render.emit import face_path
+        from .render.shadow import shadow_outlines
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):
@@ -150,18 +151,30 @@ class View3D(Group):
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
+        ground = getattr(world, "ground", None)
+        level = ground.y if ground is not None and ground.shadow is not None else None
+        cast: tuple[list[np.ndarray], list[float]] = ([], [])
         with theme_probe() as themed, later_names() as waiting:
-            faces, sources, shade = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden,
-                                                  seam=float(seam), light=light)
+            drawn = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam),
+                                  light=light, ground=level)
+            if level is not None:
+                cast = shadow_outlines(world, camera, across, down, ground, _light_in_world(camera, light))
+            shadow = _shadow_group(*cast, ground) if cast[0] else None
+        faces = drawn.faces
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
         if seam > 0 and any(face.opacity >= 1 for face in faces):
             self.attributes.setdefault("stroke-width", float(seam))
             self.attributes.setdefault("stroke-linejoin", "round")
-        for face in faces:
+        for number, face in enumerate(faces):
+            if number == drawn.under and shadow is not None:
+                self.add(shadow)
             self.add(face_path(face, grouped=True))
+        if shadow is not None and drawn.under >= len(faces):
+            self.add(shadow)
+        self._shadow = shadow
         if themed[0]:
-            self._painted = (faces, sources, shade)
+            self._painted = (faces, drawn.sources, drawn.shade, cast, ground)
             remember_redraw(self, _repaint, always=bool(waiting))
         self._world = world
         self._camera = camera
@@ -271,6 +284,23 @@ class View3D(Group):
         """
         return [child for child in self.children if isinstance(child, Path)]
 
+    @property
+    def shadow(self) -> Group | None:
+        """The shadows on the world's :class:`~svgwriter.scene3d.Ground`, a group of paths; None when there are none.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World(ground=0)
+        >>> _ = world.add(scene3d.sphere()).translate(0, 1, 0)
+        >>> camera = scene3d.PerspectiveCamera().orbit(elevation=35, distance=6)
+        >>> scene3d.View3D(world, camera).shadow.opacity
+        0.3
+        >>> scene3d.View3D(scene3d.sphere(), camera).shadow is None
+        True
+        """
+        return self._shadow
+
     def project(self, point: Point3DLike) -> Point:
         """Where a world point shows in the view, in the view's parent coordinates.
 
@@ -321,7 +351,7 @@ def _repaint(view: Element) -> None:
     from ...model.elements.core import Element
     from .render.emit import face_path
 
-    faces, sources, shade = view.__dict__["_painted"]
+    faces, sources, shade, cast, ground = view.__dict__["_painted"]
     children = list(view.children)
     places = [number for number, child in enumerate(children) if isinstance(child, Path)]
     if len(places) != len(faces):
@@ -329,12 +359,47 @@ def _repaint(view: Element) -> None:
     hexes = np.ravel(Color(shade()).hex)
     for place, face, source in zip(places, faces, sources, strict=True):
         children[place] = face_path(replace(face, fill=str(hexes[source])), grouped=True)
+    old = view.__dict__.get("_shadow")
+    if old is not None and any(child is old for child in children):
+        children[next(number for number, child in enumerate(children) if child is old)] = _shadow_group(*cast, ground)
     for child in view.children:
         if isinstance(child, Element):
             child.parent = None
     view.children = []
     for child in children:
         view.add(child)
+
+
+def _light_in_world(camera: Camera, light: Point3DLike | None) -> np.ndarray:
+    """The unit direction towards the light in world coordinates: *light*, or the key light that moves with *camera*."""
+    from ._constants import KEY_LIGHT
+    from ._math import unit
+
+    if light is not None:
+        return unit(as_point_3d(light, "light direction"))
+    return unit(np.asarray(camera.world_matrix)[:3, :3] @ np.asarray(KEY_LIGHT, dtype=float))
+
+
+def _shadow_group(outlines: list[np.ndarray], strengths: list[float], ground: Ground) -> Group:
+    """The shadows as a group: one path per strength, in the ground's color (read from the theme in effect),
+    its opacity and blur."""
+    from ...model.color import Color
+    from ..filters import blur
+    from .materials import Flat
+    from .render.emit import Face, face_path
+
+    color = Color(Flat(ground.color).rgb).hex
+    group = Group(fill=color, opacity=ground.opacity, stroke="none")
+    for strength in sorted(set(strengths), reverse=True):
+        shapes = tuple(outline for outline, value in zip(outlines, strengths, strict=True) if value == strength)
+        path = face_path(Face(shapes, color, 1.0, 0.0))
+        path.attributes.pop("fill", None)
+        if strength < 1:
+            path.fill_opacity = round(strength, 4)
+        group.add(path)
+    if ground.blur > 0:
+        group.filter = blur(ground.blur)
+    return group
 
 
 def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:

@@ -108,6 +108,7 @@ __all__ = [
     "FontWeight",
     "FrameData",
     "Geometry",
+    "GroundShadow",
     "HiddenFaces",
     "HueMethod",
     "InterpolatorFunction",
@@ -183,6 +184,8 @@ Visibility3D: TypeAlias = Literal["exact", "sort"]
 """How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
 HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
+GroundShadow: TypeAlias = Literal["planar", "contact"]
+"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = _PathData | str | Iterable[_PathCommand]
