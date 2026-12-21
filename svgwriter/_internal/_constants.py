@@ -135,6 +135,7 @@ __all__ = [
     "FOLLOW_KEY",
     "FOLLOW_LEAF_TAGS",
     "FOLLOW_LOST",
+    "FOLLOW_PASS",
     "GUIDE_COLOR",
     "GUIDE_LOCKED",
     "GUIDE_ORIENTATION",
@@ -382,6 +383,8 @@ FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"
 """The instance field set while a follower has warned that a source left its document."""
+FOLLOW_PASS: Final = "_follow_pass_seen"
+"""The instance field on a tree's root holding the generation of the last pass over its followers."""
 FOLLOW_LEAF_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image"})
 """Elements whose box follows from their own attributes and their ancestors', so a follower tells they moved
 without measuring them."""

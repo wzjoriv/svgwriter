@@ -106,7 +106,7 @@ def settle(root: Element) -> None:
     if MADE[0]:
         _arrange(root)
     before = generation()
-    follow()
+    follow(root)
     if MADE[0] and generation() is not before:
         _arrange(root)
 
