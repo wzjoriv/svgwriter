@@ -7,9 +7,10 @@ below has no folder yet.
 
 ## Available
 
-- **[Inkscape](inkscape/README.md)** (1.2 or newer): three effects under **Extensions > svgwriter**. *Run
+- **[Inkscape](inkscape/README.md)** (1.2 or newer): four effects under **Extensions > svgwriter**. *Run
   svgwriter Code* runs Python on the open drawing, *Save with svgwriter* saves it to PowerPoint, Word, PDF,
-  TikZ and the other svgwriter formats, and *Apply svgwriter Theme* styles objects that carry svgwriter roles.
+  TikZ and the other svgwriter formats, *Apply svgwriter Theme* styles objects that carry svgwriter roles, and *Insert svgwriter Icon* places
+  any icon from `svg.icons`.
 
 ## Planned
 
@@ -45,7 +46,7 @@ the drawing or the reason it failed. The `svgwriter` command line has part of th
 
 How each host loads Python or script plug-ins, as far as it has been checked.
 
-**Krita** (checked on a local Krita 5.3.5 install, folder `Krita (x64)`):
+**Krita** (checked on a local Krita 5 install):
 
 - Python plug-ins live in `share/krita/pykrita/`. Each plug-in is a `kritapykrita_<name>.desktop` file
   (for example `kritapykrita_exportlayers.desktop`, with `ServiceTypes=Krita/PythonPlugin` and
@@ -57,7 +58,7 @@ How each host loads Python or script plug-ins, as far as it has been checked.
   `krita_script_starter` plug-in ships for creating new ones. Krita bundles its own Python (`python/`),
   so the plan is to call the user's Python with svgwriter installed as a subprocess.
 
-**GIMP 3** (checked on a local GIMP 3.2.8 install):
+**GIMP 3** (checked on a local GIMP 3.2 install):
 
 - Python plug-ins live in `lib/gimp/3.0/plug-ins/<name>/<name>.py`, run through the interpreter declared in
   `lib/gimp/3.0/interpreters/pygimp_win.interp` (`python=python.exe`, GIMP's bundled Python 3.14).
