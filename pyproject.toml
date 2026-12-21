@@ -12,7 +12,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Josue N Rivera" }]
 dependencies = [
-    "skia-python>=87",
+    "skia-python>=87; sys_platform != 'emscripten'",
     "numpy>=1.24",
     "uharfbuzz>=0.40",
     "tomlkit>=0.12",
@@ -144,6 +144,7 @@ addopts = "--strict-markers"
 markers = [
     "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
     "ffmpeg: needs the ffmpeg program; skipped without it (select with -m ffmpeg)",
+    "pure: passes without skia and uharfbuzz, as in Pyodide (run with -p tests._no_native -m pure)",
     "xdist_group(name): run these tests on one pytest-xdist worker under --dist loadgroup (also registered by pytest-xdist)",
 ]
 
