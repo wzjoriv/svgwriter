@@ -147,7 +147,7 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 | `outputs.<format>.deck` | `false` | For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene |
 | `outputs.<format>.sizes` | none | For PNG, JPEG and WebP: one file per width, `<name>-<width>.png`, keeping the page's proportions (`png = { sizes = [16, 32, 180] }`) |
 | `outputs.<format>.expected_losses` | none | Losses that format is known to have, left out of its `ExportLossWarning` (see below) |
-| `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/docs/Web/Manifest) keys, over the defaults (see below) |
+| `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) keys, over the defaults (see below) |
 
 A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview). A `[tool.<name>]`
 table holds settings of other tools and is ignored, as in `pyproject.toml`.

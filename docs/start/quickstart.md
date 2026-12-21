@@ -88,8 +88,11 @@ a browser tab that later calls update in place. `svg.explore(fn)` adds sliders a
 - {doc}`../guides/components` to turn a drawing into a reusable piece (`@svg.component`), and
   {doc}`../guides/charts` for bar, line and pie charts (`svg.charts`).
 - {doc}`../guides/presets` for the built-in patterns, filters and effects, and {doc}`../guides/extending/index` to register your own.
+- {doc}`../guides/icons` for `svg.icon(...)`, {doc}`../guides/frames` for phone and browser mockups and
+  {doc}`../guides/3d` for 3D worlds; {doc}`../guides/clipboard` to copy a drawing into another application.
 - {doc}`../guides/export` for every file format (`save`, `Document.open`, `export`); {doc}`../guides/documents` for
-  `doc.add`, `Document.from_object`, `doc.to` and `doc.draw_on` with matplotlib, PIL and other objects.
+  `doc.add`, drawing order (`z_index`), connectors (`doc.line(a, b)`), links, `doc.defaults()`,
+  `Document.from_object`, `doc.to_object` and `doc.draw_on` with matplotlib, PIL and other objects.
 - {doc}`../guides/projects` for `svgwriter new`, `preview` and `build`.
 - `svg.types` names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, ...), for
   annotating your own helpers; see {doc}`../guides/geometry`.

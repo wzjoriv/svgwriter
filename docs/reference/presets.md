@@ -1,4 +1,4 @@
-# Preset libraries
+# Preset catalogs
 
 Ready-made patterns, gradients, filters, markers, effects, interactions, path effects and icons ([Icons guide](../guides/icons.md)); see the [Presets guide](../guides/presets.md)
 for pictures of each. `@svg.registry.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
