@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" version="1.1">
+  <style id="s033b32_svgwriter-theme" type="text/css">.s033b32_role-man { stroke:#1f2933;stroke-width:2px;fill:none }
+.s033b32_role-man-head { stroke:#1f2933;stroke-width:2px;fill:#f4f6f8 }
+.s033b32_role-man-head-smile { stroke:#b91c1c;stroke-width:2px;fill:none }</style>
+  <circle cx="60" cy="40" r="24" class="s033b32_role-man-head" stroke="#1f2933" stroke-width="2px" fill="#f4f6f8"/>
+  <path d="M48 46 Q60 56 72 46" class="s033b32_role-man-head-smile" stroke="#b91c1c" stroke-width="2px" fill="none"/>
+  <line x1="60" y1="64" x2="60" y2="100" class="s033b32_role-man" stroke="#1f2933" stroke-width="2px" fill="none"/>
+</svg>

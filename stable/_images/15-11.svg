@@ -1,45 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="280" viewBox="0 0 620 280" version="1.1">
-  <rect x="0" y="0" width="620" height="280" fill="#eef2f6"/>
-  <g transform="translate(-76 -4)">
-    <rect x="100" y="36" width="160" height="220" rx="14" fill="white" stroke="#cbd5e1"/>
-    <rect x="0" y="0" width="144" height="110" rx="8" fill="#e0f2fe" transform="translate(108 44)"/>
-    <polygon points="0,30 52,30 38,0 14,0" fill="#0369a1" transform="translate(154 62)"/>
-    <rect x="0" y="0" width="5" height="40" fill="#334155" transform="translate(177.5 92)"/>
-    <rect x="0" y="0" width="48" height="8" rx="4" fill="#334155" transform="translate(156 132)"/>
-    <circle cx="0" cy="0" r="7" fill="#fbbf24" transform="translate(180 92)"/>
-    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" transform="translate(106.6992 180.8848)">Desk lamp</text>
-    <text fill="#0369a1" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(107.4297 202.9434)">$24</text>
-    <rect x="0" y="0" width="144" height="30" rx="15" fill="#0369a1" transform="translate(108 216)"/>
-    <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" transform="translate(145.7734 235.5767)">Add to cart</text>
-    <rect x="0" y="0" width="50" height="24" rx="12" fill="#f59e0b" transform="translate(235 24)"/>
-    <text fill="#451a03" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" transform="translate(245.5625 40.2949)">NEW</text>
-  </g>
-  <g transform="translate(129 -4)">
-    <rect x="100" y="36" width="160" height="220" rx="14" fill="white" stroke="#cbd5e1"/>
-    <rect x="0" y="0" width="144" height="110" rx="8" fill="#e0f2fe" transform="translate(108 44)"/>
-    <polygon points="0,30 52,30 38,0 14,0" fill="#0369a1" transform="translate(154 62)"/>
-    <rect x="0" y="0" width="5" height="40" fill="#334155" transform="translate(177.5 92)"/>
-    <rect x="0" y="0" width="48" height="8" rx="4" fill="#334155" transform="translate(156 132)"/>
-    <circle cx="0" cy="0" r="7" fill="#fbbf24" transform="translate(180 92)"/>
-    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" transform="translate(106.6992 180.8848)">Desk lamp</text>
-    <text fill="#0369a1" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(107.4297 202.9434)">$24</text>
-    <rect x="0" y="0" width="144" height="30" rx="15" fill="#0369a1" transform="translate(108 216)"/>
-    <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" transform="translate(145.7734 235.5767)">Add to cart</text>
-    <rect x="0" y="0" width="50" height="24" rx="12" fill="#f59e0b" transform="translate(235 24)"/>
-    <text fill="#451a03" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" transform="translate(245.5625 40.2949)">NEW</text>
-  </g>
-  <g transform="translate(334 -4)">
-    <rect x="100" y="36" width="160" height="220" rx="14" fill="white" stroke="#cbd5e1"/>
-    <rect x="0" y="0" width="144" height="110" rx="8" fill="#e0f2fe" transform="translate(108 44)"/>
-    <polygon points="0,30 52,30 38,0 14,0" fill="#0369a1" transform="translate(154 62)"/>
-    <rect x="0" y="0" width="5" height="40" fill="#334155" transform="translate(177.5 92)"/>
-    <rect x="0" y="0" width="48" height="8" rx="4" fill="#334155" transform="translate(156 132)"/>
-    <circle cx="0" cy="0" r="7" fill="#fbbf24" transform="translate(180 92)"/>
-    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" transform="translate(106.6992 180.8848)">Desk lamp</text>
-    <text fill="#0369a1" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(107.4297 202.9434)">$24</text>
-    <rect x="0" y="0" width="144" height="30" rx="15" fill="#0369a1" transform="translate(108 216)"/>
-    <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" transform="translate(145.7734 235.5767)">Add to cart</text>
-    <rect x="0" y="0" width="50" height="24" rx="12" fill="#f59e0b" transform="translate(235 24)"/>
-    <text fill="#451a03" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" transform="translate(245.5625 40.2949)">NEW</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" version="1.1">
+  <rect x="0" y="0" width="480" height="330" fill="#eef2f6"/>
+  <rect x="150" y="30" width="180" height="270" rx="14" fill="white" stroke="#cbd5e1"/>
+  <rect x="0" y="0" width="160" height="110" rx="8" fill="#e0f2fe" transform="translate(160 40)"/>
+  <polygon points="0,30 52,30 38,0 14,0" fill="#0369a1" transform="translate(214 58)"/>
+  <rect x="0" y="0" width="5" height="40" fill="#334155" transform="translate(237.5 88)"/>
+  <rect x="0" y="0" width="48" height="8" rx="4" fill="#334155" transform="translate(216 128)"/>
+  <circle cx="0" cy="0" r="7" fill="#fbbf24" transform="translate(240 88)"/>
+  <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" transform="translate(158.6992 174.8848)">Desk lamp</text>
+  <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(159.8657 192.3418)">Warm LED, dimmable, 40 cm</text>
+  <text fill="#0369a1" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" transform="translate(159.3164 219.3682)">$24</text>
+  <rect x="0" y="0" width="118" height="32" rx="16" fill="#0369a1" transform="translate(160 258)"/>
+  <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" transform="translate(184.7734 278.5767)">Add to cart</text>
+  <rect x="0" y="0" width="34" height="32" rx="16" fill="white" stroke="#cbd5e1" transform="translate(286 258)"/>
+  <text fill="#e11d48" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(298.25 278.7148)">&#9829;</text>
+  <rect x="0" y="0" width="50" height="24" rx="12" fill="#f59e0b" transform="translate(305 18)"/>
+  <text fill="#451a03" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" transform="translate(315.5625 34.2949)">NEW</text>
+  <line x1="330" y1="30" x2="360" y2="30" stroke="#e11d48" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="330" cy="30" r="4" fill="#e11d48" stroke="white" stroke-width="1.5"/>
+  <text fill="#e11d48" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(363.5703 32.7795)">card.top_right</text>
 </svg>

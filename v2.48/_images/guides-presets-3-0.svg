@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1">
+  <style id="s26eb1d_svgwriter-theme" type="text/css">.s26eb1d_role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <defs>
+    <marker id="s26eb1d_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s26eb1d_role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s26eb1d_marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s26eb1d_role-arrow-head" stroke="none"/>
+    </marker>
+    <marker id="s26eb1d_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <circle cx="5" cy="5" r="5" fill="#1f2933" class="s26eb1d_role-arrow-head" stroke="none"/>
+    </marker>
+  </defs>
+  <path d="M10 70 L110 20 L210 70" marker-end="url(#s26eb1d_marker1)" marker-mid="url(#s26eb1d_marker2)" marker-start="url(#s26eb1d_marker3)" fill="none" stroke="black" stroke-width="2"/>
+</svg>

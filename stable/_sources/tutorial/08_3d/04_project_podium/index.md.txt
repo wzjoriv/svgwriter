@@ -58,7 +58,7 @@ world
 
 ```{image} outputs/05-1.svg
 :alt: Figure 1 of Project: a podium
-:width: 204px
+:width: 216px
 :align: center
 ```
 

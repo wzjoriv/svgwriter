@@ -47,7 +47,7 @@
       <feTurbulence id="feTurbulence1" baseFrequency="0.03" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
       <feDisplacementMap in="SourceGraphic" in2="feTurbulence1-out" scale="10" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="filter9" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter9" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur2" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur2-out"/>
       <feOffset id="feOffset3" in="feGaussianBlur2-out" dx="2" dy="2" result="feOffset3-out"/>
       <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.47.0</span>
+  <span class="sidebar-versions-label">2.48.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -390,7 +390,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -448,7 +448,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_platform</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">VIEWERS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">REDIRECT</span><span class="p">,</span> <span class="n">VIEWERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TITLE</span><span class="p">,</span> <span class="n">TK_HINT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pictures</span><span class="w"> </span><span class="kn">import</span> <span class="n">document_of</span><span class="p">,</span> <span class="n">side_by_side</span>
@@ -541,6 +541,7 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"show() needs something to show, such as show(doc) or show(shape, other_shape)"</span><span class="p">)</span>
     <span class="n">document</span> <span class="o">=</span> <span class="n">side_by_side</span><span class="p">([</span><span class="n">document_of</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">])</span>
+    <span class="n">viewer</span> <span class="o">=</span> <span class="n">viewer</span> <span class="k">if</span> <span class="n">viewer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">REDIRECT</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">viewer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">viewer</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">window</span><span class="p">:</span>
@@ -585,7 +586,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d72ae443"></script>
+</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

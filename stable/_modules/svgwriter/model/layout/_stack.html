@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.47.0</span>
+  <span class="sidebar-versions-label">2.48.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -390,7 +390,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
@@ -463,7 +463,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._overflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">note_need</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span><span class="p">,</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">prepare</span><span class="p">,</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span><span class="p">,</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">explicit</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">prepare</span><span class="p">,</span> <span class="n">wraps</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._spacer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spacer</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -690,7 +690,8 @@
             <span class="p">(</span><span class="n">size</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="o">+</span> <span class="n">drop</span> <span class="k">for</span> <span class="n">size</span><span class="p">,</span> <span class="n">drop</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span> <span class="n">drops</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
             <span class="n">child</span><span class="p">,</span> <span class="n">box</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">!=</span> <span class="n">STRETCH</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">resizable</span><span class="p">(</span><span class="n">child</span><span class="p">):</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">!=</span> <span class="n">STRETCH</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">resizable</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+                    <span class="ow">or</span> <span class="n">explicit</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">cross</span><span class="p">)):</span>
                 <span class="k">continue</span>
             <span class="n">target</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">(</span><span class="n">across</span><span class="p">,</span> <span class="n">limits</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">cross</span><span class="p">,</span> <span class="n">given_across</span><span class="p">,</span> <span class="n">scale</span><span class="p">))</span>
             <span class="n">sides</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
@@ -802,7 +803,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d72ae443"></script>
+</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

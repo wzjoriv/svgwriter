@@ -1,0 +1,32 @@
+# Module 7: Motion
+
+After this module you can:
+
+- animate shapes with ready-made animations
+- write motion in Python with per-frame animations
+- render scenes to GIF and video, cut the footage and use its frames
+
+| # | Lesson | You will build |
+|--:|---|---|
+| 7.1 | [Animation](01_animation/index.md) | An animated title card, as SVG and GIF |
+| 7.2 | [Per-frame animations](02_per_frame/index.md) | Turning gears and a wobbling sign that play in a browser |
+| 7.3 | [Scenes and video](03_scenes/index.md) | An orbiting planet and a growing bar chart, rendered to video |
+| 7.4 | [Make a short explainer video](04_explainer_video/index.md) | A 30-second video on where sine waves come from, a cut of it and a thumbnail |
+| 7.5 | [Project: animated title](05_project_animated_title/index.md) | The opening title of a video channel |
+
+**Needs:** Nothing extra; rendering video (lesson 4, and from the command line) needs ffmpeg. Builds on the modules before it.
+
+Next module: [8 3D](../08_3d/index.md).
+
+Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python animation.py`.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+01_animation/index
+02_per_frame/index
+03_scenes/index
+04_explainer_video/index
+05_project_animated_title/index
+```

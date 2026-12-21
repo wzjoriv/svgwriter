@@ -146,8 +146,8 @@ chart
 A callout's tail can point at an element the same way, with `target=`, and stays pointed when either moves.
 
 ```python
-note = chart.add(svg.Callout("Checked by hand", font_size=12, font_family=FONT, stroke=INK, target=check))
-note.place(290, 300, at="top_left")
+note = chart.add(svg.Callout("Checked by hand", font_size=12, font_family=FONT, stroke=INK, target=fix))
+note.place(240, fix.bbox.bottom + 16, at="top_left")
 chart
 ```
 

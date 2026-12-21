@@ -62,7 +62,7 @@ blue_suit
 
 ```{image} outputs/07-1.png
 :alt: Figure 1 of Photo editing
-:width: 364px
+:width: 376px
 :align: center
 ```
 

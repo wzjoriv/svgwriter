@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.47.0</span>
+  <span class="sidebar-versions-label">2.48.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -391,7 +391,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
@@ -512,7 +512,7 @@ reach them.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>device-cmyk(0.9156 0.5114 0.0001 0)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-112.svg"><img alt="Figure 2 of Color spaces and profiles" class="align-center" src="../../../_images/09-112.svg" style="width: 388px;" />
+<a class="reference internal image-reference" href="../../../_images/09-112.svg"><img alt="Figure 2 of Color spaces and profiles" class="align-center" src="../../../_images/09-112.svg" style="width: 400px;" />
 </a>
 <p>A press is described by an ICC profile. <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code> lists the ones registered by name, and
 <code class="docutils literal notranslate"><span class="pre">to(profile=...)</span></code> converts through one. <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(&quot;press&quot;,</span> <span class="pre">&quot;press.icc&quot;)</span></code> adds the profile your
@@ -523,7 +523,7 @@ printer gives you, and every <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['srgb', 'display-p3', 'coated-cmyk']
-#eb4f23 icc-color(coated-cmyk-935bed, 0.0013, 0.8533, 0.9998, 0)
+#eb4f23 icc-color(coated-cmyk-2a6145, 0.0013, 0.8533, 0.9998, 0)
 </pre></div>
 </div>
 <section id="a-color-space-of-your-own">
@@ -557,7 +557,7 @@ gives a row of colors that differ only in their red-green balance.</p>
 <span class="n">balance</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-13.svg"><img alt="Figure 4 of Color spaces and profiles" class="align-center" src="../../../_images/15-13.svg" style="width: 464px;" />
+<a class="reference internal image-reference" href="../../../_images/15-13.svg"><img alt="Figure 4 of Color spaces and profiles" class="align-center" src="../../../_images/15-13.svg" style="width: 476px;" />
 </a>
 <p>Everything on one card. Next: <a class="reference internal" href="../04_themes/index.html"><span class="std std-doc">3.4 Themes</span></a> restyles a whole drawing at once.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
@@ -565,11 +565,15 @@ gives a row of colors that differ only in their red-green balance.</p>
                    <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="s2">"P3 clipped"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span> <span class="s2">"P3 to_gamut()"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
                    <span class="n">press</span><span class="p">,</span> <span class="n">balance</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_gamut_card.svg"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">)</span>
 <span class="n">card</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-11.svg"><img alt="Figure 5 of Color spaces and profiles" class="align-center" src="../../../_images/17-11.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/17-12.svg"><img alt="Figure 5 of Color spaces and profiles" class="align-center" src="../../../_images/17-12.svg" style="width: 480px;" />
+</a>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/18-1.svg"><img alt="Figure 6 of Color spaces and profiles" class="align-center" src="../../../_images/18-1.svg" style="width: 200px;" />
 </a>
 </section>
 </section>
@@ -642,7 +646,7 @@ gives a row of colors that differ only in their red-green balance.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=d72ae443"></script>
+</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.47.0</span>
+  <span class="sidebar-versions-label">2.48.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -391,7 +391,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
@@ -594,20 +594,35 @@ an adapter of their own.</p>
 <a class="reference internal image-reference" href="../_images/guides-inkscape-5-0.svg"><img alt="What the code above draws" src="../_images/guides-inkscape-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<section id="apps-that-run-svgwriter-as-a-program">
+<h3>Apps that run svgwriter as a program<a class="headerlink" href="#apps-that-run-svgwriter-as-a-program" title="Link to this heading">¶</a></h3>
+<p>An app whose own Python cannot hold svgwriter (an editor, Krita, GIMP) runs the user’s Python instead:
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">--json</span></code>, with the script as a file or on standard input (<code class="docutils literal notranslate"><span class="pre">-</span></code>). The
+command runs the script, takes its <code class="docutils literal notranslate"><span class="pre">doc</span></code> (or <code class="docutils literal notranslate"><span class="pre">SCRIPT:NAME</span></code>, or the last picture it showed), and prints
+one JSON object: on success <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">true,</span> <span class="pre">&quot;outputs&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;warnings&quot;:</span> <span class="pre">[...]}</span></code> with the SVG in
+<code class="docutils literal notranslate"><span class="pre">outputs[0][&quot;data&quot;]</span></code>, otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">false,</span> <span class="pre">&quot;error&quot;:</span> <span class="pre">{&quot;type&quot;,</span> <span class="pre">&quot;message&quot;,</span> <span class="pre">&quot;file&quot;,</span> <span class="pre">&quot;line&quot;,</span> <span class="pre">&quot;column&quot;,</span> <span class="pre">&quot;traceback&quot;}}</span></code> with the line and column in the user’s script, ready to mark in the editor. Add <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">drawing.png</span></code> (or <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">png</span></code>) for another format, and <code class="docutils literal notranslate"><span class="pre">--watch</span></code> to get a new report each time the file is
+saved. <a class="reference internal" href="../development/cli.html#run"><span class="std std-ref">The command line reference</span></a> lists every key and exit status.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>--json<span class="w"> </span>-f<span class="w"> </span>png
+</pre></div>
+</div>
+</section>
 <section id="inkscape">
 <h3>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> folder of the repository (also attached to each release as
-<code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds three effects under <strong>Extensions &gt; svgwriter</strong>:</p>
+<code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds four effects under <strong>Extensions &gt; svgwriter</strong>:</p>
 <ul class="simple">
 <li><p><strong>Run svgwriter Code</strong> runs Python on the open drawing: <code class="docutils literal notranslate"><span class="pre">doc</span></code> is the drawing as a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, <code class="docutils literal notranslate"><span class="pre">svg</span></code> the
 module, <code class="docutils literal notranslate"><span class="pre">selection</span></code> the selected objects. Write ordinary svgwriter code, such as
 <code class="docutils literal notranslate"><span class="pre">doc[&quot;title&quot;].animate.typewriter(duration=2)</span></code>, loops and functions; the result appears on the canvas, and
 Live preview shows it before you apply it. Errors appear with the failing line. The box runs Python with
 your permissions, so run only code you trust.</p></li>
-<li><p><strong>Save with svgwriter</strong> saves the drawing to PowerPoint (with animations), Word, PDF, TikZ, EPS, G-code,
-HPGL, DXF, HTML, PNG, GIF, WebP or Excalidraw.</p></li>
+<li><p><strong>Save with svgwriter</strong> saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
+TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
+Excalidraw.</p></li>
 <li><p><strong>Apply svgwriter Theme</strong> styles objects that carry svgwriter roles with a built-in theme or a
 <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, and can give the selection a role first.</p></li>
+<li><p><strong>Insert svgwriter Icon</strong> adds one of the built-in icons (<a class="reference internal" href="icons.html"><span class="doc">Icons</span></a>) in a chosen size and color,
+centered on the selection or the page.</p></li>
 </ul>
 <p>Animations added from the code box are stored as SMIL in the drawing: Inkscape shows the first frame,
 keeps them when it saves, and the exporters play them (PowerPoint, GIF, HTML, APNG). Text is measured with
@@ -685,6 +700,7 @@ each system.</p>
 <li><a class="reference internal" href="#export-hints">Export hints</a></li>
 <li><a class="reference internal" href="#kept-as-they-are">Kept as they are</a></li>
 <li><a class="reference internal" href="#svgwriter-inside-other-apps">svgwriter inside other apps</a><ul>
+<li><a class="reference internal" href="#apps-that-run-svgwriter-as-a-program">Apps that run svgwriter as a program</a></li>
 <li><a class="reference internal" href="#inkscape">Inkscape</a></li>
 </ul>
 </li>
@@ -699,7 +715,7 @@ each system.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d72ae443"></script>
+</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

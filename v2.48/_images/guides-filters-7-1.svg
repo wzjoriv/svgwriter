@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.sb2c7c2_filtered-1{filter:url(#sb2c7c2_filter1)}.sb2c7c2_filtered-2{filter:url(#sb2c7c2_filter1)}</style>
+  <defs>
+    <circle id="sb2c7c2_circle1" cx="200" cy="30" r="12" fill="white"/>
+  </defs>
+  <g>
+    <filter id="sb2c7c2_filter1">
+      <feImage xlink:href="#sb2c7c2_circle1"/>
+    </filter>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="sb2c7c2_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="sb2c7c2_filtered-2">Aa</text>
+  </g>
+</svg>

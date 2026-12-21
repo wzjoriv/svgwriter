@@ -27,7 +27,7 @@ bars
 
 ```{image} outputs/03-1.svg
 :alt: Figure 1 of Charts
-:width: 313px
+:width: 324px
 :align: center
 ```
 
@@ -41,7 +41,7 @@ bars
 
 ```{image} outputs/05-1.svg
 :alt: Figure 2 of Charts
-:width: 313px
+:width: 324px
 :align: center
 ```
 
@@ -61,7 +61,7 @@ bars
 
 ```{image} outputs/07-1.svg
 :alt: Figure 3 of Charts
-:width: 313px
+:width: 324px
 :align: center
 ```
 
@@ -76,7 +76,7 @@ flat
 
 ```{image} outputs/09-1.svg
 :alt: Figure 4 of Charts
-:width: 313px
+:width: 324px
 :align: center
 ```
 

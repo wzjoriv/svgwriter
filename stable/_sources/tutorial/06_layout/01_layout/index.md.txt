@@ -31,7 +31,7 @@ seven
 
 ```{image} outputs/03-1.svg
 :alt: Figure 1 of Layout
-:width: 183px
+:width: 186px
 :align: center
 ```
 
@@ -49,7 +49,7 @@ keypad
 
 ```{image} outputs/05-1.svg
 :alt: Figure 2 of Layout
-:width: 231px
+:width: 243px
 :align: center
 ```
 

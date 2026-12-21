@@ -49,7 +49,7 @@ svg.Image(plot.rasterize(scale=0.4))
 
 ```{image} outputs/05-1.png
 :alt: Figure 1 of Batches
-:width: 204px
+:width: 216px
 :align: center
 ```
 

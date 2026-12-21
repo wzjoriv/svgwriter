@@ -103,7 +103,7 @@ head
 
 ```{image} outputs/07-1.svg
 :alt: Figure 3 of Custom themes
-:width: 305px
+:width: 317px
 :align: center
 ```
 

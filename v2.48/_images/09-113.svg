@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="844" height="352" viewBox="0 0 844 352" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;#e2e8f0&quot;,&quot;gap&quot;:16}" svgwriter:hash="c5c06b393e418beb">
+    <rect x="0" y="0" width="844" height="352" fill="#e2e8f0"/>
+    <g transform="translate(16 16)">
+      <svg width="260" height="320" viewBox="0 0 260 320">
+        <defs>
+          <clipPath id="s64804f_clipPath1">
+            <rect x="0" y="0" width="260" height="320" rx="18"/>
+          </clipPath>
+          <linearGradient id="s64804f_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0f766e"/>
+            <stop offset="1" stop-color="#043f3a"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#ffffff;stroke:none" fill="#ffffff" stroke="none"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient1) #0a5a54" clip-path="url(#s64804f_clipPath1)"/>
+        <text x="20" y="60" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
+        <text fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7909 85.0059)">Serves 4  &#183;  30 min</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#a7c7c2" transform="translate(42 162)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(39.0896 166.6021)">1</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(65.3711 159.0674)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Chop</text>
+        <text transform="translate(65.6562 172.8901)" style="fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 196)" style="fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#a7c7c2" transform="translate(42 218)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4421 222.6243)">2</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(64.9336 214.9854)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Fry</text>
+        <text transform="translate(65.6455 228.8901)" style="fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 252)" style="fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#a7c7c2" transform="translate(42 274)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4771 278.51)">3</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(65.4258 273.7402)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Simmer</text>
+        <text transform="translate(65.6562 284.917)" style="fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
+      </svg>
+    </g>
+    <g transform="translate(292 16)">
+      <svg width="260" height="320" viewBox="0 0 260 320">
+        <defs>
+          <clipPath id="s64804f_clipPath2">
+            <rect x="0" y="0" width="260" height="320" rx="18"/>
+          </clipPath>
+          <linearGradient id="s64804f_linearGradient2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#99f6e4"/>
+            <stop offset="1" stop-color="#538a7f"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#111827;stroke:none" fill="#111827" stroke="none"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient2) #76c0b2" clip-path="url(#s64804f_clipPath2)"/>
+        <text x="20" y="60" fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
+        <text fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7909 85.0059)">Serves 4  &#183;  30 min</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 162)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(39.0896 166.6021)">1</text>
+        <text style="font-weight:bold;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(65.3711 159.0674)" font-weight="bold" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Chop</text>
+        <text transform="translate(65.6562 172.8901)" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 196)" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 218)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4421 222.6243)">2</text>
+        <text style="font-weight:bold;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(64.9336 214.9854)" font-weight="bold" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Fry</text>
+        <text transform="translate(65.6455 228.8901)" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 252)" style="fill:#1f2937;stroke:#515662;stroke-width:1px" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 274)"/>
+        <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4771 278.51)">3</text>
+        <text style="font-weight:bold;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px" transform="translate(65.4258 273.7402)" font-weight="bold" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px">Simmer</text>
+        <text transform="translate(65.6562 284.917)" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
+      </svg>
+    </g>
+    <g transform="translate(568 16)">
+      <svg width="260" height="320" viewBox="0 0 260 320">
+        <defs>
+          <clipPath id="s64804f_clipPath3">
+            <rect x="0" y="0" width="260" height="320" rx="18"/>
+          </clipPath>
+          <linearGradient id="s64804f_linearGradient3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ae412d"/>
+            <stop offset="1" stop-color="#602014"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="260" height="320" rx="18" style="fill:#f5f5f4;stroke:none" fill="#f5f5f4" stroke="none"/>
+        <rect x="0" y="0" width="260" height="110" fill="url(#s64804f_linearGradient3) #873020" clip-path="url(#s64804f_clipPath3)"/>
+        <text x="20" y="60" fill="white" font-family="Georgia, serif" font-size="26" font-weight="bold">Tomato soup</text>
+        <text fill="white" font-family="Georgia, serif" font-size="13" transform="translate(19.5684 85.2534)">Serves 4  &#183;  30 min</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 140)" style="fill:white;stroke:#e58500;stroke-width:1px" fill="white" stroke="#e58500" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 162)"/>
+        <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(38.6262 165.5134)">1</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Georgia, serif;font-size:14px" transform="translate(65.5146 158.9648)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px">Chop</text>
+        <text transform="translate(65.4092 173.1372)" style="fill:#545c63;stroke:none;font-family:Georgia, serif;font-size:11px;font-weight:400" fill="#545c63" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 196)" style="fill:white;stroke:#e58500;stroke-width:1px" fill="white" stroke="#e58500" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 218)"/>
+        <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(37.8613 221.5198)">2</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Georgia, serif;font-size:14px" transform="translate(65.5283 214.9648)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px">Fry</text>
+        <text transform="translate(65.6831 229.3145)" style="fill:#545c63;stroke:none;font-family:Georgia, serif;font-size:11px;font-weight:400" fill="#545c63" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
+        <rect x="0" y="0" width="220" height="44" rx="10" transform="translate(20 252)" style="fill:white;stroke:#e58500;stroke-width:1px" fill="white" stroke="#e58500" stroke-width="1px"/>
+        <circle cx="0" cy="0" r="13" fill="#e4b3a9" transform="translate(42 274)"/>
+        <text fill="black" font-family="Georgia, serif" font-size="13" font-weight="bold" transform="translate(38.1025 276.3486)">3</text>
+        <text style="font-weight:bold;fill:#1f2933;stroke:none;font-family:Georgia, serif;font-size:14px" transform="translate(65.5625 273.7334)" font-weight="bold" fill="#1f2933" stroke="none" font-family="Georgia, serif" font-size="14px">Simmer</text>
+        <text transform="translate(65.4092 285.3145)" style="fill:#545c63;stroke:none;font-family:Georgia, serif;font-size:11px;font-weight:400" fill="#545c63" stroke="none" font-family="Georgia, serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
+      </svg>
+    </g>
+  </g>
+</svg>

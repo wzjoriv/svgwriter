@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.47.0</span>
+  <span class="sidebar-versions-label">2.48.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -391,7 +391,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
@@ -497,7 +497,7 @@ plate first (lesson 1.4).</p>
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">glyphs()</span></code> turns text into one outline shape per letter. They are no longer text, but they can be resized
 like any shape: each letter here is a little bigger than the one before.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outlines</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"glyphs"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">330</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">105</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">SERIF</span><span class="p">)</span><span class="o">.</span><span class="n">glyphs</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outlines</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"glyphs"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">290</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">105</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">SERIF</span><span class="p">)</span><span class="o">.</span><span class="n">glyphs</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">outlines</span><span class="p">):</span>
     <span class="n">path</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#7c3aed"</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mf">0.08</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">outlines</span>
@@ -630,7 +630,7 @@ and its metrics give the heights of small and capital letters (the lines behind 
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=d72ae443"></script>
+</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

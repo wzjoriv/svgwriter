@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="72" viewBox="-8 -8 416 72" version="1.1" font-family="sans-serif">
+  <style id="sf91159_svgwriter-theme" type="text/css">.sf91159_role-surface { fill:#f4f6f8;stroke:none }
+.sf91159_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="195" height="29.4062" class="sf91159_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(8 18.8633)">Left</text>
+    </g>
+    <g transform="translate(206)">
+      <rect x="0" y="0" width="56" height="56" class="sf91159_role-surface" fill="#f4f6f8" stroke="none"/>
+      <text font-size="12" transform="translate(8 18.8633)">Square</text>
+    </g>
+  </g>
+</svg>
