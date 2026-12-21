@@ -296,3 +296,40 @@ class SkiaAdapter(Adapter):
                                    skia.ColorSpace.MakeSRGB() if srgb else None)
         rgba = np.zeros((size.height(), size.width(), 4), np.uint8)
         return rgba if codec.getPixels(info, rgba, info.minRowBytes()) == skia.Codec.Result.kSuccess else None
+
+    def make_typeface(self, data):
+        self.calls.append("make_typeface")
+        return skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(data))
+
+    def family_name(self, typeface):
+        return typeface.getFamilyName()
+
+    def glyph_ids(self, typeface, text):
+        self.calls.append("glyph_ids")
+        return list(skia.Font(typeface).textToGlyphs(text))
+
+    def _font(self, font):
+        return skia.Font(font.typeface._handle, font.size, font.scale_x, font.skew_x)
+
+    def glyph_widths(self, font, glyphs):
+        self.calls.append("glyph_widths")
+        return list(self._font(font).getWidths(glyphs))
+
+    def glyph_bounds(self, font, glyphs):
+        self.calls.append("glyph_bounds")
+        return [value for rect in self._font(font).getBounds(glyphs) for value in rect]
+
+    def font_metrics(self, font):
+        from svgwriter._internal._backend._canvaskit._adapter import Metrics
+
+        found = self._font(font).getMetrics()
+        return Metrics(found.fAscent, found.fDescent, found.fLeading, (found.fXMin, found.fTop, found.fXMax, found.fBottom),
+                       (found.fUnderlineThickness, found.fUnderlinePosition),
+                       (found.fStrikeoutThickness, found.fStrikeoutPosition))
+
+    def draw_glyphs(self, canvas, font, glyphs, transforms, paint):
+        self.calls.append("draw_glyphs")
+        builder = skia.TextBlobBuilder()
+        builder.allocRunRSXform(self._font(font), glyphs, [skia.RSXform(*transforms[index:index + 4])
+                                                           for index in range(0, len(transforms), 4)])
+        canvas.drawTextBlob(builder.make(), 0, 0, to_paint(paint))

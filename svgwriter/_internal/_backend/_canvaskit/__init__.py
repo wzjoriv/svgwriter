@@ -1,11 +1,11 @@
 """
-The CanvasKit backend in the browser: skia-python's geometry, paint and pixel names over CanvasKit, loaded once
-with :func:`load`.
+The CanvasKit backend in the browser: skia-python's geometry, paint, pixel and text names over CanvasKit, loaded
+once with :func:`load`.
 
 Paths, paints and pixels are kept in Python and handed to CanvasKit to compute (booleans, bounds, measuring,
 stroking), draw, encode and decode through an :class:`Adapter`, so a stand-in adapter runs the same code without a
-browser. The other skia names (text, image filters, PDF, SVG) raise an ImportError saying they are not supported
-through CanvasKit yet.
+browser. Text reads fonts registered with ``svg.registry.font``, as the browser has none installed. The other skia
+names (image filters, PDF, SVG) raise an ImportError saying they are not supported through CanvasKit yet.
 """
 
 from __future__ import annotations

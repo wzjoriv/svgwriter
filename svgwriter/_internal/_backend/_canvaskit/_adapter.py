@@ -8,6 +8,10 @@ Drawing goes to CanvasKit as it happens, on handles the adapter makes (surfaces,
 Paths, paints and images cross as the Python objects, so the adapter can keep what it made from each: a path by
 its change counter, a paint by its :class:`PaintSpec`, an image for as long as it lives. Pixels cross as
 ``uint8`` RGBA arrays of shape ``(rows, columns, 4)``.
+
+Text crosses as font bytes once per face (the adapter hands back a typeface handle), and as a :class:`FontSpec`
+for the glyph ids, advances, bounds, metrics and glyph drawing CanvasKit computes; outlines and tables are read
+in Python.
 """
 
 from __future__ import annotations
@@ -29,6 +33,8 @@ __all__ = [
     "Commands",
     "Contour",
     "FilterSpec",
+    "FontSpec",
+    "Metrics",
     "PaintSpec",
     "ShaderSpec",
     "Shape",
@@ -53,6 +59,26 @@ or ``("image", image, tile_x, tile_y, nearest, matrix)``; tiles in ``TileMode`` 
 FilterSpec = tuple[Any, ...]
 """``("matrix", 20 numbers)``, ``("srgb_to_linear",)``, ``("linear_to_srgb",)``, ``("luma",)``,
 ``("blend", rgba, mode)`` or ``("compose", outer, inner)``; modes in ``BlendMode`` order."""
+
+
+class FontSpec(NamedTuple):
+    """A font as plain values: its ``Typeface`` (whose ``_handle`` the adapter made), size, scale and skew."""
+
+    typeface: Any
+    size: float
+    scale_x: float
+    skew_x: float
+
+
+class Metrics(NamedTuple):
+    """A font's vertical metrics at its size, as CanvasKit reports them; absent lines are None."""
+
+    ascent: float
+    descent: float
+    leading: float
+    bounds: tuple[float, float, float, float] | None
+    underline: tuple[float, float] | None
+    strikeout: tuple[float, float] | None
 
 
 class PaintSpec(NamedTuple):
@@ -208,4 +234,33 @@ class Adapter(Protocol):
 
     def decode(self, data: bytes, srgb: bool) -> np.ndarray | None:
         """Straight RGBA pixels of an encoded image (converted to sRGB when *srgb*), or None when unreadable."""
+        ...
+
+    def make_typeface(self, data: bytes) -> Any:
+        """A typeface handle for one standalone font file, or None when CanvasKit cannot read it."""
+        ...
+
+    def family_name(self, typeface: Any) -> str:
+        """The family name the typeface reports."""
+        ...
+
+    def glyph_ids(self, typeface: Any, text: str) -> list[int]:
+        """One glyph id per code point of *text*, 0 where the face has none."""
+        ...
+
+    def glyph_widths(self, font: FontSpec, glyphs: list[int]) -> list[float]:
+        """The advance of each glyph."""
+        ...
+
+    def glyph_bounds(self, font: FontSpec, glyphs: list[int]) -> list[float]:
+        """The left, top, right and bottom of each glyph, four numbers per glyph."""
+        ...
+
+    def font_metrics(self, font: FontSpec) -> Metrics:
+        """The font's vertical metrics."""
+        ...
+
+    def draw_glyphs(self, canvas: Any, font: FontSpec, glyphs: list[int], transforms: list[float],
+                    paint: PaintSpec) -> None:
+        """Draw glyphs, each placed by four numbers: scaled cosine, scaled sine, x and y."""
         ...
