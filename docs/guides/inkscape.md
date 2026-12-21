@@ -152,17 +152,20 @@ $ python -m svgwriter run card.py --json -f png
 ### Inkscape
 
 The `plugins/inkscape` folder of the repository (also attached to each release as
-`svgwriter-inkscape.zip`) adds three effects under **Extensions > svgwriter**:
+`svgwriter-inkscape.zip`) adds four effects under **Extensions > svgwriter**:
 
 - **Run svgwriter Code** runs Python on the open drawing: `doc` is the drawing as a `Document`, `svg` the
   module, `selection` the selected objects. Write ordinary svgwriter code, such as
   `doc["title"].animate.typewriter(duration=2)`, loops and functions; the result appears on the canvas, and
   Live preview shows it before you apply it. Errors appear with the failing line. The box runs Python with
   your permissions, so run only code you trust.
-- **Save with svgwriter** saves the drawing to PowerPoint (with animations), Word, PDF, TikZ, EPS, G-code,
-  HPGL, DXF, HTML, PNG, GIF, WebP or Excalidraw.
+- **Save with svgwriter** saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
+  TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
+  Excalidraw.
 - **Apply svgwriter Theme** styles objects that carry svgwriter roles with a built-in theme or a
   `theme.toml`, and can give the selection a role first.
+- **Insert svgwriter Icon** adds one of the built-in icons ({doc}`icons`) in a chosen size and color,
+  centered on the selection or the page.
 
 Animations added from the code box are stored as SMIL in the drawing: Inkscape shows the first frame,
 keeps them when it saves, and the exporters play them (PowerPoint, GIF, HTML, APNG). Text is measured with

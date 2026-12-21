@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Insert svgwriter Icon</name>
+  <id>org.svgwriter.icon</id>
+  <dependency type="file" location="inx">svgwriter_extension.py</dependency>
+  <param name="name" type="optiongroup" appearance="combo" gui-text="Icon:">
+    <option value="arrows.chevron_down">Arrows: Chevron down</option>
+    <option value="arrows.chevron_left">Arrows: Chevron left</option>
+    <option value="arrows.chevron_right">Arrows: Chevron right</option>
+    <option value="arrows.chevron_up">Arrows: Chevron up</option>
+    <option value="arrows.down">Arrows: Down</option>
+    <option value="arrows.external">Arrows: External</option>
+    <option value="arrows.left">Arrows: Left</option>
+    <option value="arrows.redo">Arrows: Redo</option>
+    <option value="arrows.refresh">Arrows: Refresh</option>
+    <option value="arrows.right">Arrows: Right</option>
+    <option value="arrows.undo">Arrows: Undo</option>
+    <option value="arrows.up">Arrows: Up</option>
+    <option value="ui.battery">Interface: Battery</option>
+    <option value="ui.bell">Interface: Bell</option>
+    <option value="ui.calendar">Interface: Calendar</option>
+    <option value="ui.check">Interface: Check</option>
+    <option value="ui.clock">Interface: Clock</option>
+    <option value="ui.close">Interface: Close</option>
+    <option value="ui.download">Interface: Download</option>
+    <option value="ui.edit">Interface: Edit</option>
+    <option value="ui.eye">Interface: Eye</option>
+    <option value="ui.heart">Interface: Heart</option>
+    <option value="ui.home">Interface: Home</option>
+    <option value="ui.info">Interface: Info</option>
+    <option value="ui.location">Interface: Location</option>
+    <option value="ui.lock">Interface: Lock</option>
+    <option value="ui.mail">Interface: Mail</option>
+    <option value="ui.menu">Interface: Menu</option>
+    <option value="ui.minus">Interface: Minus</option>
+    <option value="ui.more">Interface: More</option>
+    <option value="ui.pause">Interface: Pause</option>
+    <option value="ui.play">Interface: Play</option>
+    <option value="ui.plus">Interface: Plus</option>
+    <option value="ui.search">Interface: Search</option>
+    <option value="ui.settings">Interface: Settings</option>
+    <option value="ui.share">Interface: Share</option>
+    <option value="ui.signal">Interface: Signal</option>
+    <option value="ui.star">Interface: Star</option>
+    <option value="ui.stop">Interface: Stop</option>
+    <option value="ui.trash">Interface: Trash</option>
+    <option value="ui.upload">Interface: Upload</option>
+    <option value="ui.user">Interface: User</option>
+    <option value="ui.warning">Interface: Warning</option>
+    <option value="ui.wifi">Interface: Wifi</option>
+    <option value="weather.cloud">Weather: Cloud</option>
+    <option value="weather.clouds">Weather: Clouds</option>
+    <option value="weather.cloudy_night">Weather: Cloudy night</option>
+    <option value="weather.drizzle">Weather: Drizzle</option>
+    <option value="weather.fog">Weather: Fog</option>
+    <option value="weather.hail">Weather: Hail</option>
+    <option value="weather.humidity">Weather: Humidity</option>
+    <option value="weather.moon">Weather: Moon</option>
+    <option value="weather.partly_cloudy">Weather: Partly cloudy</option>
+    <option value="weather.rain">Weather: Rain</option>
+    <option value="weather.sleet">Weather: Sleet</option>
+    <option value="weather.snow">Weather: Snow</option>
+    <option value="weather.snowflake">Weather: Snowflake</option>
+    <option value="weather.storm">Weather: Storm</option>
+    <option value="weather.sun">Weather: Sun</option>
+    <option value="weather.sunrise">Weather: Sunrise</option>
+    <option value="weather.sunset">Weather: Sunset</option>
+    <option value="weather.thermometer">Weather: Thermometer</option>
+    <option value="weather.tornado">Weather: Tornado</option>
+    <option value="weather.umbrella">Weather: Umbrella</option>
+    <option value="weather.wind">Weather: Wind</option>
+  </param>
+  <param name="size" type="float" min="1" max="10000" precision="1" gui-text="Size (user units):">24</param>
+  <param name="filled" type="bool" gui-text="Solid">false</param>
+  <param name="color" type="color" appearance="colorbutton" gui-text="Color:">255</param>
+  <label>The icon is centered on the selection, or on the page when nothing is selected.</label>
+  <effect needs-live-preview="true">
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="svgwriter"/>
+    </effects-menu>
+  </effect>
+  <script>
+    <command location="inx" interpreter="python">svgwriter_icon.py</command>
+  </script>
+</inkscape-extension>
