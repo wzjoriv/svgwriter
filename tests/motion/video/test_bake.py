@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 import warnings
 from collections.abc import Callable
 from pathlib import Path
@@ -297,3 +298,19 @@ def test_a_sweep_of_laid_out_cards_bakes_their_wrapped_text_and_keeps_their_layo
     assert "Pounces" in text and "Owl" in text
     badge_of = lambda doc: next(node for node in doc.root.iter() if isinstance(node, svg.Overlay))  # noqa: E731
     assert badge_of(baked).matrix == badge_of(still).matrix
+
+
+def test_a_baked_sweep_points_at_its_own_copy_of_a_paint_another_document_shares() -> None:
+    shared = svg.LinearGradient.horizontal("#38bdf8", "#7c3aed")
+    first = svg.Document(10, 10)
+    first.add(svg.rect(0, 0, 10, 10, fill=svg.LinearGradient.vertical("#000000", "#ffffff")))
+    first.add(svg.rect(0, 0, 10, 10, fill=shared))
+    first.to_string()
+
+    def page(doc: svg.Document, *, t: float = 0.0) -> svg.Document:
+        doc.add(svg.rect(0, 0, 10, 10, fill=svg.LinearGradient.vertical("#e11d48", "#16a34a")))
+        doc.add(svg.rect(0, 0, 10 * (1 + t), 10, fill=shared))
+        return doc
+
+    text = svg.sweep(page, t=(0, 1), duration=1, fps=4).bake().to_string()
+    assert set(re.findall(r"url\(#(\w+)\)", text)) <= set(re.findall(r'<linearGradient id="(\w+)"', text))

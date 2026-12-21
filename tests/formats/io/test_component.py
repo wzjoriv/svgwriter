@@ -646,3 +646,62 @@ def test_a_cloned_function_component_points_at_its_own_children() -> None:
         assert '"$child"' in doc.to_string().replace("&quot;", '"')
     finally:
         svg.registry.component.unregister("doc.boxed")
+
+
+def _definitions() -> dict[str, Any]:
+    """One drawing per kind of definition, each made fresh."""
+    arrow = svg.Marker(svg.Path("M0 0 L10 5 L0 10 z"), ref_x=10, ref_y=5, orient="auto", marker_width=4,
+                       view_box=(0, 0, 10, 10))
+    mask = svg.Mask(svg.Rect(0, 0, 60, 30, fill="white"), mask_units="userSpaceOnUse", x=0, width=60)
+    return {
+        "filter": svg.Group(svg.rect(10, 10, 40, 40, fill="#0284c7"), filter=svg.filters.blur(4)),
+        "clip": svg.Group(svg.rect(0, 0, 60, 60, fill="#16a34a")).clip(svg.circle(30, 30, 25)),
+        "mask": svg.rect(0, 0, 60, 60, fill="#e11d48", mask=mask),
+        "gradient": svg.rect(0, 0, 60, 60, fill=svg.LinearGradient.horizontal("#38bdf8", "#7c3aed")),
+        "marker": svg.Path("M5 5 L50 50", stroke="black", stroke_width=2, marker_end=arrow),
+        "pattern": svg.rect(0, 0, 60, 60, fill=svg.patterns.stripes(color="#f59e0b")),
+    }
+
+
+def _reopened_like_plain(text: str) -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # every component rebuilds and checks out
+        rebuilt = svg.Document.from_string(text).rasterize()
+    plain = svg.Document.from_string(text, plain=True).rasterize()
+    assert rebuilt.shape == plain.shape
+    assert (np.abs(rebuilt - plain).max(axis=-1) > 0.1).mean() < 1e-3
+
+
+@pytest.mark.parametrize("kind", ["filter", "clip", "mask", "gradient", "marker", "pattern"])
+def test_a_reopened_component_keeps_every_definition_it_draws(kind: str) -> None:
+    @svg.component("doc.made")
+    def made(size: float = 60) -> svg.Group:
+        return svg.Group(_definitions()[kind], svg.rect(0, 0, size, 2))
+
+    try:
+        doc = svg.Document(70, 70)
+        doc.add(svg.VStack(made(60)))
+        text = doc.to_string()
+        _reopened_like_plain(text)
+    finally:
+        svg.registry.component.unregister("doc.made")
+
+
+@pytest.mark.parametrize("kind", ["filter", "clip", "mask", "gradient", "marker", "pattern"])
+def test_a_rebuilt_layout_keeps_the_definitions_of_its_plain_children(kind: str) -> None:
+    doc = svg.Document(70, 70)
+    doc.add(svg.VStack(_definitions()[kind]))
+    text = doc.to_string()
+    assert isinstance(svg.Document.from_string(text).root[-1], svg.VStack)
+    _reopened_like_plain(text)
+
+
+def test_a_saved_paint_parameter_does_not_take_an_id_the_file_gives_another_definition() -> None:
+    doc = svg.Document(70, 70)
+    doc.add(svg.rect(0, 0, 70, 10, fill=svg.LinearGradient.vertical("#e11d48", "#16a34a")))
+    doc.add(svg.VStack(svg.rect(0, 0, 40, 40, fill="white"), fill=svg.LinearGradient.horizontal("#38bdf8", "#7c3aed"),
+                       padding=5))
+    text = doc.to_string()
+    saved = 'id=\\&quot;linearGradient2\\&quot;'
+    assert saved in text
+    _reopened_like_plain(text.replace(saved, saved.replace("2", "1")))  # saved where another drawing numbered it

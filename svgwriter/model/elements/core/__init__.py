@@ -9,6 +9,7 @@ from ._container import Container, GraphicsContainer
 from ._element import AttrValue, Category, ContentModel, Element
 from ._factory import ElementFactory
 from ._tree import (
+    adopt_definitions,
     define_references,
     foreign_definition,
     references_of,
@@ -27,6 +28,7 @@ __all__ = [
     "ElementFactory",
     "GraphicsContainer",
     "UnknownElement",
+    "adopt_definitions",
     "follow_strokes",
     "foreign_definition",
     "references_of",
