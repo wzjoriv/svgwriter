@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._constants import PAGE_LENGTH_DIGITS
 from ..._internal._generation import bump
 from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import Self
@@ -99,11 +100,26 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         batch = cls()
         vars(batch).update(_kind=kind, _count=columns.count, _columns=columns.items, _matrix=None,
                               _points=points, _offsets=offsets, _content=content)
+        if columns.late:
+            vars(batch)["_page_columns"] = columns.late
         for name, value in columns.shared.items():
             batch.set(name, value)
         if shapes:
             Group.add(batch, Defs(*shapes))
         return batch
+
+    def _rescale_page_columns(self, scale: float) -> None:
+        """Rescale geometry given as lengths before the batch joined a page counting *scale* user units per pixel."""
+        grow = scale - 1.0
+        for name, late in vars(self).pop("_page_columns").items():
+            if self._columns is not None:
+                if name in self._columns:
+                    self._columns[name] = frozen(np.round(self._columns[name] + grow * late, PAGE_LENGTH_DIGITS))
+                continue
+            for item, extra in zip(self.items, late.tolist(), strict=True):
+                value = item.attributes.get(name)
+                if extra and isinstance(value, (int, float)):
+                    item.attributes[name] = round(value + grow * extra, PAGE_LENGTH_DIGITS)
 
     @property
     def compact(self) -> bool:
@@ -385,6 +401,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """Animation presets applied to every item, optionally staggered: ``batch.animate.fade_in(1, stagger=0.01)``.
 
         Expands the batch. Array arguments with one value per item go to their own item.
+        ``batch.animate.whole`` animates the batch as one unit (``batch.animate.whole.spin(2)``) and keeps it compact.
 
         Returns
         -------
@@ -479,6 +496,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for key, column in columns.items.items():
             super().set(key, None)
             self._columns[key] = column
+            vars(self).get("_page_columns", {}).pop(key, None)
         for key, given in columns.shared.items():
             self._columns.pop(key, None)
             super().set(key, given)

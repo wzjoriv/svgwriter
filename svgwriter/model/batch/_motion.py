@@ -14,6 +14,7 @@ from ..._internal._pictured import Pictured
 if TYPE_CHECKING:
     import numpy as np
 
+    from ..elements import Motion
     from ._batch import Batch
 else:
     np = lazy_numpy(globals())
@@ -35,7 +36,8 @@ class BatchMotion:
 
     Every preset of :attr:`Element.animate <svgwriter.model.elements.Element.animate>` is available
     with its own arguments plus ``stagger`` (seconds, default 0). Array arguments with one entry per
-    item (``begin`` included) give each item its own value; anything else is shared.
+    item (``begin`` included) give each item its own value; anything else is shared. :attr:`whole`
+    animates the batch as one unit instead.
 
     Parameters
     ----------
@@ -65,6 +67,28 @@ class BatchMotion:
 
     _repr_svg_ = Pictured._repr_svg_
     _repr_png_ = Pictured._repr_png_
+
+    @property
+    def whole(self) -> Motion:
+        """The presets on the batch as one unit, without expanding it: ``batch.animate.whole.spin(2)``.
+
+        Returns
+        -------
+        Motion
+            :attr:`Element.animate <svgwriter.model.elements.Element.animate>` of the batch's group, so a
+            spin turns every item around the batch's center and a fade fades them together.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10, 20], 0, 2)
+        >>> _ = dots.animate.whole.fade_in(0.5)
+        >>> dots.children[0].tag, len(dots), dots.compact
+        ('animate', 3, True)
+        """
+        from ..elements.core import Element
+
+        return Element.animate.fget(self.batch)  # type: ignore[attr-defined,no-any-return]
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> BatchMotion:
         """Run the preset registered as *name* on every item: ``batch.animate("fade_in", 1, stagger=0.1)``.
@@ -105,7 +129,7 @@ class BatchMotion:
         return run
 
     def __dir__(self) -> list[str]:
-        return sorted(set(dir(_probe().animate)) - {"element"})
+        return sorted({*dir(_probe().animate), "whole"} - {"element"})
 
 
 def _probe() -> Any:

@@ -5,9 +5,9 @@ A layout's box: the rect behind its children, drawn from `fill`, `stroke`, `corn
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeGuard
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_CLASS_PREFIX
+from ..._internal._constants import ANIMATION_TAGS, ELEVATION_ROLES, ROLE_CLASS_PREFIX
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -58,6 +58,10 @@ class LayoutBox(LayoutSizing):
     def _is_frame(self, child: object) -> bool:
         """Whether *child* is the layout's own box or border rather than content."""
         return child is not None and (child is self._box_child or child is self._border_child)
+
+    def _takes_slot(self, child: object) -> TypeGuard[Element]:
+        """Whether *child* is laid out: content other than an animation of the layout."""
+        return isinstance(child, Element) and not self._is_frame(child) and child.tag not in ANIMATION_TAGS
 
     def _build_box(self) -> None:
         """Make, restyle or remove the :attr:`box` for the box parameters; a kept box keeps its other attributes."""

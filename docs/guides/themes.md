@@ -31,6 +31,11 @@ Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style shee
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
 `theme.replace(roles={"card": {"rx": 4}})` rounds every card less.
 
+Measuring sees the roles too. An element in a document is measured with the document's theme, and one
+not yet added with the theme in effect (an active `with theme:` block, else `light`), so a layout built
+before it joins the page sizes `svg.text("Note").as_role("caption")` at the caption size. A role's
+resolved values are readable while you build: `doc.theme.style("caption")["font-size"]` is `11px`.
+
 ### Element values beat roles
 
 An element's own `fill=`, `stroke=` and other presentation values always win over its role, whichever came

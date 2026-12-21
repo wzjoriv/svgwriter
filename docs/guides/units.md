@@ -27,14 +27,21 @@ Lengths read as text build a length too: `svg.Length("10mm") == svg.mm(10)`, `sv
 
 A document sized in a physical unit with a matching `viewBox`, such as `svg.Document(size="a4")` or
 the page above, counts its user units in that unit. Lengths you give there mean the same thing
-everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, layout gaps and path tools such as
-`round_corners(svg.mm(3))` all resolve against the page, so the rectangle is written as
+everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, batch geometry
+(`svg.batch.circles(x, y, "2mm")`), layout gaps and path tools such as `round_corners(svg.mm(3))` all
+resolve against the page, so the rectangle is written as
 `width="20"` and prints 20 mm wide in browsers and in every export (writing `20mm` there would make
 browsers scale the millimeters a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
 `svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
 gets `viewBox="0 0 60 40"` and counts in millimeters, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
+
+The page size reads back as a length: `svg.Document(size="a4").width` is `svg.mm(210)`. Keep it a
+length to draw with it (`doc.width / 2` is `svg.mm(105)`, the middle of the page), or read the number
+in the unit you want: `doc.width.to("mm").value` is 210, and `doc.root.view_box.width` is the width in
+user units. `float()` of a length always gives CSS pixels (`float(svg.mm(210))` is 793.7), which on a
+millimeter page are not the user units.
 
 ## Default units
 

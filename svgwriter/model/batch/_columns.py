@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
+from ..._internal._page import split_length
 from ..attributes.cascade import INHERITED
 from ..attributes.names import PRESENTATION_ATTRIBUTES, svg_name
 from ..elements.core import Element
@@ -27,12 +28,17 @@ __all__ = ["Columns", "broadcast", "frozen"]
 
 @dataclass
 class Columns:
-    """Arguments sorted into one value per item and attributes of the batch itself."""
+    """Arguments sorted into one value per item and attributes of the batch itself.
+
+    ``late`` holds, per geometry column, the CSS-pixel part of lengths with an absolute unit (``"2mm"``,
+    ``svg.mm(2)``), rescaled when the batch joins a physically sized page, as a single element's lengths are.
+    """
 
     count: int
     shape: tuple[int, ...]
     items: dict[str, np.ndarray] = field(default_factory=dict)
     shared: dict[str, Any] = field(default_factory=dict)
+    late: dict[str, np.ndarray] = field(default_factory=dict)
 
 
 def frozen(array: np.ndarray) -> np.ndarray:
@@ -92,7 +98,12 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
     ValueError
         If the shapes do not broadcast, or do not give *count* items.
     """
-    arrays: dict[str, np.ndarray] = {name: _numbers(value) for name, value in geometry.items()}
+    arrays: dict[str, np.ndarray] = {}
+    late: dict[str, np.ndarray] = {}
+    for name, value in geometry.items():
+        arrays[name], deferred = _numbers(value)
+        if deferred is not None:
+            late[name] = deferred
     scalars: dict[str, Any] = {}
     for key, value in attributes.items():
         name = svg_name(key)
@@ -118,6 +129,8 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
     columns = Columns(total, shape)
     for name, array in arrays.items():
         columns.items[name] = frozen(np.broadcast_to(array, shape).reshape(total))
+    for name, array in late.items():
+        columns.late[name] = np.broadcast_to(array, shape).reshape(total).copy()
     for name, value in scalars.items():
         if _shared_on_batch(name, value):
             columns.shared[name] = value
@@ -126,14 +139,20 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
     return columns
 
 
-def _numbers(value: Any) -> np.ndarray:
-    """Geometry as floats: numbers, :class:`Length` objects and unit strings (``"2mm"``) in user units."""
-    if isinstance(value, str):
-        return np.asarray(float(Length.from_string(value)))
-    if isinstance(value, (list, tuple)) and any(isinstance(item, str) for item in value):
-        return np.asarray([float(Length.from_string(item)) if isinstance(item, str) else item for item in value],
-                          dtype=float)
-    return np.asarray(value, dtype=float)
+def _numbers(value: Any) -> tuple[np.ndarray, np.ndarray | None]:
+    """Geometry as floats in user units, and the CSS-pixel part waiting for a page (None when there is none).
+
+    Numbers count as they are; :class:`Length` objects and unit strings (``"2mm"``) count in CSS pixels until
+    the batch joins a page, as :func:`~svgwriter._internal._page.split_length` does for one element.
+    """
+    if isinstance(value, (str, Length)):
+        now, late = split_length(value, None)
+        return np.asarray(now), (np.asarray(late) if late else None)
+    if isinstance(value, (list, tuple)) and any(isinstance(item, (str, Length)) for item in value):
+        parts = [split_length(item, None) if isinstance(item, (str, Length)) else (item, 0.0) for item in value]
+        late = np.asarray([part[1] for part in parts], dtype=float)
+        return np.asarray([part[0] for part in parts], dtype=float), (late if late.any() else None)
+    return np.asarray(value, dtype=float), None
 
 
 def _dtype(value: Any) -> Any:

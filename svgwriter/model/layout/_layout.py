@@ -270,7 +270,8 @@ class Layout(LayoutBounds):
         """
         if not keeps_constructor(self):
             return None
-        params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
+        animations = [child for child in self if not self._takes_slot(child)]
+        params: dict[str, Any] = {"children": [*self.slots, *animations]} if self._takes_children else {}
         params.update(self._component_options())
         return params
 

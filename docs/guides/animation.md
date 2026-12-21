@@ -232,8 +232,8 @@ bars.animate.data([3, 2, 4], 0.6, ease="ease-in-out")
 ## Presets of your own
 
 A reusable animation is a typed function decorated with `@svg.registry.animation`. Its first positional
-parameter is the element's `Motion` (what `el.animate` returns), every option is keyword-only with a
-default, and it returns the motion so calls chain:
+parameter is the element's `Motion` (what `el.animate` returns), every option is keyword-only, and it
+returns the motion so calls chain:
 
 ```python
 @svg.registry.animation
@@ -255,6 +255,21 @@ row.animate.stagger("rise", step=0.2, height=6)
 stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
 print(svg.registry.animation.list()[-1])
 svg.registry.animation.unregister("rise")
+```
+
+An option without a default is one the caller must give, and `**timing` collects the timing a preset only
+passes on, so the built-in presets and the theme's motion defaults fill in the rest instead of values the
+preset would have to repeat:
+
+```python
+@svg.registry.animation
+def flash(motion: svg.types.Motion, *, color: svg.types.ColorLike, **timing: object) -> svg.types.Motion:
+    """Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""
+    return motion.tween("fill", motion.element.get("fill") or "black", color, **timing)
+
+
+svg.circle(10, 10, 6, fill="teal").animate.flash(color="gold", begin=1)
+svg.registry.animation.unregister("flash")
 ```
 
 The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`
