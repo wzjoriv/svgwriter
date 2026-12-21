@@ -4,7 +4,6 @@ Fetching font files by URL into the font registry; the one asynchronous step tex
 
 from __future__ import annotations
 
-import asyncio
 import importlib
 import sys
 from typing import Final
@@ -22,6 +21,7 @@ async def _download(url: str) -> bytes:
         if not response.ok:
             raise OSError(f"could not fetch the font {url}: HTTP {response.status}")
         return (await response.arrayBuffer()).to_bytes()
+    import asyncio
     import urllib.request
 
     def read() -> bytes:
@@ -71,6 +71,8 @@ async def fetch(*urls: str, name: str | None = None, replace: bool = False) -> l
     >>> callable(svg.fonts.fetch)
     True
     """
+    import asyncio
+
     from ..._internal._presets import FONTS
 
     blobs = await asyncio.gather(*(_download(url) for url in urls))
