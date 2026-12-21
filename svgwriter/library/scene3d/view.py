@@ -73,7 +73,9 @@ class View3D(Group):
         for editing the drawing later (``"keep"``). Defaults to ``"drop"``.
     seam : float, optional
         Width in user units of the same-color stroke around opaque faces that hides hairline gaps
-        between neighbors; 0 for none. See-through faces never get it. Defaults to 0.75.
+        between neighbors; 0 for none. See-through faces never get it. The width and joins are set once on
+        the view (its ``stroke_width``), each face only names its color; a view drawn smaller than its
+        size thins the stroke with it, so give it a wider seam (``seam=0.75 / scale``). Defaults to 0.75.
     light : (float, float, float), optional
         Direction towards the light in world coordinates, so the lit side stays put as the camera moves
         (``(1, 0, 0)``: light from the right of the world). Defaults to None, the key light that moves with
@@ -153,8 +155,11 @@ class View3D(Group):
                                                   seam=float(seam), light=light)
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        if seam > 0 and any(face.opacity >= 1 for face in faces):
+            self.attributes.setdefault("stroke-width", float(seam))
+            self.attributes.setdefault("stroke-linejoin", "round")
         for face in faces:
-            self.add(face_path(face))
+            self.add(face_path(face, grouped=True))
         if themed[0]:
             self._painted = (faces, sources, shade)
             remember_redraw(self, _repaint, always=bool(waiting))
@@ -323,7 +328,7 @@ def _repaint(view: Element) -> None:
         return
     hexes = np.ravel(Color(shade()).hex)
     for place, face, source in zip(places, faces, sources, strict=True):
-        children[place] = face_path(replace(face, fill=str(hexes[source])))
+        children[place] = face_path(replace(face, fill=str(hexes[source])), grouped=True)
     for child in view.children:
         if isinstance(child, Element):
             child.parent = None

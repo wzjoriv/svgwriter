@@ -172,8 +172,12 @@ def test_hidden_faces_are_dropped_unless_kept() -> None:
 
 def test_seam_width_is_an_option() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25)
-    assert all(face.stroke_width == svg.Length(0.75) for face in scene3d.View3D(scene3d.box(), camera).faces)
-    assert all(face.get("stroke") is None for face in scene3d.View3D(scene3d.box(), camera, seam=0).faces)
+    view = scene3d.View3D(scene3d.box(), camera)
+    assert view.stroke_width == svg.Length(0.75) and view.stroke_linejoin == "round"
+    assert all(face.stroke == face.fill and face.get("stroke-width") is None for face in view.faces)
+    assert scene3d.View3D(scene3d.box(), camera, stroke_width=2).stroke_width == svg.Length(2)
+    bare = scene3d.View3D(scene3d.box(), camera, seam=0)
+    assert all(face.get("stroke") is None for face in bare.faces) and bare.get("stroke-width") is None
     with pytest.raises(ValueError, match="seam"):
         scene3d.View3D(scene3d.box(), camera, seam=-1)
     with pytest.raises(ValueError, match="visibility"):
