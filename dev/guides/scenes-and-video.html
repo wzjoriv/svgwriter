@@ -395,7 +395,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/geo.html">Maps and geometry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/scene3d.html">3D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
@@ -517,6 +517,9 @@ returns PNG bytes or a uint8 <code class="docutils literal notranslate"><span cl
 renderer is known to the cache only by its name, so pass <code class="docutils literal notranslate"><span class="pre">cache=False</span></code> while changing one. Missing
 ffmpeg raises <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before any rendering, except for GIF, which has a built-in encoder.
 A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.</p>
+<p>To work with frames rather than a video, <code class="docutils literal notranslate"><span class="pre">svg.video.frames(doc,</span> <span class="pre">fps=,</span> <span class="pre">renderer=&quot;raster&quot;)</span></code> yields each
+<code class="docutils literal notranslate"><span class="pre">svg.video.Frame</span></code> without encoding; <code class="docutils literal notranslate"><span class="pre">frame.save(&quot;frame.png&quot;)</span></code> writes one as PNG, JPEG or WebP and
+<code class="docutils literal notranslate"><span class="pre">frame.export(&quot;webp&quot;)</span></code> returns the file’s bytes.</p>
 </section>
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>

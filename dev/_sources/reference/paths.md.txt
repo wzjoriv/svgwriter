@@ -1,7 +1,7 @@
 # Composite shapes and effects
 
 Presets that build a ready-to-draw element from a few numbers: shapes and lines. Shadows, glows and
-markers are in the [preset libraries](presets.md). Every preset forwards keyword arguments to the element it builds, so `fill=`, `stroke=` and
+markers are in the [preset catalogs](presets.md). Every preset forwards keyword arguments to the element it builds, so `fill=`, `stroke=` and
 `id=` work as they do on the plain classes, and the result takes transforms, `place(...)` and boolean
 operations like any other element.
 
