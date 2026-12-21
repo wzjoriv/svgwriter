@@ -10,13 +10,14 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from .._constants import BOX_BLUR_SIGMA, GAUSSIAN_REACH, PICTURE_BOUNDS
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["filter_in_float"]
 
@@ -69,8 +70,8 @@ def _gaussian(pixels: np.ndarray, axis: int, sigma: float) -> np.ndarray:
 def _run(image: skia.Image, graph: Any, local: skia.Matrix, size: tuple[int, int]) -> skia.Image | None:
     """*graph* (placed by *local*) applied to *image*, kept to the top-left *size*; None when nothing is left."""
     width, height = size
-    whole, subset, offset = skia.IRect.MakeWH(image.width(), image.height()), skia.IRect(), skia.IPoint(0, 0)
-    made = image.makeWithFilter(None, graph.makeWithLocalMatrix(local), whole, skia.IRect.MakeWH(width, height),
+    whole, subset, offset = sk.IRect.MakeWH(image.width(), image.height()), sk.IRect(), sk.IPoint(0, 0)
+    made = image.makeWithFilter(None, graph.makeWithLocalMatrix(local), whole, sk.IRect.MakeWH(width, height),
                                 subset, offset)
     if made is None:
         return None
@@ -79,8 +80,8 @@ def _run(image: skia.Image, graph: Any, local: skia.Matrix, size: tuple[int, int
         return None
     if offset.x() == 0 and offset.y() == 0 and made.width() == width and made.height() == height:
         return made
-    info = skia.ImageInfo.Make(width, height, skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
-    surface = skia.Surface.MakeRaster(info)
+    info = sk.ImageInfo.Make(width, height, sk.kRGBA_F16_ColorType, sk.kPremul_AlphaType)
+    surface = sk.Surface.MakeRaster(info)
     surface.getCanvas().drawImage(made, offset.x(), offset.y())
     return surface.makeImageSnapshot()
 
@@ -89,7 +90,7 @@ def _pixels(image: skia.Image | None, size: tuple[int, int]) -> np.ndarray:
     """*image* as premultiplied half floats, transparent when None."""
     if image is None:
         return np.zeros((size[1], size[0], 4), np.float16)
-    return image.toarray(colorType=skia.kRGBA_F16_ColorType, alphaType=skia.kPremul_AlphaType)
+    return image.toarray(colorType=sk.kRGBA_F16_ColorType, alphaType=sk.kPremul_AlphaType)
 
 
 class _Atlas:
@@ -105,20 +106,20 @@ class _Atlas:
         self.size = image.width(), image.height()
         self.local = local
         self.rows: list[np.ndarray] = [_pixels(image, self.size)]
-        self._crop = inverse.mapRect(skia.Rect(-PICTURE_BOUNDS, -1, PICTURE_BOUNDS, self.size[1] + 1))
+        self._crop = inverse.mapRect(sk.Rect(-PICTURE_BOUNDS, -1, PICTURE_BOUNDS, self.size[1] + 1))
         self._step = (self.size[1] + 1) / local.getScaleY()
         self._scales = abs(local.getScaleX()), abs(local.getScaleY())
         self.source = self.node(0)
 
     def node(self, index: int) -> Any:
         """Rows *index* of the atlas as a graph input, placed over the source."""
-        return skia.ImageFilters.Tile(self._crop, self._crop, skia.ImageFilters.Offset(0, -index * self._step, None))
+        return sk.ImageFilters.Tile(self._crop, self._crop, sk.ImageFilters.Offset(0, -index * self._step, None))
 
     def image(self) -> skia.Image:
         """The atlas as one image."""
         gap = np.zeros((1, self.size[0], 4), np.float16)
         stacked = np.ascontiguousarray(np.concatenate([part for rows in self.rows for part in (rows, gap)]))
-        return skia.Image.fromarray(stacked, colorType=skia.kRGBA_F16_ColorType, alphaType=skia.kPremul_AlphaType)
+        return sk.Image.fromarray(stacked, colorType=sk.kRGBA_F16_ColorType, alphaType=sk.kPremul_AlphaType)
 
     def run(self, graph: Any) -> skia.Image | None:
         """*graph* applied to the atlas, as an image the size of the source."""
@@ -164,20 +165,20 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
     bounds = visible
     if region is not None and not (device.getSkewX() or device.getSkewY()):
         reach = canvas.imageInfo().bounds()
-        limit = skia.IRect.MakeLTRB(reach.left() - reach.width(), reach.top() - reach.height(),
+        limit = sk.IRect.MakeLTRB(reach.left() - reach.width(), reach.top() - reach.height(),
                                     reach.right() + reach.width(), reach.bottom() + reach.height())
         whole = device.mapRect(region).roundOut()
         if whole.intersect(limit):
             bounds = whole
-    info = skia.ImageInfo.Make(bounds.width(), bounds.height(), skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
-    surface = skia.Surface.MakeRaster(info)
+    info = sk.ImageInfo.Make(bounds.width(), bounds.height(), sk.kRGBA_F16_ColorType, sk.kPremul_AlphaType)
+    surface = sk.Surface.MakeRaster(info)
     offscreen = surface.getCanvas()
     offscreen.translate(-bounds.x(), -bounds.y())
     offscreen.concat(device)
     content(offscreen)
     image: skia.Image | None = surface.makeImageSnapshot()
-    local = skia.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
-    inverse = skia.Matrix()
+    local = sk.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
+    inverse = sk.Matrix()
     if local.getSkewX() or local.getSkewY() or not local.invert(inverse):
         graph = build(None, None)
         if graph is not None:
@@ -191,5 +192,5 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
         return
     canvas.save()
     canvas.resetMatrix()
-    canvas.drawImage(image, bounds.x(), bounds.y(), skia.SamplingOptions(), paint)
+    canvas.drawImage(image, bounds.x(), bounds.y(), sk.SamplingOptions(), paint)
     canvas.restore()

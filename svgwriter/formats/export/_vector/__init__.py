@@ -8,8 +8,8 @@ from collections.abc import Sequence
 from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._backend import lazy_backend
 from ...._internal._constants import PX_PER_INCH, PX_PER_PT
-from ...._internal._lazy import lazy_skia
 from ..._constants import (
     PDF_MAGIC,
     PDF_WINDOW,
@@ -26,13 +26,14 @@ from ._constants import PDF_DESTINATION_KEY, PDF_JUMP_KEY, PDF_LINK_KEY
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
     from ._pdf_layers import Segment
     from ._pdf_x import PdfStandard
 else:
-    skia = lazy_skia(globals(), "PDF export")
+    sk = lazy_backend(globals(), "PDF export")
 
 
 def pdf(document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
@@ -131,13 +132,13 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         from ._pdf_x import check_standard
 
         check_standard(standard, target.space if target is not None else None)
-    stream = skia.DynamicMemoryWStream()
-    metadata = skia.PDF.Metadata()
+    stream = sk.DynamicMemoryWStream()
+    metadata = sk.PDF.Metadata()
     if title:
         metadata.fTitle = title
     if author:
         metadata.fAuthor = author
-    pdf_document = skia.PDF.MakeDocument(stream, metadata)
+    pdf_document = sk.PDF.MakeDocument(stream, metadata)
     sizes: list[tuple[float, float]] = []
     pages = document if isinstance(document, Sequence) else [document]
     with device_sentinels(page.root for page in pages) as table:
@@ -220,7 +221,7 @@ def _links(canvas: skia.Canvas, page: Document, pages: Sequence[Document]) -> No
 
     def copy(text: str) -> skia.Data:
         # A copy: skia.Data(bytes) borrows the buffer, which is freed before the page is written.
-        return skia.Data.MakeWithCopy(text.encode() + b"\0")
+        return sk.Data.MakeWithCopy(text.encode() + b"\0")
 
     wanted = set()
     for other in pages:
@@ -231,7 +232,7 @@ def _links(canvas: skia.Canvas, page: Document, pages: Sequence[Document]) -> No
     for element in page.root.iter():
         box, _ = page_box(page, element) if element.get("id") in wanted else (None, 1.0)
         if box is not None:
-            canvas.drawAnnotation(skia.Rect.MakeXYWH(box.x, box.y, 0, 0), PDF_DESTINATION_KEY, copy(str(element.get("id"))))
+            canvas.drawAnnotation(sk.Rect.MakeXYWH(box.x, box.y, 0, 0), PDF_DESTINATION_KEY, copy(str(element.get("id"))))
     for anchor in [element for element in page.root.iter() if element.tag == "a"]:
         target = _link_target(anchor)
         if not target:
@@ -242,7 +243,7 @@ def _links(canvas: skia.Canvas, page: Document, pages: Sequence[Document]) -> No
         for child in anchor:
             box, _ = page_box(page, child) if hasattr(child, "local_bbox") else (None, 1.0)
             if box is not None:
-                canvas.drawAnnotation(skia.Rect.MakeXYWH(box.x, box.y, box.width, box.height),
+                canvas.drawAnnotation(sk.Rect.MakeXYWH(box.x, box.y, box.width, box.height),
                                       PDF_JUMP_KEY if internal else PDF_LINK_KEY, copy(target[1:] if internal else target))
 
 

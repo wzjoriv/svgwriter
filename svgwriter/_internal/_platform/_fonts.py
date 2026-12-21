@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from .._lazy import lazy_skia
+from .._backend import lazy_backend
 from ._constants import (
     EMOJI_SAMPLE,
     FONT_DIRS,
@@ -22,9 +22,9 @@ from ._constants import (
 from ._system import system
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 else:
-    skia = lazy_skia(globals(), "font discovery")
+    sk = lazy_backend(globals(), "font discovery")
 
 __all__ = ["FontSummary", "fallback_families", "font_dirs", "font_summary", "generic_candidates", "scans_fallback"]
 
@@ -166,7 +166,7 @@ def font_summary() -> FontSummary:
 
     from .._typography._fonts import font_for, resolve_font
 
-    manager = skia.FontMgr.RefDefault()
+    manager = sk.FontMgr.RefDefault()
     resolved = {generic: resolve_font(generic, 1.0, "normal", False).getTypeface().getFamilyName()
                 for generic in SUMMARY_GENERICS}
     emoji = font_for(EMOJI_SAMPLE, SUMMARY_FAMILY, 1.0)

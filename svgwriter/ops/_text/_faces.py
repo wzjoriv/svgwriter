@@ -11,7 +11,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from ..._internal._pictured import Pictured
 from ..._internal._typography._font_constants import (
     AXIS_WEIGHT,
@@ -27,9 +27,9 @@ from .._constants import DEFAULT_FONT_SIZE, FAMILY_IDENTIFIER
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    import skia
+    import skia as sk
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["Face", "FaceMetrics", "css_family"]
 
@@ -121,9 +121,9 @@ def _font_of(typeface: Any, size: float) -> Any:
     reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.
     """
     try:
-        return skia.Font(typeface, size)
+        return sk.Font(typeface, size)
     except RuntimeError:
-        return skia.Font(skia.Typeface(typeface.getFamilyName(), typeface.fontStyle()), size)
+        return sk.Font(sk.Typeface(typeface.getFamilyName(), typeface.fontStyle()), size)
 
 
 @dataclass(frozen=True)

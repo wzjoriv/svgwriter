@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from ..._internal._render._rendering import native_text
 from ...model.transform.matrix import Matrix
 from .._constants import (
@@ -25,12 +25,13 @@ from .._constants import (
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.color.color import Color
     from ...model.elements.core import Element
     from ...model.elements.text import Text
 else:
-    skia = lazy_skia(globals(), "raster output")
+    sk = lazy_backend(globals(), "raster output")
 
 __all__ = ["draw_text", "native_text"]
 
@@ -114,7 +115,7 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
         if pending and (pending[-1][0].source is not box.source or not _same(pending[-1][1], glyph_font)):
             _flush(canvas, pending, opacity)
         turn = Matrix.rotate(box.angle)
-        pending.append((box, glyph_font, skia.RSXform(turn.a, turn.b, box.x, box.y)))
+        pending.append((box, glyph_font, sk.RSXform(turn.a, turn.b, box.x, box.y)))
     _flush(canvas, pending, opacity)
     canvas.restore()
 
@@ -179,8 +180,8 @@ def _hidden_text(canvas: skia.Canvas, color: Any, place: Matrix, alpha: float) -
 
 
 def _solid_alpha(alpha: float) -> skia.Paint:
-    paint = skia.Paint(AntiAlias=True)
-    paint.setColor4f(skia.Color4f(0.0, 0.0, 0.0, alpha))
+    paint = sk.Paint(AntiAlias=True)
+    paint.setColor4f(sk.Color4f(0.0, 0.0, 0.0, alpha))
     return paint
 
 
@@ -230,7 +231,7 @@ def _flush(canvas: skia.Canvas, pending: list[tuple[Any, Any, skia.RSXform]], op
             # Natural advances: one string, which a PDF writes as a single show operator.
             canvas.drawString(chars, boxes[0].x, boxes[0].y, font, fill)
         else:
-            blob = skia.TextBlob.MakeFromRSXform(chars, [item[2] for item in pending], font)
+            blob = sk.TextBlob.MakeFromRSXform(chars, [item[2] for item in pending], font)
             if blob is not None:
                 canvas.drawTextBlob(blob, 0, 0, fill)
     if stroke is not None:
@@ -269,11 +270,11 @@ def _paints(source: Element, opacity: float) -> tuple[skia.Paint | None, skia.Pa
     width = _number(source, "stroke-width", 1.0, [])
     if stroke is not None and width > 0:
         paint = _solid(stroke, group * _number(source, "stroke-opacity", 1.0, []))
-        paint.setStyle(skia.Paint.kStroke_Style)
+        paint.setStyle(sk.Paint.kStroke_Style)
         paint.setStrokeWidth(width)
         join = str(computed(source, "stroke-linejoin", "miter", []))
-        paint.setStrokeJoin({"round": skia.Paint.kRound_Join, "bevel": skia.Paint.kBevel_Join}.get(
-            join, skia.Paint.kMiter_Join))
+        paint.setStrokeJoin({"round": sk.Paint.kRound_Join, "bevel": sk.Paint.kBevel_Join}.get(
+            join, sk.Paint.kMiter_Join))
         stroke_paint = paint
     return fill_paint, stroke_paint
 
@@ -285,6 +286,6 @@ def _solid(color: Color, alpha: float) -> skia.Paint:
     table = active_table() if color._space.device else None
     if table is not None:
         red, green, blue = table.rgb(color)
-    paint = skia.Paint(AntiAlias=True)
-    paint.setColor4f(skia.Color4f(red, green, blue, own * alpha))
+    paint = sk.Paint(AntiAlias=True)
+    paint.setColor4f(sk.Color4f(red, green, blue, own * alpha))
     return paint

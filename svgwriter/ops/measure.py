@@ -6,19 +6,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from .._internal._backend import lazy_backend
 from .._internal._constants import DEFAULT_MITER_LIMIT
-from .._internal._lazy import lazy_skia
 from ..model.pathdata.data import BBox, PathData
 from ..model.transform.matrix import Point
 from ._constants import CAPS, DEFAULT_STROKE_WIDTH, JOINS, MEASURE_PRECISION
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..types import Cap, Geometry, Join
 else:
-    skia = lazy_skia(globals(), "path geometry")
+    sk = lazy_backend(globals(), "path geometry")
 
 __all__ = [
     "at",
@@ -94,7 +94,7 @@ def contains(item: Geometry, x: float, y: float) -> bool:
 
 
 def _lengths(path: Any) -> list[float]:
-    measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
+    measure = sk.PathMeasure(path, False, MEASURE_PRECISION)
     lengths = []
     while True:
         lengths.append(measure.getLength())
@@ -141,7 +141,7 @@ def _position(item: Geometry, distance: float, feature: str) -> tuple[Point, Poi
             index, offset = position, max(distance - walked, 0.0)
             break
         walked += stretch
-    measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
+    measure = sk.PathMeasure(path, False, MEASURE_PRECISION)
     for _ in range(index):
         measure.nextContour()
     point, tangent = measure.getPosTan(offset)
@@ -387,13 +387,13 @@ def between(item: Geometry, start: float, end: float) -> PathData:
     if end < start:
         raise ValueError(f"the end ({end:g}) comes before the start ({start:g})")
     path = _skia_path(item)
-    measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
-    result, walked = skia.Path(), 0.0
+    measure = sk.PathMeasure(path, False, MEASURE_PRECISION)
+    result, walked = sk.Path(), 0.0
     while True:
         stretch = measure.getLength()
         low, high = max(start - walked, 0.0), min(end - walked, stretch)
         if low <= high and stretch:
-            piece = skia.Path()
+            piece = sk.Path()
             measure.getSegment(low, high, piece, True)
             if measure.isClosed() and high - low >= stretch:
                 piece.close()
@@ -444,14 +444,14 @@ def stroked(
     'M0 -1 L10 -1 L10 1 L0 1 L0 -1 Z'
     """
     path = _skia_path(item)
-    paint = skia.Paint(
-        Style=skia.Paint.kStroke_Style,
+    paint = sk.Paint(
+        Style=sk.Paint.kStroke_Style,
         StrokeWidth=width,
-        StrokeCap=getattr(skia.Paint, CAPS[cap]),
-        StrokeJoin=getattr(skia.Paint, JOINS[join]),
+        StrokeCap=getattr(sk.Paint, CAPS[cap]),
+        StrokeJoin=getattr(sk.Paint, JOINS[join]),
         StrokeMiter=miter_limit,
     )
-    result = skia.Path()
+    result = sk.Path()
     paint.getFillPath(path, result)
     return from_skia(result)
 

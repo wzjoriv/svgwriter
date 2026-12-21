@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
 
+from ...._internal._backend import lazy_backend
 from ...._internal._constants import BOLD_WEIGHT
-from ...._internal._lazy import lazy_skia
 from ....model.transform.matrix import Matrix
 from ._constants import (
     BF_CHAR_RE,
@@ -32,11 +32,11 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ._pdf_painter import _Painter
 else:
-    skia = lazy_skia(globals(), "PDF export")
+    sk = lazy_backend(globals(), "PDF export")
 
 __all__ = ["CONTENT_HANDLERS", "draw_image"]
 
@@ -178,12 +178,12 @@ def _embedded(painter: _Painter, font: dict[str, Any]) -> tuple[str, bool, bool]
         program = _resolve(painter.objects, descriptor.get(key))
         if not isinstance(program, Stream):
             continue
-        face = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(_decode(program)))
+        face = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(_decode(program)))
         if face is None or not face.getFamilyName():
             continue
         style = face.fontStyle()
         return (_family(face.getFamilyName()), style.weight() >= BOLD_WEIGHT,
-                style.slant() != skia.FontStyle.Slant.kUpright_Slant)
+                style.slant() != sk.FontStyle.Slant.kUpright_Slant)
     return None
 
 
@@ -215,7 +215,7 @@ def _family(name: str) -> str:
         return "serif"
     spaced = WORD_RE.sub(" ", name)
     for candidate in dict.fromkeys((name, spaced)):
-        if skia.Typeface(candidate).getFamilyName().lower() == candidate.lower():
+        if sk.Typeface(candidate).getFamilyName().lower() == candidate.lower():
             return candidate
     from ...._internal._presets import FONTS
 
@@ -230,7 +230,7 @@ def _squashed(name: str) -> str:
 @lru_cache(maxsize=1)
 def _installed_families() -> dict[str, str]:
     """Installed font families keyed by their name without spaces, in lower case."""
-    manager = skia.FontMgr.RefDefault()
+    manager = sk.FontMgr.RefDefault()
     return {_squashed(manager.getFamilyName(index)): manager.getFamilyName(index) for index in range(manager.countFamilies())}
 
 

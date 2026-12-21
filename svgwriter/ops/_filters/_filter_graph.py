@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import LINEAR_RGB, SOURCE_GRAPHIC
-from ..._internal._lazy import lazy_skia
 from .._constants import (
     ALPHA_ONLY,
     CHANNELS,
@@ -22,21 +22,22 @@ from ._lighting import lighting_filter
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.elements.core import Element
     from ._filter_frame import Frame
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["image_filter"]
 
 
 def _linear(made: Any) -> Any:
-    return skia.ImageFilters.ColorFilter(skia.ColorFilters.SRGBToLinearGamma(), made)
+    return sk.ImageFilters.ColorFilter(sk.ColorFilters.SRGBToLinearGamma(), made)
 
 
 def _gamma(made: Any) -> Any:
-    return skia.ImageFilters.ColorFilter(skia.ColorFilters.LinearToSRGBGamma(), made)
+    return sk.ImageFilters.ColorFilter(sk.ColorFilters.LinearToSRGBGamma(), made)
 
 
 def _framed(primitive: Element, first: Any, second: Any, frame: Frame, area: skia.Rect,
@@ -47,11 +48,11 @@ def _framed(primitive: Element, first: Any, second: Any, frame: Frame, area: ski
     if primitive.tag == "feImage":
         return image_source(primitive, frame.placement(primitive), frame)
     if primitive.tag == "feTile":
-        return skia.ImageFilters.Tile(source_area, area, first)
-    channels = [getattr(skia.ColorChannel, CHANNELS.get(str(primitive.get(name, "A")), "kA"))
+        return sk.ImageFilters.Tile(source_area, area, first)
+    channels = [getattr(sk.ColorChannel, CHANNELS.get(str(primitive.get(name, "A")), "kA"))
                 for name in ("xChannelSelector", "yChannelSelector")]
-    color = first if first is not None else skia.ImageFilters.Offset(0, 0, None)
-    return skia.ImageFilters.DisplacementMap(*channels, float(primitive.get("scale", 0)), second, color)
+    color = first if first is not None else sk.ImageFilters.Offset(0, 0, None)
+    return sk.ImageFilters.DisplacementMap(*channels, float(primitive.get("scale", 0)), second, color)
 
 
 def image_filter(filter_element: Element, frame: Frame) -> Any:
@@ -80,8 +81,8 @@ def image_filter(filter_element: Element, frame: Frame) -> Any:
     from ...model.attributes.cascade import computed
     from ...model.elements.filters.base import FilterPrimitive
 
-    results: dict[str, Any] = {SOURCE_GRAPHIC: frame.source, SOURCE_ALPHA: skia.ImageFilters.ColorFilter(
-        skia.ColorFilters.Matrix(ALPHA_ONLY), frame.source)}
+    results: dict[str, Any] = {SOURCE_GRAPHIC: frame.source, SOURCE_ALPHA: sk.ImageFilters.ColorFilter(
+        sk.ColorFilters.Matrix(ALPHA_ONLY), frame.source)}
     results.update(frame.inputs)
     regions: dict[str, skia.Rect] = {}
     previous: Any = frame.source
@@ -111,11 +112,11 @@ def image_filter(filter_element: Element, frame: Frame) -> Any:
         else:
             made = primitive_filter(primitive, first, second, frame.scale)
         if isinstance(made, tuple):
-            made = skia.ImageFilters.Merge([_linear(resolve(name, previous)) if linear else resolve(name, previous)
+            made = sk.ImageFilters.Merge([_linear(resolve(name, previous)) if linear else resolve(name, previous)
                                             for name in made[1]])
         if linear:
             made = _gamma(made)
-        made = skia.ImageFilters.Tile(area, area, made)
+        made = sk.ImageFilters.Tile(area, area, made)
         previous, previous_area, built = made, area, True
         if primitive.get("result") is not None:
             results[str(primitive.get("result"))] = made

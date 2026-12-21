@@ -7,16 +7,16 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from ..._internal._numbers import number_values
 from .._constants import TRANSFER_CHANNELS, TRANSFER_SHADER
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...model.elements.core import Element
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["transfer_filter"]
 
@@ -52,7 +52,7 @@ def _channel(function: Element | None, name: str) -> str:
 @lru_cache(maxsize=64)
 def _effect(source: str) -> Any:
     try:
-        return skia.RuntimeEffect.MakeForColorFilter(source)
+        return sk.RuntimeEffect.MakeForColorFilter(source)
     except RuntimeError:
         return None
 
@@ -86,4 +86,4 @@ def transfer_filter(primitive: Element) -> Any:
     effect = _effect(source)
     if effect is None:
         return None
-    return effect.makeColorFilter(skia.Data.MakeEmpty())
+    return effect.makeColorFilter(sk.Data.MakeEmpty())

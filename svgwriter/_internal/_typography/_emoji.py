@@ -10,11 +10,12 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from .._backend import lazy_backend
 from .._constants import CHANNEL_MAX, EMOJI_CELL_LEVELS, EMOJI_PIXELS_PER_EM
-from .._lazy import lazy_skia
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...document import Document
     from ...model.elements.structure import Pixels
@@ -23,7 +24,7 @@ if TYPE_CHECKING:
     from .._flat._flatten import Item
     from ._shaping import ShapedGlyphs
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "render_color_glyphs"]
 
@@ -59,11 +60,11 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     >>> draw_glyphs(skia.Surface(20, 20).getCanvas(), font, font.textToGlyphs("A"), [(2.0, 16.0)], Matrix(),
     ...             skia.Paint())
     """
-    builder = skia.TextBlobBuilder()
+    builder = sk.TextBlobBuilder()
     if place.b == 0 and place.c == 0 and place.a == place.d == 1:
-        builder.allocRunPos(font, list(glyphs), [skia.Point(*place.map(dx, dy)) for dx, dy in offsets])
+        builder.allocRunPos(font, list(glyphs), [sk.Point(*place.map(dx, dy)) for dx, dy in offsets])
     else:
-        builder.allocRunRSXform(font, list(glyphs), [skia.RSXform(place.a, place.b, *place.map(dx, dy))
+        builder.allocRunRSXform(font, list(glyphs), [sk.RSXform(place.a, place.b, *place.map(dx, dy))
                                                      for dx, dy in offsets])
     canvas.drawTextBlob(builder.make(), 0, 0, paint)
 
@@ -104,13 +105,13 @@ def render_color_glyphs(color: ShapedGlyphs, alpha: float = 1.0,
     bottom = max(rect.bottom() + dy for rect, (_, dy) in zip(bounds, color.offsets, strict=True))
     scale = pixels_per_em / color.font.getSize()
     columns, rows = max(1, math.ceil((right - left) * scale)), max(1, math.ceil((bottom - top) * scale))
-    surface = skia.Surface(columns, rows)
-    paint = skia.Paint(AntiAlias=True)
-    paint.setColor4f(skia.Color4f(0.0, 0.0, 0.0, alpha))
+    surface = sk.Surface(columns, rows)
+    paint = sk.Paint(AntiAlias=True)
+    paint.setColor4f(sk.Color4f(0.0, 0.0, 0.0, alpha))
     grid = Matrix.scale(scale) @ Matrix.translate(-left, -top)
     draw_glyphs(surface.getCanvas(), color.font, color.glyphs, color.offsets, grid, paint)
-    pixels = surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType,
-                                                 alphaType=skia.kUnpremul_AlphaType)
+    pixels = surface.makeImageSnapshot().toarray(colorType=sk.kRGBA_8888_ColorType,
+                                                 alphaType=sk.kUnpremul_AlphaType)
     return Pixels.from_array(pixels.astype(np.float32) / CHANNEL_MAX), grid.inverse()
 
 

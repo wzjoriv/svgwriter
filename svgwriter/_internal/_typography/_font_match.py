@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
-from .._lazy import lazy_skia
+from .._backend import lazy_backend
 from ._font_constants import (
     AXIS_SLANT,
     AXIS_WEIGHT,
@@ -34,11 +34,11 @@ from ._font_constants import (
 )
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     pass
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "font_digest", "instance", "instance_folder", "match_rank",
            "static_font", "static_fonts", "static_instance", "style_of"]
@@ -85,7 +85,7 @@ def style_of(value: object) -> FontStyle:
     """A ``font-style`` value (keyword, bool for italic, or skia slant) as a CSS keyword."""
     if isinstance(value, bool):
         return "italic" if value else "normal"
-    if isinstance(value, skia.FontStyle.Slant):
+    if isinstance(value, sk.FontStyle.Slant):
         return STYLES[int(value)]  # type: ignore[return-value]
     text = str(value).strip().split()[0] if str(value).strip() else "normal"
     if text not in STYLES:
@@ -170,10 +170,10 @@ def instance(typeface: Any, face: FaceStyle, weight: float, style: str) -> Any:
         position[AXIS_SLANT] = slant[0]
     if not position:
         return typeface
-    coordinates = skia.FontArguments.VariationPosition.Coordinates(
-        [skia.FontArguments.VariationPosition.Coordinate(axis_tag(tag), value) for tag, value in position.items()])
-    arguments = skia.FontArguments()
-    arguments.setVariationDesignPosition(skia.FontArguments.VariationPosition(coordinates))
+    coordinates = sk.FontArguments.VariationPosition.Coordinates(
+        [sk.FontArguments.VariationPosition.Coordinate(axis_tag(tag), value) for tag, value in position.items()])
+    arguments = sk.FontArguments()
+    arguments.setVariationDesignPosition(sk.FontArguments.VariationPosition(coordinates))
     return typeface.makeClone(arguments)
 
 
@@ -273,12 +273,12 @@ def _cached_instance(typeface: Any, digest: str, position: dict[str, float]) -> 
         os.utime(path)
         if not data:
             return None
-        loaded = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(data))
+        loaded = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(data))
         if loaded is not None:
             return loaded
     made = _instanced(typeface, position)
     _store(path, made or b"")
-    return skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(made)) if made else None
+    return sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(made)) if made else None
 
 
 def _store(path: Path, data: bytes) -> None:

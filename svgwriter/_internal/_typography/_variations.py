@@ -8,16 +8,16 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
-from .._lazy import lazy_skia
+from .._backend import lazy_backend
 from ._font_constants import AXIS_OPTICAL, TAG_BYTES
 from ._font_match import axis_tag, variation_axes
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...model.elements.core import Element
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["Axes", "font_axes", "run_axes", "variation_css", "variation_settings", "varied"]
 
@@ -173,10 +173,10 @@ def varied(font: Any, axes: Axes) -> Any:
     if all(position.get(tag) == value for tag, value in wanted.items()):
         return font
     position.update(wanted)
-    coordinates = skia.FontArguments.VariationPosition.Coordinates(
-        [skia.FontArguments.VariationPosition.Coordinate(axis_tag(tag), value) for tag, value in position.items()])
-    arguments = skia.FontArguments()
-    arguments.setVariationDesignPosition(skia.FontArguments.VariationPosition(coordinates))
+    coordinates = sk.FontArguments.VariationPosition.Coordinates(
+        [sk.FontArguments.VariationPosition.Coordinate(axis_tag(tag), value) for tag, value in position.items()])
+    arguments = sk.FontArguments()
+    arguments.setVariationDesignPosition(sk.FontArguments.VariationPosition(coordinates))
     copy = font.makeWithSize(font.getSize())
     copy.setTypeface(typeface.makeClone(arguments))
     return copy

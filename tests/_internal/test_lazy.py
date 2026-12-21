@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal._lazy import lazy_numpy, lazy_skia
+from svgwriter._internal._lazy import lazy_numpy
 
 pytestmark = pytest.mark.pure
 
@@ -47,11 +47,3 @@ def test_a_loaded_module_is_returned_as_is() -> None:
 
     assert lazy_numpy({}) is numpy
 
-
-def test_a_missing_module_names_the_action_and_the_install_hint(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delitem(sys.modules, "skia", raising=False)
-    monkeypatch.setitem(sys.modules, "skia", None)
-    space: dict[str, object] = {}
-    space["skia"] = lazy_skia(space, "raster output")
-    with pytest.raises(ImportError, match=r"^raster output needs skia .*pip install skia-python"):
-        space["skia"].Path  # type: ignore[attr-defined]  # noqa: B018

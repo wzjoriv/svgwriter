@@ -10,18 +10,18 @@ from typing import TYPE_CHECKING, TypeVar
 
 import numpy as np
 
-from .._internal._lazy import lazy_skia
+from .._internal._backend import lazy_backend
 from ..model.transform.matrix import Point
 from ._constants import MEASURE_PRECISION
 from .measure import _lengths, _skia_path
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..model.elements import Transformable
     from ..types import Geometry
 else:
-    skia = lazy_skia(globals(), "path geometry")
+    sk = lazy_backend(globals(), "path geometry")
 
 __all__ = ["distribute", "sample", "sample_frames"]
 
@@ -68,7 +68,7 @@ def sample_frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
     total = sum(lengths)
     if not total:
         raise ValueError("the outline has zero length")
-    measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
+    measure = sk.PathMeasure(path, False, MEASURE_PRECISION)
     closed = []
     while True:
         closed.append(measure.isClosed())
@@ -76,7 +76,7 @@ def sample_frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
             break
     steps = count if all(closed) else max(count - 1, 1)
     result = []
-    measure = skia.PathMeasure(path, False, MEASURE_PRECISION)
+    measure = sk.PathMeasure(path, False, MEASURE_PRECISION)
     contour, walked = 0, 0.0
     for step in range(count):
         distance = total * step / steps

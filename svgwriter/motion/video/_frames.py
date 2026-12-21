@@ -10,17 +10,17 @@ from dataclasses import dataclass
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import DEFAULT_QUALITY
-from ..._internal._lazy import lazy_skia
 from ..._internal._magic import PNG_SIGNATURE
 from ._constants import PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...types import FrameData, PathLike
 else:
-    skia = lazy_skia(globals(), "video frames")
+    sk = lazy_backend(globals(), "video frames")
 
 __all__ = ["Frame", "RGBAArray", "frame_times", "to_frame"]
 
@@ -124,8 +124,8 @@ class Frame:
         from ...ops import encode
 
         if self.png:
-            image = skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(self.data))
-            pixels = image.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
+            image = sk.Image.MakeFromEncoded(sk.Data.MakeWithCopy(self.data))
+            pixels = image.toarray(colorType=sk.kRGBA_8888_ColorType, alphaType=sk.kUnpremul_AlphaType)
         else:
             pixels = np.frombuffer(self.data, dtype=RGBA_DTYPE).reshape(self.height, self.width, RGBA_CHANNELS)
         return encode(pixels, format, quality=quality)
