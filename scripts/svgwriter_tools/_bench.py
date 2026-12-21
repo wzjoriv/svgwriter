@@ -87,7 +87,7 @@ def run(count: int = 100_000, figures: int = 100) -> list[Timing]:
     record("export EPS 1000 circles", lambda: small.export("eps"), 1000)
     record("union of 200 circles", lambda: list(_scene(200))[0].union(*list(_scene(200))[1:]), 200)
     paragraph = svg.Text("The quick brown fox jumps over the lazy dog. " * 20, x=0, y=20)
-    record("layout 900-character text", paragraph.layout, len(paragraph))
+    record("layout 900-character text", paragraph.glyph_boxes, len(paragraph))
     docs = [_scene(50) for _ in range(figures)]
     record(f"rasterize {figures} figures", lambda: [d.rasterize() for d in docs], figures)
     record(f"PNG export {figures} figures", lambda: [d.export("png") for d in docs], figures)

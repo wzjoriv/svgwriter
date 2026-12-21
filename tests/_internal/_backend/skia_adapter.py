@@ -2,11 +2,13 @@
 A CanvasKit adapter that computes with skia-python, so the CanvasKit backend runs on desktop CPython.
 
 Every call converts the command lists to a ``skia.Path`` and back, as the real adapter does with CanvasKit, so
-what the backend's Python side gets differs from skia only where that side differs.
+what the backend's Python side gets differs from skia only where that side differs. Drawing replays each call on
+a skia canvas, with paints and images rebuilt from what the backend hands over.
 """
 
 from __future__ import annotations
 
+import numpy as np
 import skia
 
 from svgwriter._internal._backend._canvaskit._adapter import (
@@ -26,6 +28,8 @@ OPS = (skia.PathOp.kDifference_PathOp, skia.PathOp.kIntersect_PathOp, skia.PathO
        skia.PathOp.kXOR_PathOp, skia.PathOp.kReverseDifference_PathOp)
 CAPS = (skia.Paint.kButt_Cap, skia.Paint.kRound_Cap, skia.Paint.kSquare_Cap)
 JOINS = (skia.Paint.kMiter_Join, skia.Paint.kRound_Join, skia.Paint.kBevel_Join)
+STYLES = (skia.Paint.kFill_Style, skia.Paint.kStroke_Style, skia.Paint.kStrokeAndFill_Style)
+FORMATS = {"png": skia.kPNG, "jpeg": skia.kJPEG, "webp": skia.kWEBP}
 ADD = {MOVE: "moveTo", LINE: "lineTo", QUAD: "quadTo", CONIC: "conicTo", CUBIC: "cubicTo", CLOSE: "close"}
 
 
@@ -81,6 +85,84 @@ class SkiaContour(Contour):
         return to_commands(piece)
 
 
+def _blend(mode):
+    from svgwriter._internal._backend._canvaskit._paint import BlendMode
+
+    return getattr(skia.BlendMode, BlendMode(mode).name)
+
+
+def _tile(mode):
+    from svgwriter._internal._backend._canvaskit._paint import TileMode
+
+    return getattr(skia.TileMode, TileMode(mode).name)
+
+
+def _matrix(values):
+    return None if values is None else skia.Matrix.MakeAll(*values)
+
+
+def _color(rgba):
+    return skia.Color4f(*rgba).toColor()
+
+
+def to_image(image):
+    return skia.Image.fromarray(np.ascontiguousarray(image.premultiplied()), colorType=skia.kRGBA_8888_ColorType,
+                                alphaType=skia.kPremul_AlphaType)
+
+
+def to_shader(spec):
+    kind = spec[0]
+    if kind == "image":
+        _, image, tile_x, tile_y, nearest, matrix = spec
+        sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)
+        return to_image(image).makeShader(_tile(tile_x), _tile(tile_y), sampling, _matrix(matrix))
+    _, geometry, colors, positions, tile, matrix = spec
+    colors = [_color(color) for color in colors]
+    rest = (None if positions is None else list(positions), _tile(tile), 0, _matrix(matrix))
+    if kind == "linear":
+        x0, y0, x1, y1 = geometry
+        return skia.GradientShader.MakeLinear([skia.Point(x0, y0), skia.Point(x1, y1)], colors, *rest)
+    if kind == "radial":
+        x, y, radius = geometry
+        return skia.GradientShader.MakeRadial(skia.Point(x, y), radius, colors, *rest)
+    x0, y0, r0, x1, y1, r1 = geometry
+    return skia.GradientShader.MakeTwoPointConical(skia.Point(x0, y0), r0, skia.Point(x1, y1), r1, colors, *rest)
+
+
+def to_filter(spec):
+    kind = spec[0]
+    if kind == "matrix":
+        return skia.ColorFilters.Matrix(list(spec[1]))
+    if kind == "srgb_to_linear":
+        return skia.ColorFilters.SRGBToLinearGamma()
+    if kind == "linear_to_srgb":
+        return skia.ColorFilters.LinearToSRGBGamma()
+    if kind == "luma":
+        return skia.LumaColorFilter.Make()
+    if kind == "blend":
+        return skia.ColorFilters.Blend(_color(spec[1]), _blend(spec[2]))
+    return skia.ColorFilters.Compose(to_filter(spec[1]), to_filter(spec[2]))
+
+
+def to_paint(spec):
+    if spec is None:
+        return None
+    paint = skia.Paint()
+    paint.setColor4f(skia.Color4f(*spec.color))
+    paint.setAntiAlias(spec.antialias)
+    paint.setStyle(STYLES[spec.style])
+    paint.setStrokeWidth(spec.width)
+    paint.setStrokeCap(CAPS[spec.cap])
+    paint.setStrokeJoin(JOINS[spec.join])
+    paint.setStrokeMiter(spec.miter)
+    paint.setBlendMode(_blend(spec.blend))
+    if spec.shader is not None:
+        paint.setShader(to_shader(spec.shader))
+    if spec.color_filter is not None:
+        paint.setColorFilter(to_filter(spec.color_filter))
+    return paint
+
+
 class SkiaAdapter(Adapter):
     """Stands in for CanvasKit; counts its calls so tests can see what crossed over."""
 
@@ -131,3 +213,86 @@ class SkiaAdapter(Adapter):
             while measure.nextContour():
                 count += 1
         return [SkiaContour(path, force_closed, precision, index) for index in range(count)]
+
+    def make_surface(self, width, height):
+        self.calls.append("make_surface")
+        return skia.Surface(width, height)
+
+    def surface_canvas(self, surface):
+        return surface.getCanvas()
+
+    def snapshot(self, surface, width, height):
+        self.calls.append("snapshot")
+        return surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType,
+                                                   alphaType=skia.kPremul_AlphaType)
+
+    def record(self, bounds):
+        recorder = skia.PictureRecorder()
+        return recorder, recorder.beginRecording(skia.Rect(*bounds))
+
+    def finish(self, recorder):
+        return recorder.finishRecordingAsPicture()
+
+    def release(self, handle):
+        pass
+
+    def save(self, canvas):
+        canvas.save()
+
+    def save_layer(self, canvas, paint, bounds):
+        canvas.saveLayer(None if bounds is None else skia.Rect(*bounds), to_paint(paint))
+
+    def restore(self, canvas):
+        canvas.restore()
+
+    def concat(self, canvas, matrix):
+        canvas.concat(skia.Matrix.MakeAll(*matrix))
+
+    def clip_path(self, canvas, path, intersect, antialias):
+        op = skia.ClipOp.kIntersect if intersect else skia.ClipOp.kDifference
+        canvas.clipPath(to_path(path._shape()), op, antialias)
+
+    def clip_rect(self, canvas, rect, intersect, antialias):
+        op = skia.ClipOp.kIntersect if intersect else skia.ClipOp.kDifference
+        canvas.clipRect(skia.Rect(*rect), op, antialias)
+
+    def clear(self, canvas, color):
+        canvas.clear(skia.Color4f(*color))
+
+    def draw_paint(self, canvas, paint):
+        canvas.drawPaint(to_paint(paint))
+
+    def draw_path(self, canvas, path, paint):
+        self.calls.append("draw_path")
+        canvas.drawPath(to_path(path._shape()), to_paint(paint))
+
+    def draw_rect(self, canvas, rect, paint):
+        canvas.drawRect(skia.Rect(*rect), to_paint(paint))
+
+    def draw_image(self, canvas, image, x, y, nearest, paint):
+        sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)
+        canvas.drawImage(to_image(image), x, y, sampling, to_paint(paint))
+
+    def draw_picture(self, canvas, picture):
+        canvas.drawPicture(picture)
+
+    def encode(self, pixels, premultiplied, format, quality):
+        alpha = skia.kPremul_AlphaType if premultiplied else skia.kUnpremul_AlphaType
+        image = skia.Image.fromarray(np.ascontiguousarray(pixels), colorType=skia.kRGBA_8888_ColorType,
+                                     alphaType=alpha)
+        data = image.encodeToData(FORMATS[format], quality)
+        return None if data is None else bytes(data)
+
+    def decode(self, data, srgb):
+        encoded = skia.Data.MakeWithCopy(data)
+        try:
+            codec = skia.Codec.MakeFromData(encoded)
+        except RuntimeError:
+            codec = None
+        if codec is None:
+            return None
+        size = codec.getInfo()
+        info = skia.ImageInfo.Make(size.width(), size.height(), skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType,
+                                   skia.ColorSpace.MakeSRGB() if srgb else None)
+        rgba = np.zeros((size.height(), size.width(), 4), np.uint8)
+        return rgba if codec.getPixels(info, rgba, info.minRowBytes()) == skia.Codec.Result.kSuccess else None

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from svgwriter._internal._backend import NAMES
-from svgwriter._internal._backend._names import GEOMETRY_NAMES
+from svgwriter._internal._backend._canvaskit._namespace import PROVIDED_NAMES
 
 PACKAGE = Path(__file__).resolve().parents[3] / "svgwriter"
 
@@ -35,12 +35,12 @@ def test_skia_provides_each_name(name: str) -> None:
     assert hasattr(skia, name)
 
 
-@pytest.mark.parametrize("name", sorted(GEOMETRY_NAMES))
-def test_each_backend_provides_each_geometry_name(namespace: object, name: str) -> None:
+@pytest.mark.parametrize("name", sorted(PROVIDED_NAMES))
+def test_each_backend_provides_each_name_canvaskit_stands_in_for(namespace: object, name: str) -> None:
     assert getattr(namespace, name) is not None
 
 
-@pytest.mark.parametrize("name", sorted(NAMES - GEOMETRY_NAMES - {"Paint"}))
+@pytest.mark.parametrize("name", sorted(NAMES - PROVIDED_NAMES))
 def test_canvaskit_names_the_action_for_the_rest(canvaskit: object, name: str) -> None:
     from svgwriter._internal._backend import lazy_backend
 

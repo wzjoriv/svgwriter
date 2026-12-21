@@ -9,6 +9,7 @@ import weakref
 from typing import Any, Final
 
 from ._adapter import Commands, Shape
+from ._js_draw import JsDrawing
 from ._support import FFI_MODULE, JS_MODULE
 
 __all__ = ["JsAdapter"]
@@ -56,8 +57,8 @@ class _JsContour:
             piece.delete()
 
 
-class JsAdapter:
-    """CanvasKit's ``Path``, ``PathBuilder`` and ``ContourMeasureIter`` behind the adapter calls."""
+class JsAdapter(JsDrawing):
+    """CanvasKit's paths, contour measures, surfaces, paints and images behind the adapter calls."""
 
     def __init__(self, canvaskit: Any) -> None:
         self._ck = canvaskit
@@ -66,6 +67,7 @@ class JsAdapter:
         self._ops = [getattr(canvaskit.PathOp, name) for name in PATH_OPS]
         self._caps = [getattr(canvaskit.StrokeCap, name) for name in CAPS]
         self._joins = [getattr(canvaskit.StrokeJoin, name) for name in JOINS]
+        self._start_drawing()
 
     def _path(self, shape: Shape) -> Any:
         path = self._ck.Path.MakeFromCmds(self._to_js(shape[0]))

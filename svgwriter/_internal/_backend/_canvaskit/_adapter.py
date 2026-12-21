@@ -3,13 +3,36 @@ The few CanvasKit calls the wrapper makes, on plain Python data, so a stand-in c
 
 Paths cross as CanvasKit's flat command lists (``[verb, x, y, ...]``, see :data:`VERB_SIZES`) plus a fill type,
 0 for winding and 1 for even-odd. Everything else about paths lives on the Python side.
+
+Drawing goes to CanvasKit as it happens, on handles the adapter makes (surfaces, canvases, recorders, pictures).
+Paths, paints and images cross as the Python objects, so the adapter can keep what it made from each: a path by
+its change counter, a paint by its :class:`PaintSpec`, an image for as long as it lives. Pixels cross as
+``uint8`` RGBA arrays of shape ``(rows, columns, 4)``.
 """
 
 from __future__ import annotations
 
-from typing import Final, Protocol
+from typing import TYPE_CHECKING, Any, Final, NamedTuple, Protocol
 
-__all__ = ["CLOSE", "CONIC", "CUBIC", "LINE", "MOVE", "QUAD", "VERB_SIZES", "Adapter", "Commands", "Contour", "Shape"]
+if TYPE_CHECKING:
+    import numpy as np
+
+__all__ = [
+    "CLOSE",
+    "CONIC",
+    "CUBIC",
+    "LINE",
+    "MOVE",
+    "QUAD",
+    "VERB_SIZES",
+    "Adapter",
+    "Commands",
+    "Contour",
+    "FilterSpec",
+    "PaintSpec",
+    "ShaderSpec",
+    "Shape",
+]
 
 MOVE: Final = 0
 LINE: Final = 1
@@ -23,6 +46,28 @@ VERB_SIZES: Final = {MOVE: 2, LINE: 2, QUAD: 4, CONIC: 5, CUBIC: 6, CLOSE: 0}
 Commands = list[float]
 Shape = tuple[Commands, int]
 """A path's commands and its fill type."""
+ShaderSpec = tuple[Any, ...]
+"""``("linear", (x0, y0, x1, y1), colors, positions, tile, matrix)``, ``("radial", (cx, cy, r), ...)``,
+``("conical", (x0, y0, r0, x1, y1, r1), ...)`` with colors as RGBA float tuples and matrix as 9 numbers or None,
+or ``("image", image, tile_x, tile_y, nearest, matrix)``; tiles in ``TileMode`` order."""
+FilterSpec = tuple[Any, ...]
+"""``("matrix", 20 numbers)``, ``("srgb_to_linear",)``, ``("linear_to_srgb",)``, ``("luma",)``,
+``("blend", rgba, mode)`` or ``("compose", outer, inner)``; modes in ``BlendMode`` order."""
+
+
+class PaintSpec(NamedTuple):
+    """Everything a paint sets, as plain values; styles, caps and joins in ``Paint`` order."""
+
+    color: tuple[float, float, float, float]
+    antialias: bool
+    style: int
+    width: float
+    cap: int
+    join: int
+    miter: float
+    blend: int
+    shader: ShaderSpec | None
+    color_filter: FilterSpec | None
 
 
 class Contour(Protocol):
@@ -80,4 +125,87 @@ class Adapter(Protocol):
 
     def contours(self, shape: Shape, force_closed: bool, precision: float) -> list[Contour]:
         """The contours with a length, in order."""
+        ...
+
+    def make_surface(self, width: int, height: int) -> Any:
+        """A transparent raster surface."""
+        ...
+
+    def surface_canvas(self, surface: Any) -> Any:
+        """The canvas drawing onto *surface*."""
+        ...
+
+    def snapshot(self, surface: Any, width: int, height: int) -> np.ndarray:
+        """The surface's premultiplied pixels."""
+        ...
+
+    def record(self, bounds: tuple[float, float, float, float]) -> tuple[Any, Any]:
+        """A picture recorder and the canvas recording into it."""
+        ...
+
+    def finish(self, recorder: Any) -> Any:
+        """The picture *recorder* holds, releasing the recorder."""
+        ...
+
+    def release(self, handle: Any) -> None:
+        """Free a surface or picture."""
+        ...
+
+    def save(self, canvas: Any) -> None:
+        """Push the matrix and clip."""
+        ...
+
+    def save_layer(self, canvas: Any, paint: PaintSpec | None, bounds: tuple[float, float, float, float] | None,
+                   ) -> None:
+        """Push a layer composited with *paint* on restore."""
+        ...
+
+    def restore(self, canvas: Any) -> None:
+        """Pop the last save or layer."""
+        ...
+
+    def concat(self, canvas: Any, matrix: tuple[float, ...]) -> None:
+        """Apply the 9 row-major numbers of *matrix* before the current matrix."""
+        ...
+
+    def clip_path(self, canvas: Any, path: Any, intersect: bool, antialias: bool) -> None:
+        """Clip to (or away from, unless *intersect*) the area of the ``Path`` *path*."""
+        ...
+
+    def clip_rect(self, canvas: Any, rect: tuple[float, float, float, float], intersect: bool,
+                  antialias: bool) -> None:
+        """Clip to (or away from) the left, top, right and bottom of *rect*."""
+        ...
+
+    def clear(self, canvas: Any, color: tuple[float, float, float, float]) -> None:
+        """Replace every pixel in the clip with the straight RGBA *color*."""
+        ...
+
+    def draw_paint(self, canvas: Any, paint: PaintSpec) -> None:
+        """Fill the clip with *paint*."""
+        ...
+
+    def draw_path(self, canvas: Any, path: Any, paint: PaintSpec) -> None:
+        """Draw the ``Path`` *path*."""
+        ...
+
+    def draw_rect(self, canvas: Any, rect: tuple[float, float, float, float], paint: PaintSpec) -> None:
+        """Draw a rectangle given by its edges."""
+        ...
+
+    def draw_image(self, canvas: Any, image: Any, x: float, y: float, nearest: bool,
+                   paint: PaintSpec | None) -> None:
+        """Draw the ``Image`` *image* with its top left at ``(x, y)``."""
+        ...
+
+    def draw_picture(self, canvas: Any, picture: Any) -> None:
+        """Play *picture* back."""
+        ...
+
+    def encode(self, pixels: np.ndarray, premultiplied: bool, format: str, quality: int) -> bytes | None:
+        """*pixels* as ``"png"``, ``"jpeg"`` or ``"webp"`` bytes, or None when encoding fails."""
+        ...
+
+    def decode(self, data: bytes, srgb: bool) -> np.ndarray | None:
+        """Straight RGBA pixels of an encoded image (converted to sRGB when *srgb*), or None when unreadable."""
         ...

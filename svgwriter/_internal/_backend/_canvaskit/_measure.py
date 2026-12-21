@@ -1,18 +1,18 @@
 """
-``skia.PathMeasure`` over CanvasKit's contour measures, and stroking: ``skia.StrokeRec`` and a stroke-only Paint.
+``skia.PathMeasure`` over CanvasKit's contour measures, and stroking: ``skia.StrokeRec``.
 """
 
 from __future__ import annotations
 
 import enum
-from typing import Any, Final
+from typing import Final
 
 from ._adapter import Contour
 from ._path import Path
 from ._support import Partial, adapter, unsupported
 from ._values import Matrix, Point
 
-__all__ = ["Paint", "PathMeasure", "StrokeRec"]
+__all__ = ["DEFAULT_MITER", "PathMeasure", "StrokeRec"]
 
 DEFAULT_MITER: Final = 4.0
 
@@ -114,12 +114,6 @@ class _Join(enum.IntEnum):
     kBevel_Join = 2
 
 
-class _PaintStyle(enum.IntEnum):
-    kFill_Style = 0
-    kStroke_Style = 1
-    kStrokeAndFill_Style = 2
-
-
 class StrokeRec(Partial):
     """How a path is stroked, as ``skia.StrokeRec``."""
 
@@ -189,45 +183,3 @@ class StrokeRec(Partial):
         dst.reset()
         dst._append_commands(outline)
         return True
-
-
-class Paint(Partial):
-    """The stroke settings of ``skia.Paint`` and ``getFillPath``; color and drawing come later."""
-
-    __slots__ = ("_cap", "_join", "_miter", "_style", "_width")
-
-    Style = _PaintStyle
-    Cap = _Cap
-    Join = _Join
-    kFill_Style = _PaintStyle.kFill_Style
-    kStroke_Style = _PaintStyle.kStroke_Style
-    kStrokeAndFill_Style = _PaintStyle.kStrokeAndFill_Style
-    kButt_Cap, kRound_Cap, kSquare_Cap = _Cap
-    kMiter_Join, kRound_Join, kBevel_Join = _Join
-
-    _SETTINGS: Final = {"Style": "_style", "StrokeWidth": "_width", "StrokeCap": "_cap", "StrokeJoin": "_join",
-                        "StrokeMiter": "_miter"}
-
-    def __init__(self, **settings: Any) -> None:
-        self._style, self._width, self._cap = _PaintStyle.kFill_Style, 0.0, _Cap.kButt_Cap
-        self._join, self._miter = _Join.kMiter_Join, DEFAULT_MITER
-        for name, value in settings.items():
-            if name not in self._SETTINGS:
-                raise unsupported(f"Paint({name}=...)")
-            setattr(self, self._SETTINGS[name], value)
-
-    def getFillPath(self, src: Path, dst: Path, cullRect: Any = None, resScale: float = 1.0) -> bool:
-        """Write the area this paint covers drawing *src* into *dst*; False for a hairline, which covers none."""
-        if self._style == _PaintStyle.kStrokeAndFill_Style:
-            raise unsupported("Paint.getFillPath with stroke-and-fill")
-        record = StrokeRec(StrokeRec.kFill_InitStyle)
-        record.setResScale(resScale)
-        if self._style == _PaintStyle.kStroke_Style:
-            record.setStrokeStyle(self._width)
-            record.setStrokeParams(self._cap, self._join, self._miter)
-        if record.applyToPath(dst, src):
-            return True
-        dst.reset()
-        dst.addPath(src)
-        dst.setFillType(src.getFillType())
-        return not record.isHairlineStyle()

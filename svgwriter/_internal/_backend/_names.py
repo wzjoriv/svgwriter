@@ -14,7 +14,7 @@ GEOMETRY_NAMES: Final = frozenset({
     "Simplify", "Size", "StrokeRec",
 })
 PAINT_NAMES: Final = frozenset({
-    "BlendMode", "Color", "Color4f", "ColorChannel", "ColorFilters", "ImageFilters", "LumaColorFilter", "Paint",
+    "BlendMode", "Color", "Color4f", "ColorChannel", "ColorFilters", "GradientShader", "ImageFilters", "LumaColorFilter", "Paint",
     "PictureRecorder", "RuntimeEffect", "SamplingOptions", "FilterMode", "TableColorFilter", "TileMode",
 })
 PIXEL_NAMES: Final = frozenset({

@@ -83,7 +83,7 @@ class _AddPathMode(enum.IntEnum):
 class Path(Partial):
     """A path as ``skia.Path``: built and read in Python, measured and combined by CanvasKit."""
 
-    __slots__ = ("_coords", "_fill", "_verbs")
+    __slots__ = ("__weakref__", "_changes", "_coords", "_fill", "_verbs")
 
     Verb = _Verb
     ArcSize = _ArcSize
@@ -96,12 +96,14 @@ class Path(Partial):
         self._verbs: list[int] = [] if other is None else list(other._verbs)
         self._coords: list[tuple[float, ...]] = [] if other is None else list(other._coords)
         self._fill = PathFillType.kWinding if other is None else other._fill
+        self._changes = 0
 
     @classmethod
     def _of(cls, shape: Shape) -> Path:
         path = cls()
         path._append_commands(shape[0])
         path._fill = PathFillType(shape[1])
+        path._changes += 1
         return path
 
     def _shape(self) -> Shape:
@@ -127,6 +129,7 @@ class Path(Partial):
             self._segment(verb, values)
 
     def _inject_move(self) -> None:
+        self._changes += 1
         if not self._verbs:
             self._verbs.append(MOVE)
             self._coords.append((0.0, 0.0))
@@ -157,6 +160,7 @@ class Path(Partial):
 
     def moveTo(self, x: float, y: float) -> Path:
         """Start a contour at ``(x, y)``; a move right after a move replaces it."""
+        self._changes += 1
         if self._verbs and self._verbs[-1] == MOVE:
             self._coords[-1] = _single(x, y)
         else:
@@ -204,6 +208,7 @@ class Path(Partial):
 
     def close(self) -> Path:
         """Close the current contour."""
+        self._changes += 1
         if self._verbs and self._verbs[-1] != CLOSE:
             self._verbs.append(CLOSE)
             self._coords.append(())
@@ -212,6 +217,7 @@ class Path(Partial):
     def reset(self) -> Path:
         """Remove every contour and fill as winding."""
         self._verbs, self._coords, self._fill = [], [], PathFillType.kWinding
+        self._changes += 1
         return self
 
     rewind = reset
@@ -221,6 +227,7 @@ class Path(Partial):
         if int(fill) > PathFillType.kEvenOdd:
             raise unsupported("an inverse PathFillType")
         self._fill = PathFillType(int(fill))
+        self._changes += 1
 
     def getFillType(self) -> PathFillType:
         """The fill type."""
@@ -314,6 +321,7 @@ class Path(Partial):
             coords.append(_single(*mapped, values[4]) if verb == CONIC else _single(*mapped))
         target = self if destination is None else destination
         target._verbs, target._coords, target._fill = list(self._verbs), coords, self._fill
+        target._changes += 1
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, Path) and (self._verbs, self._coords, self._fill) == (other._verbs,

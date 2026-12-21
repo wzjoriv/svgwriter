@@ -8,9 +8,10 @@ from collections.abc import Callable
 from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._backend import lazy_backend
+from ..._internal._backend import lazy_backend, supports
 from ..._internal._render._rendering import renderable_copy
 from ...model.transform.matrix import IDENTITY, Matrix
+from .._constants import SVGDOM_FEATURE
 from ._canvas import make_surface, paint_svg, read_pixels
 from ._layers import draw_image, hidden, layers
 from ._markup import layer_markup, layer_pass
@@ -150,21 +151,27 @@ def paint_tree(
     from .._filters import needs_engine
     from ._native_text import native_text as drawable
 
+    svgdom = supports(SVGDOM_FEATURE, "raster output")
     root = renderable_copy(root, keep_text=drawable if native_text else None, color_glyphs=True,
-                           compact_batches=True, pad_spreads=pad_spreads)
+                           compact_batches=svgdom, pad_spreads=pad_spreads or not svgdom)
+    if not svgdom:
+        from ..._internal._flat._patterns import _expand_patterns
+
+        _expand_patterns(root)
     if viewport:
         root.attributes["width"], root.attributes["height"] = width, height
     if view_box is not None:
         root.attributes["viewBox"] = view_box
     parts = layers(root, needs_engine)
     with frozen_rules(), settled_text(), layer_pass(root) if len(parts) > 1 else nullcontext():
-        _paint_parts(canvas, root, parts, wrap, width, height, view, native_text)
+        _paint_parts(canvas, root, parts, wrap, width, height, view, native_text, svgdom)
 
 
 def _paint_parts(canvas: skia.Canvas, root: Element, parts: list[tuple[list[Element], Element | None]],
                  wrap: Callable[[str], str], width: float, height: float, view: Matrix,
-                 native_text: bool) -> None:
-    """Paint the layers of :func:`paint_tree`, each vector run through the SVG renderer."""
+                 native_text: bool, svgdom: bool) -> None:
+    """Paint the layers of :func:`paint_tree`, each vector run through the SVG renderer, or the shape painter
+    when the backend has none."""
     from ...model.elements import Image
     from ...model.elements.text import Text
     from .._filters import draw_filtered, needs_engine
@@ -172,7 +179,11 @@ def _paint_parts(canvas: skia.Canvas, root: Element, parts: list[tuple[list[Elem
     from ._native_text import native_text as drawable
 
     for run, item in parts:
-        if run or len(parts) == 1:
+        if not svgdom:
+            from ._shapes import paint_shapes
+
+            paint_shapes(canvas, root, run, view)
+        elif run or len(parts) == 1:
             paint_svg(canvas, layer_markup(root, wrap, hidden(root, run, needs_engine) if len(parts) > 1 else []),
                       width, height)
         if item is not None and needs_engine(item):
