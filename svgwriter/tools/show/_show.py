@@ -9,7 +9,7 @@ from collections.abc import Callable
 from typing import Any
 
 from ..._internal import _platform
-from ..._internal._pictured import VIEWERS
+from ..._internal._pictured import REDIRECT, VIEWERS
 from ...document import Document
 from ._constants import TITLE, TK_HINT
 from ._pictures import document_of, side_by_side
@@ -100,6 +100,7 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     if not items:
         raise TypeError("show() needs something to show, such as show(doc) or show(shape, other_shape)")
     document = side_by_side([document_of(item, seconds) for item in items])
+    viewer = viewer if viewer is not None else REDIRECT.get()
     if viewer is not None:
         viewer(document)
     elif window:

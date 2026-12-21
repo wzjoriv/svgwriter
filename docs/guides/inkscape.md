@@ -134,6 +134,21 @@ host.apply_theme(doc, "dark", role="accent", selection=host.selected(doc, ["box"
 host.save(doc, "from-host.png", options="dpi=192")
 ```
 
+### Apps that run svgwriter as a program
+
+An app whose own Python cannot hold svgwriter (an editor, Krita, GIMP) runs the user's Python instead:
+`python -m svgwriter run SCRIPT --json`, with the script as a file or on standard input (`-`). The
+command runs the script, takes its `doc` (or `SCRIPT:NAME`, or the last picture it showed), and prints
+one JSON object: on success `{"ok": true, "outputs": [...], "warnings": [...]}` with the SVG in
+`outputs[0]["data"]`, otherwise `{"ok": false, "error": {"type", "message", "file", "line", "column",
+"traceback"}}` with the line and column in the user's script, ready to mark in the editor. Add `-o
+drawing.png` (or `-f png`) for another format, and `--watch` to get a new report each time the file is
+saved. [The command line reference](../development/cli.md#run) lists every key and exit status.
+
+```console
+$ python -m svgwriter run card.py --json -f png
+```
+
 ### Inkscape
 
 The `plugins/inkscape` folder of the repository (also attached to each release as

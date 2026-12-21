@@ -5,6 +5,7 @@ Commands
 new                 start a design project from a preset
 build               write a project's outputs
 presets             list project presets
+run                 run a svgwriter script and write its drawing; --json reports for app plugins
 preview             serve a live page that redraws as controls move and files change
 shapes, elements    list registered composite shapes and element classes
 sizes               list named canvas sizes
@@ -28,6 +29,7 @@ from ._constants import EXIT_ERROR, EXIT_FAILURE
 from ._doctor import add_doctor_command
 from ._media import add_media_commands
 from ._project import add_project_commands
+from ._run import add_run_command
 
 __all__ = ["app", "main"]
 
@@ -44,6 +46,7 @@ def app(context: click.Context) -> None:
 
 
 add_project_commands(app)
+add_run_command(app)
 add_basic_commands(app)
 add_media_commands(app)
 add_doctor_command(app)

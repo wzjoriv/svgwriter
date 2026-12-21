@@ -25,6 +25,13 @@ __all__ = [
     "JSON_INDENT",
     "KEEP_CHOICE",
     "PRESET_COLUMN",
+    "RUN_DRAWING",
+    "RUN_FORMAT",
+    "RUN_NAME",
+    "RUN_POLL_SECONDS",
+    "RUN_SCHEMA",
+    "RUN_STDIN_NAME",
+    "STANDARD_STREAM",
     "SIZE_COLUMN",
     "SIZE_SEPARATOR",
     "STROKE_WIDTH",
@@ -51,6 +58,17 @@ DOCTOR_MARKS: Final = {True: "ok  ", False: "--  "}
 DOCTOR_FEW_FAMILIES: Final = 10
 """Below this many installed families, ``doctor`` suggests the distribution's font packages."""
 JSON_INDENT: Final = 2
+RUN_SCHEMA: Final = 1
+"""Version of the ``svgwriter run --json`` report; it grows only by new keys until this number changes."""
+RUN_NAME: Final = "__svgwriter_run__"
+"""``__name__`` of a script under ``svgwriter run``, so code guarded by ``if __name__ == "__main__":`` stays out."""
+RUN_DRAWING: Final = "doc"
+"""The module-level name ``svgwriter run`` takes the drawing from, unless ``SCRIPT:NAME`` names another."""
+RUN_FORMAT: Final = "svg"
+RUN_STDIN_NAME: Final = "<stdin>"
+RUN_POLL_SECONDS: Final = 0.3
+"""How often ``svgwriter run --watch`` checks the script for a save."""
+STANDARD_STREAM: Final = "-"
 KEEP_CHOICE: Final = "the preset's own"
 CUSTOM_SIZE: Final = "custom width and height"
 COMMON_SIZES: Final = ("a4", "a3", "a5", "letter", "slide-16:9", "slide-4:3", "video-1080p", "instagram-post",

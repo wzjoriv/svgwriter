@@ -8,6 +8,7 @@ import hashlib
 import re
 import warnings
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Any, Final
 
 from ._constants import (
@@ -23,10 +24,12 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["VIEWERS", "Pictured", "inline_html", "notebook_markup", "shows_on_github"]
+__all__ = ["REDIRECT", "VIEWERS", "Pictured", "inline_html", "notebook_markup", "shows_on_github"]
 
 VIEWERS: Final[dict[str, Callable[..., Any]]] = {}
 """How drawings are shown, filled in by ``svgwriter.tools.show``: ``"show"`` is :func:`svgwriter.show`."""
+REDIRECT: Final[ContextVar[Callable[..., Any] | None]] = ContextVar("REDIRECT", default=None)
+"""While set, the viewer of every ``show`` given none; ``svgwriter run`` keeps the pictures with it."""
 
 
 class Pictured:
