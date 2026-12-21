@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#eb4f23 icc-color(coated-cmyk-935bed, 0.0013, 0.8533, 0.9998, 0)
+#eb4f23 icc-color(coated-cmyk-d6b7eb, 0.0013, 0.8533, 0.9998, 0)
 ```
 
 ## A color space of your own
@@ -138,8 +138,13 @@ card += svg.VStack(svg.text("Gamut card", font_size=20, font_weight="bold", fill
                    svg.HStack(swatch(green, "P3 clipped"), swatch(fitted, "P3 to_gamut()"), gap=16),
                    press, balance, gap=14, padding=20, align="start", fill="white", corner_radius=14)
 card.save("03_gamut_card.svg")
-svg.registry.color_space.unregister("ycc")
 card
 ```
 
 <p align="center"><img src="outputs/17-1.svg" alt="Figure 5 of Color spaces and profiles" width="480"></p>
+
+```python
+svg.registry.color_space.unregister("ycc")
+```
+
+<p align="center"><img src="outputs/18-1.svg" alt="Figure 6 of Color spaces and profiles" width="200"></p>
