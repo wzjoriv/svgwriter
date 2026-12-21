@@ -8,7 +8,7 @@ from typing import Any, Final, NoReturn
 
 from ._adapter import Adapter
 
-__all__ = ["CANVASKIT_TITLE", "FFI_MODULE", "JS_MODULE", "Partial", "PartialType", "adapter", "install", "installed", "unsupported"]
+__all__ = ["CANVASKIT_TITLE", "FFI_MODULE", "JS_MODULE", "Partial", "PartialType", "absent", "adapter", "install", "installed", "unsupported"]
 
 CANVASKIT_TITLE: Final = "CanvasKit"
 JS_MODULE: Final = "js"
@@ -16,6 +16,13 @@ JS_MODULE: Final = "js"
 FFI_MODULE: Final = "pyodide.ffi"
 
 _state: dict[str, Adapter | None] = {"adapter": None}
+
+
+def absent(value: Any) -> bool:
+    """Whether a CanvasKit result is JavaScript ``null`` or ``undefined``."""
+    import importlib
+
+    return value is None or value is importlib.import_module(FFI_MODULE).jsnull
 
 
 def install(chosen: Adapter | None) -> None:

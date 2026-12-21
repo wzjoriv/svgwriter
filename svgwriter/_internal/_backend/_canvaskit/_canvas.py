@@ -10,11 +10,13 @@ import weakref
 from collections.abc import Iterable
 from typing import Any
 
+from ._blob import TextBlob
 from ._measure import StrokeRec
 from ._paint import Color4f, Paint, SamplingOptions, _rgba
 from ._path import Path
 from ._pixels import AlphaType, ColorType, Image, ImageInfo
 from ._support import Partial, adapter, unsupported
+from ._text import Font
 from ._values import Matrix, Rect
 
 __all__ = ["Canvas", "ClipOp", "Picture", "PictureRecorder", "Surface"]
@@ -158,6 +160,21 @@ class Canvas(Partial):
         nearest = options is None or options.nearest
         adapter().draw_image(self._handle, image, float(left), float(top), nearest,
                              None if paint is None else paint.spec())
+
+    def drawTextBlob(self, blob: TextBlob | None, x: float, y: float, paint: Paint) -> None:
+        """Draw *blob* moved by ``(x, y)``."""
+        if blob is None:
+            return
+        spec = paint.spec()
+        for run in blob._runs:
+            transforms = list(run.transforms)
+            transforms[2::4] = [value + x for value in transforms[2::4]]
+            transforms[3::4] = [value + y for value in transforms[3::4]]
+            adapter().draw_glyphs(self._handle, run.font.spec(), run.glyphs, transforms, spec)
+
+    def drawString(self, text: str, x: float, y: float, font: Font, paint: Paint) -> None:
+        """Draw *text* in *font* with its baseline starting at ``(x, y)``."""
+        self.drawTextBlob(TextBlob.MakeFromText(text, font), x, y, paint)
 
     def drawPicture(self, picture: Picture, matrix: Matrix | None = None, paint: Paint | None = None) -> None:
         """Play *picture* back, mapped by *matrix* and composited with *paint*."""

@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from typing import Any, Final
 
-from .._names import GEOMETRY_NAMES, PAINT_NAMES, PIXEL_NAMES
+from .._names import GEOMETRY_NAMES, PAINT_NAMES, PIXEL_NAMES, TEXT_NAMES
+from ._blob import RSXform, TextBlob, TextBlobBuilder
 from ._canvas import PictureRecorder, Surface
 from ._effects import DashPathEffect, DiscretePathEffect, Path1DPathEffect
 from ._measure import PathMeasure, StrokeRec
@@ -26,13 +27,14 @@ from ._paint import (
 from ._path import AsWinding, Op, Path, PathDirection, PathFillType, PathOp, Simplify
 from ._pixels import AlphaType, Codec, ColorSpace, ColorType, Data, EncodedImageFormat, Image, ImageInfo
 from ._support import CANVASKIT_TITLE, unsupported
+from ._text import Font, FontArguments, FontMgr, FontStyle, Typeface
 from ._values import IPoint, IRect, ISize, Matrix, Point, Point3, Rect, Size
 
 __all__ = ["PROVIDED_NAMES", "UNSUPPORTED_NAMES", "CanvasKitNamespace"]
 
 UNSUPPORTED_NAMES: Final = frozenset({"ImageFilters", "RuntimeEffect", "TableColorFilter"})
 """Paint names left for the filters: CanvasKit has no table filter and no runtime color filters."""
-PROVIDED_NAMES: Final = (GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES) - UNSUPPORTED_NAMES
+PROVIDED_NAMES: Final = (GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES | TEXT_NAMES) - UNSUPPORTED_NAMES
 """The skia names CanvasKit stands in for."""
 
 
@@ -52,6 +54,10 @@ class CanvasKitNamespace:
     ColorSpace = ColorSpace
     Data = Data
     FilterMode = FilterMode
+    Font = Font
+    FontArguments = FontArguments
+    FontMgr = FontMgr
+    FontStyle = FontStyle
     GradientShader = GradientShader
     Image = Image
     ImageInfo = ImageInfo
@@ -84,10 +90,14 @@ class CanvasKitNamespace:
     PathOp = PathOp
     Point = Point
     Point3 = Point3
+    RSXform = RSXform
     Rect = Rect
     Simplify = staticmethod(Simplify)
     Size = Size
     StrokeRec = StrokeRec
+    TextBlob = TextBlob
+    TextBlobBuilder = TextBlobBuilder
+    Typeface = Typeface
 
     def __init__(self, action: str | None = None) -> None:
         self._action = action

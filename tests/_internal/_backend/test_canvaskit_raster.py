@@ -64,13 +64,6 @@ def test_the_raster_frame_renderer_draws_through_canvaskit(canvaskit: SkiaAdapte
     assert "draw_path" in canvaskit.calls
 
 
-def test_text_says_it_is_not_supported_through_canvaskit_yet(canvaskit: object) -> None:
-    doc = svg.Document(40, 20)
-    doc.text("Hi", x=2, y=15)
-    with pytest.raises(ImportError, match="not supported through CanvasKit yet$"):
-        doc.export("png")
-
-
 def test_filters_say_they_are_not_supported_through_canvaskit_yet(canvaskit: object) -> None:
     doc = svg.Document(40, 20)
     doc.rect(5, 5, 10, 10, fill="red").filter = svg.filters.blur(2)

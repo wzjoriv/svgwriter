@@ -3,7 +3,8 @@
 :class:`FontBuilder` collects glyphs drawn with svgwriter shapes and writes
 ``.otf``, ``.ttf``, ``.woff`` and ``.woff2`` files, an icon stylesheet and a
 cheatsheet. Compiling needs the ``fonts`` extra (``pip install 'pysvgwriter[fonts]'``). The module is also
-the catalog of the fonts registered with ``svg.registry.font``: ``list()``, ``get(name)`` and ``swatches()``.
+the catalog of the fonts registered with ``svg.registry.font``: ``list()``, ``get(name)`` and ``swatches()``,
+and ``await fetch(url)`` downloads font files into it (in the browser, the way text gets its fonts).
 
 Examples
 --------
@@ -24,9 +25,10 @@ if TYPE_CHECKING:
 
 from ..._internal._presets import FONTS as _FONTS
 from ..._internal._presets import browsing as _browsing
+from ._fetch import fetch
 from .builder import FontBuilder
 
-__all__ = ["FontBuilder", "get", "list", "swatches"]
+__all__ = ["FontBuilder", "fetch", "get", "list", "swatches"]
 
 get: Callable[[str], Typeface]
 list, get, swatches = _browsing(_FONTS, __name__)  # noqa: A001

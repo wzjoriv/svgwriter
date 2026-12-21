@@ -10,7 +10,8 @@ from typing import Any, Final
 
 from ._adapter import Commands, Shape
 from ._js_draw import JsDrawing
-from ._support import FFI_MODULE, JS_MODULE
+from ._js_text import JsText
+from ._support import FFI_MODULE, JS_MODULE, absent
 
 __all__ = ["JsAdapter"]
 
@@ -19,11 +20,6 @@ PATH_OPS: Final = ("Difference", "Intersect", "Union", "XOR", "ReverseDifference
 CAPS: Final = ("Butt", "Round", "Square")
 JOINS: Final = ("Miter", "Round", "Bevel")
 MOVE_SIZE: Final = 3
-
-
-def _absent(value: Any) -> bool:
-    """Whether a CanvasKit result is JavaScript ``null`` or ``undefined``."""
-    return value is None or value is importlib.import_module(FFI_MODULE).jsnull
 
 
 def _commands(path: Any) -> Commands:
@@ -57,8 +53,8 @@ class _JsContour:
             piece.delete()
 
 
-class JsAdapter(JsDrawing):
-    """CanvasKit's paths, contour measures, surfaces, paints and images behind the adapter calls."""
+class JsAdapter(JsDrawing, JsText):
+    """CanvasKit's paths, contour measures, surfaces, paints, images and fonts behind the adapter calls."""
 
     def __init__(self, canvaskit: Any) -> None:
         self._ck = canvaskit
@@ -68,6 +64,7 @@ class JsAdapter(JsDrawing):
         self._caps = [getattr(canvaskit.StrokeCap, name) for name in CAPS]
         self._joins = [getattr(canvaskit.StrokeJoin, name) for name in JOINS]
         self._start_drawing()
+        self._start_text()
 
     def _path(self, shape: Shape) -> Any:
         path = self._ck.Path.MakeFromCmds(self._to_js(shape[0]))
@@ -77,7 +74,7 @@ class JsAdapter(JsDrawing):
     @staticmethod
     def _taken(path: Any) -> Shape | None:
         """The shape of a CanvasKit result, deleting it; None for no result."""
-        if _absent(path):
+        if absent(path):
             return None
         try:
             return _commands(path), int(path.getFillType().value)
@@ -149,7 +146,7 @@ class JsAdapter(JsDrawing):
         walker = self._ck.ContourMeasureIter.new(path, force_closed, precision)
         found = []
         try:
-            while not _absent(measure := walker.next()):
+            while not absent(measure := walker.next()):
                 found.append(_JsContour(measure))
         finally:
             walker.delete()
