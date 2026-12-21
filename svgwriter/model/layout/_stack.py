@@ -24,7 +24,7 @@ from ._layout import Layout
 from ._lengths import resolve
 from ._measure import _child_bbox, move, resizable, resize
 from ._overflow import note_need
-from ._sizing import clamp, constrain, limits, prepare, wraps
+from ._sizing import clamp, constrain, explicit, limits, prepare, wraps
 from ._spacer import Spacer
 
 if TYPE_CHECKING:
@@ -247,7 +247,8 @@ class Stack(Layout, StackFlow):
             (size[cross] + drop for size, drop in zip(sizes, drops, strict=True)), default=0.0)
         for entry in entries:
             child, box = entry[0], entry[1]
-            if box is None or self._align != STRETCH or isinstance(child, Spacer) or not resizable(child):
+            if (box is None or self._align != STRETCH or isinstance(child, Spacer) or not resizable(child)
+                    or explicit(child, cross)):
                 continue
             target = clamp(across, limits(child, cross, given_across, scale))
             sides: list[float | None] = [None, None]

@@ -15,7 +15,7 @@ from ._measure import _child_bbox, release, resizable, resize
 if TYPE_CHECKING:
     from ...types import SizingMode
 
-__all__ = ["clamp", "constrain", "limits", "prepare", "wraps"]
+__all__ = ["clamp", "constrain", "explicit", "limits", "prepare", "wraps"]
 
 
 def wraps(child: Element) -> bool:
@@ -39,6 +39,31 @@ def wraps(child: Element) -> bool:
     (True, False)
     """
     return bool(getattr(type(child), "wraps", False))
+
+
+def explicit(child: Element, axis: int) -> bool:
+    """Whether *child* was given an explicit size along *axis* (0 the width, 1 the height), which stacks keep.
+
+    Parameters
+    ----------
+    child : Element
+        A child of a layout group.
+    axis : int
+        0 for the width, 1 for the height.
+
+    Returns
+    -------
+    bool
+        True for a layout or text block with a ``width`` or ``height``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.layout._sizing import explicit
+    >>> explicit(svg.TextBlock("a b", width=40), 0), explicit(svg.TextBlock("a b"), 0)
+    (True, False)
+    """
+    return getattr(child, ("_width", "_height")[axis], None) is not None
 
 
 def limits(child: Element, axis: int, reference: float | None, scale: float) -> tuple[float, float]:
@@ -171,7 +196,7 @@ def constrain(child: Element, box: BBox, reference: tuple[float | None, float | 
     for axis in (0, 1):
         target: float = sizes[axis]
         room = fit[axis]
-        if room is not None and wraps(child) and target > room + TOLERANCE:
+        if room is not None and wraps(child) and not explicit(child, axis) and target > room + TOLERANCE:
             target = room
         target = clamp(target, limits(child, axis, reference[axis], scale))
         if abs(target - sizes[axis]) > TOLERANCE:

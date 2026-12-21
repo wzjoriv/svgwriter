@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from ..pathdata.data import BBox
 from ._constants import CENTER, END, SPACE_AROUND, SPACE_BETWEEN, SPACE_EVENLY, START, TOLERANCE
 from ._measure import _child_bbox, resizable, resize
-from ._sizing import constrain, limits, wraps
+from ._sizing import constrain, explicit, limits, wraps
 
 if TYPE_CHECKING:
     from ...types import SizingMode
@@ -46,7 +46,8 @@ class StackFlow:
     def _wrap_to_siblings(self, entries: list[list[Any]], given: tuple[float | None, float | None], scale: float,
                           measure: SizingMode) -> None:
         """In a column sized by its content, wrap text blocks to the widest other child instead of widening it."""
-        wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
+        wrapping = [entry for entry in entries
+                    if entry[1] is not None and wraps(entry[0]) and not explicit(entry[0], 0)]
         others = [entry[1].width for entry in entries if entry[1] is not None and not wraps(entry[0])]
         if not wrapping or not others:
             return
