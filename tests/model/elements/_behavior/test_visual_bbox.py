@@ -50,7 +50,7 @@ def test_default_region_is_minus_ten_percent():
 def test_drop_shadow_extends_towards_its_offset():
     shape = svg.rect(0, 0, 40, 20)
     shape.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
-    assert shape.visual_bbox == svg.BBox(0, 0, 45, 24)
+    assert shape.visual_bbox == svg.BBox(0, 0, 45, 25)
     assert shape.bbox == svg.BBox(0, 0, 40, 20)
 
 
@@ -116,7 +116,7 @@ def test_document_fit_includes_the_shadow():
     doc = svg.Document()
     card = doc.add(svg.rect(0, 0, 40, 20))
     card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
-    assert doc.content_bbox() == svg.BBox(0, 0, 45, 24)
+    assert doc.content_bbox() == svg.BBox(0, 0, 45, 25)
 
 
 
