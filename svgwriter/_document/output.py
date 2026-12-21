@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from .._internal._color._icc_output import IccLike, RenderingIntent
     from ..document import Document
     from ..model.attributes.protocols import TextSink
+    from ..model.color import Color
     from ..model.elements.structure import Image, Svg
     from ..motion.video import Footage
     from ..types import ColorLike, EventLike, FormatName, PathLike, PointLike, Renderer, RendererName
@@ -410,6 +411,72 @@ class Output:
         page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
         result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
         return result
+
+    def out_of_gamut(self, icc: IccLike) -> list[tuple[Element, str, Color]]:
+        """Every paint of the document that a printer's profile cannot reproduce, to fix before printing.
+
+        Each ``fill``, ``stroke``, ``stop-color``, ``flood-color``, ``lighting-color`` and
+        ``color``, as an attribute or in a ``style``, is checked as
+        :meth:`Color.in_gamut_of` checks it: the same test ``proof(gamut_warning=True)`` paints
+        in magenta, without rendering. Pixels of images are not checked; proof the page for
+        those.
+
+        Parameters
+        ----------
+        icc : bytes or str
+            The printing profile: a name from ``svg.colors.profiles`` (``"coated-cmyk"`` or one
+            you registered) or the profile bytes from the print shop.
+
+        Returns
+        -------
+        list of (Element, str, Color)
+            The element, the property name and the color, in document order; empty when
+            everything prints.
+
+        Raises
+        ------
+        UnknownNameError
+            If *icc* is an unknown profile name.
+        ValueError
+            If the bytes are not a readable profile.
+
+        See Also
+        --------
+        proof : Preview the printed page, out-of-gamut areas included.
+        Color.in_gamut_of : The same check for colors and palettes.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 20)
+        >>> _ = doc.rect(0, 0, 20, 20, fill="gold", stroke="black")
+        >>> _ = doc.rect(20, 0, 20, 20, fill="lime", id="vivid")
+        >>> [(element.id, name, color.hex) for element, name, color in doc.out_of_gamut("coated-cmyk")]
+        [('vivid', 'fill', '#00ff00')]
+        """
+        from .._internal._color._icc_constants import ICC_PAINTS
+        from .._internal._color._icc_output import output_profile
+        from .._internal._color._proof import lab_out_of_gamut
+        from ..model.color import Color, as_color
+
+        found: list[tuple[Element, str, Color]] = []
+        for element in cast("Document", self).root.iter():
+            for key, value in element.attributes.items():
+                pairs = value.items() if key == "style" and hasattr(value, "items") else ((key, value),)
+                for name, paint in pairs:
+                    if name not in (*ICC_PAINTS, "color") or not isinstance(paint, (str, Color)):
+                        continue
+                    try:
+                        color = paint if isinstance(paint, Color) else as_color(paint)
+                    except (TypeError, ValueError):
+                        continue
+                    if not color.shape:
+                        found.append((element, name, color))
+        if not found:
+            return []
+        lab = np.array([color._in("lab") for _, _, color in found], dtype=float)
+        outside = lab_out_of_gamut(lab, output_profile(icc))
+        return [entry for entry, out in zip(found, outside.tolist(), strict=True) if out]
 
     def _png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
         """PNG bytes of the drawing, for previews (``export("png")`` is the public way)."""

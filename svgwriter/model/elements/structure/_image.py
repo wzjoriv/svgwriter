@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     import numpy as np
 
     from ....types import AlphaLike, LengthLike, PathLike, Pivot, PointLike, StyleLike, TransformLike
-    from ...color import Color
+    from ...color import Color, LookLike
     from ._pixel_arrays import PixelMode, PixelSpace
 else:
     np = lazy_numpy(globals())
@@ -553,6 +553,51 @@ class Image(
         gray = self._rebuilt(self._require().grayscale())
         copy = self.clone()
         copy.attributes[HREF] = gray
+        return copy
+
+    def grade(self, look: LookLike, *, amount: float = 1.0) -> Image:
+        """A color graded copy: the pixels through a look, a ``.cube`` 3D LUT or an RGB device link.
+
+        Parameters
+        ----------
+        look : str, os.PathLike, bytes or lcms2.Profile
+            A path to a ``.cube`` file or an ICC device link, the bytes of either, a loaded
+            ``lcms2.Profile``, or a name registered with ``svg.registry.profile``.
+        amount : float, optional
+            How much of the look: 0 keeps the pixels, 1 applies it fully. Defaults to 1.0.
+
+        Returns
+        -------
+        Image
+            A new image with sRGB pixels and the same placement; this one is unchanged.
+
+        Raises
+        ------
+        TypeError
+            If the image links to a file rather than embedding pixels.
+        FileNotFoundError
+            If a path names no file.
+        ValueError
+            If the profile is not an RGB to RGB look.
+
+        See Also
+        --------
+        Pixels.grade : The same on pixels.
+        svgwriter.colors.to_cube : Write a look of your own as a ``.cube`` file.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> import svgwriter as svg
+        >>> cool = svg.colors.to_cube(lambda c: c * [0.8, 0.9, 1.0], size=5).encode()
+        >>> img = svg.Image(np.ones((2, 2, 3)), x=5)
+        >>> graded = img.grade(cool)
+        >>> graded.x, graded.to_array()[0, 0].astype(float).round(2).tolist()
+        (5.0, [0.8, 0.9, 1.0])
+        """
+        graded = self._rebuilt(self._require().grade(look, amount=amount))
+        copy = self.clone()
+        copy.attributes[HREF] = graded
         return copy
 
     def encode(self, format: str = "png", *, quality: int = 90) -> bytes:

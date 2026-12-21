@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     import numpy as np
 
     from ....types import AlphaLike, ArrayLike, ColorSpaceName
-    from ...color import ColorSpace
+    from ...color import ColorSpace, LookLike
     from ._pixels import Pixels
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
@@ -278,6 +278,53 @@ class PixelArrays:
         oklab[..., 1:] = 0.0
         alpha = self.alpha if np.isscalar(self.alpha) else np.array(self.alpha)
         return cast("Pixels", type(self)(np.ascontiguousarray(to_srgb(oklab, "oklab")[..., :1]), alpha))
+
+    def grade(self, look: LookLike, *, amount: float = 1.0) -> Pixels:
+        """The pixels color graded through a look: a ``.cube`` 3D LUT or an RGB device link.
+
+        The look is applied to the sRGB view, clipped to ``0..1`` as a LUT covers that range;
+        alpha is kept. A file is read once and reused until it changes.
+
+        Parameters
+        ----------
+        look : str, os.PathLike, bytes or lcms2.Profile
+            A path to a ``.cube`` file or an ICC device link, the bytes of either, a loaded
+            ``lcms2.Profile``, or a name registered with ``svg.registry.profile``.
+        amount : float, optional
+            How much of the look: 0 keeps the pixels, 1 applies it fully, values between mix
+            the two. Defaults to 1.0.
+
+        Returns
+        -------
+        Pixels
+            New sRGB ``(H, W, 3)`` pixels; these stay unchanged.
+
+        Raises
+        ------
+        FileNotFoundError
+            If a path names no file.
+        ValueError
+            If the profile is not an RGB to RGB look.
+
+        See Also
+        --------
+        svgwriter.colors.to_cube : Write a look of your own as a ``.cube`` file.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> warm = svg.colors.to_cube(lambda c: c * [1.0, 0.9, 0.8], size=9)
+        >>> pixels = svg.Pixels.from_array([[[1.0, 1.0, 1.0]]])
+        >>> pixels.grade(warm.encode()).to_array().astype(float).round(2).tolist()
+        [[[1.0, 0.9, 0.8]]]
+        >>> pixels.grade(warm.encode(), amount=0.5).to_array().astype(float).round(2).tolist()
+        [[[1.0, 0.95, 0.9]]]
+        """
+        from ...color import grade_rgb
+
+        rgb = self.rgba()[..., :3]
+        alpha = self.alpha if np.isscalar(self.alpha) else np.array(self.alpha)
+        return cast("Pixels", type(self)(np.ascontiguousarray(grade_rgb(rgb, look, amount)), alpha))
 
 
 def _normalize(array: np.ndarray, *, bounded: bool = False) -> np.ndarray:

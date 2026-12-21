@@ -257,6 +257,7 @@ __all__ = [
     "ACCENT",
     "PREVIEW_FONT",
     "LABEL_SIZE",
+    "PROFILE_CARD_CHARACTERS",
     "HEADING_SIZE",
     "EASE_BOX",
     "EASE_PLOT_SAMPLES",
@@ -427,6 +428,8 @@ STROKE: Final = 1.0
 ACCENT: Final = "crimson"
 PREVIEW_FONT: Final = "Helvetica, Arial, sans-serif"
 LABEL_SIZE: Final = 10.0
+PROFILE_CARD_CHARACTERS: Final = 18
+"""Characters of a profile description shown on its catalog card."""
 HEADING_SIZE: Final = 16.0
 EASE_BOX: Final = 100.0
 EASE_PLOT_SAMPLES: Final = 64

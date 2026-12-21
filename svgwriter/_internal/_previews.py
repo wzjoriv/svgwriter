@@ -23,6 +23,7 @@ from ._constants import (
     OUTLINE,
     PAGE_PREVIEW,
     PREVIEW_FONT,
+    PROFILE_CARD_CHARACTERS,
     RULER_MAX,
     RULER_MIN,
     RULER_TICKS,
@@ -496,11 +497,31 @@ def _registry_sample(registry: Any, name: str) -> Any:
         from ..model.layout import Callout
 
         return Callout("Hi!", shape=name, stroke=OUTLINE)
+    if kind == "profile":
+        return _profile_card(entry)
     if kind == "font":
         group = _group()
         group.text("Aa", x=0, y=0, font_family=entry.svg_value(), font_size=HEADING_SIZE * 2, fill=OUTLINE)
         return group
     return None
+
+
+def _profile_card(profile: Any) -> Any:
+    """A card naming an ICC profile: its description, color space and class, and an RGB profile's gamma."""
+    space = str(getattr(profile.color_space, "value", profile.color_space))
+    kind = str(getattr(profile.device_class, "value", profile.device_class))
+    lines = [str(profile.description or space)[:PROFILE_CARD_CHARACTERS], f"{space} {kind}"]
+    if space == "RGB" and kind != "link":
+        try:
+            lines.append(f"gamma {profile.estimate_gamma():.2g}")
+        except Exception:  # noqa: BLE001 - a profile without a single gamma just shows less
+            pass
+    group = _group()
+    group.rect(0, 0, SAMPLE_SIZE * 2, LABEL_SIZE * (len(lines) + 1), rx=LABEL_SIZE / 2, fill="none", stroke=OUTLINE,
+               stroke_width=STROKE)
+    for row, text in enumerate(lines):
+        _label(group, text, LABEL_SIZE / 2, LABEL_SIZE * (row + 1.3), size=LABEL_SIZE * 0.8)
+    return group
 
 
 def _theme_chip(theme: Any) -> Any:
