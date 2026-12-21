@@ -6,7 +6,14 @@ from __future__ import annotations
 
 import os
 
-from ._constants import COMMANDS, PYODIDE, PYODIDE_UNAVAILABLE, PYTHON_CAPABILITIES, SYSTEM_FONTS, TOOL_CAPABILITIES
+from ._constants import (
+    COMMANDS,
+    PYODIDE,
+    PYODIDE_UNAVAILABLE,
+    PYTHON_CAPABILITIES,
+    SYSTEM_FONTS,
+    TOOL_CAPABILITIES,
+)
 from ._system import System, system
 
 __all__ = ["install_hint", "system_packages_hint"]
