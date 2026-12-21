@@ -108,7 +108,10 @@ def test_in_the_browser_canvaskit_on_the_page_is_attached(browser: types.SimpleN
 
     attached: list[object] = []
     page_canvaskit = browser.CanvasKit = object()
-    monkeypatch.setattr(_canvaskit, "attach", lambda found: (attached.append(found), _canvaskit.install(object())))
+    from .skia_adapter import SkiaAdapter
+
+    monkeypatch.setattr(_canvaskit, "attach",
+                        lambda found: (attached.append(found), _canvaskit.install(SkiaAdapter())))
     try:
         assert BACKENDS.get("canvaskit").usable()
         assert active("path geometry").__name__ == "canvaskit"

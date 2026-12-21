@@ -9,7 +9,17 @@ from __future__ import annotations
 
 import skia
 
-from svgwriter._internal._backend._canvaskit._adapter import CLOSE, CONIC, CUBIC, LINE, MOVE, QUAD, VERB_SIZES
+from svgwriter._internal._backend._canvaskit._adapter import (
+    CLOSE,
+    CONIC,
+    CUBIC,
+    LINE,
+    MOVE,
+    QUAD,
+    VERB_SIZES,
+    Adapter,
+    Contour,
+)
 
 FILLS = (skia.PathFillType.kWinding, skia.PathFillType.kEvenOdd)
 OPS = (skia.PathOp.kDifference_PathOp, skia.PathOp.kIntersect_PathOp, skia.PathOp.kUnion_PathOp,
@@ -49,7 +59,7 @@ def to_shape(path):
     return None if path is None else (to_commands(path), FILLS.index(path.getFillType()))
 
 
-class SkiaContour:
+class SkiaContour(Contour):
     def __init__(self, path, force_closed, precision, index):
         self._measure = skia.PathMeasure(path, force_closed, precision)
         for _ in range(index):
@@ -71,7 +81,7 @@ class SkiaContour:
         return to_commands(piece)
 
 
-class SkiaAdapter:
+class SkiaAdapter(Adapter):
     """Stands in for CanvasKit; counts its calls so tests can see what crossed over."""
 
     def __init__(self):
