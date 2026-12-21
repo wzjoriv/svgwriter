@@ -1,11 +1,12 @@
 // Runs cases.py in Pyodide under Node with CanvasKit loaded through svgwriter's own loader; prints JSON lines.
-// Usage: node run.mjs <node_modules with pyodide and canvaskit-wasm> <svgwriter checkout>
+// Usage: node run.mjs <node_modules with pyodide and canvaskit-wasm> <svgwriter checkout> [font files as JSON]
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const [modules, checkout] = process.argv.slice(2).map((part) => path.resolve(part));
+const [modules, checkout] = process.argv.slice(2, 4).map((part) => path.resolve(part));
+const fontFiles = JSON.parse(process.argv[4] ?? "[]");
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MARK = "PARITY-RESULTS ";
 const RASTER_MARK = "RASTER-RESULTS ";
@@ -21,7 +22,10 @@ globalThis.fetch = async (address, ...rest) => String(address).startsWith("file:
 
 const { loadPyodide } = await import(pathToFileURL(path.join(modules, "pyodide", "pyodide.mjs")).href);
 const pyodide = await loadPyodide();
-for (const [folder, mount] of [[checkout, "/checkout"], [here, "/harness"]]) {
+const fontFolders = [...new Set(fontFiles.map((file) => path.dirname(file)))];
+const fonts = fontFiles.map((file) => `/fonts${fontFolders.indexOf(path.dirname(file))}/${path.basename(file)}`);
+const mounts = [[checkout, "/checkout"], [here, "/harness"], ...fontFolders.map((folder, index) => [folder, `/fonts${index}`])];
+for (const [folder, mount] of mounts) {
     pyodide.FS.mkdir(mount);
     pyodide.FS.mount(pyodide.FS.filesystems.NODEFS, { root: folder }, mount);
 }
@@ -30,12 +34,13 @@ const canvaskit = pathToFileURL(path.join(modules, "canvaskit-wasm", "bin", "ful
 const results = await pyodide.runPythonAsync(`
 import sys
 import micropip
-await micropip.install(["tomlkit", "click", "python-lcms2"])
+await micropip.install(["tomlkit", "click", "python-lcms2", "uharfbuzz", "fonttools"])
 sys.path[:0] = ["/checkout", "/harness"]
 from svgwriter._internal._backend._canvaskit import load
 await load(${JSON.stringify(canvaskit)})
 import json
 import cases
+cases.register_fonts(${JSON.stringify(fonts)})
 json.dumps([cases.results(), cases.raster_results(), cases.timings()])
 `);
 const [geometry, raster, timing] = JSON.parse(results);

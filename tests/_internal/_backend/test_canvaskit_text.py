@@ -225,3 +225,25 @@ def test_heights_come_from_the_os2_table(backend: str) -> None:
     sk = active("measuring text")
     metrics = sk.Font(sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(_flex())), 20).getMetrics()
     assert (metrics.fXHeight, metrics.fCapHeight) == pytest.approx((10, 14))
+
+
+def _color_font() -> bytes:
+    """The box font with 'A' also drawn in color from one red COLR layer."""
+    ttlib = pytest.importorskip("fontTools.ttLib")
+    colr = pytest.importorskip("fontTools.colorLib.builder")
+    font = ttlib.TTFont(io.BytesIO(box_font("SvgwColorBox")))
+    font["COLR"] = colr.buildCOLR({"A": [("A", 0)]})
+    font["CPAL"] = colr.buildCPAL([[(1.0, 0.0, 0.0, 1.0)]])
+    out = io.BytesIO()
+    font.save(out)
+    return out.getvalue()
+
+
+def test_color_glyphs_draw_in_color(backend: str, clean_fonts: None) -> None:
+    svg.registry.font(_color_font())
+    text = svg.Text("A", x=5, y=40, font_family="SvgwColorBox", font_size=40)
+    assert [bool(box.color) for box in text.glyph_boxes()] == [True]
+    doc = svg.Document(60, 50)
+    doc.add(text)
+    red, green = _rgba(doc.export("png"))[25, 15, :2]
+    assert red > 0.9 > 0.1 > green

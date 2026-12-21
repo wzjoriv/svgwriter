@@ -344,6 +344,13 @@ class Typeface(Partial):
             self._outlines = hb.Font(hb.Face(self._data))
         return self._outlines
 
+    def _color_glyph(self, glyph: int) -> bool:
+        """Whether *glyph* is drawn in color (COLR layers or paint), so it has no plain outline, as in skia."""
+        face = self._outline_font().face
+        if not (face.has_color_layers or face.has_color_paint):
+            return False
+        return bool(face.get_glyph_color_layers(glyph)) or bool(face.glyph_has_color_paint(glyph))
+
     def __repr__(self) -> str:
         return f"Typeface({self.getFamilyName()!r}, {self.fontStyle()!r})"
 
@@ -539,13 +546,15 @@ class Font(Partial):
         return 0.0 if extents is None else extents.y_bearing * self._size / typeface.getUnitsPerEm()
 
     def getPath(self, glyph: int) -> Path | None:
-        """The outline of *glyph* at this size, origin on the baseline; None past the face's glyphs."""
+        """The outline of *glyph* at this size on the baseline; empty for a color glyph, None past the face's."""
         typeface = self.getTypeface()
         if not 0 <= glyph < max(typeface.countGlyphs(), 1):
             return None
         scale = self._size / typeface.getUnitsPerEm()
         pen = _Pen(scale * self._scale_x, scale, -self._skew_x)
-        typeface._outline_font().draw_glyph_with_pen(glyph, pen)
+        outlines = typeface._outline_font()
+        if not typeface._color_glyph(glyph):
+            outlines.draw_glyph_with_pen(glyph, pen)
         return pen.path
 
     def getPaths(self, glyphs: Sequence[int]) -> list[Path | None]:

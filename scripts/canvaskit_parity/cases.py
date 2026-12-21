@@ -1,6 +1,9 @@
 """
 Cases run through skia on desktop and through CanvasKit in Pyodide: geometry gives text to compare, raster cases
 give encoded images to compare pixel by pixel, and the timings say what drawing through CanvasKit costs.
+
+Text needs the same fonts on both sides, so :func:`register_fonts` registers the files it is given (DejaVu Sans as
+itself and as ``sans-serif``, plus an emoji and a variable font when found) before any case runs.
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import svgwriter as svg
 from svgwriter import ops
 
 DRAWS = 2000
+TEXTS = 100
 
 
 def _raw():
@@ -63,7 +67,7 @@ CASES = {
 def results() -> str:
     """Every case's result (or its error) as JSON text."""
     found = {}
-    for name, case in CASES.items():
+    for name, case in {**CASES, **TEXT_CASES}.items():
         try:
             found[name] = str(case())
         except Exception as error:  # noqa: BLE001
@@ -164,10 +168,125 @@ def _demo():
     return doc
 
 
+FAMILY = "DejaVu Sans"
+EMOJI_FAMILY = "Segoe UI Emoji"
+VARIABLE_FAMILY = "Bahnschrift"
+FOUND: set[str] = set()
+
+
+def register_fonts(paths: list[str]) -> None:
+    """Register DejaVu Sans (also as ``sans-serif``) and, when given, the emoji and variable fonts."""
+    from pathlib import Path
+
+    files = [Path(path) for path in paths]
+    family = [path for path in files if path.name.startswith("DejaVuSans") and "Mono" not in path.name
+              and "Display" not in path.name]
+    for name in (FAMILY, "sans-serif"):
+        svg.registry.font(*family, name=name, replace=True)
+    FOUND.add(FAMILY)
+    for path in files:
+        if path.name.lower() == "seguiemj.ttf":
+            svg.registry.font(path, replace=True)
+            FOUND.add(EMOJI_FAMILY)
+        elif path.name.lower() == "bahnschrift.ttf":
+            svg.registry.font(path, replace=True)
+            FOUND.add(VARIABLE_FAMILY)
+
+
 def _text():
-    doc = svg.Document(80, 30)
-    doc.text("Hi", x=5, y=20)
+    doc = svg.Document(160, 40)
+    doc.text("Hello, world", x=5, y=26, font_family=FAMILY, font_size=18)
     return doc
+
+
+def _styled():
+    doc = svg.Document(220, 70)
+    doc.text("Bold red", x=5, y=25, font_family=FAMILY, font_size=20, font_weight="bold", fill="#dc2626")
+    doc.text("Oblique, underlined", x=5, y=55, font_family=FAMILY, font_size=16, font_style="italic",
+             text_decoration="underline", fill="#1d4ed8", stroke="#111827", stroke_width=0.5)
+    return doc
+
+
+def _wrapped():
+    doc = svg.Document(200, 120)
+    doc.add(svg.TextBlock("A wrapped text block keeps its words on lines that fit the width it is given.",
+                          width=180, x=10, y=10, padding=4, align="center"))
+    return doc
+
+
+def _kerning():
+    doc = svg.Document(220, 70)
+    doc.text("AVATAR Wavy To", x=5, y=28, font_family=FAMILY, font_size=24)
+    doc.text("AVATAR Wavy To", x=5, y=60, font_family=FAMILY, font_size=24, font_kerning="none")
+    return doc
+
+
+def _chart():
+    doc = svg.Document(320, 220)
+    doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9, "Q4": 15}))
+    return doc
+
+
+def _demo_text():
+    doc = _demo()
+    doc.text("svgwriter", x=20, y=290, font_family=FAMILY, font_size=22, font_weight="bold", fill="#0f172a")
+    doc.add(svg.Text("rotated", x=330, y=60, font_family=FAMILY, font_size=14, transform="rotate(-30 330 60)"))
+    return doc
+
+
+def _emoji():
+    doc = svg.Document(120, 40)
+    doc.text("Hi", x=5, y=28, font_family=FAMILY, font_size=22)
+    doc.text("\U0001F600\U0001F44D\U0001F3FD", x=40, y=28, font_family=EMOJI_FAMILY, font_size=22)
+    return doc
+
+
+def _variable():
+    doc = svg.Document(200, 70)
+    doc.text("Light", x=5, y=28, font_family=VARIABLE_FAMILY, font_size=24, font_weight=300)
+    doc.text("Bold", x=5, y=60, font_family=VARIABLE_FAMILY, font_size=24, font_weight=700)
+    return doc
+
+
+def _outline():
+    """The outline's ink box and length: skia on Windows may give a curve as a cubic where HarfBuzz has a quad."""
+    from svgwriter._internal._typography._fonts import font_for
+    from svgwriter._internal._typography._outlines import glyph_outline
+
+    font = font_for("g", FAMILY, 31)
+    outline = glyph_outline(font, font.textToGlyphs("g")[0])
+    return ops.exact_bbox(outline), round(ops.length(outline), 3)
+
+
+def _metrics():
+    from svgwriter._internal._typography._fonts import font_for
+
+    found = font_for("x", FAMILY, 20).getMetrics()
+    return found.fAscent, found.fDescent, found.fLeading, found.fXHeight, found.fCapHeight
+
+
+def _bbox(text: str, **style):
+    return svg.Text(text, x=0, y=0, font_family=FAMILY, **style).bbox
+
+
+TEXT_CASES = {
+    "text bbox": lambda: _bbox("Hello, world", font_size=18),
+    "bold italic bbox": lambda: _bbox("Bold italic", font_size=18, font_weight="bold", font_style="italic"),
+    "kerned bbox": lambda: _bbox("AVATAR", font_size=40),
+    "text block size": lambda: svg.TextBlock("Words wrap to fit the width given.", width=90).bbox,
+    "glyph outline": lambda: _outline(),
+    "font metrics": lambda: _metrics(),
+}
+TEXT_RASTER = {
+    "text": lambda: _text().export("png"),
+    "styled text": lambda: _styled().export("png"),
+    "wrapped text block": lambda: _wrapped().export("png"),
+    "kerning": lambda: _kerning().export("png"),
+    "chart with labels": lambda: _chart().export("png"),
+    "demo drawing with text": lambda: _demo_text().export("png"),
+}
+OPTIONAL_RASTER = {EMOJI_FAMILY: ("emoji", lambda: _emoji().export("png")),
+                   VARIABLE_FAMILY: ("variable font", lambda: _variable().export("png"))}
 
 
 RASTER = {
@@ -182,14 +301,13 @@ RASTER = {
     "demo drawing webp": lambda: _demo().export("webp"),
     "repr png": lambda: _shapes()._repr_png_(),
 }
-TEXT_CASE = "text"
-"""Draws text: through skia it gives an image, through CanvasKit the error saying text is not supported yet."""
 
 
 def raster_results() -> str:
     """Each raster case's encoded image in base64 (or its error) as JSON text."""
     found = {}
-    for name, case in {**RASTER, TEXT_CASE: lambda: _text().export("png")}.items():
+    optional = {name: case for family, (name, case) in OPTIONAL_RASTER.items() if family in FOUND}
+    for name, case in {**RASTER, **TEXT_RASTER, **optional}.items():
         try:
             found[name] = base64.b64encode(case()).decode("ascii")
         except Exception as error:  # noqa: BLE001
@@ -235,6 +353,16 @@ def timings() -> str:
     found = {name: _per_draw(draw) for name, draw in
              (("cached path and paint", cached), ("new path", fresh_path), ("new paint", fresh_paint),
               ("rect", rect))}
+    start = time.perf_counter()
+    for index in range(TEXTS):
+        _bbox(f"Label {index}", font_size=12 + index % 7)
+    found["100 text bboxes, ms"] = (time.perf_counter() - start) * 1e3
+    start = time.perf_counter()
+    for index in range(3):
+        block = svg.TextBlock(f"Text layout {index} measures every word of a paragraph and wraps it to the width. " * 4,
+                              width=240, font_family=FAMILY)
+        assert block.bbox.width > 0
+    found["text block layout, ms"] = (time.perf_counter() - start) / 3 * 1e3
     demo = _demo()
     demo.export("png")
     start = time.perf_counter()
