@@ -14,8 +14,16 @@ __all__ = ["BINDING", "lazy_backend", "rebind"]
 
 BINDING: Final = "sk"
 """The global name modules bind the backend to."""
+FOR_ACTION: Final = "for_action"
+"""The namespace method giving a view whose errors name the module's action."""
 
 _BOUND: list[tuple[dict[str, Any], str]] = []
+
+
+def _for_action(namespace: Any, action: str) -> Any:
+    """*namespace* as one module binds it: a backend with per-module errors gives a view naming *action*."""
+    view = getattr(namespace, FOR_ACTION, None)
+    return namespace if view is None else view(action)
 
 
 class _Pending:
@@ -28,7 +36,7 @@ class _Pending:
         self._action = action
 
     def __getattr__(self, name: str) -> Any:
-        loaded = active(self._action)
+        loaded = _for_action(active(self._action), self._action)
         self._namespace[BINDING] = loaded
         return getattr(loaded, name)
 
@@ -69,7 +77,7 @@ def lazy_backend(namespace: dict[str, Any], action: str) -> Any:
     loaded = _state["namespace"]
     if loaded is None and _state["chosen"] is None and SKIA_MODULE in sys.modules:
         loaded = active(action)
-    return loaded if loaded is not None else _Pending(namespace, action)
+    return _for_action(loaded, action) if loaded is not None else _Pending(namespace, action)
 
 
 def rebind() -> None:

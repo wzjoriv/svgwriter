@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from svgwriter._internal._backend import NAMES
+from svgwriter._internal._backend._names import GEOMETRY_NAMES
 
 PACKAGE = Path(__file__).resolve().parents[3] / "svgwriter"
 
@@ -32,3 +33,19 @@ def test_skia_provides_each_name(name: str) -> None:
     import skia
 
     assert hasattr(skia, name)
+
+
+@pytest.mark.parametrize("name", sorted(GEOMETRY_NAMES))
+def test_each_backend_provides_each_geometry_name(namespace: object, name: str) -> None:
+    assert getattr(namespace, name) is not None
+
+
+@pytest.mark.parametrize("name", sorted(NAMES - GEOMETRY_NAMES - {"Paint"}))
+def test_canvaskit_names_the_action_for_the_rest(canvaskit: object, name: str) -> None:
+    from svgwriter._internal._backend import lazy_backend
+
+    space: dict[str, object] = {}
+    space["sk"] = lazy_backend(space, "raster output")
+    with pytest.raises(ImportError, match=rf"^raster output needs skia's {name}, which is not supported through "
+                                          "CanvasKit yet$"):
+        getattr(space["sk"], name)

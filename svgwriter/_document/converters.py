@@ -13,11 +13,10 @@ from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
-from .._internal._backend import lazy_backend
-from .._internal._lazy import loaded_instance
+from .._internal._backend import backend_instance, lazy_backend, require
 from .._internal._platform import missing
 from .._internal._presets import CONVERTERS, Converter
-from ._constants import EFFECT_DPI, RASTER_REPRS
+from ._constants import EFFECT_DPI, RASTER_REPRS, SVGCANVAS_FEATURE
 
 if TYPE_CHECKING:
     import skia as sk
@@ -167,7 +166,7 @@ class SkiaConverter(Converter):
         return _picture(document)
 
     def draws_on(self, target: object) -> bool:
-        return loaded_instance(target, "skia", "Canvas")
+        return backend_instance(target, "Canvas")
 
     def draw_on(self, document: Document, target: Any) -> None:
         from .._internal._render._rendering import view_matrix
@@ -179,7 +178,7 @@ class SkiaConverter(Converter):
                        view=view_matrix(document, width, height), viewport=True)
 
     def reads(self, item: object) -> bool:
-        return loaded_instance(item, "skia", "Picture") or loaded_instance(item, "skia", "Path")
+        return backend_instance(item, "Picture") or backend_instance(item, "Path")
 
     def read(self, item: Any) -> Element:
         if isinstance(item, sk.Path):
@@ -187,6 +186,7 @@ class SkiaConverter(Converter):
             from ..ops import from_skia
 
             return Path(from_skia(item))
+        require(SVGCANVAS_FEATURE, "reading a skia picture")
         stream = sk.DynamicMemoryWStream()
         canvas = sk.SVGCanvas.Make(item.cullRect(), stream)
         canvas.drawPicture(item)

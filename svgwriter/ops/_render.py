@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
 
-from .._internal._backend import lazy_backend
+from .._internal._backend import lazy_backend, require
 from .._internal._constants import DEFAULT_QUALITY
 from .._internal._render._rendering import view_matrix
 from ..model.attributes.viewbox import ViewBox
 from ..model.units.lengths import Length, Unit
-from ._constants import CHANNEL_MAX, FORMATS
+from ._constants import CHANNEL_MAX, ENCODE_FEATURES, FORMATS
 from ._raster import make_surface, paint_svg, paint_tree, read_pixels, render_tree
 
 if TYPE_CHECKING:
@@ -293,9 +293,12 @@ def encode_image(image: Any, format: str = "png", *, quality: int = DEFAULT_QUAL
     True
     """
     try:
-        kind = getattr(sk, FORMATS[format.lower()])
+        name = FORMATS[format.lower()]
     except KeyError:
         raise ValueError(f"unknown image format {format!r}; expected one of {sorted(FORMATS)}") from None
+    if name in ENCODE_FEATURES:
+        require(ENCODE_FEATURES[name], f"{format} encoding")
+    kind = getattr(sk, name)
     data = image.encodeToData(kind, quality)
     if data is None:
         raise ValueError(f"skia could not encode {format}")

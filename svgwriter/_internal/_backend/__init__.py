@@ -11,6 +11,6 @@ from __future__ import annotations
 
 from ._names import NAMES
 from ._proxy import lazy_backend
-from ._registry import BACKENDS, Backend, active, select
+from ._registry import BACKENDS, Backend, active, backend_instance, require, select
 
-__all__ = ["BACKENDS", "NAMES", "Backend", "active", "lazy_backend", "select"]
+__all__ = ["BACKENDS", "NAMES", "Backend", "active", "backend_instance", "lazy_backend", "require", "select"]

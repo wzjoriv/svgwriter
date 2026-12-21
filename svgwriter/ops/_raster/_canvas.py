@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ..._internal._backend import lazy_backend
-from .._constants import CHANNEL_MAX, PIXEL_EPSILON
+from ..._internal._backend import lazy_backend, require
+from .._constants import CHANNEL_MAX, PIXEL_EPSILON, SVGDOM_FEATURE
 
 if TYPE_CHECKING:
     import skia
@@ -43,6 +43,7 @@ def make_surface(width: float, height: float, scale: float, background: ColorLik
 
 def paint_svg(canvas: skia.Canvas, text: str, width: float, height: float) -> None:
     """Draw SVG *text* onto *canvas* with skia's SVG renderer."""
+    require(SVGDOM_FEATURE, "drawing SVG text")
     data = text.encode("utf-8")
     dom = sk.SVGDOM.MakeFromStream(sk.MemoryStream(data, True))
     if dom is None:
