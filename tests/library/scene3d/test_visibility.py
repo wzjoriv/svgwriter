@@ -53,11 +53,12 @@ def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int)
     return color.reshape(size, size, 3)
 
 
-def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options) -> float:
+def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, reference: scene3d.Node | None = None,
+              **options) -> float:
     doc = svg.Document(SIZE, SIZE)
     doc.add(scene3d.View3D(world, camera, width=SIZE, height=SIZE, background="white", **options))
     drawn = doc.to_object("numpy")[..., :3].astype(float) * 255
-    expected = _ray_cast(world, camera, SIZE)
+    expected = _ray_cast(world if reference is None else reference, camera, SIZE)
     same = np.ones(expected.shape[:2], dtype=bool)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
@@ -65,6 +66,33 @@ def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options)
     same[[0, -1], :] = same[:, [0, -1]] = False
     wrong = (np.abs(drawn - expected).max(axis=-1) > 40) & same
     return float(wrong.sum() / same.sum())
+
+
+def _letters(convex: bool) -> scene3d.World:
+    """Two words passing through each other, fronts and backs in one color and sides in another; with
+    *convex*, every face is cut into the convex pieces the renderer paints (for the ray cast)."""
+    world = scene3d.World()
+    for content, turn, (cap, side) in (("e3", 0, ("#2040d0", "#d03020")), ("%B", 35, ("#20a040", "#c0a020"))):
+        word = scene3d.text(content, depth=0.4, size=1.4)
+        faces = word.face_list()
+        if convex:
+            split = word._convex_split()
+            assert split is not None
+            faces = [piece.tolist() for piece in split[0]]
+            owners = split[1]
+        else:
+            owners = np.arange(len(faces))
+        flat = np.abs(word.face_normals[owners][:, 2]) > 0.99
+        holder = world.add(scene3d.Group3D()).rotate_y(turn)
+        for mask, color in ((flat, cap), (~flat, side)):
+            holder.add(scene3d.Mesh(word.vertices, [face for face, keep in zip(faces, mask, strict=True) if keep],
+                                    material=scene3d.Flat(color)))
+    return world
+
+
+def test_letters_with_holes_and_hollows_paint_in_the_right_order() -> None:
+    camera = scene3d.PerspectiveCamera(fov=45).orbit(azimuth=30, elevation=20, distance=3.2)
+    assert _mismatch(_letters(False), camera, _letters(True)) < MISMATCH
 
 
 def _interpenetrating() -> scene3d.World:

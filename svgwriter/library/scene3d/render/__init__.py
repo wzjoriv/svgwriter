@@ -160,6 +160,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         toward = unit(view[:3, :3] @ as_point_3d(light, "light direction"))
     aspect = width / height
     parts: list[Polygons] = []
+    outlines: list[Polygons] = []
     solids: list[np.ndarray] = []
     planes: list[np.ndarray] = []
     shown: list[np.ndarray] = []
@@ -184,7 +185,16 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
                                double_sided=mesh.material.double_sided)
         here = face_planes(faces)
         material = mesh.material
-        parts.append(Polygons.from_faces(faces, np.arange(total, total + count), corners))
+        ids = np.arange(total, total + count)
+        entire = Polygons.from_faces(faces, ids, corners)
+        outlines.append(entire)
+        split = mesh._convex_split()
+        if split is None:
+            parts.append(entire)
+        else:
+            points = transform_points(matrix, mesh.vertices)
+            flip = np.linalg.det(matrix[:3, :3]) < 0
+            parts.append(Polygons.from_list([points[piece[::-1] if flip else piece] for piece in split[0]], ids[split[1]]))
         solids.append(faces)
         planes.append(here)
         shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
@@ -212,7 +222,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
             ranks = np.empty(total, dtype=np.intp)
             ranks[np.lexsort((np.concatenate(priorities), np.concatenate(orders)))] = np.arange(total)
             valid = np.abs(face_plane[:, :3]).sum(axis=1) > 0
-            return build(world.take(valid), np.concatenate(clusters), ranks, epsilon, face_plane)
+            return build(world.take(valid[world.source]), np.concatenate(clusters), ranks, epsilon, face_plane)
 
         tree = cached(geometry_key(keys), make)  # type: ignore[arg-type]
         frame = np.asarray(camera.world_matrix)
@@ -222,7 +232,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         fragments = Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source)
         fragments = clip(fragments, view_planes(camera, aspect), epsilon)
     else:
-        fragments = world.take(show)
+        fragments = world.take(show[world.source])
         fragments = clip(Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source),
                          view_planes(camera, aspect), epsilon)
         depth = -fragments.points[:, 2]
@@ -244,7 +254,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
     hexes = np.ravel(Color(shade()).hex)
     polygons = flat.split_list()
     groups = _join_runs(flat, polygons, 1e-9 * max(width, height))
-    whole = _whole_faces(world, [int(flat.source[group[0]]) for group in groups
+    whole = _whole_faces(Polygons.join(outlines), [int(flat.source[group[0]]) for group in groups
                                  if len(group) > 1 and len(group) == pieces[flat.source[group[0]]]],
                          view, camera, aspect, width, height, epsilon)
     faces_out: list[Face] = []
