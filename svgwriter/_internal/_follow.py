@@ -20,7 +20,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
-from ._constants import FOLLOW_KEY, FOLLOW_LEAF_TAGS, FOLLOW_LOST
+from ._constants import FOLLOW_KEY, FOLLOW_LEAF_TAGS, FOLLOW_LOST, FOLLOW_PASS
 from ._errors import FollowCycleError, FollowWarning
 from ._frames import space_matrix, top_space
 from ._generation import attributes_stamp, generation
@@ -33,8 +33,9 @@ __all__ = ["box_exit", "box_in", "follow", "follow_now", "follow_one", "holding"
 _LIVE: weakref.WeakValueDictionary[int, Any] = weakref.WeakValueDictionary()
 """Every follower, by ``id``."""
 
-_STATE: list[Any] = [None, set(), 0]
-"""The generation of the last full pass, the ids of followers being redrawn now, and how many outputs hold them."""
+_STATE: list[Any] = [None, set(), 0, 0]
+"""The generation of the last full pass, the ids of followers being redrawn now, how many outputs hold them, and
+how many times a follower started following."""
 
 
 def track(element: Element) -> None:
@@ -51,6 +52,7 @@ def track(element: Element) -> None:
     _LIVE[id(element)] = element
     element.__dict__.pop(FOLLOW_KEY, None)
     _STATE[0] = None
+    _STATE[3] += 1
 
 
 def untrack(element: Element) -> None:
@@ -84,8 +86,14 @@ def is_follower(element: Any) -> bool:
     return _LIVE.get(id(element)) is element
 
 
-def follow() -> None:
+def follow(root: Element | None = None) -> None:
     """Redraw every follower whose sources changed since it was drawn.
+
+    Parameters
+    ----------
+    root : Element, optional
+        Only redraw the followers in the tree *root* is in; a follower draws from its own tree only, so the
+        others are left for when their tree is output. Defaults to None (every follower).
 
     Examples
     --------
@@ -95,15 +103,24 @@ def follow() -> None:
     >>> a, b = doc.rect(0, 0, 10, 10), doc.rect(40, 0, 10, 10)
     >>> wire = doc.line(a, b)
     >>> _ = b.translate(40, 0)
-    >>> follow()
+    >>> follow(doc.root)
     >>> str(wire.d)
     'M10 5 L80 5'
     """
     if not _LIVE or _STATE[0] is generation() or _STATE[2]:
         return
-    for element in list(_LIVE.values()):
+    if root is None:
+        for element in list(_LIVE.values()):
+            _update(element, ())
+        _STATE[0] = generation()
+        return
+    home = top_space(root)
+    seen = home.__dict__.get(FOLLOW_PASS)
+    if seen is not None and seen[0] is generation() and seen[1] == _STATE[3]:
+        return
+    for element in [element for element in _LIVE.values() if top_space(element) is home]:
         _update(element, ())
-    _STATE[0] = generation()
+    object.__setattr__(home, FOLLOW_PASS, (generation(), _STATE[3]))
 
 
 def follow_one(element: Element) -> None:
@@ -126,9 +143,9 @@ def follow_one(element: Element) -> None:
 
 
 @contextmanager
-def holding() -> Generator[None, None, None]:
-    """Bring every follower up to date, then keep them as they are for the block (output changes the tree for a
-    while, with role classes and effects, and puts it back).
+def holding(root: Element | None = None) -> Generator[None, None, None]:
+    """Bring the followers in *root*'s tree (None: every follower) up to date, then keep every follower as it is
+    for the block (output changes the tree for a while, with role classes and effects, and puts it back).
 
     Examples
     --------
@@ -142,7 +159,7 @@ def holding() -> Generator[None, None, None]:
     ...     str(wire.d)
     'M10 5 L40 5'
     """
-    follow()
+    follow(root)
     _STATE[2] += 1
     try:
         yield

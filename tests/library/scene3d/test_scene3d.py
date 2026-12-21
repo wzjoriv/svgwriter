@@ -169,6 +169,36 @@ def test_theme_palette_names_follow_the_active_theme() -> None:
     assert material.rgb == svg.themes.light.palette["accent"].rgb
 
 
+def test_palette_names_follow_the_document_theme_when_written() -> None:
+    dark, light = svg.themes.dark.palette["accent"].hex, svg.themes.light.palette["accent"].hex
+    doc = svg.Document(100, 100, theme="dark")
+    view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _orbit(), width=100, height=100))
+    view.translate(5, 0)
+    written = doc.to_string()
+    assert "translate" in written and light.lower() not in written.lower()
+    assert view.faces and doc.to_string() == written
+    flat = svg.Document(100, 100, theme="dark")
+    flat.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
+    assert dark.lower() in flat.to_string().lower()
+
+
+def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
+    class Night(svg.video.Scene):
+        width, height, theme = 100, 100, "dark"
+
+        def build(self, doc: svg.Document) -> None:
+            doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
+
+    written = Night().document.to_string().lower()
+    assert svg.themes.dark.palette["accent"].hex.lower() in written
+    assert svg.themes.light.palette["accent"].hex.lower() not in written
+
+
+def test_plain_colors_are_not_redrawn_for_another_theme() -> None:
+    view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), _orbit())
+    assert "_painted" not in view.__dict__
+
+
 def test_view_is_a_group_sized_to_the_viewport() -> None:
     world = scene3d.World(background="white")
     world.add(scene3d.sphere(segments=12, rings=6))
@@ -246,3 +276,23 @@ def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
     box = scene3d.box()
     moved = scene3d.Mesh(box.vertices, box.faces, face_colors=["red"] * 6).transformed(svg.Matrix3D.scale(2, 2, 2))
     assert moved.face_colors is not None and moved.face_colors.shape == (6, 3)
+
+
+def test_a_world_light_stays_put_as_the_camera_turns() -> None:
+    ball = scene3d.sphere(material=scene3d.Lambert("white", ambient=0.0), segments=12, rings=6)
+
+    def lit_side(azimuth: float, light: tuple[float, float, float] | None) -> float:
+        view = scene3d.View3D(ball, _orbit(azimuth=azimuth, elevation=0), width=100, height=100, light=light)
+        brightest = max(view.faces, key=lambda face: sum(svg.Color(str(face.fill)).rgb))
+        box = brightest.bbox
+        assert box is not None
+        return box.center.x - view.project((0, 0, 0)).x
+
+    assert lit_side(0, (1, 0, 0)) > 0 and lit_side(180, (1, 0, 0)) < 0
+    assert lit_side(0, None) < 0 and lit_side(180, None) < 0
+    saved = scene3d.View3D(ball, _orbit(), light=(1, 0, 0))
+    params = saved.to_params()
+    assert params is not None and params["light"] == [1.0, 0.0, 0.0]
+    assert scene3d.View3D.from_params(params).to_string() == saved.to_string()
+    with pytest.raises(ValueError, match="light direction"):
+        scene3d.View3D(ball, _orbit(), light=(1, 0))  # type: ignore[arg-type]

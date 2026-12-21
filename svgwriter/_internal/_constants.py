@@ -135,6 +135,7 @@ __all__ = [
     "FOLLOW_KEY",
     "FOLLOW_LEAF_TAGS",
     "FOLLOW_LOST",
+    "FOLLOW_PASS",
     "GUIDE_COLOR",
     "GUIDE_LOCKED",
     "GUIDE_ORIENTATION",
@@ -232,6 +233,7 @@ __all__ = [
     "RTL_ANCHORS",
     "SUGGESTIONS",
     "MEMBER_HINTS",
+    "METHOD_HINTS",
     "LIST_ALL_NAMES",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
@@ -381,6 +383,8 @@ FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"
 """The instance field set while a follower has warned that a source left its document."""
+FOLLOW_PASS: Final = "_follow_pass_seen"
+"""The instance field on a tree's root holding the generation of the last pass over its followers."""
 FOLLOW_LEAF_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image"})
 """Elements whose box follows from their own attributes and their ancestors', so a follower tells they moved
 without measuring them."""
@@ -696,6 +700,8 @@ FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
 MEMBER_HINTS: Final = {"text": "text_content"}
 """Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
+METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
+"""Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
 """A registry with at most this many names lists them all in its unknown-name message."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}

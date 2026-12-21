@@ -161,7 +161,7 @@ def play(*, filled: bool = False) -> dict[str, Element]:
 @ICONS.register(name="ui.pause")
 def pause(*, filled: bool = False) -> dict[str, Element]:
     """Two upright bars."""
-    bars = [Rect(6, 5, 4, 14, rx=1, stroke=INK), Rect(14, 5, 4, 14, rx=1, stroke=INK)]
+    bars = [Rect(6, 5, 4, 14, rx=1), Rect(14, 5, 4, 14, rx=1)]
     if filled:
         for bar in bars:
             bar.fill = INK
@@ -171,7 +171,7 @@ def pause(*, filled: bool = False) -> dict[str, Element]:
 @ICONS.register(name="ui.stop")
 def stop(*, filled: bool = False) -> dict[str, Element]:
     """A rounded square."""
-    square = Rect(5.5, 5.5, 13, 13, rx=2, stroke=INK)
+    square = Rect(5.5, 5.5, 13, 13, rx=2)
     if filled:
         square.fill = INK
     return {"stop": square}

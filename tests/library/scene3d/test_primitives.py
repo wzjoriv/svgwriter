@@ -1,0 +1,78 @@
+"""The rounded box, the prism and extrude."""
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+from svgwriter import scene3d
+
+
+def _faces_out(mesh: scene3d.Mesh) -> bool:
+    """Whether every face with an area points away from the mesh's center (true for convex solids)."""
+    middle = (mesh.vertices.max(axis=0) + mesh.vertices.min(axis=0)) / 2
+    centers = np.array([mesh.vertices[face].mean(axis=0) for face in mesh.face_list()]) - middle
+    normals = mesh.face_normals
+    real = np.linalg.norm(normals, axis=1) > 0
+    return bool(((normals * centers).sum(axis=1)[real] > 0).all())
+
+
+@pytest.mark.parametrize("make", [lambda: scene3d.box(2, 1, 1.5, radius=0.3), lambda: scene3d.prism(3),
+                                  lambda: scene3d.prism(7, radius=1, height=0.2),
+                                  lambda: scene3d.extrude([(0, 0), (2, 0), (2, 1), (0, 1)]),
+                                  lambda: scene3d.extrude([(0, 1), (2, 1), (2, 0), (0, 0)]),
+                                  lambda: scene3d.extrude(svg.circle(0, 0, 1), depth=0.2)])
+def test_new_primitives_face_outwards(make) -> None:
+    assert _faces_out(make())
+
+
+def test_rounded_box_keeps_its_size_and_sharp_box_is_unchanged() -> None:
+    soft = scene3d.box(2, 1, 1.5, radius=0.5, segments=2)
+    assert np.ptp(soft.vertices, axis=0).tolist() == [2.0, 1.0, 1.5]
+    sharp = scene3d.box(2, 1, 1.5, radius=0)
+    assert sharp.vertices.tolist() == scene3d.box(2, 1, 1.5).vertices.tolist() and len(sharp.faces) == 6
+    corner = soft.vertices[np.argmax(soft.vertices.sum(axis=1))]
+    assert np.linalg.norm(corner - [0.5, 0.0, 0.25]) == pytest.approx(0.5)
+
+
+def test_rounded_box_checks_its_radius() -> None:
+    with pytest.raises(ValueError, match="radius"):
+        scene3d.box(1, 1, 1, radius=0.6)
+    with pytest.raises(ValueError, match="segments"):
+        scene3d.box(radius=0.1, segments=0)
+
+
+def test_prism_has_polygon_ends_and_a_front_side() -> None:
+    column = scene3d.prism(4, radius=1, height=2)
+    assert column.face_sizes.tolist() == [4] * 6
+    front = column.face_normals[2:][np.argmax(column.face_normals[2:, 2])]
+    assert front.tolist() == pytest.approx([0, 0, 1])
+    with pytest.raises(ValueError, match="3 sides"):
+        scene3d.prism(2)
+
+
+def test_extrude_reads_points_y_up_and_shapes_y_down() -> None:
+    gable = scene3d.extrude([(-1, 0), (1, 0), (0, 0.5)], depth=2)
+    assert gable.face_sizes.tolist() == [3, 3, 4, 4, 4]
+    assert gable.vertices[:, 1].max() == pytest.approx(0.5) and gable.vertices[:, 2].tolist().count(1.0) == 3
+    drawn = scene3d.extrude("M0 0 H4 V2 H0 Z", depth=1)
+    assert drawn.vertices[:, 1].min() == pytest.approx(-2) and drawn.vertices[:, 1].max() == pytest.approx(0)
+    rounded = scene3d.extrude(svg.rect(0, 0, 4, 2, rx=0.5))
+    assert rounded.face_sizes[0] > 4 and np.ptp(rounded.vertices[:, :2], axis=0).tolist() == pytest.approx([4, 2])
+
+
+def test_extrude_checks_its_outline() -> None:
+    with pytest.raises(ValueError, match="one closed outline"):
+        scene3d.extrude("M0 0 H1 V1 Z M3 3 H4 V4 Z")
+    with pytest.raises(ValueError, match="3 distinct"):
+        scene3d.extrude([(0, 0), (1, 0), (1, 0)])
+    with pytest.raises(ValueError, match="no area"):
+        scene3d.extrude([(0, 0), (1, 0), (2, 0)])
+    with pytest.raises(ValueError, match="positive"):
+        scene3d.extrude([(0, 0), (1, 0), (0, 1)], depth=0)
+
+
+def test_new_primitives_are_registered_and_render() -> None:
+    assert {"prism", "extrude"} <= set(svg.registry.shape3d.list())
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=6)
+    for mesh in (scene3d.box(radius=0.2), scene3d.prism(), scene3d.extrude(svg.rect(-1, -0.5, 2, 1, rx=0.3), 0.4)):
+        assert scene3d.View3D(mesh, camera).faces
