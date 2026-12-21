@@ -8,18 +8,18 @@ import enum
 import warnings
 from typing import TYPE_CHECKING
 
-from .._internal._lazy import lazy_skia
+from .._internal._backend import lazy_backend
 from ..model.pathdata.commands import ClosePath
 from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..types import Geometry
 else:
-    skia = lazy_skia(globals(), "path geometry")
+    sk = lazy_backend(globals(), "path geometry")
 
 __all__ = ["BooleanOperation", "combine", "difference", "intersection", "simplify", "union", "xor"]
 
@@ -93,8 +93,8 @@ def combine(first: Geometry, second: Geometry, operation: BooleanOperation) -> P
     """
     a_data, a_evenodd = geometry_data(first)
     b_data, b_evenodd = geometry_data(second)
-    result = skia.Op(filled_path(a_data, a_evenodd), filled_path(b_data, b_evenodd),
-                     getattr(skia.PathOp, operation.value))
+    result = sk.Op(filled_path(a_data, a_evenodd), filled_path(b_data, b_evenodd),
+                     getattr(sk.PathOp, operation.value))
     if result is None:
         raise ValueError(f"skia could not compute the {operation.name.lower()} of these outlines")
     return _checked(from_skia(result), [a_data, b_data], operation.name.lower())
@@ -144,7 +144,7 @@ def union(first: Geometry, *others: Geometry) -> PathData:
         operands.append(data)
         paths.append(filled_path(data, evenodd))
     while len(paths) > 1:
-        merged = [skia.Op(a, b, skia.PathOp.kUnion_PathOp) for a, b in zip(paths[::2], paths[1::2], strict=False)]
+        merged = [sk.Op(a, b, sk.PathOp.kUnion_PathOp) for a, b in zip(paths[::2], paths[1::2], strict=False)]
         if any(path is None for path in merged):
             raise ValueError("skia could not compute the union of these outlines")
         paths = merged + paths[len(merged) * 2:]
@@ -265,7 +265,7 @@ def simplify(item: Geometry) -> PathData:
     'M0 0 L10 0 L10 10 L0 10 Z'
     """
     data, evenodd = geometry_data(item)
-    result = skia.Simplify(filled_path(data, evenodd))
+    result = sk.Simplify(filled_path(data, evenodd))
     if result is None:
         raise ValueError("skia could not simplify this outline")
     return from_skia(result)

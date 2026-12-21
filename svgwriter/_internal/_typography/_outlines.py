@@ -8,16 +8,16 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from .._lazy import lazy_skia
+from .._backend import lazy_backend
 from .._presets import FONTS
 from ._font_constants import OUTLINE_CACHE, PATH_EM
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...model.pathdata import PathData
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["glyph_outline"]
 
@@ -27,8 +27,8 @@ _KEPT: dict[tuple[int, int], _Outline | None] = {}
 
 def _scalable(path: Any) -> bool:
     """Whether scaling *path* gives exactly the path skia makes at the larger size (no conics, nonzero fill)."""
-    return (path.getFillType() == skia.PathFillType.kWinding
-            and not path.getSegmentMasks() & int(skia.Path.kConic_SegmentMask))
+    return (path.getFillType() == sk.PathFillType.kWinding
+            and not path.getSegmentMasks() & int(sk.Path.kConic_SegmentMask))
 
 
 def _recorded(path: Any) -> _Outline:

@@ -8,7 +8,7 @@ from collections.abc import Callable
 from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from ..._internal._render._rendering import renderable_copy
 from ...model.transform.matrix import IDENTITY, Matrix
 from ._canvas import make_surface, paint_svg, read_pixels
@@ -17,12 +17,13 @@ from ._markup import layer_markup, layer_pass
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.attributes.viewbox import ViewBox
     from ...model.elements.core import Element
     from ...types import ColorLike
 else:
-    skia = lazy_skia(globals(), "raster output")
+    sk = lazy_backend(globals(), "raster output")
 
 __all__ = ["paint_tree", "render_tree"]
 

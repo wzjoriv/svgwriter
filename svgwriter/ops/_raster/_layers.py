@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import CONTAINERS, NEAREST_RENDERING, VISIBLE_OVERFLOW
-from ..._internal._lazy import lazy_skia
 from ..._internal._render._layers import (
     ancestry,
     drawable_order,
@@ -24,13 +24,14 @@ from .._constants import CHANNEL_MAX, CONCEALED
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.elements.core import Element
     from ...model.elements.structure import Image
     from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
 else:
-    skia = lazy_skia(globals(), "raster output")
+    sk = lazy_backend(globals(), "raster output")
 
 __all__ = ["concealed", "draw_image", "hidden", "layers", "local_box", "referenced", "skia_matrix"]
 
@@ -101,7 +102,7 @@ def _chain(image: Element, root: Element) -> list[Element]:
 
 def skia_matrix(m: Matrix) -> skia.Matrix:
     """*m* as a ``skia.Matrix``."""
-    return skia.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1)
+    return sk.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1)
 
 
 def referenced(element: Element, name: str) -> Element | None:
@@ -226,7 +227,7 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     rgba = image.to_array(mode="rgba")
     premultiplied = np.concatenate([rgba[..., :3] * rgba[..., 3:], rgba[..., 3:]], axis=-1)
     pixels = np.ascontiguousarray(np.clip(np.rint(premultiplied * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8))
-    picture = skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+    picture = sk.Image.fromarray(pixels, colorType=sk.kRGBA_8888_ColorType, alphaType=sk.kPremul_AlphaType)
     canvas.save()
     canvas.concat(skia_matrix(view))
     group_masks: list[tuple[Element, Element, skia.Matrix]] = []
@@ -239,19 +240,19 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
         group_mask = referenced(node, "mask") if node is not image else None
         if group_mask is not None:  # an ancestor's mask: masks the picture in that ancestor's user space
             group_masks.append((group_mask, node, canvas.getTotalMatrix()))
-            canvas.saveLayer(None, skia.Paint())
+            canvas.saveLayer(None, sk.Paint())
     mask = referenced(image, "mask")
-    canvas.saveLayer(None, skia.Paint())
+    canvas.saveLayer(None, sk.Paint())
     m = image_matrix(image)
     canvas.save()
     box = image_viewport(image)
     if box is not None and str(image.get("overflow", "hidden")) not in VISIBLE_OVERFLOW:
-        canvas.clipRect(skia.Rect.MakeXYWH(box.x, box.y, box.width, box.height), doAntiAlias=True)
-    canvas.concat(skia.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1))
-    paint = skia.Paint(AntiAlias=True)
+        canvas.clipRect(sk.Rect.MakeXYWH(box.x, box.y, box.width, box.height), doAntiAlias=True)
+    canvas.concat(sk.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1))
+    paint = sk.Paint(AntiAlias=True)
     paint.setAlphaf(opacity)
     nearest = str(computed(image, "image-rendering", "auto", [])) in NEAREST_RENDERING
-    sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)
+    sampling = sk.SamplingOptions(sk.FilterMode.kNearest if nearest else sk.FilterMode.kLinear)
     canvas.drawImage(picture, 0, 0, sampling, paint)
     canvas.restore()
     if mask is not None:

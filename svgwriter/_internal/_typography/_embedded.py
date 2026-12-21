@@ -15,8 +15,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from .._backend import lazy_backend
 from .._constants import FONT_CACHE
-from .._lazy import lazy_skia
 from ._font_constants import (
     BASE64_MARKER,
     DATA_URI,
@@ -29,11 +29,11 @@ from ._font_constants import (
 from ._font_match import FaceStyle, describe
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...model.elements.core import Element
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["DocumentFaces", "document_faces", "document_fonts", "face_rules"]
 
@@ -129,7 +129,7 @@ def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     blob = _read(address, folder)
     if not blob:
         return None
-    typeface = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(blob))
+    typeface = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(blob))
     if typeface is None:
         return None
     return typeface, hashlib.blake2b(blob, digest_size=16).hexdigest()

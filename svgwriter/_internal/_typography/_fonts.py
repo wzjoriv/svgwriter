@@ -9,6 +9,7 @@ import warnings
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
+from .._backend import lazy_backend
 from .._constants import (
     BOLD_WEIGHT,
     COLOR_GLYPH_TABLES,
@@ -27,7 +28,6 @@ from .._constants import (
     PERCENT,
     SUGGESTIONS,
 )
-from .._lazy import lazy_skia
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
 from ._embedded import document_faces
@@ -35,11 +35,11 @@ from ._font_match import FaceStyle, instance, match_rank, static_font
 from ._variations import Axes, varied
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...types import FontWeight
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["cluster_font", "color_font", "font_for", "font_key", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
 
@@ -118,32 +118,32 @@ def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: boo
 
 def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
     """The skia font for a CSS family list, weight and slant; warns when the family is missing."""
-    slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
+    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
     families = [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
     for family in families:
         face = registered_face(family, weight_value(weight), italic)
         if face is not None:
-            return skia.Font(face, size)
+            return sk.Font(face, size)
     typeface = None
     for family in families or [DEFAULT_FAMILY]:
         for concrete in generic_candidates(family):
-            match = skia.Typeface(concrete, skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
+            match = sk.Typeface(concrete, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
             if match.getFamilyName().lower() == concrete.lower():
-                return skia.Font(match, size)
-        candidate = skia.Typeface(family, skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
+                return sk.Font(match, size)
+        candidate = sk.Typeface(family, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
         if family.lower() in GENERIC_FAMILIES or candidate.getFamilyName().lower() == family.lower():
             typeface = candidate
             break
     if typeface is None:
-        typeface = skia.Typeface(families[-1], skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
+        typeface = sk.Typeface(families[-1], sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
         warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
                       stacklevel=4)
-    return skia.Font(typeface, size)
+    return sk.Font(typeface, size)
 
 
 def _font_hint(families: list[str]) -> str:
     """`` (did you mean 'Roboto'?)`` for the first of *families* close to a registered or installed font."""
-    manager = skia.FontMgr.RefDefault()
+    manager = sk.FontMgr.RefDefault()
     known = [*FONTS.list(), *(manager.getFamilyName(index) for index in range(manager.countFamilies()))]
     lowered = {name.lower(): name for name in known}
     for family in families:
@@ -202,18 +202,18 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     font = resolve_font(font_family, size, weight, italic, axes)
     if not char or font.unicharToGlyph(ord(char[0])):
         return font
-    slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
-    style = skia.FontStyle(weight_value(weight), NORMAL_WIDTH, slant)
+    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
+    style = sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant)
     if scans_fallback():
         name = _scanned_family(ord(char[0]), weight_value(weight), italic)
     else:
         family = font.getTypeface().getFamilyName()
         hints = [language] if language else []
-        match = skia.FontMgr.RefDefault().matchFamilyStyleCharacter(family, style, hints, ord(char[0]))
+        match = sk.FontMgr.RefDefault().matchFamilyStyleCharacter(family, style, hints, ord(char[0]))
         name = match.getFamilyName() if match is not None else None
     if name is None:
         return font
-    return varied(skia.Font(skia.Typeface(name, style), size), axes)
+    return varied(sk.Font(sk.Typeface(name, style), size), axes)
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
@@ -222,13 +222,13 @@ def _scanned_family(code: int, weight: int, italic: bool) -> str | None:
 
     skia-python's character matching crashes on macOS, so fallback there searches the families itself.
     """
-    manager = skia.FontMgr.RefDefault()
-    slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
-    style = skia.FontStyle(weight, NORMAL_WIDTH, slant)
+    manager = sk.FontMgr.RefDefault()
+    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
+    style = sk.FontStyle(weight, NORMAL_WIDTH, slant)
     installed = [manager.getFamilyName(index) for index in range(manager.countFamilies())]
     for name in dict.fromkeys([*fallback_families(), *installed]):
-        typeface = skia.Typeface(name, style)
-        if typeface.getFamilyName().lower() == name.lower() and skia.Font(typeface).unicharToGlyph(code):
+        typeface = sk.Typeface(name, style)
+        if typeface.getFamilyName().lower() == name.lower() and sk.Font(typeface).unicharToGlyph(code):
             return name
     return None
 

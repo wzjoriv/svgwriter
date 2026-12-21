@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any
 
-from .._internal._lazy import lazy_skia
+from .._internal._backend import lazy_backend
 from .._internal._page import effect_length
 from .._internal._presets import PATH_EFFECTS
 from ..model.pathdata.data import PathData
@@ -29,20 +29,20 @@ from ._constants import (
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..types import Geometry, LengthLike, StampOrient
 else:
-    skia = lazy_skia(globals(), "path effects")
+    sk = lazy_backend(globals(), "path effects")
 
 __all__ = ["dash", "roughen", "stamp", "taper"]
 
 
 def _apply(item: Geometry, effect: Any) -> PathData:
     data, evenodd = geometry_data(item)
-    result = skia.Path()
+    result = sk.Path()
     if effect is None or not effect.filterPath(result, filled_path(data, evenodd),
-                                               skia.StrokeRec(skia.StrokeRec.kHairline_InitStyle), None):
+                                               sk.StrokeRec(sk.StrokeRec.kHairline_InitStyle), None):
         raise ValueError("the path effect produced nothing for this outline")
     return from_skia(result)
 
@@ -91,7 +91,7 @@ def roughen(item: Geometry, segment: LengthLike | None = None, deviation: Length
     size = min(bounds.width(), bounds.height()) or max(bounds.width(), bounds.height())
     if size > 0:
         pieces, wobble = min(pieces, size / ROUGHEN_FIT[0]), min(wobble, size / ROUGHEN_FIT[1])
-    return _apply(item, skia.DiscretePathEffect.Make(pieces, wobble, int(seed)))
+    return _apply(item, sk.DiscretePathEffect.Make(pieces, wobble, int(seed)))
 
 
 def dash(item: Geometry, *intervals: LengthLike, offset: LengthLike = 0.0) -> PathData:
@@ -131,7 +131,7 @@ def dash(item: Geometry, *intervals: LengthLike, offset: LengthLike = 0.0) -> Pa
         lengths *= 2
     if max(lengths) <= 0:
         raise ValueError("dashes need at least one positive length")
-    return _apply(item, skia.DashPathEffect.Make(lengths, effect_length(offset, item)))
+    return _apply(item, sk.DashPathEffect.Make(lengths, effect_length(offset, item)))
 
 
 def stamp(item: Geometry, shape: Geometry, spacing: LengthLike | None = None, *, offset: LengthLike = 0.0,
@@ -174,8 +174,8 @@ def stamp(item: Geometry, shape: Geometry, spacing: LengthLike | None = None, *,
     if orient not in STAMP_STYLES:
         raise ValueError(f"orient must be one of {', '.join(STAMP_STYLES)}, got {orient!r}")
     data, evenodd = geometry_data(shape)
-    style = getattr(skia.Path1DPathEffect, STAMP_STYLES[orient])
-    return _apply(item, skia.Path1DPathEffect.Make(filled_path(data, evenodd), step, effect_length(offset, item),
+    style = getattr(sk.Path1DPathEffect, STAMP_STYLES[orient])
+    return _apply(item, sk.Path1DPathEffect.Make(filled_path(data, evenodd), step, effect_length(offset, item),
                                                    style))
 
 
@@ -232,8 +232,8 @@ def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
     else:
         profile = [effect_length(None, item, value) for value in TAPER_WIDTHS]
     data, evenodd = geometry_data(item)
-    measure = skia.PathMeasure(filled_path(data, evenodd), False)
-    outline = skia.Path()
+    measure = sk.PathMeasure(filled_path(data, evenodd), False)
+    outline = sk.Path()
     while True:
         length = measure.getLength()
         if length > 0:

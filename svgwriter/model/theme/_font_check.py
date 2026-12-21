@@ -9,15 +9,15 @@ import warnings
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import GENERIC_FAMILIES, SUGGESTIONS
-from ..._internal._lazy import lazy_skia
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from .theme import Theme
 else:
-    skia = lazy_skia(globals(), "font discovery")
+    sk = lazy_backend(globals(), "font discovery")
 
 __all__ = ["check_families"]
 
@@ -28,7 +28,7 @@ _CHECKED: set[str] = set()
 def _installed() -> dict[str, str] | None:
     """Installed font families by lower-case name; None without skia (in Pyodide), which finds them."""
     try:
-        manager = skia.FontMgr.RefDefault()
+        manager = sk.FontMgr.RefDefault()
     except ImportError:
         return None
     return {name.lower(): name for name in (manager.getFamilyName(i) for i in range(manager.countFamilies()))}

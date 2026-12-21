@@ -10,17 +10,18 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import OBJECT_BOUNDING_BOX, PERCENT, USER_SPACE, VIEWPORT_AXES
-from ..._internal._lazy import lazy_skia
 from .._constants import CHANNEL_MAX, FILTER_REGION_DEFAULT
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.elements.core import Element
     from ...model.pathdata.data import BBox
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["Frame", "filter_region", "image_source"]
 
@@ -49,7 +50,7 @@ def _rect(element: Element, box: BBox | None, viewport: tuple[float, float], bou
         value = element.get(name)
         values[name] = fallback[name] if value is None else _length(
             value, sizes[axis], bounding, origins[axis] if name in ("x", "y") else 0.0)
-    return skia.Rect.MakeXYWH(values["x"], values["y"], values["width"], values["height"])
+    return sk.Rect.MakeXYWH(values["x"], values["y"], values["width"], values["height"])
 
 
 def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[float, float],
@@ -86,10 +87,10 @@ def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[flo
         return None
     start, size = FILTER_REGION_DEFAULT
     if bounding and box is not None:
-        default = skia.Rect.MakeXYWH(box.x + start * box.width, box.y + start * box.height,
+        default = sk.Rect.MakeXYWH(box.x + start * box.width, box.y + start * box.height,
                                      size * box.width, size * box.height)
     else:
-        default = skia.Rect.MakeXYWH(start * viewport[0], start * viewport[1], size * viewport[0], size * viewport[1])
+        default = sk.Rect.MakeXYWH(start * viewport[0], start * viewport[1], size * viewport[0], size * viewport[1])
     return _rect(filter_element, box, viewport, bounding, default)
 
 
@@ -164,8 +165,8 @@ class Frame:
             The subregion.
         """
         rect = _rect(primitive, self.box, self.viewport, self.bounding, default) or default
-        clipped = skia.Rect(rect.left(), rect.top(), rect.right(), rect.bottom())
-        return clipped if clipped.intersect(self.region) else skia.Rect.MakeEmpty()
+        clipped = sk.Rect(rect.left(), rect.top(), rect.right(), rect.bottom())
+        return clipped if clipped.intersect(self.region) else sk.Rect.MakeEmpty()
 
 
 def _fitted(columns: int, rows: int, area: skia.Rect, ratio_text: object) -> skia.Rect:
@@ -175,7 +176,7 @@ def _fitted(columns: int, rows: int, area: skia.Rect, ratio_text: object) -> ski
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
         PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
     m = fit_box(area.width(), area.height(), columns, rows, ratio)
-    return skia.Rect.MakeXYWH(area.left() + m.e, area.top() + m.f, columns * m.a, rows * m.d)
+    return sk.Rect.MakeXYWH(area.left() + m.e, area.top() + m.f, columns * m.a, rows * m.d)
 
 
 def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
@@ -202,16 +203,16 @@ def image_source(primitive: Element, area: skia.Rect, frame: Frame) -> Any:
         rgba = link.rgba()
         premultiplied = np.concatenate([rgba[..., :3] * rgba[..., 3:], rgba[..., 3:]], axis=-1)
         pixels = np.ascontiguousarray(np.clip(np.rint(premultiplied * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8))
-        image = skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+        image = sk.Image.fromarray(pixels, colorType=sk.kRGBA_8888_ColorType, alphaType=sk.kPremul_AlphaType)
         rows, columns = pixels.shape[:2]
         placed = _fitted(columns, rows, area, primitive.get("preserveAspectRatio"))
-        return skia.ImageFilters.Image(image, skia.Rect.MakeWH(columns, rows), placed,
-                                       skia.SamplingOptions(skia.FilterMode.kLinear))
+        return sk.ImageFilters.Image(image, sk.Rect.MakeWH(columns, rows), placed,
+                                       sk.SamplingOptions(sk.FilterMode.kLinear))
     target = getattr(link, "element", None)
     if target is None and isinstance(link, str) and link.startswith("#"):
         target = primitive.root.get_element_by_id(link[1:])
     if target is None:
-        recorder = skia.PictureRecorder()
+        recorder = sk.PictureRecorder()
         recorder.beginRecording(area)
-        return skia.ImageFilters.Picture(recorder.finishRecordingAsPicture(), area)
-    return skia.ImageFilters.Picture(frame.element_source(target), area)
+        return sk.ImageFilters.Picture(recorder.finishRecordingAsPicture(), area)
+    return sk.ImageFilters.Picture(frame.element_source(target), area)

@@ -13,7 +13,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from ..._internal._platform import generic_candidates
 from ..._internal._typography._font_constants import BASE64_MARKER, DATA_URI, REGULAR_SUBFAMILY, SUGGESTIONS
 from ..._internal._typography._font_match import describe
@@ -22,11 +22,11 @@ from ..._internal._typography._sfnt import collection_member
 from ._faces import Face
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ...types import FontSource
 else:
-    skia = lazy_skia(globals(), "measuring text")
+    sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["family_of", "installed_faces", "load", "load_face"]
 
@@ -48,16 +48,16 @@ def _read(source: FontSource) -> tuple[Path | None, bytes]:
 
 def _typeface(data: Any, blob: bytes, index: int) -> Any:
     """Face *index* of a font; a collection member some font managers cannot open is opened as its own file."""
-    typeface = skia.Typeface.MakeFromData(data, index)
+    typeface = sk.Typeface.MakeFromData(data, index)
     if typeface is None and face_count(blob) > 1:
-        typeface = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(collection_member(blob, index)), 0)
+        typeface = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(collection_member(blob, index)), 0)
     return typeface
 
 
 def load(source: FontSource) -> list[tuple[Any, Path | None, bytes]]:
     """Every face (skia typeface, path, bytes) of a font file or its contents; collections give several."""
     path, blob = _read(source)
-    data = skia.Data.MakeWithCopy(blob)
+    data = sk.Data.MakeWithCopy(blob)
     typefaces = [_typeface(data, blob, index) for index in range(face_count(blob))]
     if not typefaces or None in typefaces:
         raise ValueError(f"cannot read a font from {str(path) if path else 'the data'!r}")
@@ -80,7 +80,7 @@ def family_of(source: FontSource) -> str:
 @cache
 def _installed_families() -> tuple[str, ...]:
     """Every installed family name, indexed once on first need."""
-    manager = skia.FontMgr.RefDefault()
+    manager = sk.FontMgr.RefDefault()
     return tuple(manager.getFamilyName(index) for index in range(manager.countFamilies()))
 
 
@@ -94,7 +94,7 @@ def installed_faces(name: str) -> tuple[str, list[Face]]:
 
     The font manager names each style; faces whose name table names another family are dropped.
     """
-    manager = skia.FontMgr.RefDefault()
+    manager = sk.FontMgr.RefDefault()
     for family in (*generic_candidates(name), name):
         styles = manager.matchFamily(family)
         if styles.count():
@@ -105,7 +105,7 @@ def installed_faces(name: str) -> tuple[str, list[Face]]:
             own = [face for face in faces if _belongs(face.typeface, family)]
             return family, own or faces
     if generic_candidates(name):
-        fallback = manager.legacyMakeTypeface("", skia.FontStyle())
+        fallback = manager.legacyMakeTypeface("", sk.FontStyle())
         if fallback is not None:
             warnings.warn(f"no installed font for {name!r}; using {fallback.getFamilyName()!r}", stacklevel=3)
             return fallback.getFamilyName(), [Face.of(fallback.getFamilyName(), fallback, describe(fallback))]

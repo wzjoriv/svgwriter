@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._lazy import lazy_skia
+from ..._internal._backend import lazy_backend
 from .._constants import (
     ALPHA_ONLY,
     BACKGROUND_ALPHA,
@@ -21,10 +21,11 @@ from .._constants import (
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.elements.core import AttrValue, Element
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["background_layer", "standard_inputs"]
 
@@ -124,10 +125,10 @@ def standard_inputs(effects: Element, element: Element, region: skia.Rect,
     used = _used(effects)
     inputs: dict[str, Any] = {}
     if used & {BACKGROUND_IMAGE, BACKGROUND_ALPHA}:
-        image = skia.ImageFilters.Picture(background(), region)
+        image = sk.ImageFilters.Picture(background(), region)
         inputs[BACKGROUND_IMAGE] = image
-        inputs[BACKGROUND_ALPHA] = skia.ImageFilters.ColorFilter(skia.ColorFilters.Matrix(ALPHA_ONLY), image)
+        inputs[BACKGROUND_ALPHA] = sk.ImageFilters.ColorFilter(sk.ColorFilters.Matrix(ALPHA_ONLY), image)
     for name in used & PAINT_INPUTS:
         paint = "fill" if name == FILL_PAINT else "stroke"
-        inputs[name] = skia.ImageFilters.Picture(element_source(_paint_rect(element, region, paint)), region)
+        inputs[name] = sk.ImageFilters.Picture(element_source(_paint_rect(element, region, paint)), region)
     return inputs

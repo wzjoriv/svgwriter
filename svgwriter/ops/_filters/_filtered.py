@@ -8,8 +8,8 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._backend import lazy_backend
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
-from ..._internal._lazy import lazy_skia
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
 from .._raster import draw_image, hidden, layer_markup, lifted, local_box, paint_svg, referenced, skia_matrix
@@ -18,11 +18,12 @@ from ._image_effects import paint_mask
 
 if TYPE_CHECKING:
     import skia
+    import skia as sk
 
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
 else:
-    skia = lazy_skia(globals(), "rendering filters")
+    sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["draw_filtered", "needs_engine"]
 
@@ -88,7 +89,7 @@ def _draw_masked(canvas: skia.Canvas, element: Element, root: Element, wrap: Cal
     saved = element.attributes.pop("mask")
     try:
         with lifted(root, [element]):
-            canvas.saveLayer(None, skia.Paint())
+            canvas.saveLayer(None, sk.Paint())
             _paint_content(canvas, element, root, wrap, size, view, others)
             canvas.save()
             canvas.concat(skia_matrix(matrix))
@@ -183,8 +184,8 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     inverse = skia_matrix(view.inverse())
 
     def element_source(target: Element) -> skia.Picture:
-        recorder = skia.PictureRecorder()
-        recording = recorder.beginRecording(skia.Rect(-PICTURE_BOUNDS, -PICTURE_BOUNDS, PICTURE_BOUNDS, PICTURE_BOUNDS))
+        recorder = sk.PictureRecorder()
+        recording = recorder.beginRecording(sk.Rect(-PICTURE_BOUNDS, -PICTURE_BOUNDS, PICTURE_BOUNDS, PICTURE_BOUNDS))
         recording.concat(inverse)
         copy = target.clone()
         copy.attributes.pop("id", None)
@@ -192,8 +193,8 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         return recorder.finishRecordingAsPicture()
 
     def background() -> skia.Picture:
-        recorder = skia.PictureRecorder()
-        recording = recorder.beginRecording(skia.Rect(-PICTURE_BOUNDS, -PICTURE_BOUNDS, PICTURE_BOUNDS, PICTURE_BOUNDS))
+        recorder = sk.PictureRecorder()
+        recording = recorder.beginRecording(sk.Rect(-PICTURE_BOUNDS, -PICTURE_BOUNDS, PICTURE_BOUNDS, PICTURE_BOUNDS))
         layer = background_layer(element, drawable_order(root, needs_engine))
         if layer:
             recording.concat(skia_matrix(matrix.inverse()))
@@ -215,14 +216,14 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
             canvas.save()
             canvas.concat(skia_matrix(matrix))
             canvas.clipRect(region, doAntiAlias=True)
-            layer = skia.Paint()
+            layer = sk.Paint()
             layer.setAlphaf(math.prod(float(value) for value in opacities if value is not None))
 
             def content(target: skia.Canvas) -> None:
                 target.concat(skia_matrix(matrix.inverse()))
                 _paint_content(target, element, root, wrap, size, view, others)
 
-            if canvas.imageInfo().colorType() == skia.kUnknown_ColorType:
+            if canvas.imageInfo().colorType() == sk.kUnknown_ColorType:
                 layer.setImageFilter(build(None, None))
                 canvas.saveLayer(None, layer)
                 content(canvas)

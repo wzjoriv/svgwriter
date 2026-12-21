@@ -13,18 +13,19 @@ from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
-from .._internal._lazy import lazy_skia, loaded_instance
+from .._internal._backend import lazy_backend
+from .._internal._lazy import loaded_instance
 from .._internal._platform import missing
 from .._internal._presets import CONVERTERS, Converter
 from ._constants import EFFECT_DPI, RASTER_REPRS
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..document import Document
     from ..model.elements.core import Element
 else:
-    skia = lazy_skia(globals(), "the skia converter")
+    sk = lazy_backend(globals(), "the skia converter")
 
 __all__ = [
     "GraphConverter",
@@ -46,8 +47,8 @@ def _parsed(text: str) -> Element:
 
 def _picture(document: Document) -> Any:
     width, height = _size(document)
-    recorder = skia.PictureRecorder()
-    document.draw_on(recorder.beginRecording(skia.Rect.MakeWH(width, height)))
+    recorder = sk.PictureRecorder()
+    document.draw_on(recorder.beginRecording(sk.Rect.MakeWH(width, height)))
     return recorder.finishRecordingAsPicture()
 
 
@@ -181,13 +182,13 @@ class SkiaConverter(Converter):
         return loaded_instance(item, "skia", "Picture") or loaded_instance(item, "skia", "Path")
 
     def read(self, item: Any) -> Element:
-        if isinstance(item, skia.Path):
+        if isinstance(item, sk.Path):
             from ..model.elements.shapes import Path
             from ..ops import from_skia
 
             return Path(from_skia(item))
-        stream = skia.DynamicMemoryWStream()
-        canvas = skia.SVGCanvas.Make(item.cullRect(), stream)
+        stream = sk.DynamicMemoryWStream()
+        canvas = sk.SVGCanvas.Make(item.cullRect(), stream)
         canvas.drawPicture(item)
         del canvas
         return _parsed(bytes(stream.detachAsData()).decode("utf-8"))

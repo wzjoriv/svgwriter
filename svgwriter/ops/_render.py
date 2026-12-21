@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
 
+from .._internal._backend import lazy_backend
 from .._internal._constants import DEFAULT_QUALITY
-from .._internal._lazy import lazy_skia
 from .._internal._render._rendering import view_matrix
 from ..model.attributes.viewbox import ViewBox
 from ..model.units.lengths import Length, Unit
@@ -18,12 +18,12 @@ from ._constants import CHANNEL_MAX, FORMATS
 from ._raster import make_surface, paint_svg, paint_tree, read_pixels, render_tree
 
 if TYPE_CHECKING:
-    import skia
+    import skia as sk
 
     from ..document import Document
     from ..types import ColorLike
 else:
-    skia = lazy_skia(globals(), "raster output")
+    sk = lazy_backend(globals(), "raster output")
 
 __all__ = [
     "DEFAULT_SIZE",
@@ -293,7 +293,7 @@ def encode_image(image: Any, format: str = "png", *, quality: int = DEFAULT_QUAL
     True
     """
     try:
-        kind = getattr(skia, FORMATS[format.lower()])
+        kind = getattr(sk, FORMATS[format.lower()])
     except KeyError:
         raise ValueError(f"unknown image format {format!r}; expected one of {sorted(FORMATS)}") from None
     data = image.encodeToData(kind, quality)
@@ -341,7 +341,7 @@ def encode(pixels: np.ndarray, format: str = "png", *, quality: int = DEFAULT_QU
     if array.dtype != np.uint8:
         array = np.clip(np.rint(array * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8)
     array = np.ascontiguousarray(array)
-    image = skia.Image.fromarray(array, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
+    image = sk.Image.fromarray(array, colorType=sk.kRGBA_8888_ColorType, alphaType=sk.kUnpremul_AlphaType)
     return encode_image(image, format, quality=quality)
 
 
@@ -386,7 +386,7 @@ def render_frame(document: Document, seconds: float) -> np.ndarray:
     if is_timed(document):
         document = snapshot(document, seconds)
     image = document.rasterize(background="white", snapshot=True)
-    info = skia.ImageInfo.Make(image.width(), image.height(), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
+    info = sk.ImageInfo.Make(image.width(), image.height(), sk.kRGBA_8888_ColorType, sk.kPremul_AlphaType)
     frame = np.empty((image.height(), image.width(), 4), np.uint8)
     if not image.readPixels(info, frame, info.minRowBytes()):
         raise ValueError("skia could not read the frame")
