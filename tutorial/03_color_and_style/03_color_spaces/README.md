@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#eb4f23 icc-color(coated-cmyk-256922, 0.0013, 0.8533, 0.9998, 0)
+#eb4f23 icc-color(coated-cmyk-2a6145, 0.0013, 0.8533, 0.9998, 0)
 ```
 
 ## A color space of your own
@@ -142,3 +142,9 @@ card
 ```
 
 <p align="center"><img src="outputs/17-1.svg" alt="Figure 5 of Color spaces and profiles" width="480"></p>
+
+```python
+svg.registry.color_space.unregister("ycc")
+```
+
+<p align="center"><img src="outputs/18-1.svg" alt="Figure 6 of Color spaces and profiles" width="200"></p>

@@ -113,3 +113,6 @@ card += svg.VStack(svg.text("Gamut card", font_size=20, font_weight="bold", fill
                    press, balance, gap=14, padding=20, align="start", fill="white", corner_radius=14)
 card.save("03_gamut_card.svg")
 card
+
+# %%
+svg.registry.color_space.unregister("ycc")

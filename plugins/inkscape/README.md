@@ -1,19 +1,28 @@
 # svgwriter extensions for Inkscape
 
-Three effects under **Extensions > svgwriter** (Inkscape 1.2 or newer):
+Four effects under **Extensions > svgwriter** (Inkscape 1.2 or newer):
 
 | Extension | What it does |
 | --- | --- |
 | **Run svgwriter Code** | Runs Python code on the open drawing. `doc` is the drawing as an `svgwriter.Document`, `svg` is the `svgwriter` module, `selection` lists the selected objects and `math` is imported. Supports Live preview. |
-| **Save with svgwriter** | Saves the drawing through svgwriter to another format: PowerPoint with animations, Word, PDF, TikZ, EPS, G-code, HPGL, DXF, HTML, PNG, animated GIF, WebP, Excalidraw. |
+| **Save with svgwriter** | Saves the drawing through svgwriter to another format: PDF, PNG, JPEG, WebP, animated GIF, TIFF, video, HTML, PowerPoint with animations, Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons (ICO, ICNS, SVG sprite), Excalidraw, GeoJSON, WKT. |
 | **Apply svgwriter Theme** | Styles objects that carry svgwriter roles with a built-in theme or a `theme.toml`, and can give the selection a role first. |
+| **Insert svgwriter Icon** | Adds one of svgwriter's built-in icons (weather, interface, arrows) at the size and color you pick, centered on the selection or the page. |
 
 ## Install
 
-1. **Copy the files.** Copy every `.inx` and `.py` file from this folder (or from the
-   `svgwriter-inkscape.zip` release asset) into a folder inside Inkscape's user extensions
-   folder, for example `extensions/svgwriter/`. Inkscape shows the folder's location under
-   **Edit > Preferences > System > User extensions**. Restart Inkscape.
+1. **Copy the files.** Copy every `.inx` and `.py` file from this folder (or unzip the
+   `svgwriter-inkscape.zip` release asset) into a folder of their own inside Inkscape's user
+   extensions folder, for example `extensions/svgwriter/`. The usual locations are:
+
+   | System | User extensions folder |
+   | --- | --- |
+   | Windows | `%APPDATA%\inkscape\extensions` |
+   | Linux | `~/.config/inkscape/extensions` |
+   | macOS | `~/Library/Application Support/org.inkscape.Inkscape/config/inkscape/extensions` |
+
+   Inkscape shows the exact folder under **Edit > Preferences > System > User extensions**.
+   Restart Inkscape; the effects appear under **Extensions > svgwriter**.
 
    From a clone of the repository, `python scripts/dev.py svgwriter inkscape-install` does this copy
    (to `%APPDATA%\inkscape\extensions\svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter`
@@ -51,7 +60,8 @@ Three effects under **Extensions > svgwriter** (Inkscape 1.2 or newer):
      enough. The Python bundled with Inkscape on Windows has no `pip` and cannot load
      skia-python, so use one of the options above there.
 
-   If svgwriter cannot be found, the extensions say so in Inkscape's error dialog.
+   If svgwriter cannot be found, the extensions say so in Inkscape's error dialog, naming
+   the Python Inkscape ran and the `SVGWRITER_PYTHON` fix.
 
 ## Run svgwriter Code
 
@@ -84,14 +94,24 @@ doc["title"].animate.typewriter(duration=2)
 ## Save with svgwriter
 
 Choose a file and a format (or leave **From the file extension**). The options field takes
-`name=value` pairs passed to the exporter, for example `dpi=300` for PNG or
-`feed=1200, cut_z=-1` for G-code. The drawing in Inkscape is not changed.
+`name=value` pairs passed to the exporter, for example `dpi=300` for PNG, `animate=True` for
+an animated PNG or WebP, or `feed=1200, cut_z=-1` for G-code; a name the format does not take
+is reported with the names it does. PNG without `dpi` uses the resolution set in Inkscape's
+Export dialog. Video needs `ffmpeg` on the `PATH`. The drawing in Inkscape is not changed.
 
 ## Apply svgwriter Theme
 
 Objects with svgwriter roles (`box`, `shape`, `accent`, `text`, `title`, `line`, ...) take
-the colors and fonts of the chosen theme. Type a role name to give the selected objects
-that role first.
+the colors and fonts of the chosen theme. Pick a role to give the selected objects that role
+first, or leave **(keep their roles)**. Roles not in the list, such as `chart.axis`, can be
+given from **Run svgwriter Code** with `element.as_role("chart.axis")`.
+
+## Insert svgwriter Icon
+
+Pick an icon, a size in user units, a color and whether to draw the solid variant. The icon
+lands centered on the selection, or on the page when nothing is selected, as a group labeled
+with the icon's name. Its lines and fills use the chosen color, so recoloring the group's
+`color` later recolors the whole icon. Live preview shows it before you apply it.
 
 ## Developing
 
