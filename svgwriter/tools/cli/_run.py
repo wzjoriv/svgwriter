@@ -132,9 +132,17 @@ def _caught_warnings(filename: str, into: dict[tuple[Any, ...], dict[str, Any]])
 
 @contextlib.contextmanager
 def _script_scope(filename: str, source: str, path: Path | None) -> Iterator[None]:
-    """``sys.argv``, ``sys.path`` and the line cache as for ``python SCRIPT``; the script's own modules forgotten after."""
+    """``sys.argv``, ``sys.path`` and the line cache as for ``python SCRIPT``; the script's own modules forgotten after.
+
+    The script's modules are imported without writing bytecode, so an edit in the same second as the last run
+    (same size and mtime) is never served from a stale cache, and no ``__pycache__`` is left beside the script.
+    """
+    import importlib
+
     folder = (path.parent if path else Path.cwd()).resolve()
-    argv, before = sys.argv, set(sys.modules)
+    argv, before, bytecode = sys.argv, set(sys.modules), sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    importlib.invalidate_caches()
     cached = filename in linecache.cache
     sys.argv = [filename]
     sys.path.insert(0, str(folder))
@@ -144,6 +152,7 @@ def _script_scope(filename: str, source: str, path: Path | None) -> Iterator[Non
         yield
     finally:
         sys.argv = argv
+        sys.dont_write_bytecode = bytecode
         with contextlib.suppress(ValueError):
             sys.path.remove(str(folder))
         if path is None and not cached:
