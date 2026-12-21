@@ -4,6 +4,8 @@ import pytest
 
 import svgwriter as svg
 
+pytestmark = pytest.mark.pure
+
 RED = "#ff0000"
 
 

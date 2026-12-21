@@ -13,6 +13,8 @@ from svgwriter.model.layout._corners import (
 )
 from svgwriter.model.layout._lengths import Edges
 
+pytestmark = pytest.mark.pure
+
 
 @pytest.mark.parametrize(("value", "expected"), [(3, (3, 3, 3, 3)), ([1, 2, 3, 4], (1, 2, 3, 4)), ("2px", ("2px",) * 4)])
 def test_corner_radii_takes_one_or_four(value, expected):

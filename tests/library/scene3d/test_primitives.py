@@ -6,6 +6,8 @@ import pytest
 import svgwriter as svg
 from svgwriter import scene3d
 
+pytestmark = pytest.mark.pure
+
 
 def _faces_out(mesh: scene3d.Mesh) -> bool:
     """Whether every face with an area points away from the mesh's center (true for convex solids)."""

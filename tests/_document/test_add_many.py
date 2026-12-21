@@ -5,6 +5,8 @@ import pytest
 import svgwriter as svg
 from svgwriter import scene3d
 
+pytestmark = pytest.mark.pure
+
 
 def test_group_adds_several_in_order() -> None:
     group = svg.group()

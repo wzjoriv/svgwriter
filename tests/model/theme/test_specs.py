@@ -7,6 +7,8 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
+pytestmark = pytest.mark.pure
+
 LIGHT = svg.themes.get("light")
 
 

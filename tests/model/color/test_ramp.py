@@ -8,6 +8,8 @@ import pytest
 import svgwriter as svg
 from svgwriter.model.color.ramp import as_ramp
 
+pytestmark = pytest.mark.pure
+
 Ramp = svg.colors.Ramp
 
 

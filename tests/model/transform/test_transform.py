@@ -18,6 +18,8 @@ from svgwriter.model.transform import (
     as_transform,
 )
 
+pytestmark = pytest.mark.pure
+
 
 def test_builder_and_str() -> None:
     t = Transform().translate(10, 20).rotate(45).scale(2).skew_x(10).skew_y(5)
