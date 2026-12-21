@@ -458,7 +458,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIALS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">....model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">THEMES</span><span class="p">,</span> <span class="n">active_theme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">....model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">THEMES</span><span class="p">,</span> <span class="n">active_theme</span><span class="p">,</span> <span class="n">note_theme_read</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AMBIENT</span><span class="p">,</span> <span class="n">DEFAULT_COLOR</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -518,6 +518,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">rgb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The base color as red, green and blue from 0 to 1, palette names read from the active theme.</span>
 
+<span class="sd">        A :class:`~svgwriter.scene3d.View3D` drawn with a palette name follows the theme of the document it is</span>
+<span class="sd">        written in: a dark document redraws it with the dark palette.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
@@ -530,6 +533,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">palette</span> <span class="o">=</span> <span class="p">(</span><span class="n">active_theme</span><span class="p">()</span> <span class="ow">or</span> <span class="n">THEMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">))</span><span class="o">.</span><span class="n">palette</span>
             <span class="k">if</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">palette</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">note_theme_read</span><span class="p">()</span>
                 <span class="n">color</span> <span class="o">=</span> <span class="n">palette</span><span class="p">[</span><span class="n">color</span><span class="p">]</span>
         <span class="n">red</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">blue</span> <span class="o">=</span> <span class="p">(</span><span class="n">color</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="k">else</span> <span class="n">Color</span><span class="p">(</span><span class="n">color</span><span class="p">))</span><span class="o">.</span><span class="n">rgb</span>  <span class="c1"># type: ignore[arg-type]</span>
         <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">red</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">green</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">blue</span><span class="p">))</span>
@@ -601,7 +605,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Lambert</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A matte surface: faces turned to the light are bright, faces turned away keep the ambient share.</span>
 
-<span class="sd">    Until lights arrive, the light is a fixed key light above, to the left of and in front of the camera.</span>
+<span class="sd">    The light is a key light above, to the left of and in front of the camera, or the direction a view's</span>
+<span class="sd">    ``light=`` gives in the world.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>

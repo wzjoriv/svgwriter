@@ -27,6 +27,9 @@ is imported until first used.
 .. autofunction:: svgwriter.library.scene3d.box
 .. autofunction:: svgwriter.library.scene3d.sphere
 .. autofunction:: svgwriter.library.scene3d.plane
+.. autofunction:: svgwriter.library.scene3d.surface
+.. autofunction:: svgwriter.library.scene3d.prism
+.. autofunction:: svgwriter.library.scene3d.extrude
 .. autoclass:: svgwriter.library.scene3d.Camera
    :members:
 .. autoclass:: svgwriter.library.scene3d.PerspectiveCamera

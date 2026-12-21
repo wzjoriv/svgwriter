@@ -504,13 +504,31 @@ their 3D transforms). The transform methods change the node and return it: <code
 <section id="meshes">
 <h2>Meshes<a class="headerlink" href="#meshes" title="Link to this heading">¶</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">scene3d.Mesh(vertices,</span> <span class="pre">faces,</span> <span class="pre">material=)</span></code> is a surface of flat polygons: an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> array of corners
-and an <code class="docutils literal notranslate"><span class="pre">(M,</span> <span class="pre">K)</span></code> array of corner indices, counter-clockwise as seen from outside. The primitives center
-on the origin:</p>
+and the corner indices of each face, counter-clockwise as seen from outside. Faces may mix triangles, quads
+and larger polygons: give an <code class="docutils literal notranslate"><span class="pre">(M,</span> <span class="pre">K)</span></code> array when they all have <code class="docutils literal notranslate"><span class="pre">K</span></code> corners, or a list of index lists of any
+lengths. <code class="docutils literal notranslate"><span class="pre">mesh.faces</span></code> is always an <code class="docutils literal notranslate"><span class="pre">(M,</span> <span class="pre">K)</span></code> array (shorter faces repeat their last index),
+<code class="docutils literal notranslate"><span class="pre">mesh.face_sizes</span></code> the number of corners of each and <code class="docutils literal notranslate"><span class="pre">mesh.face_list()</span></code> the faces as lists.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gable</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span>
+                     <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)],</span> <span class="n">face_colors</span><span class="o">=</span><span class="p">[</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="s2">"#b91c1c"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The primitives center on the origin:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">scene3d.box(width,</span> <span class="pre">height,</span> <span class="pre">depth)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scene3d.box(width,</span> <span class="pre">height,</span> <span class="pre">depth,</span> <span class="pre">radius=0,</span> <span class="pre">segments=4)</span></code>: <code class="docutils literal notranslate"><span class="pre">radius=</span></code> rounds every edge and corner,
+with <code class="docutils literal notranslate"><span class="pre">segments</span></code> faces across each rounded edge.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.sphere(radius,</span> <span class="pre">segments=32,</span> <span class="pre">rings=16)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.plane(width,</span> <span class="pre">depth)</span></code>: a floor on the xz plane, facing up, shown from both sides.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scene3d.surface(heights,</span> <span class="pre">width,</span> <span class="pre">depth)</span></code>: a height field over the floor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scene3d.prism(sides=6,</span> <span class="pre">radius=0.5,</span> <span class="pre">height=1)</span></code>: a column with regular polygon ends, standing along y.</p></li>
 </ul>
+<p><code class="docutils literal notranslate"><span class="pre">scene3d.extrude(outline,</span> <span class="pre">depth=1)</span></code> pushes one closed outline along z, <code class="docutils literal notranslate"><span class="pre">depth</span> <span class="pre">/</span> <span class="pre">2</span></code> to the front and to the
+back: a keycap rounded in plan, a gable, a logo. Points <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> are in the world’s xy plane, y up; a
+shape, path data or path string is read as drawn on the page (y down) so it stands upright facing the
+front, its curves cut into straight pieces. Outlines with holes are not supported.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mf">0.15</span><span class="p">),</span> <span class="n">depth</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_x</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">)</span>  <span class="c1"># lying on the floor</span>
+<span class="n">gable</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">([(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)],</span> <span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.shapes3d.list()</span></code> lists them); register your own with
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape3d</span></code>, remove it with <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d.unregister(name)</span></code>. Packages ship these through the <code class="docutils literal notranslate"><span class="pre">svgwriter.shape3d</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).
 <code class="docutils literal notranslate"><span class="pre">mesh.transformed(matrix)</span></code> returns a copy with a matrix baked into its vertices.</p>
@@ -552,7 +570,7 @@ around a full circle. <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-4-0.svg" />
 </figure>
 <p>The row stands on the floor because <code class="docutils literal notranslate"><span class="pre">align=&quot;start&quot;</span></code> lines up the boxes’ bottoms at the stack’s lowest
 point, 0.6 below its origin, and the stack is raised by that much. The table from the start of this page
@@ -563,8 +581,15 @@ needs no leg arithmetic with a grid:</p>
 <span class="n">legs</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">node.bounds</span></code> and <code class="docutils literal notranslate"><span class="pre">node.position</span></code> are in the parent’s coordinates. Their world versions follow every
+ancestor and layout: <code class="docutils literal notranslate"><span class="pre">node.world_bounds</span></code> is the box in the world, <code class="docutils literal notranslate"><span class="pre">node.world_position</span></code> the node’s origin
+and <code class="docutils literal notranslate"><span class="pre">node.world_point(x=,</span> <span class="pre">y=,</span> <span class="pre">z=)</span></code> a point on the world box, each axis <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code> (the default),
+<code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code> or a share of the size, ready for <code class="docutils literal notranslate"><span class="pre">view.project</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span><span class="o">.</span><span class="n">world_point</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s2">"end"</span><span class="p">)</span>  <span class="c1"># the middle of the tabletop, for view.project(top)</span>
+</pre></div>
+</div>
 <p>Empty nodes take up a point, so a layout of plain <code class="docutils literal notranslate"><span class="pre">scene3d.Node()</span></code>s works out positions to hang other
-things on: a fan of card spots, read back with <code class="docutils literal notranslate"><span class="pre">node.world_matrix</span></code>.</p>
+things on: a fan of card spots, read back with <code class="docutils literal notranslate"><span class="pre">node.world_matrix</span></code> or <code class="docutils literal notranslate"><span class="pre">node.world_position</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fan</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Arc3D</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Node</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
 <span class="n">spots</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">world_matrix</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">fan</span><span class="p">]</span>
 </pre></div>
@@ -576,9 +601,12 @@ things on: a fan of card spots, read back with <code class="docutils literal not
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.Flat(color)</span></code> paints every face one color, for silhouettes and flat-design looks.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.Lambert(color,</span> <span class="pre">ambient=0.35)</span></code> is matte: faces turned to the light are bright, faces turned
 away keep the ambient share. The light is a key light above, to the left of and in front of the
-camera.</p></li>
+camera, so it turns with the camera; <code class="docutils literal notranslate"><span class="pre">View3D(...,</span> <span class="pre">light=(x,</span> <span class="pre">y,</span> <span class="pre">z))</span></code> fixes it in the world instead, a
+direction towards the light (a planet lit from the Sun’s side however the camera circles it).</p></li>
 </ul>
-<p>Colors may be palette names of the active theme (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>). Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
+<p>Colors may be palette names (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>): a view paints them with the theme of the document it is
+written in, so a view made in a <code class="docutils literal notranslate"><span class="pre">Scene.build</span></code>, or before a dark document’s theme is in effect, still takes
+that document’s colors. Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
 <code class="docutils literal notranslate"><span class="pre">double_sided=</span></code> and <code class="docutils literal notranslate"><span class="pre">render_order=</span></code> (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> adds your own (<code class="docutils literal notranslate"><span class="pre">svg.scene3d.materials.list()</span></code> lists them, <code class="docutils literal notranslate"><span class="pre">svg.registry.material.unregister(name)</span></code> removes one). Packages ship these through the <code class="docutils literal notranslate"><span class="pre">svgwriter.material</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 </section>
@@ -595,9 +623,12 @@ centers them and comes as close as it can (an orthographic one takes the smalles
 distance; <code class="docutils literal notranslate"><span class="pre">View3D(...,</span> <span class="pre">fit=True)</span></code> does it for the whole world before drawing (or <code class="docutils literal notranslate"><span class="pre">fit=node</span></code> for some of it).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.View3D(world,</span> <span class="pre">camera,</span> <span class="pre">width=,</span> <span class="pre">height=)</span></code> renders once, when made. It is a group the size of the
 view, with the background (if any) as its first child and the faces after it; <code class="docutils literal notranslate"><span class="pre">view.faces</span></code> lists the
-face paths.</p></li>
+face paths. It places like any element: <code class="docutils literal notranslate"><span class="pre">view.place(x,</span> <span class="pre">y,</span> <span class="pre">at=&quot;top_left&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">view.align(...)</span></code> move
+what it measures (the whole view with a background, the faces it shows without one), and
+<code class="docutils literal notranslate"><span class="pre">view.translate(x,</span> <span class="pre">y)</span></code> moves its frame, which starts at the origin.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">view.project(point)</span></code> is where a world point shows, in the view’s parent coordinates: put labels,
-callouts and shadows on things in the world with it.</p></li>
+callouts and shadows on things in the world with it. <code class="docutils literal notranslate"><span class="pre">node.world_point(y=&quot;end&quot;)</span></code> gives the top of a
+node to project.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ball</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">)))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">))</span>
@@ -606,7 +637,7 @@ callouts and shadows on things in the world with it.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-8-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">iso</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">OrthographicCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">35.264</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
@@ -614,7 +645,7 @@ callouts and shadows on things in the world with it.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-9-0.svg" />
 </figure>
 <p>Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (<code class="docutils literal notranslate"><span class="pre">doc.add(scene3d.sphere())</span></code>).</p>
@@ -647,7 +678,7 @@ anti-aliasing leaves between neighbors; <code class="docutils literal notranslat
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-10-0.svg" />
 </figure>
 <p>Faces in the same plane (a label on a wall, two floors) would otherwise fight. Between coplanar faces
 of different meshes, the mesh with the higher <code class="docutils literal notranslate"><span class="pre">render_order</span></code> paints on top, then the material with the
@@ -671,9 +702,9 @@ its options (<code class="docutils literal notranslate"><span class="pre">visibi
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-9-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-9-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-12-2.svg" />
 </figcaption>
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
