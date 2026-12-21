@@ -693,7 +693,8 @@
 <div class="viewcode-block" id="sweep">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.sweep">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">sweep</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SWEEP_DURATION</span><span class="p">,</span> <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-          <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sweep</span><span class="p">:</span>
+          <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+          <span class="o">**</span><span class="n">more</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sweep</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Step *function*'s parameters over time and return the animation as a scene.</span>
 
 <span class="sd">    Each keyword is a parameter: ``(start, end)`` of numbers, lengths or colors runs smoothly from one to</span>
@@ -714,7 +715,10 @@
 <span class="sd">        Timing curve (``"ease-in-out"``, ...). Defaults to None (linear).</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        Output name. Defaults to the function's name.</span>
-<span class="sd">    **params : object</span>
+<span class="sd">    params : mapping of str to object, optional</span>
+<span class="sd">        Ranges, lists, controls and fixed values, by parameter name, like the keywords; use it for a parameter</span>
+<span class="sd">        named like one of the sweep's own options (``params={"name": ["Fox", "Owl"]}``). Defaults to None.</span>
+<span class="sd">    **more : object</span>
 <span class="sd">        Ranges, lists, controls and fixed values, by parameter name.</span>
 
 <span class="sd">    Returns</span>
@@ -725,7 +729,8 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
-<span class="sd">        If a range mixes kinds or a name is not a parameter.</span>
+<span class="sd">        If a range mixes kinds, a name is not a parameter, or a parameter is given both in *params* and as a</span>
+<span class="sd">        keyword.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -740,7 +745,16 @@
 <span class="sd">    &gt;&gt;&gt; [growing.values_at(t)["width"] for t in (0, 0.5, 1)]</span>
 <span class="sd">    [10.0, 50.0, 90.0]</span>
 <span class="sd">    &gt;&gt;&gt; growing.save("bar.svg")  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; def badge(name="Fox"):</span>
+<span class="sd">    ...     return svg.text(name)</span>
+<span class="sd">    &gt;&gt;&gt; names = svg.sweep(badge, name="badges", params={"name": ["Fox", "Owl"]})</span>
+<span class="sd">    &gt;&gt;&gt; names.name, names.values_at(2)["name"]</span>
+<span class="sd">    ('badges', 'Owl')</span>
 <span class="sd">    """</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">params</span> <span class="ow">or</span> <span class="p">{})</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">more</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">both</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sweep: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">both</span><span class="p">)</span><span class="si">}</span><span class="s2"> given both in params= and as a keyword"</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">(</span><span class="n">params</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="o">**</span><span class="n">more</span><span class="p">}</span>
     <span class="n">declared</span> <span class="o">=</span> <span class="n">controls_of</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">infer</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">tracks</span><span class="p">,</span> <span class="n">fixed</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">control</span> <span class="ow">in</span> <span class="n">declared</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

@@ -2374,6 +2374,9 @@ made in this session.</p>
 <p>Setting it resizes the canvas: a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> that matched the old size (as <code class="docutils literal notranslate"><span class="pre">Document(w,</span> <span class="pre">h)</span></code> and
 <code class="docutils literal notranslate"><span class="pre">size=</span></code> make it) follows, so the drawing keeps its scale and the canvas grows or shrinks; any other
 <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> is kept, so the drawing scales. None removes the attribute.</p>
+<p>On a page sized in a physical unit the width is a length; <code class="docutils literal notranslate"><span class="pre">doc.width.to(&quot;mm&quot;).value</span></code> is the number
+of millimeters and <code class="docutils literal notranslate"><span class="pre">doc.root.view_box.width</span></code> the number of user units, while <code class="docutils literal notranslate"><span class="pre">float(doc.width)</span></code> is
+CSS pixels.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
@@ -2382,12 +2385,17 @@ made in this session.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">200</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span>
 <span class="go">(200, ViewBox(min_x=0, min_y=0, width=200.0, height=50))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4"</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a4</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a4</span><span class="o">.</span><span class="n">width</span>
 <span class="go">Length(value=210.0, unit=&lt;Unit.MM: 'mm'&gt;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a4</span><span class="o">.</span><span class="n">width</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">a4</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">a4</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">(210.0, 210.0, 793.7)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-document-51-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-51-0-1.svg" />
+</figcaption>
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>

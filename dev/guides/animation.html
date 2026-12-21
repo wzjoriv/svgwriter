@@ -783,8 +783,8 @@ work as for the presets above; see <a class="reference internal" href="component
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
 <p>A reusable animation is a typed function decorated with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code>. Its first positional
-parameter is the element’s <code class="docutils literal notranslate"><span class="pre">Motion</span></code> (what <code class="docutils literal notranslate"><span class="pre">el.animate</span></code> returns), every option is keyword-only with a
-default, and it returns the motion so calls chain:</p>
+parameter is the element’s <code class="docutils literal notranslate"><span class="pre">Motion</span></code> (what <code class="docutils literal notranslate"><span class="pre">el.animate</span></code> returns), every option is keyword-only, and it
+returns the motion so calls chain:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">ease</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
@@ -813,6 +813,19 @@ default, and it returns the motion so calls chain:</p>
 </a>
 </figcaption>
 </figure>
+<p>An option without a default is one the caller must give, and <code class="docutils literal notranslate"><span class="pre">**timing</span></code> collects the timing a preset only
+passes on, so the built-in presets and the theme’s motion defaults fill in the rest instead of values the
+preset would have to repeat:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">flash</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">ColorLike</span><span class="p">,</span> <span class="o">**</span><span class="n">timing</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""</span>
+    <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="n">motion</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"black"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="o">**</span><span class="n">timing</span><span class="p">)</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flash"</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>The shape is checked when the function is decorated, so a mistake fails at once with a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>
 showing the expected signature. Returning None is accepted too; <code class="docutils literal notranslate"><span class="pre">pipe</span></code> returns the motion either way.
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation(name=&quot;hop&quot;)</span></code> registers under another name. A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming
@@ -875,7 +888,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -888,8 +901,8 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -905,7 +918,7 @@ bends more) played linearly; <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-16-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-17-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -920,7 +933,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
 </figure>
 <p>Animations started by events play in <code class="docutils literal notranslate"><span class="pre">doc.snapshot</span></code> too once you say what the viewer did: <code class="docutils literal notranslate"><span class="pre">events=</span></code> lists
 <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">event,</span> <span class="pre">seconds)</span></code>, where <em>where</em> is an element, its id or a page point. A point goes to the topmost
@@ -942,7 +955,7 @@ so the element it leaves gets <code class="docutils literal notranslate"><span c
     <animate attributeName="opacity" begin="s5d5064_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
   </circle>
 </svg>
-</div><img alt="What the code above draws" src="../_images/guides-animation-18-1.svg" />
+</div><img alt="What the code above draws" src="../_images/guides-animation-19-1.svg" />
 </figcaption>
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
@@ -968,7 +981,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-20-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">step</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.ops.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -1006,9 +1019,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-20-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-20-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-20-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-21-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-21-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see

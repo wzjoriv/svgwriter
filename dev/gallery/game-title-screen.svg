@@ -46,16 +46,16 @@
       <stop offset="0.72" stop-color="#dfe1e4"/>
       <stop offset="1" stop-color="#4e545c"/>
     </linearGradient>
-    <filter id="filter1" x="0.5064" y="-0.9" width="0.6006" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="0.457" result="feGaussianBlur1-out"/>
-      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="1.143" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
+    <filter id="filter1" x="0.4757" y="-0.777" width="0.6467" height="2.6187" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="2.502" result="feGaussianBlur1-out"/>
+      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="6.254" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
         <feDistantLight azimuth="200" elevation="40">
           <animate attributeName="azimuth" values="200;250;200" dur="3s" repeatCount="indefinite"/>
         </feDistantLight>
       </feSpecularLighting>
       <feComposite id="feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
       <feComposite id="feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
-      <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="0.457" dy="0.457" result="feOffset1-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="2.502" dy="2.502" result="feOffset1-out"/>
       <feFlood id="feFlood1" flood-color="black" flood-opacity="0.4" result="feFlood1-out"/>
       <feComposite id="feComposite3" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite3-out"/>
       <feMerge>
@@ -86,12 +86,12 @@
       <stop offset="0.95" stop-color="#7b0612"/>
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="filter2" x="-0.0852" y="-0.716" width="0.6749" height="2.2274" color-interpolation-filters="sRGB">
-      <feTurbulence id="feTurbulence1" baseFrequency="0.055 0.1374" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
-        <animate attributeName="baseFrequency" values="0.055 0.1374;0.066 0.1787;0.0495 0.1594;0.055 0.1374" dur="1.2s" repeatCount="indefinite"/>
+    <filter id="filter2" x="-0.1051" y="-0.7224" width="0.7511" height="2.2476" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence1" baseFrequency="0.0093 0.0233" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
+        <animate attributeName="baseFrequency" values="0.0093 0.0233;0.0112 0.0303;0.0084 0.027;0.0093 0.0233" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap id="feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="1.091" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
-      <feGaussianBlur id="feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="1.455" result="feGaussianBlur2-out"/>
+      <feDisplacementMap id="feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="6.441" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
+      <feGaussianBlur id="feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="8.588" result="feGaussianBlur2-out"/>
       <feFlood id="feFlood2" flood-color="#ff7b00" flood-opacity="1" result="feFlood2-out"/>
       <feComposite id="feComposite4" in="feFlood2-out" in2="feGaussianBlur2-out" operator="in" result="feComposite4-out"/>
       <feMerge>
@@ -593,34 +593,34 @@
       <animateTransform attributeName="transform" from="0 0" to="-480 0" additive="sum" begin="0s" dur="6s" repeatCount="indefinite" type="translate"/>
     </g>
   </g>
-  <g transform="translate(185.7754 101.4751)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3d26dfcda95a7758">
-    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="54f2093b2111d371">
+  <g transform="translate(185.7754 100.8467)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e5a4d6e8ec21ee8">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="32d0bdf4cd9ad7e8">
       <g transform="translate(294.2676 66.5156)">
         <text style="letter-spacing:4px;text-anchor:middle" class="role-title"><tspan visibility="hidden">Ember</tspan> <tspan visibility="hidden">Keep</tspan></text>
-        <text style="letter-spacing:4px;text-anchor:middle;fill:url(#linearGradient2);stroke:#2f3338;stroke-width:0.274;filter:url(#filter1)" class="role-title"><tspan visibility="hidden">Ember </tspan>Keep</text>
+        <text style="letter-spacing:4px;text-anchor:middle;fill:url(#linearGradient2);stroke:#2f3338;stroke-width:1.501;filter:url(#filter1)" class="role-title"><tspan visibility="hidden">Ember </tspan>Keep</text>
         <text style="letter-spacing:4px;text-anchor:middle;fill:url(#linearGradient3);filter:url(#filter2)" class="role-title">Ember<tspan visibility="hidden"> Keep</tspan></text>
       </g>
       <text style="text-anchor:middle" class="role-tagline" transform="translate(294.2246 117.9336)">One knight. One banner. One long night.</text>
     </g>
-    <g transform="translate(238.1924 170.3184)">
+    <g transform="translate(237.5693 170.3184)">
       <g>
-        <rect x="-28" y="-18" width="168.0645" height="129.7344" class="role-window_fill"/>
-        <rect x="-26.5" y="-16.5" width="165.0645" height="126.7344" style="stroke-width:3" class="role-window_outer"/>
-        <rect x="-20.5" y="-10.5" width="153.0645" height="114.7344" style="stroke-width:2" class="role-window_inner"/>
+        <rect x="-28" y="-18" width="169.3105" height="130.9912" class="role-window_fill"/>
+        <rect x="-26.5" y="-16.5" width="166.3105" height="127.9912" style="stroke-width:3" class="role-window_outer"/>
+        <rect x="-20.5" y="-10.5" width="154.3105" height="115.9912" style="stroke-width:2" class="role-window_inner"/>
       </g>
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="b5b71a9ac39fa61d">
-        <g id="g1" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8fee60b661451a92">
+      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="9704102aec13eee1">
+        <g id="g1" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="66d10df1bcc9358b">
           <g shape-rendering="crispEdges">
             <animate attributeName="opacity" values="1;1;1;0" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
-            <rect x="0" y="0" width="3" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="3" width="6" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="6" width="9" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="9" width="12" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="12" width="9" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="15" width="6" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
-            <rect x="0" y="18" width="3" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="0" width="3" height="3" fill="#ffd166"/>
+            <rect x="0" y="3" width="6" height="3" fill="#ffd166"/>
+            <rect x="0" y="6" width="9" height="3" fill="#ffd166"/>
+            <rect x="0" y="9" width="12" height="3" fill="#ffd166"/>
+            <rect x="0" y="12" width="9" height="3" fill="#ffd166"/>
+            <rect x="0" y="15" width="6" height="3" fill="#ffd166"/>
+            <rect x="0" y="18" width="3" height="3" fill="#ffd166"/>
           </g>
-          <text style="font-size:22px" class="role-menu_selected" transform="translate(24 20.1738)">Start</text>
+          <text style="font-size:22px" class="role-menu_selected" transform="translate(0 20.1738)">Start</text>
           <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
         </g>
         <g id="g2" transform="translate(0 34.9971)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="78e3936f3a6505db">
@@ -635,9 +635,9 @@
         </g>
       </g>
     </g>
-    <text style="letter-spacing:6px;text-anchor:middle" class="role-prompt" transform="translate(294.2246 332.2266)">PRESS START<animate attributeName="opacity" values="1;1;0.1;1" keyTimes="0;0.5;0.75;1" begin="0s" dur="1s" repeatCount="indefinite"/></text>
+    <text style="letter-spacing:6px;text-anchor:middle" class="role-prompt" transform="translate(294.2246 333.4834)">PRESS START<animate attributeName="opacity" values="1;1;0.1;1" keyTimes="0;0.5;0.75;1" begin="0s" dur="1s" repeatCount="indefinite"/></text>
   </g>
-  <g transform="translate(275.9678 291.5278)">
+  <g transform="translate(275.3447 292.1562)">
     <g shape-rendering="crispEdges">
       <rect x="56" y="0" width="4" height="4" fill="#f2c14e"/>
       <rect x="56" y="4" width="4" height="4" fill="#8a5a2b"/>
@@ -845,8 +845,8 @@
       <animate attributeName="opacity" values="0;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
     </g>
   </g>
-  <text class="role-caption" transform="translate(39.7969 505.7969)">v0.9.3</text>
+  <text class="role-caption" transform="translate(40.1206 503.6514)">v0.9.3</text>
   <a xlink:href="https://wzjoriv.github.io/svgwriter" target="_top">
-    <text class="role-caption" transform="translate(778.4062 502.6328)">made with svgwriter</text>
+    <text class="role-caption" transform="translate(803.0952 503.1816)">made with svgwriter</text>
   </a>
 </svg>

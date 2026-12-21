@@ -764,6 +764,9 @@ and a control runs through its range or options; anything else is passed unchang
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas
 fitted to the content of the whole sweep.</p>
+<p>A parameter named like one of the sweep’s own options (<code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">ease</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>) goes in
+<code class="docutils literal notranslate"><span class="pre">params=</span></code>: <code class="docutils literal notranslate"><span class="pre">svg.sweep(card,</span> <span class="pre">name=&quot;cards&quot;,</span> <span class="pre">params={&quot;name&quot;:</span> <span class="pre">[&quot;Fox&quot;,</span> <span class="pre">&quot;Owl&quot;]})</span></code> steps the card’s <code class="docutils literal notranslate"><span class="pre">name</span></code>
+and names the output <code class="docutils literal notranslate"><span class="pre">cards</span></code>.</p>
 </section>
 </section>
 

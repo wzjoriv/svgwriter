@@ -143,6 +143,9 @@ print([item.get("opacity") for item in doc.snapshot(0.3).root[0]][:4])
 doc.snapshot(1.5)         # the dots part-way through their staggered hops
 ```
 
+`batch.animate.whole` animates the batch as one unit and keeps it compact: `wave.animate.whole.spin(4)`
+turns the row around its center, and `wave.animate.whole.fade_out(1)` fades every dot together.
+
 `svg.ops.interpolate(a, b, t)` blends two batches of the same size: compact batches column by column
 (numbers, colors, per-item transforms the short way round), others item by item.
 

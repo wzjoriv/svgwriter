@@ -485,6 +485,10 @@ PowerPoint, …) resolve the sheet. A themed file read back with <code class="do
 <p>Corner radii and radius (<code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an <code class="docutils literal notranslate"><span class="pre">rx</span></code> set on the element wins):
 <code class="docutils literal notranslate"><span class="pre">theme.replace(roles={&quot;card&quot;:</span> <span class="pre">{&quot;rx&quot;:</span> <span class="pre">4}})</span></code> rounds every card less.</p>
+<p>Measuring sees the roles too. An element in a document is measured with the document’s theme, and one
+not yet added with the theme in effect (an active <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block, else <code class="docutils literal notranslate"><span class="pre">light</span></code>), so a layout built
+before it joins the page sizes <code class="docutils literal notranslate"><span class="pre">svg.text(&quot;Note&quot;).as_role(&quot;caption&quot;)</span></code> at the caption size. A role’s
+resolved values are readable while you build: <code class="docutils literal notranslate"><span class="pre">doc.theme.style(&quot;caption&quot;)[&quot;font-size&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">11px</span></code>.</p>
 <section id="element-values-beat-roles">
 <h3>Element values beat roles<a class="headerlink" href="#element-values-beat-roles" title="Link to this heading">¶</a></h3>
 <p>An element’s own <code class="docutils literal notranslate"><span class="pre">fill=</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> and other presentation values always win over its role, whichever came

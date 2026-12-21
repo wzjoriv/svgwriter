@@ -733,7 +733,8 @@ the same area); per-item styles are dropped and the <code class="docutils litera
 <dt class="sig sig-object py" id="svgwriter.model.batch.Batch.animate">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">animate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.batch.BatchMotion" title="svgwriter.model.batch.BatchMotion"><span class="pre">BatchMotion</span></a></span><a class="headerlink" href="#svgwriter.model.batch.Batch.animate" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">batch.animate.fade_in(1,</span> <span class="pre">stagger=0.01)</span></code>.</p>
-<p>Expands the batch. Array arguments with one value per item go to their own item.</p>
+<p>Expands the batch. Array arguments with one value per item go to their own item.
+<code class="docutils literal notranslate"><span class="pre">batch.animate.whole</span></code> animates the batch as one unit (<code class="docutils literal notranslate"><span class="pre">batch.animate.whole.spin(2)</span></code>) and keeps it compact.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>BatchMotion</em> – Every <a class="reference internal" href="elements.html#svgwriter.model.elements.Element.animate" title="svgwriter.model.elements.Element.animate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Element.animate</span></code></a> preset.</p>
@@ -924,7 +925,8 @@ None, which compares the items themselves.</p></li>
 <p><code class="docutils literal notranslate"><span class="pre">batch.animate</span></code>: each preset runs on every item, each item starting <em>stagger</em> seconds after the last.</p>
 <p>Every preset of <a class="reference internal" href="elements.html#svgwriter.model.elements.Element.animate" title="svgwriter.model.elements.Element.animate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Element.animate</span></code></a> is available
 with its own arguments plus <code class="docutils literal notranslate"><span class="pre">stagger</span></code> (seconds, default 0). Array arguments with one entry per
-item (<code class="docutils literal notranslate"><span class="pre">begin</span></code> included) give each item its own value; anything else is shared.</p>
+item (<code class="docutils literal notranslate"><span class="pre">begin</span></code> included) give each item its own value; anything else is shared. <a class="reference internal" href="#svgwriter.model.batch.BatchMotion.whole" title="svgwriter.model.batch.BatchMotion.whole"><code class="xref py py-attr docutils literal notranslate"><span class="pre">whole</span></code></a>
+animates the batch as one unit instead.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>batch</strong> (<a class="reference internal" href="#svgwriter.model.batch.Batch" title="svgwriter.model.batch.Batch"><em>Batch</em></a>) – The batch to animate; it is expanded.</p>
@@ -946,6 +948,31 @@ item (<code class="docutils literal notranslate"><span class="pre">begin</span><
 <dt class="sig sig-object py" id="svgwriter.model.batch.BatchMotion.batch">
 <span class="sig-name descname"><span class="pre">batch</span></span><a class="headerlink" href="#svgwriter.model.batch.BatchMotion.batch" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.batch.BatchMotion.whole">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">whole</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.types.Motion" title="svgwriter.types.Motion"><span class="pre">Motion</span></a></span><a class="headerlink" href="#svgwriter.model.batch.BatchMotion.whole" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">batch.animate.whole.spin(2)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Motion</em> – <a class="reference internal" href="elements.html#svgwriter.model.elements.Element.animate" title="svgwriter.model.elements.Element.animate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Element.animate</span></code></a> of the batch’s group, so a
+spin turns every item around the batch’s center and a fade fades them together.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">dots</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">whole</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dots</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dots</span><span class="p">),</span> <span class="n">dots</span><span class="o">.</span><span class="n">compact</span>
+<span class="go">('animate', 3, True)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The presets on the batch as one unit, without expanding it</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -994,7 +1021,7 @@ item (<code class="docutils literal notranslate"><span class="pre">begin</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1044,7 +1071,7 @@ and largest of <em>values</em>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1084,7 +1111,7 @@ and largest of <em>values</em>.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1126,7 +1153,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-24-0-0.svg" />
 </figure>
 <p>Several shapes, each copy picking one:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stars</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">tips</span><span class="o">=</span><span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
@@ -1136,7 +1163,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-23-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-24-1-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1170,7 +1197,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-24-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-25-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1237,7 +1264,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-27-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1277,7 +1304,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-28-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1314,7 +1341,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-29-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1347,7 +1374,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-batch-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1431,6 +1458,7 @@ Defaults to None, the first shape for every copy.</p></li>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.batch.BatchMotion"><code class="docutils literal notranslate"><span class="pre">BatchMotion</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.batch.BatchMotion.batch"><code class="docutils literal notranslate"><span class="pre">BatchMotion.batch</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.batch.BatchMotion.whole"><code class="docutils literal notranslate"><span class="pre">BatchMotion.whole</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.batch.circles"><code class="docutils literal notranslate"><span class="pre">circles()</span></code></a></li>
