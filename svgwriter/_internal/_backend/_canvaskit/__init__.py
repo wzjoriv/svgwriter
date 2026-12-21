@@ -1,9 +1,11 @@
 """
-The CanvasKit backend in the browser: skia-python's geometry names over CanvasKit, loaded once with :func:`load`.
+The CanvasKit backend in the browser: skia-python's geometry, paint and pixel names over CanvasKit, loaded once
+with :func:`load`.
 
-Paths are built and read in Python and handed to CanvasKit only to compute (booleans, bounds, measuring,
-stroking) through an :class:`Adapter`, so a stand-in adapter runs the same code without a browser. The other skia
-names raise an ImportError saying they are not supported through CanvasKit yet.
+Paths, paints and pixels are kept in Python and handed to CanvasKit to compute (booleans, bounds, measuring,
+stroking), draw, encode and decode through an :class:`Adapter`, so a stand-in adapter runs the same code without a
+browser. The other skia names (text, image filters, PDF, SVG) raise an ImportError saying they are not supported
+through CanvasKit yet.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from ._support import CANVASKIT_TITLE, FFI_MODULE, JS_MODULE, install, installed
 
 __all__ = [
     "CANVASKIT",
+    "CANVASKIT_FEATURES",
     "CANVASKIT_URL",
     "CANVASKIT_VERSION",
     "Adapter",
@@ -119,4 +122,6 @@ async def load(url: str | None = None) -> None:
         locate.destroy()
 
 
-CANVASKIT: Final = Backend("canvaskit", _load, canvaskit_loaded, frozenset(), CANVASKIT_TITLE)
+CANVASKIT_FEATURES: Final = frozenset({"jpeg", "webp"})
+"""What the full CanvasKit build can do beyond the shared names: encode JPEG and WebP."""
+CANVASKIT: Final = Backend("canvaskit", _load, canvaskit_loaded, CANVASKIT_FEATURES, CANVASKIT_TITLE)

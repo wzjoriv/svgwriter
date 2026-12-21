@@ -7,11 +7,13 @@ from __future__ import annotations
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Final
+from typing import Any, Final, NoReturn
 
 from .._registry import Registry
 
-__all__ = ["AUTOMATIC_ORDER", "BACKENDS", "Backend", "active", "backend_instance", "require", "select"]
+__all__ = [
+    "AUTOMATIC_ORDER", "BACKENDS", "Backend", "active", "backend_instance", "refuse", "require", "select", "supports",
+]
 
 SKIA_NAME: Final = "skia"
 AUTOMATIC_ORDER: Final = (SKIA_NAME, "canvaskit")
@@ -106,10 +108,36 @@ def require(feature: str, action: str) -> None:
     >>> from svgwriter._internal._backend import require
     >>> require("pdf", "PDF export")
     """
+    if not supports(feature, action):
+        refuse(feature, action)
+
+
+def supports(feature: str, action: str) -> bool:
+    """Whether the backend in use has *feature*; ImportError naming *action* when no backend loads.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._backend import supports
+    >>> supports("svgdom", "drawing")
+    True
+    """
     active(action)
-    backend: Backend = _state["backend"]
-    if feature not in backend.features:
-        raise ImportError(f"{action} needs {feature}, which is not supported through {backend.title} yet")
+    return feature in _state["backend"].features
+
+
+def refuse(what: str, action: str) -> NoReturn:
+    """Raise ImportError saying *action* needs *what*, which the backend in use does not support yet.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._backend import refuse
+    >>> refuse("filters", "raster output")
+    Traceback (most recent call last):
+    ...
+    ImportError: raster output needs filters, which is not supported through skia-python yet
+    """
+    active(action)
+    raise ImportError(f"{action} needs {what}, which is not supported through {_state['backend'].title} yet")
 
 
 def backend_instance(value: object, name: str) -> bool:

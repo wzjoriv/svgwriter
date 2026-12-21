@@ -6,17 +6,34 @@ from __future__ import annotations
 
 from typing import Any, Final
 
-from .._names import GEOMETRY_NAMES
+from .._names import GEOMETRY_NAMES, PAINT_NAMES, PIXEL_NAMES
+from ._canvas import PictureRecorder, Surface
 from ._effects import DashPathEffect, DiscretePathEffect, Path1DPathEffect
-from ._measure import Paint, PathMeasure, StrokeRec
+from ._measure import PathMeasure, StrokeRec
+from ._paint import (
+    BlendMode,
+    Color,
+    Color4f,
+    ColorChannel,
+    ColorFilters,
+    FilterMode,
+    GradientShader,
+    LumaColorFilter,
+    Paint,
+    SamplingOptions,
+    TileMode,
+)
 from ._path import AsWinding, Op, Path, PathDirection, PathFillType, PathOp, Simplify
+from ._pixels import AlphaType, Codec, ColorSpace, ColorType, Data, EncodedImageFormat, Image, ImageInfo
 from ._support import CANVASKIT_TITLE, unsupported
 from ._values import IPoint, IRect, ISize, Matrix, Point, Point3, Rect, Size
 
-__all__ = ["PROVIDED_NAMES", "CanvasKitNamespace"]
+__all__ = ["PROVIDED_NAMES", "UNSUPPORTED_NAMES", "CanvasKitNamespace"]
 
-PROVIDED_NAMES: Final = GEOMETRY_NAMES | {"Paint"}
-"""The skia names CanvasKit stands in for; ``Paint`` only strokes paths so far."""
+UNSUPPORTED_NAMES: Final = frozenset({"ImageFilters", "RuntimeEffect", "TableColorFilter"})
+"""Paint names left for the filters: CanvasKit has no table filter and no runtime color filters."""
+PROVIDED_NAMES: Final = (GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES) - UNSUPPORTED_NAMES
+"""The skia names CanvasKit stands in for."""
 
 
 class CanvasKitNamespace:
@@ -26,6 +43,31 @@ class CanvasKitNamespace:
     __name__ = "canvaskit"
 
     AsWinding = staticmethod(AsWinding)
+    BlendMode = BlendMode
+    Codec = Codec
+    Color = staticmethod(Color)
+    Color4f = Color4f
+    ColorChannel = ColorChannel
+    ColorFilters = ColorFilters
+    ColorSpace = ColorSpace
+    Data = Data
+    FilterMode = FilterMode
+    GradientShader = GradientShader
+    Image = Image
+    ImageInfo = ImageInfo
+    LumaColorFilter = LumaColorFilter
+    PictureRecorder = PictureRecorder
+    SamplingOptions = SamplingOptions
+    Surface = Surface
+    TileMode = TileMode
+    kJPEG = EncodedImageFormat.kJPEG
+    kPNG = EncodedImageFormat.kPNG
+    kPremul_AlphaType = AlphaType.kPremul_AlphaType
+    kRGBA_8888_ColorType = ColorType.kRGBA_8888_ColorType
+    kRGBA_F16_ColorType = ColorType.kRGBA_F16_ColorType
+    kUnknown_ColorType = ColorType.kUnknown_ColorType
+    kUnpremul_AlphaType = AlphaType.kUnpremul_AlphaType
+    kWEBP = EncodedImageFormat.kWEBP
     DashPathEffect = DashPathEffect
     DiscretePathEffect = DiscretePathEffect
     IPoint = IPoint

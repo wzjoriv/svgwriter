@@ -15,7 +15,7 @@ pytestmark = pytest.mark.usefixtures("fresh")
 def test_skia_and_canvaskit_are_built_in() -> None:
     assert {"skia", "canvaskit"} <= set(BACKENDS.list())
     assert "pdf" in BACKENDS.get("skia").features
-    assert not BACKENDS.get("canvaskit").features
+    assert BACKENDS.get("canvaskit").features == {"jpeg", "webp"}
     assert BACKENDS.get("canvaskit").title == "CanvasKit"
 
 
@@ -23,7 +23,7 @@ def test_require_passes_features_the_backend_has() -> None:
     require("pdf", "PDF export")
 
 
-@pytest.mark.parametrize("feature", ["pdf", "svgcanvas", "svgdom", "jpeg", "webp"])
+@pytest.mark.parametrize("feature", ["pdf", "svgcanvas", "svgdom"])
 def test_require_names_the_action_and_the_backend(canvaskit: object, feature: str) -> None:
     with pytest.raises(ImportError, match=rf"^export needs {feature}, which is not supported through CanvasKit yet$"):
         require(feature, "export")
