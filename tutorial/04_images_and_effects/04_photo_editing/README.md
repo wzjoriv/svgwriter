@@ -58,7 +58,7 @@ blue_suit = svg.Image(portrait)
 blue_suit
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Figure 1 of Photo editing" width="364"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 1 of Photo editing" width="376"></p>
 
 `+`, `-`, `*` and `/` work channel by channel in the left color's space. Brightening can push values past
 what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma

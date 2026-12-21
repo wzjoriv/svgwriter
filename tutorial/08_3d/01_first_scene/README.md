@@ -40,7 +40,7 @@ world.add(scene3d.box(0.6, 0.6, 0.6, material=scene3d.Lambert("#2563eb"))).trans
 world
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Your first 3D scene" width="204"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Your first 3D scene" width="216"></p>
 
 ## Groups
 
@@ -59,7 +59,7 @@ table.add(scene3d.box(0.3, 0.3, 0.3, material=scene3d.Flat("#facc15"))).translat
 world
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Your first 3D scene" width="204"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Your first 3D scene" width="216"></p>
 
 The ball and the block were added to the table, so they turn with it. The yellow block is `Flat`: no
 side is darker than another, so it reads as a shape cut from paper.
@@ -98,7 +98,7 @@ camera.orbit(azimuth=-60)
 scene3d.View3D(world, camera, width=440, height=280, background="#fafaf9")
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Your first 3D scene" width="445"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Your first 3D scene" width="457"></p>
 
 Save the card. Next: [8.2 Cameras, materials and labels](../02_cameras_and_labels/) looks
 through other cameras and puts labels on things in the world.

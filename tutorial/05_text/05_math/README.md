@@ -56,7 +56,7 @@ energy = svg.math.mathml("<math><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><m
 svg.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Math" width="253"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Math" width="265"></p>
 
 Each equation remembers what it was written in and converts to the other notations, so a formula typed in
 AsciiMath can go into a LaTeX paper or a web page.
