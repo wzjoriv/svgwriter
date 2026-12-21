@@ -82,6 +82,8 @@ __all__ = [
     "WIREFRAME_DROPPED",
     "WIREFRAME_WIDTH",
     "WIREFRAME_WIDTH_SHARE",
+    "ENCODE_FEATURES",
+    "SVGDOM_FEATURE",
 ]
 
 SOURCE_ALPHA: Final = "SourceAlpha"
@@ -172,6 +174,10 @@ CONCEALED: Final = (DISPLAY, "filter")
 PIXEL_EPSILON: Final = 1e-6
 FORMATS: Final = {"png": "kPNG", "jpeg": "kJPEG", "jpg": "kJPEG", "webp": "kWEBP"}
 """The ``skia.EncodedImageFormat`` member of each raster format name."""
+ENCODE_FEATURES: Final = {"kJPEG": "jpeg", "kWEBP": "webp"}
+"""The backend feature (``Backend.features``) each optional encoder needs."""
+SVGDOM_FEATURE: Final = "svgdom"
+"""The backend feature drawing SVG text with skia's own SVG renderer needs."""
 
 DEFAULT_FAMILY: Final = "sans-serif"
 GLYPH_CACHE: Final = 8192

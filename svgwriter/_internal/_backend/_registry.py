@@ -4,15 +4,17 @@ Backends by name, and the one in use: chosen automatically on first use and cach
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Final
 
 from .._registry import Registry
 
-__all__ = ["AUTOMATIC_ORDER", "BACKENDS", "Backend", "active", "select"]
+__all__ = ["AUTOMATIC_ORDER", "BACKENDS", "Backend", "active", "backend_instance", "require", "select"]
 
-AUTOMATIC_ORDER: Final = ("skia", "canvaskit")
+SKIA_NAME: Final = "skia"
+AUTOMATIC_ORDER: Final = (SKIA_NAME, "canvaskit")
 """The backends tried, in order, when none is selected."""
 
 
@@ -29,7 +31,9 @@ class Backend:
     usable : callable
         ``usable()`` says whether automatic selection may try it on this platform.
     features : frozenset of str
-        Optional abilities callers check before using them (``"pdf"``, ``"svgdom"``).
+        Optional abilities callers check with :func:`require` before using them (``"pdf"``, ``"svgdom"``).
+    title : str
+        The name errors use (``"CanvasKit"``).
 
     Examples
     --------
@@ -42,6 +46,7 @@ class Backend:
     load: Callable[[str], Any]
     usable: Callable[[], bool]
     features: frozenset[str]
+    title: str
 
 
 def _builtin_backends() -> None:
@@ -55,21 +60,22 @@ def _builtin_backends() -> None:
 BACKENDS: Final[Registry[Backend]] = Registry("backend", _builtin_backends, adds="the backend registry")
 """The drawing backends by name: ``"skia"`` and ``"canvaskit"``."""
 
-_state: dict[str, Any] = {"chosen": None, "namespace": None}
+_state: dict[str, Any] = {"chosen": None, "namespace": None, "backend": None}
 
 
-def _resolve(action: str) -> Any:
-    """The namespace of the selected backend, or of the first automatic one that loads."""
+def _resolve(action: str) -> tuple[Backend, Any]:
+    """The selected backend and its namespace, or the first automatic one that loads."""
     chosen = _state["chosen"]
     if chosen is not None:
-        return BACKENDS.get(chosen).load(action)
+        backend = BACKENDS.get(chosen)
+        return backend, backend.load(action)
     errors: list[ImportError] = []
     for name in AUTOMATIC_ORDER:
         backend = BACKENDS.get(name)
         if not backend.usable():
             continue
         try:
-            return backend.load(action)
+            return backend, backend.load(action)
         except ImportError as error:
             errors.append(error)
     raise errors[-1]
@@ -87,8 +93,45 @@ def active(action: str) -> Any:
     """
     namespace = _state["namespace"]
     if namespace is None:
-        namespace = _state["namespace"] = _resolve(action)
+        _state["backend"], namespace = _resolve(action)
+        _state["namespace"] = namespace
     return namespace
+
+
+def require(feature: str, action: str) -> None:
+    """Raise ImportError naming *action* unless the backend in use has *feature* (see ``Backend.features``).
+
+    Examples
+    --------
+    >>> from svgwriter._internal._backend import require
+    >>> require("pdf", "PDF export")
+    """
+    active(action)
+    backend: Backend = _state["backend"]
+    if feature not in backend.features:
+        raise ImportError(f"{action} needs {feature}, which is not supported through {backend.title} yet")
+
+
+def backend_instance(value: object, name: str) -> bool:
+    """Whether *value* is an instance of the backend's class *name*, without choosing a backend: none can exist
+    before one is in use.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._backend import backend_instance
+    >>> backend_instance([1, 2], "Path")
+    False
+    """
+    namespace = _state["namespace"]
+    if namespace is None and _state["chosen"] in (None, SKIA_NAME):
+        namespace = sys.modules.get(SKIA_NAME)
+    if namespace is None:
+        return False
+    try:
+        kind = getattr(namespace, name)
+    except ImportError:
+        return False
+    return isinstance(value, kind)
 
 
 def select(name: str | None) -> None:
@@ -102,7 +145,7 @@ def select(name: str | None) -> None:
     if name is not None:
         BACKENDS.get(name)
     _state["chosen"] = name
-    _state["namespace"] = None
+    _state["namespace"] = _state["backend"] = None
     from ._proxy import rebind
 
     rebind()

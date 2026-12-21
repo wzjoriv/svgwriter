@@ -41,7 +41,19 @@ def test_selecting_a_backend_rebinds_bound_modules() -> None:
     space["sk"] = lazy_backend(space, "raster output")
     assert space["sk"] is skia
     select("canvaskit")
-    with pytest.raises(ImportError, match="^raster output needs skia"):
+    with pytest.raises(ImportError, match="^raster output needs skia .*CanvasKit stands in once it is loaded$"):
         space["sk"].Path  # type: ignore[attr-defined]  # noqa: B018
     select(None)
     assert space["sk"].Path is skia.Path  # type: ignore[attr-defined]
+
+
+def test_canvaskit_binds_a_view_naming_each_module_action(canvaskit: object) -> None:
+    first: dict[str, object] = {}
+    second: dict[str, object] = {}
+    first["sk"] = lazy_backend(first, "PDF export")
+    second["sk"] = lazy_backend(second, "raster output")
+    first["sk"].Path  # type: ignore[attr-defined]  # noqa: B018
+    with pytest.raises(ImportError, match="^raster output needs skia's Surface"):
+        second["sk"].Surface  # type: ignore[attr-defined]  # noqa: B018
+    with pytest.raises(ImportError, match="^PDF export needs skia's PDF"):
+        first["sk"].PDF  # type: ignore[attr-defined]  # noqa: B018

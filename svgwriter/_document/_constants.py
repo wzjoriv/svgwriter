@@ -30,6 +30,7 @@ __all__ = [
     "PORTRAIT_SUFFIX",
     "SVG_SUFFIX",
     "RASTER_REPRS",
+    "SVGCANVAS_FEATURE",
 ]
 
 RASTER_REPRS: Final = ("_repr_png_", "_repr_jpeg_")
@@ -97,3 +98,5 @@ SVG_SUFFIX: Final = ".svg"
 """The extension ``Document.save`` writes as SVG text without the format registry."""
 SHARP_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
 """``image-rendering`` values that keep enlarged pixels sharp (nearest sampling)."""
+SVGCANVAS_FEATURE: Final = "svgcanvas"
+"""The backend feature (``Backend.features``) reading a skia picture back as SVG needs."""

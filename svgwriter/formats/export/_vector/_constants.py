@@ -218,6 +218,7 @@ __all__ = [
     "UNITS",
     "WORD_RE",
     "XCOLOR",
+    "PDF_FEATURE",
 ]
 
 EPS_PRECISION: Final = 3
@@ -511,3 +512,5 @@ TIKZ_FONT_COMMENT: Final = "font-family: "
 TEX_FAMILIES: Final = {r"\sffamily": "sans-serif", r"\rmfamily": "serif", r"\ttfamily": "monospace"}
 FONTSIZE_RE: Final = re.compile(r"\\fontsize\{([\d.]+)\}")
 CLIP_TOLERANCE: Final = 1e-3
+PDF_FEATURE: Final = "pdf"
+"""The backend feature (``Backend.features``) PDF export needs."""

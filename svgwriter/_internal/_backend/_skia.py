@@ -27,4 +27,4 @@ def _load(action: str) -> ModuleType:
         raise missing("skia", action) from error
 
 
-SKIA: Final = Backend("skia", _load, lambda: True, SKIA_FEATURES)
+SKIA: Final = Backend("skia", _load, lambda: True, SKIA_FEATURES, "skia-python")
