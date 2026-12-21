@@ -62,6 +62,10 @@ renderer is known to the cache only by its name, so pass `cache=False` while cha
 ffmpeg raises `FFmpegNotFoundError` before any rendering, except for GIF, which has a built-in encoder.
 A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.
 
+To work with frames rather than a video, `svg.video.frames(doc, fps=, renderer="raster")` yields each
+`svg.video.Frame` without encoding; `frame.save("frame.png")` writes one as PNG, JPEG or WebP and
+`frame.export("webp")` returns the file's bytes.
+
 ## Scenes
 
 A `svg.video.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
