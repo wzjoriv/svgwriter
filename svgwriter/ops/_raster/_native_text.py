@@ -12,8 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from ..._internal._lazy import lazy_skia
 from ..._internal._render._rendering import native_text
 from ...model.transform.matrix import Matrix
 from .._constants import (
@@ -25,9 +24,13 @@ from .._constants import (
 )
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.color.color import Color
     from ...model.elements.core import Element
     from ...model.elements.text import Text
+else:
+    skia = lazy_skia(globals(), "raster output")
 
 __all__ = ["draw_text", "native_text"]
 

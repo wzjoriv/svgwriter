@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Final
 import numpy as np
 
 from ...._internal._constants import BOLD_WEIGHT
+from ...._internal._lazy import lazy_skia
 from ....model.transform.matrix import Matrix
 from ._constants import (
     BF_CHAR_RE,
@@ -31,7 +32,11 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
+    import skia
+
     from ._pdf_painter import _Painter
+else:
+    skia = lazy_skia(globals(), "PDF export")
 
 __all__ = ["CONTENT_HANDLERS", "draw_image"]
 
@@ -165,7 +170,6 @@ def _descriptor(painter: _Painter, font: dict[str, Any]) -> dict[str, Any]:
 
 def _embedded(painter: _Painter, font: dict[str, Any]) -> tuple[str, bool, bool] | None:
     """Family, bold and italic read from the embedded font program (TrueType or OpenType), if it loads."""
-    import skia
 
     from ._pdf_objects import Stream, _decode, _resolve
 
@@ -207,8 +211,6 @@ def _family(name: str) -> str:
 
     ``DejaVuSerif`` becomes ``DejaVu Serif`` when that family is installed; an unknown name is split into words.
     """
-    import skia
-
     if not name:
         return "serif"
     spaced = WORD_RE.sub(" ", name)
@@ -228,8 +230,6 @@ def _squashed(name: str) -> str:
 @lru_cache(maxsize=1)
 def _installed_families() -> dict[str, str]:
     """Installed font families keyed by their name without spaces, in lower case."""
-    import skia
-
     manager = skia.FontMgr.RefDefault()
     return {_squashed(manager.getFamilyName(index)): manager.getFamilyName(index) for index in range(manager.countFamilies())}
 

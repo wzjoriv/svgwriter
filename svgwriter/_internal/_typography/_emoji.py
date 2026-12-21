@@ -9,17 +9,21 @@ from collections.abc import Iterator, Sequence
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import skia
 
 from .._constants import CHANNEL_MAX, EMOJI_CELL_LEVELS, EMOJI_PIXELS_PER_EM
+from .._lazy import lazy_skia
 
 if TYPE_CHECKING:
+    import skia
+
     from ...document import Document
     from ...model.elements.structure import Pixels
     from ...model.transform.matrix import Matrix
     from ...ops._text_ops import GlyphBox
     from .._flat._flatten import Item
     from ._shaping import ShapedGlyphs
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "render_color_glyphs"]
 

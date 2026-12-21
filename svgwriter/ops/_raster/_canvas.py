@@ -8,12 +8,16 @@ import math
 from typing import TYPE_CHECKING
 
 import numpy as np
-import skia
 
+from ..._internal._lazy import lazy_skia
 from .._constants import CHANNEL_MAX, PIXEL_EPSILON
 
 if TYPE_CHECKING:
+    import skia
+
     from ...types import ColorLike
+else:
+    skia = lazy_skia(globals(), "raster output")
 
 
 __all__ = ["make_surface", "paint_svg", "read_pixels"]

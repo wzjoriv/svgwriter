@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
+from .._lazy import lazy_skia
 from ._font_constants import (
     AXIS_SLANT,
     AXIS_WEIGHT,
@@ -33,7 +34,11 @@ from ._font_constants import (
 )
 
 if TYPE_CHECKING:
+    import skia
+
     pass
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "font_digest", "instance", "instance_folder", "match_rank",
            "static_font", "static_fonts", "static_instance", "style_of"]
@@ -78,8 +83,6 @@ class FaceStyle:
 
 def style_of(value: object) -> FontStyle:
     """A ``font-style`` value (keyword, bool for italic, or skia slant) as a CSS keyword."""
-    import skia
-
     if isinstance(value, bool):
         return "italic" if value else "normal"
     if isinstance(value, skia.FontStyle.Slant):
@@ -159,8 +162,6 @@ def match_rank(face: Rankable, weight: float, style: str) -> tuple[Any, ...]:
 
 def instance(typeface: Any, face: FaceStyle, weight: float, style: str) -> Any:
     """*typeface* set to the requested weight (and slant) when it is variable; itself otherwise."""
-    import skia
-
     position = {}
     if AXIS_WEIGHT in face.axes:
         position[AXIS_WEIGHT] = _nearest(face.weight, weight)
@@ -258,8 +259,6 @@ def instance_folder() -> Path:
 
 def _cached_instance(typeface: Any, digest: str, position: dict[str, float]) -> Any:
     """The instance from the disk cache, else made with fontTools and stored there (failures as empty files)."""
-    import skia
-
     try:
         import fontTools
     except ImportError:

@@ -13,13 +13,18 @@ from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
+from .._internal._lazy import lazy_skia, loaded_instance
 from .._internal._platform import missing
 from .._internal._presets import CONVERTERS, Converter
 from ._constants import EFFECT_DPI, RASTER_REPRS
 
 if TYPE_CHECKING:
+    import skia
+
     from ..document import Document
     from ..model.elements.core import Element
+else:
+    skia = lazy_skia(globals(), "the skia converter")
 
 __all__ = [
     "GraphConverter",
@@ -40,8 +45,6 @@ def _parsed(text: str) -> Element:
 
 
 def _picture(document: Document) -> Any:
-    import skia
-
     width, height = _size(document)
     recorder = skia.PictureRecorder()
     document.draw_on(recorder.beginRecording(skia.Rect.MakeWH(width, height)))
@@ -163,9 +166,7 @@ class SkiaConverter(Converter):
         return _picture(document)
 
     def draws_on(self, target: object) -> bool:
-        import skia
-
-        return isinstance(target, skia.Canvas)
+        return loaded_instance(target, "skia", "Canvas")
 
     def draw_on(self, document: Document, target: Any) -> None:
         from .._internal._render._rendering import view_matrix
@@ -177,13 +178,9 @@ class SkiaConverter(Converter):
                        view=view_matrix(document, width, height), viewport=True)
 
     def reads(self, item: object) -> bool:
-        import skia
-
-        return isinstance(item, (skia.Picture, skia.Path))
+        return loaded_instance(item, "skia", "Picture") or loaded_instance(item, "skia", "Path")
 
     def read(self, item: Any) -> Element:
-        import skia
-
         if isinstance(item, skia.Path):
             from ..model.elements.shapes import Path
             from ..ops import from_skia

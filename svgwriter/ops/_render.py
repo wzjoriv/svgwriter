@@ -8,9 +8,9 @@ import math
 from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
-import skia
 
 from .._internal._constants import DEFAULT_QUALITY
+from .._internal._lazy import lazy_skia
 from .._internal._render._rendering import view_matrix
 from ..model.attributes.viewbox import ViewBox
 from ..model.units.lengths import Length, Unit
@@ -18,8 +18,12 @@ from ._constants import CHANNEL_MAX, FORMATS
 from ._raster import make_surface, paint_svg, paint_tree, read_pixels, render_tree
 
 if TYPE_CHECKING:
+    import skia
+
     from ..document import Document
     from ..types import ColorLike
+else:
+    skia = lazy_skia(globals(), "raster output")
 
 __all__ = [
     "DEFAULT_SIZE",
@@ -289,7 +293,7 @@ def encode_image(image: Any, format: str = "png", *, quality: int = DEFAULT_QUAL
     True
     """
     try:
-        kind = FORMATS[format.lower()]
+        kind = getattr(skia, FORMATS[format.lower()])
     except KeyError:
         raise ValueError(f"unknown image format {format!r}; expected one of {sorted(FORMATS)}") from None
     data = image.encodeToData(kind, quality)

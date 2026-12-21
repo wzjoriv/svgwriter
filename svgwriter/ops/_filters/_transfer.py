@@ -7,13 +7,16 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from ..._internal._lazy import lazy_skia
 from ..._internal._numbers import number_values
 from .._constants import TRANSFER_CHANNELS, TRANSFER_SHADER
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["transfer_filter"]
 

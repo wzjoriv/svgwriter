@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .._constants import FONT_CACHE
+from .._lazy import lazy_skia
 from ._font_constants import (
     BASE64_MARKER,
     DATA_URI,
@@ -28,8 +29,11 @@ from ._font_constants import (
 from ._font_match import FaceStyle, describe
 
 if TYPE_CHECKING:
+    import skia
 
     from ...model.elements.core import Element
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["DocumentFaces", "document_faces", "document_fonts", "face_rules"]
 
@@ -122,8 +126,6 @@ def _read(address: str, folder: str | None) -> bytes | None:
 @lru_cache(maxsize=FONT_CACHE)
 def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     """The skia typeface and content digest of a font address, or None when it cannot be read."""
-    import skia
-
     blob = _read(address, folder)
     if not blob:
         return None

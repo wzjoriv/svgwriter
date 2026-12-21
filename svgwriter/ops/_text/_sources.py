@@ -13,8 +13,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from ..._internal._lazy import lazy_skia
 from ..._internal._platform import generic_candidates
 from ..._internal._typography._font_constants import BASE64_MARKER, DATA_URI, REGULAR_SUBFAMILY, SUGGESTIONS
 from ..._internal._typography._font_match import describe
@@ -23,7 +22,11 @@ from ..._internal._typography._sfnt import collection_member
 from ._faces import Face
 
 if TYPE_CHECKING:
+    import skia
+
     from ...types import FontSource
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["family_of", "installed_faces", "load", "load_face"]
 

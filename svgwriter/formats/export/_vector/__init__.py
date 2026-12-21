@@ -8,9 +8,8 @@ from collections.abc import Sequence
 from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
-import skia
-
 from ...._internal._constants import PX_PER_INCH, PX_PER_PT
+from ...._internal._lazy import lazy_skia
 from ..._constants import (
     PDF_MAGIC,
     PDF_WINDOW,
@@ -26,10 +25,14 @@ from .._fallback import FALLBACK_DPI, Fallback
 from ._constants import PDF_DESTINATION_KEY, PDF_JUMP_KEY, PDF_LINK_KEY
 
 if TYPE_CHECKING:
+    import skia
+
     from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
     from ._pdf_layers import Segment
     from ._pdf_x import PdfStandard
+else:
+    skia = lazy_skia(globals(), "PDF export")
 
 
 def pdf(document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,

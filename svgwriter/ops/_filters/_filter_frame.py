@@ -9,14 +9,18 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import skia
 
 from ..._internal._constants import OBJECT_BOUNDING_BOX, PERCENT, USER_SPACE, VIEWPORT_AXES
+from ..._internal._lazy import lazy_skia
 from .._constants import CHANNEL_MAX, FILTER_REGION_DEFAULT
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ...model.pathdata.data import BBox
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["Frame", "filter_region", "image_source"]
 

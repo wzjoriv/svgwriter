@@ -6,16 +6,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import skia
-
 from .._internal._constants import DEFAULT_MITER_LIMIT
+from .._internal._lazy import lazy_skia
 from ..model.pathdata.data import BBox, PathData
 from ..model.transform.matrix import Point
 from ._constants import CAPS, DEFAULT_STROKE_WIDTH, JOINS, MEASURE_PRECISION
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
+    import skia
+
     from ..types import Cap, Geometry, Join
+else:
+    skia = lazy_skia(globals(), "path geometry")
 
 __all__ = [
     "at",

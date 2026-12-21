@@ -7,8 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from ..._internal._lazy import lazy_skia
 from .._constants import (
     ALPHA_ONLY,
     BACKGROUND_ALPHA,
@@ -21,7 +20,11 @@ from .._constants import (
 )
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import AttrValue, Element
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["background_layer", "standard_inputs"]
 

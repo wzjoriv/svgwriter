@@ -27,6 +27,7 @@ from .._constants import (
     PERCENT,
     SUGGESTIONS,
 )
+from .._lazy import lazy_skia
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
 from ._embedded import document_faces
@@ -34,8 +35,11 @@ from ._font_match import FaceStyle, instance, match_rank, static_font
 from ._variations import Axes, varied
 
 if TYPE_CHECKING:
+    import skia
 
     from ...types import FontWeight
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["cluster_font", "color_font", "font_for", "font_key", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
 
@@ -114,8 +118,6 @@ def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: boo
 
 def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
     """The skia font for a CSS family list, weight and slant; warns when the family is missing."""
-    import skia
-
     slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
     families = [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
     for family in families:
@@ -141,8 +143,6 @@ def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool
 
 def _font_hint(families: list[str]) -> str:
     """`` (did you mean 'Roboto'?)`` for the first of *families* close to a registered or installed font."""
-    import skia
-
     manager = skia.FontMgr.RefDefault()
     known = [*FONTS.list(), *(manager.getFamilyName(index) for index in range(manager.countFamilies()))]
     lowered = {name.lower(): name for name in known}
@@ -199,8 +199,6 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     >>> font_for("A", "sans-serif", 16).getSize()
     16.0
     """
-    import skia
-
     font = resolve_font(font_family, size, weight, italic, axes)
     if not char or font.unicharToGlyph(ord(char[0])):
         return font
@@ -224,8 +222,6 @@ def _scanned_family(code: int, weight: int, italic: bool) -> str | None:
 
     skia-python's character matching crashes on macOS, so fallback there searches the families itself.
     """
-    import skia
-
     manager = skia.FontMgr.RefDefault()
     slant = skia.FontStyle.kItalic_Slant if italic else skia.FontStyle.kUpright_Slant
     style = skia.FontStyle(weight, NORMAL_WIDTH, slant)
