@@ -49,7 +49,8 @@ class View3D(Group):
     its size), so it places, aligns, scales and exports like any element; without a background it measures as the
     faces it shows. It renders once, when made; make a new view to see later changes to the world. Materials
     named by palette color (``Lambert("accent")``) follow the theme of the document the view is written in, so a
-    view made before that theme is in effect (in :meth:`Scene.build <svgwriter.video.Scene.build>`) paints with it.
+    view made before that theme is in effect (in :meth:`Scene.build <svgwriter.video.Scene.build>`) paints with it,
+    even with a name only that theme's palette has.
 
     Parameters
     ----------
@@ -134,6 +135,7 @@ class View3D(Group):
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
         from .render import check_modes, render_shaded
+        from .materials import later_names
         from .render.emit import face_path
 
         across, down = float(width), float(height)
@@ -146,7 +148,7 @@ class View3D(Group):
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
-        with theme_probe() as themed:
+        with theme_probe() as themed, later_names() as waiting:
             faces, sources, shade = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden,
                                                   seam=float(seam), light=light)
         if paint is not None or not faces:
@@ -155,7 +157,7 @@ class View3D(Group):
             self.add(face_path(face))
         if themed[0]:
             self._painted = (faces, sources, shade)
-            remember_redraw(self, _repaint)
+            remember_redraw(self, _repaint, always=bool(waiting))
         self._world = world
         self._camera = camera
         self._size = (across, down)

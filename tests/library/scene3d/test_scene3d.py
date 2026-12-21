@@ -194,6 +194,18 @@ def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
     assert svg.themes.light.palette["accent"].hex.lower() not in written
 
 
+def test_a_palette_name_only_the_document_theme_has_is_read_when_written() -> None:
+    brand = svg.themes.get("light").replace(name="brand", palette={"brand": "#123456"})
+    doc = svg.Document(100, 100, theme=brand)
+    view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("brand")), _orbit(), width=100, height=100))
+    assert "#123456" in doc.to_string().lower()
+    assert view.faces and view.faces[0].fill != "#123456"
+    stray = svg.Document(100, 100)
+    stray.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("brandx")), _orbit(), width=100, height=100))
+    with pytest.raises(ValueError, match="brandx"):
+        stray.to_string()
+
+
 def test_plain_colors_are_not_redrawn_for_another_theme() -> None:
     view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), _orbit())
     assert "_painted" not in view.__dict__
