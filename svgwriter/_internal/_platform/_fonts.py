@@ -7,8 +7,9 @@ from __future__ import annotations
 import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+from .._lazy import lazy_skia
 from ._constants import (
     EMOJI_SAMPLE,
     FONT_DIRS,
@@ -19,6 +20,11 @@ from ._constants import (
     SUMMARY_GENERICS,
 )
 from ._system import system
+
+if TYPE_CHECKING:
+    import skia
+else:
+    skia = lazy_skia(globals(), "font discovery")
 
 __all__ = ["FontSummary", "fallback_families", "font_dirs", "font_summary", "generic_candidates", "scans_fallback"]
 
@@ -157,7 +163,6 @@ def font_summary() -> FontSummary:
     >>> sorted(font_summary().resolved)
     ['emoji', 'monospace', 'sans-serif', 'serif']
     """
-    import skia
 
     from .._typography._fonts import font_for, resolve_font
 

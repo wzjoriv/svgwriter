@@ -31,6 +31,7 @@ __all__ = [
     "DISPLAY_VARIABLES",
     "HEADLESS_VARIABLE",
     "TERMINAL_SHELL",
+    "PYODIDE_UNAVAILABLE",
     "PYTHON_CAPABILITIES",
     "SUMMARY_FAMILY",
     "SUMMARY_GENERICS",
@@ -190,6 +191,9 @@ PYTHON_CAPABILITIES: Final = {
                     "pip": "'pysvgwriter[cli]'"},
 }
 """Python libraries: import name, distribution (for the version), purpose and what to pip install."""
+
+PYODIDE_UNAVAILABLE: Final = frozenset({"skia"})
+"""Python libraries with no Pyodide wheel; without them a document still builds and serializes to SVG."""
 
 SYSTEM_FONTS: Final = {
     APT: "libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji",

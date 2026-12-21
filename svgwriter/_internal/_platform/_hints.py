@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import os
 
-from ._constants import COMMANDS, PYODIDE, PYTHON_CAPABILITIES, SYSTEM_FONTS, TOOL_CAPABILITIES
+from ._constants import COMMANDS, PYODIDE, PYODIDE_UNAVAILABLE, PYTHON_CAPABILITIES, SYSTEM_FONTS, TOOL_CAPABILITIES
 from ._system import System, system
 
 __all__ = ["install_hint", "system_packages_hint"]
@@ -26,7 +26,8 @@ def install_hint(name: str, on: System | None = None) -> str:
     -------
     str
         A shell command for this OS and package manager, ``pip install ...`` for Python libraries,
-        or the download page when no package is known.
+        or the download page when no package is known. In Pyodide, programs and the libraries without a
+        Pyodide wheel (skia) say they are not available.
 
     Raises
     ------
@@ -42,6 +43,8 @@ def install_hint(name: str, on: System | None = None) -> str:
     "pip install 'pysvgwriter[fonts]'"
     """
     on = on or system()
+    if on.os == PYODIDE and name in PYODIDE_UNAVAILABLE:
+        return "not available in Pyodide yet; documents still build and serialize to SVG without it"
     if name in PYTHON_CAPABILITIES:
         return f"pip install {PYTHON_CAPABILITIES[name]['pip']}"
     spec = TOOL_CAPABILITIES[name]
