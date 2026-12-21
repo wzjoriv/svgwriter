@@ -6,6 +6,8 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._backend import BACKENDS, active, select, supports
 
+from .skia_adapter import SkiaAdapter
+
 MEAN_LIMIT = 0.5
 MAX_LIMIT = 8
 
@@ -51,7 +53,7 @@ def test_exports_and_previews_go_through_canvaskit(canvaskit: object, format: st
     assert _scene()._repr_png_()[:4] == b"\x89PNG"
 
 
-def test_the_raster_frame_renderer_draws_through_canvaskit(canvaskit: object) -> None:
+def test_the_raster_frame_renderer_draws_through_canvaskit(canvaskit: SkiaAdapter) -> None:
     from svgwriter.motion.video import frames
 
     doc = svg.Document(8, 4)
