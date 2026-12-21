@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="935" height="315" viewBox="300 157.5 935 315" version="1.1">
+  <g transform="matrix(0.5 0 0 0.5 300 157.5)">
+    <svg id="s58e34b_link" width="1200" height="630" viewBox="0 0 1200 630" font-family="sans-serif">
+      <g>
+        <rect x="0" y="0" width="1200" height="630" style="fill:#fff7ed;stroke:none" fill="#fff7ed" stroke="none"/>
+        <rect x="0" y="607.95" width="1200" height="22.05" style="fill:#14b8a6;stroke:none" fill="#14b8a6" stroke="none"/>
+        <circle cx="1109.6" cy="90.4" r="40" style="fill:#0f766e;stroke:none" fill="#0f766e" stroke="none"/>
+        <text x="50.4" y="80.4" style="letter-spacing:3px;font-size:26px;fill:#14b8a6;font-weight:bold" letter-spacing="3px" font-size="26px" fill="#14b8a6" font-weight="bold">BOOK CLUB</text>
+        <text x="50.4" y="335" style="font-size:96px;fill:#0f766e;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700" font-size="96px" fill="#0f766e" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">The Quiet River</text>
+        <text x="50.4" y="405" style="font-size:34px;fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:400" font-size="34px" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400">Chapters 1 to 5, Thursday at seven</text>
+        <text x="50.4" y="582.75" style="font-size:26px;fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:400" font-size="26px" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400">@riverside-readers</text>
+      </g>
+    </svg>
+  </g>
+  <g transform="translate(920 157.5) scale(0.2917)">
+    <svg id="s58e34b_square" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="sans-serif">
+      <g>
+        <rect x="0" y="0" width="1080" height="1080" style="fill:#fff7ed;stroke:none" fill="#fff7ed" stroke="none"/>
+        <rect x="0" y="1042.2" width="1080" height="37.8" style="fill:#14b8a6;stroke:none" fill="#14b8a6" stroke="none"/>
+        <circle cx="950.4" cy="129.6" r="43.2" style="fill:#0f766e;stroke:none" fill="#0f766e" stroke="none"/>
+        <text x="86.4" y="118.8" style="letter-spacing:3.24px;font-size:28.08px;fill:#14b8a6;font-weight:bold" letter-spacing="3.24px" font-size="28.08px" fill="#14b8a6" font-weight="bold">BOOK CLUB</text>
+        <text x="86.4" y="561.6" style="font-size:103.68px;fill:#0f766e;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700" font-size="103.68px" fill="#0f766e" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">The Quiet River</text>
+        <text x="86.4" y="637.2" style="font-size:36.72px;fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:400" font-size="36.72px" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400">Chapters 1 to 5, Thursday at seven</text>
+        <text x="86.4" y="999" style="font-size:28.08px;fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:400" font-size="28.08px" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400">@riverside-readers</text>
+      </g>
+    </svg>
+  </g>
+</svg>

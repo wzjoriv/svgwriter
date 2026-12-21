@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="54.185" viewBox="-1.6602 2.2031 36.4492 9.875" version="1.1">
-  <g font-size="8">
-    <text x="0" y="10">a</text>
-    <text x="20" y="10">b&lt;c</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="191.3186" height="200" viewBox="-13.3923 -14 26.7846 28" version="1.1">
+  <g fill="orchid">
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(1 0 0 1 0 0)"/>
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(0.5 0.866 -0.866 0.5 0 0)"/>
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(-0.5 0.866 -0.866 -0.5 0 0)"/>
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(-1 0 0 -1 0 0)"/>
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(-0.5 -0.866 0.866 -0.5 0 0)"/>
+    <ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(0.5 -0.866 0.866 0.5 0 0)"/>
   </g>
 </svg>

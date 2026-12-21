@@ -1,3 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <rect x="0" y="0" width="148" height="105" fill="#f8fafc"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+  <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect id="s8e6190_on" x="24" y="22" width="96" height="36" rx="10" fill="#2563eb"/>
+  <rect id="s8e6190_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+  <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+  <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+  <circle id="s8e6190_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="0.25" transform="translate(190 65)"/>
 </svg>

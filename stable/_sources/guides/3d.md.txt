@@ -21,7 +21,8 @@ doc.save("scene.svg")
 ```
 
 Install the extra with `pip install "pysvgwriter[3d]"`; it needs only numpy and pillow. Every class and
-option is in the {doc}`3D reference <../reference/scene3d>`.
+option is in the {doc}`3D reference <../reference/scene3d>`. Module 8 of the course, {doc}`3D <../tutorial/08_3d/index>`, builds
+scenes step by step, from a first still life to a podium the camera circles.
 
 ## The world
 
@@ -29,7 +30,7 @@ The world is right-handed with **y up**: x to the right, y up, z towards a viewe
 The page is y down; the flip happens inside the view, so you never write it.
 
 - `scene3d.World(background=None)` is the root. `world.add(node)` adds a node and returns it, so you can
-  go on moving it; `world["name"]` finds a node by name.
+  go on moving it (`world.add(a, b)` adds several and returns a list); `world["name"]` finds a node by name.
 - `scene3d.Group3D()` holds nodes that move, turn and hide together.
 - Every node keeps its transform as `node.t`, a 4x4 `svg.Matrix3D` (the same type flat elements use for
   their 3D transforms). The transform methods change the node and return it: `translate(dx, dy, dz)`,
@@ -50,12 +51,34 @@ room.add(table).rotate_y(30)
 ## Meshes
 
 A `scene3d.Mesh(vertices, faces, material=)` is a surface of flat polygons: an `(N, 3)` array of corners
-and an `(M, K)` array of corner indices, counter-clockwise as seen from outside. The primitives center
-on the origin:
+and the corner indices of each face, counter-clockwise as seen from outside. Faces may mix triangles, quads
+and larger polygons: give an `(M, K)` array when they all have `K` corners, or a list of index lists of any
+lengths. `mesh.faces` is always an `(M, K)` array (shorter faces repeat their last index),
+`mesh.face_sizes` the number of corners of each and `mesh.face_list()` the faces as lists.
 
-- `scene3d.box(width, height, depth)`
+```python
+gable = scene3d.Mesh([(0, 0, 0), (2, 0, 0), (2, 2, 0), (0, 2, 0), (1, 3, 0)],
+                     [(0, 1, 2, 3), (3, 2, 4)], face_colors=["#fde68a", "#b91c1c"])
+```
+
+The primitives center on the origin:
+
+- `scene3d.box(width, height, depth, radius=0, segments=4)`: `radius=` rounds every edge and corner,
+  with `segments` faces across each rounded edge.
 - `scene3d.sphere(radius, segments=32, rings=16)`
 - `scene3d.plane(width, depth)`: a floor on the xz plane, facing up, shown from both sides.
+- `scene3d.surface(heights, width, depth)`: a height field over the floor.
+- `scene3d.prism(sides=6, radius=0.5, height=1)`: a column with regular polygon ends, standing along y.
+
+`scene3d.extrude(outline, depth=1)` pushes one closed outline along z, `depth / 2` to the front and to the
+back: a keycap rounded in plan, a gable, a logo. Points `(x, y)` are in the world's xy plane, y up; a
+shape, path data or path string is read as drawn on the page (y down) so it stands upright facing the
+front, its curves cut into straight pieces. Outlines with holes are not supported.
+
+```python
+key = scene3d.extrude(svg.rect(-0.5, -0.5, 1, 1, rx=0.15), depth=0.4).rotate_x(-90)  # lying on the floor
+gable = scene3d.extrude([(-1, 0), (1, 0), (0, 0.6)], depth=2)
+```
 
 They are also in `svg.registry.shape3d` (`svg.shapes3d.list()` lists them); register your own with
 `@svg.registry.shape3d`, remove it with `svg.registry.shape3d.unregister(name)`. Packages ship these through the `svgwriter.shape3d` entry-point group (see [Write an extension](extending/packages.md)).
@@ -109,8 +132,17 @@ legs = table.add(scene3d.Grid3D(*(scene3d.box(0.08, 0.75, 0.08) for _ in range(4
 legs.translate(0, 0.375, 0)
 ```
 
+`node.bounds` and `node.position` are in the parent's coordinates. Their world versions follow every
+ancestor and layout: `node.world_bounds` is the box in the world, `node.world_position` the node's origin
+and `node.world_point(x=, y=, z=)` a point on the world box, each axis `"start"`, `"center"` (the default),
+`"end"` or a share of the size, ready for `view.project`:
+
+```python
+top = table["top"].world_point(y="end")  # the middle of the tabletop, for view.project(top)
+```
+
 Empty nodes take up a point, so a layout of plain `scene3d.Node()`s works out positions to hang other
-things on: a fan of card spots, read back with `node.world_matrix`.
+things on: a fan of card spots, read back with `node.world_matrix` or `node.world_position`.
 
 ```python
 fan = scene3d.Arc3D(*(scene3d.Node() for _ in range(5)), axis="z", radius=1.2, step=11)
@@ -122,9 +154,12 @@ spots = [node.world_matrix for node in fan]
 - `scene3d.Flat(color)` paints every face one color, for silhouettes and flat-design looks.
 - `scene3d.Lambert(color, ambient=0.35)` is matte: faces turned to the light are bright, faces turned
   away keep the ambient share. The light is a key light above, to the left of and in front of the
-  camera.
+  camera, so it turns with the camera; `View3D(..., light=(x, y, z))` fixes it in the world instead, a
+  direction towards the light (a planet lit from the Sun's side however the camera circles it).
 
-Colors may be palette names of the active theme (`"accent"`). Both take `opacity=`,
+Colors may be palette names (`"accent"`): a view paints them with the theme of the document it is
+written in, so a view made in a `Scene.build`, or before a dark document's theme is in effect, still takes
+that document's colors. Both take `opacity=`,
 `double_sided=` and `render_order=` (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (`material="flat"`), and
 `@svg.registry.material` adds your own (`svg.scene3d.materials.list()` lists them, `svg.registry.material.unregister(name)` removes one). Packages ship these through the `svgwriter.material` entry-point group (see [Write an extension](extending/packages.md)).
 
@@ -134,11 +169,18 @@ Colors may be palette names of the active theme (`"accent"`). Both take `opacity
   and parallel lines, for technical drawings and isometric views.
 - `camera.orbit(azimuth=, elevation=, distance=, target=)` stands the camera on a sphere around the
   target: azimuth 0 looks from the front, 90 from the right. `camera.look_at(point)` aims it.
+- `camera.fit_to(nodes, aspect=, margin=0.05)` frames nodes: looking the way it already does, the camera
+  centers them and comes as close as it can (an orthographic one takes the smallest `height`) while keeping
+  `margin` of the view empty on each side. Pick the direction with `orbit`, then let `fit_to` find the
+  distance; `View3D(..., fit=True)` does it for the whole world before drawing (or `fit=node` for some of it).
 - `scene3d.View3D(world, camera, width=, height=)` renders once, when made. It is a group the size of the
   view, with the background (if any) as its first child and the faces after it; `view.faces` lists the
-  face paths.
+  face paths. It places like any element: `view.place(x, y, at="top_left")` and `view.align(...)` move
+  what it measures (the whole view with a background, the faces it shows without one), and
+  `view.translate(x, y)` moves its frame, which starts at the origin.
 - `view.project(point)` is where a world point shows, in the view's parent coordinates: put labels,
-  callouts and shadows on things in the world with it.
+  callouts and shadows on things in the world with it. `node.world_point(y="end")` gives the top of a
+  node to project.
 
 ```python
 ball = world.add(scene3d.sphere(0.3, material=scene3d.Lambert("gold"))).translate(0, 1.5, 0)
@@ -148,9 +190,9 @@ doc.add(svg.text("gold", x=top.x, y=top.y - 6, text_anchor="middle"))
 ```
 
 ```python
-iso = scene3d.OrthographicCamera(height=5).orbit(azimuth=45, elevation=35.264, distance=20)
+iso = scene3d.OrthographicCamera().orbit(azimuth=45, elevation=35.264)
 doc = svg.Document(400, 300)
-doc.add(scene3d.View3D(world, iso, width=400, height=300))
+doc.add(scene3d.View3D(world, iso, width=400, height=300, fit=True))
 ```
 
 Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a

@@ -130,6 +130,27 @@ own profile attached when it came from another press. An unedited JPEG with its 
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colors are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.
 
+### Colors the press cannot print
+
+`doc.proof(gamut_warning=True)` shows where a page leaves the press's gamut; two checks find the colors
+themselves, before anything is rendered. `color.in_gamut_of(icc)` answers for one color or a whole palette,
+and `doc.out_of_gamut(icc)` lists every paint of a document the press cannot reach, as `(element, property,
+color)`, including gradient stops and paints in `style`:
+
+```python
+brand = svg.Color(["#0b3d91", "gold", "#00c853", "tomato"])
+print(brand.in_gamut_of("coated-cmyk").tolist())          # [False, True, False, True]
+for element, name, color in card.out_of_gamut(press):
+    print(element.tag, name, color.hex, "->", color.to_gamut("srgb").to(profile=press).hex)
+```
+
+The test is the one the proof paints in magenta: each color goes to the press's ink and back, and it fits
+when it comes back within a just-visible difference (CIEDE2000 2) in chroma and hue. Lightness is left out,
+since black point compensation maps every black to the press's darkest ink, and pure black fits a CMYK
+press, which prints it as black ink only. `in_gamut_of` takes an RGB space name too (`"display-p3"`,
+`"rec2020"`), checked exactly as `in_gamut` checks sRGB. Pixels of images are not checked; proof the page
+for those.
+
 ### PDF/X
 
 Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add

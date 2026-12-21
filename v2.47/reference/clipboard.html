@@ -1,0 +1,967 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Attribute values and styles" href="attributes.html"><link rel="prev" title="Reading and writing SVG" href="io.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Clipboard - svgwriter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d2634137" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">svgwriter</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">2.47.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Course overview</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/01_basics/index.html">Module 1: Basics</a><input aria-label="Toggle navigation of Module 1: Basics" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/01_first_drawing/index.html">1.1 Your first drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/02_units/index.html">1.2 Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/03_transforms/index.html">1.3 Transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/04_alignment/index.html">1.4 Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/05_project_name_badge/index.html">1.5 Project: a name badge</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_color_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/01_paint/index.html">3.1 Paint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/02_colors/index.html">3.2 Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/03_color_spaces/index.html">3.3 Color spaces and profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/04_themes/index.html">3.4 Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/05_custom_themes/index.html">3.5 Custom themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/06_project_themed_card/index.html">3.6 Project: a themed card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/04_images_and_effects/index.html">Module 4: Images and effects</a><input aria-label="Toggle navigation of Module 4: Images and effects" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/01_pixels/index.html">4.1 Pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/02_photos/index.html">4.2 Photos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/03_photo_colors/index.html">4.3 Photo colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/04_photo_editing/index.html">4.4 Photo editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/05_filters/index.html">4.5 Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/06_presets/index.html">4.6 Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/07_effects/index.html">4.7 Effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/08_project_photo_poster/index.html">4.8 Project: a photo poster</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/05_text/index.html">Module 5: Text</a><input aria-label="Toggle navigation of Module 5: Text" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/01_typography/index.html">5.1 Typography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/02_text_blocks/index.html">5.2 Text blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/03_variable_fonts/index.html">5.3 Fonts and variable fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/04_making_fonts/index.html">5.4 Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/05_math/index.html">5.5 Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/06_project_book_cover/index.html">5.6 Project: a book cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/06_layout/index.html">Module 6: Layout</a><input aria-label="Toggle navigation of Module 6: Layout" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/01_animation/index.html">7.1 Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/02_per_frame/index.html">7.2 Per-frame animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/03_scenes/index.html">7.3 Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/04_explainer_video/index.html">7.4 Make a short explainer video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/05_project_animated_title/index.html">7.5 Project: an animated title</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/08_3d/index.html">Module 8: 3D</a><input aria-label="Toggle navigation of Module 8: 3D" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/01_first_scene/index.html">8.1 Your first 3D scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/02_cameras_and_labels/index.html">8.2 Cameras, materials and labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/03_layout_3d/index.html">8.3 Layout in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/04_project_podium/index.html">8.4 Project: a podium</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/09_interactivity/index.html">Module 9: Interactivity</a><input aria-label="Toggle navigation of Module 9: Interactivity" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/01_live_preview/index.html">9.1 Live preview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/02_events/index.html">9.2 Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/03_widgets/index.html">9.3 Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/10_export_and_interop/index.html">Module 10: Export and interop</a><input aria-label="Toggle navigation of Module 10: Export and interop" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/01_formats/index.html">10.1 Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/02_print_sizes/index.html">10.2 Print sizes and units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/03_powerpoint/index.html">10.3 PowerPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/04_import/index.html">10.4 Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/05_batches/index.html">10.5 Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/06_project_slide_deck/index.html">10.6 Project: a slide deck</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/11_data_graphics/index.html">Module 11: Data graphics</a><input aria-label="Toggle navigation of Module 11: Data graphics" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/01_diagrams/index.html">11.1 Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/02_charts/index.html">11.2 Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/03_maps/index.html">11.3 Maps</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/12_capstone/index.html">Module 12: Capstone</a><input aria-label="Toggle navigation of Module 12: Capstone" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/01_project_files/index.html">12.1 Project files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/02_logo/index.html">12.2 Logo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/03_project_brand_kit/index.html">12.3 Project: a brand kit</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/fonts.html">Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/colors-and-images.html">Colors and images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/3d.html">3D</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/documents.html">Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/projects.html">Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rendering.html">Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/print-and-color.html">Print and color</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/logos.html">Logos and icons</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/widgets.html">Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/extending/drawing.html">Shapes, presets, fonts and themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/extending/motion.html">Animations, events and interpolators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/extending/formats.html">Formats, converters and renderers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/extending/project-presets.html">Project presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/extending/packages.html">Write an extension</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formats.html">Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math.html">Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scene3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">Show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="host.html">Other apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="types.html">Types</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/reference/clipboard.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/reference/clipboard.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="clipboard">
+<h1>Clipboard<a class="headerlink" href="#clipboard" title="Link to this heading">¶</a></h1>
+<p>Copy drawings to the system clipboard and paste what other applications copied: <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear</span></code>. The guide is <a class="reference internal" href="../guides/clipboard.html"><span class="doc">Clipboard</span></a>; new formats
+register in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> (<a class="reference internal" href="registry.html"><span class="doc">Registries</span></a>).</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.copy</span></code></a>(obj[, formats])</p></td>
+<td><p>Put <em>obj</em> on the system clipboard, in every format that fits so each application pastes its favorite.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.paste</span></code></a>()</p></td>
+<td><p>The clipboard now: every format on offer, raw, read when first used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.clear" title="svgwriter.tools.clipboard.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.clear</span></code></a>()</p></td>
+<td><p>Empty the system clipboard.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard.Clip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.Clip</span></code></a>(backend, entries)</p></td>
+<td><p>The clipboard as <a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a> found it: every format on offer, raw.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.ClipboardFormat</span></code></a>(...)</p></td>
+<td><p>One clipboard format: its MIME type, its name on each system, its writer and what it converts to.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Copyable" title="svgwriter.types.Copyable"><span class="pre">Copyable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">formats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_api.html#copy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.copy" title="Link to this definition">¶</a></dt>
+<dd><p>Put <em>obj</em> on the system clipboard, in every format that fits so each application pastes its favorite.</p>
+<p>A drawing goes on as SVG, Office drawing data (editable shapes in PowerPoint and Word, on Windows),
+PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a <code class="docutils literal notranslate"><span class="pre">str</span></code> as text. The Linux clipboard
+programs hold one format per copy, so there the richest one goes on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>obj</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a><em>, </em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Image" title="svgwriter.model.elements.structure.Image"><em>Image</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – What to copy: a document, an element (an image included), anything
+<a class="reference internal" href="document.html#svgwriter.Document.from_object" title="svgwriter.Document.from_object"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.from_object</span></code></a> reads, a list of those (copied
+together as one group), or text.</p></li>
+<li><p><strong>formats</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The MIME types to write (<code class="docutils literal notranslate"><span class="pre">[&quot;image/png&quot;]</span></code>), in any order; <code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists them.
+Defaults to None: every registered format with a writer for this system.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list of str</em> – The MIME types written, richest first.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set, no clipboard program), a named format
+    does not fit <em>obj</em>, or none does.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If a name in <em>formats</em> is not a registered clipboard format.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paste</span></code></a></dt><dd><p>Read the clipboard back.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"text/plain"</span><span class="p">,</span> <span class="s2">"image/svg+xml"</span><span class="p">])</span>
+<span class="go">['image/svg+xml', 'text/plain']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.paste">
+<span class="sig-name descname"><span class="pre">paste</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard._clip.Clip"><span class="pre">Clip</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_api.html#paste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.paste" title="Link to this definition">¶</a></dt>
+<dd><p>The clipboard now: every format on offer, raw, read when first used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Clip</em> – The formats (empty when the clipboard is); <code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> reads one and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
+converts the richest that can.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set, no clipboard program).</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></a></dt><dd><p>Put a drawing on the clipboard.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="go">'hello'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_api.html#clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Empty the system clipboard.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set, no clipboard program).</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">())</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.Clip">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Clip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="widgets.html#svgwriter.tools.widgets.Backend" title="svgwriter.tools.widgets.Backend"><span class="pre">Backend</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">entries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><span class="pre">ClipboardFormat</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_clip.html#Clip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.Clip" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
+<p>The clipboard as <a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a> found it: every format on offer, raw.</p>
+<p>Nothing is read or converted until asked for: <code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> reads one format (once; later reads
+reuse it) and <a class="reference internal" href="#svgwriter.tools.clipboard.Clip.to" title="svgwriter.tools.clipboard.Clip.to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to()</span></code></a> converts the richest format that can become the type asked for, through the
+converters each <a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a> registers. A format svgwriter does
+not know is still there under the system’s name for it.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">),</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/svg+xml"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">clip</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"text/plain"</span> <span class="ow">in</span> <span class="n">clip</span><span class="p">,</span> <span class="n">clip</span><span class="p">[</span><span class="s2">"text/plain"</span><span class="p">][:</span><span class="mi">5</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+<span class="go">Clip(image/svg+xml, text/plain)</span>
+<span class="go">True b'&lt;?xml'</span>
+<span class="go">16.0</span>
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.Clip.formats">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formats</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.tools.clipboard.ClipItem" title="svgwriter.tools.clipboard._clip.ClipItem"><span class="pre">ClipItem</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.tools.clipboard.Clip.formats" title="Link to this definition">¶</a></dt>
+<dd><p>Every format on offer, richest known one first, then the rest in the system’s order (reads each once).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">formats</span>
+<span class="go">[ClipItem(mime='text/plain', name='CF_UNICODETEXT', size=5)]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.Clip.to">
+<span class="sig-name descname"><span class="pre">to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><span class="pre">T</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_clip.html#Clip.to"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.Clip.to" title="Link to this definition">¶</a></dt>
+<dd><p>The clipboard as <em>target</em>: the richest format that converts to it (<code class="docutils literal notranslate"><span class="pre">svg.Document</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><em>type</em></a>) – What to make: any type a clipboard format’s <code class="docutils literal notranslate"><span class="pre">converts</span></code> names, or a base class of one.</p></li>
+<li><p><strong>mime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Convert this format only. Defaults to None, which tries the formats on offer by rank.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>object</em> – An instance of <em>target</em>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If no format on offer converts to <em>target</em>; the message lists each format and what it becomes.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> – If <em>mime</em> is given and not on the clipboard.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(20, 30)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.Clip.as_dict">
+<span class="sig-name descname"><span class="pre">as_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_clip.html#Clip.as_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.Clip.as_dict" title="Link to this definition">¶</a></dt>
+<dd><p>Each format’s MIME type with its size in bytes: plain data that prints and dumps to JSON.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hi"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>
+<span class="go">{'text/plain': 2}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClipItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_clip.html#ClipItem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
+<p>One format on the clipboard: its MIME type, the system’s name for it and its size in bytes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The MIME type (<code class="docutils literal notranslate"><span class="pre">&quot;image/png&quot;</span></code>); for a format svgwriter does not know, the system’s name.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The system’s name for it (<code class="docutils literal notranslate"><span class="pre">&quot;PNG&quot;</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">&quot;public.png&quot;</span></code> on macOS).</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – Its size in bytes, or None when the system holds it as something other than bytes (a Windows
+bitmap or metafile handle).</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClipItem</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ClipItem</span><span class="p">(</span><span class="s2">"image/png"</span><span class="p">,</span> <span class="s2">"PNG"</span><span class="p">,</span> <span class="mi">1234</span><span class="p">)</span>
+<span class="go">ClipItem(mime='image/png', name='PNG', size=1234)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipItem.mime">
+<span class="sig-name descname"><span class="pre">mime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipItem.mime" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipItem.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipItem.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipItem.size">
+<span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipItem.size" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClipboardFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">mime:</span> <span class="pre">str,</span> <span class="pre">windows:</span> <span class="pre">tuple[str,</span> <span class="pre">...]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">macos:</span> <span class="pre">tuple[str,</span> <span class="pre">...]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">linux:</span> <span class="pre">tuple[str,</span> <span class="pre">...]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">write:</span> <span class="pre">Callable[[Any],</span> <span class="pre">bytes</span> <span class="pre">|</span> <span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">converts:</span> <span class="pre">Mapping[type,</span> <span class="pre">Callable[[bytes],</span> <span class="pre">Any]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">rank:</span> <span class="pre">int</span> <span class="pre">=</span> <span class="pre">0,</span> <span class="pre">platforms:</span> <span class="pre">tuple[ClipboardPlatform,</span> <span class="pre">...]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
+<p>One clipboard format: its MIME type, its name on each system, its writer and what it converts to.</p>
+<p>Registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> and listed (read only) in <code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The MIME type it is known by (<code class="docutils literal notranslate"><span class="pre">&quot;image/png&quot;</span></code>); the key of <code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code>.</p></li>
+<li><p><strong>windows</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Its Windows clipboard names, preferred first: registered names (<code class="docutils literal notranslate"><span class="pre">&quot;PNG&quot;</span></code>) or standard <code class="docutils literal notranslate"><span class="pre">CF_*</span></code>
+constants (<code class="docutils literal notranslate"><span class="pre">&quot;CF_UNICODETEXT&quot;</span></code>). Defaults to None, which is the MIME type itself.</p></li>
+<li><p><strong>macos</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Its macOS pasteboard types (uniform type identifiers such as <code class="docutils literal notranslate"><span class="pre">&quot;public.png&quot;</span></code>). Defaults to None, which
+is none: the format does not travel on macOS.</p></li>
+<li><p><strong>linux</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Its Wayland and X11 targets. Defaults to None, which is the MIME type itself.</p></li>
+<li><p><strong>write</strong> (<em>callable</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">write(source)</span> <span class="pre">-&gt;</span> <span class="pre">bytes</span> <span class="pre">|</span> <span class="pre">None</span></code>: the bytes for a <a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><code class="xref py py-class docutils literal notranslate"><span class="pre">Document</span></code></a> or a <code class="docutils literal notranslate"><span class="pre">str</span></code>, or None
+when the source does not fit this format. Defaults to None, for formats that are only read.</p></li>
+<li><p><strong>converts</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Target type to <code class="docutils literal notranslate"><span class="pre">function(data)</span> <span class="pre">-&gt;</span> <span class="pre">object</span></code>: what the raw bytes can become (<code class="docutils literal notranslate"><span class="pre">{svg.Document:</span>
+<span class="pre">read_svg,</span> <span class="pre">str:</span> <span class="pre">decode}</span></code>). Defaults to an empty mapping.</p></li>
+<li><p><strong>rank</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Order for <a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-func docutils literal notranslate"><span class="pre">copy()</span></code></a> and <a class="reference internal" href="#svgwriter.tools.clipboard.Clip.to" title="svgwriter.tools.clipboard.Clip.to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Clip.to</span></code></a>, highest first. Defaults to 0.</p></li>
+<li><p><strong>platforms</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The systems <a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-func docutils literal notranslate"><span class="pre">copy()</span></code></a> offers it on (<code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;macos&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code>); it is read wherever its names appear. Defaults to None, which is every system it has
+names for.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">png</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"image/png"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">png</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="s2">"windows"</span><span class="p">),</span> <span class="n">png</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="s2">"macos"</span><span class="p">)</span>
+<span class="go">(('PNG', 'CF_DIBV5'), ('public.png',))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span> <span class="ow">in</span> <span class="n">png</span><span class="o">.</span><span class="n">converts</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.mime">
+<span class="sig-name descname"><span class="pre">mime</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.mime" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.windows">
+<span class="sig-name descname"><span class="pre">windows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.windows" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.macos">
+<span class="sig-name descname"><span class="pre">macos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.macos" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.linux">
+<span class="sig-name descname"><span class="pre">linux</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.linux" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.write" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.converts">
+<span class="sig-name descname"><span class="pre">converts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.converts" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.rank">
+<span class="sig-name descname"><span class="pre">rank</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.rank" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.platforms">
+<span class="sig-name descname"><span class="pre">platforms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.ClipboardPlatform" title="svgwriter.types.ClipboardPlatform"><span class="pre">ClipboardPlatform</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.platforms" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.name" title="Link to this definition">¶</a></dt>
+<dd><p>its MIME type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name it is registered under</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.names">
+<span class="sig-name descname"><span class="pre">names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ClipboardPlatform" title="svgwriter.types.ClipboardPlatform"><span class="pre">ClipboardPlatform</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormat.names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.names" title="Link to this definition">¶</a></dt>
+<dd><p>Its clipboard names on <em>platform</em> (<code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;macos&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code>), read everywhere they appear.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>platform</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The system.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>tuple of str</em> – The names, preferred first.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text/plain"</span><span class="p">)</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="s2">"linux"</span><span class="p">)</span>
+<span class="go">('text/plain;charset=utf-8', 'UTF8_STRING', 'text/plain', 'STRING')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.offered_on">
+<span class="sig-name descname"><span class="pre">offered_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ClipboardPlatform" title="svgwriter.types.ClipboardPlatform"><span class="pre">ClipboardPlatform</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormat.offered_on"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.offered_on" title="Link to this definition">¶</a></dt>
+<dd><p>Whether copying writes it on <em>platform</em>: it has a writer, names there, and the platform is allowed.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pdf</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"application/pdf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pdf</span><span class="o">.</span><span class="n">offered_on</span><span class="p">(</span><span class="s2">"macos"</span><span class="p">),</span> <span class="n">pdf</span><span class="o">.</span><span class="n">offered_on</span><span class="p">(</span><span class="s2">"windows"</span><span class="p">)</span>
+<span class="go">(True, False)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.becomes">
+<span class="sig-name descname"><span class="pre">becomes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormat.becomes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.becomes" title="Link to this definition">¶</a></dt>
+<dd><p>The names of the types it converts to (<code class="docutils literal notranslate"><span class="pre">[&quot;Document&quot;,</span> <span class="pre">&quot;str&quot;]</span></code>).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"image/svg+xml"</span><span class="p">)</span><span class="o">.</span><span class="n">becomes</span><span class="p">()</span>
+<span class="go">['Document', 'str']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClipboardFormats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">builtins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormats"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="registry.html#svgwriter.registry.Registry" title="svgwriter._internal._registry.Registry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Registry</span></code></a>[<a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard._format.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a>]</p>
+<p>Clipboard formats by MIME type; register one with a call, <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format(mime,</span> <span class="pre">...)</span></code>.</p>
+<p>Built in, richest first: <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code>; Office drawing data (<code class="docutils literal notranslate"><span class="pre">application/x-office-drawing</span></code>, the
+Windows <code class="docutils literal notranslate"><span class="pre">Art::GVML</span> <span class="pre">ClipFormat</span></code> that pastes editable shapes into PowerPoint and Word); <code class="docutils literal notranslate"><span class="pre">application/pdf</span></code>
+(macOS); <code class="docutils literal notranslate"><span class="pre">image/png</span></code> (also <code class="docutils literal notranslate"><span class="pre">CF_DIBV5</span></code> on Windows); <code class="docutils literal notranslate"><span class="pre">image/jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">image/tiff</span></code>, <code class="docutils literal notranslate"><span class="pre">image/gif</span></code> and
+<code class="docutils literal notranslate"><span class="pre">image/bmp</span></code> (read only); <code class="docutils literal notranslate"><span class="pre">text/html</span></code>; <code class="docutils literal notranslate"><span class="pre">text/plain</span></code>. Packages add formats through the
+<code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code> entry-point group, whose object is a <a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fmt</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/x-note"</span><span class="p">,</span> <span class="n">write</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
+<span class="gp">... </span>                                    <span class="n">converts</span><span class="o">=</span><span class="p">{</span><span class="nb">str</span><span class="p">:</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fmt</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="s2">"windows"</span><span class="p">),</span> <span class="s2">"application/x-note"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span>
+<span class="go">(('application/x-note',), True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"application/x-note"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">ranked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard._format.ClipboardFormat"><span class="pre">ClipboardFormat</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormats.ranked"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Every format, highest rank first (ties keep registration order).</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="attributes.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Attribute values and styles</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="io.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Reading and writing SVG</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Clipboard</a><ul>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.copy"><code class="docutils literal notranslate"><span class="pre">copy()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.paste"><code class="docutils literal notranslate"><span class="pre">paste()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip"><code class="docutils literal notranslate"><span class="pre">Clip</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip.formats"><code class="docutils literal notranslate"><span class="pre">Clip.formats</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip.to"><code class="docutils literal notranslate"><span class="pre">Clip.to()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip.as_dict"><code class="docutils literal notranslate"><span class="pre">Clip.as_dict()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipItem"><code class="docutils literal notranslate"><span class="pre">ClipItem</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipItem.mime"><code class="docutils literal notranslate"><span class="pre">ClipItem.mime</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipItem.name"><code class="docutils literal notranslate"><span class="pre">ClipItem.name</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipItem.size"><code class="docutils literal notranslate"><span class="pre">ClipItem.size</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.mime"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.mime</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.windows"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.windows</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.macos"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.macos</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.linux"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.linux</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.write"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.write</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.converts"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.converts</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.rank"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.rank</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.platforms"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.platforms</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.name"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.name</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.names"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.names()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.offered_on"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.offered_on()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat.becomes"><code class="docutils literal notranslate"><span class="pre">ClipboardFormat.becomes()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=d72ae443"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
+    </body>
+</html>

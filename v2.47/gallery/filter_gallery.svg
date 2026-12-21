@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1376" height="783.0312" viewBox="0 0 1376 783.0312" version="1.1" font-family="sans-serif">
+  <style id="svgwriter-theme" type="text/css">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.role-filter-ink { flood-color:#1f2933 }</style>
+  <defs>
+    <linearGradient id="linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#2b1055"/>
+      <stop offset="0.05" stop-color="#481866"/>
+      <stop offset="0.1" stop-color="#691e72"/>
+      <stop offset="0.15" stop-color="#8c2477"/>
+      <stop offset="0.2" stop-color="#b12a74"/>
+      <stop offset="0.25" stop-color="#d53369"/>
+      <stop offset="0.3" stop-color="#df4365"/>
+      <stop offset="0.35" stop-color="#e85262"/>
+      <stop offset="0.4" stop-color="#f16160"/>
+      <stop offset="0.45" stop-color="#f86f5f"/>
+      <stop offset="0.5" stop-color="#ff7e5f"/>
+      <stop offset="0.55" stop-color="#ff8961"/>
+      <stop offset="0.6" stop-color="#ff9565"/>
+      <stop offset="0.65" stop-color="#ff9f6b"/>
+      <stop offset="0.7" stop-color="#ffaa72"/>
+      <stop offset="0.75" stop-color="#feb47b"/>
+      <stop offset="0.8" stop-color="#ffbd80"/>
+      <stop offset="0.85" stop-color="#ffc786"/>
+      <stop offset="0.9" stop-color="#ffd08d"/>
+      <stop offset="0.95" stop-color="#ffd996"/>
+      <stop offset="1" stop-color="#ffe29f"/>
+    </linearGradient>
+    <filter id="filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="3" lighting-color="white" specularConstant="0.6" specularExponent="20" result="feSpecularLighting1-out">
+        <feDistantLight azimuth="225" elevation="45"/>
+      </feSpecularLighting>
+      <feComposite id="feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feComposite in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1"/>
+    </filter>
+    <filter id="filter2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="filter3" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.5"/>
+        <feFuncG type="linear" slope="1.5"/>
+        <feFuncB type="linear" slope="1.5"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter4" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix id="feColorMatrix1" in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feOffset id="feOffset1" in="feColorMatrix1-out" dx="-2" dy="0" result="feOffset1-out"/>
+      <feColorMatrix id="feColorMatrix2" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="feColorMatrix2-out"/>
+      <feColorMatrix id="feColorMatrix3" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="feColorMatrix3-out"/>
+      <feOffset id="feOffset2" in="feColorMatrix3-out" dx="2" dy="0" result="feOffset2-out"/>
+      <feBlend id="feBlend1" in="feOffset1-out" in2="feColorMatrix2-out" mode="screen" result="feBlend1-out"/>
+      <feBlend in="feOffset2-out" in2="feBlend1-out" mode="screen"/>
+    </filter>
+    <filter id="filter5" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncG type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncB type="linear" slope="1.5" intercept="-0.25"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter6" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.9 0 0 0 0 0 1.01 0 0 0.005 0 0 1.075 0 0.02 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter7" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology operator="dilate" radius="1"/>
+    </filter>
+    <filter id="filter8" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence1" baseFrequency="0.03" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
+      <feDisplacementMap in="SourceGraphic" in2="feTurbulence1-out" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="filter9" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur2" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur2-out"/>
+      <feOffset id="feOffset3" in="feGaussianBlur2-out" dx="2" dy="2" result="feOffset3-out"/>
+      <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="feComposite2" in="feFlood1-out" in2="feOffset3-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter10" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.1968 0.6619 0.0668 0 0.0588 0.0609 0.2047 0.0207 0 0.4627 -0.0617 -0.2075 -0.021 0 0.4314 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter11" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur3-out"/>
+      <feOffset id="feOffset4" in="feGaussianBlur3-out" dx="0" dy="0.5" result="feOffset4-out"/>
+      <feColorMatrix id="feColorMatrix4" in="feOffset4-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix4-out"/>
+      <feFlood id="feFlood2" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="feComposite3" in="feFlood2-out" in2="feColorMatrix4-out" operator="in" result="feComposite3-out"/>
+      <feGaussianBlur id="feGaussianBlur4" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur4-out"/>
+      <feOffset id="feOffset5" in="feGaussianBlur4-out" dx="0" dy="2" result="feOffset5-out"/>
+      <feFlood id="feFlood3" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood3-out"/>
+      <feComposite id="feComposite4" in="feFlood3-out" in2="feOffset5-out" operator="in" result="feComposite4-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite3-out"/>
+        <feMergeNode in="feComposite4-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter12" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="-2 -1 0 -1 1 1 0 1 2" divisor="1" preserveAlpha="true"/>
+    </filter>
+    <filter id="filter13" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology operator="erode" radius="1"/>
+    </filter>
+    <filter id="filter14" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix id="feColorMatrix5" type="matrix" values="0.82 0 0 0 0.144 0 0.82 0 0 0.132 0 0 0.79 0 0.12 0 0 0 1 0" result="feColorMatrix5-out"/>
+      <feColorMatrix in="feColorMatrix5-out" type="saturate" values="0.79"/>
+    </filter>
+    <filter id="filter15" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence2" baseFrequency="0.9" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence2-out"/>
+      <feDisplacementMap id="feDisplacementMap1" in="SourceGraphic" in2="feTurbulence2-out" scale="8" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
+      <feGaussianBlur id="feGaussianBlur5" in="feDisplacementMap1-out" stdDeviation="1" result="feGaussianBlur5-out"/>
+      <feColorMatrix in="feGaussianBlur5-out" type="matrix" values="0.8 0 0 0 0.2 0 0.8 0 0 0.2 0 0 0.8 0 0.22 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter16" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feFlood id="feFlood4" flood-color="#ff004d" result="feFlood4-out"/>
+      <feComposite id="feComposite5" in="feFlood4-out" in2="SourceAlpha" operator="in" result="feComposite5-out"/>
+      <feOffset id="feOffset6" in="feComposite5-out" dx="2" dy="0" result="feOffset6-out">
+        <animate attributeName="dx" values="2;-3;4;0;-2;3;1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
+      </feOffset>
+      <feFlood id="feFlood5" flood-color="#00e5ff" result="feFlood5-out"/>
+      <feComposite id="feComposite6" in="feFlood5-out" in2="SourceAlpha" operator="in" result="feComposite6-out"/>
+      <feOffset id="feOffset7" in="feComposite6-out" dx="-2" dy="0" result="feOffset7-out">
+        <animate attributeName="dx" values="-2;3;-4;0;2;-3;-1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
+      </feOffset>
+      <feMerge>
+        <feMergeNode in="feOffset6-out"/>
+        <feMergeNode in="feOffset7-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter17" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur6" in="SourceGraphic" stdDeviation="2" result="feGaussianBlur6-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur6-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter18" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur7" in="SourceGraphic" stdDeviation="8" result="feGaussianBlur7-out"/>
+      <feColorMatrix id="feColorMatrix6" in="feGaussianBlur7-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix6-out"/>
+      <feComposite in="SourceGraphic" in2="feColorMatrix6-out" operator="atop"/>
+    </filter>
+    <filter id="filter19" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence3" baseFrequency="0.8" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence3-out"/>
+      <feColorMatrix id="feColorMatrix7" in="feTurbulence3-out" type="saturate" values="0" result="feColorMatrix7-out"/>
+      <feComposite id="feComposite7" in="SourceGraphic" in2="feColorMatrix7-out" operator="arithmetic" k2="1" k3="0.25" k4="-0.125" result="feComposite7-out"/>
+      <feComposite in="feComposite7-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="filter20" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter21" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="hueRotate" values="90"/>
+    </filter>
+    <filter id="filter22" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur8" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur8-out"/>
+      <feOffset id="feOffset8" in="feGaussianBlur8-out" dx="2" dy="2" result="feOffset8-out"/>
+      <feComposite id="feComposite8" in="SourceAlpha" in2="feOffset8-out" operator="out" result="feComposite8-out"/>
+      <feFlood id="feFlood6" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood6-out"/>
+      <feComposite id="feComposite9" in="feFlood6-out" in2="feComposite8-out" operator="in" result="feComposite9-out"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="feComposite9-out"/>
+      </feMerge>
+    </filter>
+    <filter id="filter23" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="-1" intercept="1"/>
+        <feFuncG type="linear" slope="-1" intercept="1"/>
+        <feFuncB type="linear" slope="-1" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter24" x="-50%" y="-50%" width="400%" height="400%" color-interpolation-filters="sRGB">
+      <feOffset id="feOffset9" in="SourceAlpha" dx="0.7071" dy="0.7071" result="feOffset9-out"/>
+      <feMerge id="feMerge1" result="feMerge1-out">
+        <feMergeNode in="SourceAlpha"/>
+        <feMergeNode in="feOffset9-out"/>
+      </feMerge>
+      <feOffset id="feOffset10" in="feMerge1-out" dx="1.4142" dy="1.4142" result="feOffset10-out"/>
+      <feMerge id="feMerge2" result="feMerge2-out">
+        <feMergeNode in="feMerge1-out"/>
+        <feMergeNode in="feOffset10-out"/>
+      </feMerge>
+      <feOffset id="feOffset11" in="feMerge2-out" dx="2.8284" dy="2.8284" result="feOffset11-out"/>
+      <feMerge id="feMerge3" result="feMerge3-out">
+        <feMergeNode in="feMerge2-out"/>
+        <feMergeNode in="feOffset11-out"/>
+      </feMerge>
+      <feOffset id="feOffset12" in="feMerge3-out" dx="0.7071" dy="0.7071" result="feOffset12-out"/>
+      <feMerge id="feMerge4" result="feMerge4-out">
+        <feMergeNode in="feMerge3-out"/>
+        <feMergeNode in="feOffset12-out"/>
+      </feMerge>
+      <feFlood id="feFlood7" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood7-out"/>
+      <feComposite id="feComposite10" in="feFlood7-out" in2="feMerge4-out" operator="in" result="feComposite10-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite10-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter25" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood id="feFlood8" width="2" height="2" flood-color="black" result="feFlood8-out"/>
+      <feComposite id="feComposite11" width="8" height="8" in="feFlood8-out" in2="feFlood8-out" operator="over" result="feComposite11-out"/>
+      <feTile id="feTile1" in="feComposite11-out" result="feTile1-out"/>
+      <feComposite id="feComposite12" in="SourceGraphic" in2="feTile1-out" operator="in" result="feComposite12-out"/>
+      <feOffset id="feOffset13" in="feComposite12-out" dx="4" dy="4" result="feOffset13-out"/>
+      <feMorphology in="feOffset13-out" operator="dilate" radius="3"/>
+    </filter>
+    <filter id="filter26" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feOffset id="feOffset14" in="SourceGraphic" dx="0" dy="0" result="feOffset14-out"/>
+      <feGaussianBlur id="feGaussianBlur9" in="feOffset14-out" stdDeviation="9" result="feGaussianBlur9-out"/>
+      <feGaussianBlur id="feGaussianBlur10" in="feOffset14-out" stdDeviation="3" result="feGaussianBlur10-out"/>
+      <feColorMatrix id="feColorMatrix8" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix8-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur9-out"/>
+        <feMergeNode in="feGaussianBlur10-out"/>
+        <feMergeNode in="feGaussianBlur10-out"/>
+        <feMergeNode in="feColorMatrix8-out"/>
+      </feMerge>
+    </filter>
+    <filter id="filter27" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.3402 1.1443 0.1155 0 -0.3 0.3402 1.1443 0.1155 0 -0.3 0.3402 1.1443 0.1155 0 -0.3 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter28" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence4" baseFrequency="0.25" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence4-out"/>
+      <feColorMatrix id="feColorMatrix9" in="feTurbulence4-out" type="matrix" values="3 0 0 0 -1 0 3 0 0 -1 0 0 3 0 -1 0 0 0 0 1" result="feColorMatrix9-out"/>
+      <feComposite id="feComposite13" in="SourceGraphic" in2="feColorMatrix9-out" operator="arithmetic" k2="1" k3="0.35" k4="-0.175" result="feComposite13-out"/>
+      <feComposite in="feComposite13-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="filter29" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.5"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter30" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology id="feMorphology1" in="SourceAlpha" operator="dilate" radius="2" result="feMorphology1-out"/>
+      <feFlood id="feFlood9" flood-opacity="1" flood-color="black" class="role-filter-ink" result="feFlood9-out"/>
+      <feComposite id="feComposite14" in="feFlood9-out" in2="feMorphology1-out" operator="in" result="feComposite14-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite14-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="filter31" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feDiffuseLighting id="feDiffuseLighting1" in="SourceAlpha" surfaceScale="0" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting1-out">
+        <fePointLight x="0.25" y="0.25" z="0.4"/>
+      </feDiffuseLighting>
+      <feComposite id="feComposite15" in="SourceGraphic" in2="feDiffuseLighting1-out" operator="arithmetic" k1="1" k2="0.25" result="feComposite15-out"/>
+      <feComposite in="feComposite15-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="filter32" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+        <feFuncG type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+        <feFuncB type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter33" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur11" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur11-out"/>
+      <feDiffuseLighting id="feDiffuseLighting2" in="feGaussianBlur11-out" surfaceScale="3" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting2-out">
+        <feDistantLight azimuth="225" elevation="45"/>
+      </feDiffuseLighting>
+      <feComposite id="feComposite16" in="feDiffuseLighting2-out" in2="SourceAlpha" operator="in" result="feComposite16-out"/>
+      <feComposite in="SourceGraphic" in2="feComposite16-out" operator="arithmetic" k1="1"/>
+    </filter>
+    <filter id="filter34" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence5" baseFrequency="0.08" numOctaves="2" seed="0" type="turbulence" result="feTurbulence5-out"/>
+      <feDisplacementMap in="SourceGraphic" in2="feTurbulence5-out" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="filter35" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="2"/>
+    </filter>
+    <filter id="filter36" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.393 0.769 0.189 0 0 0.349 0.686 0.168 0 0 0.272 0.534 0.131 0 0 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter37" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" divisor="1" preserveAlpha="true"/>
+    </filter>
+    <filter id="filter38" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix id="feColorMatrix10" type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" result="feColorMatrix10-out"/>
+      <feConvolveMatrix id="feConvolveMatrix1" in="feColorMatrix10-out" order="3" kernelMatrix="-2 -2 -2 -2 16 -2 -2 -2 -2" divisor="1" preserveAlpha="true" result="feConvolveMatrix1-out"/>
+      <feColorMatrix in="feConvolveMatrix1-out" type="matrix" values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter39" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 1 0"/>
+        <feFuncG type="table" tableValues="0 1 0"/>
+        <feFuncB type="table" tableValues="0 1 0"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="filter40" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feDiffuseLighting id="feDiffuseLighting3" in="SourceAlpha" surfaceScale="0" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting3-out">
+        <feSpotLight x="0.1" y="0.1" z="0.4" pointsAtX="0.5" pointsAtY="0.5" pointsAtZ="0" specularExponent="4" limitingConeAngle="35"/>
+      </feDiffuseLighting>
+      <feComposite id="feComposite17" in="SourceGraphic" in2="feDiffuseLighting3-out" operator="arithmetic" k1="1" k2="0.25" result="feComposite17-out"/>
+      <feComposite in="feComposite17-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="filter41" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="54.213 182.376 18.411 0 -127 54.213 182.376 18.411 0 -127 54.213 182.376 18.411 0 -127 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter42" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feGaussianBlur id="feGaussianBlur12" in="SourceAlpha" stdDeviation="0.175" result="feGaussianBlur12-out"/>
+      <feColorMatrix id="feColorMatrix11" in="feGaussianBlur12-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix11-out"/>
+      <feComposite in="SourceGraphic" in2="feColorMatrix11-out" operator="arithmetic" k1="0.6" k2="0.4"/>
+    </filter>
+    <filter id="filter43" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feColorMatrix id="feColorMatrix12" type="matrix" values="0.4745 0.4441 0.1091 0 0.056 0.2015 0.6437 0.097 0 0.056 0.1571 0.3084 0.3232 0 0.056 0 0 0 1 0" result="feColorMatrix12-out"/>
+      <feGaussianBlur id="feGaussianBlur13" in="SourceAlpha" stdDeviation="0.2" result="feGaussianBlur13-out"/>
+      <feColorMatrix id="feColorMatrix13" in="feGaussianBlur13-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix13-out"/>
+      <feComposite in="feColorMatrix12-out" in2="feColorMatrix13-out" operator="arithmetic" k1="0.35" k2="0.65"/>
+    </filter>
+    <filter id="filter44" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1.075 0 0 0 0.015 0 1.015 0 0 0.005 0 0 0.9 0 0 0 0 0 1 0"/>
+    </filter>
+    <filter id="filter45" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence6" baseFrequency="0.04" numOctaves="4" seed="0" type="fractalNoise" result="feTurbulence6-out"/>
+      <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence6-out" scale="8" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
+      <feGaussianBlur id="feGaussianBlur14" in="feDisplacementMap2-out" stdDeviation="0.8" result="feGaussianBlur14-out"/>
+      <feComposite id="feComposite18" in="feGaussianBlur14-out" in2="feGaussianBlur14-out" operator="arithmetic" k1="0.6" k2="0.7" result="feComposite18-out"/>
+      <feColorMatrix in="feComposite18-out" type="saturate" values="1.3"/>
+    </filter>
+    <filter id="filter46" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence7" baseFrequency="0 0.025" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence7-out"/>
+      <feDisplacementMap in="SourceGraphic" in2="feTurbulence7-out" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:10,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="12f408bba1b34759">
+    <rect x="0" y="0" width="1376" height="783.0312" fill="white"/>
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="944d04f9fd6e5726">
+      <g>
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">none</text>
+    </g>
+    <g transform="translate(152 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="359b62a090ff8fd9">
+      <g filter="url(#filter1)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">bevel</text>
+    </g>
+    <g transform="translate(288 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8bd311391ebbdf22">
+      <g filter="url(#filter2)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">blur</text>
+    </g>
+    <g transform="translate(424 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ae0a66c748bd2357">
+      <g filter="url(#filter3)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">brightness</text>
+    </g>
+    <g transform="translate(560 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="03af027afb13a523">
+      <g filter="url(#filter4)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(2 134.8633)">chromatic_aberration</text>
+    </g>
+    <g transform="translate(696 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e781d458b76e382f">
+      <g filter="url(#filter5)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">contrast</text>
+    </g>
+    <g transform="translate(832 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="370098947e24b46f">
+      <g filter="url(#filter6)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(48.5 134.8633)">cool</text>
+    </g>
+    <g transform="translate(968 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a5d128c06fb14fb3">
+      <g filter="url(#filter7)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">dilate</text>
+    </g>
+    <g transform="translate(1104 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="67f8626560d9253c">
+      <g filter="url(#filter8)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37 134.8633)">displace</text>
+    </g>
+    <g transform="translate(1240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="91f94e7bf4fcaf70">
+      <g filter="url(#filter9)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(22.5 134.8633)">drop_shadow</text>
+    </g>
+    <g transform="translate(16 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f9183044097981c0">
+      <g filter="url(#filter10)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37.5 134.8633)">duotone</text>
+    </g>
+    <g transform="translate(152 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e90fe73ac68de61">
+      <g filter="url(#filter11)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(35 134.8633)">elevation</text>
+    </g>
+    <g transform="translate(288 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e5503c1df407d770">
+      <g filter="url(#filter12)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">emboss</text>
+    </g>
+    <g transform="translate(424 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="59ea6ed7a026b93a">
+      <g filter="url(#filter13)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44 134.8633)">erode</text>
+    </g>
+    <g transform="translate(560 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="68633db8b2372c7c">
+      <g filter="url(#filter14)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44.5 134.8633)">faded</text>
+    </g>
+    <g transform="translate(696 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8f76c97b1fad495f">
+      <g filter="url(#filter15)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(41.5 134.8633)">frosted</text>
+    </g>
+    <g transform="translate(832 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="83a160a306313332">
+      <g filter="url(#filter16)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45.5 134.8633)">glitch</text>
+    </g>
+    <g transform="translate(968 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e0ea6b45aaee6918">
+      <g filter="url(#filter17)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(47 134.8633)">glow</text>
+    </g>
+    <g transform="translate(1104 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d64392a60860f099">
+      <g filter="url(#filter18)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">goo</text>
+    </g>
+    <g transform="translate(1240 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d31cd905930ba3d9">
+      <g filter="url(#filter19)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">grain</text>
+    </g>
+    <g transform="translate(16 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ac511b6a4f885aa9">
+      <g filter="url(#filter20)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(33.5 134.8633)">grayscale</text>
+    </g>
+    <g transform="translate(152 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6a917390e568d179">
+      <g filter="url(#filter21)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(30.5 134.8633)">hue_rotate</text>
+    </g>
+    <g transform="translate(288 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c4ee67a7fe173603">
+      <g filter="url(#filter22)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(21 134.8633)">inner_shadow</text>
+    </g>
+    <g transform="translate(424 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="39fd44405cb6e57a">
+      <g filter="url(#filter23)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">invert</text>
+    </g>
+    <g transform="translate(560 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e985681da9184c8">
+      <g filter="url(#filter24)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(23 134.8633)">long_shadow</text>
+    </g>
+    <g transform="translate(696 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2ce046d4b79db3bd">
+      <g filter="url(#filter25)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40.5 134.8633)">mosaic</text>
+    </g>
+    <g transform="translate(832 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ebd7cbf422752df3">
+      <g filter="url(#filter26)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">neon</text>
+    </g>
+    <g transform="translate(968 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fbc9c5de86dd6da2">
+      <g filter="url(#filter27)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">noir</text>
+    </g>
+    <g transform="translate(1104 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c4d55f90c462f4ab">
+      <g filter="url(#filter28)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">noise</text>
+    </g>
+    <g transform="translate(1240 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="47980be8dbb4f583">
+      <g filter="url(#filter29)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40.5 134.8633)">opacity</text>
+    </g>
+    <g transform="translate(16 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b4f43382f48bd894">
+      <g filter="url(#filter30)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(41.5 134.8633)">outline</text>
+    </g>
+    <g transform="translate(152 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9044eb66c8609f6e">
+      <g filter="url(#filter31)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">point_light</text>
+    </g>
+    <g transform="translate(288 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5e764ef0fd9e339b">
+      <g filter="url(#filter32)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(35 134.8633)">posterize</text>
+    </g>
+    <g transform="translate(424 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4111d2e0fb8159c6">
+      <g filter="url(#filter33)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46.5 134.8633)">relief</text>
+    </g>
+    <g transform="translate(560 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="15ef7944916313ba">
+      <g filter="url(#filter34)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44.5 134.8633)">ripple</text>
+    </g>
+    <g transform="translate(696 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="321560050f024178">
+      <g filter="url(#filter35)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38 134.8633)">saturate</text>
+    </g>
+    <g transform="translate(832 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a00bed1d3c9f9bda">
+      <g filter="url(#filter36)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">sepia</text>
+    </g>
+    <g transform="translate(968 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ee66db407a61783e">
+      <g filter="url(#filter37)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37.5 134.8633)">sharpen</text>
+    </g>
+    <g transform="translate(1104 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d7c3379f31b150ce">
+      <g filter="url(#filter38)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(42.5 134.8633)">sketch</text>
+    </g>
+    <g transform="translate(1240 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dad8c4343593e7eb">
+      <g filter="url(#filter39)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">solarize</text>
+    </g>
+    <g transform="translate(16 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ad922c6686192477">
+      <g filter="url(#filter40)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(33.5 134.8633)">spot_light</text>
+    </g>
+    <g transform="translate(152 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4a6014f8e5963fc2">
+      <g filter="url(#filter41)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(34.5 134.8633)">threshold</text>
+    </g>
+    <g transform="translate(288 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c11b5893e73769c0">
+      <g filter="url(#filter42)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">vignette</text>
+    </g>
+    <g transform="translate(424 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3a49198539cf99fa">
+      <g filter="url(#filter43)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40 134.8633)">vintage</text>
+    </g>
+    <g transform="translate(560 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="040612efda148524">
+      <g filter="url(#filter44)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">warm</text>
+    </g>
+    <g transform="translate(696 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6de8261b8fcbe410">
+      <g filter="url(#filter45)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">watercolor</text>
+    </g>
+    <g transform="translate(832 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6962fd90596aea1a">
+      <g filter="url(#filter46)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45.5 134.8633)">wave</text>
+    </g>
+  </g>
+</svg>

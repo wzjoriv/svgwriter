@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="26.9231" viewBox="-2 -2 104 14" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:100}" svgwriter:hash="bb538f64fdfcc204">
+    <rect x="0" y="0" width="10" height="10"/>
+    <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(90)"/>
+  </g>
+</svg>

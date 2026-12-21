@@ -130,7 +130,7 @@ halftone
 :align: center
 ```
 
-Save them. Next: [4.3 Photo colors](../03_photo_colours/index.md) changes a photo's colors in OKLCH.
+Save them. Next: [4.3 Photo colors](../03_photo_colors/index.md) changes a photo's colors in OKLCH.
 
 ```python
 filled.save("02_filled.svg")

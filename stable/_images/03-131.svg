@@ -1,26 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="100" viewBox="0 0 430 100" version="1.1">
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#b5494e" transform="translate(10 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(25.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#f49511" transform="translate(59 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(30.4316 86.5137)">20&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#b34f2a" transform="translate(80 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(95.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#ec9b00" transform="translate(129 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(100.5723 86.5137)">40&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#916b00" transform="translate(150 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(165.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#d2aa00" transform="translate(199 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(170.4639 86.5137)">90&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#1c8742" transform="translate(220 10)"/>
-  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(235.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#a8bb21" transform="translate(269 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(237.9736 86.5137)">150&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#0082a9" transform="translate(290 10)"/>
-  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(305.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#61c969" transform="translate(339 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(307.0801 86.5137)">220&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#7f5bb6" transform="translate(360 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(375.5088 47.5571)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#ff8267" transform="translate(409 21)"/>
-  <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(376.9248 86.5137)">300&#176;</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="567.8986" height="177" viewBox="-10.5 -88.5 567.8986 177" version="1.1">
+  <g class="flowchart" font-family="sans-serif" font-size="14">
+    <g class="subgraphs"/>
+    <g class="edges" fill="none" stroke="#333333">
+      <line x1="105.834" y1="0" x2="155.834" y2="0" stroke-width="1.2"/>
+      <polygon points="148.7704,3.7558 155.834,0 148.7704,-3.7558" fill="#333333" stroke="none"/>
+      <line x1="245.3662" y1="-12.2232" x2="341.716" y2="-50.5504" stroke-width="1.2"/>
+      <polygon points="336.5409,-44.4498 341.716,-50.5504 333.7644,-51.4294" fill="#333333" stroke="none"/>
+      <rect x="274.4895" y="-35.8133" width="38.417" height="10.466" fill="#e8e8e8" stroke="none"/>
+      <text x="293.5411" y="-26.4868" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">vector</text>
+      <line x1="273.4436" y1="0" x2="323.8298" y2="0" stroke-width="1.2"/>
+      <polygon points="316.7662,3.7558 323.8298,0 316.7662,-3.7558" fill="#333333" stroke="none"/>
+      <rect x="281.2004" y="-4.4265" width="35.8081" height="10.466" fill="#e8e8e8" stroke="none"/>
+      <text x="298.6367" y="4.9" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">raster</text>
+      <line x1="245.3662" y1="12.2232" x2="330.2768" y2="46" stroke-width="1.2"/>
+      <polygon points="322.3252,46.8789 330.2768,46 325.1017,39.8993" fill="#333333" stroke="none"/>
+      <rect x="256.1232" y="24.4933" width="63.3443" height="10.6577" fill="#e8e8e8" stroke="none"/>
+      <text x="287.8215" y="34.0116" fill="#333333" stroke="none" font-size="11.9" text-anchor="middle">documents</text>
+      <line x1="399.2814" y1="-55.4741" x2="468.5359" y2="-39.7722" stroke-width="1.2"/>
+      <polygon points="460.8167,-37.6713 468.5359,-39.7722 462.4776,-44.9969" fill="#333333" stroke="none"/>
+      <line x1="417.1677" y1="-10.5812" x2="468.5359" y2="-22.2278" stroke-width="1.2"/>
+      <polygon points="462.4776,-17.0031 468.5359,-22.2278 460.8167,-24.3287" fill="#333333" stroke="none"/>
+      <line x1="417.5539" y1="59.4782" x2="474.5471" y2="56.4237" stroke-width="1.2"/>
+      <polygon points="467.6946,60.5521 474.5471,56.4237 467.2926,53.0514" fill="#333333" stroke="none"/>
+    </g>
+    <g class="nodes">
+      <rect x="0" y="-16" width="105.834" height="32" rx="16" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="52.917" y="4.9" text-anchor="middle">Python code</text>
+      <polygon points="214.6388,-25.6 273.4436,0 214.6388,25.6 155.834,0" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="214.6388" y="4.9" text-anchor="middle">svgwriter</text>
+      <rect x="341.716" y="-78" width="57.5654" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.4987" y="-57.1" text-anchor="middle">SVG</text>
+      <rect x="323.8298" y="-16" width="93.3379" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.4987" y="4.9" text-anchor="middle">PNG / GIF</text>
+      <rect x="323.4436" y="46" width="94.1104" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="370.4987" y="66.9" text-anchor="middle">PDF / TikZ</text>
+      <circle cx="507.2263" cy="-31" r="39.6724" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="507.2263" y="-26.1" text-anchor="middle">Browser</text>
+      <rect x="474.5471" y="38.6724" width="65.3584" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+      <text x="507.2263" y="59.5724" text-anchor="middle">Paper</text>
+    </g>
+  </g>
 </svg>
