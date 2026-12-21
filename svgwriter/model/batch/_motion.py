@@ -14,7 +14,7 @@ from ..._internal._pictured import Pictured
 if TYPE_CHECKING:
     import numpy as np
 
-    from ..elements._motion import Motion
+    from ..elements import Motion
     from ._batch import Batch
 else:
     np = lazy_numpy(globals())

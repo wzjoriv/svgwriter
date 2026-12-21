@@ -305,11 +305,10 @@ def rules_of(root: Element) -> RuleSet:
 
 def _loose_rules() -> dict[str, list[Rule]]:
     """The role rules of the theme in effect, for a tree that is not in a document."""
-    from ..theme._constants import DEFAULT_THEME
     from ..theme.sheet import role_rules
-    from ..theme.theme import active_theme, themes
+    from ..theme.theme import Theme
 
-    return role_rules(active_theme() or themes.get(DEFAULT_THEME))
+    return role_rules(Theme.current())
 
 
 def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
