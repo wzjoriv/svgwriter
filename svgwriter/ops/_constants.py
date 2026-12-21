@@ -7,8 +7,6 @@ from __future__ import annotations
 import re
 from typing import Final
 
-import skia
-
 __all__ = [
     "ALPHA_ONLY",
     "ARC_HANDLE",
@@ -98,28 +96,30 @@ NEW_BACKGROUND: Final = "new"
 ALPHA_ONLY: Final = [0.0] * 15 + [0.0, 0.0, 0.0, 1.0, 0.0]
 COVERAGE_WHITE: Final = [0.0, 0.0, 0.0, 0.0, 1.0] * 3 + [0.0, 0.0, 0.0, 1.0, 0.0]
 LUMINANCE_TO_ALPHA: Final = (0.2125, 0.7154, 0.0721)
-BLEND: Final = {"normal": skia.BlendMode.kSrcOver, "multiply": skia.BlendMode.kMultiply,
-                "screen": skia.BlendMode.kScreen, "darken": skia.BlendMode.kDarken,
-                "lighten": skia.BlendMode.kLighten, "overlay": skia.BlendMode.kOverlay,
-                "color-dodge": skia.BlendMode.kColorDodge, "color-burn": skia.BlendMode.kColorBurn,
-                "hard-light": skia.BlendMode.kHardLight, "soft-light": skia.BlendMode.kSoftLight,
-                "difference": skia.BlendMode.kDifference, "exclusion": skia.BlendMode.kExclusion,
-                "hue": skia.BlendMode.kHue, "saturation": skia.BlendMode.kSaturation, "color": skia.BlendMode.kColor,
-                "luminosity": skia.BlendMode.kLuminosity}
-COMPOSITE: Final = {"over": skia.BlendMode.kSrcOver, "in": skia.BlendMode.kSrcIn, "out": skia.BlendMode.kSrcOut,
-                    "atop": skia.BlendMode.kSrcATop, "xor": skia.BlendMode.kXor}
+BLEND: Final = {"normal": "kSrcOver", "multiply": "kMultiply",
+                "screen": "kScreen", "darken": "kDarken",
+                "lighten": "kLighten", "overlay": "kOverlay",
+                "color-dodge": "kColorDodge", "color-burn": "kColorBurn",
+                "hard-light": "kHardLight", "soft-light": "kSoftLight",
+                "difference": "kDifference", "exclusion": "kExclusion",
+                "hue": "kHue", "saturation": "kSaturation", "color": "kColor",
+                "luminosity": "kLuminosity"}
+COMPOSITE: Final = {"over": "kSrcOver", "in": "kSrcIn", "out": "kSrcOut",
+                    "atop": "kSrcATop", "xor": "kXor"}
+"""The ``skia.BlendMode`` member of each ``feBlend`` mode (``BLEND``) and ``feComposite`` operator."""
 MASK_CANVAS: Final = 1e6
 PICTURE_BOUNDS: Final = 1e6
 FILTER_REGION_DEFAULT: Final = (-0.1, 1.2)
 ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "feDiffuseLighting", "feSpecularLighting"})
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
-CHANNELS: Final = {"R": skia.ColorChannel.kR, "G": skia.ColorChannel.kG, "B": skia.ColorChannel.kB,
-                   "A": skia.ColorChannel.kA}
+CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
+"""The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
 BOX_BLUR_SIGMA: Final = 4.0
 GAUSSIAN_REACH: Final = 3
-EDGE_MODES: Final = {"duplicate": skia.TileMode.kClamp, "wrap": skia.TileMode.kRepeat, "none": skia.TileMode.kDecal}
+EDGE_MODES: Final = {"duplicate": "kClamp", "wrap": "kRepeat", "none": "kDecal"}
+"""The ``skia.TileMode`` member of each ``feConvolveMatrix`` edge mode."""
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})
 LIGHTING: Final = frozenset({"feDiffuseLighting", "feSpecularLighting"})
 SPOT_CUTOFF: Final = 90.0
@@ -170,7 +170,8 @@ half4 main(half4 color) {{
 """The SkSL color filter of ``feComponentTransfer``: per-channel functions on unpremultiplied color."""
 CONCEALED: Final = (DISPLAY, "filter")
 PIXEL_EPSILON: Final = 1e-6
-FORMATS: Final = {"png": skia.kPNG, "jpeg": skia.kJPEG, "jpg": skia.kJPEG, "webp": skia.kWEBP}
+FORMATS: Final = {"png": "kPNG", "jpeg": "kJPEG", "jpg": "kJPEG", "webp": "kWEBP"}
+"""The ``skia.EncodedImageFormat`` member of each raster format name."""
 
 DEFAULT_FAMILY: Final = "sans-serif"
 GLYPH_CACHE: Final = 8192

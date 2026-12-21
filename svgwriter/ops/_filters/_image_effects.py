@@ -7,9 +7,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
-import skia
-
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
+from ..._internal._lazy import lazy_skia
 from ..._internal._numbers import clamp01, number_values
 from ...model.transform.matrix import Matrix
 from .._constants import (
@@ -24,8 +23,12 @@ from .._constants import (
 )
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ...model.pathdata.data import BBox
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["deviations", "paint_mask", "primitive_filter"]
 
@@ -107,7 +110,7 @@ def _convolve(primitive: Element, first: Any) -> Any:
         return first
     divisor = float(primitive.get("divisor", 0) or 0) or sum(kernel) or 1.0
     target = (int(primitive.get("targetX", columns // 2)), int(primitive.get("targetY", rows // 2)))
-    mode = EDGE_MODES.get(str(primitive.get("edgeMode", "duplicate")), skia.TileMode.kClamp)
+    mode = getattr(skia.TileMode, EDGE_MODES.get(str(primitive.get("edgeMode", "duplicate")), "kClamp"))
     keep_alpha = str(primitive.get("preserveAlpha", "false")).lower() == "true"  # True in memory, "true" when read
     bias = float(primitive.get("bias", 0))
     convolved = skia.ImageFilters.MatrixConvolution(
@@ -165,15 +168,15 @@ def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[f
         make = skia.ImageFilters.Dilate if str(primitive.get("operator", "erode")) == "dilate" else skia.ImageFilters.Erode
         return make(rx * scale[0], (rest[0] if rest else rx) * scale[1], first)
     if tag == "feBlend":
-        return skia.ImageFilters.Xfermode(BLEND.get(str(primitive.get("mode", "normal")), skia.BlendMode.kSrcOver),
-                                          second, first)
+        mode = BLEND.get(str(primitive.get("mode", "normal")), "kSrcOver")
+        return skia.ImageFilters.Xfermode(getattr(skia.BlendMode, mode), second, first)
     if tag == "feComposite":
         operator = str(primitive.get("operator", "over"))
         if operator == "arithmetic":
             k = [float(primitive.get(name, 0)) for name in ("k1", "k2", "k3", "k4")]
             source = skia.ImageFilters.Offset(0.0, 0.0, None)
             return skia.ImageFilters.Arithmetic(*k, True, second or source, first or source)
-        return skia.ImageFilters.Xfermode(COMPOSITE.get(operator, skia.BlendMode.kSrcOver), second, first)
+        return skia.ImageFilters.Xfermode(getattr(skia.BlendMode, COMPOSITE.get(operator, "kSrcOver")), second, first)
     if tag == "feConvolveMatrix":
         return _convolve(primitive, first)
     if tag == "feMerge":

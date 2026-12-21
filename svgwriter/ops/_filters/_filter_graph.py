@@ -6,9 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import skia
-
 from ..._internal._constants import LINEAR_RGB, SOURCE_GRAPHIC
+from ..._internal._lazy import lazy_skia
 from .._constants import (
     ALPHA_ONLY,
     CHANNELS,
@@ -22,8 +21,12 @@ from ._image_effects import deviations, primitive_filter
 from ._lighting import lighting_filter
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ._filter_frame import Frame
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["image_filter"]
 
@@ -45,7 +48,7 @@ def _framed(primitive: Element, first: Any, second: Any, frame: Frame, area: ski
         return image_source(primitive, frame.placement(primitive), frame)
     if primitive.tag == "feTile":
         return skia.ImageFilters.Tile(source_area, area, first)
-    channels = [CHANNELS.get(str(primitive.get(name, "A")), skia.ColorChannel.kA)
+    channels = [getattr(skia.ColorChannel, CHANNELS.get(str(primitive.get(name, "A")), "kA"))
                 for name in ("xChannelSelector", "yChannelSelector")]
     color = first if first is not None else skia.ImageFilters.Offset(0, 0, None)
     return skia.ImageFilters.DisplacementMap(*channels, float(primitive.get("scale", 0)), second, color)

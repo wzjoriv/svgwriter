@@ -9,9 +9,9 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 import numpy as np
-import skia
 
 from ..._internal._constants import CONTAINERS, NEAREST_RENDERING, VISIBLE_OVERFLOW
+from ..._internal._lazy import lazy_skia
 from ..._internal._render._layers import (
     ancestry,
     drawable_order,
@@ -23,10 +23,14 @@ from ..._internal._tree import clip_outline
 from .._constants import CHANNEL_MAX, CONCEALED
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ...model.elements.structure import Image
     from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
+else:
+    skia = lazy_skia(globals(), "raster output")
 
 __all__ = ["concealed", "draw_image", "hidden", "layers", "local_box", "referenced", "skia_matrix"]
 

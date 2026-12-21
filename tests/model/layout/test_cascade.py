@@ -7,6 +7,8 @@ import pytest
 
 import svgwriter as svg
 
+pytestmark = pytest.mark.pure
+
 
 def card() -> svg.Rect:
     return svg.rect(0, 0, 40, 60)

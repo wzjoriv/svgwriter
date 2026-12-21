@@ -6,6 +6,8 @@ import svgwriter as svg
 from svgwriter.errors import RelativeLengthError
 from svgwriter.model.units import Quantity
 
+pytestmark = pytest.mark.pure
+
 
 class TestDimensions:
     def test_products_carry_exponents(self):

@@ -8,12 +8,16 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
+from .._lazy import lazy_skia
 from ._font_constants import AXIS_OPTICAL, TAG_BYTES
 from ._font_match import axis_tag, variation_axes
 
 if TYPE_CHECKING:
+    import skia
 
     from ...model.elements.core import Element
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["Axes", "font_axes", "run_axes", "variation_css", "variation_settings", "varied"]
 
@@ -157,8 +161,6 @@ def varied(font: Any, axes: Axes) -> Any:
     >>> varied(font, ()) is font
     True
     """
-    import skia
-
     if not axes:
         return font
     typeface = font.getTypeface()

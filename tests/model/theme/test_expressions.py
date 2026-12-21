@@ -10,6 +10,8 @@ from svgwriter.model.theme import Palette
 from svgwriter.model.theme._constants import MAX_EXPRESSION_DEPTH, MAX_EXPRESSION_LENGTH, MAX_REFERENCE_DEPTH
 from svgwriter.model.theme._expression import evaluate, is_expression
 
+pytestmark = pytest.mark.pure
+
 LIGHT = svg.themes.get("light")
 SIZES = {"fonts.sizes.text": 14.0, "fonts.sizes.caption": 11.0}
 

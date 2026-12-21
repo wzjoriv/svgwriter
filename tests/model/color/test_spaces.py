@@ -5,6 +5,8 @@ import pytest
 from svgwriter.model.color._constants import WHITE_POINT_ROOT
 from svgwriter.model.color._spaces import TREE, convert, lab_to_srgb, oklab_to_srgb, srgb_to_oklab
 
+pytestmark = pytest.mark.pure
+
 SAMPLE = (0.3, 0.6, 0.9)
 
 

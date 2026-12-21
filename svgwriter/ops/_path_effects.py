@@ -12,8 +12,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from .._internal._lazy import lazy_skia
 from .._internal._page import effect_length
 from .._internal._presets import PATH_EFFECTS
 from ..model.pathdata.data import PathData
@@ -30,7 +29,11 @@ from ._constants import (
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
+    import skia
+
     from ..types import Geometry, LengthLike, StampOrient
+else:
+    skia = lazy_skia(globals(), "path effects")
 
 __all__ = ["dash", "roughen", "stamp", "taper"]
 

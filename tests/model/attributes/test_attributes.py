@@ -20,6 +20,8 @@ from svgwriter.model.attributes import (
 from svgwriter.model.attributes.names import CAMEL_CASE_ATTRIBUTES
 from svgwriter.model.units import Length, Unit, mm, percent, px
 
+pytestmark = pytest.mark.pure
+
 
 @pytest.mark.parametrize(
     ("python", "expected"),

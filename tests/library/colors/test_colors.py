@@ -6,6 +6,8 @@ import pytest
 import svgwriter as svg
 from svgwriter.model.color import NAMED_COLORS
 
+pytestmark = pytest.mark.pure
+
 
 def test_every_css_name_is_a_color():
     assert len(svg.colors.list()) == 148

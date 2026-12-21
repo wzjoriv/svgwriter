@@ -88,7 +88,12 @@ def _build(name: str) -> SpaceInfo:
     if not row.lcms2:
         short, hue, ranges = row.short, row.hue, row.ranges
     else:
-        from lcms2 import spaces
+        try:
+            from lcms2 import spaces
+        except ImportError as error:
+            from ..._internal._platform import missing
+
+            raise missing("lcms2", f"the {name} color space") from error
 
         from ..._internal._color._icc import channel_names, normalized_domain
 

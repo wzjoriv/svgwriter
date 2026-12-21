@@ -7,6 +7,8 @@ import pytest
 import svgwriter as svg
 from svgwriter import paths as builder
 
+pytestmark = pytest.mark.pure
+
 
 class TestPresets:
     def test_presets(self) -> None:

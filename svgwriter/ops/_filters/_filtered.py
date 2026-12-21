@@ -8,9 +8,8 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-import skia
-
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
+from ..._internal._lazy import lazy_skia
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
 from .._raster import draw_image, hidden, layer_markup, lifted, local_box, paint_svg, referenced, skia_matrix
@@ -18,8 +17,12 @@ from ._filter_inputs import background_layer, standard_inputs
 from ._image_effects import paint_mask
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["draw_filtered", "needs_engine"]
 

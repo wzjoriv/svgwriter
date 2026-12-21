@@ -7,13 +7,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import skia
 
+from .._lazy import lazy_skia
 from .._presets import FONTS
 from ._font_constants import OUTLINE_CACHE, PATH_EM
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.pathdata import PathData
+else:
+    skia = lazy_skia(globals(), "measuring text")
 
 __all__ = ["glyph_outline"]
 

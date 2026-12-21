@@ -10,6 +10,8 @@ from svgwriter._internal._presets import KINDS
 from svgwriter._internal._registry import Registry
 from svgwriter.formats._format import FORMATS
 
+pytestmark = pytest.mark.pure
+
 
 def _points(*items: tuple[str, str]) -> list[metadata.EntryPoint]:
     return [metadata.EntryPoint(name, value, "svgwriter.widget") for name, value in items]

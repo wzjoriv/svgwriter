@@ -6,12 +6,17 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import skia
 
+from ..._internal._lazy import lazy_skia
 from .._constants import BOX_BLUR_SIGMA, GAUSSIAN_REACH, PICTURE_BOUNDS
+
+if TYPE_CHECKING:
+    import skia
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["filter_in_float"]
 

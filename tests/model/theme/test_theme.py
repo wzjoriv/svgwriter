@@ -9,6 +9,8 @@ from svgwriter.errors import ThemeError
 from svgwriter.model.theme import Fonts, Palette
 from svgwriter.model.theme._constants import FRAME_DARK
 
+pytestmark = pytest.mark.pure
+
 BUILTINS = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
             "one-light", "sketch")
 AA_TEXT = 4.5

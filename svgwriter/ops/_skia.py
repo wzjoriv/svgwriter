@@ -6,14 +6,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from .._internal._lazy import lazy_skia
 from ..model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
 from ..model.pathdata.data import PathData
 from ._constants import CONIC_SUBDIVISION, EVENODD
 
 if TYPE_CHECKING:
+    import skia
+
     from ..types import FillRule, Geometry
+else:
+    skia = lazy_skia(globals(), "path geometry")
 
 __all__ = [
     "filled_path",

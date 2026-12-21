@@ -6,6 +6,8 @@ import pytest
 
 import svgwriter as svg
 
+pytestmark = pytest.mark.pure
+
 
 class Diagonal(svg.Layout):
     def arrange(self, children, width, height):

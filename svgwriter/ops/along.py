@@ -9,15 +9,19 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, TypeVar
 
 import numpy as np
-import skia
 
+from .._internal._lazy import lazy_skia
 from ..model.transform.matrix import Point
 from ._constants import MEASURE_PRECISION
 from .measure import _lengths, _skia_path
 
 if TYPE_CHECKING:
+    import skia
+
     from ..model.elements import Transformable
     from ..types import Geometry
+else:
+    skia = lazy_skia(globals(), "path geometry")
 
 __all__ = ["distribute", "sample", "sample_frames"]
 

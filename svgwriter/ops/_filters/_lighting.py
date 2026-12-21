@@ -7,13 +7,16 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
-import skia
-
+from ..._internal._lazy import lazy_skia
 from .._constants import LIGHT_SOURCES, SPOT_CUTOFF
 
 if TYPE_CHECKING:
+    import skia
+
     from ...model.elements.core import Element
     from ._filter_frame import Frame
+else:
+    skia = lazy_skia(globals(), "rendering filters")
 
 __all__ = ["lighting_filter"]
 

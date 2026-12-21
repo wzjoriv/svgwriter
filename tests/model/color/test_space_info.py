@@ -4,6 +4,8 @@ import pytest
 
 from svgwriter.model.color._space_info import SPACE_INFO, space_info
 
+pytestmark = pytest.mark.pure
+
 lcms2 = pytest.importorskip("lcms2")
 
 LCMS2_NAME = {"a98-rgb-linear": "a98-rgb", "rec2020-linear": "rec2020"}

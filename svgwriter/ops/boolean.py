@@ -8,15 +8,18 @@ import enum
 import warnings
 from typing import TYPE_CHECKING
 
-import skia
-
+from .._internal._lazy import lazy_skia
 from ..model.pathdata.commands import ClosePath
 from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
+    import skia
+
     from ..types import Geometry
+else:
+    skia = lazy_skia(globals(), "path geometry")
 
 __all__ = ["BooleanOperation", "combine", "difference", "intersection", "simplify", "union", "xor"]
 

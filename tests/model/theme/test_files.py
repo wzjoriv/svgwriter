@@ -7,6 +7,8 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
+pytestmark = pytest.mark.pure
+
 
 @pytest.mark.parametrize("name", ["light", "dark", "paper", "print", "mono"])
 def test_round_trip(name: str, tmp_path: Path) -> None:

@@ -8,6 +8,8 @@ import pytest
 import svgwriter as svg
 from svgwriter.model.elements.core._factory import DEFINED, PLACED
 
+pytestmark = pytest.mark.pure
+
 
 class TestDocument:
     def test_group_context_manager_nests(self) -> None:

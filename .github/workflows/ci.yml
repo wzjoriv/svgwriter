@@ -8,6 +8,8 @@ name: Tests
 # merge commit of a pull request whose labeled full run already passed on a head that contained the
 # previous main commit, since that run tested the same tree. skia-python ships no wheels for PyPy,
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
+# Pyodide: uharfbuzz and python-lcms2 publish Pyodide 314 wheels and skia-python is left out there, so the
+# core job also runs the tests marked pure with skia and uharfbuzz import-blocked, as in the browser.
 # ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a
 # maintainer adds the `ffmpeg-tests` label to a pull request; no other job installs ffmpeg, so they skip there.
 
@@ -190,6 +192,8 @@ jobs:
         run: uv pip install -e . "pytest>=7.0"
       - name: Import and render without extras
         run: python -c "import svgwriter as svg; d = svg.Document(10, 10); d.rect(0, 0, 10, 10, fill='red'); assert d.rasterize().shape == (10, 10, 4)"
+      - name: Pure tests without skia and uharfbuzz (as in Pyodide)
+        run: python -m pytest -q -p no:cacheprovider -p tests._no_native -m pure
 
   coverage:
     needs: decide

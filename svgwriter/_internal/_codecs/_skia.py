@@ -6,20 +6,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._lazy import lazy_numpy
+from ..._internal._lazy import lazy_numpy, lazy_skia
 
 if TYPE_CHECKING:
     import numpy as np
+    import skia
 else:
     np = lazy_numpy(globals())
+    skia = lazy_skia(globals(), "decoding images")
 
 __all__ = ["skia_rgba"]
 
 
 def skia_rgba(data: bytes, *, managed: bool) -> np.ndarray:
     """Decode *data* to ``uint8`` RGBA, converted to sRGB when *managed*, else the stored values."""
-    import skia
-
     encoded = skia.Data.MakeWithCopy(data)
     try:
         codec = skia.Codec.MakeFromData(encoded)
