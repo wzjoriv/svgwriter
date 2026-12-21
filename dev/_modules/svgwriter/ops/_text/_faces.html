@@ -454,7 +454,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_skia</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AXIS_WEIGHT</span><span class="p">,</span>
@@ -470,9 +470,9 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 
-    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sk</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">skia</span> <span class="o">=</span> <span class="n">lazy_skia</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"measuring text"</span><span class="p">)</span>
+    <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"measuring text"</span><span class="p">)</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Face"</span><span class="p">,</span> <span class="s2">"FaceMetrics"</span><span class="p">,</span> <span class="s2">"css_family"</span><span class="p">]</span>
 
@@ -570,9 +570,9 @@
 <span class="sd">    reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sk</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sk</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Face">

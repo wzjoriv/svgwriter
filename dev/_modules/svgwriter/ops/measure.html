@@ -449,19 +449,19 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_MITER_LIMIT</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_skia</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CAPS</span><span class="p">,</span> <span class="n">DEFAULT_STROKE_WIDTH</span><span class="p">,</span> <span class="n">JOINS</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">filled_path</span><span class="p">,</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sk</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cap</span><span class="p">,</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">Join</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="n">skia</span> <span class="o">=</span> <span class="n">lazy_skia</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"path geometry"</span><span class="p">)</span>
+    <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"path geometry"</span><span class="p">)</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"at"</span><span class="p">,</span>
@@ -543,7 +543,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_lengths</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-    <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
+    <span class="n">measure</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="n">lengths</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">lengths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measure</span><span class="o">.</span><span class="n">getLength</span><span class="p">())</span>
@@ -593,7 +593,7 @@
             <span class="n">index</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">position</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">distance</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
             <span class="k">break</span>
         <span class="n">walked</span> <span class="o">+=</span> <span class="n">stretch</span>
-    <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
+    <span class="n">measure</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">index</span><span class="p">):</span>
         <span class="n">measure</span><span class="o">.</span><span class="n">nextContour</span><span class="p">()</span>
     <span class="n">point</span><span class="p">,</span> <span class="n">tangent</span> <span class="o">=</span> <span class="n">measure</span><span class="o">.</span><span class="n">getPosTan</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
@@ -859,13 +859,13 @@
     <span class="k">if</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the end (</span><span class="si">{</span><span class="n">end</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">) comes before the start (</span><span class="si">{</span><span class="n">start</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-    <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
-    <span class="n">result</span><span class="p">,</span> <span class="n">walked</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">(),</span> <span class="mf">0.0</span>
+    <span class="n">measure</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">,</span> <span class="n">walked</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">Path</span><span class="p">(),</span> <span class="mf">0.0</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">stretch</span> <span class="o">=</span> <span class="n">measure</span><span class="o">.</span><span class="n">getLength</span><span class="p">()</span>
         <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="n">stretch</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="n">high</span> <span class="ow">and</span> <span class="n">stretch</span><span class="p">:</span>
-            <span class="n">piece</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
+            <span class="n">piece</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
             <span class="n">measure</span><span class="o">.</span><span class="n">getSegment</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">piece</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">measure</span><span class="o">.</span><span class="n">isClosed</span><span class="p">()</span> <span class="ow">and</span> <span class="n">high</span> <span class="o">-</span> <span class="n">low</span> <span class="o">&gt;=</span> <span class="n">stretch</span><span class="p">:</span>
                 <span class="n">piece</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -919,14 +919,14 @@
 <span class="sd">    'M0 -1 L10 -1 L10 1 L0 1 L0 -1 Z'</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-    <span class="n">paint</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Paint</span><span class="p">(</span>
-        <span class="n">Style</span><span class="o">=</span><span class="n">skia</span><span class="o">.</span><span class="n">Paint</span><span class="o">.</span><span class="n">kStroke_Style</span><span class="p">,</span>
+    <span class="n">paint</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">Paint</span><span class="p">(</span>
+        <span class="n">Style</span><span class="o">=</span><span class="n">sk</span><span class="o">.</span><span class="n">Paint</span><span class="o">.</span><span class="n">kStroke_Style</span><span class="p">,</span>
         <span class="n">StrokeWidth</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
-        <span class="n">StrokeCap</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">Paint</span><span class="p">,</span> <span class="n">CAPS</span><span class="p">[</span><span class="n">cap</span><span class="p">]),</span>
-        <span class="n">StrokeJoin</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">Paint</span><span class="p">,</span> <span class="n">JOINS</span><span class="p">[</span><span class="n">join</span><span class="p">]),</span>
+        <span class="n">StrokeCap</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Paint</span><span class="p">,</span> <span class="n">CAPS</span><span class="p">[</span><span class="n">cap</span><span class="p">]),</span>
+        <span class="n">StrokeJoin</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Paint</span><span class="p">,</span> <span class="n">JOINS</span><span class="p">[</span><span class="n">join</span><span class="p">]),</span>
         <span class="n">StrokeMiter</span><span class="o">=</span><span class="n">miter_limit</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">Path</span><span class="p">()</span>
     <span class="n">paint</span><span class="o">.</span><span class="n">getFillPath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
 
