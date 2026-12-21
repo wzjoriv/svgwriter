@@ -598,6 +598,18 @@ an adapter of their own.</p>
 <a class="reference internal image-reference" href="../_images/guides-inkscape-5-0.svg"><img alt="What the code above draws" src="../_images/guides-inkscape-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<section id="apps-that-run-svgwriter-as-a-program">
+<h3>Apps that run svgwriter as a program<a class="headerlink" href="#apps-that-run-svgwriter-as-a-program" title="Link to this heading">¶</a></h3>
+<p>An app whose own Python cannot hold svgwriter (an editor, Krita, GIMP) runs the user’s Python instead:
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">--json</span></code>, with the script as a file or on standard input (<code class="docutils literal notranslate"><span class="pre">-</span></code>). The
+command runs the script, takes its <code class="docutils literal notranslate"><span class="pre">doc</span></code> (or <code class="docutils literal notranslate"><span class="pre">SCRIPT:NAME</span></code>, or the last picture it showed), and prints
+one JSON object: on success <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">true,</span> <span class="pre">&quot;outputs&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;warnings&quot;:</span> <span class="pre">[...]}</span></code> with the SVG in
+<code class="docutils literal notranslate"><span class="pre">outputs[0][&quot;data&quot;]</span></code>, otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">false,</span> <span class="pre">&quot;error&quot;:</span> <span class="pre">{&quot;type&quot;,</span> <span class="pre">&quot;message&quot;,</span> <span class="pre">&quot;file&quot;,</span> <span class="pre">&quot;line&quot;,</span> <span class="pre">&quot;column&quot;,</span> <span class="pre">&quot;traceback&quot;}}</span></code> with the line and column in the user’s script, ready to mark in the editor. Add <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">drawing.png</span></code> (or <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">png</span></code>) for another format, and <code class="docutils literal notranslate"><span class="pre">--watch</span></code> to get a new report each time the file is
+saved. <a class="reference internal" href="../development/cli.html#run"><span class="std std-ref">The command line reference</span></a> lists every key and exit status.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>--json<span class="w"> </span>-f<span class="w"> </span>png
+</pre></div>
+</div>
+</section>
 <section id="inkscape">
 <h3>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> folder of the repository (also attached to each release as
@@ -692,6 +704,7 @@ each system.</p>
 <li><a class="reference internal" href="#export-hints">Export hints</a></li>
 <li><a class="reference internal" href="#kept-as-they-are">Kept as they are</a></li>
 <li><a class="reference internal" href="#svgwriter-inside-other-apps">svgwriter inside other apps</a><ul>
+<li><a class="reference internal" href="#apps-that-run-svgwriter-as-a-program">Apps that run svgwriter as a program</a></li>
 <li><a class="reference internal" href="#inkscape">Inkscape</a></li>
 </ul>
 </li>

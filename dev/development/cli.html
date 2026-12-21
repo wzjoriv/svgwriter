@@ -478,28 +478,31 @@ take <code class="docutils literal notranslate"><span class="pre">-o</span> <spa
 <tr class="row-odd"><td><p><a class="reference internal" href="#presets"><code class="docutils literal notranslate"><span class="pre">presets</span></code></a></p></td>
 <td><p>List project presets</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#animate"><code class="docutils literal notranslate"><span class="pre">animate</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#run"><code class="docutils literal notranslate"><span class="pre">run</span></code></a></p></td>
+<td><p>Run a script and write the drawing it made</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#animate"><code class="docutils literal notranslate"><span class="pre">animate</span></code></a></p></td>
 <td><p>Render scenes to video, GIF or frames</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#render"><code class="docutils literal notranslate"><span class="pre">render</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#render"><code class="docutils literal notranslate"><span class="pre">render</span></code></a></p></td>
 <td><p>Rasterize scenes or an SVG file to PNG</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#draw"><code class="docutils literal notranslate"><span class="pre">draw</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#draw"><code class="docutils literal notranslate"><span class="pre">draw</span></code></a></p></td>
 <td><p>Write a registered shape as SVG</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#outline"><code class="docutils literal notranslate"><span class="pre">outline</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#outline"><code class="docutils literal notranslate"><span class="pre">outline</span></code></a></p></td>
 <td><p>Write text as glyph outlines</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#format"><code class="docutils literal notranslate"><span class="pre">format</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#format"><code class="docutils literal notranslate"><span class="pre">format</span></code></a></p></td>
 <td><p>Parse a file and write it back out</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#info"><code class="docutils literal notranslate"><span class="pre">info</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#info"><code class="docutils literal notranslate"><span class="pre">info</span></code></a></p></td>
 <td><p>Count the elements of a file</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#shapes-sizes-elements"><code class="docutils literal notranslate"><span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">elements</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#shapes-sizes-elements"><code class="docutils literal notranslate"><span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">elements</span></code></a></p></td>
 <td><p>List shapes, page sizes and element classes</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter-doctor"><code class="docutils literal notranslate"><span class="pre">doctor</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter-doctor"><code class="docutils literal notranslate"><span class="pre">doctor</span></code></a></p></td>
 <td><p>Show what works on this machine and how to add what is missing</p></td>
 </tr>
 </tbody>
@@ -603,6 +606,113 @@ files change.</p>
 <span class="go">...</span>
 </pre></div>
 </div>
+</section>
+</section>
+<section id="scripts">
+<h2>Scripts<a class="headerlink" href="#scripts" title="Link to this heading">¶</a></h2>
+<section id="run">
+<h3><code class="docutils literal notranslate"><span class="pre">run</span></code><a class="headerlink" href="#run" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">[OPTIONS]</span></code> runs a Python script and writes the drawing it made: SVG to stdout, or
+the files given with <code class="docutils literal notranslate"><span class="pre">-o</span></code>. <code class="docutils literal notranslate"><span class="pre">SCRIPT</span></code> is a file or <code class="docutils literal notranslate"><span class="pre">-</span></code> for standard input. The drawing is:</p>
+<ol class="arabic simple">
+<li><p>the object named in <code class="docutils literal notranslate"><span class="pre">SCRIPT:NAME</span></code>, called first when it is a function (<code class="docutils literal notranslate"><span class="pre">card.py:main</span></code>, <code class="docutils literal notranslate"><span class="pre">-:main</span></code>);</p></li>
+<li><p>otherwise the module-level <code class="docutils literal notranslate"><span class="pre">doc</span></code>;</p></li>
+<li><p>otherwise the last picture the script passed to <code class="docutils literal notranslate"><span class="pre">show()</span></code>.</p></li>
+</ol>
+<p>Anything with a picture counts: a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, an element, a component or a chart. The script runs with
+<code class="docutils literal notranslate"><span class="pre">__name__</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;__svgwriter_run__&quot;</span></code>, so code under <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code> (such as a
+<code class="docutils literal notranslate"><span class="pre">doc.save(...)</span></code> for running it by hand) is skipped, and <code class="docutils literal notranslate"><span class="pre">show()</span></code> keeps the picture instead of opening a
+browser tab. Its folder comes first on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, the current folder stays as it is, and what it prints
+goes to stderr, so stdout holds only the drawing or the paths written. Warnings are printed as
+<code class="docutils literal notranslate"><span class="pre">file:line:</span> <span class="pre">Warning:</span> <span class="pre">...</span></code>, an error as <code class="docutils literal notranslate"><span class="pre">file:line:column:</span> <span class="pre">Type:</span> <span class="pre">message</span></code> and its line.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--out</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span> <span class="pre">FILE</span></code></p></td>
+<td><p>a file to write, in the format of its extension; <code class="docutils literal notranslate"><span class="pre">-</span></code> is stdout (repeat for more; default: <code class="docutils literal notranslate"><span class="pre">-</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">F</span></code></p></td>
+<td><p>the exporter for every output (default: from the extension, <code class="docutils literal notranslate"><span class="pre">svg</span></code> for <code class="docutils literal notranslate"><span class="pre">-</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<td><p>print a JSON report on stdout instead (see below); the drawing for <code class="docutils literal notranslate"><span class="pre">-</span></code> goes inside it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--watch</span></code></p></td>
+<td><p>run again each time the script is saved, until Ctrl+C</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The exit status is 0 when the drawing was written, 1 when the script raised, defined no drawing or
+could not be exported, and 2 for a usage error, a script that cannot be read or an output that cannot be
+written. Every output is exported in memory first, so a failed export writes no file.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>-o<span class="w"> </span>card.svg<span class="w"> </span>-o<span class="w"> </span>card.png
+<span class="go">card.svg</span>
+<span class="go">card.png</span>
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'import svgwriter as svg; doc = svg.Document(40, 40); doc.circle(20, 20, 10)'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>svgwriter<span class="w"> </span>run<span class="w"> </span>-<span class="w"> </span>&gt;<span class="w"> </span>dot.svg
+</pre></div>
+</div>
+<section id="the-json-report">
+<h4>The JSON report<a class="headerlink" href="#the-json-report" title="Link to this heading">¶</a></h4>
+<p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code> the command prints one JSON object (with <code class="docutils literal notranslate"><span class="pre">--watch</span></code>, one per line per run). Its keys are
+stable within a <code class="docutils literal notranslate"><span class="pre">schema</span></code> number; later versions may add keys but not change these.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ok</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when every output was written</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">script</span></code></p></td>
+<td><p>the script’s path as given, or <code class="docutils literal notranslate"><span class="pre">&lt;stdin&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs</span></code></p></td>
+<td><p>one entry per output: <code class="docutils literal notranslate"><span class="pre">path</span></code> (<code class="docutils literal notranslate"><span class="pre">-</span></code> for stdout), <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>; for <code class="docutils literal notranslate"><span class="pre">-</span></code> also <code class="docutils literal notranslate"><span class="pre">data</span></code> and its <code class="docutils literal notranslate"><span class="pre">encoding</span></code> (<code class="docutils literal notranslate"><span class="pre">utf-8</span></code> for text formats, <code class="docutils literal notranslate"><span class="pre">base64</span></code> for binary ones); empty when not ok</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></td>
+<td><p>each distinct warning: <code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">UserWarning</span></code>, …), <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">line</span></code> (the innermost line of the script that led to it, else <code class="docutils literal notranslate"><span class="pre">null</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stdout</span></code></p></td>
+<td><p>what the script printed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p>only when not ok: <code class="docutils literal notranslate"><span class="pre">type</span></code> (the exception class), <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">line</span></code>, <code class="docutils literal notranslate"><span class="pre">column</span></code> (1-based; <code class="docutils literal notranslate"><span class="pre">null</span></code> when the error is not in the script, such as a failed export), and <code class="docutils literal notranslate"><span class="pre">traceback</span></code>, which starts at the script’s first frame</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>run<span class="w"> </span>broken.py<span class="w"> </span>--json
+<span class="go">{</span>
+<span class="go">  "schema": 1,</span>
+<span class="go">  "ok": false,</span>
+<span class="go">  "script": "broken.py",</span>
+<span class="go">  "outputs": [],</span>
+<span class="go">  "error": {</span>
+<span class="go">    "type": "AttributeError",</span>
+<span class="go">    "message": "'Document' object has no attribute 'nothing'",</span>
+<span class="go">    "file": "broken.py",</span>
+<span class="go">    "line": 5,</span>
+<span class="go">    "column": 12,</span>
+<span class="go">    "traceback": "Traceback (most recent call last):\n  File \"broken.py\", line 7, in &lt;module&gt;\n ..."</span>
+<span class="go">  },</span>
+<span class="go">  "warnings": [],</span>
+<span class="go">  "stdout": ""</span>
+<span class="go">}</span>
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 <section id="scenes">
@@ -922,6 +1032,13 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 <li><a class="reference internal" href="#build"><code class="docutils literal notranslate"><span class="pre">build</span></code></a></li>
 <li><a class="reference internal" href="#preview"><code class="docutils literal notranslate"><span class="pre">preview</span></code></a></li>
 <li><a class="reference internal" href="#presets"><code class="docutils literal notranslate"><span class="pre">presets</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#scripts">Scripts</a><ul>
+<li><a class="reference internal" href="#run"><code class="docutils literal notranslate"><span class="pre">run</span></code></a><ul>
+<li><a class="reference internal" href="#the-json-report">The JSON report</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="reference internal" href="#scenes">Scenes</a><ul>
