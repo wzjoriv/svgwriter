@@ -1,13 +1,20 @@
 """
-Geometry cases run through skia on desktop and through CanvasKit in Pyodide; each gives text to compare.
+Cases run through skia on desktop and through CanvasKit in Pyodide: geometry gives text to compare, raster cases
+give encoded images to compare pixel by pixel, and the timings say what drawing through CanvasKit costs.
 """
 
 from __future__ import annotations
 
+import base64
 import json
+import time
+
+import numpy as np
 
 import svgwriter as svg
 from svgwriter import ops
+
+DRAWS = 2000
 
 
 def _raw():
@@ -61,4 +68,177 @@ def results() -> str:
             found[name] = str(case())
         except Exception as error:  # noqa: BLE001
             found[name] = f"error: {type(error).__name__}: {error}"
+    return json.dumps(found)
+
+
+def _picture():
+    ys, xs = np.mgrid[0:24, 0:24]
+    pixels = np.zeros((24, 24, 4), dtype=np.uint8)
+    pixels[..., 0], pixels[..., 1], pixels[..., 2], pixels[..., 3] = xs * 10, ys * 10, 160, 255
+    return pixels
+
+
+def _shapes():
+    doc = svg.Document(120, 80)
+    doc.rect(5, 5, 50, 30, fill="#ef4444", rx=6)
+    doc.circle(85, 25, 20, fill="#3b82f6")
+    doc.ellipse(30, 60, 25, 12, fill="#22c55e")
+    doc.path("M70 50 L110 50 L90 78 Z", fill="#a855f7")
+    doc.add(svg.Path("M60 5 L70 30 L50 15 L72 15 L52 30 Z", fill="#f59e0b", fill_rule="evenodd"))
+    return doc
+
+
+def _gradients():
+    doc = svg.Document(120, 80)
+    doc.rect(5, 5, 50, 30, fill=svg.LinearGradient.horizontal("#facc15", "#2563eb"))
+    doc.circle(85, 25, 20, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#16a34a")))
+    focal = svg.RadialGradient(svg.Stop(0, "yellow"), svg.Stop(0.6, "red", opacity=0.6), svg.Stop(1, "black"),
+                               fx=0.3, fy=0.3)
+    doc.rect(5, 42, 50, 34, fill=focal)
+    doc.rect(65, 50, 50, 25, fill=svg.LinearGradient.horizontal("#ec4899", "#14b8a6"), stroke="black")
+    return doc
+
+
+def _strokes():
+    doc = svg.Document(120, 80)
+    doc.path("M10 30 L40 10 L70 30 L100 10", fill="none", stroke="#0ea5e9", stroke_width=8, stroke_linecap="round",
+             stroke_linejoin="round")
+    doc.path("M10 50 L110 50", fill="none", stroke="#f97316", stroke_width=5, stroke_dasharray="14 6")
+    doc.path("M10 70 L40 60 L70 70", fill="none", stroke="#111827", stroke_width=6, stroke_linejoin="bevel",
+             stroke_linecap="square")
+    doc.circle(95, 68, 9, fill="none", stroke="#dc2626", stroke_width=2, stroke_dasharray="4 2")
+    return doc
+
+
+def _opacity():
+    doc = svg.Document(120, 80)
+    doc.circle(40, 40, 30, fill="#ec4899", fill_opacity=0.5, stroke="#831843", stroke_width=4, stroke_opacity=0.6)
+    doc.circle(70, 40, 30, fill="#3b82f6", stroke="black", stroke_width=4, opacity=0.5)
+    group = doc.add(svg.Group(opacity=0.5))
+    group.add(svg.rect(60, 50, 40, 25, fill="#22c55e"))
+    group.add(svg.rect(80, 55, 35, 20, fill="#a855f7"))
+    return doc
+
+
+def _clips_and_masks():
+    doc = svg.Document(120, 80)
+    clip = doc.define(svg.ClipPath(svg.circle(30, 40, 25)))
+    doc.add(svg.Rect(0, 0, 60, 80, fill="#14b8a6", clip_path=clip))
+    mask = doc.define(svg.Mask(svg.rect(60, 0, 60, 80, fill=svg.LinearGradient.horizontal("white", "black"))))
+    tilted = doc.add(svg.Group(transform="rotate(10 90 40)", mask=mask))
+    tilted.add(svg.rect(65, 10, 50, 60, fill="#ef4444"))
+    return doc
+
+
+def _image():
+    doc = svg.Document(80, 60)
+    doc.add(svg.Image(_picture(), 5, 5, 48, 48))
+    doc.add(svg.Image(_picture(), 50, 20, 24, 24, opacity=0.5))
+    return doc
+
+
+def _demo():
+    """The format audit's feature drawing without its text and formula."""
+    doc = svg.Document(400, 300)
+    doc.rect(0, 0, 400, 300, fill="white")
+    doc.add(svg.paths.grid(10, 10, 180, 120, spacing=20, stroke="#94a3b8", stroke_width=1, fill="none"))
+    doc.rect(20, 20, 70, 40, fill="#ef4444", stroke="black", stroke_width=2)
+    doc.rect(100, 20, 80, 40, fill=svg.LinearGradient.horizontal("#facc15", "#2563eb"))
+    doc.circle(55, 100, 25, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#16a34a")))
+    dots = doc.define(svg.Pattern(svg.circle(5, 5, 3, fill="#7c3aed"), width=10, height=10,
+                                  pattern_units="userSpaceOnUse"))
+    doc.rect(100, 75, 80, 50, fill=dots, stroke="#7c3aed")
+    doc.path("M210 30 L260 70 L310 30 L360 70", fill="none", stroke="#0ea5e9", stroke_width=8,
+             stroke_linecap="round", stroke_linejoin="round")
+    doc.path("M210 100 L370 100", fill="none", stroke="#f97316", stroke_width=5, stroke_dasharray="14 6")
+    doc.circle(240, 150, 30, fill="#ec4899", fill_opacity=0.5, stroke="#831843", stroke_width=3, stroke_opacity=0.6)
+    doc.circle(270, 150, 30, fill="#3b82f6", opacity=0.5)
+    clip = doc.define(svg.ClipPath(svg.circle(340, 160, 28)))
+    doc.add(svg.Rect(340, 120, 40, 80, fill="#14b8a6", clip_path=clip))
+    tilted = doc.add(svg.Group(transform="rotate(20 60 200)"))
+    tilted.add(svg.rect(30, 180, 60, 30, fill="#a855f7", stroke="#3b0764", stroke_width=2))
+    doc.path("M110 220 Q150 160 190 220", fill="none", stroke="#dc2626", stroke_width=3,
+             marker_end=svg.markers.arrow(6, color="#dc2626"))
+    doc.add(svg.paths.star(240, 240, 35, 15, tips=5, fill="#fbbf24", stroke="#92400e", stroke_width=2))
+    doc.add(svg.Image(_picture(), 300, 215, 60, 60))
+    return doc
+
+
+def _text():
+    doc = svg.Document(80, 30)
+    doc.text("Hi", x=5, y=20)
+    return doc
+
+
+RASTER = {
+    "shapes": lambda: _shapes().export("png"),
+    "gradients": lambda: _gradients().export("png"),
+    "strokes": lambda: _strokes().export("png"),
+    "opacity": lambda: _opacity().export("png"),
+    "clips and masks": lambda: _clips_and_masks().export("png", scale=2),
+    "image": lambda: _image().export("png"),
+    "demo drawing": lambda: _demo().export("png"),
+    "demo drawing jpeg": lambda: _demo().export("jpeg"),
+    "demo drawing webp": lambda: _demo().export("webp"),
+    "repr png": lambda: _shapes()._repr_png_(),
+}
+TEXT_CASE = "text"
+"""Draws text: through skia it gives an image, through CanvasKit the error saying text is not supported yet."""
+
+
+def raster_results() -> str:
+    """Each raster case's encoded image in base64 (or its error) as JSON text."""
+    found = {}
+    for name, case in {**RASTER, TEXT_CASE: lambda: _text().export("png")}.items():
+        try:
+            found[name] = base64.b64encode(case()).decode("ascii")
+        except Exception as error:  # noqa: BLE001
+            found[name] = f"error: {type(error).__name__}: {error}"
+    return json.dumps(found)
+
+
+def _per_draw(draw, count=DRAWS):
+    from svgwriter._internal._backend import active
+
+    sk = active("timing")
+    surface = sk.Surface(200, 200)
+    canvas = surface.getCanvas()
+    start = time.perf_counter()
+    for index in range(count):
+        draw(sk, canvas, index)
+    surface.makeImageSnapshot()
+    return (time.perf_counter() - start) / count * 1e6
+
+
+def timings() -> str:
+    """Microseconds per draw call (cached and fresh paths and paints) and milliseconds per demo export."""
+    from svgwriter._internal._backend import active
+
+    sk = active("timing")
+    path = sk.Path().moveTo(10, 10).cubicTo(50, 0, 80, 90, 150, 40).close()
+    paint = sk.Paint(AntiAlias=True)
+
+    def cached(sk, canvas, index):
+        canvas.drawPath(path, paint)
+
+    def fresh_path(sk, canvas, index):
+        canvas.drawPath(sk.Path().moveTo(index % 50, 10).lineTo(150, 40).lineTo(60, 120).close(), paint)
+
+    def fresh_paint(sk, canvas, index):
+        changed = sk.Paint(AntiAlias=True)
+        changed.setColor4f(sk.Color4f((index % 97) / 97, 0.2, 0.4, 1.0))
+        canvas.drawPath(path, changed)
+
+    def rect(sk, canvas, index):
+        canvas.drawRect(sk.Rect.MakeXYWH(index % 50, 10, 40, 40), paint)
+
+    found = {name: _per_draw(draw) for name, draw in
+             (("cached path and paint", cached), ("new path", fresh_path), ("new paint", fresh_paint),
+              ("rect", rect))}
+    demo = _demo()
+    demo.export("png")
+    start = time.perf_counter()
+    for _ in range(3):
+        demo.export("png")
+    found["demo export, ms"] = (time.perf_counter() - start) / 3 * 1e3
     return json.dumps(found)
