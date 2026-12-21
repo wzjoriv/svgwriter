@@ -441,7 +441,7 @@ def _markup(text: str) -> Element:
 
     token = _MARKUP_DEPTH.set(depth + 1)
     try:
-        return parse(text)
+        return parse(text).clone()  # a copy: its saved ids give way where the document already uses them
     finally:
         _MARKUP_DEPTH.reset(token)
 
@@ -766,13 +766,16 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     return _Reopened(first.rebuilt if first else None, False, differs)
 
 
-def _pointed(node: Element) -> Iterator[str]:
-    """The ids *node*'s attributes point at, written (``url(#id)``, ``#id``) or as element references."""
+def _pointed(node: Element, *, named: bool = False) -> Iterator[str]:
+    """The ids *node*'s attributes point at, written (``url(#id)``, ``#id``) or as element references.
+
+    With *named*, element references with a generated id (not numbered in this document yet) are left out.
+    """
     for key, value in node.attributes.items():
         for item in value.values() if isinstance(value, dict) else (value,):
             target = getattr(item, "element", None)
             if target is not None:
-                if target.id:
+                if target.id and not (named and target._auto_id):
                     yield str(target.id)
             elif isinstance(item, str):
                 yield from URL_REFERENCE_RE.findall(item)
@@ -801,7 +804,8 @@ def _swap(old: Element, new: Element, references: _References, *, final: bool = 
 
     With *final*, the definitions in ``<defs>`` that only *old* pointed at go before *new*'s join: a rebuilt
     component draws its own clip paths and gradients, and they take the ids the old ones had, so saving the
-    opened file writes it unchanged.
+    opened file writes it unchanged. A definition *new* still points at by name (plain markup it carries
+    over, such as a layout's children) stays.
     """
     parent = old.parent
     if parent is None:
@@ -811,7 +815,8 @@ def _swap(old: Element, new: Element, references: _References, *, final: bool = 
     parent.children[index] = new
     object.__setattr__(new, "parent", parent)
     if final:
-        orphans = {ref for ref in gone if references[ref] <= 0}
+        kept = {ref for node in new.iter() for ref in _pointed(node, named=True)}
+        orphans = {ref for ref in gone if references[ref] <= 0 and ref not in kept}
         for defs in [child for child in parent.root.children if isinstance(child, Element) and child.tag == "defs"]:
             for target in [child for child in defs.children if isinstance(child, Element) and str(child.id) in orphans]:
                 defs.remove(target)

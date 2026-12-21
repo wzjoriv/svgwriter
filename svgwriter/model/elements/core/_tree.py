@@ -287,6 +287,41 @@ def _repoint(element: Element, target: Element, twin: Element) -> bool:
     return done
 
 
+def adopt_definitions(root: Element) -> None:
+    """Point references under *root* at *root*'s own definitions where they point into another document.
+
+    A copy of a document (a baked animation) holds copies of its definitions under the same ids, while the
+    elements copied into it can still point at the originals; each such reference moves to the definition
+    of the same id and tag in *root*, so it follows when *root* numbers its ids.
+
+    Parameters
+    ----------
+    root : Element
+        The root of the document whose references are checked.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.elements.core import adopt_definitions
+    >>> doc = svg.Document(10, 10)
+    >>> _ = doc.add(svg.rect(0, 0, 5, 5, fill=svg.LinearGradient.horizontal("red", "blue")))
+    >>> copy = doc.root.clone()
+    >>> _ = copy.add(doc.root[-1].clone())
+    >>> copy[-1].fill.element.root is copy
+    False
+    >>> adopt_definitions(copy)
+    >>> copy[-1].fill.element.root is copy
+    True
+    """
+    for element in root.iter():
+        for target in list(references_of(element)):
+            if target.root is root or not target.id:
+                continue
+            twin = root.get_element_by_id(str(target.id))  # type: ignore[attr-defined]
+            if twin is not None and twin.tag == target.tag:
+                _repoint(element, target, twin)
+
+
 def document_of(element: Element) -> Element | None:
     """The root ``<svg>`` of the document holding *element*, or None when it is in no document."""
     from ...._internal._tree import cursor_of

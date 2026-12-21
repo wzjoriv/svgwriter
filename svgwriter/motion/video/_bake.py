@@ -14,6 +14,7 @@ from ..._internal._numbers import clamp01
 from ...model.attributes.cascade import INHERITED
 from ...model.attributes.style import Style
 from ...model.elements.animation import Animate, AnimateTransform, AnimationElement, Set
+from ...model.elements.core import adopt_definitions
 from ._bake_record import Key, Record, Tape, label
 from ._bake_series import Vector, colors, fill, number, numbers, parts, runs, simplify, template
 from ._constants import BAKE_DISCRETE, BAKE_HIDDEN, BAKE_INITIAL, BAKE_PARTS, BAKE_VISIBILITY, BAKE_VISIBLE
@@ -249,6 +250,7 @@ def bake_document(document: Document, advance: Callable[[Document, float], None]
         advance(document, time)
         tape.capture()
     tape.place()
+    adopt_definitions(cast("Element", tape.root))
     baker = _Baker(tape, times, tolerance)
     for key in list(tape.elements):
         baker.bake(key)

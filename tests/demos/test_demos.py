@@ -13,6 +13,7 @@ import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
+import numpy as np
 import pytest
 import tomlkit
 
@@ -256,3 +257,18 @@ def test_links_leave_the_embedded_picture(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     links = re.findall(r"<a\b[^>]*>", text)
     assert [link for link in links if "target=" not in link] == []
+
+
+@pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)
+def test_a_committed_picture_reopens_as_it_reads_as_plain_markup(path: Path) -> None:
+    """Rebuilt components draw what the file holds: filters, clips, masks, gradients, markers and patterns.
+
+    Both copies show their opening frame, so an animated file compares as a still.
+    """
+    text = path.read_text(encoding="utf-8")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # components of the demo's own code open as plain groups here
+        rebuilt = svg.Document.from_string(text).rasterize()
+    plain = svg.Document.from_string(text, plain=True).rasterize()
+    assert rebuilt.shape == plain.shape
+    assert (np.abs(rebuilt - plain).max(axis=-1) > 0.1).mean() < 1e-3
