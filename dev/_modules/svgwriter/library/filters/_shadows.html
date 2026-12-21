@@ -601,6 +601,8 @@
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in shadow.children]</span>
 <span class="sd">    ['feGaussianBlur', 'feOffset', 'feFlood', 'feComposite', 'feMerge']</span>
 <span class="sd">    """</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"margin"</span><span class="p">,</span> <span class="n">WIDE_MARGIN</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"extent"</span><span class="p">,</span> <span class="n">WIDE_EXTENT</span><span class="p">)</span>
     <span class="n">blurred</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">blur</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
     <span class="n">offset</span> <span class="o">=</span> <span class="n">FeOffset</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">blurred</span><span class="p">)</span>
     <span class="n">tint</span> <span class="o">=</span> <span class="n">flood</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">FALLBACK_SHADOW</span><span class="p">)</span>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="56.192" viewBox="-19.7692 6.2617 92.6511 26.0312" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s1668c2_filtered-1{filter:url(#s1668c2_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="72.682" viewBox="-25.7692 0.2617 104.6511 38.0312" version="1.1" font-family="sans-serif">
+  <style type="text/css">.sa5d9c6_filtered-1{filter:url(#sa5d9c6_filter1)}</style>
   <defs>
-    <linearGradient id="s1668c2_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="sa5d9c6_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#e0fbfc"/>
       <stop offset="0.1" stop-color="#d0f0f4"/>
       <stop offset="0.2" stop-color="#c1e4ed"/>
@@ -14,17 +14,17 @@
       <stop offset="0.9" stop-color="#6899b8"/>
       <stop offset="1" stop-color="#5c8fb0"/>
     </linearGradient>
-    <filter id="s1668c2_filter1" x="-0.2976" y="-0.9" width="1.5953" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s1668c2_feGaussianBlur1" in="SourceGraphic" stdDeviation="5.508 0" result="feGaussianBlur1-out"/>
-      <feOffset id="s1668c2_feOffset1" in="feGaussianBlur1-out" dx="-6.885" dy="0" result="feOffset1-out">
+    <filter id="sa5d9c6_filter1" x="-0.2976" y="-0.9" width="1.5953" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sa5d9c6_feGaussianBlur1" in="SourceGraphic" stdDeviation="5.508 0" result="feGaussianBlur1-out"/>
+      <feOffset id="sa5d9c6_feOffset1" in="feGaussianBlur1-out" dx="-6.885" dy="0" result="feOffset1-out">
         <animate attributeName="dx" values="-4.131;-11.016;-4.131" dur="1.6s" repeatCount="indefinite"/>
       </feOffset>
-      <feColorMatrix id="s1668c2_feColorMatrix1" in="feOffset1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
+      <feColorMatrix id="sa5d9c6_feColorMatrix1" in="feOffset1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
       <feMerge>
         <feMergeNode in="feColorMatrix1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="url(#s1668c2_linearGradient1) #9ac3d7" class="s1668c2_filtered-1">Wind</text>
+  <text x="0" y="30" font-size="30" fill="url(#sa5d9c6_linearGradient1) #9ac3d7" class="sa5d9c6_filtered-1">Wind</text>
 </svg>

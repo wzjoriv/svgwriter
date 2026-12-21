@@ -68,7 +68,7 @@ svg.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
 
 ```{image} outputs/07-1.svg
 :alt: Figure 3 of Math
-:width: 253px
+:width: 265px
 :align: center
 ```
 

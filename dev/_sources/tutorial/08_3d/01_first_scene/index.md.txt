@@ -48,7 +48,7 @@ world
 
 ```{image} outputs/05-1.svg
 :alt: Figure 2 of Your first 3D scene
-:width: 204px
+:width: 216px
 :align: center
 ```
 
@@ -71,7 +71,7 @@ world
 
 ```{image} outputs/07-1.svg
 :alt: Figure 3 of Your first 3D scene
-:width: 204px
+:width: 216px
 :align: center
 ```
 
@@ -118,7 +118,7 @@ scene3d.View3D(world, camera, width=440, height=280, background="#fafaf9")
 
 ```{image} outputs/13-1.svg
 :alt: Figure 5 of Your first 3D scene
-:width: 445px
+:width: 457px
 :align: center
 ```
 

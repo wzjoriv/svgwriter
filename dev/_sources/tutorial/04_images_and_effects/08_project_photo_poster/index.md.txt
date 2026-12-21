@@ -34,7 +34,7 @@ svg.Image(crop)
 
 ```{image} outputs/03-1.png
 :alt: Figure 1 of Project: a photo poster
-:width: 404px
+:width: 416px
 :align: center
 ```
 
@@ -49,7 +49,7 @@ svg.Image(crop)
 
 ```{image} outputs/05-1.png
 :alt: Figure 2 of Project: a photo poster
-:width: 404px
+:width: 416px
 :align: center
 ```
 

@@ -15,7 +15,7 @@
       <stop offset="0.9" stop-color="#006897"/>
       <stop offset="1" stop-color="#0e7490"/>
     </linearGradient>
-    <filter id="filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
       <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="1" dy="1" result="feOffset1-out"/>
       <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>

@@ -83,7 +83,7 @@ svg.Image(field.rasterize())
 
 ```{image} outputs/09-1.png
 :alt: Figure 4 of Reuse
-:width: 404px
+:width: 416px
 :align: center
 ```
 
@@ -134,7 +134,7 @@ svg.Image(deep.rasterize(scale=0.5))
 
 ```{image} outputs/12-1.png
 :alt: Figure 5 of Reuse
-:width: 324px
+:width: 336px
 :align: center
 ```
 
@@ -154,7 +154,7 @@ svg.Image(deep.rasterize(scale=0.5))
 
 ```{image} outputs/14-1.png
 :alt: Figure 6 of Reuse
-:width: 324px
+:width: 336px
 :align: center
 ```
 
@@ -179,7 +179,7 @@ svg.Image(deep.rasterize(scale=0.5))
 
 ```{image} outputs/16-1.png
 :alt: Figure 7 of Reuse
-:width: 324px
+:width: 336px
 :align: center
 ```
 

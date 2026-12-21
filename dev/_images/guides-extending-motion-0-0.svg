@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="4 4 12 12" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 24 24" version="1.1">
   <circle cx="10" cy="10" r="4">
     <animateTransform attributeName="transform" from="0 0" to="0 -2" additive="sum" begin="0s" dur="0.5s" fill="freeze" type="translate"/>
     <animateTransform attributeName="transform" from="0 0" to="0 2" additive="sum" begin="0.5s" dur="0.5s" fill="freeze" type="translate"/>
