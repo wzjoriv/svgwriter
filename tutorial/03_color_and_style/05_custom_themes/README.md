@@ -91,7 +91,7 @@ head
 {'opacity': 'arrow', 'fill': 'arrow.head', 'stroke': 'arrow.head'}
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Custom themes" width="305"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Custom themes" width="317"></p>
 
 Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
 rewrites the values you changed.

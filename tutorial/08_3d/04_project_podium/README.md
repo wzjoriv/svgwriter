@@ -54,7 +54,7 @@ world = stage()
 world
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a podium" width="204"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a podium" width="216"></p>
 
 The scene draws the stage once in `build` and, at each moment, `step` turns the camera a little further
 round and renders a new view in its place. A view renders once, when made, so the old one is cleared

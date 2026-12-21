@@ -27,7 +27,7 @@ seven = key("7")
 seven
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Layout" width="183"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Layout" width="186"></p>
 
 The keypad is a `Grid` of four equal columns. `"1fr"` columns without a fixed width take the widest key,
 so every key comes out the same size, and the default `"stretch"` sizes each key to its cell. The zero
@@ -41,7 +41,7 @@ keypad.span(keys[labels.index("0")], columns=2)
 keypad
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Layout" width="231"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Layout" width="243"></p>
 
 The card stacks a display above the keypad. In the display a `Spacer` pushes the number to the right
 edge, and `align="stretch"` makes the display as wide as the keypad.

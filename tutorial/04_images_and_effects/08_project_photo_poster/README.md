@@ -30,7 +30,7 @@ svg.Image(crop)
 (533, 800) -> (440, 400)
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Project: a photo poster" width="404"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Project: a photo poster" width="416"></p>
 
 Pixels are numbers, so you can paint with numpy: the bottom of the photo fades into the poster's ink blue.
 
@@ -41,7 +41,7 @@ crop[..., :3] = crop[..., :3] * (1 - fade) + INK * fade
 svg.Image(crop)
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Project: a photo poster" width="404"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Project: a photo poster" width="416"></p>
 
 Place the photo on the poster. A vignette filter darkens its edges like an old print, and a warm filter on
 the group around it adds a golden light. One element takes one filter, so the group carries the second.

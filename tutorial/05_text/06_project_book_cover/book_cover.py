@@ -90,7 +90,7 @@ cover
 # shows through the letters.
 
 # %%
-bar = svg.rect(0, HEIGHT - 52, WIDTH, 40)
+bar = svg.rect(0, HEIGHT - 48, WIDTH, 48)
 name = svg.text(AUTHOR, font_size=20, letter_spacing=4, font_family=FAMILY, font_weight="bold")
 name.center = bar.center
 cover += (bar - name).update(fill=GOLD)

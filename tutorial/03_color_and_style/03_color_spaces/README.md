@@ -76,7 +76,7 @@ press
 device-cmyk(0.9156 0.5114 0.0001 0)
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Color spaces and profiles" width="388"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Color spaces and profiles" width="400"></p>
 
 A press is described by an ICC profile. `svg.colors.profiles` lists the ones registered by name, and
 `to(profile=...)` converts through one. `svg.registry.profile("press", "press.icc")` adds the profile your
@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#eb4f23 icc-color(coated-cmyk-d6b7eb, 0.0013, 0.8533, 0.9998, 0)
+#eb4f23 icc-color(coated-cmyk-2a6145, 0.0013, 0.8533, 0.9998, 0)
 ```
 
 ## A color space of your own
@@ -128,7 +128,7 @@ balance = svg.HStack(*(swatch(color, f"cr {color['cr']:+.2f}") for color in step
 balance
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Figure 4 of Color spaces and profiles" width="464"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 4 of Color spaces and profiles" width="476"></p>
 
 Everything on one card. Next: [3.4 Themes](../04_themes/) restyles a whole drawing at once.
 

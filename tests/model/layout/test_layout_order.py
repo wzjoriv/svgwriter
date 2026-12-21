@@ -91,7 +91,7 @@ def test_visual_measure_keeps_shadows_apart():
     a.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
     row = svg.HStack(a, b, gap=4)
     assert b.bbox.x == 49
-    assert row.bbox.height == 24
+    assert row.bbox.height == 25
 
 
 def test_stroke_counts_in_stacks():

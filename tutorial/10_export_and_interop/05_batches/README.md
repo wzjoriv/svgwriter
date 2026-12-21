@@ -45,7 +45,7 @@ plot.save("05_scatter.png")
 svg.Image(plot.rasterize(scale=0.4))
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Figure 1 of Batches" width="204"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 1 of Batches" width="216"></p>
 
 A particle field: one arrow repeated 1,500 times with `svg.batch.instances`. Each copy sits on a spiral,
 turns along it and takes a color from the plasma map.

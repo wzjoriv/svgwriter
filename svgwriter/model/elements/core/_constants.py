@@ -55,7 +55,7 @@ INSTANCE_FIELDS: Final = frozenset({"attributes", "children", "parent"})
 GEOMETRY_PROPERTIES: Final = frozenset({"bbox"})
 """Measurement properties that are also SVG attribute names; elements without geometry raise for them."""
 
-PREVIEW_PADDING: Final = 2.0
+PREVIEW_PADDING: Final = 8.0
 PREVIEW_SCALE: Final = 1.0
 PREVIEW_MIN_PIXELS: Final = 200.0
 REPR_WIDTH: Final = 120

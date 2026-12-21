@@ -67,7 +67,7 @@ field.add(svg.batch.instances(sparkle, rng.uniform(0, WIDTH, count), rng.uniform
 svg.Image(field.rasterize())
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Reuse" width="404"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Reuse" width="416"></p>
 
 ## Choosing a way to copy
 
@@ -114,7 +114,7 @@ for x, y, rx, ry, color in ((450, 160, 250, 150, "#f472b6"), (540, 250, 150, 120
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/12-1.png" alt="Figure 5 of Reuse" width="324"></p>
+<p align="center"><img src="outputs/12-1.png" alt="Figure 5 of Reuse" width="336"></p>
 
 Thousands of faint stars, each a copy of one small dot. Most are tiny, a few larger; their colors follow
 star temperatures, from hot blue-white to cool orange.
@@ -130,7 +130,7 @@ deep.add(svg.batch.instances(dot, rng.uniform(0, WIDTH, count), rng.uniform(0, H
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/14-1.png" alt="Figure 6 of Reuse" width="324"></p>
+<p align="center"><img src="outputs/14-1.png" alt="Figure 6 of Reuse" width="336"></p>
 
 Bright stars in a big telescope show sharp spikes, made by its mirror and struts: six long ones and two short
 ones. One bright star, drawn once: a halo that takes its color from the copy, a white core and the spikes,
@@ -151,7 +151,7 @@ for x, y, size, color in ((470, 110, 1.3, "#93c5fd"), (150, 290, 0.9, "#fde68a")
 svg.Image(deep.rasterize(scale=0.5))
 ```
 
-<p align="center"><img src="outputs/16-1.png" alt="Figure 7 of Reuse" width="324"></p>
+<p align="center"><img src="outputs/16-1.png" alt="Figure 7 of Reuse" width="336"></p>
 
 Far behind the stars sit galaxies: a spiral with two arms round a warm core, and a plain glowing oval. Each
 is drawn once and reused at many sizes and angles, squashed to show it tilted away from us.

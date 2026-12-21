@@ -284,7 +284,7 @@ class Convertible(Transformable):
         >>> card = svg.rect(0, 0, 40, 20)
         >>> card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
         >>> card.bbox, card.visual_bbox
-        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=24.0))
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=25.0))
         >>> svg.rect(0, 0, 100, 100).clip(svg.rect(10, 10, 20, 20)).visual_bbox
         BBox(x=10.0, y=10.0, width=20.0, height=20.0)
         """

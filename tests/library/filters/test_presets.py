@@ -274,3 +274,11 @@ def test_preset_renders_the_same_after_a_write_and_read(name: str) -> None:
     assert memory[..., 3].max() > 0.5
     assert np.ptp(memory[..., :3].reshape(-1, 3), axis=0).max() > 0.05
     assert np.abs(memory - again).max() < 2 / 255
+
+
+def test_drop_shadow_under_a_wide_short_shape_is_not_cut_off() -> None:
+    doc = svg.Document(240, 120)
+    doc.rect(0, 0, 240, 120, fill="white")
+    doc.rect(30, 30, 180, 40, fill="white").filter = svg.filters.drop_shadow(0, 6, blur=6, color="black")
+    column = doc.rasterize()[:, 120, :3].mean(axis=1)
+    assert column[84] < 0.99

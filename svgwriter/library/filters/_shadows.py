@@ -150,6 +150,8 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur:
     >>> [child.tag for child in shadow.children]
     ['feGaussianBlur', 'feOffset', 'feFlood', 'feComposite', 'feMerge']
     """
+    kwargs.setdefault("margin", WIDE_MARGIN)
+    kwargs.setdefault("extent", WIDE_EXTENT)
     blurred = FeGaussianBlur(blur, in_=StandardInput.SOURCE_ALPHA)
     offset = FeOffset(dx, dy, in_=blurred)
     tint = flood(color, opacity, role, FALLBACK_SHADOW)

@@ -23,7 +23,7 @@ bars = svg.charts.Bar(sales, values=True, highlight="Q2", y_label="Orders", widt
 bars
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Charts" width="313"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Charts" width="324"></p>
 
 A chart is a component: setting a parameter draws it again. Here new numbers arrive.
 
@@ -33,7 +33,7 @@ bars.highlight = "Q4"
 bars
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Charts" width="313"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Charts" width="324"></p>
 
 Its pieces are named parts: `x_axis`, `y_axis` and `series`. Edit one like any element and the edit stays
 through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.
@@ -49,7 +49,7 @@ bars
 ['x_axis', 'y_axis', 'series'] 0.45
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Charts" width="313"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Charts" width="324"></p>
 
 Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
 copy: ordinary shapes that no longer redraw.
@@ -60,7 +60,7 @@ del flat[0]              # the axis labels along the bottom, gone for good
 flat
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Charts" width="313"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Charts" width="324"></p>
 
 A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.
