@@ -400,9 +400,9 @@ def _outline_points(outline: Geometry | ArrayLike) -> np.ndarray:
         if points.ndim != 2 or points.shape[1] != 2:
             raise ValueError(f"outline points have shape (N, 2), got {points.shape}")
         return points
-    from ....ops._skia import geometry_data
-
-    data = geometry_data(outline if not isinstance(outline, str) else PathData(outline))[0]  # type: ignore[arg-type]
+    data = PathData(outline) if isinstance(outline, str) else outline
+    if not isinstance(data, PathData):
+        data = data.outline()  # type: ignore[union-attr]
     pieces = [piece for piece in data.subpaths() if len(piece.normalize()) > 1]
     if len(pieces) != 1:
         raise ValueError(f"extrude takes one closed outline, got {len(pieces)} pieces")

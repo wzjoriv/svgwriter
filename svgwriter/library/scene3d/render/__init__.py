@@ -37,13 +37,13 @@ if TYPE_CHECKING:
     from ..world import Node
     from .emit import Face
 
-__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "Shading", "render", "render_shaded", "to_viewport"]
+__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render", "render_shaded", "to_viewport"]
 
 VISIBILITY_MODES = ("exact", "sort")
 HIDDEN_MODES = ("drop", "keep")
 
 
-class Shading:
+class _Shading:
     """The colors of a world's faces from their materials, read when called (so under the theme in effect then).
 
     Parameters
@@ -58,8 +58,8 @@ class Shading:
     --------
     >>> import numpy as np
     >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.render import Shading
-    >>> Shading([(scene3d.Flat("red"), np.array([[0.0, 0.0, 1.0]]), None)], np.array([0.0, 0.0, 1.0]))().tolist()
+    >>> from svgwriter.library.scene3d.render import _Shading
+    >>> _Shading([(scene3d.Flat("red"), np.array([[0.0, 0.0, 1.0]]), None)], np.array([0.0, 0.0, 1.0]))().tolist()
     [[1.0, 0.0, 0.0]]
     """
 
@@ -130,7 +130,7 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
 
 def render_shaded(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
                   hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
-                  light: Point3DLike | None = None) -> tuple[list[Face], list[int], Shading]:
+                  light: Point3DLike | None = None) -> tuple[list[Face], list[int], _Shading]:
     """:func:`render`, with the world face each painted face shows and a way to shade the faces again.
 
     The shading reads the materials' colors when called, so calling it under another theme gives that
@@ -196,7 +196,7 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
                      mesh.render_order, material.render_order))
         total += count
-    shade = Shading(shading, toward)
+    shade = _Shading(shading, toward)
     if not total:
         return [], [], shade
     world = Polygons.join(parts)

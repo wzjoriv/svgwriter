@@ -244,3 +244,8 @@ def as_face_colors(values: Sequence[ColorLike] | ArrayLike, count: int, unit: st
         raise ValueError(f"face_colors has one color per {unit}, shape ({count}, 3), got {rgb.shape}")
     rgb.setflags(write=False)
     return rgb
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())
