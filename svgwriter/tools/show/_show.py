@@ -6,19 +6,15 @@ from __future__ import annotations
 
 import base64
 from collections.abc import Callable
-from contextvars import ContextVar
 from typing import Any
 
 from ..._internal import _platform
-from ..._internal._pictured import VIEWERS
+from ..._internal._pictured import REDIRECT, VIEWERS
 from ...document import Document
 from ._constants import TITLE, TK_HINT
 from ._pictures import document_of, side_by_side
 
-__all__ = ["REDIRECT", "show"]
-
-REDIRECT: ContextVar[Callable[[Document], Any] | None] = ContextVar("REDIRECT", default=None)
-"""The viewer every ``show`` without one goes to while set; ``svgwriter run`` keeps the pictures instead."""
+__all__ = ["show"]
 
 
 def _inline(document: Document) -> None:

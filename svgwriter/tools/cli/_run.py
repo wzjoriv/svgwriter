@@ -22,9 +22,9 @@ from typing import Any
 import click
 
 from ... import formats
+from ..._internal._pictured import REDIRECT
 from ...document import Document
-from ..show._pictures import document_of
-from ..show._show import REDIRECT
+from ..show import show
 from ._constants import (
     EXIT_ERROR,
     EXIT_FAILURE,
@@ -169,7 +169,9 @@ def _drawing(namespace: dict[str, Any], name: str | None, shown: list[Document],
         raise LookupError(f"{filename} defines no {RUN_DRAWING!r} and shows nothing; set doc = svg.Document(...), "
                           f"call show(), or name the drawing as SCRIPT:NAME (code under "
                           f"'if __name__ == \"__main__\":' does not run)")
-    return document_of(value)
+    pictured: list[Document] = []
+    show(value, viewer=pictured.append)
+    return pictured[0]
 
 
 def _format_of(target: str, format: str | None) -> str:
