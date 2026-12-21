@@ -65,7 +65,7 @@ def paint_shapes(canvas: skia.Canvas, root: Element, leaves: list[Element], view
     >>> rect = doc.rect(0, 0, 4, 2, fill="red")
     >>> surface = skia.Surface(4, 2)
     >>> paint_shapes(surface.getCanvas(), doc.root, [rect], svg.Matrix())
-    >>> surface.makeImageSnapshot().toarray()[0, 0].tolist()
+    >>> surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[0, 0].tolist()
     [255, 0, 0, 255]
     """
     from ...model.attributes.rules import rules_of
