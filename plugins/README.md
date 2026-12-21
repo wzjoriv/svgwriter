@@ -30,17 +30,14 @@ Listed in the order they are meant to be built.
 Not ranked yet: Joplin (render `svgwriter` code blocks in notes) and LibreOffice (insert drawings into Writer
 and Impress).
 
-### Prerequisite: a script runner
+### The script runner
 
 VS Code, Krita, GIMP and Blender all need to run a svgwriter script outside their own process and get back
-the drawing or the reason it failed. The `svgwriter` command line has part of this today:
-
-- `svgwriter build` writes the outputs of a design project, `svgwriter draw` writes a registered shape as SVG,
-  `svgwriter render` rasterizes an SVG file to PNG, and `svgwriter doctor --json` reports the machine's
-  capabilities as JSON.
-- Missing: a command that runs an arbitrary svgwriter script (or code from stdin), writes the SVG to a file
-  or stdout, and reports errors, with file and line, as JSON. That command is the first piece of shared
-  groundwork for the plugins above. The Office add-in additionally needs the Pyodide bundle.
+the drawing or the reason it failed. `svgwriter run SCRIPT --json` does that: it runs a script (or `-` for
+stdin), writes its drawing to files or stdout, and reports the outputs, warnings and any error, with file,
+line and column, as one JSON object. The JSON contract is in the
+[command-line reference](https://wzjoriv.github.io/svgwriter/stable/development/cli.html#run). The Office
+add-in additionally needs the Pyodide bundle.
 
 ## Host notes
 
