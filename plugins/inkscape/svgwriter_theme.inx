@@ -15,10 +15,31 @@
     <option value="alucard">Alucard</option>
     <option value="one-dark">One Dark</option>
     <option value="one-light">One Light</option>
+    <option value="sketch">Sketch</option>
   </param>
   <param name="theme-file" type="path" mode="file" filetypes="toml" gui-text="Or a theme.toml:"></param>
-  <param name="role" type="string" gui-text="Give the selection the role (optional):"></param>
-  <label>Objects with svgwriter roles (box, shape, accent, text, title, line, ...) take the theme's colors and fonts.</label>
+  <param name="role" type="optiongroup" appearance="combo" gui-text="Give the selection the role:">
+    <option value="">(keep their roles)</option>
+    <option value="box">box</option>
+    <option value="card">card</option>
+    <option value="surface">surface</option>
+    <option value="background">background</option>
+    <option value="shape">shape</option>
+    <option value="accent">accent</option>
+    <option value="outline">outline</option>
+    <option value="line">line</option>
+    <option value="text">text</option>
+    <option value="title">title</option>
+    <option value="subtitle">subtitle</option>
+    <option value="caption">caption</option>
+    <option value="label">label</option>
+    <option value="body">body</option>
+    <option value="code">code</option>
+    <option value="success">success</option>
+    <option value="warning">warning</option>
+    <option value="error">error</option>
+  </param>
+  <label>Objects with svgwriter roles take the theme's colors and fonts. Pick a role to give the selected objects that role first; Code can set the others (element.as_role("chart.axis")).</label>
   <effect needs-live-preview="true">
     <object-type>all</object-type>
     <effects-menu>

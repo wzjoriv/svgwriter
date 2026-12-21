@@ -23,10 +23,10 @@ PYTHON_VARIABLE = "SVGWRITER_PYTHON"
 RELAUNCHED = "SVGWRITER_RELAUNCHED"
 NEWLINE_ESCAPE = "\\n"
 INSTALL_HELP = (
-    "svgwriter is not installed for the Python that Inkscape runs ({python}).\n"
-    "Install it there (python -m pip install pysvgwriter), point Inkscape's python-interpreter "
-    "preference at a Python that has it, or set the {variable} environment variable to such a "
-    "Python. See plugins/inkscape/README.md."
+    "The svgwriter extensions need svgwriter, which the Python that Inkscape runs ({python}) does not have.\n"
+    "Set the {variable} environment variable to a Python 3.10 or newer that has it "
+    "(python -m pip install pysvgwriter) and restart Inkscape, or point Inkscape's python-interpreter "
+    "preference at such a Python. README.md in this extension's folder has the steps."
 )
 
 
