@@ -45,7 +45,6 @@ class Orrery:
         sun = scene3d.World()
         sun.add(scene3d.sphere(SUN, segments=28, rings=14, material=scene3d.Flat(doc.theme.palette["primary"])))
         self.sun = scene3d.View3D(sun, self.camera, width=width, height=height * self.scale)
-        self.sun.remove(self.sun.children[0])
         self.sun.translate(x - width / 2, y - height * self.scale / 2)
         self.sun.filter = svg.filters.glow(10, color=doc.theme.palette["primary"])
         for planet in planets:
@@ -63,7 +62,6 @@ class Orrery:
             ball = scene3d.View3D(scene3d.sphere(size, segments=36, rings=18, material=scene3d.Lambert(planet.color,
                                                                                                         ambient=0.25)),
                                   look, width=frame * self.scale, height=frame * self.scale)
-            ball.remove(ball.children[0])
             doc += ball
             self.bodies.append(ball)
             label = None

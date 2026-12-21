@@ -109,7 +109,6 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color
     reach = math.hypot(case_w, case_d, DEPTH + PLATE + CAP) / 2 / math.sin(math.radians(VIEW["fov"] / 2))
     camera.orbit(azimuth=VIEW["azimuth"], elevation=VIEW["elevation"], distance=reach, target=(0, -0.2, 0))
     view = scene3d.View3D(world, camera, width=FRAME, height=FRAME, seam=0.75)
-    view.remove(view.children[0])
     placed = np.asarray(board.world_matrix)
 
     def at(x: float, y: float, z: float) -> np.ndarray:
