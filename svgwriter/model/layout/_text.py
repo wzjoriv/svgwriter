@@ -261,7 +261,7 @@ class TextBlock(Layout, BaselinePoints):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> note = svg.TextBlock("centred", width=100, align="center")
+        >>> note = svg.TextBlock("centered", width=100, align="center")
         >>> svg.ops.settle(note)
         >>> note.text_align, note.slots[0].get("text-anchor")
         ('center', 'middle')
