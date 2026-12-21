@@ -91,9 +91,9 @@ Title()
 
 <p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Scenes" width="320"></p>
 
-`Bars` draws a ready-made chart, `svg.charts.Bar`, and animates its bars: they sit in the chart's
-`series` part, and each wipes up from the baseline a little after the one before. These are the same
-ready-made animations, so a saved SVG plays them with no Python.
+`Bars` draws a ready-made chart, `svg.charts.Bar`, set in from the card's edges so its labels have room, and
+animates its bars: they sit in the chart's `series` part, and each wipes up from the baseline a little after
+the one before. These are the same ready-made animations, so a saved SVG plays them with no Python.
 
 ```python
 SALES = {"Q1": 40, "Q2": 90, "Q3": 60, "Q4": 75}
@@ -104,7 +104,8 @@ class Bars(_Card):
 
     def build(self, doc: svg.Document) -> None:
         super().build(doc)
-        chart = doc.add(svg.charts.Bar(SALES, width=self.width, height=self.height, colors=[ACCENT]))
+        chart = doc.add(svg.charts.Bar(SALES, width=self.width - 48, height=self.height - 40, colors=[ACCENT]))
+        chart.top_left = (24, 20)
         for step, bar in enumerate(chart.parts.series.find_all("rect")):
             bar.animate.wipe_in("bottom", 0.6, begin=0.25 * step)
 
