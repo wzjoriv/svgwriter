@@ -12,6 +12,7 @@ take `-o FILE`; without it the SVG goes to stdout.
 | [`build`](#build) | Write a project's outputs |
 | [`preview`](#preview) | Serve a live page of a project |
 | [`presets`](#presets) | List project presets |
+| [`run`](#run) | Run a script and write the drawing it made |
 | [`animate`](#animate) | Render scenes to video, GIF or frames |
 | [`render`](#render) | Rasterize scenes or an SVG file to PNG |
 | [`draw`](#draw) | Write a registered shape as SVG |
@@ -81,6 +82,77 @@ $ svgwriter presets
 blank        A canvas with a title component and a project animation; SVG and PNG
 poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG
 ...
+```
+
+## Scripts
+
+### `run`
+
+`svgwriter run SCRIPT [OPTIONS]` runs a Python script and writes the drawing it made: SVG to stdout, or
+the files given with `-o`. `SCRIPT` is a file or `-` for standard input. The drawing is:
+
+1. the object named in `SCRIPT:NAME`, called first when it is a function (`card.py:main`, `-:main`);
+2. otherwise the module-level `doc`;
+3. otherwise the last picture the script passed to `show()`.
+
+Anything with a picture counts: a `Document`, an element, a component or a chart. The script runs with
+`__name__` set to `"__svgwriter_run__"`, so code under `if __name__ == "__main__":` (such as a
+`doc.save(...)` for running it by hand) is skipped, and `show()` keeps the picture instead of opening a
+browser tab. Its folder comes first on `sys.path`, the current folder stays as it is, and what it prints
+goes to stderr, so stdout holds only the drawing or the paths written. Warnings are printed as
+`file:line: Warning: ...`, an error as `file:line:column: Type: message` and its line.
+
+| Option | Does |
+|---|---|
+| `-o`, `--out`, `--output FILE` | a file to write, in the format of its extension; `-` is stdout (repeat for more; default: `-`) |
+| `-f`, `--format F` | the exporter for every output (default: from the extension, `svg` for `-`) |
+| `--json` | print a JSON report on stdout instead (see below); the drawing for `-` goes inside it |
+| `--watch` | run again each time the script is saved, until Ctrl+C |
+
+The exit status is 0 when the drawing was written, 1 when the script raised, defined no drawing or
+could not be exported, and 2 for a usage error, a script that cannot be read or an output that cannot be
+written. Every output is exported in memory first, so a failed export writes no file.
+
+```console
+$ svgwriter run card.py -o card.svg -o card.png
+card.svg
+card.png
+$ echo 'import svgwriter as svg; doc = svg.Document(40, 40); doc.circle(20, 20, 10)' | svgwriter run - > dot.svg
+```
+
+#### The JSON report
+
+With `--json` the command prints one JSON object (with `--watch`, one per line per run). Its keys are
+stable within a `schema` number; later versions may add keys but not change these.
+
+| Key | Holds |
+|---|---|
+| `schema` | `1` |
+| `ok` | `true` when every output was written |
+| `script` | the script's path as given, or `<stdin>` |
+| `outputs` | one entry per output: `path` (`-` for stdout), `format`, `bytes`; for `-` also `data` and its `encoding` (`utf-8` for text formats, `base64` for binary ones); empty when not ok |
+| `warnings` | each distinct warning: `type` (`UserWarning`, ...), `message`, `file` and `line` (the innermost line of the script that led to it, else `null`) |
+| `stdout` | what the script printed |
+| `error` | only when not ok: `type` (the exception class), `message`, `file`, `line`, `column` (1-based; `null` when the error is not in the script, such as a failed export), and `traceback`, which starts at the script's first frame |
+
+```console
+$ svgwriter run broken.py --json
+{
+  "schema": 1,
+  "ok": false,
+  "script": "broken.py",
+  "outputs": [],
+  "error": {
+    "type": "AttributeError",
+    "message": "'Document' object has no attribute 'nothing'",
+    "file": "broken.py",
+    "line": 5,
+    "column": 12,
+    "traceback": "Traceback (most recent call last):\n  File \"broken.py\", line 7, in <module>\n ..."
+  },
+  "warnings": [],
+  "stdout": ""
+}
 ```
 
 ## Scenes
