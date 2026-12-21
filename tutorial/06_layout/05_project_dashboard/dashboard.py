@@ -90,11 +90,11 @@ dashboard
 # layout, so the tile keeps its size.
 
 # %%
-alert = svg.Callout("Gusts!", tail="bottom-left", tail_offset=(10, 8), padding=(4, 8),
+alert = svg.Callout("Gusts!", tail="left", tail_offset=(-8, 0), padding=(4, 8),
                     fill="#fee2e2", stroke="#dc2626", font_size=11, font_family=FONT)
 wind_tile = grid.slots[2]
 wind_tile.add(alert)
-wind_tile.pin(alert, "top-right", offset=(-10, 10))
+wind_tile.pin(alert, "top-right", offset=(-12, 12))
 dashboard
 
 # %% [markdown]

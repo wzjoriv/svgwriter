@@ -58,7 +58,7 @@ doc
 like any shape: each letter here is a little bigger than the one before.
 
 ```python
-outlines = svg.text("glyphs", x=330, y=105, font_size=28, font_family=SERIF).glyphs()
+outlines = svg.text("glyphs", x=290, y=105, font_size=28, font_family=SERIF).glyphs()
 for index, path in enumerate(outlines):
     path.update(fill="#7c3aed").scale(1 + index * 0.08)
 doc += outlines
