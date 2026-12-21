@@ -707,7 +707,9 @@ converted to that space first. Numbers apply to every channel, an array whose la
 entries applies per channel, and any other array applies per color. Alpha always comes from the left
 color. Results may leave the space’s range (a brighter-than-white sRGB color, a hue past 360);
 <code class="docutils literal notranslate"><span class="pre">clip()</span></code> clamps channels to the space’s range and wraps hues, and <code class="docutils literal notranslate"><span class="pre">to_gamut()</span></code> brings colors inside the
-sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.</p>
+sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does. <code class="docutils literal notranslate"><span class="pre">in_gamut</span></code> tells whether
+colors fit sRGB, and <code class="docutils literal notranslate"><span class="pre">in_gamut_of(gamut)</span></code> whether they fit another RGB space or a printer’s profile
+(<a class="reference internal" href="print-and-color.html#colors-the-press-cannot-print"><span class="std std-ref">Colors the press cannot print</span></a>).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warmer</span> <span class="o">=</span> <span class="n">grid</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>                               <span class="c1"># rotate hues by 20 degrees</span>
 <span class="n">lighter</span> <span class="o">=</span> <span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">)</span><span class="o">.</span><span class="n">clamp</span><span class="p">()</span>
 <span class="n">vivid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"color(display-p3 0 1 0)"</span><span class="p">)</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">()</span>
@@ -800,7 +802,7 @@ replaced; the <code class="docutils literal notranslate"><span class="pre">svg.c
 <code class="docutils literal notranslate"><span class="pre">svg.types.ColorSpaceDefinition</span></code> with its <code class="docutils literal notranslate"><span class="pre">to_xyz</span></code>, <code class="docutils literal notranslate"><span class="pre">from_xyz</span></code> and channel names.</p>
 <p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code> does the same for ICC profiles, browsed as <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> are built in; <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">profile)</span></code> takes a path, the profile bytes or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, and a file is read
-the first time the name is used. The name then works for every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
+the first time the name is used (a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> file registers a <a class="reference internal" href="#color-grading-with-luts">look</a>). The name then works for every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span>
 
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">Profile</span><span class="p">(</span><span class="s2">"Coated CMYK"</span><span class="p">))</span>      <span class="c1"># or a path such as "press.icc"</span>
@@ -813,6 +815,18 @@ the first time the name is used. The name then works for every <code class="docu
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-0.svg" style="width: 160px;" />
 </a>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.get(name)</span></code> answers with the loaded <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, so its <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">color_space</span></code>,
+<code class="docutils literal notranslate"><span class="pre">metadata</span></code> (the free-form name and value pairs of the <code class="docutils literal notranslate"><span class="pre">meta</span></code> tag) and <code class="docutils literal notranslate"><span class="pre">estimate_gamma()</span></code> are at hand, and
+<code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.swatches()</span></code> shows a card per profile with its description, space, class and gamma:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">press</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"press"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">press</span><span class="o">.</span><span class="n">description</span><span class="p">,</span> <span class="n">press</span><span class="o">.</span><span class="n">color_space</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">press</span><span class="o">.</span><span class="n">metadata</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">)</span><span class="o">.</span><span class="n">estimate_gamma</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>     <span class="c1"># 2.2</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-0.svg" />
 </figure>
 <p>Packages ship spaces and profiles through the <code class="docutils literal notranslate"><span class="pre">svgwriter.color_space</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter.profile</span></code> entry
 points, as every <a class="reference internal" href="../development/registries.html"><span class="std std-doc">registry</span></a> does.</p>
@@ -830,7 +844,7 @@ before <code class="docutils literal notranslate"><span class="pre">icc-color</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-17-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-17-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-18-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">icc-color</span></code> works in <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code>, <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> and <code class="docutils literal notranslate"><span class="pre">lighting-color</span></code>. Browsers paint a
@@ -843,7 +857,7 @@ and the <code class="docutils literal notranslate"><span class="pre">icc-color</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-18-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-19-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.Pixels.decode(data,</span> <span class="pre">profile=...,</span> <span class="pre">intent=...)</span></code> does the same for raw image bytes. To tag the files you export
@@ -868,7 +882,7 @@ pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-20-0.svg" />
 </figure>
 <p>Alpha is any shape that broadcasts against the pixel grid: a row <code class="docutils literal notranslate"><span class="pre">(W,)</span></code> fades left to right, a column
 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">1)</span></code> fades top to bottom, and only that row or column is stored:</p>
@@ -885,7 +899,7 @@ pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-21-0.svg" />
 </figure>
 <p>uint8 arrays are divided by 255. <code class="docutils literal notranslate"><span class="pre">Image.open(&quot;photo.jpg&quot;)</span></code> decodes a file; <code class="docutils literal notranslate"><span class="pre">Image(&quot;photo.jpg&quot;,</span> <span class="pre">...)</span></code>
 links to it instead (linked local files are drawn when rendering). Images are written as PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URIs.</p>
@@ -911,11 +925,11 @@ above 1 and only clipped when the image is encoded, so a round trip through anot
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-21-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-21-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-22-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-22-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-21-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-21-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-22-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-22-1.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-21-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-21-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-22-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-22-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -949,13 +963,55 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-23-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-23-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-24-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-24-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-23-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-23-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-24-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-24-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
 </section>
+</section>
+<section id="color-grading-with-luts">
+<h3>Color grading with LUTs<a class="headerlink" href="#color-grading-with-luts" title="Link to this heading">¶</a></h3>
+<p>A look, the color grade of a film or a photo preset, travels as a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> file: a 3D lookup table that maps
+every RGB color to its graded color. <code class="docutils literal notranslate"><span class="pre">img.grade(look)</span></code> applies one to an image’s pixels and returns the graded
+copy (<code class="docutils literal notranslate"><span class="pre">svg.Pixels</span></code> has the same method); <code class="docutils literal notranslate"><span class="pre">amount=</span></code> mixes the look with the original. <code class="docutils literal notranslate"><span class="pre">svg.colors.to_cube(look,</span> <span class="pre">path)</span></code> writes a look of your own: a function that takes a color array and returns the graded colors, sampled on
+a <code class="docutils literal notranslate"><span class="pre">size</span></code> cubed grid (33 by default), so any color math in this guide becomes a LUT that image and video editors
+read too:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">teal_and_orange</span><span class="p">(</span><span class="n">colors</span><span class="p">):</span>
+    <span class="n">lch</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>
+    <span class="n">warm</span> <span class="o">=</span> <span class="n">lch</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"#ff9a3c"</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+    <span class="n">cool</span> <span class="o">=</span> <span class="n">lch</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"#1b6f7a"</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">lch</span><span class="p">[</span><span class="s2">"l"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.55</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">warm</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">cool</span><span class="o">.</span><span class="n">channels</span><span class="p">),</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">to_cube</span><span class="p">(</span><span class="n">teal_and_orange</span><span class="p">,</span> <span class="s2">"teal-orange.cube"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Teal and orange"</span><span class="p">)</span>
+<span class="n">v</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">48</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">]</span> <span class="o">/</span> <span class="mi">63</span>
+<span class="n">still</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">*</span> <span class="mf">0.8</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">u</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">]),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">48</span><span class="p">)</span>
+<span class="n">graded</span> <span class="o">=</span> <span class="n">still</span><span class="o">.</span><span class="n">grade</span><span class="p">(</span><span class="s2">"teal-orange.cube"</span><span class="p">)</span>
+<span class="n">subtle</span> <span class="o">=</span> <span class="n">still</span><span class="o">.</span><span class="n">grade</span><span class="p">(</span><span class="s2">"teal-orange.cube"</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">graded</span><span class="o">.</span><span class="n">to_array</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">graded</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-25-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-25-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-25-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-25-1.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-25-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-25-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+<p>The look is applied to the sRGB view of the pixels, clipped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code> as a LUT covers that range, and alpha
+is kept; a file is read once and reused until it changes. <code class="docutils literal notranslate"><span class="pre">look</span></code> may also be the bytes of a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> file, an
+ICC device link (a file or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code> from RGB to RGB, such as <code class="docutils literal notranslate"><span class="pre">lcms2.Profile.from_cube(...)</span></code>), or a
+name: <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(&quot;teal-orange&quot;,</span> <span class="pre">&quot;teal-orange.cube&quot;)</span></code> registers the look, and
+<code class="docutils literal notranslate"><span class="pre">still.grade(&quot;teal-orange&quot;)</span></code> uses it. <code class="docutils literal notranslate"><span class="pre">svg.colors.to_cube</span></code> resamples any of these at another <code class="docutils literal notranslate"><span class="pre">size</span></code>. A LUT
+changes pixels only: shapes and text keep their colors, and an SVG filter has no 3D lookup to carry a look
+into the file.</p>
 </section>
 </section>
 <section id="patterns">
@@ -972,10 +1028,10 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-24-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-24-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-24-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-24-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-26-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-26-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-26-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-26-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">expand_pattern()</span></code> is for targets without pattern support (plotters, cutters, some editors);
@@ -1001,7 +1057,7 @@ keeps whatever is not shared. <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-25-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-25-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-27-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-27-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
@@ -1090,6 +1146,7 @@ composites onto a whole image.</p>
 <li><a class="reference internal" href="#channel-names">Channel names</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#color-grading-with-luts">Color grading with LUTs</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#patterns">Patterns</a></li>

@@ -615,6 +615,24 @@ unedited goes into the PDF as the original file: its ink values reach the press 
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colors are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.</p>
+<section id="colors-the-press-cannot-print">
+<h3>Colors the press cannot print<a class="headerlink" href="#colors-the-press-cannot-print" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.proof(gamut_warning=True)</span></code> shows where a page leaves the press’s gamut; two checks find the colors
+themselves, before anything is rendered. <code class="docutils literal notranslate"><span class="pre">color.in_gamut_of(icc)</span></code> answers for one color or a whole palette,
+and <code class="docutils literal notranslate"><span class="pre">doc.out_of_gamut(icc)</span></code> lists every paint of a document the press cannot reach, as <code class="docutils literal notranslate"><span class="pre">(element,</span> <span class="pre">property,</span> <span class="pre">color)</span></code>, including gradient stops and paints in <code class="docutils literal notranslate"><span class="pre">style</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"#0b3d91"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"#00c853"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"coated-cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>          <span class="c1"># [False, True, False, True]</span>
+<span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">card</span><span class="o">.</span><span class="n">out_of_gamut</span><span class="p">(</span><span class="n">press</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The test is the one the proof paints in magenta: each color goes to the press’s ink and back, and it fits
+when it comes back within a just-visible difference (CIEDE2000 2) in chroma and hue. Lightness is left out,
+since black point compensation maps every black to the press’s darkest ink, and pure black fits a CMYK
+press, which prints it as black ink only. <code class="docutils literal notranslate"><span class="pre">in_gamut_of</span></code> takes an RGB space name too (<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>), checked exactly as <code class="docutils literal notranslate"><span class="pre">in_gamut</span></code> checks sRGB. Pixels of images are not checked; proof the page
+for those.</p>
+</section>
 <section id="pdf-x">
 <span id="pdfx"></span><h3>PDF/X<a class="headerlink" href="#pdf-x" title="Link to this heading">¶</a></h3>
 <p>Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add
@@ -625,7 +643,7 @@ title, a trim and bleed box on every page and a file identifier.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-print-and-color-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-print-and-color-5-0.svg" />
 </figure>
 <p>The page is the finished size: the trim and bleed boxes are both the document’s page, with no bleed
 beyond it, so a design printed to the edge of the paper needs its bleed agreed with the shop. PDF/X requires a title, so a file saved without one is titled
@@ -645,7 +663,7 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-print-and-color-5-0.svg"><img alt="What the code above draws" src="../_images/guides-print-and-color-5-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-print-and-color-6-0.svg"><img alt="What the code above draws" src="../_images/guides-print-and-color-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -750,6 +768,7 @@ the file holds no RGB at all.</p>
 <li><a class="reference internal" href="#color-profiles">Color profiles</a></li>
 <li><a class="reference internal" href="#channel-names">Channel names</a></li>
 <li><a class="reference internal" href="#printing">Printing</a><ul>
+<li><a class="reference internal" href="#colors-the-press-cannot-print">Colors the press cannot print</a></li>
 <li><a class="reference internal" href="#pdf-x">PDF/X</a></li>
 <li><a class="reference internal" href="#ink-colors-in-exports">Ink colors in exports</a></li>
 </ul>

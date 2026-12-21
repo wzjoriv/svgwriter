@@ -2691,6 +2691,7 @@ file; the catalog is for completion, previews and arithmetic (<code class="docut
 <p>A <a class="reference internal" href="#svgwriter.library.colors.Ramp" title="svgwriter.library.colors.Ramp"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ramp</span></code></a> places colors along a line of values (<code class="docutils literal notranslate"><span class="pre">svg.colors.Ramp([&quot;navy&quot;,</span> <span class="pre">&quot;gold&quot;],</span> <span class="pre">stops=[-10,</span> <span class="pre">30])</span></code>);
 <code class="docutils literal notranslate"><span class="pre">ramp.at(values)</span></code> reads it, <code class="docutils literal notranslate"><span class="pre">ramp.gradient()</span></code> draws it, and <code class="docutils literal notranslate"><span class="pre">svg.colors.ramps</span></code> browses the registered ones,
 the built-in colormaps (<code class="docutils literal notranslate"><span class="pre">svg.colors.ramps.viridis</span></code>) among them. Add to them through <code class="docutils literal notranslate"><span class="pre">svg.registry.ramp</span></code>.</p>
+<p><a class="reference internal" href="#svgwriter.library.colors.to_cube" title="svgwriter.library.colors.to_cube"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_cube()</span></code></a> writes a color grading look as a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> 3D LUT, which <code class="docutils literal notranslate"><span class="pre">image.grade</span></code> applies.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">rebeccapurple</span><span class="o">.</span><span class="n">hex</span>
@@ -3078,6 +3079,50 @@ Nothing is clipped, so out-of-gamut values survive.</p>
 </figure>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.colors.to_cube">
+<span class="sig-name descname"><span class="pre">to_cube</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">look</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.model.color.color.Color"><span class="pre">Color</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">CUBE_SIZE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/colors.html#to_cube"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.colors.to_cube" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_cube</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">look</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.model.color.color.Color"><span class="pre">Color</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">CUBE_SIZE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></span></dt>
+<dd><p>Write a color grading look as a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> 3D LUT, for image editors and <code class="xref py py-meth docutils literal notranslate"><span class="pre">Image.grade()</span></code>.</p>
+<p>The look is sampled on a <code class="docutils literal notranslate"><span class="pre">size</span></code> cubed grid of sRGB colors; results are clipped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>look</strong> (<em>callable</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> or </em><em>lcms2.Profile</em>) – A function taking a <a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> array and returning the graded colors (a
+Color in any space, or sRGB values <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code>), or an existing look (a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> file,
+an RGB device link or a registered profile name), resampled at <em>size</em>.</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a><em>, </em><em>optional</em>) – The file to write. Defaults to None, which returns the text instead.</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Grid points per axis, 2 to 65; 17, 33 and 65 are usual. Defaults to 33.</p></li>
+<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The <code class="docutils literal notranslate"><span class="pre">TITLE</span></code> line, shown by editors as the look’s name. Defaults to None, no title.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path or str</em> – The path written, or the <code class="docutils literal notranslate"><span class="pre">.cube</span></code> text when <em>path</em> is None.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>size</em> is outside 2..65, the function does not return one color per color, or the
+    look is a profile that is not RGB to RGB.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Image.grade</span></code></dt><dd><p>Apply a look to an image.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">to_cube</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"orange"</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Warm"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="go">['TITLE "Warm"', 'LUT_3D_SIZE 17']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+<span class="go">4915</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <p id="module-svgwriter.library.effects">Effects for any element: <code class="docutils literal notranslate"><span class="pre">svg.effects.fire(shape)</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect(&quot;neon&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">text[4:9].effect(&quot;ice&quot;)</span></code>.</p>
 <p>Effects are looks that may combine several things: each sets paint (a color, gradient or pattern), a filter
 and, unless <code class="docutils literal notranslate"><span class="pre">animate=False</span></code>, a small SMIL loop, so the effect plays in browsers, GIFs and videos alike. Every
@@ -3161,7 +3206,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-95-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-96-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3186,7 +3231,7 @@ answer here too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-96-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-97-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3217,7 +3262,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-97-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-98-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3242,7 +3287,7 @@ as <code class="docutils literal notranslate"><span class="pre">text[4:9]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-98-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-99-0-0.svg" />
 </figure>
 <p class="rubric">Notes</p>
 <p>SVG cannot blur what lies behind an element, so the glass is a translucent sheen rather than frosted
@@ -3269,7 +3314,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-99-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-100-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3294,7 +3339,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-100-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-101-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3323,7 +3368,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-101-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-102-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3350,7 +3395,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-102-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-103-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3375,7 +3420,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-103-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-104-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3400,7 +3445,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-104-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-105-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3425,7 +3470,7 @@ backdrop; it reads best over a colorful background.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-105-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-106-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3452,7 +3497,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-106-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-107-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3476,7 +3521,7 @@ has none).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-107-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-108-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4051,7 +4096,7 @@ neighbor. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-127-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-128-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4164,7 +4209,7 @@ are named parts (<code class="docutils literal notranslate"><span class="pre">ic
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-presets-131-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-presets-132-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4331,6 +4376,7 @@ are named parts (<code class="docutils literal notranslate"><span class="pre">ic
 <li><a class="reference internal" href="#svgwriter.library.colors.ramps"><code class="docutils literal notranslate"><span class="pre">ramps</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.colors.spaces"><code class="docutils literal notranslate"><span class="pre">spaces</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.colors.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.to_cube"><code class="docutils literal notranslate"><span class="pre">to_cube()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>

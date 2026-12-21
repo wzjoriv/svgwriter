@@ -464,7 +464,7 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Pivot</span><span class="p">,</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">StyleLike</span><span class="p">,</span> <span class="n">TransformLike</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">LookLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelMode</span><span class="p">,</span> <span class="n">PixelSpace</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">np</span> <span class="o">=</span> <span class="n">lazy_numpy</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
@@ -1006,6 +1006,54 @@
         <span class="n">gray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rebuilt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">grayscale</span><span class="p">())</span>
         <span class="n">copy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
         <span class="n">copy</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">gray</span>
+        <span class="k">return</span> <span class="n">copy</span></div>
+
+
+<div class="viewcode-block" id="Image.grade">
+<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.grade">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">look</span><span class="p">:</span> <span class="n">LookLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A color graded copy: the pixels through a look, a ``.cube`` 3D LUT or an RGB device link.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        look : str, os.PathLike, bytes or lcms2.Profile</span>
+<span class="sd">            A path to a ``.cube`` file or an ICC device link, the bytes of either, a loaded</span>
+<span class="sd">            ``lcms2.Profile``, or a name registered with ``svg.registry.profile``.</span>
+<span class="sd">        amount : float, optional</span>
+<span class="sd">            How much of the look: 0 keeps the pixels, 1 applies it fully. Defaults to 1.0.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Image</span>
+<span class="sd">            A new image with sRGB pixels and the same placement; this one is unchanged.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If the image links to a file rather than embedding pixels.</span>
+<span class="sd">        FileNotFoundError</span>
+<span class="sd">            If a path names no file.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the profile is not an RGB to RGB look.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        Pixels.grade : The same on pixels.</span>
+<span class="sd">        svgwriter.colors.to_cube : Write a look of your own as a ``.cube`` file.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; cool = svg.colors.to_cube(lambda c: c * [0.8, 0.9, 1.0], size=5).encode()</span>
+<span class="sd">        &gt;&gt;&gt; img = svg.Image(np.ones((2, 2, 3)), x=5)</span>
+<span class="sd">        &gt;&gt;&gt; graded = img.grade(cool)</span>
+<span class="sd">        &gt;&gt;&gt; graded.x, graded.to_array()[0, 0].astype(float).round(2).tolist()</span>
+<span class="sd">        (5.0, [0.8, 0.9, 1.0])</span>
+<span class="sd">        """</span>
+        <span class="n">graded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rebuilt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">grade</span><span class="p">(</span><span class="n">look</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="n">amount</span><span class="p">))</span>
+        <span class="n">copy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+        <span class="n">copy</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">graded</span>
         <span class="k">return</span> <span class="n">copy</span></div>
 
 

@@ -1070,6 +1070,52 @@ white stay put.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Color.in_gamut_of">
+<span class="sig-name descname"><span class="pre">in_gamut_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gamut</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorSpaceName" title="svgwriter.types.ColorSpaceName"><span class="pre">ColorSpaceName</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">IccLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#svgwriter.Color.in_gamut_of" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the color fits an RGB space or a printer’s gamut, color by color.</p>
+<p>An RGB space (<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, …) is checked exactly, as
+<a class="reference internal" href="#svgwriter.Color.in_gamut" title="svgwriter.Color.in_gamut"><code class="xref py py-attr docutils literal notranslate"><span class="pre">in_gamut</span></code></a> checks sRGB. A profile is checked as <code class="docutils literal notranslate"><span class="pre">doc.proof(gamut_warning=True)</span></code>
+marks pixels: the color goes to the device and back, and it fits when it comes back
+within a just-visible difference in chroma and hue. Lightness is left out, since black
+point compensation maps it, and pure black fits a CMYK press, which prints it as black
+ink only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gamut</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a><em> or </em><em>lcms2.Profile</em>) – An RGB color space name, a name from <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> or
+one you registered), a profile file or its bytes, or a loaded <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool or numpy.ndarray</em> – One bool for one color, booleans shaped like the colors for an array.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If a name is neither a color space nor a registered profile.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the space is not RGB or the bytes are not a profile.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Color.in_gamut" title="svgwriter.Color.in_gamut"><code class="xref py py-obj docutils literal notranslate"><span class="pre">in_gamut</span></code></a></dt><dd><p>The same for sRGB.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Color.to_gamut" title="svgwriter.Color.to_gamut"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_gamut</span></code></a></dt><dd><p>Bring colors inside an RGB gamut.</p>
+</dd>
+<dt><a class="reference internal" href="document.html#svgwriter.Document.out_of_gamut" title="svgwriter.Document.out_of_gamut"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Document.out_of_gamut</span></code></a></dt><dd><p>Every color of a document a profile cannot print.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">gold</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"coated-cmyk"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">lime</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"coated-cmyk"</span><span class="p">)</span>
+<span class="go">(True, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"color(display-p3 0 1 0)"</span><span class="p">])</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[True, True]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Color.invert">
 <span class="sig-name descname"><span class="pre">invert</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.invert" title="Link to this definition">¶</a></dt>
 <dd><p>The negative: every channel <code class="docutils literal notranslate"><span class="pre">c</span></code> becomes <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">c</span></code>; alpha is kept.</p>
@@ -1869,6 +1915,7 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
 <li><a class="reference internal" href="#svgwriter.Color.hsl"><code class="docutils literal notranslate"><span class="pre">Color.hsl</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.hue_rotate"><code class="docutils literal notranslate"><span class="pre">Color.hue_rotate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.in_gamut"><code class="docutils literal notranslate"><span class="pre">Color.in_gamut</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Color.in_gamut_of"><code class="docutils literal notranslate"><span class="pre">Color.in_gamut_of()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.invert"><code class="docutils literal notranslate"><span class="pre">Color.invert()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.is_dark"><code class="docutils literal notranslate"><span class="pre">Color.is_dark</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.is_light"><code class="docutils literal notranslate"><span class="pre">Color.is_light</span></code></a></li>
