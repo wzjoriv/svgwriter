@@ -3,25 +3,36 @@
   <name>Save with svgwriter</name>
   <id>org.svgwriter.export</id>
   <dependency type="file" location="inx">svgwriter_extension.py</dependency>
-  <param name="output" type="path" mode="file_new" gui-text="Save as:"></param>
+  <param name="file" type="path" mode="file_new" gui-text="Save as:"></param>
   <param name="format" type="optiongroup" appearance="combo" gui-text="Format:">
     <option value="auto">From the file extension</option>
+    <option value="pdf">PDF (.pdf)</option>
+    <option value="png">PNG (.png, animated with animate=True)</option>
+    <option value="jpeg">JPEG (.jpg)</option>
+    <option value="webp">WebP (.webp, animated with animate=True)</option>
+    <option value="gif">GIF, animated (.gif)</option>
+    <option value="tiff">TIFF (.tif, CMYK with a profile)</option>
+    <option value="bmp">BMP (.bmp)</option>
+    <option value="ppm">PPM (.ppm)</option>
+    <option value="video">Video (.mp4, .webm, .mov; needs ffmpeg)</option>
+    <option value="html">HTML page (.html)</option>
     <option value="pptx">PowerPoint (.pptx, with animations)</option>
     <option value="docx">Word (.docx)</option>
-    <option value="pdf">PDF (.pdf)</option>
+    <option value="xlsx">Excel (.xlsx)</option>
     <option value="tikz">TikZ (.tikz)</option>
     <option value="eps">EPS (.eps)</option>
-    <option value="gcode">G-code (.gcode)</option>
-    <option value="hpgl">HPGL (.hpgl)</option>
     <option value="dxf">DXF (.dxf)</option>
-    <option value="html">HTML page (.html)</option>
-    <option value="png">PNG (.png)</option>
-    <option value="gif">GIF, animated (.gif)</option>
-    <option value="webp">WebP (.webp)</option>
+    <option value="hpgl">HPGL plotter (.hpgl)</option>
+    <option value="gcode">G-code (.gcode)</option>
+    <option value="ico">Windows icon (.ico)</option>
+    <option value="icns">macOS icon (.icns)</option>
+    <option value="sprite">SVG icon sprite (.sprite.svg)</option>
     <option value="excalidraw">Excalidraw (.excalidraw)</option>
+    <option value="geojson">GeoJSON (.geojson)</option>
+    <option value="wkt">WKT geometry (.wkt)</option>
   </param>
   <param name="options" type="string" gui-text="Options (name=value, comma separated):"></param>
-  <label>Options are passed to the exporter, for example dpi=300 for images or feed=1200 for G-code. The drawing in Inkscape is not changed.</label>
+  <label>Options go to the exporter, for example dpi=300 for images, animate=True for an animated PNG or WebP, feed=1200 for G-code. A wrong name lists the ones the format takes. The drawing in Inkscape is not changed.</label>
   <effect needs-live-preview="false">
     <object-type>all</object-type>
     <effects-menu>

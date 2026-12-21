@@ -22,7 +22,8 @@ def test_dry_run_writes_nothing(installer, tmp_path: Path) -> None:
 
 def test_install_copies_every_file(installer, tmp_path: Path) -> None:
     written = installer.install(tmp_path / "svgwriter")
-    assert all(path.is_file() for path in written) and len(written) == 7
+    plugin = SCRIPTS.parent / "plugins" / "inkscape"
+    assert all(path.is_file() for path in written) and len(written) == len([*plugin.glob("*.inx"), *plugin.glob("*.py")])
 
 
 def test_target_folder(installer, monkeypatch, tmp_path: Path) -> None:
