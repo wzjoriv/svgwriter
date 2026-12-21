@@ -110,13 +110,13 @@ class Shading:
     opacities: tuple[float, ...] = field(default=())
 
 
-def _shading(element: Element, to_page: Matrix, rules: list) -> Shading | None:
-    """The gradient behind ``fill``, when it is a linear or radial gradient with stops."""
+def _shading(element: Element, to_page: Matrix, rules: list, name: str = "fill") -> Shading | None:
+    """The gradient behind *name* (``fill`` or ``stroke``), when it is a linear or radial gradient with stops."""
     from ...model.attributes.cascade import computed
     from ...model.transform.matrix import Matrix
     from ...model.units.lengths import Length
 
-    value = computed(element, "fill", "black", rules)
+    value = computed(element, name, "black" if name == "fill" else NONE, rules)
     if not str(getattr(value, "svg_value", lambda: value)()).startswith("url("):
         return None
     server = resolve(element, value)
