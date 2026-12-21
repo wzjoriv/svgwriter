@@ -11,7 +11,7 @@ from typing import Any, Final
 from ._adapter import Commands, Shape
 from ._js_draw import JsDrawing
 from ._js_text import JsText
-from ._support import FFI_MODULE, JS_MODULE
+from ._support import FFI_MODULE, JS_MODULE, absent
 
 __all__ = ["JsAdapter"]
 
@@ -20,11 +20,6 @@ PATH_OPS: Final = ("Difference", "Intersect", "Union", "XOR", "ReverseDifference
 CAPS: Final = ("Butt", "Round", "Square")
 JOINS: Final = ("Miter", "Round", "Bevel")
 MOVE_SIZE: Final = 3
-
-
-def _absent(value: Any) -> bool:
-    """Whether a CanvasKit result is JavaScript ``null`` or ``undefined``."""
-    return value is None or value is importlib.import_module(FFI_MODULE).jsnull
 
 
 def _commands(path: Any) -> Commands:
@@ -79,7 +74,7 @@ class JsAdapter(JsDrawing, JsText):
     @staticmethod
     def _taken(path: Any) -> Shape | None:
         """The shape of a CanvasKit result, deleting it; None for no result."""
-        if _absent(path):
+        if absent(path):
             return None
         try:
             return _commands(path), int(path.getFillType().value)
@@ -151,7 +146,7 @@ class JsAdapter(JsDrawing, JsText):
         walker = self._ck.ContourMeasureIter.new(path, force_closed, precision)
         found = []
         try:
-            while not _absent(measure := walker.next()):
+            while not absent(measure := walker.next()):
                 found.append(_JsContour(measure))
         finally:
             walker.delete()

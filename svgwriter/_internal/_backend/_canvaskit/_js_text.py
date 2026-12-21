@@ -5,21 +5,16 @@ Typefaces, glyph measuring and glyph drawing over CanvasKit itself; fonts made i
 
 from __future__ import annotations
 
-import importlib
 from collections import OrderedDict
 from typing import Any, Final
 
 from ._adapter import FontSpec, Metrics, PaintSpec
-from ._support import FFI_MODULE
+from ._support import absent
 
 __all__ = ["JsText"]
 
 FONT_CACHE: Final = 32
 """How many CanvasKit fonts are kept for reuse, least recently used dropped first."""
-
-
-def _absent(value: Any) -> bool:
-    return value is None or value is importlib.import_module(FFI_MODULE).jsnull
 
 
 def _numbers(array: Any) -> list[float]:
@@ -29,7 +24,7 @@ def _numbers(array: Any) -> list[float]:
 def _line(metrics: Any, thickness: str, position: str) -> tuple[float, float] | None:
     """A decoration line's thickness and position, or None when the font has none."""
     width, offset = getattr(metrics, thickness, None), getattr(metrics, position, None)
-    if width is None or offset is None or _absent(width) or _absent(offset):
+    if width is None or offset is None or absent(width) or absent(offset):
         return None
     return float(width), float(offset)
 
@@ -60,7 +55,7 @@ class JsText:
 
     def make_typeface(self, data: bytes) -> Any:
         made = self._ck.Typeface.MakeTypefaceFromData(self._to_js(data).buffer)
-        return None if _absent(made) else made
+        return None if absent(made) else made
 
     def family_name(self, typeface: Any) -> str:
         return str(typeface.getFamilyName())
@@ -77,7 +72,7 @@ class JsText:
     def font_metrics(self, font: FontSpec) -> Metrics:
         found = self._font(font).getMetrics()
         bounds = getattr(found, "bounds", None)
-        left_top_right_bottom = None if _absent(bounds) else tuple(_numbers(bounds))
+        left_top_right_bottom = None if absent(bounds) else tuple(_numbers(bounds))
         return Metrics(float(found.ascent), float(found.descent), float(found.leading),
                        left_top_right_bottom,  # type: ignore[arg-type]
                        _line(found, "underlineThickness", "underlinePosition"),
@@ -87,7 +82,7 @@ class JsText:
                     paint: PaintSpec) -> None:
         blob = self._ck.TextBlob.MakeFromRSXformGlyphs(self._to_js(glyphs), self._float32.new(self._to_js(transforms)),
                                                        self._font(font))
-        if _absent(blob):
+        if absent(blob):
             return
         try:
             canvas.drawTextBlob(blob, 0, 0, self._paint(paint))
