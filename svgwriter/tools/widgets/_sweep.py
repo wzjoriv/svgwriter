@@ -236,7 +236,8 @@ class Sweep(Scene):
 
 
 def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps: float | None = None,
-          ease: EaseLike | None = None, name: str | None = None, **params: Any) -> Sweep:
+          ease: EaseLike | None = None, name: str | None = None, params: Mapping[str, Any] | None = None,
+          **more: Any) -> Sweep:
     """Step *function*'s parameters over time and return the animation as a scene.
 
     Each keyword is a parameter: ``(start, end)`` of numbers, lengths or colors runs smoothly from one to
@@ -257,7 +258,10 @@ def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps
         Timing curve (``"ease-in-out"``, ...). Defaults to None (linear).
     name : str, optional
         Output name. Defaults to the function's name.
-    **params : object
+    params : mapping of str to object, optional
+        Ranges, lists, controls and fixed values, by parameter name, like the keywords; use it for a parameter
+        named like one of the sweep's own options (``params={"name": ["Fox", "Owl"]}``). Defaults to None.
+    **more : object
         Ranges, lists, controls and fixed values, by parameter name.
 
     Returns
@@ -268,7 +272,8 @@ def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps
     Raises
     ------
     TypeError
-        If a range mixes kinds or a name is not a parameter.
+        If a range mixes kinds, a name is not a parameter, or a parameter is given both in *params* and as a
+        keyword.
 
     See Also
     --------
@@ -283,7 +288,16 @@ def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps
     >>> [growing.values_at(t)["width"] for t in (0, 0.5, 1)]
     [10.0, 50.0, 90.0]
     >>> growing.save("bar.svg")  # doctest: +SKIP
+    >>> def badge(name="Fox"):
+    ...     return svg.text(name)
+    >>> names = svg.sweep(badge, name="badges", params={"name": ["Fox", "Owl"]})
+    >>> names.name, names.values_at(2)["name"]
+    ('badges', 'Owl')
     """
+    both = sorted(set(params or {}) & set(more))
+    if both:
+        raise TypeError(f"sweep: {', '.join(both)} given both in params= and as a keyword")
+    params = {**(params or {}), **more}
     declared = controls_of(function, infer=False)
     tracks, fixed = {}, {}
     for key, control in declared.items():

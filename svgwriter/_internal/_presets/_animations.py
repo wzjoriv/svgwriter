@@ -80,10 +80,8 @@ def _check_motion(name: str, function: Callable[..., object]) -> None:
     if len(parameters) < leading or any(parameter.kind not in _POSITIONAL for parameter in parameters[:leading]):
         raise TypeError(f"animation {name!r} takes {lead}: {shape}")
     for parameter in parameters[leading:]:
-        keyword = parameter.kind is inspect.Parameter.KEYWORD_ONLY and parameter.default is not inspect.Parameter.empty
-        if not keyword and parameter.kind is not inspect.Parameter.VAR_KEYWORD:
-            raise TypeError(f"animation {name!r}: option {parameter.name!r} must be keyword-only with a default: "
-                            f"{shape}")
+        if parameter.kind not in (inspect.Parameter.KEYWORD_ONLY, inspect.Parameter.VAR_KEYWORD):
+            raise TypeError(f"animation {name!r}: option {parameter.name!r} must be keyword-only: {shape}")
 
 
 class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
@@ -92,8 +90,9 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     Two kinds share the registry, the names and ``element.animate``:
 
     - A keyframe animation, ``function(motion, *, option=default, ...) -> Motion``: the first positional
-      parameter is the element's :class:`~svgwriter.types.Motion`, every option is keyword-only with a default, and
-      it returns the motion for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
+      parameter is the element's :class:`~svgwriter.types.Motion`, every option is keyword-only (one without a
+      default must be given; ``**timing`` passes on only the timing the caller gave), and it returns the motion
+      for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
       function stays an ordinary typed function, so :meth:`Motion.pipe <svgwriter.types.Motion.pipe>` calls it
       with full completion, and :meth:`Motion.stagger <svgwriter.types.Motion.stagger>` takes its name.
     - A per-frame animation (``per_frame=True``), ``function(element, seconds, *, option=default, ...)``:

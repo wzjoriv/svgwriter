@@ -153,8 +153,8 @@ def test_grid_rows_and_implicit_rows():
 
 def test_nested_layouts_stretch_and_follow_changes():
     label = svg.text("Key", font_size=12)
-    key = svg.VStack(label, padding=4, fill="box", corner_radius=3)
-    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, fill="box", corner_radius=3)
+    key = svg.VStack(label, padding=4, fill="white", corner_radius=3)
+    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, fill="white", corner_radius=3)
     grid = svg.Grid(key, other, columns=2, gap=4)
     card = svg.VStack(svg.rect(0, 0, 200, 10), grid, gap=8, padding=10, align="stretch", fill="surface")
     assert key.bbox.width == other.bbox.width == pytest.approx(98)
@@ -339,3 +339,14 @@ def test_grid_placement_errors():
         _ = grid.bbox
         assert _ is not None
     assert auto_place([(1, 1), (1, 1)], 2, [(None, 0), (None, 0)]) == [(0, 0), (1, 0)]
+
+
+def test_animations_of_a_layout_take_no_slot():
+    grid = svg.Grid(*boxes((10, 10), (10, 10)), columns=2, gap=2)
+    grid.animate.spin(1)
+    grid.insert(0, svg.Animate(attribute_name="opacity", values="0;1", dur=1))
+    late = grid.add(svg.rect(0, 0, 10, 10))
+    assert [child.tag for child in grid.slots] == ["rect"] * 3
+    assert corner(late) == (0, 12)
+    params = grid.to_params()
+    assert params is not None and {child.tag for child in params["children"][-2:]} == {"animate", "animateTransform"}

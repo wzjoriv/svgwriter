@@ -247,7 +247,7 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
 
     if rules is None:
         root = text.root
-        rules = rules_of(root) if root is not text else []
+        rules = rules_of(root) if root is not text or "class" in text.attributes else []
     chars = collect(text)
     lists = _Lists(*_viewport(text), rules)
     fonts: dict[int, tuple[Any, ...]] = {}

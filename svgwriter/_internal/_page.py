@@ -150,7 +150,7 @@ def page_scale(unit: tuple[Unit, float]) -> float:
     return unit[1] / Length(1, unit[0]).to_user_units()
 
 
-def split_length(value: Any, element: Element) -> tuple[float, float]:
+def split_length(value: Any, element: Element | None) -> tuple[float, float]:
     """A length for a move of *element*: its user units now, and the part waiting for a page.
 
     A length with an absolute unit given before *element* is on a physically sized page counts in CSS
@@ -161,8 +161,8 @@ def split_length(value: Any, element: Element) -> tuple[float, float]:
     ----------
     value : float, str or Length
         A number of user units or a length.
-    element : Element
-        The element being moved.
+    element : Element or None
+        The element being moved; None for a value not yet on any element.
 
     Returns
     -------
@@ -183,9 +183,9 @@ def split_length(value: Any, element: Element) -> tuple[float, float]:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return float(value), 0.0
     length = Length.from_string(value)
-    unit = page_unit(element)
+    unit = page_unit(element) if element is not None else None
     if unit is not None:
-        return to_page(length, element), 0.0
+        return to_page(length, element), 0.0  # type: ignore[arg-type]
     pixels = length.to_user_units()
     deferred = length.unit is not Unit.NONE and length.absolute
     return pixels, pixels if deferred else 0.0
@@ -296,7 +296,8 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
     Lengths held as `Length` objects (``svg.mm(20)``, ``"20mm"`` passed to an attribute) convert in
     attributes and inline styles; attribute text read from a file keeps its SVG meaning. Moves made
     with such lengths before the element had a page (``translate(svg.mm(5))``, ``animate.slide_in``)
-    were counted in CSS pixels and are rescaled here, and path effects given such lengths are redone.
+    were counted in CSS pixels and are rescaled here, as are a batch's geometry columns given such lengths,
+    and path effects given such lengths are redone.
 
     Parameters
     ----------
@@ -322,6 +323,8 @@ def adopt_page_lengths(subtree: Element, unit: tuple[Unit, float] | None) -> Non
             _rescale_effect(element)
         if "_page_late" in element.__dict__ or "_page_values" in element.__dict__:
             _rescale_moves(element, scale)
+        if "_page_columns" in element.__dict__:
+            element._rescale_page_columns(scale)  # type: ignore[attr-defined]
         for key, value in list(element.attributes.items()):
             if isinstance(value, Style):
                 for name, declared in list(value.items()):

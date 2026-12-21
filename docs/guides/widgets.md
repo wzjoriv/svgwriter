@@ -239,3 +239,7 @@ Each frame redraws the function and carries the result over onto the scene's dra
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas
 fitted to the content of the whole sweep.
+
+A parameter named like one of the sweep's own options (`duration`, `fps`, `ease`, `name`) goes in
+`params=`: `svg.sweep(card, name="cards", params={"name": ["Fox", "Owl"]})` steps the card's `name`
+and names the output `cards`.
