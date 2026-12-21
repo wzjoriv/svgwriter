@@ -70,6 +70,34 @@ def _inside(rgb: np.ndarray) -> np.ndarray:
     return ((rgb >= -COORD_TOLERANCE) & (rgb <= 1 + COORD_TOLERANCE)).all(axis=-1)
 
 
+def _rgb_space(name: str) -> ColorSpace | None:
+    """The CSS RGB space called *name*, or None when the name is no CSS space (a profile name)."""
+    from ..._internal._errors import UnknownNameError
+
+    try:
+        space = css_space(name)
+    except (UnknownNameError, ValueError):
+        return None
+    if space.device or SPACE_INFO[space].names[0][0] != "r":
+        raise ValueError(f"in_gamut_of needs an RGB space such as 'display-p3' or a profile, not {name!r}")
+    return space
+
+
+def _output(gamut: Any) -> Any:
+    """The output profile a gamut check goes through: a profile name, bytes, a file or an ``lcms2.Profile``."""
+    from os import PathLike
+    from pathlib import Path
+
+    from ..._internal._color._icc_output import output_profile
+    from ..._internal._color._transforms import profile_bytes
+
+    if isinstance(gamut, PathLike):
+        return output_profile(Path(gamut).read_bytes())
+    if isinstance(gamut, (str, bytes, bytearray, memoryview)):
+        return output_profile(gamut if isinstance(gamut, str) else bytes(gamut))
+    return output_profile(profile_bytes(gamut))
+
+
 def _distance(first: np.ndarray, second: np.ndarray) -> np.ndarray:
     return np.linalg.norm(convert_array(first, "oklch", "oklab") - convert_array(second, "oklch", "oklab"), axis=-1)
 
@@ -133,6 +161,16 @@ class VectorMath:
         inside = _inside(convert_array(colors.channels, colors.space, name))
         channels = np.where(inside[..., None], colors.channels, convert_array(mapped, name, colors.space))
         return _vector_module().vector(channels, colors._alpha, colors.space)
+
+    def in_gamut_of(self, gamut: Any) -> Any:
+        colors = cast("Color", self)
+        if isinstance(gamut, str) and (space := _rgb_space(gamut)) is not None:
+            inside = _inside(colors._in(space))
+        else:
+            from ..._internal._color._proof import lab_out_of_gamut
+
+            inside = ~lab_out_of_gamut(colors._in("lab"), _output(gamut))
+        return bool(inside) if np.ndim(inside) == 0 else inside
 
     def composite(self, backdrop: Any, operator: str = "over", *, k: Sequence[float] = (),
                   opacity: ArrayLike | None = None) -> Color:

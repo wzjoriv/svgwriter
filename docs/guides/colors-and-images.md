@@ -241,7 +241,9 @@ converted to that space first. Numbers apply to every channel, an array whose la
 entries applies per channel, and any other array applies per color. Alpha always comes from the left
 color. Results may leave the space's range (a brighter-than-white sRGB color, a hue past 360);
 `clip()` clamps channels to the space's range and wraps hues, and `to_gamut()` brings colors inside the
-sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.
+sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does. `in_gamut` tells whether
+colors fit sRGB, and `in_gamut_of(gamut)` whether they fit another RGB space or a printer's profile
+([Colors the press cannot print](print-and-color.md#colors-the-press-cannot-print)).
 
 ```python
 warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
@@ -336,7 +338,7 @@ replaced; the `svg.colors.spaces` catalog browses them: `list()` shows them all 
 
 `svg.registry.profile` does the same for ICC profiles, browsed as `svg.colors.profiles`. `"srgb"`,
 `"display-p3"` and `"coated-cmyk"` are built in; `svg.registry.profile(name, profile)` takes a path, the profile bytes or an `lcms2.Profile`, and a file is read
-the first time the name is used. The name then works for every `profile=` and `icc=`:
+the first time the name is used (a `.cube` file registers a [look](#color-grading-with-luts)). The name then works for every `profile=` and `icc=`:
 
 ```python
 from lcms2 import Profile
@@ -346,6 +348,17 @@ ink = svg.Color("tomato").to(profile="press")
 poster = svg.Document(100, 100)
 poster.rect(0, 0, 100, 100, fill=ink)
 pdf = poster.export("pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
+```
+
+`svg.colors.profiles.get(name)` answers with the loaded `lcms2.Profile`, so its `description`, `color_space`,
+`metadata` (the free-form name and value pairs of the `meta` tag) and `estimate_gamma()` are at hand, and
+`svg.colors.profiles.swatches()` shows a card per profile with its description, space, class and gamma:
+
+```python
+press = svg.colors.profiles.get("press")
+print(press.description, press.color_space, dict(press.metadata))
+print(round(svg.colors.profiles.get("display-p3").estimate_gamma(), 1))     # 2.2
+sheet = svg.colors.profiles.swatches()
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry
@@ -476,6 +489,42 @@ alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gi
 img.color = img.color.to("oklch").mix("white", 0.3, space="oklch")
 softer = svg.Image(img.color.lighten(0.1))
 ```
+
+### Color grading with LUTs
+
+A look, the color grade of a film or a photo preset, travels as a `.cube` file: a 3D lookup table that maps
+every RGB color to its graded color. `img.grade(look)` applies one to an image's pixels and returns the graded
+copy (`svg.Pixels` has the same method); `amount=` mixes the look with the original. `svg.colors.to_cube(look,
+path)` writes a look of your own: a function that takes a color array and returns the graded colors, sampled on
+a `size` cubed grid (33 by default), so any color math in this guide becomes a LUT that image and video editors
+read too:
+
+```python
+import numpy as np
+
+
+def teal_and_orange(colors):
+    lch = colors.to("oklch")
+    warm = lch.mix("#ff9a3c", 0.25, space="oklch")
+    cool = lch.mix("#1b6f7a", 0.25, space="oklch")
+    return svg.Color(np.where((lch["l"] > 0.55)[..., None], warm.channels, cool.channels), space="oklch")
+
+
+svg.colors.to_cube(teal_and_orange, "teal-orange.cube", size=17, title="Teal and orange")
+v, u = np.mgrid[0:48, 0:64] / 63
+still = svg.Image(np.dstack([u, v * 0.8 + 0.1, 1 - u * 0.7]), 0, 0, 64, 48)
+graded = still.grade("teal-orange.cube")
+subtle = still.grade("teal-orange.cube", amount=0.4)
+print(graded.to_array().shape, graded.x)
+```
+
+The look is applied to the sRGB view of the pixels, clipped to `0..1` as a LUT covers that range, and alpha
+is kept; a file is read once and reused until it changes. `look` may also be the bytes of a `.cube` file, an
+ICC device link (a file or an `lcms2.Profile` from RGB to RGB, such as `lcms2.Profile.from_cube(...)`), or a
+name: `svg.registry.profile("teal-orange", "teal-orange.cube")` registers the look, and
+`still.grade("teal-orange")` uses it. `svg.colors.to_cube` resamples any of these at another `size`. A LUT
+changes pixels only: shapes and text keep their colors, and an SVG filter has no 3D lookup to carry a look
+into the file.
 
 ## Patterns
 

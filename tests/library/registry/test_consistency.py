@@ -51,7 +51,7 @@ CATALOGS: dict[str, Callable[[], Any]] = {
 
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
-                        "interpolator", "profile", "project_preset", "renderer"})
+                        "interpolator", "project_preset", "renderer"})
 """Kinds whose entries are not drawable: their catalog sheet shows names only."""
 
 

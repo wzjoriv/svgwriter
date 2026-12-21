@@ -16,6 +16,7 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._color._icc_constants import CUBE_SUFFIX
 from ..._internal._lazy import lazy_numpy
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
@@ -343,6 +344,10 @@ def _read(source: ProfileSource) -> Any:
 
     if isinstance(source, (bytes, bytearray, memoryview)):
         data = bytes(source)
+    elif isinstance(source, (str, PathLike)) and Path(source).suffix.lower() == CUBE_SUFFIX:
+        from lcms2 import Profile
+
+        return Profile.from_cube(Path(source))
     elif isinstance(source, (str, PathLike)):
         data = Path(source).read_bytes()
     else:
@@ -357,7 +362,8 @@ class ProfileRegistry(Registry[Any]):
     """ICC profiles by name: ``"srgb"``, ``"display-p3"`` and ``"coated-cmyk"`` built in, and your own.
 
     Register a profile with a call, ``svg.registry.profile(name, profile, replace=False)``, where *profile* is a path, the profile bytes or an
-    ``lcms2.Profile``; a file is read the first time the name is used. The name then works everywhere a
+    ``lcms2.Profile``; a file is read the first time the name is used. A ``.cube`` 3D LUT registers as a look
+    for ``image.grade(name)``. The name then works everywhere a
     profile is taken: ``Color(values, profile=name)``, ``color.to(profile=name)``, ``doc.save(..., icc=name)``
     (PNG, JPEG, TIFF and the PDF/X output intent) and ``doc.proof(name)``. :meth:`get` answers with the loaded
     ``lcms2.Profile``; ``svg.colors.profiles`` browses them. Packages add profiles through the ``svgwriter.profile`` entry-point group, whose object

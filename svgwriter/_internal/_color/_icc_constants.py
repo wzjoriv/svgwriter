@@ -11,6 +11,10 @@ __all__ = [
     "AUTO_PROFILE",
     "BPC_INTENTS",
     "COLOR_PROFILE",
+    "CUBE_DIGITS",
+    "CUBE_SIZE",
+    "CUBE_SUFFIX",
+    "ICC_SIGNATURE",
     "DEFAULT_INTENT",
     "OUTPUT_INTENT",
     "OUTPUT_INTENTS",
@@ -42,6 +46,7 @@ __all__ = [
     "PNG_IMAGE_DATA",
     "PROFILE_CACHE",
     "PROOF_LAB",
+    "PURE_BLACK_LAB",
     "SRGB_PROFILE",
     "TRANSFORM_CACHE",
 ]
@@ -114,3 +119,12 @@ PNG_ICC_DEFLATE: Final = bytes(2)
 PNG_COLOR_CHUNKS: Final = frozenset({b"iCCP", b"sRGB", b"gAMA", b"cHRM"})
 """Color chunks an embedded profile replaces; PNG allows ``iCCP`` without the others."""
 
+CUBE_SIZE: Final = 33
+"""Grid points per axis of a written ``.cube`` LUT, the size most editors use."""
+CUBE_DIGITS: Final = 6
+"""Decimals of each value in a written ``.cube`` LUT."""
+CUBE_SUFFIX: Final = ".cube"
+ICC_SIGNATURE: Final = (36, b"acsp")
+"""Offset and bytes of the signature every ICC profile carries, to tell profile bytes from ``.cube`` text."""
+PURE_BLACK_LAB: Final = 0.5
+"""Largest Lab coordinate of a color treated as pure black, which a CMYK press prints as black ink only."""
