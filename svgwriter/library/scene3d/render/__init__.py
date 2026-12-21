@@ -23,7 +23,7 @@ import numpy as np
 
 from ....model.color import Color
 from .._constants import JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
-from .._math import transform_points, unit
+from .._math import as_point_3d, transform_points, unit
 from .bsp import build, cached, convex, face_planes, geometry_key
 from .clip import clip, view_planes
 from .polygons import Polygons
@@ -31,15 +31,51 @@ from .project import collect
 from .visibility import facing, paint_order
 
 if TYPE_CHECKING:
-    from ....types import HiddenFaces, Visibility3D
+    from ....types import HiddenFaces, Point3DLike, Visibility3D
     from ..camera import Camera
+    from ..materials import Material
     from ..world import Node
     from .emit import Face
 
-__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render", "to_viewport"]
+__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render", "render_shaded", "to_viewport"]
 
 VISIBILITY_MODES = ("exact", "sort")
 HIDDEN_MODES = ("drop", "keep")
+
+
+class _Shading:
+    """The colors of a world's faces from their materials, read when called (so under the theme in effect then).
+
+    Parameters
+    ----------
+    meshes : list of tuple
+        For each mesh: its material, the unit normals of its faces turned towards the camera and its face
+        colors (or None).
+    light : numpy.ndarray
+        Unit vector towards the light, in the frame of the normals.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render import _Shading
+    >>> _Shading([(scene3d.Flat("red"), np.array([[0.0, 0.0, 1.0]]), None)], np.array([0.0, 0.0, 1.0]))().tolist()
+    [[1.0, 0.0, 0.0]]
+    """
+
+    __slots__ = ("light", "meshes")
+
+    def __init__(self, meshes: list[tuple[Material, np.ndarray, np.ndarray | None]], light: np.ndarray) -> None:
+        self.meshes = meshes
+        self.light = light
+
+    def __call__(self) -> np.ndarray:
+        """Red, green and blue from 0 to 1 of every face ``(F, 3)``, mesh after mesh."""
+        if not self.meshes:
+            return np.zeros((0, 3))
+        return np.concatenate([np.clip(material.shade(normals, self.light) if tint is None
+                                       else material.shade(normals, self.light, tint), 0.0, 1.0)
+                               for material, normals, tint in self.meshes])
 
 
 def check_modes(visibility: str, hidden: str) -> None:
@@ -57,7 +93,7 @@ def check_modes(visibility: str, hidden: str) -> None:
 
 
 def render(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
-           hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH) -> list[Face]:
+           hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH, light: Point3DLike | None = None) -> list[Face]:
     """The visible faces of *root* and the nodes below it, farthest first, in viewport coordinates.
 
     Parameters
@@ -74,7 +110,10 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     hidden : {"drop", "keep"}, optional
         Leave out faces that end up wholly covered, or keep them beneath. Defaults to ``"drop"``.
     seam : float, optional
-        Width of the same-color stroke around opaque faces. Defaults to 0.25.
+        Width of the same-color stroke around opaque faces. Defaults to 0.75.
+    light : (float, float, float), optional
+        Direction towards the light in world coordinates. Defaults to None, the key light that moves with
+        the camera (above, to the left of and in front of it).
 
     Returns
     -------
@@ -84,18 +123,47 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     Raises
     ------
     ValueError
-        If a mode is unknown.
+        If a mode is unknown or the light direction is not three numbers.
+    """
+    return render_shaded(root, camera, width, height, visibility=visibility, hidden=hidden, seam=seam, light=light)[0]
+
+
+def render_shaded(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
+                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
+                  light: Point3DLike | None = None) -> tuple[list[Face], list[int], _Shading]:
+    """:func:`render`, with the world face each painted face shows and a way to shade the faces again.
+
+    The shading reads the materials' colors when called, so calling it under another theme gives that
+    theme's colors for palette-named materials; the geometry and the light stay as they were.
+
+    Returns
+    -------
+    tuple
+        The faces, the index of the world face each shows, and a function giving the color ``(F, 3)`` of
+        every world face.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render import render_shaded
+    >>> faces, sources, shade = render_shaded(scene3d.box(), scene3d.PerspectiveCamera().orbit(azimuth=30), 100, 100)
+    >>> len(faces) == len(sources), shade().shape
+    (True, (6, 3))
     """
     from .emit import Face
 
     check_modes(visibility, hidden)
     view = np.linalg.inv(np.asarray(camera.world_matrix))
-    light = unit(np.asarray(KEY_LIGHT, dtype=float))
+    if light is None:
+        toward = unit(np.asarray(KEY_LIGHT, dtype=float))
+    else:
+        toward = unit(view[:3, :3] @ as_point_3d(light, "light direction"))
     aspect = width / height
     parts: list[Polygons] = []
+    solids: list[np.ndarray] = []
     planes: list[np.ndarray] = []
     shown: list[np.ndarray] = []
-    colors: list[np.ndarray] = []
+    shading: list[tuple[Material, np.ndarray, np.ndarray | None]] = []
     opacity: list[np.ndarray] = []
     clusters: list[np.ndarray] = []
     keys: list[tuple[np.ndarray, np.ndarray, np.ndarray, float, float]] = []
@@ -107,26 +175,30 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         if not count:
             continue
         faces = transform_points(matrix, mesh.vertices)[mesh.faces]
+        sizes = mesh.face_sizes
+        corners = None if (sizes == faces.shape[1]).all() else np.arange(faces.shape[1]) < sizes[:, None]
         if np.linalg.det(matrix[:3, :3]) < 0:
             faces = faces[:, ::-1]
+            corners = None if corners is None else corners[:, ::-1]
         keep, normals = facing(transform_points(view, faces.reshape(-1, 3)).reshape(faces.shape), camera,
                                double_sided=mesh.material.double_sided)
         here = face_planes(faces)
         material = mesh.material
-        parts.append(Polygons.from_faces(faces, np.arange(total, total + count)))
+        parts.append(Polygons.from_faces(faces, np.arange(total, total + count), corners))
+        solids.append(faces)
         planes.append(here)
         shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
-        tint = mesh.face_colors
-        colors.append(np.clip(material.shade(normals, light) if tint is None else material.shade(normals, light, tint),
-                              0.0, 1.0))
+        shading.append((material, normals, mesh.face_colors))
         opacity.append(np.full(count, material.opacity))
         orders.append(np.full(count, mesh.render_order))
         priorities.append(np.full(count, material.render_order))
         clusters.append(np.arange(total, total + count))
-        keys.append((mesh.vertices, mesh.faces, matrix, mesh.render_order, material.render_order))
+        keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
+                     mesh.render_order, material.render_order))
         total += count
+    shade = _Shading(shading, toward)
     if not total:
-        return []
+        return [], [], shade
     world = Polygons.join(parts)
     face_plane = np.concatenate(planes)
     show = np.concatenate(shown)
@@ -134,8 +206,7 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     epsilon = PLANE_TOLERANCE * max(float(np.ptp(world.points, axis=0).max()), 1.0)
     if visibility == "exact":
         def make() -> object:
-            for part, plane, group in zip(parts, planes, clusters, strict=True):
-                faces = part.points.reshape(len(part), -1, 3)
+            for faces, plane, group in zip(solids, planes, clusters, strict=True):
                 if convex(faces, plane, epsilon):
                     group[:] = group[0]
             ranks = np.empty(total, dtype=np.intp)
@@ -159,7 +230,7 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         center = np.add.reduceat(depth, fragments.starts) / fragments.counts if len(fragments) else np.zeros(0)
         fragments = fragments.take(paint_order(np.stack([farthest, center], axis=-1)))
     if not len(fragments):
-        return []
+        return [], [], shade
     flat = Polygons(to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)
     pieces = np.bincount(flat.source, minlength=total)
     if hidden == "drop":
@@ -169,20 +240,22 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         flat = flat.take(~gone)
         fragments = fragments.take(~gone)
     if not len(flat):
-        return []
-    hexes = np.ravel(Color(np.concatenate(colors)).hex)
+        return [], [], shade
+    hexes = np.ravel(Color(shade()).hex)
     polygons = flat.split_list()
     groups = _join_runs(flat, polygons, 1e-9 * max(width, height))
     whole = _whole_faces(world, [int(flat.source[group[0]]) for group in groups
                                  if len(group) > 1 and len(group) == pieces[flat.source[group[0]]]],
                          view, camera, aspect, width, height, epsilon)
     faces_out: list[Face] = []
+    sources: list[int] = []
     for group in groups:
         index = int(flat.source[group[0]])
+        sources.append(index)
         outline = whole.get(index) if len(group) > 1 and len(group) == pieces[index] else None
         shapes = (outline,) if outline is not None else tuple(polygons[i] for i in group)
         faces_out.append(Face(shapes, str(hexes[index]), float(alpha[index]), seam))
-    return faces_out
+    return faces_out, sources, shade
 
 
 def _join_runs(flat: Polygons, polygons: list[np.ndarray], epsilon: float) -> list[list[int]]:

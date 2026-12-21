@@ -128,3 +128,20 @@ def _bad(value: str) -> Any:
 def test_bad_options_raise(make: object, message: str) -> None:
     with pytest.raises(ValueError, match=message):
         make()  # type: ignore[operator]
+
+
+def test_world_bounds_and_points_follow_ancestors_and_layouts() -> None:
+    world = scene3d.World()
+    row = world.add(scene3d.Stack3D(scene3d.box(1, 1, 1), scene3d.box(1, 2, 1), gap=1)).translate(0, 5, 0)
+    right = row.children[1]
+    assert right.bounds == ((0.5, -1.0, -0.5), (1.5, 1.0, 0.5))
+    assert right.world_bounds == ((0.5, 4.0, -0.5), (1.5, 6.0, 0.5))
+    assert right.world_point(y="end") == (1.0, 6.0, 0.0)
+    assert right.world_point("start", 0.25, "end") == (0.5, 4.5, 0.5)
+    assert right.world_position == (1.0, 5.0, 0.0) and row.world_bounds == row.bounds
+    spot = row.add(scene3d.Node())
+    assert spot.world_point(y="end") == spot.world_position
+    hidden = world.add(scene3d.Group3D())
+    assert hidden.world_bounds is None and hidden.world_point() == (0.0, 0.0, 0.0)
+    with pytest.raises(ValueError, match="y is one of"):
+        right.world_point(y="top")  # type: ignore[arg-type]

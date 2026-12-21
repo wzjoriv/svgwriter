@@ -33,8 +33,23 @@ class Polygons:
     source: np.ndarray
 
     @classmethod
-    def from_faces(cls, faces: np.ndarray, source: np.ndarray | None = None) -> Polygons:
-        """Polygons from an ``(M, K, D)`` array of faces with the same corner count.
+    def from_faces(cls, faces: np.ndarray, source: np.ndarray | None = None, corners: np.ndarray | None = None) -> Polygons:
+        """Polygons from an ``(M, K, D)`` array of faces, all ``K`` corners of each or those *corners* marks.
+
+        Parameters
+        ----------
+        faces : numpy.ndarray
+            The faces' corners.
+        source : numpy.ndarray, optional
+            The face each polygon comes from ``(M,)``. Defaults to None, ``0`` to ``M - 1``.
+        corners : numpy.ndarray, optional
+            A boolean ``(M, K)`` mask of the corners each face has (shorter faces in a padded array).
+            Defaults to None, every corner.
+
+        Returns
+        -------
+        Polygons
+            One polygon per face.
 
         Examples
         --------
@@ -42,10 +57,14 @@ class Polygons:
         >>> from svgwriter.library.scene3d.render.polygons import Polygons
         >>> Polygons.from_faces(np.zeros((3, 3, 2)), np.array([4, 5, 6])).points.shape
         (9, 2)
+        >>> Polygons.from_faces(np.zeros((2, 4, 2)), corners=np.array([[1, 1, 1, 1], [1, 1, 1, 0]], bool)).counts.tolist()
+        [4, 3]
         """
-        count, corners, dimension = faces.shape
+        count, width, dimension = faces.shape
         made = np.arange(count) if source is None else np.asarray(source, dtype=np.intp)
-        return cls(faces.reshape(count * corners, dimension), np.full(count, corners, dtype=np.intp), made)
+        if corners is None:
+            return cls(faces.reshape(count * width, dimension), np.full(count, width, dtype=np.intp), made)
+        return cls(faces[corners], corners.sum(axis=1).astype(np.intp), made)
 
     @classmethod
     def from_list(cls, polygons: list[np.ndarray], source: np.ndarray, dimension: int = 3) -> Polygons:

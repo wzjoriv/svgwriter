@@ -84,6 +84,11 @@ class UnknownAttributeError(AttributeError):
     ... except AttributeError as error:
     ...     print(error)
     Text has no attribute 'text'; use 'text_content' to read or set it
+    >>> try:
+    ...     svg.rect(0, 0, 1, 1).move_to(5, 5)
+    ... except AttributeError as error:
+    ...     print(error)
+    Rect has no method 'move_to'; use place(...) to move it
     """
 
     __module__ = "svgwriter.errors"
@@ -95,12 +100,15 @@ class UnknownAttributeError(AttributeError):
         self.members = members
 
     def __str__(self) -> str:
-        from ._constants import MEMBER_HINTS, SUGGESTIONS
+        from ._constants import MEMBER_HINTS, METHOD_HINTS, SUGGESTIONS
         from ._presets import KINDS
 
         member = MEMBER_HINTS.get(self.attribute)
         if member is not None and hasattr(self.members, member):
             return f"{self.owner} has no attribute {self.attribute!r}; use {member!r} to read or set it"
+        method = METHOD_HINTS.get(self.attribute)
+        if method is not None and hasattr(self.members, method):
+            return f"{self.owner} has no method {self.attribute!r}; use {method}(...) to move it"
 
         presets = KINDS["animation"].list()
         if self.attribute in presets:

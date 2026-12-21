@@ -18,11 +18,12 @@ from ..._internal._pictured import Pictured
 from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ...model.units import Angle
-from ._constants import DEFAULT_UP
+from ._constants import ALIGN_SHARE, ALIGNMENTS, AXES, CENTER, DEFAULT_UP
 from ._math import as_matrix_3d, as_point_3d, frame_at, transform_points
 
 if TYPE_CHECKING:
     from ...types import AngleLike, ArrayLike, ColorLike, Point3DLike
+    from .layout import Align
 
 __all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
 
@@ -251,6 +252,105 @@ class Node(Pictured):
         """
         values = self.t.values
         return (values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
+
+    @property
+    def world_position(self) -> tuple[float, float, float]:
+        """Where the node's origin sits in the world, after every ancestor's transform and layout.
+
+        See Also
+        --------
+        position : The same point in the parent's coordinates.
+        world_point : A point on the node's box in the world.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> outer = scene3d.Group3D().translate(1, 0, 0)
+        >>> outer.add(scene3d.Node().translate(0, 2, 0)).world_position
+        (1.0, 2.0, 0.0)
+        """
+        values = self.world_matrix.values
+        return (values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
+
+    @property
+    def world_bounds(self) -> tuple[tuple[float, float, float], tuple[float, float, float]] | None:
+        """The smallest box around the node's visible meshes, in world coordinates.
+
+        :attr:`bounds` is in the parent's coordinates; this one follows every ancestor's transform and
+        layout too, so its corners go straight to :meth:`View3D.project <svgwriter.scene3d.View3D.project>`.
+
+        Returns
+        -------
+        tuple of (float, float, float), or None
+            The lowest and the highest corner, or None when nothing visible is at or below the node.
+
+        See Also
+        --------
+        world_point : A point on this box.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> table = scene3d.Group3D().translate(0, 1, 0)
+        >>> top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)
+        >>> top.bounds
+        ((-1.0, 0.0, -0.5), (1.0, 0.1, 0.5))
+        >>> top.world_bounds
+        ((-1.0, 1.0, -0.5), (1.0, 1.1, 0.5))
+        """
+        parent = self.parent
+        if parent is None:
+            return self.bounds
+        slot = parent._slot(self)
+        base = np.asarray(parent.world_matrix)
+        points = mesh_points(self, base if slot is None else base @ slot)
+        if points is None:
+            return None
+        low, high = points.min(axis=0), points.max(axis=0)
+        return (tuple(float(v) + 0.0 for v in low), tuple(float(v) + 0.0 for v in high))  # type: ignore[return-value]
+
+    def world_point(self, x: Align | float = CENTER, y: Align | float = CENTER,
+                    z: Align | float = CENTER) -> tuple[float, float, float]:
+        """A point on the node's box in the world: its middle, the middle of its top, a corner...
+
+        Parameters
+        ----------
+        x, y, z : {"start", "center", "end"} or float, optional
+            Where along each axis of :attr:`world_bounds`: the low end (left, bottom, back), the middle or
+            the high end (right, top, front), or a share of the size (0 at the low end, 1 at the high end,
+            outside that range beyond it). Default to ``"center"``.
+
+        Returns
+        -------
+        tuple of float
+            The point in world coordinates; the node's :attr:`world_position` when it shows nothing.
+
+        Raises
+        ------
+        ValueError
+            If a place is not one of the names.
+
+        See Also
+        --------
+        world_bounds : The box.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> house = world.add(scene3d.box(2, 1, 1)).translate(3, 0.5, 0)
+        >>> house.world_point(y="end")
+        (3.0, 1.0, 0.0)
+        >>> house.world_point("start", 1.2, "end")
+        (2.0, 1.2, 0.5)
+        """
+        box = self.world_bounds
+        if box is None:
+            return self.world_position
+        low, high = box
+        shares = [ALIGN_SHARE[_choice(place, axis)] if isinstance(place, str) else float(place)
+                  for place, axis in zip((x, y, z), AXES, strict=True)]
+        return tuple(a + share * (b - a) + 0.0 for a, b, share in zip(low, high, shares, strict=True))  # type: ignore[return-value]
 
     def _compose(self, op: Matrix3D, local: bool, pivot: bool = True) -> None:
         if local:
@@ -541,6 +641,12 @@ def mesh_points(node: Node, matrix: np.ndarray) -> np.ndarray | None:
     clouds = [transform_points(at, item.vertices) for item, at in placed(node, matrix)  # type: ignore[attr-defined]
               if hasattr(item, "vertices")]
     return np.concatenate(clouds) if clouds else None
+
+
+def _choice(place: str, axis: str) -> str:
+    if place not in ALIGNMENTS:
+        raise ValueError(f"{axis} is one of {', '.join(map(repr, ALIGNMENTS))} or a number, got {place!r}")
+    return place
 
 
 def _degrees(value: AngleLike) -> float:

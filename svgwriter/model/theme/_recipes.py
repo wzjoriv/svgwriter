@@ -1,7 +1,8 @@
 """
 Theme colors resolved at output: presets that read the current theme while they are built (``svg.gradients.theme()``,
-``svg.filters.duotone()``, ``el.effect.neon()``) remember how they were made, and a document written with another
-theme rebuilds them against its own for the duration of the output.
+``svg.filters.duotone()``, ``el.effect.neon()``) and elements that draw from it (a 3D view with palette-named
+materials) remember how they were made, and a document written with another theme rebuilds them against its own for
+the duration of the output.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
     from .theme import Theme
 
 __all__ = ["Held", "apply_held", "defs_of", "hold", "note_theme_read", "quiet", "remember_definition",
-           "remember_effect", "renew", "retheme", "theme_probe"]
+           "remember_effect", "remember_redraw", "renew", "retheme", "theme_probe"]
 
 RECIPE: Final = "_theme_recipe"
 _PROBES: ContextVar[tuple[list[bool], ...]] = ContextVar("svgwriter_theme_probes", default=())
@@ -60,15 +61,17 @@ def quiet() -> Generator[None, None, None]:
 class _Recipe:
     """How a themed definition or effect was made, and the palette it was made with; shared by copies."""
 
-    __slots__ = ("after", "arguments", "before", "build", "palette")
+    __slots__ = ("after", "arguments", "before", "build", "palette", "redraw")
 
     def __init__(self, build: Callable[..., Any], arguments: tuple[tuple[Any, ...], dict[str, Any]],
-                 palette: Palette, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None) -> None:
+                 palette: Palette, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None,
+                 redraw: bool = False) -> None:
         self.build = build
         self.arguments = arguments
         self.palette = palette
         self.before = before
         self.after = after
+        self.redraw = redraw
 
     def __copy__(self) -> _Recipe:
         return self
@@ -97,6 +100,12 @@ def remember_effect(element: Element, apply: Callable[[Element], None], before: 
     """
     if not _QUIET.get():
         element.__dict__[RECIPE] = _Recipe(apply, ((), {}), _current_palette(), before, dict(element.attributes))
+
+
+def remember_redraw(element: Element, redraw: Callable[[Element], None]) -> None:
+    """Mark *element*, drawn from the current theme, to be redrawn in place by ``redraw(element)`` under a document's theme."""
+    if not _QUIET.get():
+        element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), _current_palette(), redraw=True)
 
 
 def hold(element: Element, held: Held) -> None:
@@ -251,7 +260,11 @@ def retheme(theme: Theme, root: Element, held: Held) -> None:
     for element, recipe in found:
         if recipe.palette == palette:
             continue
-        if recipe.before is None:
+        if recipe.redraw:
+            hold(element, held)
+            with quiet(), theme:
+                recipe.build(element)
+        elif recipe.before is None:
             _replay_definition(element, recipe, theme, root, held)
         else:
             _replay_effect(element, recipe, theme, root, held)

@@ -28,15 +28,16 @@ class Mesh(Node):
     """A surface made of flat polygons, painted with a material.
 
     Faces list vertex indices counter-clockwise as seen from outside; that side is the front, and
-    faces seen from behind are skipped unless the material is double-sided. Every face has the same
-    number of corners; a corner may repeat (a triangle written as a quad).
+    faces seen from behind are skipped unless the material is double-sided. Faces may have different
+    numbers of corners (triangles, quads and larger polygons in one mesh); a corner may repeat.
 
     Parameters
     ----------
     vertices : array_like
         Corner positions, shape ``(N, 3)``.
-    faces : array_like
-        Vertex indices, shape ``(M, K)`` with ``K >= 3``.
+    faces : array_like or sequence of sequence of int
+        Vertex indices: an ``(M, K)`` array with ``K >= 3``, or one sequence of at least three indices per
+        face, of any lengths.
     material : Material or str, optional
         A material, or the name of a registered one. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
@@ -55,8 +56,8 @@ class Mesh(Node):
     Raises
     ------
     ValueError
-        If the arrays have the wrong shape, a face names a missing vertex or the face colors do not match
-        the faces.
+        If the arrays have the wrong shape, a face has fewer than three corners or names a missing vertex,
+        or the face colors do not match the faces.
 
     Examples
     --------
@@ -66,6 +67,12 @@ class Mesh(Node):
     [[0.0, 0.0, 1.0]]
     >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], face_colors=["red"]).face_colors.tolist()
     [[1.0, 0.0, 0.0]]
+
+    A house front: a square wall under a triangular gable, one quad and one triangle:
+
+    >>> house = scene3d.Mesh([[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [1, 3, 0]], [[0, 1, 2, 3], [3, 2, 4]])
+    >>> house.face_sizes.tolist()
+    [4, 3]
     """
 
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
@@ -74,17 +81,16 @@ class Mesh(Node):
         super().__init__(name=name, visible=visible)
         self.render_order: int = int(render_order)
         points = np.array(vertices, dtype=float)
-        corners = np.array(faces, dtype=np.intp)
         if points.ndim != 2 or points.shape[1] != 3:
             raise ValueError(f"vertices have shape (N, 3), got {points.shape}")
-        if corners.ndim != 2 or corners.shape[1] < 3:
-            raise ValueError(f"faces have shape (M, K) with K >= 3 corners, got {corners.shape}")
+        corners, sizes = _face_table(faces)
         if corners.size and (corners.min() < 0 or corners.max() >= len(points)):
             raise ValueError(f"faces name vertices 0 to {len(points) - 1} only")
         points.setflags(write=False)
         corners.setflags(write=False)
         self._vertices = points
         self._faces = corners
+        self._sizes = sizes
         self.material: Material = as_material(material)
         self._face_colors = None if face_colors is None else as_face_colors(face_colors, len(corners))
 
@@ -106,15 +112,52 @@ class Mesh(Node):
 
     @property
     def faces(self) -> np.ndarray:
-        """Vertex indices of each face ``(M, K)`` (read-only).
+        """Vertex indices of each face ``(M, K)`` (read-only), ``K`` the most corners of any face.
+
+        A face with fewer corners repeats its last index to fill its row; :attr:`face_sizes` says how
+        many corners each face has.
 
         Examples
         --------
         >>> from svgwriter import scene3d
         >>> scene3d.box().faces.shape
         (6, 4)
+        >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).faces.tolist()
+        [[0, 1, 2, 3], [0, 2, 3, 3]]
         """
         return self._faces
+
+    @property
+    def face_sizes(self) -> np.ndarray:
+        """The number of corners of each face ``(M,)`` (read-only).
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().face_sizes.tolist()
+        [4, 4, 4, 4, 4, 4]
+        """
+        if self._sizes is None:
+            sizes = np.full(len(self._faces), self._faces.shape[1], dtype=np.intp)
+            sizes.setflags(write=False)
+            return sizes
+        return self._sizes
+
+    def face_list(self) -> list[list[int]]:
+        """The vertex indices of each face, each as long as the face's corners.
+
+        Returns
+        -------
+        list of list of int
+            One list per face.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).face_list()
+        [[0, 1, 2, 3], [0, 2, 3]]
+        """
+        return [row[:size].tolist() for row, size in zip(self._faces, self.face_sizes, strict=True)]
 
     @property
     def face_colors(self) -> np.ndarray | None:
@@ -162,9 +205,31 @@ class Mesh(Node):
         """
         grid = np.asarray(as_matrix_3d(matrix))
         points = transform_points(grid, self._vertices)
-        faces = self._faces if np.linalg.det(grid[:3, :3]) >= 0 else self._faces[:, ::-1]
+        faces: np.ndarray | list[list[int]] = self._faces
+        if np.linalg.det(grid[:3, :3]) < 0:
+            faces = [face[::-1] for face in self.face_list()] if self._sizes is not None else self._faces[:, ::-1]
         return Mesh(points, faces, material=self.material, name=self.name, face_colors=self._face_colors,
                     visible=self.visible, render_order=self.render_order)
+
+
+def _face_table(faces: ArrayLike | Sequence[Sequence[int]]) -> tuple[np.ndarray, np.ndarray | None]:
+    """*faces* as an ``(M, K)`` index table, shorter faces padded with their last index, and their sizes
+    (None when every face has ``K`` corners)."""
+    try:
+        corners = np.array(faces, dtype=np.intp)
+    except ValueError:
+        rows = [np.asarray(face, dtype=np.intp).reshape(-1) for face in faces]  # type: ignore[union-attr]
+    else:
+        if corners.ndim != 2 or corners.shape[1] < 3:
+            raise ValueError(f"faces have shape (M, K) with K >= 3 corners, got {corners.shape}")
+        return corners, None
+    sizes = np.fromiter((len(row) for row in rows), dtype=np.intp, count=len(rows))
+    if sizes.min() < 3:
+        raise ValueError(f"every face has at least 3 corners, face {int(sizes.argmin())} has {int(sizes.min())}")
+    widest = int(sizes.max())
+    table = np.stack([np.pad(row, (0, widest - len(row)), mode="edge") for row in rows])
+    sizes.setflags(write=False)
+    return table, sizes
 
 
 def as_face_colors(values: Sequence[ColorLike] | ArrayLike, count: int, unit: str = "face") -> np.ndarray:
@@ -179,3 +244,8 @@ def as_face_colors(values: Sequence[ColorLike] | ArrayLike, count: int, unit: st
         raise ValueError(f"face_colors has one color per {unit}, shape ({count}, 3), got {rgb.shape}")
     rgb.setflags(write=False)
     return rgb
+
+
+from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

@@ -219,6 +219,9 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         faces = node.faces  # type: ignore[attr-defined]
         data.update(vertices=_array_data(node.vertices, _FLOAT),  # type: ignore[attr-defined]
                     faces=_array_data(faces, _index_type(faces)), material=index)
+        sizes = node.face_sizes  # type: ignore[attr-defined]
+        if len(sizes) and (sizes != faces.shape[1]).any():
+            data["face_sizes"] = _array_data(sizes, _index_type(sizes))
         if node.face_colors is not None:  # type: ignore[attr-defined]
             data["face_colors"] = _array_data(node.face_colors, _FLOAT)  # type: ignore[attr-defined]
         if node.render_order:  # type: ignore[attr-defined]
@@ -275,7 +278,10 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
         node = cls(background=read_value(data.get("background")), name=name)
     elif cls.__name__ == "Mesh":
         vertices = _read_array(data["vertices"], _FLOAT)
-        faces = _read_array(data["faces"], "<i8")
+        faces: Any = _read_array(data["faces"], "<i8")
+        if "face_sizes" in data:
+            sizes = _read_array(data["face_sizes"], "<i8")
+            faces = [row[:size] for row, size in zip(faces, sizes.tolist(), strict=True)]
         tint = data.get("face_colors")
         node = cls(vertices, faces, material=materials[int(data["material"])], name=name, visible=visible,
                    face_colors=None if tint is None else _read_array(tint, _FLOAT),

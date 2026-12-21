@@ -30,15 +30,16 @@ scene3d.View3D(balls, front, width=480, height=180)
 #
 # The houses need roofs, and there is no roof primitive, so we make one. A `Mesh` is a list of corners and
 # a list of faces, each face the indices of its corners in counter-clockwise order as seen from outside.
-# All faces of one mesh have the same number of corners. A roof is a prism: a triangle at each end and two
-# slopes, each slope cut into two triangles.
+# Faces may have any number of corners. A roof is a prism: a triangle at each end and a four-cornered slope on
+# each side. (`scene3d.extrude([(-x, 0), (x, 0), (0, rise)], depth)` makes the same shape from its end outline;
+# building it by hand shows what a mesh is.)
 
 # %%
 def roof(width: float, depth: float, rise: float, color: str) -> scene3d.Mesh:
     """A gabled roof *width* wide and *depth* deep, its base on y = 0 and its ridge *rise* above it."""
     x, z = width / 2, depth / 2
     corners = [(-x, 0, z), (x, 0, z), (0, rise, z), (-x, 0, -z), (x, 0, -z), (0, rise, -z)]
-    faces = [(0, 1, 2), (4, 3, 5), (1, 4, 5), (1, 5, 2), (3, 0, 2), (3, 2, 5)]
+    faces = [(0, 1, 2), (4, 3, 5), (1, 4, 5, 2), (3, 0, 2, 5)]
     return scene3d.Mesh(corners, faces, material=scene3d.Lambert(color))
 
 
@@ -84,14 +85,14 @@ lenses
 # Text in a 3D view is best kept flat, so it stays sharp and selectable. `view.project(point)` tells where
 # a point of the world shows on the page, in the coordinates of the view's parent. Each label sits above a
 # point just over its roof, joined to it by a short line. `town[name]` finds a node by its name, and
-# `node.bounds` gives its lowest and highest corners in the world.
+# `node.world_point(y="end")` is the middle of the top of its box in the world.
 
 # %%
 map_card = svg.Document(560, 400)
 view = map_card.add(scene3d.View3D(town, iso, width=560, height=400))
 for name in ("Library", "Café", "School"):
-    (low_x, _, low_z), (high_x, high_y, high_z) = town[name].bounds
-    tip = view.project(((low_x + high_x) / 2, high_y + 0.1, (low_z + high_z) / 2))
+    x, top, z = town[name].world_point(y="end")
+    tip = view.project((x, top + 0.1, z))
     map_card.line(tip.x, tip.y, tip.x, tip.y - 30, stroke="#334155", stroke_width=1.5)
     map_card.circle(tip.x, tip.y, 3, fill="#334155")
     map_card.text(name, x=tip.x, y=tip.y - 36, font_size=16, font_weight="bold", fill="#0f172a",
