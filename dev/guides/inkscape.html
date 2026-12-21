@@ -601,17 +601,20 @@ an adapter of their own.</p>
 <section id="inkscape">
 <h3>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> folder of the repository (also attached to each release as
-<code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds three effects under <strong>Extensions &gt; svgwriter</strong>:</p>
+<code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds four effects under <strong>Extensions &gt; svgwriter</strong>:</p>
 <ul class="simple">
 <li><p><strong>Run svgwriter Code</strong> runs Python on the open drawing: <code class="docutils literal notranslate"><span class="pre">doc</span></code> is the drawing as a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, <code class="docutils literal notranslate"><span class="pre">svg</span></code> the
 module, <code class="docutils literal notranslate"><span class="pre">selection</span></code> the selected objects. Write ordinary svgwriter code, such as
 <code class="docutils literal notranslate"><span class="pre">doc[&quot;title&quot;].animate.typewriter(duration=2)</span></code>, loops and functions; the result appears on the canvas, and
 Live preview shows it before you apply it. Errors appear with the failing line. The box runs Python with
 your permissions, so run only code you trust.</p></li>
-<li><p><strong>Save with svgwriter</strong> saves the drawing to PowerPoint (with animations), Word, PDF, TikZ, EPS, G-code,
-HPGL, DXF, HTML, PNG, GIF, WebP or Excalidraw.</p></li>
+<li><p><strong>Save with svgwriter</strong> saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
+TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
+Excalidraw.</p></li>
 <li><p><strong>Apply svgwriter Theme</strong> styles objects that carry svgwriter roles with a built-in theme or a
 <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, and can give the selection a role first.</p></li>
+<li><p><strong>Insert svgwriter Icon</strong> adds one of the built-in icons (<a class="reference internal" href="icons.html"><span class="doc">Icons</span></a>) in a chosen size and color,
+centered on the selection or the page.</p></li>
 </ul>
 <p>Animations added from the code box are stored as SMIL in the drawing: Inkscape shows the first frame,
 keeps them when it saves, and the exporters play them (PowerPoint, GIF, HTML, APNG). Text is measured with
