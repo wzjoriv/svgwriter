@@ -92,7 +92,7 @@ a browser tab that later calls update in place. `svg.explore(fn)` adds sliders a
   {doc}`../guides/3d` for 3D worlds; {doc}`../guides/clipboard` to copy a drawing into another application.
 - {doc}`../guides/export` for every file format (`save`, `Document.open`, `export`); {doc}`../guides/documents` for
   `doc.add`, drawing order (`z_index`), connectors (`doc.line(a, b)`), links, `doc.defaults()`,
-  `Document.from_object`, `doc.to` and `doc.draw_on` with matplotlib, PIL and other objects.
+  `Document.from_object`, `doc.to_object` and `doc.draw_on` with matplotlib, PIL and other objects.
 - {doc}`../guides/projects` for `svgwriter new`, `preview` and `build`.
 - `svg.types` names every input form the API accepts (`svg.types.PointLike`, `svg.types.ColorLike`, ...), for
   annotating your own helpers; see {doc}`../guides/geometry`.
