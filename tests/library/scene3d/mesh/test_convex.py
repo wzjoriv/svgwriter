@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 from svgwriter.library.scene3d._outlines import caps, nest
 from svgwriter.library.scene3d.mesh._convex import convex_pieces, flat_corners
 
@@ -24,7 +25,7 @@ def _turns_left(points: np.ndarray) -> bool:
 @pytest.mark.parametrize("content", ["3", "e", "B", "%", "@", "W"])
 def test_letter_faces_become_convex_pieces_of_the_same_area(content: str) -> None:
     pytest.importorskip("skia", reason="letter outlines need skia")
-    word = scene3d.text(content, size=1.5)
+    word = scene3d.text(content, size=1.5, font_family=FONT)
     for face in word.face_list()[:2]:
         corners = word.vertices[face]
         flat = flat_corners(corners)

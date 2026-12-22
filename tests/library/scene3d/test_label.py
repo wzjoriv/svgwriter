@@ -5,6 +5,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 from svgwriter.library.scene3d.render.project import collect
 
 SIZE = 200
@@ -19,10 +20,10 @@ def _letters(view: scene3d.View3D, color: str) -> list[int]:
 
 
 def test_a_label_is_one_path_per_letter_centered_on_its_node() -> None:
-    label = scene3d.Label3D("Mars", size=0.5)
+    label = scene3d.Label3D("Mars", size=0.5, font_family=FONT)
     low, high = label.vertices.min(axis=0), label.vertices.max(axis=0)
     assert np.allclose(low + high, 0) and high[2] == low[2] == 0
-    assert 0 < high[1] - low[1] <= 0.5 < high[0] - low[0]
+    assert (high - low)[:2] == pytest.approx((1.1304, 0.3716), abs=1e-4)
     view = scene3d.View3D(label, _camera(), width=SIZE, height=SIZE)
     assert len(view.faces) == 4
     assert label.bounds is not None and repr(label) == "<Label3D 'Mars'>"

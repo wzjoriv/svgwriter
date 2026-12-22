@@ -5,6 +5,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 
 pytestmark = pytest.mark.pure
 
@@ -78,13 +79,14 @@ def test_extrude_takes_pieces_and_holes() -> None:
 
 def test_text_is_a_solid_of_the_letters() -> None:
     pytest.importorskip("skia", reason="letter outlines need skia")
-    word = scene3d.text("oil", depth=0.5, size=2)
+    word = scene3d.text("oil", depth=0.5, size=2, font_family=FONT)
     low, high = word.bounds  # type: ignore[misc]
     assert np.allclose(np.add(low, high), 0) and high[2] == 0.25
-    assert 0.5 < high[1] - low[1] < 2 and high[0] - low[0] > high[1] - low[1]
+    assert np.subtract(high, low)[:2] == pytest.approx((2.0371, 1.5479), abs=1e-4)
     assert len(word.face_list()[0]) > len(set(word.face_list()[0]))
-    assert len(scene3d.text("oil", size=4).vertices) == len(word.vertices)
-    assert scene3d.text("oil", font_weight="bold").bounds != scene3d.text("oil").bounds
+    assert len(scene3d.text("oil", size=4, font_family=FONT).vertices) == len(word.vertices)
+    bold, regular = (scene3d.text("oil", font_weight=weight, font_family=FONT).bounds for weight in ("bold", "normal"))
+    assert bold[1][0] > regular[1][0] and bold[1][1] == pytest.approx(regular[1][1])  # type: ignore[index]
     assert svg.registry.shape3d.get("text") is scene3d.text
     with pytest.raises(ValueError, match="draws nothing"):
         scene3d.text("   ")

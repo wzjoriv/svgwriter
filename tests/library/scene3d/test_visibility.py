@@ -12,6 +12,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 from svgwriter.library.scene3d._math import face_normals
 from svgwriter.library.scene3d.render import bsp, render
 from svgwriter.library.scene3d.render.project import collect
@@ -73,7 +74,7 @@ def _letters(convex: bool) -> scene3d.World:
     *convex*, every face is cut into the convex pieces the renderer paints (for the ray cast)."""
     world = scene3d.World()
     for content, turn, (cap, side) in (("e3", 0, ("#2040d0", "#d03020")), ("%B", 35, ("#20a040", "#c0a020"))):
-        word = scene3d.text(content, depth=0.4, size=1.4)
+        word = scene3d.text(content, depth=0.4, size=1.4, font_family=FONT)
         faces = word.face_list()
         if convex:
             split = word._convex_split()
