@@ -50,7 +50,7 @@ def test_animations_list_leaves_out_motion_methods():
 def test_catalog_method_names_are_reserved(name):
     assert hasattr(Catalog, name)
     with pytest.raises(ValueError, match="reserved"):
-        svg.registry.shape.register(lambda: None, name=name)
+        svg.registry.shape.register(lambda: svg.Path("M0 0 h1"), name=name)
     assert name not in svg.registry.shape.user
 
 
