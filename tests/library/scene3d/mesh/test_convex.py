@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 from svgwriter import scene3d
+from svgwriter.library.scene3d._outlines import caps, nest
 from svgwriter.library.scene3d.mesh._convex import convex_pieces, flat_corners
-from svgwriter.library.scene3d.mesh._outlines import caps, nest
 
 pytestmark = pytest.mark.pure
 

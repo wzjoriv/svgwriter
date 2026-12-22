@@ -136,10 +136,10 @@ class View3D(Group):
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
+        from ._shadow import shadow_outlines
         from .materials import later_names
         from .render import check_modes, render_shaded
         from .render.emit import face_path
-        from .render.shadow import shadow_outlines
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):

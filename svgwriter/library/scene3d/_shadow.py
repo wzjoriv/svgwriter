@@ -12,15 +12,15 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .._constants import SHADOW_SEGMENTS
-from .._math import face_normals, transform_points
-from .clip import clip, view_planes
-from .polygons import Polygons
+from ._constants import SHADOW_SEGMENTS
+from ._math import face_normals, transform_points
+from .render.clip import clip, view_planes
+from .render.polygons import Polygons
 
 if TYPE_CHECKING:
-    from ..camera import Camera
-    from ..mesh import Mesh
-    from ..world import Ground, Node
+    from .camera import Camera
+    from .mesh import Mesh
+    from .world import Ground, Node
 
 __all__ = ["above_ground", "shadow_outlines"]
 
@@ -34,13 +34,13 @@ def above_ground(camera: Camera, level: float) -> bool:
     Examples
     --------
     >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.render.shadow import above_ground
+    >>> from svgwriter.library.scene3d._shadow import above_ground
     >>> above_ground(scene3d.PerspectiveCamera().orbit(elevation=30), 0.0)
     True
     >>> above_ground(scene3d.PerspectiveCamera().orbit(elevation=-30), 0.0)
     False
     """
-    from ..camera import PerspectiveCamera
+    from .camera import PerspectiveCamera
 
     frame = np.asarray(camera.world_matrix)
     if isinstance(camera, PerspectiveCamera):
@@ -50,8 +50,8 @@ def above_ground(camera: Camera, level: float) -> bool:
 
 def _meshes(root: Node) -> list[tuple[Mesh, np.ndarray]]:
     """The visible meshes at or below *root* with their world matrices (labels cast no shadow)."""
-    from ..mesh import Mesh
-    from ..world import placed
+    from .mesh import Mesh
+    from .world import placed
 
     parent = root.parent
     slot = None if parent is None else parent._slot(root)
@@ -77,7 +77,7 @@ def _planar(root: Node, ground: Ground, toward: np.ndarray, epsilon: float) -> l
 
 
 def _contact(root: Node, ground: Ground, epsilon: float) -> list[tuple[np.ndarray, float]]:
-    from ..world import mesh_points
+    from .world import mesh_points
 
     spots: list[tuple[np.ndarray, float]] = []
     turn = np.linspace(0.0, 2 * np.pi, SHADOW_SEGMENTS, endpoint=False)
@@ -131,14 +131,14 @@ def shadow_outlines(root: Node, camera: Camera, width: float, height: float, gro
     --------
     >>> import numpy as np
     >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.render.shadow import shadow_outlines
+    >>> from svgwriter.library.scene3d._shadow import shadow_outlines
     >>> box = scene3d.box().translate(0, 0.5, 0)
     >>> camera = scene3d.PerspectiveCamera().orbit(elevation=40, distance=6)
     >>> outlines, strengths = shadow_outlines(box, camera, 100, 100, scene3d.Ground(), np.array([0.0, 1.0, 0.0]))
     >>> len(outlines), strengths
     (1, [1.0])
     """
-    from . import to_viewport
+    from .render import to_viewport
 
     if ground.shadow is None or not above_ground(camera, ground.y):
         return [], []

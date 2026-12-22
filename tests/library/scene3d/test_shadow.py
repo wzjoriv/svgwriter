@@ -5,7 +5,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
-from svgwriter.library.scene3d.render.shadow import above_ground, shadow_outlines
+from svgwriter.library.scene3d._shadow import above_ground, shadow_outlines
 
 SIZE = 200
 UP = np.array([0.0, 1.0, 0.0])

@@ -82,15 +82,14 @@ class Label3D(Node):
                  face_camera: bool = True, on_top: bool = False, name: str | None = None, visible: bool = True,
                  **properties: Any) -> None:
         from ...model.elements import Text
+        from ._outlines import caps, nest, outline_contours
         from .materials import Flat
         from .mesh import Mesh
-        from .mesh._outlines import caps, nest
-        from .mesh.primitives import _outline_contours
 
         if not size > 0:
             raise ValueError(f"a label's size is positive, got {size}")
         super().__init__(name=name, visible=visible)
-        pieces = nest(_outline_contours(Text(str(text), font_size=float(size), **properties).outline()))
+        pieces = nest(outline_contours(Text(str(text), font_size=float(size), **properties).outline()))
         if not pieces:
             raise ValueError(f"the label {text!r} draws nothing")
         flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])

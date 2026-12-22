@@ -5,11 +5,16 @@ piece by a zero-width cut so a cap is one polygon, and the solid built from the 
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 
-from .._constants import EPSILON
+from ._constants import CURVE_STEPS, EPSILON
 
-__all__ = ["caps", "nest", "solid"]
+if TYPE_CHECKING:
+    from ...types import ArrayLike, Geometry
+
+__all__ = ["caps", "nest", "outline_contours", "solid"]
 
 
 def _area(points: np.ndarray) -> float:
@@ -36,7 +41,7 @@ def nest(contours: list[np.ndarray]) -> list[tuple[np.ndarray, list[np.ndarray]]
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.scene3d.mesh._outlines import nest
+    >>> from svgwriter.library.scene3d._outlines import nest
     >>> square = np.array([[0.0, 0], [4, 0], [4, 4], [0, 4]])
     >>> [(len(outer), len(holes)) for outer, holes in nest([square, square / 4 + 1])]
     [(4, 1)]
@@ -87,7 +92,7 @@ def caps(points: np.ndarray, outer: np.ndarray, holes: list[np.ndarray]) -> list
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.scene3d.mesh._outlines import caps
+    >>> from svgwriter.library.scene3d._outlines import caps
     >>> points = np.array([[0.0, 0], [4, 0], [4, 4], [0, 4], [1, 1], [1, 2], [2, 2], [2, 1]])
     >>> caps(points, np.arange(4), [np.arange(4, 8)])
     [0, 1, 6, 7, 4, 5, 6, 1, 2, 3]
@@ -122,7 +127,7 @@ def solid(pieces: list[tuple[np.ndarray, list[np.ndarray]]], depth: float) -> tu
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.scene3d.mesh._outlines import solid
+    >>> from svgwriter.library.scene3d._outlines import solid
     >>> vertices, faces = solid([(np.array([[0.0, 0], [1, 0], [0, 1]]), [])], 2.0)
     >>> vertices.shape, [len(face) for face in faces]
     ((6, 3), [3, 3, 4, 4, 4])
@@ -146,3 +151,50 @@ def solid(pieces: list[tuple[np.ndarray, list[np.ndarray]]], depth: float) -> tu
             following = np.roll(ring, -1)
             faces.extend(np.stack([ring, following, following + count, ring + count], axis=-1).tolist())
     return vertices, faces
+
+
+def outline_contours(outline: Geometry | ArrayLike) -> list[np.ndarray]:
+    """The closed contours ``(N, 2)`` of an outline in the world's xy plane, curves cut into straight pieces."""
+    from ...model.pathdata import PathData
+
+    if not isinstance(outline, (str, PathData)) and not hasattr(outline, "outline"):
+        points = np.array(outline, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 2:
+            raise ValueError(f"outline points have shape (N, 2), got {points.shape}")
+        contours = [points]
+    else:
+        data = PathData(outline) if isinstance(outline, str) else outline
+        if not isinstance(data, PathData):
+            data = data.outline()  # type: ignore[union-attr]
+        contours = [_flatten(piece) * (1.0, -1.0) for piece in data.subpaths() if len(piece.normalize()) > 1]
+    return [contour[np.any(np.abs(contour - np.roll(contour, 1, axis=0)) > EPSILON, axis=1)] for contour in contours]
+
+
+def _flatten(data: object) -> np.ndarray:
+    """The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""
+    from ...model.pathdata import endpoint_to_center
+    from ...model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
+    from ...model.transform import Point
+
+    steps = np.linspace(0.0, 1.0, CURVE_STEPS + 1)[1:, None]
+    points: list[np.ndarray] = []
+    current = np.zeros(2)
+    for command in data.normalize():  # type: ignore[attr-defined]
+        if isinstance(command, ClosePath):
+            continue
+        end = np.array([command.x, command.y], dtype=float)  # type: ignore[attr-defined]
+        if isinstance(command, (MoveTo, LineTo)):
+            points.append(end[None])
+        elif isinstance(command, CurveTo):
+            one, two = np.array([command.x1, command.y1]), np.array([command.x2, command.y2])
+            t = steps
+            points.append((1 - t) ** 3 * current + 3 * (1 - t) ** 2 * t * one + 3 * (1 - t) * t ** 2 * two + t ** 3 * end)
+        elif isinstance(command, QuadTo):
+            one, t = np.array([command.x1, command.y1]), steps
+            points.append((1 - t) ** 2 * current + 2 * (1 - t) * t * one + t ** 2 * end)
+        elif isinstance(command, ArcTo):
+            arc = endpoint_to_center(Point(*current), Point(*end), command.rx, command.ry, command.rotation,
+                                     command.large_arc, command.sweep)
+            points.append(end[None] if arc is None else arc.sample(CURVE_STEPS)[1:])
+        current = end
+    return np.concatenate(points)

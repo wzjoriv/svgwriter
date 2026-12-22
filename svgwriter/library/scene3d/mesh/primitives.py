@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
-from .._constants import CURVE_STEPS, EPSILON, PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
+from .._constants import PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
 from .._math import face_normals
 from ..materials import Lambert, Material
 from . import Mesh, as_face_colors
@@ -383,10 +383,10 @@ def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Mate
     >>> len(frame.faces)
     10
     """
-    from ._outlines import nest, solid
+    from .._outlines import nest, outline_contours, solid
 
     _positive(depth)
-    contours = _outline_contours(outline)
+    contours = outline_contours(outline)
     if sum(len(contour) for contour in contours) < 3:
         raise ValueError(f"an outline to extrude has at least 3 distinct corners, got {sum(map(len, contours))}")
     pieces = nest(contours)
@@ -444,63 +444,16 @@ def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Mater
     [0.0, 0.0, 0.0]
     """
     from ....model.elements import Text
-    from ._outlines import nest, solid
+    from .._outlines import nest, outline_contours, solid
 
     _positive(depth, size)
     outline = Text(content, font_size=float(size), **properties).outline()
-    pieces = nest(_outline_contours(outline))
+    pieces = nest(outline_contours(outline))
     if not pieces:
         raise ValueError(f"the text {content!r} draws nothing")
     vertices, faces = solid(pieces, depth)
     middle = (vertices.max(axis=0) + vertices.min(axis=0)) / 2
     return Mesh(vertices - (middle[0], middle[1], 0.0) + 0.0, faces, material=material, name=name)
-
-
-def _outline_contours(outline: Geometry | ArrayLike) -> list[np.ndarray]:
-    """The closed contours ``(N, 2)`` of an outline in the world's xy plane, curves cut into straight pieces."""
-    from ....model.pathdata import PathData
-
-    if not isinstance(outline, (str, PathData)) and not hasattr(outline, "outline"):
-        points = np.array(outline, dtype=float)
-        if points.ndim != 2 or points.shape[1] != 2:
-            raise ValueError(f"outline points have shape (N, 2), got {points.shape}")
-        contours = [points]
-    else:
-        data = PathData(outline) if isinstance(outline, str) else outline
-        if not isinstance(data, PathData):
-            data = data.outline()  # type: ignore[union-attr]
-        contours = [_flatten(piece) * (1.0, -1.0) for piece in data.subpaths() if len(piece.normalize()) > 1]
-    return [contour[np.any(np.abs(contour - np.roll(contour, 1, axis=0)) > EPSILON, axis=1)] for contour in contours]
-
-
-def _flatten(data: object) -> np.ndarray:
-    """The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""
-    from ....model.pathdata import endpoint_to_center
-    from ....model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
-    from ....model.transform import Point
-
-    steps = np.linspace(0.0, 1.0, CURVE_STEPS + 1)[1:, None]
-    points: list[np.ndarray] = []
-    current = np.zeros(2)
-    for command in data.normalize():  # type: ignore[attr-defined]
-        if isinstance(command, ClosePath):
-            continue
-        end = np.array([command.x, command.y], dtype=float)  # type: ignore[attr-defined]
-        if isinstance(command, (MoveTo, LineTo)):
-            points.append(end[None])
-        elif isinstance(command, CurveTo):
-            one, two = np.array([command.x1, command.y1]), np.array([command.x2, command.y2])
-            t = steps
-            points.append((1 - t) ** 3 * current + 3 * (1 - t) ** 2 * t * one + 3 * (1 - t) * t ** 2 * two + t ** 3 * end)
-        elif isinstance(command, QuadTo):
-            one, t = np.array([command.x1, command.y1]), steps
-            points.append((1 - t) ** 2 * current + 2 * (1 - t) * t * one + t ** 2 * end)
-        elif isinstance(command, ArcTo):
-            arc = endpoint_to_center(Point(*current), Point(*end), command.rx, command.ry, command.rotation,
-                                     command.large_arc, command.sweep)
-            points.append(end[None] if arc is None else arc.sample(CURVE_STEPS)[1:])
-        current = end
-    return np.concatenate(points)
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
