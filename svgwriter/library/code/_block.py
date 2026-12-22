@@ -98,8 +98,9 @@ class CodeBlock(Group):
     >>> block.code = "x = 1"
     >>> [line.text_content for line in block.find_all("text")]
     ['x = 1']
-    >>> svg.CodeBlock("plain words", language=None, background=False).find_all("rect")
-    []
+    >>> bare = svg.CodeBlock("plain words", language=None, background=False)
+    >>> [rect.classes for rect in bare.find_all("rect")]
+    [[]]
     >>> session = svg.CodeBlock("$ echo hi\\nhi", language=None, prompt="$ ")
     >>> [span.text_content for span in session.find_all("tspan")]
     ['$ ', 'hi']

@@ -65,7 +65,7 @@ def draw_lines(lines: Sequence[Sequence[Token]], look: CodeLook) -> tuple[list[E
     """The elements drawing *lines* from the origin, with the width and height they take.
 
     The gutter holds the line numbers counted from ``look.start``; the highlighted lines (by number) get a
-    band across the whole width.
+    band across the whole width. Without a background an unpainted box keeps the padding in the bounds.
     """
     size, step, pad = look.size, look.size * look.line_height, look.padding
     advance = text_width("0" * 10, look.family, size) / 10
@@ -78,6 +78,8 @@ def draw_lines(lines: Sequence[Sequence[Token]], look: CodeLook) -> tuple[list[E
     drawn: list[Element] = []
     if look.background:
         drawn.append(Rect(0, 0, width, height, rx=look.radius or None).as_role(role("background", look.dark)))
+    else:
+        drawn.append(Rect(0, 0, width, height, fill="none", stroke="none"))
     for index in range(len(lines)):
         if look.start + index in look.highlight:
             drawn.append(Rect(0, pad + index * step, width, step).as_role(role("highlight", look.dark)))

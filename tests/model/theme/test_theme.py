@@ -7,7 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme import Fonts, Palette
-from svgwriter.model.theme._constants import FRAME_DARK
+from svgwriter.model.theme._constants import CODE_DARK, FRAME_DARK
 
 pytestmark = pytest.mark.pure
 
@@ -84,6 +84,8 @@ class TestTheme:
                 continue
             if role.startswith("frame.") and role.endswith(".dark"):
                 grounds = tuple(svg.Color(FRAME_DARK[ground]) for ground in ("screen", "toolbar", "field"))
+            elif role == "code.dark":
+                grounds = (svg.Color(CODE_DARK["background"]), svg.Color(FRAME_DARK["screen"]))
             elif role in ("label", "chart.inside"):
                 grounds = (p.primary,)
             else:
