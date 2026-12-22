@@ -1,4 +1,4 @@
-"""Glyph outlines kept once per face and glyph, scaled exactly to every size."""
+"""Glyph outlines read once per face and glyph from the font file, scaled to every size."""
 
 import pytest
 
@@ -6,14 +6,26 @@ from svgwriter._internal._typography import _outlines
 from svgwriter._internal._typography._fonts import font_for
 from svgwriter._internal._typography._outlines import glyph_outline
 from svgwriter.ops import from_skia
+from tests.conftest import box_font
 
 
 @pytest.mark.parametrize("family", ["sans-serif", "serif", "monospace"])
 @pytest.mark.parametrize("size", [0.5, 7, 13.37, 64, 101.3, 720])
-def test_scaled_outlines_equal_the_paths_skia_makes(family, size):
+def test_scaled_outlines_follow_the_paths_skia_makes(family, size):
     font = font_for("a", family, size)
     for glyph in font.textToGlyphs("aQ&W%g"):
-        assert glyph_outline(font, glyph) == from_skia(font.getPath(glyph))
+        ours, skias = glyph_outline(font, glyph), from_skia(font.getPath(glyph))
+        edges = (ours.bbox.x, ours.bbox.y, ours.bbox.width, ours.bbox.height)
+        assert edges == pytest.approx((skias.bbox.x, skias.bbox.y, skias.bbox.width, skias.bbox.height),
+                                      abs=size / 1024)
+
+
+def test_outlines_are_the_font_files_own_points():
+    skia = pytest.importorskip("skia")
+    typeface = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(box_font("SvgwExactBox")))
+    font = skia.Font(typeface, 50)
+    box = glyph_outline(font, font.textToGlyphs("A")[0]).bbox
+    assert (box.x, box.y, box.width, box.height) == pytest.approx((0, -35, 30, 35), abs=1e-5)
 
 
 def test_one_outline_serves_every_size():
