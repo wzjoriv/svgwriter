@@ -10,12 +10,9 @@ license is ``fonts/LICENSE_DEJAVU`` next to this module.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
-if TYPE_CHECKING:
-    from ...ops.typeface import Typeface
-
-__all__ = ["BUNDLED_FAMILY", "BUNDLED_FILES", "BUNDLED_FOLDER", "bundled_files", "bundled_typeface"]
+__all__ = ["BUNDLED_FAMILY", "BUNDLED_FILES", "BUNDLED_FOLDER", "bundled_files"]
 
 BUNDLED_FAMILY: Final = "DejaVu Sans"
 """The family name of the bundled font."""
@@ -40,24 +37,3 @@ def bundled_files() -> list[Path]:
     """
     return [BUNDLED_FOLDER / name for name in BUNDLED_FILES]
 
-
-def bundled_typeface() -> Typeface:
-    """The bundled family as a typeface whose files are read when its faces are first needed.
-
-    The font registry calls this once, when it loads its built-in families.
-
-    Returns
-    -------
-    Typeface
-        ``DejaVu Sans`` in regular and bold.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> typeface = svg.registry.font.get("DejaVu Sans")
-    >>> typeface.name, [face.weight[0] for face in typeface.faces]
-    ('DejaVu Sans', [400.0, 700.0])
-    """
-    from ...ops.typeface import Typeface
-
-    return Typeface._deferred(BUNDLED_FAMILY, bundled_files)
