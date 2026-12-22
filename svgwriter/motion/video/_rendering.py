@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -16,13 +16,13 @@ from ._constants import VIDEO_FORMATS
 from ._element import Video
 from ._footage import Footage
 from ._frames import Frame, frame_times, to_frame
-from ._write import write_frames
+from ._write import uses_web_codecs, write_frames
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import Renderer, Update
+    from ...types import PathLike, Renderer, Update
 
-__all__ = ["render_video", "video_suffix"]
+__all__ = ["render_video", "save_video_async", "video_suffix", "web_video"]
 
 
 def video_suffix(format: str) -> str:
@@ -75,6 +75,74 @@ def _key(document: Document, times: list[float], update: Update | None, *parts: 
     return digest.hexdigest()
 
 
+def web_video(container: str, ffmpeg: str | None = None) -> bool:
+    """Whether a document's video in *container* is encoded by the page's WebCodecs (see ``uses_web_codecs``).
+
+    Examples
+    --------
+    >>> from svgwriter.motion.video._rendering import web_video
+    >>> web_video("webm")
+    False
+    """
+    return uses_web_codecs(video_suffix(container), ffmpeg)
+
+
+def _frames(document: Document, fps: float, duration: float | None, renderer: Renderer | str,
+            update: Update | None) -> tuple[list[float], Callable[[], Iterator[Frame]]]:
+    """The frame times, and a function drawing the frames at them."""
+    draw = _resolve_renderer(renderer)
+    length = duration if duration is not None else animation_duration(document)
+    if length is None:
+        raise ValueError("pass duration=...; the document has no SMIL animation with a plain 'dur'")
+    times = frame_times(fps, length)
+
+    def frames() -> Iterator[Frame]:
+        for index, seconds in enumerate(times):
+            if update is not None:
+                update(document, seconds)
+            yield to_frame(index, seconds, draw(document, seconds))
+
+    return times, frames
+
+
+async def save_video_async(document: Document, path: PathLike, *, container: str = "mp4", fps: float | None = None,
+                           duration: float | None = None, renderer: Renderer | str = "raster",
+                           ffmpeg: str | None = None, cache: bool = True) -> Path:
+    """Render *document* over time into *path* through the page's WebCodecs encoder, awaiting it.
+
+    The options are those of the ``video`` format; without a cache in the browser, `cache` is ignored.
+
+    Returns
+    -------
+    pathlib.Path
+        The file written.
+
+    Examples
+    --------
+    >>> import asyncio
+    >>> import svgwriter as svg
+    >>> from svgwriter.motion.video._rendering import save_video_async
+    >>> asyncio.run(save_video_async(svg.Document(8, 8), "still.webm", duration=None))
+    Traceback (most recent call last):
+    ...
+    ValueError: pass duration=...; the document has no SMIL animation with a plain 'dur'
+    """
+    from ._animation import DEFAULT_FPS
+    from ._write import write_frames_async
+
+    del cache
+    rate = fps or DEFAULT_FPS
+    _, frames = _frames(document, rate, duration, renderer, None)
+    target = Path(path)
+    if target.suffix.lower() != video_suffix(container):
+        raise ValueError(f"{target.name} does not end in {video_suffix(container)}, the {container} container")
+    try:
+        return await write_frames_async(frames, target, rate, ffmpeg=ffmpeg)
+    finally:
+        for video in document.root.find_all(Video):
+            video._close()
+
+
 def render_video(document: Document, *, fps: float, duration: float | None, renderer: Renderer | str,
                  update: Update | None = None, format: str = "mp4", ffmpeg: str | None = None,
                  cache: bool = True) -> Footage:
@@ -98,17 +166,7 @@ def render_video(document: Document, *, fps: float, duration: float | None, rend
     ValueError: video format 'mkv' is not one of mp4, m4v, mov, webm, gif, apng
     """
     suffix = video_suffix(format)
-    draw = _resolve_renderer(renderer)
-    length = duration if duration is not None else animation_duration(document)
-    if length is None:
-        raise ValueError("pass duration=...; the document has no SMIL animation with a plain 'dur'")
-    times = frame_times(fps, length)
-
-    def frames() -> Iterator[Frame]:
-        for index, seconds in enumerate(times):
-            if update is not None:
-                update(document, seconds)
-            yield to_frame(index, seconds, draw(document, seconds))
+    times, frames = _frames(document, fps, duration, renderer, update)
 
     def make(path: Path) -> Path:
         try:

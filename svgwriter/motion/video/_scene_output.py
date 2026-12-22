@@ -133,12 +133,17 @@ class SceneOutput:
         Raises
         ------
         FFmpegNotFoundError
-            Before rendering anything, when ffmpeg is missing.
+            Before rendering anything, when ffmpeg is missing (``.gif``, ``.apng`` and ``.png`` frames are
+            written without it, and in the browser video goes through the page's WebCodecs encoder).
         FFmpegError
             When ffmpeg fails.
+        RuntimeError
+            In the browser, before rendering anything, when encoding video would have to wait on the page and
+            synchronous code cannot; :meth:`save_async` can.
 
         See Also
         --------
+        save_async : The same without blocking, which the browser needs for video.
         to_video : The video as footage.
         frames : The frames without encoding.
 
@@ -162,3 +167,49 @@ class SceneOutput:
                                  ffmpeg=ffmpeg).save(target)
         return write_frames(lambda: self.frames(fps=fps, duration=duration, renderer=renderer), target,
                             fps or self.fps, ffmpeg=ffmpeg)
+
+    async def save_async(self, path: PathLike | None = None, *, fps: float | None = None,
+                         duration: float | None = None, renderer: Renderer | str | None = None,
+                         ffmpeg: str | None = None) -> Path:
+        """:meth:`save`, without blocking the event loop: the same files and options.
+
+        Outside the browser the scene is saved on a worker thread. In the browser, where Python has no threads,
+        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
+        encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
+
+        Parameters
+        ----------
+        path, fps, duration, renderer, ffmpeg
+            As for :meth:`save`.
+
+        Returns
+        -------
+        pathlib.Path
+            The written file, or the pattern of the numbered frames.
+
+        See Also
+        --------
+        save : The synchronous version.
+
+        Examples
+        --------
+        >>> import asyncio, tempfile, pathlib
+        >>> import svgwriter as svg
+        >>> class Still(svg.video.Scene):
+        ...     width, height, duration = 8, 6, 0.25
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     asyncio.run(Still().save_async(pathlib.Path(folder) / "still.svg")).suffix
+        '.svg'
+        """
+        import asyncio
+
+        from ..._internal._platform import in_browser
+        from ._write import uses_web_codecs, write_frames_async
+
+        target = Path(path) if path is not None else Path(f"{self.name}.{SCENE_FORMAT}")
+        if uses_web_codecs(target.suffix, ffmpeg):
+            return await write_frames_async(lambda: self.frames(fps=fps, duration=duration, renderer=renderer),
+                                            target, fps or self.fps)
+        if in_browser():
+            return self.save(target, fps=fps, duration=duration, renderer=renderer, ffmpeg=ffmpeg)
+        return await asyncio.to_thread(self.save, target, fps=fps, duration=duration, renderer=renderer, ffmpeg=ffmpeg)
