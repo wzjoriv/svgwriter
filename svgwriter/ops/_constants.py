@@ -14,7 +14,6 @@ __all__ = [
     "BACKGROUND_ALPHA",
     "BACKGROUND_IMAGE",
     "BLEND",
-    "BOX_BLUR_SIGMA",
     "CAPS",
     "CHANNELS",
     "CHANNEL_MAX",
@@ -42,7 +41,6 @@ __all__ = [
     "FORMATS",
     "FRACTAL_NOISE",
     "FRAMED",
-    "GAUSSIAN_REACH",
     "GLYPH_CACHE",
     "JOINS",
     "LAYER_TEXT",
@@ -124,8 +122,6 @@ CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
 """The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
-BOX_BLUR_SIGMA: Final = 4.0
-GAUSSIAN_REACH: Final = 3
 EDGE_MODES: Final = {"duplicate": "kClamp", "wrap": "kRepeat", "none": "kDecal"}
 """The ``skia.TileMode`` member of each ``feConvolveMatrix`` edge mode."""
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})

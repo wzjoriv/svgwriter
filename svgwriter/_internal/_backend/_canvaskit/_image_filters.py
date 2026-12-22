@@ -329,7 +329,7 @@ class _Run:
         return _Layer(pixels, self.grid if clear.any() else found.bounds)
 
     def _blur(self, node: ImageFilter, matrix: Matrix) -> _Layer:
-        from ....ops._filters._float_filter import gaussian
+        from ..._blur import gaussian
 
         sigma_x, sigma_y = (value * scale for value, scale in zip(node._args, _scales(matrix), strict=True))
         found = self._input(node, 0, matrix)

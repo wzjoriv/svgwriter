@@ -19,7 +19,6 @@ from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, NamedTuple
 
-from ..._document.sizes import PageSize
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
 from ..._internal._losses import expecting
@@ -28,6 +27,7 @@ from ...errors import ProjectError
 from ...formats import find as find_format
 from ...formats.export._exchange import save
 from ...model.theme import Theme
+from ...model.units.sizes import PageSize
 from ...motion.video import Scene, animation_duration, frame_times
 from ..widgets._infer import controls_of
 from ._config import ProjectConfig

@@ -40,7 +40,7 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "measuring text")
 
-__all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "font_digest", "instance", "instance_folder", "match_rank",
+__all__ = ["STATIC_FONTS", "FaceStyle", "FontStyle", "Range", "axis_tag", "describe", "font_digest", "instance", "instance_folder", "layout_font", "match_rank",
            "static_font", "static_fonts", "static_instance", "style_of"]
 
 FontStyle = Literal["normal", "italic", "oblique"]
@@ -189,6 +189,37 @@ def static_fonts() -> Iterator[None]:
         yield
     finally:
         STATIC_FONTS.reset(token)
+
+
+
+def layout_font(typeface: Any, size: float) -> Any:
+    """A font of *typeface* at *size* whose advances are linear (unhinted), so text measures the same everywhere.
+
+    Without it, FreeType on Linux rounds advances to hinted pixel widths, so one font measured differently there
+    than on Windows, macOS or in the browser.
+
+    Parameters
+    ----------
+    typeface : skia.Typeface
+        The face.
+    size : float
+        Font size in user units.
+
+    Returns
+    -------
+    skia.Font
+        The font.
+
+    Examples
+    --------
+    >>> import skia
+    >>> from svgwriter._internal._typography._font_match import layout_font
+    >>> layout_font(skia.Typeface("sans-serif"), 16).isLinearMetrics()
+    True
+    """
+    font = sk.Font(typeface, size)
+    font.setLinearMetrics(True)
+    return font
 
 
 def static_font(font: Any) -> Any:

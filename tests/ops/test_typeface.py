@@ -14,6 +14,9 @@ from svgwriter._internal._typography import _fonts
 EM = 1000
 REGULAR, BOLD = 400, 700
 
+ADVANCE = 1e-5
+"""Relative precision of a measured advance: FreeType keeps linear advances in 16.16 fixed point."""
+
 
 def _font(family: str, width: int = 400, *, weight: int = REGULAR, italic: bool = False, width_class: int = 5,
           variable: bool = False) -> bytes:
@@ -101,9 +104,9 @@ def test_font_keyword_sets_the_family():
 
 def test_measure_uses_the_shaped_advance(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwMeasure")
-    assert typeface.measure("AA", font_size=100) == pytest.approx(100)
-    assert typeface.measure("AA", font_size=100, weight=BOLD) == pytest.approx(140)
-    assert typeface.face(style="italic").measure("A", font_size=50) == pytest.approx(30)
+    assert typeface.measure("AA", font_size=100) == pytest.approx(100, rel=ADVANCE)
+    assert typeface.measure("AA", font_size=100, weight=BOLD) == pytest.approx(140, rel=ADVANCE)
+    assert typeface.face(style="italic").measure("A", font_size=50) == pytest.approx(30, rel=ADVANCE)
 
 
 def test_metrics_come_from_the_font(family):
@@ -132,8 +135,8 @@ def test_variable_fonts_expose_their_axes_and_pin_instances():
 
 def test_font_presets_take_weight_and_style_descriptors():
     svg.registry.font({(BOLD, "italic"): _font("SvgwLow", 300)}, _font("SvgwLow", 500), replace=True)
-    assert _fonts.resolve_font("SvgwLow", 100, BOLD, True).measureText("A") == pytest.approx(40)
-    assert _fonts.resolve_font("SvgwLow", 100, REGULAR, False).measureText("A") == pytest.approx(60)
+    assert _fonts.resolve_font("SvgwLow", 100, BOLD, True).measureText("A") == pytest.approx(40, rel=ADVANCE)
+    assert _fonts.resolve_font("SvgwLow", 100, REGULAR, False).measureText("A") == pytest.approx(60, rel=ADVANCE)
 
 
 def test_css_embeds_the_file_with_its_descriptors(family):

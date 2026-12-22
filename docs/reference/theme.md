@@ -12,4 +12,7 @@ available at the top level; `svg.themes` looks themes up and `svg.registry.theme
 
 .. automodule:: svgwriter.model.theme.sheet
    :members:
+
+.. automodule:: svgwriter.model.theme.scopes
+   :members:
 ```

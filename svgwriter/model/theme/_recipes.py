@@ -7,7 +7,7 @@ the duration of the output.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Iterable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, Final
@@ -64,7 +64,7 @@ class _Recipe:
     __slots__ = ("after", "arguments", "before", "build", "palette", "redraw")
 
     def __init__(self, build: Callable[..., Any], arguments: tuple[tuple[Any, ...], dict[str, Any]],
-                 palette: Palette, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None,
+                 palette: Palette | None, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None,
                  redraw: bool = False) -> None:
         self.build = build
         self.arguments = arguments
@@ -102,10 +102,13 @@ def remember_effect(element: Element, apply: Callable[[Element], None], before: 
         element.__dict__[RECIPE] = _Recipe(apply, ((), {}), _current_palette(), before, dict(element.attributes))
 
 
-def remember_redraw(element: Element, redraw: Callable[[Element], None]) -> None:
-    """Mark *element*, drawn from the current theme, to be redrawn in place by ``redraw(element)`` under a document's theme."""
+def remember_redraw(element: Element, redraw: Callable[[Element], None], *, always: bool = False) -> None:
+    """Mark *element*, drawn from the current theme, to be redrawn in place by ``redraw(element)`` under a document's theme.
+
+    With *always*, it is redrawn under every theme, the current one included (it read names the theme did not have).
+    """
     if not _QUIET.get():
-        element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), _current_palette(), redraw=True)
+        element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), None if always else _current_palette(), redraw=True)
 
 
 def hold(element: Element, held: Held) -> None:
@@ -252,10 +255,13 @@ def _replay_definition(element: Element, recipe: _Recipe, theme: Theme, root: El
     renew(element, fresh, root, held)
 
 
-def retheme(theme: Theme, root: Element, held: Held) -> None:
-    """Rebuild every preset under *root* that was made from a palette other than *theme*'s, until *held* is undone."""
+def retheme(theme: Theme, root: Element, held: Held, elements: Iterable[Element] | None = None) -> None:
+    """Rebuild every preset under *root* that was made from a palette other than *theme*'s, until *held* is undone.
+
+    *elements* limits it to those elements of the tree (a theme scope's); by default every element.
+    """
     palette = theme.palette
-    found = [(element, recipe) for element in root.iter()
+    found = [(element, recipe) for element in (root.iter() if elements is None else elements)
              if (recipe := element.__dict__.get(RECIPE)) is not None and recipe.palette is not palette]
     for element, recipe in found:
         if recipe.palette == palette:

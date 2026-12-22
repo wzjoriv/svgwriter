@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+from .._constants import FONT_LIBRARY
 from .._registry import Registry
+from .._typography._bundled import BUNDLED_FAMILY
 
 if TYPE_CHECKING:
     from ...ops.typeface import Typeface
-
-
 
 
 class FontPresets(Registry["Typeface"]):
@@ -27,6 +28,11 @@ class FontPresets(Registry["Typeface"]):
     already registered raises unless ``replace=True``. Every
     :class:`~svgwriter.Typeface` made from files registers itself here.
 
+    One family is built in: ``"DejaVu Sans"`` (regular and bold, Latin, Greek and common symbols), shipped
+    with the package so text can use a font that is the same on every system. Its files are read the first
+    time text uses it. In the browser, where no fonts are installed, it also draws generic names
+    (``sans-serif``, ``serif``, ...) and families that are not registered.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -34,12 +40,19 @@ class FontPresets(Registry["Typeface"]):
     >>> # svg.text("Hi", x=0, y=20, font_family=families[0])
     >>> "sans-serif" in svg.registry.font
     False
+    >>> "DejaVu Sans" in svg.registry.font
+    True
     """
 
-    def __init__(self, kind: str, builtins: Callable[[], object] | None = None) -> None:
-        super().__init__(kind, builtins)
-        self._index: dict[str, list[tuple[Any, Any]]] | None = None
+    def __init__(self, kind: str) -> None:
+        super().__init__(kind, self._add_bundled)
+        self._index: dict[str, str] | None = None
+        self._styles: dict[str, list[tuple[Any, Any]]] = {}
         self._listeners: list[Callable[[], object]] = []
+
+    def _add_bundled(self) -> None:
+        """Register the family shipped with the package, its files left unread until text uses it."""
+        self._add_builtin(BUNDLED_FAMILY, importlib.import_module(FONT_LIBRARY)._bundled_typeface())
 
     def __call__(self, *sources: Any, name: str | None = None, replace: bool = False) -> list[str]:
         """Register the families in *sources* and return their names.
@@ -63,14 +76,18 @@ class FontPresets(Registry["Typeface"]):
         Raises
         ------
         ValueError
-            If a family name is taken and *replace* is False (register a family's files together in one
-            call), or a source is not a font.
+            If a family name is taken, built-in DejaVu Sans included, and *replace* is False (register a
+            family's files together in one call), or a source is not a font.
         """
         from ...ops.typeface import font_families
 
         families = font_families(sources, name)
         if not replace:
+            self._builtins()
             for typeface in families:
+                if typeface.name in self.builtins and typeface.name not in self.user:
+                    raise ValueError(f"font family {typeface.name!r} is built in (it ships with svgwriter); pass "
+                                     "replace=True to draw it from these files instead")
                 if self.find(typeface.name, plugins=False) is not None:
                     raise ValueError(
                         f"font family {typeface.name!r} is already registered; register all of a family's files in "
@@ -89,16 +106,21 @@ class FontPresets(Registry["Typeface"]):
         self._listeners.append(clear)
 
     def faces(self, family: str) -> list[tuple[Any, Any]]:
-        """The ``(skia typeface, CSS descriptors)`` of every face registered for *family*, any case."""
+        """The ``(skia typeface, CSS descriptors)`` of every face registered for *family*, any case.
+
+        Only the asked family's faces are loaded, so a family no text uses keeps its files unread.
+        """
         if self._index is None:
+            self._index = {label.lower(): label for label in self._names(plugins=True)}
+            self._styles = {}
+        key = family.lower()
+        if key not in self._styles:
             from .._typography._font_match import FaceStyle
 
-            names = self._names(plugins=True)
-            index: dict[str, list[tuple[Any, Any]]] = {}
-            for label in names:
-                index[label.lower()] = [(face.typeface, FaceStyle(face.weight, face.style, face.stretch, face.axes)) for face in self.get(label).faces]
-            self._index = index
-        return self._index.get(family.lower(), [])
+            label = self._index.get(key)
+            self._styles[key] = [] if label is None else [
+                (face.typeface, FaceStyle(face.weight, face.style, face.stretch, face.axes)) for face in self.get(label).faces]
+        return self._styles[key]
 
     def _add(self, name: str, item: Typeface, *, replace: bool = False) -> Typeface:
         added = super()._add(name, item, replace=replace)
@@ -115,6 +137,6 @@ class FontPresets(Registry["Typeface"]):
         self._changed()
 
     def _changed(self) -> None:
-        self._index = None
+        self._index, self._styles = None, {}
         for clear in self._listeners:
             clear()

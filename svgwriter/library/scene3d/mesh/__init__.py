@@ -93,6 +93,7 @@ class Mesh(Node):
         self._sizes = sizes
         self.material: Material = as_material(material)
         self._face_colors = None if face_colors is None else as_face_colors(face_colors, len(corners))
+        self._pieces: tuple[list[np.ndarray], np.ndarray] | None | bool = False
 
     def __repr__(self) -> str:
         label = f" {self.name!r}" if self.name else ""
@@ -182,6 +183,37 @@ class Mesh(Node):
         [[0.0, 1.0, 0.0]]
         """
         return unit(face_normals(self._vertices[self._faces]))
+
+    def _convex_split(self) -> tuple[list[np.ndarray], np.ndarray] | None:
+        """Faces that are not convex cut into convex pieces: their vertex indices and the face each piece is
+        part of, every convex face as itself; None when all faces are convex (worked out once)."""
+        if self._pieces is not False:
+            return self._pieces  # type: ignore[return-value]
+        from ._convex import convex_pieces
+
+        polygons = self._vertices[self._faces]
+        before = polygons - np.roll(polygons, 1, axis=1)
+        after = np.roll(polygons, -1, axis=1) - polygons
+        turns = np.einsum("fkc,fc->fk", np.cross(before, after), unit(face_normals(polygons)))
+        scale = np.linalg.norm(before, axis=2) * np.linalg.norm(after, axis=2)
+        bent = np.flatnonzero((turns < -1e-9 * np.maximum(scale, 1e-300)).any(axis=1))
+        result = None
+        if len(bent):
+            corners = self.face_list()
+            pieces: list[np.ndarray] = []
+            owners: list[int] = []
+            cut = set(bent.tolist())
+            for number, face in enumerate(corners):
+                parts = convex_pieces(self._vertices[face]) if number in cut else None
+                if parts is None:
+                    pieces.append(np.asarray(face, dtype=np.intp))
+                    owners.append(number)
+                else:
+                    pieces.extend(np.asarray(face, dtype=np.intp)[part] for part in parts)
+                    owners.extend([number] * len(parts))
+            result = (pieces, np.asarray(owners, dtype=np.intp))
+        self._pieces = result
+        return result
 
     def transformed(self, matrix: Matrix3D | ArrayLike) -> Mesh:
         """A new mesh with *matrix* baked into its vertices (same faces, material and name, no transform).

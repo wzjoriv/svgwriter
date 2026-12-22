@@ -66,6 +66,7 @@ BACKENDS: Final[Registry[Backend]] = Registry("backend", _builtin_backends, adds
 """The drawing backends by name: ``"skia"`` and ``"canvaskit"``."""
 
 _state: dict[str, Any] = {"chosen": None, "namespace": None, "backend": None}
+_on_switch: list[Callable[[], object]] = []
 
 
 def _resolve(action: str) -> tuple[Backend, Any]:
@@ -188,3 +189,35 @@ def select(name: str | None) -> None:
     from ._proxy import rebind
 
     rebind()
+    for forget in _on_switch:
+        forget()
+
+
+def on_switch(forget: Callable[[], object]) -> Callable[[], object]:
+    """Call *forget* whenever :func:`select` changes the backend, so caches holding its objects drop them.
+
+    Parameters
+    ----------
+    forget : callable
+        Called with no arguments, typically a cache's ``cache_clear``.
+
+    Returns
+    -------
+    callable
+        *forget*, so the function can be used as a decorator.
+
+    Examples
+    --------
+    >>> from functools import lru_cache
+    >>> from svgwriter._internal._backend import on_switch, select
+    >>> @lru_cache
+    ... def made() -> list[int]:
+    ...     return []
+    >>> _ = on_switch(made.cache_clear)
+    >>> made().append(1)
+    >>> select(None)
+    >>> made()
+    []
+    """
+    _on_switch.append(forget)
+    return forget

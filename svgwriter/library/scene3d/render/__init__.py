@@ -17,6 +17,7 @@ Examples
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -27,7 +28,7 @@ from .._math import as_point_3d, transform_points, unit
 from .bsp import build, cached, convex, face_planes, geometry_key
 from .clip import clip, view_planes
 from .polygons import Polygons
-from .project import collect
+from .project import drawn
 from .visibility import facing, paint_order
 
 if TYPE_CHECKING:
@@ -37,7 +38,7 @@ if TYPE_CHECKING:
     from ..world import Node
     from .emit import Face
 
-__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render", "render_shaded", "to_viewport"]
+__all__ = ["HIDDEN_MODES", "VISIBILITY_MODES", "Rendered", "render", "render_shaded", "to_viewport"]
 
 VISIBILITY_MODES = ("exact", "sort")
 HIDDEN_MODES = ("drop", "keep")
@@ -76,6 +77,23 @@ class _Shading:
         return np.concatenate([np.clip(material.shade(normals, self.light) if tint is None
                                        else material.shade(normals, self.light, tint), 0.0, 1.0)
                                for material, normals, tint in self.meshes])
+
+
+@dataclass(frozen=True)
+class Rendered:
+    """What :func:`render_shaded` gives: the faces, the world face each shows, the shading and the faces on the ground.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d.render import Rendered
+    >>> Rendered([], [], None).under
+    0
+    """
+
+    faces: list[Face]
+    sources: list[int]
+    shade: _Shading
+    under: int = 0
 
 
 def check_modes(visibility: str, hidden: str) -> None:
@@ -125,30 +143,32 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     ValueError
         If a mode is unknown or the light direction is not three numbers.
     """
-    return render_shaded(root, camera, width, height, visibility=visibility, hidden=hidden, seam=seam, light=light)[0]
+    return render_shaded(root, camera, width, height, visibility=visibility, hidden=hidden, seam=seam, light=light).faces
 
 
 def render_shaded(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
-                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
-                  light: Point3DLike | None = None) -> tuple[list[Face], list[int], _Shading]:
+                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH, light: Point3DLike | None = None,
+                  ground: float | None = None) -> Rendered:
     """:func:`render`, with the world face each painted face shows and a way to shade the faces again.
 
     The shading reads the materials' colors when called, so calling it under another theme gives that
-    theme's colors for palette-named materials; the geometry and the light stay as they were.
+    theme's colors for palette-named materials; the geometry and the light stay as they were. Labels
+    ``on_top`` paint last; with *ground*, the height of a ground seen from above, the faces lying on it
+    paint first, so shadows can go between them and the rest.
 
     Returns
     -------
-    tuple
-        The faces, the index of the world face each shows, and a function giving the color ``(F, 3)`` of
-        every world face.
+    Rendered
+        The faces, the index of the world face each shows, a function giving the color ``(F, 3)`` of
+        every world face, and how many of the first faces lie on the ground.
 
     Examples
     --------
     >>> from svgwriter import scene3d
     >>> from svgwriter.library.scene3d.render import render_shaded
-    >>> faces, sources, shade = render_shaded(scene3d.box(), scene3d.PerspectiveCamera().orbit(azimuth=30), 100, 100)
-    >>> len(faces) == len(sources), shade().shape
-    (True, (6, 3))
+    >>> drawn = render_shaded(scene3d.box(), scene3d.PerspectiveCamera().orbit(azimuth=30), 100, 100)
+    >>> len(drawn.faces) == len(drawn.sources), drawn.shade().shape, drawn.under
+    (True, (6, 3), 0)
     """
     from .emit import Face
 
@@ -160,17 +180,19 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         toward = unit(view[:3, :3] @ as_point_3d(light, "light direction"))
     aspect = width / height
     parts: list[Polygons] = []
+    outlines: list[Polygons] = []
     solids: list[np.ndarray] = []
     planes: list[np.ndarray] = []
     shown: list[np.ndarray] = []
     shading: list[tuple[Material, np.ndarray, np.ndarray | None]] = []
     opacity: list[np.ndarray] = []
     clusters: list[np.ndarray] = []
+    tops: list[np.ndarray] = []
     keys: list[tuple[np.ndarray, np.ndarray, np.ndarray, float, float]] = []
     orders: list[np.ndarray] = []
     priorities: list[np.ndarray] = []
     total = 0
-    for mesh, matrix in collect(root):
+    for mesh, matrix, top in drawn(root, camera):
         count = len(mesh.faces)
         if not count:
             continue
@@ -184,7 +206,16 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
                                double_sided=mesh.material.double_sided)
         here = face_planes(faces)
         material = mesh.material
-        parts.append(Polygons.from_faces(faces, np.arange(total, total + count), corners))
+        ids = np.arange(total, total + count)
+        entire = Polygons.from_faces(faces, ids, corners)
+        outlines.append(entire)
+        split = mesh._convex_split()
+        if split is None:
+            parts.append(entire)
+        else:
+            points = transform_points(matrix, mesh.vertices)
+            flip = np.linalg.det(matrix[:3, :3]) < 0
+            parts.append(Polygons.from_list([points[piece[::-1] if flip else piece] for piece in split[0]], ids[split[1]]))
         solids.append(faces)
         planes.append(here)
         shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
@@ -193,13 +224,16 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         orders.append(np.full(count, mesh.render_order))
         priorities.append(np.full(count, material.render_order))
         clusters.append(np.arange(total, total + count))
-        keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
-                     mesh.render_order, material.render_order))
+        tops.append(np.full(count, top))
+        if not top:
+            keys.append((mesh.vertices, mesh.faces if corners is None else np.column_stack([mesh.faces, sizes]), matrix,
+                         mesh.render_order, material.render_order))
         total += count
     shade = _Shading(shading, toward)
     if not total:
-        return [], [], shade
+        return Rendered([], [], shade)
     world = Polygons.join(parts)
+    over = np.concatenate(tops)
     face_plane = np.concatenate(planes)
     show = np.concatenate(shown)
     alpha = np.concatenate(opacity)
@@ -211,26 +245,32 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
                     group[:] = group[0]
             ranks = np.empty(total, dtype=np.intp)
             ranks[np.lexsort((np.concatenate(priorities), np.concatenate(orders)))] = np.arange(total)
-            valid = np.abs(face_plane[:, :3]).sum(axis=1) > 0
-            return build(world.take(valid), np.concatenate(clusters), ranks, epsilon, face_plane)
+            valid = (np.abs(face_plane[:, :3]).sum(axis=1) > 0) & ~over
+            return build(world.take(valid[world.source]), np.concatenate(clusters), ranks, epsilon, face_plane)
 
         tree = cached(geometry_key(keys), make)  # type: ignore[arg-type]
         frame = np.asarray(camera.world_matrix)
         eye = frame[:, 3] if _perspective(camera) else frame[:, 2] * np.array([1.0, 1.0, 1.0, 0.0])
         fragments = tree.fragments.take(tree.order(eye))
-        fragments = fragments.take(show[fragments.source])
+        fragments = Polygons.join([fragments.take(show[fragments.source]), world.take((show & over)[world.source])])
         fragments = Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source)
         fragments = clip(fragments, view_planes(camera, aspect), epsilon)
     else:
-        fragments = world.take(show)
+        fragments = world.take(show[world.source])
         fragments = clip(Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source),
                          view_planes(camera, aspect), epsilon)
         depth = -fragments.points[:, 2]
         farthest = fragments.extent(depth)[1] if len(fragments) else np.zeros(0)
         center = np.add.reduceat(depth, fragments.starts) / fragments.counts if len(fragments) else np.zeros(0)
         fragments = fragments.take(paint_order(np.stack([farthest, center], axis=-1)))
+        fragments = fragments.take(np.argsort(over[fragments.source], kind="stable"))
+    lying = np.zeros(total, dtype=bool)
+    if ground is not None:
+        lying = (np.abs(face_plane[:, 1]) > 1 - PLANE_TOLERANCE) & (np.abs(face_plane[:, 1] * ground + face_plane[:, 3])
+                                                                     <= epsilon) & ~over
+        fragments = fragments.take(np.argsort(~lying[fragments.source], kind="stable"))
     if not len(fragments):
-        return [], [], shade
+        return Rendered([], [], shade)
     flat = Polygons(to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)
     pieces = np.bincount(flat.source, minlength=total)
     if hidden == "drop":
@@ -240,11 +280,11 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         flat = flat.take(~gone)
         fragments = fragments.take(~gone)
     if not len(flat):
-        return [], [], shade
+        return Rendered([], [], shade)
     hexes = np.ravel(Color(shade()).hex)
     polygons = flat.split_list()
     groups = _join_runs(flat, polygons, 1e-9 * max(width, height))
-    whole = _whole_faces(world, [int(flat.source[group[0]]) for group in groups
+    whole = _whole_faces(Polygons.join(outlines), [int(flat.source[group[0]]) for group in groups
                                  if len(group) > 1 and len(group) == pieces[flat.source[group[0]]]],
                          view, camera, aspect, width, height, epsilon)
     faces_out: list[Face] = []
@@ -255,7 +295,10 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
         outline = whole.get(index) if len(group) > 1 and len(group) == pieces[index] else None
         shapes = (outline,) if outline is not None else tuple(polygons[i] for i in group)
         faces_out.append(Face(shapes, str(hexes[index]), float(alpha[index]), seam))
-    return faces_out, sources, shade
+    under = 0
+    while under < len(sources) and lying[sources[under]]:
+        under += 1
+    return Rendered(faces_out, sources, shade, under)
 
 
 def _join_runs(flat: Polygons, polygons: list[np.ndarray], epsilon: float) -> list[list[int]]:

@@ -303,7 +303,10 @@ class SkiaAdapter(Adapter):
         return list(skia.Font(typeface).textToGlyphs(text))
 
     def _font(self, font):
-        return skia.Font(font.typeface._handle, font.size, font.scale_x, font.skew_x)
+        """A skia font measuring like CanvasKit's, whose advances and bounds are always linear (unhinted)."""
+        made = skia.Font(font.typeface._handle, font.size, font.scale_x, font.skew_x)
+        made.setLinearMetrics(True)
+        return made
 
     def glyph_widths(self, font, glyphs):
         self.calls.append("glyph_widths")

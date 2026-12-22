@@ -26,6 +26,8 @@ from svgwriter.ops._text_ops import layout_glyphs
 SKIPPED = {
     "Polygons": "flat corner arrays inside the 3D renderer; the faces they become preview as a View3D",
     "Tree": "the 3D renderer's plane partition, ordering data with no shape of its own",
+    "Rendered": "the 3D renderer's result data (faces, shading, ground faces); a View3D previews what it draws",
+    "Ground": "settings of a World (height and shadow style); it shows through the View3D of that world",
     "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
@@ -34,6 +36,7 @@ SKIPPED = {
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",
+    "Scope": "a theme scope found while a document is written; the drawing it belongs to previews it",
     "Attr": "an attribute descriptor on element classes",
     "LengthAttr": "an attribute descriptor on element classes",
     "StyleKeywords": "a typed dict of presentation keywords; nothing to draw",

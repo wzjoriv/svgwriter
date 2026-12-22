@@ -12,8 +12,8 @@ from .._internal._typing import P
 from ..document import Document
 
 if TYPE_CHECKING:
+    from ..model.units.sizes import PageSize
     from ..types import LengthLike
-    from .sizes import PageSize
 
 __all__ = ["drawing"]
 

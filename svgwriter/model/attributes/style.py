@@ -64,11 +64,15 @@ class Style(MutableMapping[str, object]):
 
     def __init__(self, declarations: StyleLike | None = None, /, **properties: object) -> None:
         self._data: dict[str, object] = {}
-        if isinstance(declarations, str):
-            self.update(self.parse(declarations))
-        elif declarations is not None:
-            self.update(declarations)
-        self.update(properties)
+        self._filling = True
+        try:
+            if isinstance(declarations, str):
+                self.update(self.parse(declarations))
+            elif declarations is not None:
+                self.update(declarations)
+            self.update(properties)
+        finally:
+            self._filling = False
 
     @staticmethod
     def parse(text: str) -> dict[str, str]:
@@ -121,7 +125,8 @@ class Style(MutableMapping[str, object]):
             self._data.pop(_css_name(key), None)
         else:
             self._data[_css_name(key)] = value
-        bump()
+        if not self._filling:
+            bump()
 
     def __delitem__(self, key: str) -> None:
         del self._data[_css_name(key)]

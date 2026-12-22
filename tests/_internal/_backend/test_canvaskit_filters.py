@@ -62,12 +62,13 @@ def _skia_pixels(made: object, pixels: np.ndarray) -> np.ndarray:
     import skia
 
     image = skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
-    surface = skia.Surface(pixels.shape[1], pixels.shape[0])
+    info = skia.ImageInfo.Make(pixels.shape[1], pixels.shape[0], skia.kRGBA_F32_ColorType, skia.kPremul_AlphaType)
+    surface = skia.Surface.MakeRaster(info)
     paint = skia.Paint()
     paint.setImageFilter(made)
     surface.getCanvas().drawImage(image, 0, 0, skia.SamplingOptions(), paint)
-    return surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType,
-                                               alphaType=skia.kPremul_AlphaType).astype(float)
+    return surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_F32_ColorType,
+                                               alphaType=skia.kPremul_AlphaType).astype(float) * 255
 
 
 def _sample_pixels() -> np.ndarray:
@@ -93,7 +94,7 @@ def test_blend_modes_match_skia(mode: str) -> None:
                           pixels)
     source = np.broadcast_to(np.array([200 * 180, 60 * 180, 120 * 180, 180 * 255]) / 255 ** 2, pixels.shape)
     ours = blend(getattr(BlendMode, mode), source, pixels.astype(np.float32) / 255) * 255
-    assert np.abs(ours - theirs).max() <= 2
+    assert np.abs(ours - theirs).max() <= 1e-3
 
 
 def test_lighting_matches_skia_exactly(canvaskit: object) -> None:
@@ -108,7 +109,7 @@ def test_lighting_matches_skia_exactly(canvaskit: object) -> None:
                                                              0xFFFFEEDD, 3, 1.5, 8), pixels)
     made = sk.ImageFilters.SpotLitSpecular(sk.Point3(*location), sk.Point3(*target), 2, 40, 0xFFFFEEDD, 3, 1.5, 8)
     ours = run_filter(made, pixels.astype(np.float32) / 255, (12, 12)) * 255
-    assert np.abs(ours - theirs).max() <= 1
+    assert np.abs(ours - theirs).max() <= 0.25
 
 
 def test_table_color_filters_match_skia(canvaskit: object) -> None:

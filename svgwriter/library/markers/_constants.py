@@ -6,12 +6,12 @@ from __future__ import annotations
 
 from typing import Final
 
-from ..._internal._constants import ARROW_HEAD_ROLE
+from ..._internal._constants import ARROW_HEAD_ROLE, MARKER_STROKES
 
 __all__ = ["BAR_WIDTH", "BOX", "CHEVRON_WIDTH", "FALLBACK_INK", "MARKER_SIZE", "REF_DIGITS", "ROLE"]
 
 BOX: Final = 10.0
-MARKER_SIZE: Final = 5.0
+MARKER_SIZE: Final = MARKER_STROKES
 BAR_WIDTH: Final = 2.0
 CHEVRON_WIDTH: Final = 2.5
 ROLE: Final = ARROW_HEAD_ROLE

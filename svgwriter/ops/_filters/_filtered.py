@@ -147,9 +147,7 @@ def _paint_items(canvas: skia.Canvas, root: Element, items: list[Element], wrap:
     filtered elements between its runs; for backends without skia's SVG renderer."""
     from ...model.elements.structure import Image
     from ...model.elements.text import Text
-    from .._raster import draw_image
-    from .._raster._native_text import draw_text
-    from .._raster._shapes import paint_shapes
+    from .._raster import draw_image, draw_text, paint_shapes
 
     run: list[Element] = []
     for item in [*items, None]:
