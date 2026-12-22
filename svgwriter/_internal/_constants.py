@@ -720,7 +720,7 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
-PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
+PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
