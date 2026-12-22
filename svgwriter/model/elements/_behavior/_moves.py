@@ -20,9 +20,9 @@ from ._space import SpaceMethods
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
-    from ....ops.along import PathFrame
     from ....types import Geometry, LengthLike, Pivot, TransformLike
     from ...pathdata.data import BBox
+    from ...pathdata.frame import PathFrame
     from ..core import Element
 
 __all__ = ["TransformMethods", "fitted_box"]
@@ -457,13 +457,13 @@ class TransformMethods(SpaceMethods, _Host):
         [25.0, -7.0, 10.0, 4.0]
         """
         from ...._internal._page import to_page
-        from ....ops.along import frame_at_length
-        from ....ops.measure import length
+        from ..shapes import Path
 
         if by not in ("fraction", "length"):
             raise ValueError(f"by must be 'fraction' or 'length', got {by!r}")
         distance = to_page(position, self)  # type: ignore[arg-type]
-        frame = frame_at_length(path, distance * length(path) if by == "fraction" else distance)
+        outline = path if hasattr(path, "frame_at_length") else Path(path)  # type: ignore[arg-type]
+        frame = outline.frame_at_length(distance * outline.length if by == "fraction" else distance)  # type: ignore[union-attr]
         return self._put_on(frame, getattr(path, "parent", None), at, to_page(offset, self), orient)  # type: ignore[arg-type]
 
     def _put_on(self, frame: PathFrame, space: Element | None, at: str | None, shift: float, orient: bool) -> Self:

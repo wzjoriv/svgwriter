@@ -4,16 +4,14 @@ Walking along an outline: frames, evenly spaced samples and shapes placed along 
 
 from __future__ import annotations
 
-import math
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Any, NamedTuple, TypeVar
+from typing import TYPE_CHECKING, TypeVar
 
 import numpy as np
 
 from .._internal._backend import lazy_backend
-from .._internal._pictured import Pictured
+from ..model.pathdata.frame import PathFrame
 from ..model.transform.matrix import Point
-from ..model.units.angles import Angle
 from ._constants import MEASURE_PRECISION
 from .measure import _lengths, _position, _skia_path, length
 
@@ -28,63 +26,6 @@ else:
 __all__ = ["PathFrame", "distribute", "frame_at", "frame_at_length", "sample", "sample_frames"]
 
 T = TypeVar("T", bound="Transformable")
-
-
-class PathFrame(NamedTuple):
-    """Where a place along an outline is and which way the outline runs there.
-
-    The tangent and the normal are at right angles; a shape turned by `angle` has its +x axis along
-    the tangent and its -y axis (up, for text) along the normal.
-
-    Parameters
-    ----------
-    point : Point
-        The position on the outline.
-    tangent : Point
-        The unit direction of travel.
-    normal : Point
-        The unit normal: the tangent turned 90 degrees counter-clockwise on screen, to the left of the
-        direction of travel (outwards on rectangles, circles and ellipses).
-    angle : Angle
-        The tangent's direction as the angle :meth:`~svgwriter.model.elements.Transformable.rotate`
-        takes: degrees from +x towards +y (clockwise on screen).
-
-    See Also
-    --------
-    frame_at, frame_at_length : Read one.
-
-    Examples
-    --------
-    >>> from svgwriter.ops import frame_at_length
-    >>> frame_at_length("M0 0 L0 10", 4)
-    PathFrame(point=Point(x=0.0, y=4.0), tangent=Point(x=0.0, y=1.0), normal=Point(x=1.0, y=0.0), angle=Angle(value=90.0, unit='deg'))
-    """
-
-    point: Point
-    tangent: Point
-    normal: Point
-    angle: Angle
-
-    def __svgwriter__(self) -> Any:
-        """The point with the tangent and normal as arrows (``doc.add(frame)``, notebook display).
-
-        Examples
-        --------
-        >>> from svgwriter.ops import frame_at_length
-        >>> frame_at_length("M0 0 L0 10", 4)._repr_svg_().startswith("<svg")
-        True
-        """
-        from .._internal._previews import path_frame_picture
-
-        return path_frame_picture(self)
-
-    _repr_svg_ = Pictured._repr_svg_
-    _repr_png_ = Pictured._repr_png_
-
-    @classmethod
-    def _of(cls, point: Point, tangent: Point) -> PathFrame:
-        return cls(point, tangent, Point(tangent.y, 0.0 - tangent.x),
-                   Angle(math.degrees(math.atan2(tangent.y, tangent.x)), "deg"))
 
 
 def frame_at_length(item: Geometry, distance: float) -> PathFrame:

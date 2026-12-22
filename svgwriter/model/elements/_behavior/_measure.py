@@ -10,12 +10,12 @@ from ...._internal._constants import DEFAULT_MITER_LIMIT
 from ...._internal._frames import spaced_box
 from ...._internal._page import to_page
 from ...pathdata.data import BBox
+from ...pathdata.frame import PathFrame
 from ...transform.matrix import Point
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ....ops.along import PathFrame
     from ....types import Cap, Join, LengthLike, PointLike, PointsLike
     from ...pathdata.data import PathData
     from ..shapes import Path
@@ -369,6 +369,4 @@ class Measurement(_Host):
         >>> frame.point, frame.tangent, frame.normal, frame.angle.degrees
         (Point(x=10.0, y=5.0), Point(x=0.0, y=1.0), Point(x=1.0, y=0.0), 90.0)
         """
-        from ....ops.along import frame_at_length
-
-        return frame_at_length(cast("PathOperand", self), distance)
+        return PathFrame._of(self.at_length(distance), self.tangent_at_length(distance))

@@ -175,3 +175,14 @@ class TestPlaceAlong:
             svg.circle(0, 0, 1).place_along("M0 0 L1 0", 0.5, by=unknown)
         with pytest.raises(ValueError, match="zero length"):
             svg.circle(0, 0, 1).place_along("M0 0", 0.5)
+
+
+class TestElementFrames:
+    @pytest.mark.parametrize("shape", [svg.rect(0, 0, 10, 5), svg.circle(5, 5, 4), svg.path("M0 0 C10 0 10 10 20 10 L30 0")])
+    def test_element_frame_equals_ops_frame(self, shape: Any):
+        for distance in (0, 0.37 * shape.length, shape.length / 2, shape.length, shape.length + 5):
+            assert shape.frame_at_length(distance) == frame_at_length(shape, distance)
+
+    def test_place_along_takes_path_data_and_strings(self):
+        placed = svg.rect(-1, -1, 2, 2).place_along("M0 0 L100 0", 0.5)
+        assert placed.position == (50, 0)

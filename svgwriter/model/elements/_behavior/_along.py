@@ -14,9 +14,9 @@ if TYPE_CHECKING:
 
     import numpy as np
 
-    from ....ops.along import PathFrame
     from ....ops.corners import Corner
     from ....types import CornerFilter, Fillet, LengthLike, StampOrient
+    from ...pathdata.frame import PathFrame
     from .._accessors import PathEffects
     from ..shapes import Path
     from ._geometry import PathOperand
