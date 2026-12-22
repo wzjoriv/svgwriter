@@ -13,7 +13,6 @@ from ._document.access import Access
 from ._document.aids import DrawingAids
 from ._document.building import Building
 from ._document.output import Output
-from ._document.sizes import PageSize, resolve_size
 from ._document.sizing import Sizing
 from ._document.theming import Theming
 from ._document.typography import Typography
@@ -22,6 +21,7 @@ from ._internal._tree import attach_cursor
 from ._internal._typing import Stack
 from .model.elements.core import Element, ElementFactory
 from .model.elements.structure import Svg
+from .model.units.sizes import PageSize, resolve_size
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness

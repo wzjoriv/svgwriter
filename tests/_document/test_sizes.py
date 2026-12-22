@@ -8,8 +8,8 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.__main__ import main
-from svgwriter._document._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS
-from svgwriter._document.sizes import resolve_size
+from svgwriter.model.units._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS
+from svgwriter.model.units.sizes import resolve_size
 
 
 class TestDocumentSize:
