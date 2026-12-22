@@ -16,15 +16,19 @@ import svgwriter as svg
 SIZE = 100.0
 PADDING = 4.0
 VARIANTS = ("light", "dark", "mono")
+STANDING = ((-22, 18), (0, -24), (22, 18), (0, 6))
+STRIDE = ((-24, 20), (5, -24), (22, 14), (3, 5))
 
 
-def logo(theme: svg.Theme | str = "light") -> svg.Document:
+def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Document:
     """The logo as a document, colored by a theme.
 
     Parameters
     ----------
     theme : Theme or str
         A theme or the name of a registered one (``"light"``, ``"dark"``, ``"mono"``, ...).
+    stride : bool, optional
+        Draw the occasional alternative mark, leaning forward mid-stride. Defaults to False.
 
     Returns
     -------
@@ -34,9 +38,10 @@ def logo(theme: svg.Theme | str = "light") -> svg.Document:
     palette = svg.Theme.of(theme).palette
     doc = svg.Document(root=svg.Svg(view_box=(-SIZE / 2, -SIZE / 2, SIZE, SIZE)))
     ground = svg.rect(-SIZE / 2, -SIZE / 2, SIZE, SIZE, rx=SIZE * 0.22)
-    pen = svg.path().move_to(-22, 18).line_to(0, -24).line_to(22, 18)
+    left, apex, right, center = STRIDE if stride else STANDING
+    pen = svg.path().move_to(*left).line_to(*apex).line_to(*right)
     mark = pen.to_path(stroke="black", stroke_width=12, fill="none").stroked(12)
-    dot = svg.circle(0, 6, 7)
+    dot = svg.circle(*center, 7)
     if palette.accent.hex == palette.primary.hex:
         doc += (ground - mark - dot).update(fill=palette.primary)
         return doc
@@ -65,6 +70,12 @@ logo("dark")
 logo("mono")
 
 # %% [markdown]
+# The occasional alternative: the same mark leaning forward mid-stride.
+
+# %%
+logo(stride=True)
+
+# %% [markdown]
 # Any theme works, including a variant made on the spot.
 
 # %%
@@ -79,6 +90,7 @@ logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#
 if __name__ == "__main__":
     for variant in VARIANTS:
         logo(variant).save(f"02_logo-{variant}.svg")
+    logo(stride=True).save("02_logo-stride.svg")
     light = logo()
     for size in (16, 32, 48, 64, 128, 256, 512, 1024):
         light.save(f"02_logo-{size}.png", pixels=size, padding=PADDING)
