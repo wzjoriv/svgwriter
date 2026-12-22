@@ -59,7 +59,6 @@ from ._aliases import __all__ as _aliases_all
 from ._aliases import filter as filter  # noqa: A004
 from ._document.drawing import drawing
 from ._document.guides import Guide
-from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._registry import Catalog
 from .document import Document
@@ -132,6 +131,7 @@ from .model.units import (
     rad,
     turn,
 )
+from .model.units.sizes import PageSize, sizes
 from .tools.show import show
 
 if TYPE_CHECKING:

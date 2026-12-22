@@ -7,15 +7,22 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Literal
 
 from ...model.elements import Group
+from ...model.units.sizes import PageSize, resolve_size
 from ._constants import CONTENT, PART, SCREEN
 
 if TYPE_CHECKING:
     from ...model.elements import Element, Rect
     from ...model.pathdata.data import BBox
 
-__all__ = ["DeviceFrame", "FitMode", "fitted", "marked", "role"]
+__all__ = ["DeviceFrame", "FitMode", "device_size", "fitted", "marked", "role"]
 
 FitMode = Literal["contain", "cover", "fill"]
+
+
+def device_size(size: str | PageSize | tuple[float, float]) -> tuple[float, float]:
+    """The width and height in user units of a screen given as a size name, a :class:`~svgwriter.PageSize` or a pair."""
+    width, height = (side.to_user_units() for side in resolve_size(size).lengths)
+    return width, height
 
 
 class DeviceFrame(Group):
