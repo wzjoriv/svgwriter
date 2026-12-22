@@ -5,6 +5,7 @@ Namespaces, defaults, unit conversion factors and shared tables.
 from __future__ import annotations
 
 import re
+from types import MappingProxyType
 from typing import Final
 
 __all__ = [
@@ -33,6 +34,7 @@ __all__ = [
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "MATERIAL_LIBRARY",
+    "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
     "ID_ATTRIBUTE_RE",
     "TIMING_ATTRIBUTE_RE",
@@ -718,6 +720,8 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 """The module that registers the built-in mesh primitives of ``svg.registry.shape3d``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
+OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
+"""The ops module behind each element method that the model layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"

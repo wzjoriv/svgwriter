@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 from ...._internal._constants import DEFAULT_MITER_LIMIT
 from ...._internal._frames import spaced_box
 from ...._internal._page import to_page
+from ...._internal._providers import provider
 from ...pathdata.data import BBox
 from ...pathdata.frame import PathFrame
 from ...transform.matrix import Point
@@ -152,7 +153,7 @@ class Measurement(_Host):
         >>> edge.get("stroke"), edge.at(0)
         ('gray', Point(x=0.0, y=6.0))
         """
-        from ....ops.offset import offset
+        offset = provider("offset").offset
 
         return self._result(offset(cast("PathOperand", self), to_page(distance, cast("PathOperand", self)),
                                    join=join, miter_limit=miter_limit))
