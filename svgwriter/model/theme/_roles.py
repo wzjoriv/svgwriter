@@ -15,11 +15,18 @@ from ._constants import (
     CHART_EDGE_WIDTH,
     CHART_LINE_WIDTH,
     CHART_SERIES,
+    CODE_DARK,
+    CODE_HIGHLIGHT_ALPHA,
+    CODE_MIX,
+    CODE_TOKENS,
     ELEVATION_ROLES,
     FRAME_CAMERA,
     FRAME_CHROME_MIX,
     FRAME_DARK,
     FRAME_FIELD_MIX,
+    FRAME_SELECTION_ALPHA,
+    FRAME_SIDEBAR_MIX,
+    FRAME_WINDOW_DARK,
     HEADING_LEVELS,
     HEADING_TOP_STEPS,
     LINE_WIDTH,
@@ -113,6 +120,44 @@ def _frame_roles() -> dict[str, dict[str, object]]:
             "frame.camera": _fill(FRAME_CAMERA)}
 
 
+def _window_roles() -> dict[str, dict[str, object]]:
+    """The extra roles of the window frames (``frame.sidebar``, ...), each with a ``.dark`` twin."""
+    light = {"sidebar": f"=mix({{palette.foreground}}, {{palette.background}}, {FRAME_SIDEBAR_MIX})",
+             "selection": f"=alpha({{palette.primary}}, {FRAME_SELECTION_ALPHA})", "accent": "{palette.primary}"}
+    return {**{f"frame.{name}": _fill(color) for name, color in light.items()},
+            **{f"frame.{name}.dark": _fill(color) for name, color in FRAME_WINDOW_DARK.items()}}
+
+
+def _code_roles() -> dict[str, dict[str, object]]:
+    """The roles of code (``code.keyword``, ``code.gutter``, ...), each with a ``.dark`` twin.
+
+    Token roles set only the color and the style, so a token takes its line's font and size.
+    """
+    def token(color: str, style: str) -> dict[str, object]:
+        look: dict[str, object] = {"fill": color, "stroke": "none"}
+        if style == "italic":
+            look["font-style"] = "italic"
+        elif style != "regular":
+            look["font-weight"] = "{fonts.weights." + style + "}"
+        return look
+
+    roles: dict[str, dict[str, object]] = {
+        "code.dark": _text(CODE_DARK["text"], "text", family="{fonts.monospace}"),
+        "code.gutter": _fill(f"=mix({{palette.foreground}}, {{palette.background}}, {CODE_MIX})"),
+        "code.gutter.dark": _fill(CODE_DARK["gutter"]),
+        "code.highlight": _fill(f"=alpha({{palette.primary}}, {CODE_HIGHLIGHT_ALPHA})"),
+        "code.highlight.dark": _fill(CODE_DARK["highlight"]),
+        "code.background": {"fill": "{palette.surface}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},
+        "code.background.dark": {"fill": CODE_DARK["background"], "stroke": CODE_DARK["border"],
+                                 "stroke-width": THIN_LINE_WIDTH},
+    }
+    for name, (base, mix, style) in CODE_TOKENS.items():
+        color = f"{{palette.{base}}}" if not mix else f"=mix({{palette.{base}}}, {{palette.foreground}}, {mix})"
+        roles[f"code.{name}"] = token(color, style)
+        roles[f"code.{name}.dark"] = token(CODE_DARK[name], style)
+    return roles
+
+
 STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     **{role: _elevated(role) for role in ELEVATION_ROLES},
     "background": _fill("{palette.background}"),
@@ -172,4 +217,6 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "chart.arrow": {**_stroke("{palette.muted}", THIN_LINE_WIDTH), "stroke-linecap": "round"},
     "chart.edge": {"stroke": "{palette.background}", "stroke-width": CHART_EDGE_WIDTH},
     **_frame_roles(),
+    **_window_roles(),
+    **_code_roles(),
 }

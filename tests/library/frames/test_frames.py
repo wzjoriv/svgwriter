@@ -134,7 +134,8 @@ def test_the_screen_is_a_placement_target_wherever_the_frame_moves() -> None:
 
 
 def test_frames_are_components_that_reopen_from_a_file(tmp_path: Path) -> None:
-    assert svg.components.list("frames") == ["frames.browser", "frames.phone"]
+    assert svg.components.list("frames") == ["frames.browser", "frames.editor", "frames.laptop", "frames.phone",
+                                             "frames.tablet", "frames.terminal", "frames.window"]
     doc = svg.Document(1200, 900)
     doc.add(svg.frames.phone(svg.VStack(svg.text("Hi", font_size=20), width=360, height=760), dark=True,
                              status="10:10"))
@@ -184,4 +185,4 @@ def test_sizes_turn_and_convert_for_frames() -> None:
     assert svg.frames.browser(None, svg.PageSize.of("10in", "5in")).screen.width == 960.0
     assert svg.frames.browser(None, "slide-16:9").screen.height == 720.0
     with pytest.raises(svg.errors.UnknownNameError):
-        svg.frames.phone(None, "tablet")
+        svg.frames.phone(None, "watch")

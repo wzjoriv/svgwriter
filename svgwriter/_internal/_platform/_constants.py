@@ -189,6 +189,8 @@ PYTHON_CAPABILITIES: Final = {
                  "pip": "'pysvgwriter[notebook]'"},
     "questionary": {"module": "questionary", "distribution": "questionary", "purpose": "arrow-key prompts",
                     "pip": "'pysvgwriter[cli]'"},
+    "pygments": {"module": "pygments", "distribution": "pygments", "purpose": "highlighted code (svg.CodeBlock)",
+                 "pip": "'pysvgwriter[code]'"},
 }
 """Python libraries: import name, distribution (for the version), purpose and what to pip install."""
 

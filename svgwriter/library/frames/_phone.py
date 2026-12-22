@@ -23,7 +23,7 @@ from ._constants import (
     PHONE_TIME,
     SCREEN,
 )
-from ._frame import DeviceFrame, FitMode, device_size, fitted, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, lifted, marked, role
 
 if TYPE_CHECKING:
     from ..._document.sizes import PageSize
@@ -33,7 +33,7 @@ __all__ = ["phone"]
 
 
 def phone(content: Element | None, screen: str | PageSize | tuple[float, float] = "phone", *, status: bool | str = True,
-          notch: bool = True, radius: float | None = None, dark: bool = False,
+          notch: bool = True, radius: float | None = None, shadow: float = 0, dark: bool = False,
           fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.
 
@@ -58,6 +58,9 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     radius : float, optional
         Corner radius of the screen; the body's is this plus the bezel. Defaults to None, 13% of the screen's
         shorter side.
+    shadow : float, optional
+        How high the phone floats over the page: an elevation level (1 for a card, 3 for an overlay), 0 for
+        no shadow. Defaults to 0.
     dark : bool, optional
         Use the dark frame roles (``frame.bezel.dark``, ``frame.status.dark``, ...): a graphite body and light
         status bar text, for content with a dark background. Defaults to False.
@@ -75,7 +78,8 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     Raises
     ------
     ValueError
-        If the screen has no area, or `radius` is negative or more than half its shorter side.
+        If the screen has no area, `radius` is negative or more than half its shorter side, or `shadow` is
+        negative.
 
     See Also
     --------
@@ -102,6 +106,8 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     760.0
     >>> svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx
     39.0
+    >>> sum(rect.get("filter") is not None for rect in svg.frames.phone(None, shadow=2).find_all("rect"))
+    1
     """
     width, height = device_size(screen)
     if width <= 0 or height <= 0:
@@ -116,7 +122,7 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
         x = -PHONE_RIM if side == "left" else outer_width - PHONE_RIM
         frame.add(Rect(x, bezel + start * height, 2 * PHONE_RIM, length * height, rx=PHONE_RIM * 0.6)
                   .as_role(role("bezel", dark)))
-    frame.add(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel", dark)))
+    frame.add(lifted(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel", dark)), shadow))
     glass = corner + bezel - PHONE_RIM
     frame.add(Rect(PHONE_RIM, PHONE_RIM, outer_width - 2 * PHONE_RIM, outer_height - 2 * PHONE_RIM, rx=glass)
               .as_role("frame.camera"))

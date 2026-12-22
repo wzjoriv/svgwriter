@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 from ..._document.sizes import PageSize, resolve_size
 from ...model.elements import Group
@@ -14,9 +14,10 @@ if TYPE_CHECKING:
     from ...model.elements import Element, Rect
     from ...model.pathdata.data import BBox
 
-__all__ = ["DeviceFrame", "FitMode", "device_size", "fitted", "marked", "role"]
+__all__ = ["DeviceFrame", "FitMode", "content_size", "device_size", "fitted", "lifted", "marked", "role"]
 
 FitMode = Literal["contain", "cover", "fill"]
+E = TypeVar("E")
 
 
 def device_size(size: str | PageSize | tuple[float, float]) -> tuple[float, float]:
@@ -25,8 +26,30 @@ def device_size(size: str | PageSize | tuple[float, float]) -> tuple[float, floa
     return width, height
 
 
+def content_size(size: str | PageSize | tuple[float, float] | None, content: Element | None,
+                 minimum: tuple[float, float]) -> tuple[float, float]:
+    """The screen's size: *size* when given, else the content's own size and at least *minimum*."""
+    if size is not None:
+        return device_size(size)
+    box = None if content is None else content.bbox
+    if box is None:
+        return minimum
+    return max(box.width, minimum[0]), max(box.height, minimum[1])
+
+
+def lifted(element: E, level: float) -> E:
+    """*element* raised *level* steps off the page by an elevation shadow; unchanged at level 0."""
+    if level < 0:
+        raise ValueError(f"a frame's shadow is a level of 0 or more, got {level!r}")
+    if level:
+        from ..._internal._presets import FILTERS
+
+        element.filter = FILTERS.get("elevation")(level)  # type: ignore[attr-defined]
+    return element
+
+
 class DeviceFrame(Group):
-    """A device drawn around content: a phone or a browser window, made by :mod:`svgwriter.frames`.
+    """A device drawn around content: a phone, a tablet, a laptop or a window, made by :mod:`svgwriter.frames`.
 
     Everything a :class:`~svgwriter.Group` does works on it. :attr:`screen` is the area the content shows in, a
     placement target like any element (``label.place(frame.screen.top_right)``), and :attr:`display` is the
@@ -94,12 +117,20 @@ def role(name: str, dark: bool) -> str:
     return f"frame.{name}.dark" if dark else f"frame.{name}"
 
 
-def fitted(content: Element | None, box: BBox, mode: FitMode) -> Group:
-    """A group holding *content*, scaled into *box* by *mode* and lined up with its top."""
+def fitted(content: Element | None, box: BBox, mode: FitMode | None) -> Group:
+    """A group holding *content*, scaled into *box* by *mode* and lined up with its top.
+
+    With *mode* None the content keeps its size and its top left corner moves to the box's.
+    """
     holder = marked(Group(), CONTENT)
     if content is None:
         return holder
     holder.add(content)
-    if holder.bbox is not None and holder.bbox.width > 0 and holder.bbox.height > 0:
+    drawn = holder.bbox
+    if drawn is None or drawn.width <= 0 or drawn.height <= 0:
+        return holder
+    if mode is None:
+        holder.translate(box.x - drawn.x, box.y - drawn.y)
+    else:
         holder.fit(box, mode=mode, at="top")
     return holder

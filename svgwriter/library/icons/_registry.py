@@ -20,7 +20,7 @@ IconDrawing = Callable[..., Any]
 
 
 def _builtins() -> None:
-    from . import _arrows, _ui, _weather  # noqa: F401
+    from . import _arrows, _files, _ui, _weather  # noqa: F401
 
 
 class IconRegistry(Registry[IconDrawing]):

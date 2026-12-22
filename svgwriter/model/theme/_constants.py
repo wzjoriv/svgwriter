@@ -10,9 +10,16 @@ from typing import Final
 from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
 
 __all__ = [
+    "CODE_DARK",
+    "CODE_HIGHLIGHT_ALPHA",
+    "CODE_MIX",
+    "CODE_TOKENS",
     "FRAME_CAMERA",
+    "FRAME_WINDOW_DARK",
     "FRAME_DARK",
     "FRAME_FIELD_MIX",
+    "FRAME_SELECTION_ALPHA",
+    "FRAME_SIDEBAR_MIX",
     "FRAME_CHROME_MIX",
     "ROLE_ATTRIBUTES",
     "ABSOLUTE_UNITS",
@@ -238,6 +245,34 @@ FRAME_DARK: Final = {"bezel": "#1b1d22", "edge": "#3a3e46", "screen": "#0e1014",
                      "toolbar": "#2a2d34", "field": "#1b1d22", "text": "#f2f3f5", "icon": "#a3a9b3",
                      "control": "#4a4f58"}
 """The colors of the dark device frames (the ``frame.*.dark`` roles), the same in every theme."""
+FRAME_WINDOW_DARK: Final = {"sidebar": "#181a1f", "selection": "#2f3a4f", "accent": "#7aa2f7"}
+"""The dark colors of the window frames' extra roles (``frame.sidebar.dark``, ...), the same in every theme."""
+FRAME_SIDEBAR_MIX: Final = 0.96
+"""How far an editor frame's side bar (``frame.sidebar``) blends the foreground into the background."""
+FRAME_SELECTION_ALPHA: Final = 0.14
+"""Opacity of the primary color behind an editor frame's selected file (``frame.selection``)."""
+
+CODE_TOKENS: Final = {
+    "keyword": ("primary", 0.1, "regular"), "string": ("success", 0.15, "regular"),
+    "comment": ("muted", 0.0, "italic"), "number": ("warning", 0.15, "regular"),
+    "constant": ("warning", 0.15, "regular"), "function": ("secondary", 0.1, "regular"),
+    "type": ("accent", 0.45, "regular"), "decorator": ("accent", 0.45, "regular"),
+    "operator": ("foreground", 0.0, "regular"), "punctuation": ("muted", 0.0, "regular"),
+    "inserted": ("success", 0.0, "regular"), "deleted": ("error", 0.0, "regular"),
+    "error": ("error", 0.0, "regular"), "prompt": ("success", 0.1, "bold"), "output": ("muted", 0.0, "regular"),
+}
+"""The code token roles (``code.keyword``, ...): the palette color each starts from, how far it is blended
+toward the foreground for contrast, and its style (``"italic"`` or a weight)."""
+CODE_MIX: Final = 0.55
+"""How far the line numbers (``code.gutter``) blend the foreground into the background."""
+CODE_HIGHLIGHT_ALPHA: Final = 0.12
+"""Opacity of the primary color behind a highlighted line of code (``code.highlight``)."""
+CODE_DARK: Final = {"text": "#d7dae0", "keyword": "#8fb4ff", "string": "#a6d98f", "comment": "#7f8898",
+                    "number": "#f0b37e", "constant": "#f0b37e", "function": "#7fd3e6", "type": "#e8c872",
+                    "decorator": "#e8c872", "operator": "#c3c8d1", "punctuation": "#9aa1ad", "inserted": "#a6d98f",
+                    "deleted": "#f28b82", "error": "#f28b82", "prompt": "#a6d98f", "output": "#aeb4be",
+                    "gutter": "#5f6673", "highlight": "#8fb4ff24", "background": "#16181d", "border": "#2c3038"}
+"""The colors of dark code (the ``code.*.dark`` roles), the same in every theme."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

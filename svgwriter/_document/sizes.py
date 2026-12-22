@@ -162,6 +162,8 @@ class _Sizes(Catalog[PageSize]):
     icon: PageSize
     phone: PageSize
     desktop: PageSize
+    tablet: PageSize
+    laptop: PageSize
 
     def __init__(self) -> None:
         super().__init__(SIZES)

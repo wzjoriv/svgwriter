@@ -26,7 +26,7 @@ from ._constants import (
     SCREEN,
     SECURE,
 )
-from ._frame import DeviceFrame, FitMode, device_size, fitted, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, lifted, marked, role
 
 if TYPE_CHECKING:
     from ..._document.sizes import PageSize
@@ -36,8 +36,8 @@ __all__ = ["browser"]
 
 
 def browser(content: Element | None, size: str | PageSize | tuple[float, float] = "desktop", *, url: str | None = None,
-            tabs: Sequence[str] | None = None, dark: bool = False, fit: FitMode = "contain",
-            **properties: Any) -> DeviceFrame:
+            tabs: Sequence[str] | None = None, radius: float = BROWSER_RADIUS, shadow: float = 0,
+            dark: bool = False, fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a browser window around *content*: a strip of tabs, a toolbar with the address, and the page.
 
     The content is fitted to the page area (see :meth:`~svgwriter.Element.fit`), lined up with its top, and
@@ -57,6 +57,11 @@ def browser(content: Element | None, size: str | PageSize | tuple[float, float] 
     tabs : sequence of str, optional
         Titles of the open tabs, the first one active; long titles are shortened to fit. Defaults to None:
         no strip of tabs, and the window buttons sit in the toolbar.
+    radius : float, optional
+        Corner radius of the window. Defaults to 12.
+    shadow : float, optional
+        How high the window floats over the page: an elevation level (1 for a card, 3 for an overlay), 0 for
+        no shadow. Defaults to 0.
     dark : bool, optional
         Use the dark frame roles (``frame.chrome.dark``, ``frame.toolbar.dark``, ...). Defaults to False.
     fit : {"contain", "cover", "fill"}, optional
@@ -73,7 +78,8 @@ def browser(content: Element | None, size: str | PageSize | tuple[float, float] 
     Raises
     ------
     ValueError
-        If the page area has no width or height.
+        If the page area has no width or height, `radius` is negative or more than half the window's shorter
+        side, or `shadow` is negative.
 
     See Also
     --------
@@ -100,6 +106,8 @@ def browser(content: Element | None, size: str | PageSize | tuple[float, float] 
     960.0
     >>> svg.frames.browser(None, (640, 400), dark=True).screen.y
     52.0
+    >>> svg.frames.browser(None, (640, 400), radius=0, shadow=1).bbox.width
+    640.0
     """
     width, height = device_size(size)
     if width <= 0 or height <= 0:
@@ -107,9 +115,11 @@ def browser(content: Element | None, size: str | PageSize | tuple[float, float] 
     titles = [str(title) for title in tabs] if tabs else []
     strip = BROWSER_TABS if titles else 0.0
     top = strip + BROWSER_TOOLBAR
-    corner = BROWSER_RADIUS
+    corner = float(radius)
+    if not 0 <= corner <= min(width, top + height) / 2:
+        raise ValueError(f"a browser window's radius is between 0 and half its shorter side, got {radius!r}")
     frame = DeviceFrame(**properties)
-    frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome", dark)))
+    frame.add(lifted(Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome", dark)), shadow))
     if titles:
         frame.add(Rect(0, strip, width, BROWSER_TOOLBAR).as_role(role("toolbar", dark)))
         frame.add(_tabs(titles, width, dark))
