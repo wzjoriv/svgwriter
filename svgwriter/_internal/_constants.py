@@ -36,6 +36,7 @@ __all__ = [
     "BUILTIN_EVENTS",
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
+    "FONT_LIBRARY",
     "MATERIAL_LIBRARY",
     "SHAPE_3D_LIBRARY",
     "ID_ATTRIBUTE_RE",
@@ -726,6 +727,8 @@ CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 """The module that registers the built-in mesh primitives of ``svg.registry.shape3d``."""
+FONT_LIBRARY: Final = "svgwriter.ops.typeface"
+"""The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"

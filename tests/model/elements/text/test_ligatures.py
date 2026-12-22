@@ -9,6 +9,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._flat._text_runs import text_runs
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 from svgwriter._internal._typography._font_constants import LIGATURE_FEATURES
 from svgwriter._internal._typography._fonts import font_for
 from svgwriter._internal._typography._shaping import harfbuzz, ligature_features, shape_ligatures
@@ -17,23 +18,15 @@ from svgwriter.formats.export._vector._eps import to_eps
 from svgwriter.ops import text_outline, text_width
 
 SAMPLE = "office affine fluffy"
-CANDIDATES = ("Calibri", "DejaVu Sans", "Noto Sans", "Constantia")
-
-
-def _family():
-    if harfbuzz() is None:
-        pytest.skip("needs uharfbuzz")
-    for family in CANDIDATES:
-        font = font_for("f", family, 40)
-        if font.getTypeface().getFamilyName() == family and shape_ligatures(
-                "ffi", font, dict(LIGATURE_FEATURES)) is not None:
-            return family
-    pytest.skip("no installed font with ligatures")
 
 
 @pytest.fixture
 def family():
-    return _family()
+    """The bundled DejaVu Sans, whose ff, fi, fl, ffi and ffl ligatures every system has."""
+    if harfbuzz() is None:
+        pytest.skip("needs uharfbuzz")
+    assert shape_ligatures("ffi", font_for("f", FONT, 40), dict(LIGATURE_FEATURES)) is not None
+    return FONT
 
 
 def _text(family, **kwargs):

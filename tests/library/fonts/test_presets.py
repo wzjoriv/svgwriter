@@ -4,6 +4,8 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import FONTS
+from svgwriter._internal._presets._fonts import FontPresets
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY, BUNDLED_FILES
 from tests.conftest import box_font
 
 PLUGIN = "from pathlib import Path\n\ndef pack():\n    return [Path(__file__).with_name('pack')]\n"
@@ -82,3 +84,40 @@ def test_plugins_load_from_entry_points(entry_point, tmp_path, clean_fonts):
     FONTS._changed()
     assert _width("Plugin Box") == pytest.approx(140, abs=0.5)
     assert "Plugin Box" in FONTS.list()
+
+
+def test_dejavu_sans_is_built_in_and_read_only_when_used():
+    fonts = FontPresets("font")
+    assert fonts.list() == [BUNDLED_FAMILY]
+    bundled = fonts.get(BUNDLED_FAMILY)
+    assert fonts.faces("sans-serif") == [] and bundled._pending is not None
+    assert [style.weight for _, style in fonts.faces("dejavu sans")] == [(400, 400), (700, 700)]
+    assert bundled._pending is None and [face.source and face.source.name for face in bundled.faces] == list(BUNDLED_FILES)
+
+
+def test_dejavu_sans_draws_text_and_keeps_the_default_font():
+    assert _width(BUNDLED_FAMILY) == pytest.approx(139.5996, abs=1e-3)
+    default = svg.ops.text_width("AA", font_size=100)
+    assert default == svg.ops.text_width("AA", font_family="sans-serif", font_size=100)
+    bold = svg.ops.text_width("AA", font_family=BUNDLED_FAMILY, font_size=100, font_weight="bold")
+    assert bold > _width(BUNDLED_FAMILY)
+
+
+def test_dejavu_sans_is_replaced_on_purpose_and_comes_back(clean_fonts):
+    with pytest.raises(ValueError, match="built in.*replace=True"):
+        svg.registry.font(box_font("SvgwBundledStandIn"), name=BUNDLED_FAMILY)
+    svg.registry.font(box_font("SvgwBundledStandIn"), name=BUNDLED_FAMILY, replace=True)
+    assert _width(BUNDLED_FAMILY) == pytest.approx(140, abs=0.5)
+    svg.registry.font.unregister(BUNDLED_FAMILY)
+    assert _width(BUNDLED_FAMILY) == pytest.approx(139.5996, abs=1e-3)
+    with pytest.raises(LookupError, match="built in"):
+        svg.registry.font.unregister(BUNDLED_FAMILY)
+
+
+def test_an_installed_family_listed_first_draws_before_the_bundled_one() -> None:
+    from svgwriter._internal._typography._fonts import resolve_font
+
+    installed = resolve_font("serif", 10, 400, False).getTypeface().getFamilyName()
+    picked = resolve_font(f"'{installed}', 'DejaVu Sans', sans-serif", 10, 400, False)
+    assert picked.getTypeface().getFamilyName() == installed != "DejaVu Sans"
+    assert resolve_font("'DejaVu Sans', serif", 10, 400, False).getTypeface().getFamilyName() == "DejaVu Sans"

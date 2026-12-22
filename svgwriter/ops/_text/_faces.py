@@ -19,7 +19,7 @@ from ..._internal._typography._font_constants import (
     REGULAR_SUBFAMILY,
     STANDALONE_SUFFIXES,
 )
-from ..._internal._typography._font_match import FaceStyle, FontStyle, Range, axis_tag
+from ..._internal._typography._font_match import FaceStyle, FontStyle, Range, axis_tag, layout_font
 from ..._internal._typography._font_names import face_count
 from ..._internal._typography._sfnt import font_format, sfnt_bytes
 from .._constants import DEFAULT_FONT_SIZE, FAMILY_IDENTIFIER
@@ -121,9 +121,9 @@ def _font_of(typeface: Any, size: float) -> Any:
     reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.
     """
     try:
-        return sk.Font(typeface, size)
+        return layout_font(typeface, size)
     except RuntimeError:
-        return sk.Font(sk.Typeface(typeface.getFamilyName(), typeface.fontStyle()), size)
+        return layout_font(sk.Typeface(typeface.getFamilyName(), typeface.fontStyle()), size)
 
 
 @dataclass(frozen=True)

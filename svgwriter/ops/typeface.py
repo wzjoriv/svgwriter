@@ -5,13 +5,14 @@
 from __future__ import annotations
 
 import os
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import NORMAL_WEIGHT
 from .._internal._pictured import Pictured
 from .._internal._presets import FONTS as _FONTS
+from .._internal._typography._bundled import BUNDLED_FAMILY, bundled_files
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
 )
@@ -93,7 +94,8 @@ class Typeface(Pictured):
     True
     """
 
-    __slots__ = ("_faces", "_installed", "_name")
+    __slots__ = ("_faces", "_installed", "_name", "_pending")
+    _pending: Callable[[], Iterable[FontSource]] | None
 
     def __svgwriter__(self) -> Any:
         """A specimen: the family name and a sample line in each face (``doc.add(typeface)``, notebook display)."""
@@ -106,7 +108,7 @@ class Typeface(Pictured):
         if faces is None:
             self._name, found = installed_faces(name)
             self._faces = tuple(found)
-            self._installed = True
+            self._installed, self._pending = True, None
             _KNOWN[self._name.lower()] = self
             return
         entries = faces.items() if isinstance(faces, Mapping) else ((None, source) for source in faces)
@@ -121,12 +123,20 @@ class Typeface(Pictured):
         """Load file faces (with optional ``(weight, style)`` overrides) without registering them."""
         if not entries:
             raise ValueError(f"typeface {name!r} needs at least one face")
-        self._name, self._installed = name, False
+        self._name, self._installed, self._pending = name, False, None
         loaded = []
         for override, source in entries:
             loaded.extend(load_face(name, typeface, override, path, blob) for typeface, path, blob in load(source))
         self._faces = tuple(loaded)
         _KNOWN[name.lower()] = self
+
+    @classmethod
+    def _deferred(cls, name: str, sources: Callable[[], Iterable[FontSource]]) -> Typeface:
+        """A family of font files read on first use, for families the library ships: named and listed at once."""
+        typeface = cls.__new__(cls)
+        typeface._name, typeface._installed, typeface._pending = name, False, sources
+        _KNOWN[name.lower()] = typeface
+        return typeface
 
     @classmethod
     def from_files(cls, *sources: FontSource, name: str | None = None,
@@ -226,6 +236,9 @@ class Typeface(Pictured):
         >>> len(svg.Typeface("serif").faces) >= 1
         True
         """
+        if self._pending is not None:
+            sources, self._pending = self._pending, None
+            self._load(self._name, [(None, source) for source in sources()])
         return self._faces
 
     @property
@@ -295,7 +308,7 @@ class Typeface(Pictured):
         from .._internal._typography._fonts import font_weight
 
         wanted, slant = float(font_weight(weight)), style_of(style)
-        chosen = min(self._faces, key=lambda face: match_rank(face, wanted, slant))
+        chosen = min(self.faces, key=lambda face: match_rank(face, wanted, slant))
         chosen = chosen.at(wanted) if chosen.weight[0] != chosen.weight[1] else chosen
         return chosen.at(axes=axes) if axes else chosen
 
@@ -353,7 +366,7 @@ class Typeface(Pictured):
         >>> sans.to_css([sans.face()]).count("@font-face")
         1
         """
-        return "\n".join(face.to_css(embed=embed) for face in (self._faces if faces is None else faces))
+        return "\n".join(face.to_css(embed=embed) for face in (self.faces if faces is None else faces))
 
     def svg_value(self, precision: int | None = None) -> str:
         """The family name as a ``font-family`` value (quoted when CSS needs it).
@@ -380,13 +393,13 @@ class Typeface(Pictured):
         return css_family(self._name)
 
     def __repr__(self) -> str:
-        return f"Typeface({self._name!r}, {len(self._faces)} faces)"
+        return f"Typeface({self._name!r}, {len(self.faces)} faces)"
 
     def __iter__(self) -> Iterator[Face]:
-        return iter(self._faces)
+        return iter(self.faces)
 
     def __len__(self) -> int:
-        return len(self._faces)
+        return len(self.faces)
 
 
 def font_families(sources: Iterable[Any], name: str | None = None) -> list[Typeface]:
@@ -465,3 +478,9 @@ def _entries(sources: Iterable[Any]) -> Iterator[tuple[Any, Any]]:
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+
+
+
+def _bundled_typeface() -> Typeface:
+    """The bundled family, its files read when its faces are first needed; the font registry loads it by name."""
+    return Typeface._deferred(BUNDLED_FAMILY, bundled_files)
