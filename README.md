@@ -128,3 +128,5 @@ What each format keeps and its options are in the [Export and import guide](http
 ## Learn more
 
 [Documentation](https://wzjoriv.github.io/svgwriter) · [Guides](https://wzjoriv.github.io/svgwriter/stable/guides/documents.html) · [Contributing](https://wzjoriv.github.io/svgwriter/stable/contributing.html) · [MIT license](https://github.com/wzjoriv/svgwriter/blob/main/LICENSE)
+
+The package bundles a subset of the DejaVu Sans font under its own [license](https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_internal/_typography/fonts/LICENSE_DEJAVU).

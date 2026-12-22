@@ -52,6 +52,8 @@ __all__ = [
     "matrix_picture",
     "page_picture",
     "palette_picture",
+    "path_frame_picture",
+    "path_node_picture",
     "path_picture",
     "point_picture",
     "registry_picture",
@@ -87,6 +89,44 @@ def point_picture(point: Any) -> Any:
     x, y = float(point[0]), float(point[1])
     group.circle(x, y, STROKE * 2.5, fill=ACCENT)
     _label(group, f"({_number(x)}, {_number(y)})", x + STROKE * 5, y - STROKE * 4)
+    return group
+
+
+def path_node_picture(node: Any) -> Any:
+    """The node's path thinly stroked, the node dotted, its handles dashed to small squares, and its number."""
+    group = _group()
+    group.add(path_picture(node.path.d))
+    anchor = node.point
+    for handle in (node.handle_in, node.handle_out):
+        if handle is not None:
+            group.line(anchor.x, anchor.y, handle.x, handle.y, stroke=GHOST, stroke_width=STROKE,
+                       stroke_dasharray="3 2")
+            group.rect(handle.x - STROKE * 1.5, handle.y - STROKE * 1.5, STROKE * 3, STROKE * 3, fill=OUTLINE)
+    group.circle(anchor.x, anchor.y, STROKE * 3, fill=ACCENT)
+    _label(group, f"node {node.index}", anchor.x + STROKE * 5, anchor.y - STROKE * 4)
+    return group
+
+
+def _arrow(group: Any, x: float, y: float, dx: float, dy: float, color: str, name: str) -> None:
+    """A line from (x, y) along the unit direction (dx, dy) with a head and a name at its tip."""
+    length = ARC_RADIUS
+    tip_x, tip_y = x + dx * length, y + dy * length
+    group.line(x, y, tip_x, tip_y, stroke=color, stroke_width=STROKE * 2)
+    head = STROKE * 7
+    group.polyline([(tip_x - dx * head - dy * head / 2, tip_y - dy * head + dx * head / 2), (tip_x, tip_y),
+                    (tip_x - dx * head + dy * head / 2, tip_y - dy * head - dx * head / 2)],
+                   fill="none", stroke=color, stroke_width=STROKE * 2, stroke_linejoin="round")
+    _label(group, name, tip_x + dx * LABEL_SIZE * 0.5 + (0 if dx >= 0 else -LABEL_SIZE * 2.4), tip_y + dy * LABEL_SIZE,
+           fill=color)
+
+
+def path_frame_picture(frame: Any) -> Any:
+    """The point as a dot with the tangent (red) and the normal (dark) drawn as arrows from it."""
+    group = _group()
+    x, y = frame.point
+    _arrow(group, x, y, frame.tangent.x, frame.tangent.y, ACCENT, "tangent")
+    _arrow(group, x, y, frame.normal.x, frame.normal.y, OUTLINE, "normal")
+    group.circle(x, y, STROKE * 3, fill=ACCENT)
     return group
 
 

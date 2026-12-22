@@ -1,6 +1,7 @@
 """
 Cases run through skia on desktop and through CanvasKit in Pyodide: geometry gives text to compare, raster cases
-give encoded images to compare pixel by pixel, and the timings say what drawing through CanvasKit costs.
+(filters among them, from ``tests/_internal/_backend/filter_cases.py``) give encoded images to compare pixel by
+pixel, and the timings say what drawing through CanvasKit costs.
 
 Text needs the same fonts on both sides, so :func:`register_fonts` registers the files it is given (DejaVu Sans as
 itself and as ``sans-serif``, plus an emoji and a variable font when found) before any case runs.
@@ -59,6 +60,9 @@ CASES = {
     "taper": lambda: ops.taper(svg.line(0, 0, 100, 0), 0, 10, 0),
     "arc round trip": lambda: ops.from_skia(ops.to_skia(svg.PathData("M0 0 A5 5 0 1 0 10 0 Z"))),
     "sample_frames": lambda: ops.sample_frames(svg.circle(0, 0, 10), 5),
+    "frame_at_length": lambda: ops.frame_at_length("M0 0 C10 -10 20 10 30 0", 12),
+    "offset closed": lambda: ops.offset(svg.polygon([(0, 0), (40, 0), (40, 30), (20, 8), (0, 30)]), -2),
+    "offset open round": lambda: ops.offset("M0 0 L30 0 L30 30 Q40 40 60 30", 3, join="round"),
     "element length": lambda: svg.rect(0, 0, 10, 5).length,
     "raw path API": _raw,
 }
@@ -303,11 +307,28 @@ RASTER = {
 }
 
 
+def _filter_raster() -> dict:
+    """Each filter preset, each filter primitive (also at twice the size) and a drawing using filters."""
+    from tests._internal._backend.filter_cases import (
+        PRIMITIVES,
+        filtered_demo,
+        preset_document,
+        primitive_document,
+    )
+
+    found = {f"filter {name}": (lambda name=name: preset_document(name).export("png")) for name in svg.filters.list()}
+    for name in PRIMITIVES:
+        found[f"primitive {name}"] = lambda name=name: primitive_document(name).export("png")
+        found[f"primitive {name} x2"] = lambda name=name: primitive_document(name).export("png", scale=2)
+    found["demo drawing with filters"] = lambda: filtered_demo().export("png")
+    return found
+
+
 def raster_results() -> str:
     """Each raster case's encoded image in base64 (or its error) as JSON text."""
     found = {}
     optional = {name: case for family, (name, case) in OPTIONAL_RASTER.items() if family in FOUND}
-    for name, case in {**RASTER, **TEXT_RASTER, **optional}.items():
+    for name, case in {**RASTER, **TEXT_RASTER, **optional, **_filter_raster()}.items():
         try:
             found[name] = base64.b64encode(case()).decode("ascii")
         except Exception as error:  # noqa: BLE001
@@ -363,10 +384,16 @@ def timings() -> str:
                               width=240, font_family=FAMILY)
         assert block.bbox.width > 0
     found["text block layout, ms"] = (time.perf_counter() - start) / 3 * 1e3
-    demo = _demo()
-    demo.export("png")
-    start = time.perf_counter()
-    for _ in range(3):
-        demo.export("png")
-    found["demo export, ms"] = (time.perf_counter() - start) / 3 * 1e3
+    for name, drawing in (("demo export, ms", _demo()), ("filtered demo export, ms", _filtered_demo())):
+        drawing.export("png")
+        start = time.perf_counter()
+        for _ in range(3):
+            drawing.export("png")
+        found[name] = (time.perf_counter() - start) / 3 * 1e3
     return json.dumps(found)
+
+
+def _filtered_demo():
+    from tests._internal._backend.filter_cases import filtered_demo
+
+    return filtered_demo()

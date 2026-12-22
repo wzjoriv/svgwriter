@@ -5,6 +5,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 
 pytestmark = pytest.mark.pure
 
@@ -62,9 +63,38 @@ def test_extrude_reads_points_y_up_and_shapes_y_down() -> None:
     assert rounded.face_sizes[0] > 4 and np.ptp(rounded.vertices[:, :2], axis=0).tolist() == pytest.approx([4, 2])
 
 
+def test_extrude_takes_pieces_and_holes() -> None:
+    pair = scene3d.extrude("M0 0 H1 V1 Z M3 3 H4 V4 Z")
+    assert pair.face_sizes.tolist() == [3, 3, 4, 4, 4] * 2
+    frame = scene3d.extrude("M0 0 H4 V4 H0 Z M1 1 V3 H3 V1 Z", depth=0.5)
+    front = frame.face_list()[0]
+    assert len(front) == 10 and len(set(front)) == 8
+    walls = frame.face_normals[2:]
+    inner = np.abs(frame.vertices[frame.faces[2:, 0], :2])
+    hole = (inner > 0.5).all(axis=1) & (inner < 3.5).all(axis=1)
+    centers = frame.vertices[frame.faces[2:]].mean(axis=1)[:, :2] - (2, -2)
+    assert ((walls[:, :2] * centers).sum(axis=1)[hole] < 0).all()
+    assert ((walls[:, :2] * centers).sum(axis=1)[~hole] > 0).all()
+
+
+def test_text_is_a_solid_of_the_letters() -> None:
+    pytest.importorskip("skia", reason="letter outlines need skia")
+    word = scene3d.text("oil", depth=0.5, size=2, font_family=FONT)
+    low, high = word.bounds  # type: ignore[misc]
+    assert np.allclose(np.add(low, high), 0) and high[2] == 0.25
+    assert np.subtract(high, low)[:2] == pytest.approx((2.0371, 1.5479), abs=1e-4)
+    assert len(word.face_list()[0]) > len(set(word.face_list()[0]))
+    assert len(scene3d.text("oil", size=4, font_family=FONT).vertices) == len(word.vertices)
+    bold, regular = (scene3d.text("oil", font_weight=weight, font_family=FONT).bounds for weight in ("bold", "normal"))
+    assert bold[1][0] > regular[1][0] and bold[1][1] == pytest.approx(regular[1][1])  # type: ignore[index]
+    assert svg.registry.shape3d.get("text") is scene3d.text
+    with pytest.raises(ValueError, match="draws nothing"):
+        scene3d.text("   ")
+    with pytest.raises(ValueError, match="positive"):
+        scene3d.text("a", size=0)
+
+
 def test_extrude_checks_its_outline() -> None:
-    with pytest.raises(ValueError, match="one closed outline"):
-        scene3d.extrude("M0 0 H1 V1 Z M3 3 H4 V4 Z")
     with pytest.raises(ValueError, match="3 distinct"):
         scene3d.extrude([(0, 0), (1, 0), (1, 0)])
     with pytest.raises(ValueError, match="no area"):

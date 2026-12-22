@@ -94,7 +94,9 @@ plus the installed font families and what `sans-serif`, `serif`, `monospace` and
 svgwriter draws text with the system's fonts, so the fonts installed decide what `sans-serif`, emoji,
 Devanagari, Arabic or CJK text looks like. Each generic family tries common faces in order (Arial,
 Helvetica, Liberation Sans, Arimo, DejaVu Sans, Noto Sans for `sans-serif`), and characters a font
-lacks fall back to any installed font that has them.
+lacks fall back to any installed font that has them. For text that must look the same on every
+system, use the bundled family, `font_family="DejaVu Sans"` (see
+[the bundled font](../guides/text.md#the-bundled-font)).
 
 ::::::{tab-set}
 :sync-group: os

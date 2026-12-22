@@ -13,9 +13,11 @@ from .._constants import (
     CHANNELS,
     COLOR_MIXING,
     DISPLACEMENT,
+    FRACTAL_NOISE,
     FRAMED,
     LIGHTING,
     SOURCE_ALPHA,
+    TURBULENCE,
 )
 from ._image_effects import deviations, primitive_filter
 from ._lighting import lighting_filter
@@ -40,11 +42,29 @@ def _gamma(made: Any) -> Any:
     return sk.ImageFilters.ColorFilter(sk.ColorFilters.LinearToSRGBGamma(), made)
 
 
+def _turbulence(primitive: Element, area: skia.Rect, scale: tuple[float, float]) -> Any:
+    """``feTurbulence`` as skia's noise shader painted over *area*, its frequencies per primitive unit."""
+    from ..._internal._numbers import number_values
+
+    fx, *rest = number_values(primitive.get("baseFrequency", 0)) or [0.0]
+    fy = rest[0] if rest else fx
+    noise = sk.PerlinNoiseShader.MakeFractalNoise if str(primitive.get("type", "turbulence")) == FRACTAL_NOISE else (
+        sk.PerlinNoiseShader.MakeTurbulence)
+    paint = sk.Paint()
+    paint.setShader(noise(fx / scale[0], fy / scale[1], int(primitive.get("numOctaves", 1)),
+                          float(primitive.get("seed", 0))))
+    recorder = sk.PictureRecorder()
+    recorder.beginRecording(area).drawRect(area, paint)
+    return sk.ImageFilters.Picture(recorder.finishRecordingAsPicture(), area)
+
+
 def _framed(primitive: Element, first: Any, second: Any, frame: Frame, area: skia.Rect,
             source_area: skia.Rect) -> Any:
-    """The primitives that need the frame: images, tiles and displacement."""
+    """The primitives that need the frame: images, tiles, noise and displacement."""
     from ._filter_frame import image_source
 
+    if primitive.tag == TURBULENCE:
+        return _turbulence(primitive, area, frame.scale)
     if primitive.tag == "feImage":
         return image_source(primitive, frame.placement(primitive), frame)
     if primitive.tag == "feTile":

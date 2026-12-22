@@ -11,6 +11,7 @@ python scripts/dev.py svgwriter component-names write|check
 python scripts/dev.py svgwriter demo-notebooks build|check
 python scripts/dev.py svgwriter typing sources [--update] | stubs
 python scripts/dev.py svgwriter inkscape-install [--dry-run] [--target DIR]
+python scripts/dev.py svgwriter bundled-font [--source DIR]
 """
 
 from __future__ import annotations
@@ -196,3 +197,12 @@ def inkscape_install(dry_run: bool = typer.Option(False, help="List what would b
     for path in install(folder, dry_run=dry_run):
         typer.echo(f"{'would write' if dry_run else 'wrote'} {path}")
     typer.echo(f"if Inkscape's Python lacks svgwriter, set SVGWRITER_PYTHON={sys.executable}")
+
+
+@app.command("bundled-font")
+def bundled_font(source: Path | None = typer.Option(None, help="Folder holding DejaVuSans.ttf, DejaVuSans-Bold.ttf and LICENSE_DEJAVU; matplotlib's when omitted.")) -> None:
+    """Remake the bundled DejaVu Sans subset in svgwriter/_internal/_typography/fonts."""
+    from ._bundled_font import build, source_folder
+
+    for path in build(source or source_folder()):
+        typer.echo(f"wrote {path} ({path.stat().st_size // 1024} KB)")

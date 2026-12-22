@@ -4,8 +4,9 @@
 A typeface is made from font bytes: CanvasKit gets a standalone file once, and its tables stay in Python. Glyph
 ids, advances, bounds and metrics come from CanvasKit and are kept per face and size, so each glyph crosses once.
 Glyph outlines are drawn by HarfBuzz from the same bytes. The browser has no installed fonts: the font manager
-holds the families registered with ``svg.registry.font``, and a variable face is set to a position by instancing
-it with fontTools, since CanvasKit cannot.
+holds the families registered with ``svg.registry.font``, the bundled DejaVu Sans first, which also stands in
+for generic and unknown names. A variable face is set to a position by instancing it with fontTools, since
+CanvasKit cannot.
 """
 
 from __future__ import annotations
@@ -227,7 +228,7 @@ class Typeface(Partial):
 
     @classmethod
     def MakeDefault(cls) -> Typeface:
-        """The face text falls back to: the first registered family's regular face."""
+        """The face text falls back to: the regular face of the bundled family (the first registered)."""
         return cls()
 
     def uniqueID(self) -> int:
@@ -464,6 +465,9 @@ class Font(Partial):
         """Set the horizontal skew."""
         self._skew_x = float(skew)
 
+    def setLinearMetrics(self, linear: bool) -> None:
+        """Accepted for skia's interface: CanvasKit fonts here always measure with linear (unhinted) advances."""
+
     def isEmbolden(self) -> bool:
         """Always False: CanvasKit fonts here are never emboldened."""
         return False
@@ -617,7 +621,12 @@ class FontStyleSet(Partial):
 
 
 class FontMgr(Partial):
-    """The fonts text can find, as ``skia.FontMgr``: in the browser, only the registered families."""
+    """The fonts text can find, as ``skia.FontMgr``: in the browser, only the registered families.
+
+    The built-in families come first, so the bundled DejaVu Sans is family 0: the face of generic names
+    (``sans-serif``, ``serif``, ...), of families that are not registered, and the first fallback for
+    characters a family lacks.
+    """
 
     __slots__ = ()
 
@@ -650,7 +659,7 @@ class FontMgr(Partial):
         return _best(self._faces(family or ""), style)
 
     def legacyMakeTypeface(self, family: str | None, style: FontStyle) -> Typeface | None:
-        """The face of *family* closest to *style*, else the first family's; None when nothing is registered."""
+        """The face of *family* closest to *style*, else the first family's (the bundled one); None without any."""
         found = self.matchFamilyStyle(family, style)
         if found is None:
             families = self._families()

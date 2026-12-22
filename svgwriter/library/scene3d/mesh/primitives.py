@@ -1,16 +1,16 @@
 """
-Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism`` and ``extrude`` (also
+Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude`` and ``text`` (also
 ``svg.registry.shape3d``).
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
-from .._constants import CURVE_STEPS, EPSILON, PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
+from .._constants import PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
 from .._math import face_normals
 from ..materials import Lambert, Material
 from . import Mesh, as_face_colors
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
     from ....types import ArrayLike, ColorLike, Geometry
 
-__all__ = ["box", "extrude", "plane", "prism", "sphere", "surface"]
+__all__ = ["box", "extrude", "plane", "prism", "sphere", "surface", "text"]
 
 _BOX_FACES = np.array([[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]])
 
@@ -333,9 +333,10 @@ def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Mate
     Parameters
     ----------
     outline : shape, PathData, str or array_like
-        One closed outline. Points ``(N, 2)`` lie in the world's xy plane, y up; a shape, path data or a
-        path string is read as drawn on the page, y down, so it stands upright facing the front, and its
-        curves become straight pieces.
+        The outline. Points ``(N, 2)`` are one closed outline in the world's xy plane, y up; a shape, path
+        data or a path string is read as drawn on the page, y down, so it stands upright facing the front,
+        and may have several pieces and holes (a ring, the letters of a word), its curves cut into
+        straight pieces.
     depth : float, optional
         Thickness along z, centered on ``z = 0``. Defaults to 1.
     material : Material or str, optional
@@ -346,18 +347,24 @@ def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Mate
     Returns
     -------
     Mesh
-        A polygon facing the front (+z), one facing the back and a quad per edge of the outline; the
-        outline keeps its x and y.
+        For each piece, a polygon facing the front (+z), one facing the back and a quad per edge of its
+        outline and of its holes; the outline keeps its x and y.
 
     Raises
     ------
     ValueError
-        If the depth is not positive, the outline has fewer than three distinct corners, encloses no area,
-        or has more than one piece (holes are not supported).
+        If the depth is not positive, or the outline has fewer than three distinct corners or encloses no area.
 
     See Also
     --------
     prism : A regular polygon extruded along y.
+    text : Words as a solid.
+
+    Notes
+    -----
+    A contour inside an odd number of others is a hole (the even-odd rule), whatever its direction. Each
+    hole is joined to its piece by a cut of no width, so a front or back is one polygon however many holes
+    it has.
 
     Examples
     --------
@@ -369,74 +376,84 @@ def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Mate
     >>> key = scene3d.extrude(svg.rect(0, 0, 1, 1, rx=0.2), depth=0.3)
     >>> key.vertices[:, 1].min().item(), key.vertices[:, 1].max().item()
     (-1.0, 0.0)
+
+    A frame: a square with a square hole has a front, a back and eight walls:
+
+    >>> frame = scene3d.extrude("M0 0 H4 V4 H0 Z M1 1 H3 V3 H1 Z", depth=0.5)
+    >>> len(frame.faces)
+    10
     """
+    from .._outlines import nest, outline_contours, solid
+
     _positive(depth)
-    flat = _outline_points(outline)
-    flat = flat[np.any(np.abs(flat - np.roll(flat, 1, axis=0)) > EPSILON, axis=1)]
-    if len(flat) < 3:
-        raise ValueError(f"an outline to extrude has at least 3 distinct corners, got {len(flat)}")
-    x, y = flat[:, 0], flat[:, 1]
-    area = (x * np.roll(y, -1) - np.roll(x, -1) * y).sum() / 2
-    if abs(area) < EPSILON:
+    contours = outline_contours(outline)
+    if sum(len(contour) for contour in contours) < 3:
+        raise ValueError(f"an outline to extrude has at least 3 distinct corners, got {sum(map(len, contours))}")
+    pieces = nest(contours)
+    if not pieces:
         raise ValueError("the outline to extrude encloses no area")
-    if area < 0:
-        flat = flat[::-1]
-    count = len(flat)
-    front = np.column_stack([flat, np.full(count, depth / 2)])
-    back = np.column_stack([flat, np.full(count, -depth / 2)])
-    order = np.arange(count)
-    following = (order + 1) % count
-    faces = [(order + count).tolist(), order[::-1].tolist(),
-             *np.stack([order, following, following + count, order + count], axis=-1).tolist()]
-    return Mesh(np.concatenate([back, front]) + 0.0, faces, material=material, name=name)
+    vertices, faces = solid(pieces, depth)
+    return Mesh(vertices, faces, material=material, name=name)
 
 
-def _outline_points(outline: Geometry | ArrayLike) -> np.ndarray:
-    """The corners ``(N, 2)`` of one closed outline in the world's xy plane, curves cut into straight pieces."""
-    from ....model.pathdata import PathData
+@SHAPES3D.register
+def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Material | str | None = None,
+         name: str | None = None, **properties: Any) -> Mesh:
+    """Words as a solid: the outlines of the text's letters pushed back and front along z.
 
-    if not isinstance(outline, (str, PathData)) and not hasattr(outline, "outline"):
-        points = np.array(outline, dtype=float)
-        if points.ndim != 2 or points.shape[1] != 2:
-            raise ValueError(f"outline points have shape (N, 2), got {points.shape}")
-        return points
-    data = PathData(outline) if isinstance(outline, str) else outline
-    if not isinstance(data, PathData):
-        data = data.outline()  # type: ignore[union-attr]
-    pieces = [piece for piece in data.subpaths() if len(piece.normalize()) > 1]
-    if len(pieces) != 1:
-        raise ValueError(f"extrude takes one closed outline, got {len(pieces)} pieces")
-    return _flatten(pieces[0]) * (1.0, -1.0)
+    Parameters
+    ----------
+    content : str
+        The words, one line.
+    depth : float, optional
+        Thickness along z, centered on ``z = 0``. Defaults to 0.2.
+    size : float, optional
+        The font size in world units (about the height of a line). Defaults to 1.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+    **properties
+        Font attributes of the text in Python spelling (``font_family``, ``font_weight``, ``font_style``,
+        ``letter_spacing``...), as for :class:`~svgwriter.Text`.
 
+    Returns
+    -------
+    Mesh
+        The letters, reading along +x and standing up along +y, facing the front (+z), their box centered on
+        the origin.
 
-def _flatten(data: object) -> np.ndarray:
-    """The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""
-    from ....model.pathdata import endpoint_to_center
-    from ....model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
-    from ....model.transform import Point
+    Raises
+    ------
+    ValueError
+        If the depth or size is not positive, or the text draws nothing (empty or only spaces).
 
-    steps = np.linspace(0.0, 1.0, CURVE_STEPS + 1)[1:, None]
-    points: list[np.ndarray] = []
-    current = np.zeros(2)
-    for command in data.normalize():  # type: ignore[attr-defined]
-        if isinstance(command, ClosePath):
-            continue
-        end = np.array([command.x, command.y], dtype=float)  # type: ignore[attr-defined]
-        if isinstance(command, (MoveTo, LineTo)):
-            points.append(end[None])
-        elif isinstance(command, CurveTo):
-            one, two = np.array([command.x1, command.y1]), np.array([command.x2, command.y2])
-            t = steps
-            points.append((1 - t) ** 3 * current + 3 * (1 - t) ** 2 * t * one + 3 * (1 - t) * t ** 2 * two + t ** 3 * end)
-        elif isinstance(command, QuadTo):
-            one, t = np.array([command.x1, command.y1]), steps
-            points.append((1 - t) ** 2 * current + 2 * (1 - t) * t * one + t ** 2 * end)
-        elif isinstance(command, ArcTo):
-            arc = endpoint_to_center(Point(*current), Point(*end), command.rx, command.ry, command.rotation,
-                                     command.large_arc, command.sweep)
-            points.append(end[None] if arc is None else arc.sample(CURVE_STEPS)[1:])
-        current = end
-    return np.concatenate(points)
+    See Also
+    --------
+    extrude : Any outline as a solid.
+    Label3D : Flat text that faces the camera.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> word = scene3d.text("Hi", depth=0.25)
+    >>> word.vertices[:, 2].max().item()
+    0.125
+    >>> low, high = word.bounds
+    >>> [round(a + b, 6) for a, b in zip(low, high)]
+    [0.0, 0.0, 0.0]
+    """
+    from ....model.elements import Text
+    from .._outlines import nest, outline_contours, solid
+
+    _positive(depth, size)
+    outline = Text(content, font_size=float(size), **properties).outline()
+    pieces = nest(outline_contours(outline))
+    if not pieces:
+        raise ValueError(f"the text {content!r} draws nothing")
+    vertices, faces = solid(pieces, depth)
+    middle = (vertices.max(axis=0) + vertices.min(axis=0)) / 2
+    return Mesh(vertices - (middle[0], middle[1], 0.0) + 0.0, faces, material=material, name=name)
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402

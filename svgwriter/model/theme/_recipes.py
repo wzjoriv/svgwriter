@@ -64,7 +64,7 @@ class _Recipe:
     __slots__ = ("after", "arguments", "before", "build", "palette", "redraw")
 
     def __init__(self, build: Callable[..., Any], arguments: tuple[tuple[Any, ...], dict[str, Any]],
-                 palette: Palette, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None,
+                 palette: Palette | None, before: dict[str, Any] | None = None, after: dict[str, Any] | None = None,
                  redraw: bool = False) -> None:
         self.build = build
         self.arguments = arguments
@@ -102,10 +102,13 @@ def remember_effect(element: Element, apply: Callable[[Element], None], before: 
         element.__dict__[RECIPE] = _Recipe(apply, ((), {}), _current_palette(), before, dict(element.attributes))
 
 
-def remember_redraw(element: Element, redraw: Callable[[Element], None]) -> None:
-    """Mark *element*, drawn from the current theme, to be redrawn in place by ``redraw(element)`` under a document's theme."""
+def remember_redraw(element: Element, redraw: Callable[[Element], None], *, always: bool = False) -> None:
+    """Mark *element*, drawn from the current theme, to be redrawn in place by ``redraw(element)`` under a document's theme.
+
+    With *always*, it is redrawn under every theme, the current one included (it read names the theme did not have).
+    """
     if not _QUIET.get():
-        element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), _current_palette(), redraw=True)
+        element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), None if always else _current_palette(), redraw=True)
 
 
 def hold(element: Element, held: Held) -> None:

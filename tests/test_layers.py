@@ -152,3 +152,12 @@ def test_fixed_upward_imports_leave_the_allowlist() -> None:
 def test_allowlist_is_within_the_ceiling() -> None:
     total = sum(ALLOWED_UPWARD.values())
     assert total <= CEILING, f"allowlist holds {total} upward imports, above CEILING = {CEILING}"
+
+
+def test_every_ops_provider_names_an_ops_module() -> None:
+    from svgwriter._internal._constants import OPS_PROVIDERS
+    from svgwriter._internal._providers import provider
+
+    for name, module in OPS_PROVIDERS.items():
+        assert module in MODULES and _layer(module) == LAYERS["ops"], f"{name}: {module} is not an ops module"
+        assert provider(name).__name__ == module

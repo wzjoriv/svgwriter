@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
     from ....ops.corners import Corner
     from ....types import CornerFilter, Fillet, LengthLike, StampOrient
+    from ...pathdata.frame import PathFrame
     from .._accessors import PathEffects
     from ..shapes import Path
     from ._geometry import PathOperand
@@ -110,6 +111,40 @@ class AlongPath:
         Point(x=0.0, y=-1.0)
         """
         return self.normal_at_length(t * self.length)  # type: ignore[attr-defined, no-any-return]
+
+    def frame_at(self, t: float) -> PathFrame:
+        """The point, direction of travel, normal and angle a fraction *t* of the way along the outline.
+
+        Parameters
+        ----------
+        t : float
+            Fraction of the total length, clamped to 0..1.
+
+        Returns
+        -------
+        PathFrame
+            The point with the unit tangent, the unit normal (to the left of the direction of travel)
+            and the tangent's angle, as :meth:`rotate` takes it.
+
+        Raises
+        ------
+        ValueError
+            If the outline has zero length.
+
+        See Also
+        --------
+        frame_at_length : The same at a distance.
+        place_along : Put an element there, facing along the outline.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> frame = svg.line(0, 0, 0, 10).frame_at(0.5)
+        >>> frame.point, frame.angle
+        (Point(x=0.0, y=5.0), Angle(value=90.0, unit='deg'))
+        >>> arrow = svg.polygon([(-3, -2), (3, 0), (-3, 2)]).rotate(frame.angle).place(frame.point)
+        """
+        return self.frame_at_length(t * self.length)  # type: ignore[attr-defined, no-any-return]
 
     def sample(self, count: int) -> np.ndarray:
         """*count* points evenly spaced along the outline.

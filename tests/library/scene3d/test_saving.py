@@ -167,3 +167,21 @@ def test_face_colors_are_saved() -> None:
     mesh = opened.world.children[0]
     assert mesh.face_colors is not None and mesh.face_colors.shape == (8, 3)
     assert opened.to_string() == view.to_string()
+
+
+def test_labels_and_the_ground_are_saved() -> None:
+    world = scene3d.World(ground=scene3d.Ground(0.1, shadow="contact", blur=0, color="#202020"))
+    world.add(scene3d.box()).translate(0, 0.6, 0)
+    world.add(scene3d.Label3D("tag", size=0.4, color="accent", on_top=True, font_weight="bold", name="tag"))
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=5)
+    doc = svg.Document(WIDTH, HEIGHT)
+    doc.add(scene3d.View3D(world, camera, width=WIDTH, height=HEIGHT))
+    written = doc.to_string()
+    opened = next(element for element in svg.Document.from_string(written).root.iter()
+                  if isinstance(element, scene3d.View3D))
+    assert opened.world.ground == world.ground  # type: ignore[attr-defined]
+    tag = opened.world["tag"]
+    assert isinstance(tag, scene3d.Label3D)
+    assert (tag.text, tag.size, tag.color, tag.on_top, tag.face_camera, tag.font) == \
+        ("tag", 0.4, "accent", True, True, {"font_weight": "bold"})
+    assert svg.Document.from_string(written).to_string() == written

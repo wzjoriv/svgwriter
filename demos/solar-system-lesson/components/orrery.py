@@ -18,6 +18,8 @@ SUN = 0.32
 SIZE = 0.022
 """World units of planet radius per drawn pixel in ``planets.csv``."""
 RING_POINTS = 120
+SUNWARD = (-1.0, 0.0, 0.0)
+"""Direction of the Sun from a planet at its starting place, on the +x axis: the light each planet is drawn with."""
 
 
 def distance(au: float) -> float:
@@ -28,8 +30,9 @@ def distance(au: float) -> float:
 class Orrery:
     """The Sun and *planets* on their rings, *width* px across, centered at (x, y) on *doc*.
 
-    The Sun is a :class:`~svgwriter.scene3d.View3D`; each planet is a small view of its own sphere, so moving
-    it is a translation that bakes into SMIL. :meth:`show` turns the planets to a moment; labels and the
+    The Sun is a :class:`~svgwriter.scene3d.View3D`; each planet is a small view of its own sphere, lit from
+    the Sun's side with ``light=`` (a direction fixed in the world), so moving it is a translation, and a turn
+    that keeps its lit side towards the Sun, that bake into SMIL. :meth:`show` turns the planets to a moment; labels and the
     hiding of planets behind the Sun follow from :meth:`~svgwriter.scene3d.View3D.project`.
     """
 
@@ -54,6 +57,8 @@ class Orrery:
             rings += svg.polygon([(p.x, p.y) for p in points]).as_role("orbit")
         doc += self.sun
         self.center = self.sun.project((0, 0, 0))
+        lit = self.sun.project(SUNWARD)
+        self.lit_angle = math.atan2(lit.y - self.center.y, lit.x - self.center.x)
         self.bodies, self.labels = [], []
         for planet in planets:
             size = planet.radius * SIZE
@@ -61,7 +66,7 @@ class Orrery:
             look = scene3d.OrthographicCamera(height=frame).orbit(azimuth=TURN, elevation=TILT, distance=40)
             ball = scene3d.View3D(scene3d.sphere(size, segments=36, rings=18, material=scene3d.Lambert(planet.color,
                                                                                                         ambient=0.25)),
-                                  look, width=frame * self.scale, height=frame * self.scale)
+                                  look, width=frame * self.scale, height=frame * self.scale, light=SUNWARD)
             doc += ball
             self.bodies.append(ball)
             label = None
@@ -80,7 +85,9 @@ class Orrery:
             where = np.array([radius * math.cos(angle), 0.0, -radius * math.sin(angle)])
             point = self.sun.project(tuple(where))
             frame = planet.radius * SIZE * 2.4 * self.scale
-            ball.matrix = svg.Matrix.translate(point.x - frame / 2, point.y - frame / 2)
+            sunward = math.degrees(math.atan2(self.center.y - point.y, self.center.x - point.x) - self.lit_angle)
+            ball.matrix = svg.Matrix.translate(point.x, point.y) @ svg.Matrix.rotate(sunward) \
+                @ svg.Matrix.translate(-frame / 2, -frame / 2)
             behind = float(where @ toward) < 0
             covered = math.hypot(point.x - self.center.x, point.y - self.center.y) < SUN * self.scale
             ball.opacity = 0 if behind and covered else 1

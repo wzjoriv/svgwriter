@@ -14,7 +14,6 @@ __all__ = [
     "BACKGROUND_ALPHA",
     "BACKGROUND_IMAGE",
     "BLEND",
-    "BOX_BLUR_SIGMA",
     "CAPS",
     "CHANNELS",
     "CHANNEL_MAX",
@@ -40,8 +39,8 @@ __all__ = [
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
+    "FRACTAL_NOISE",
     "FRAMED",
-    "GAUSSIAN_REACH",
     "GLYPH_CACHE",
     "JOINS",
     "LAYER_TEXT",
@@ -55,6 +54,10 @@ __all__ = [
     "MISSING_GLYPH",
     "NATIVE_BLEND_MODES",
     "NEW_BACKGROUND",
+    "OFFSET_AREA_SAMPLES",
+    "OFFSET_END_TOLERANCE",
+    "OFFSET_RESOLUTION",
+    "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
     "OPEN_BOOLEAN_WARNING",
     "PAINT_INPUTS",
@@ -70,6 +73,7 @@ __all__ = [
     "SPOT_CUTOFF",
     "STAMP_SPACING",
     "STAMP_STYLES",
+    "SRGB_ONLY_PRIMITIVES",
     "STANDARD_INPUTS",
     "STROKE_PAINT",
     "SMOOTH_TENSION",
@@ -77,6 +81,7 @@ __all__ = [
     "TAPER_WIDTHS",
     "TRANSFER_CHANNELS",
     "TRANSFER_SHADER",
+    "TURBULENCE",
     "WIREFRAME_BOUNDS_DASH",
     "WIREFRAME_COLOR",
     "WIREFRAME_DROPPED",
@@ -113,23 +118,26 @@ MASK_CANVAS: Final = 1e6
 PICTURE_BOUNDS: Final = 1e6
 FILTER_REGION_DEFAULT: Final = (-0.1, 1.2)
 ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "feDiffuseLighting", "feSpecularLighting"})
+SRGB_ONLY_PRIMITIVES: Final = frozenset({"feFlood", "feDisplacementMap"})
+"""Primitives skia's SVG renderer mixes in sRGB even in ``linearRGB``: it takes a flood color as linear and
+reads a displacement map unconverted, so these run in svgwriter's filter engine then."""
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
 """The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
-BOX_BLUR_SIGMA: Final = 4.0
-GAUSSIAN_REACH: Final = 3
 EDGE_MODES: Final = {"duplicate": "kClamp", "wrap": "kRepeat", "none": "kDecal"}
 """The ``skia.TileMode`` member of each ``feConvolveMatrix`` edge mode."""
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})
 LIGHTING: Final = frozenset({"feDiffuseLighting", "feSpecularLighting"})
 SPOT_CUTOFF: Final = 90.0
 DISPLACEMENT: Final = "feDisplacementMap"
-FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT})
+TURBULENCE: Final = "feTurbulence"
+FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT, TURBULENCE})
 COLOR_MIXING: Final = frozenset({"feBlend", "feComposite", "feMerge", "feGaussianBlur", "feColorMatrix",
                                  "feComponentTransfer", "feMorphology", "feConvolveMatrix",
-                                 "feDiffuseLighting", "feSpecularLighting"})
+                                 "feDiffuseLighting", "feSpecularLighting", TURBULENCE})
+FRACTAL_NOISE: Final = "fractalNoise"
 
 CHANNEL_MAX: Final = 255
 
@@ -147,6 +155,14 @@ ARITHMETIC_TERMS: Final = 4
 
 DEFAULT_STROKE_WIDTH: Final = 1.0
 MEASURE_PRECISION: Final = 16.0
+OFFSET_AREA_SAMPLES: Final = 9
+"""Points taken on each segment to find which way a closed contour turns."""
+OFFSET_END_TOLERANCE: Final = 1e-9
+"""Share of an open line's length within which a piece of stroke outline counts as nearest to an end (its cap)."""
+OFFSET_RESOLUTION: Final = 16.0
+"""Stroker resolution scale for offsets: curves are fitted this many times closer than for drawing."""
+OFFSET_STEPS_PER_DISTANCE: Final = 16
+"""Polyline steps per offset distance when telling which side of an open line a piece of outline lies on."""
 CORNER_TOLERANCE: Final = 0.01
 ARC_HANDLE: Final = 4 / 3
 LENGTH_SEARCH_STEPS: Final = 48
