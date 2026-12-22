@@ -11,7 +11,6 @@ from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLAS
 
 __all__ = [
     "CODE_HIGHLIGHT_ALPHA",
-    "CODE_MIX",
     "CODE_TOKENS",
     "FRAME_CAMERA",
     "FRAME_FIELD_MIX",
@@ -260,18 +259,17 @@ FRAME_SELECTION_ALPHA: Final = 0.14
 """Opacity of the primary color behind an editor frame's selected file (``frame.selection``)."""
 
 CODE_TOKENS: Final = {
-    "keyword": ("primary", 0.1, "regular"), "string": ("success", 0.15, "regular"),
-    "comment": ("muted", 0.0, "italic"), "number": ("warning", 0.15, "regular"),
-    "constant": ("warning", 0.15, "regular"), "function": ("secondary", 0.1, "regular"),
-    "type": ("accent", 0.45, "regular"), "decorator": ("accent", 0.45, "regular"),
+    "keyword": ("primary", 0.2, "regular"), "string": ("success", 0.35, "regular"),
+    "comment": ("muted", 0.0, "italic"), "number": ("warning", 0.4, "regular"),
+    "constant": ("warning", 0.4, "regular"), "function": ("secondary", 0.3, "regular"),
+    "type": ("accent", 0.6, "regular"), "decorator": ("accent", 0.6, "regular"),
     "operator": ("foreground", 0.0, "regular"), "punctuation": ("muted", 0.0, "regular"),
-    "inserted": ("success", 0.0, "regular"), "deleted": ("error", 0.0, "regular"),
-    "error": ("error", 0.0, "regular"), "prompt": ("success", 0.1, "bold"), "output": ("muted", 0.0, "regular"),
+    "inserted": ("success", 0.35, "regular"), "deleted": ("error", 0.45, "regular"),
+    "error": ("error", 0.45, "regular"), "prompt": ("success", 0.35, "bold"), "output": ("muted", 0.0, "regular"),
 }
 """The code token roles (``code.keyword``, ...): the palette color each starts from, how far it is blended
-toward the foreground for contrast, and its style (``"italic"`` or a weight)."""
-CODE_MIX: Final = 0.55
-"""How far the line numbers (``code.gutter``) blend the foreground into the background."""
+toward the foreground so it reads at WCAG AA on the background and the surface of every built-in theme,
+and its style (``"italic"`` or a weight)."""
 CODE_HIGHLIGHT_ALPHA: Final = 0.12
 """Opacity of the primary color behind a highlighted line of code (``code.highlight``)."""
 CARD_RADIUS: Final = 8

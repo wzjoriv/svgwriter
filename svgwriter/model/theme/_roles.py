@@ -16,7 +16,6 @@ from ._constants import (
     CHART_LINE_WIDTH,
     CHART_SERIES,
     CODE_HIGHLIGHT_ALPHA,
-    CODE_MIX,
     CODE_TOKENS,
     ELEVATION_ROLES,
     FRAME_CAMERA,
@@ -132,7 +131,7 @@ def _code_roles() -> dict[str, dict[str, object]]:
         return look
 
     roles: dict[str, dict[str, object]] = {
-        "code.gutter": _fill(f"=mix({{palette.foreground}}, {{palette.background}}, {CODE_MIX})"),
+        "code.gutter": _fill("{palette.muted}"),
         "code.highlight": _fill(f"=alpha({{palette.primary}}, {CODE_HIGHLIGHT_ALPHA})"),
         "code.background": {"fill": "{palette.surface}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},
     }
