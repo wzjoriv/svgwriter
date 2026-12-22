@@ -4,7 +4,8 @@ The few CanvasKit calls the wrapper makes, on plain Python data, so a stand-in c
 Paths cross as CanvasKit's flat command lists (``[verb, x, y, ...]``, see :data:`VERB_SIZES`) plus a fill type,
 0 for winding and 1 for even-odd. Everything else about paths lives on the Python side.
 
-Drawing goes to CanvasKit as it happens, on handles the adapter makes (surfaces, canvases, recorders, pictures).
+Drawing goes to CanvasKit as it happens, on the surfaces and canvases the adapter makes; pictures are recorded
+in Python and played back as calls.
 Paths, paints and images cross as the Python objects, so the adapter can keep what it made from each: a path by
 its change counter, a paint by its :class:`PaintSpec`, an image for as long as it lives. Pixels cross as
 ``uint8`` RGBA arrays of shape ``(rows, columns, 4)``.
@@ -167,16 +168,8 @@ class Adapter(Protocol):
         """The surface's premultiplied pixels."""
         ...
 
-    def record(self, bounds: tuple[float, float, float, float]) -> tuple[Any, Any]:
-        """A picture recorder and the canvas recording into it."""
-        ...
-
-    def finish(self, recorder: Any) -> Any:
-        """The picture *recorder* holds, releasing the recorder."""
-        ...
-
     def release(self, handle: Any) -> None:
-        """Free a surface or picture."""
+        """Free a surface."""
         ...
 
     def save(self, canvas: Any) -> None:
@@ -224,10 +217,6 @@ class Adapter(Protocol):
     def draw_image(self, canvas: Any, image: Any, x: float, y: float, nearest: bool,
                    paint: PaintSpec | None) -> None:
         """Draw the ``Image`` *image* with its top left at ``(x, y)``."""
-        ...
-
-    def draw_picture(self, canvas: Any, picture: Any) -> None:
-        """Play *picture* back."""
         ...
 
     def encode(self, pixels: np.ndarray, premultiplied: bool, format: str, quality: int) -> bytes | None:

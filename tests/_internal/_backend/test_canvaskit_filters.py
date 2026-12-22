@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 
@@ -150,10 +152,57 @@ def test_color_filters_map_single_colors(canvaskit: object) -> None:
     assert swap.filterColor(sk.Color(255, 0, 0)) == sk.Color(0, 0, 255)
 
 
-def test_a_filtered_element_inside_a_picture_says_it_is_not_supported(canvaskit: object) -> None:
-    doc = svg.Document.from_string(
+def _picture_filtered() -> svg.Document:
+    return svg.Document.from_string(
         f'{SVG_HEAD}<defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>'
         '<circle id="target" cx="40" cy="40" r="15" fill="orange" filter="url(#blur)"/></defs>'
         '<filter id="f"><feImage xlink:href="#target"/></filter><rect width="80" height="80" filter="url(#f)"/></svg>')
-    with pytest.raises(ImportError, match="saveLayer with an image filter while recording a picture"):
-        doc.rasterize()
+
+
+def test_a_filtered_element_inside_a_picture_draws_through_canvaskit_as_through_skia(canvaskit: object) -> None:
+    pixels = _picture_filtered().rasterize()
+    assert pixels[40, 40, 3] == pytest.approx(1.0) and 0.0 < pixels[40, 56, 3] < 0.5
+    assert _gap(_picture_filtered) <= MEAN_LIMIT
+
+
+def test_a_layer_saved_with_an_image_filter_in_a_picture_is_filtered_where_the_picture_is_drawn(
+        canvaskit: object) -> None:
+    sk = active("drawing")
+
+    def draw(canvas: Any) -> None:
+        canvas.translate(4, 2)
+        canvas.saveLayer(None, sk.Paint(ImageFilter=sk.ImageFilters.Blur(1.5, 1.5, sk.TileMode.kDecal, None)))
+        canvas.drawRect(sk.Rect.MakeXYWH(4, 4, 8, 8), sk.Paint(Color4f=sk.Color4f(0, 0, 1, 1)))
+        canvas.restore()
+
+    direct = sk.Surface(24, 24)
+    direct.getCanvas().scale(1.5, 1.5)
+    draw(direct.getCanvas())
+    recorder = sk.PictureRecorder()
+    draw(recorder.beginRecording(sk.Rect.MakeWH(24, 24)))
+    played = sk.Surface(24, 24)
+    played.getCanvas().drawPicture(recorder.finishRecordingAsPicture(), sk.Matrix.Scale(1.5, 1.5))
+    want = direct.makeImageSnapshot().toarray(colorType=sk.kRGBA_8888_ColorType)
+    assert 0 < want[6, 9, 3] < 255
+    assert np.array_equal(played.makeImageSnapshot().toarray(colorType=sk.kRGBA_8888_ColorType), want)
+
+
+def test_a_picture_keeps_what_it_recorded_and_undoes_its_saves(canvaskit: object) -> None:
+    sk = active("drawing")
+    paint = sk.Paint(Color4f=sk.Color4f(0, 1, 0, 1))
+    path = sk.Path().moveTo(0, 0).lineTo(2, 0).lineTo(2, 2).lineTo(0, 2).close()
+    recorder = sk.PictureRecorder()
+    recording = recorder.beginRecording(sk.Rect.MakeWH(4, 4))
+    recording.save()
+    recording.setMatrix(sk.Matrix.Translate(2, 0))
+    recording.drawPath(path, paint)
+    picture = recorder.finishRecordingAsPicture()
+    paint.setColor4f(sk.Color4f(1, 0, 0, 1))
+    path.moveTo(0, 2).lineTo(2, 2).lineTo(2, 4).lineTo(0, 4).close()
+    surface = sk.Surface(8, 8)
+    canvas = surface.getCanvas()
+    canvas.translate(0, 4)
+    canvas.drawPicture(picture)
+    assert canvas.getSaveCount() == 1 and list(canvas.getTotalMatrix()._values) == [1, 0, 0, 0, 1, 4, 0, 0, 1]
+    pixels = surface.makeImageSnapshot().toarray(colorType=sk.kRGBA_8888_ColorType)
+    assert pixels[5, 3].tolist() == [0, 255, 0, 255] and pixels[7, 3, 3] == 0 and pixels[1, 3, 3] == 0

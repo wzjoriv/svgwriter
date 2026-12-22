@@ -230,13 +230,6 @@ class SkiaAdapter(Adapter):
         return surface.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType,
                                                    alphaType=skia.kPremul_AlphaType)
 
-    def record(self, bounds):
-        recorder = skia.PictureRecorder()
-        return recorder, recorder.beginRecording(skia.Rect(*bounds))
-
-    def finish(self, recorder):
-        return recorder.finishRecordingAsPicture()
-
     def release(self, handle):
         pass
 
@@ -276,9 +269,6 @@ class SkiaAdapter(Adapter):
     def draw_image(self, canvas, image, x, y, nearest, paint):
         sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)
         canvas.drawImage(to_image(image), x, y, sampling, to_paint(paint))
-
-    def draw_picture(self, canvas, picture):
-        canvas.drawPicture(picture)
 
     def encode(self, pixels, premultiplied, format, quality):
         alpha = skia.kPremul_AlphaType if premultiplied else skia.kUnpremul_AlphaType

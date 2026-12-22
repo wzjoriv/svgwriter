@@ -201,16 +201,6 @@ class JsDrawing:
             image.delete()
         return np.frombuffer(pixels.to_bytes(), np.uint8).reshape(height, width, CHANNELS)
 
-    def record(self, bounds: tuple[float, float, float, float]) -> tuple[Any, Any]:
-        recorder = self._ck.PictureRecorder.new()
-        return recorder, recorder.beginRecording(self._ck.LTRBRect(*bounds))
-
-    def finish(self, recorder: Any) -> Any:
-        try:
-            return recorder.finishRecordingAsPicture()
-        finally:
-            recorder.delete()
-
     def release(self, handle: Any) -> None:
         handle.delete()
 
@@ -250,9 +240,6 @@ class JsDrawing:
                    paint: PaintSpec | None) -> None:
         canvas.drawImageOptions(self._js_image(image), x, y, self._filters[nearest], self._no_mipmaps,
                                 self._paint(paint))
-
-    def draw_picture(self, canvas: Any, picture: Any) -> None:
-        canvas.drawPicture(picture)
 
     def encode(self, pixels: np.ndarray, premultiplied: bool, format: str, quality: int) -> bytes | None:
         data = np.ascontiguousarray(pixels, np.uint8)
