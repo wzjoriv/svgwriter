@@ -159,3 +159,10 @@ def test_an_offset_brings_in_what_lies_off_the_canvas():
         '<rect x="40" width="20" height="20" fill="lime" filter="url(#f)"/></svg>')
     pixels = doc.rasterize()
     assert pixels[10, 25, 1] > 0.9 and pixels[10, 35, 1] > 0.9  # the whole moved rect, not only its visible half
+
+
+def test_fe_turbulence_draws_noise_for_a_filtered_image() -> None:
+    pixels = draw(f'<filter id="f" x="0" y="0" width="1" height="1"><feTurbulence baseFrequency="0.05" '
+                  f'numOctaves="2"/></filter><g filter="url(#f)"><image width="100" height="100" '
+                  f'xlink:href="{png_uri((0, 0, 1))}"/></g>')
+    assert pixels[..., 2].std() > 0.05 and not np.allclose(pixels[50, 50], (0, 0, 1, 1), atol=0.05)
