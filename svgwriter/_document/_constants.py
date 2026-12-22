@@ -89,6 +89,8 @@ BUILTIN_SIZES: Final = {
     "favicon": (32, 32),
     "apple-touch-icon": (180, 180),
     "icon": (512, 512),
+    "phone": (360, 760),
+    "desktop": (1280, 800),
 }
 
 GUIDE_HORIZONTAL: Final = 0.0

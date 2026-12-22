@@ -160,6 +160,8 @@ class _Sizes(Catalog[PageSize]):
     favicon: PageSize
     apple_touch_icon: PageSize
     icon: PageSize
+    phone: PageSize
+    desktop: PageSize
 
     def __init__(self) -> None:
         super().__init__(SIZES)

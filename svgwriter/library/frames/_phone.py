@@ -19,20 +19,20 @@ from ._constants import (
     PHONE_ISLAND,
     PHONE_RADIUS,
     PHONE_RIM,
-    PHONE_SCREEN,
     PHONE_STATUS,
     PHONE_TIME,
     SCREEN,
 )
-from ._frame import DeviceFrame, FitMode, fitted, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, marked, role
 
 if TYPE_CHECKING:
+    from ..._document.sizes import PageSize
     from ...model.elements import Element
 
 __all__ = ["phone"]
 
 
-def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *, status: bool | str = True,
+def phone(content: Element | None, screen: str | PageSize | tuple[float, float] = "phone", *, status: bool | str = True,
           notch: bool = True, radius: float | None = None, dark: bool = False,
           fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.
@@ -46,8 +46,10 @@ def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *
     ----------
     content : Element or None
         What the screen shows, drawn at any size; None leaves the screen empty.
-    screen : (float, float), optional
-        Width and height of the screen in user units. Defaults to (360, 760).
+    screen : str, PageSize or (float, float), optional
+        The screen's size: a name from ``svg.sizes`` (``"phone"``, ``"instagram-story"``, any with a
+        ``-landscape`` suffix), a :class:`~svgwriter.PageSize`, or a width and height in user units. Defaults
+        to ``"phone"``, 360 by 760, the same size as ``svg.Document(size="phone")``.
     status : bool or str, optional
         Draw the status bar: the time on the left, the signal, network and battery icons on the right, and
         the home indicator at the bottom. A string is the time it shows. Defaults to True, showing ``"9:41"``.
@@ -96,10 +98,12 @@ def phone(content: Element | None, screen: tuple[float, float] = PHONE_SCREEN, *
     (395.0, 788.0)
     >>> frame.screen.width, frame.screen.height
     (360.0, 760.0)
+    >>> svg.frames.phone(None, "phone-landscape").screen.width
+    760.0
     >>> svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx
     39.0
     """
-    width, height = float(screen[0]), float(screen[1])
+    width, height = device_size(screen)
     if width <= 0 or height <= 0:
         raise ValueError(f"a phone screen needs a positive width and height, got {screen!r}")
     corner = PHONE_RADIUS * min(width, height) if radius is None else float(radius)

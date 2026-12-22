@@ -36,12 +36,14 @@ doc.add(svg.frames.phone(photo, (300, 600), dark=True, status="7:30")).translate
 doc.add(svg.frames.phone(photo.clone(), (300, 600), notch=False, radius=18)).translate(380, 10)
 ```
 
-`screen=` is the screen's size in user units, and `radius=` its corner radius (13% of the shorter side by
-default).
+`screen=` is the screen's size: a pair in user units, a `PageSize` or a size name (`"phone"`, the default, is
+360 x 760 like `svg.Document(size="phone")`; `"phone-landscape"` turns it), and `radius=` is its corner radius
+(13% of the shorter side by default).
 
 ## Browser windows
 
-`size=` is the page area, under the tabs and the toolbar. `url=` fills the address field: an `https://`
+`size=` is the page area, under the tabs and the toolbar: a pair, a `PageSize` or a size name (`"desktop"`, the
+default, is 1280 x 800). `url=` fills the address field: an `https://`
 address shows a lock and drops the scheme, and the host is drawn darker than the path. `tabs=` lists the
 open tabs, the first one active; without it the window buttons move into the toolbar.
 

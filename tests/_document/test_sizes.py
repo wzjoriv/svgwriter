@@ -39,6 +39,8 @@ class TestDocumentSize:
         ("business-card-portrait", (2.0, 3.5)),
         ("instagram-portrait", (1080.0, 1350.0)),
         ("instagram-portrait-landscape", (1350.0, 1080.0)),
+        ("phone", (360.0, 760.0)),
+        ("desktop", (1280.0, 800.0)),
     ])
     def test_orientation_suffixes(self, name: str, expected: tuple[float, float]) -> None:
         page = svg.sizes.get(name)
