@@ -114,6 +114,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  **kwargs: Any) -> None:
+        from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme
         from .model.theme.theme import Theme, set_document_theme
 
@@ -127,6 +128,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             else:
                 root = Svg(width=width, height=height, **kwargs)
         else:
+            release_scopes(root)
             release_role_filters(root)
         self.root: Svg = root
         chosen = Theme.of(theme) if theme is not None else sheet_theme(root)

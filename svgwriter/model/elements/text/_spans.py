@@ -55,6 +55,7 @@ if TYPE_CHECKING:
         Visibility,
         WritingMode,
     )
+    from ...theme.theme import Theme
     from .._behavior import XmlSpace
     from ..core import AttrValue
 # endregion
@@ -172,6 +173,8 @@ class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _Text
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         required_features: str | Sequence[str] | None = None,
         required_extensions: str | Sequence[str] | None = None,
         system_language: str | Sequence[str] | None = None,
@@ -188,7 +191,7 @@ class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _Text
         ----------
         *args, text_length, length_adjust, x, y, dx, dy, rotate, decoration
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, required_features, required_extensions, system_language, xml_base, xml_lang, xml_space, id, attributes
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, required_features, required_extensions, system_language, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -212,17 +215,17 @@ class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _Text
             kwargs["decoration"] = decoration
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
-            system_language, None, None, None, None, None, None, None, class_, style, fill, fill_opacity,
-            fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit,
-            stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter,
-            font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule,
-            color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction,
-            dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch,
-            font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning,
-            font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical,
-            image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start,
-            overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering,
-            unicode_bidi, word_spacing, writing_mode
+            system_language, None, None, None, None, None, None, None, class_, style, theme, color_scheme, fill,
+            fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin,
+            stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path,
+            mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift,
+            clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering,
+            cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font,
+            font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing,
+            font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
+            glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
+            marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
+            stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode
         )
         super().__init__(*args, **kwargs)
     # endregion
@@ -331,6 +334,8 @@ class TRef(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreA
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         xlink_title: str | None = None,
         xlink_show: str | None = None,
         xlink_actuate: str | None = None,
@@ -352,7 +357,7 @@ class TRef(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreA
         ----------
         href, x, y, dx, dy, rotate, decoration
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, xml_base, xml_lang, xml_space, id, attributes
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -373,12 +378,12 @@ class TRef(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreA
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
             system_language, None, None, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, class_,
-            style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap,
-            stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility,
-            color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline,
-            baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile,
-            color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity,
-            font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
+            style, theme, color_scheme, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
+            stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
+            display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
+            alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
+            color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
+            flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
             font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,

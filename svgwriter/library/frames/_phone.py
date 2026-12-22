@@ -23,7 +23,7 @@ from ._constants import (
     PHONE_TIME,
     SCREEN,
 )
-from ._frame import DeviceFrame, FitMode, device_size, fitted, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, frame_group, marked, role
 
 if TYPE_CHECKING:
     from ...model.elements import Element
@@ -33,7 +33,7 @@ __all__ = ["phone"]
 
 
 def phone(content: Element | None, screen: str | PageSize | tuple[float, float] = "phone", *, status: bool | str = True,
-          notch: bool = True, radius: float | None = None, dark: bool = False,
+          notch: bool = True, radius: float | None = None, color_scheme: str = "auto",
           fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.
 
@@ -58,9 +58,10 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     radius : float, optional
         Corner radius of the screen; the body's is this plus the bezel. Defaults to None, 13% of the screen's
         shorter side.
-    dark : bool, optional
-        Use the dark frame roles (``frame.bezel.dark``, ``frame.status.dark``, ...): a graphite body and light
-        status bar text, for content with a dark background. Defaults to False.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the phone and its screen show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark body and light status bar text, and the content's roles and unstyled text take
+        the dark theme too. Defaults to ``"auto"``, the theme around the frame.
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the screen: whole inside it, covering it (cropped by the screen's
         corners), or stretched. Defaults to ``"contain"``.
@@ -76,6 +77,8 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     ------
     ValueError
         If the screen has no area, or `radius` is negative or more than half its shorter side.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -86,8 +89,8 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     -----
     The frame is a component (``frames.phone``): a saved file keeps the arguments and opens as the phone. Its
     colors are the theme's ``frame.*`` roles: ``frame.bezel`` (the body, from ``surface``), ``frame.screen``,
-    ``frame.status`` (the status bar text and icons) and ``frame.camera``; ``dark=True`` uses their ``.dark``
-    twins.
+    ``frame.status`` (the status bar text and icons) and ``frame.camera``; ``color_scheme="dark"`` takes them
+    from the dark side of the theme.
 
     Examples
     --------
@@ -100,7 +103,7 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
     (360.0, 760.0)
     >>> svg.frames.phone(None, "phone-landscape").screen.width
     760.0
-    >>> svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx
+    >>> svg.frames.phone(None, (300, 600), status="12:30", notch=False, color_scheme="dark").screen.rx
     39.0
     """
     width, height = device_size(screen)
@@ -111,24 +114,24 @@ def phone(content: Element | None, screen: str | PageSize | tuple[float, float] 
         raise ValueError(f"a phone screen's radius is between 0 and half its shorter side, got {radius!r}")
     bezel = PHONE_BEZEL
     outer_width, outer_height = width + 2 * bezel, height + 2 * bezel
-    frame = DeviceFrame(**properties)
+    frame = frame_group("phone", color_scheme, properties)
     for side, start, length in PHONE_BUTTONS:
         x = -PHONE_RIM if side == "left" else outer_width - PHONE_RIM
         frame.add(Rect(x, bezel + start * height, 2 * PHONE_RIM, length * height, rx=PHONE_RIM * 0.6)
-                  .as_role(role("bezel", dark)))
-    frame.add(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel", dark)))
+                  .as_role(role("bezel")))
+    frame.add(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel")))
     glass = corner + bezel - PHONE_RIM
     frame.add(Rect(PHONE_RIM, PHONE_RIM, outer_width - 2 * PHONE_RIM, outer_height - 2 * PHONE_RIM, rx=glass)
               .as_role("frame.camera"))
-    face = marked(Rect(bezel, bezel, width, height, rx=corner).as_role(role("screen", dark)), SCREEN)
+    face = marked(Rect(bezel, bezel, width, height, rx=corner).as_role(role("screen")), SCREEN)
     display = Group(face, fitted(content, BBox(bezel, bezel, width, height), fit))
     if notch:
         display.add(_island(width, bezel))
     if status:
-        display.add(_status_bar(width, bezel, PHONE_TIME if status is True else str(status), notch, dark))
+        display.add(_status_bar(width, bezel, PHONE_TIME if status is True else str(status), notch))
         home = PHONE_HOME["width"] * width
         display.add(Rect(bezel + (width - home) / 2, bezel + height - PHONE_HOME["bottom"] - PHONE_HOME["height"],
-                         home, PHONE_HOME["height"], rx=PHONE_HOME["height"] / 2).as_role(role("status", dark)))
+                         home, PHONE_HOME["height"], rx=PHONE_HOME["height"] / 2).as_role(role("status")))
     display.clip(Rect(bezel, bezel, width, height, rx=corner))
     frame.add(display)
     return frame
@@ -144,7 +147,7 @@ def _island(width: float, bezel: float) -> Group:
                  Circle(*center, lens, fill=LENS[0]), Circle(*center, lens * 0.45, fill=LENS[1]))
 
 
-def _status_bar(width: float, bezel: float, time: str, notch: bool, dark: bool) -> Group:
+def _status_bar(width: float, bezel: float, time: str, notch: bool) -> Group:
     """The time on the left and the signal, network and battery icons on the right of a screen *width* wide.
 
     Beside a camera pill each side is centered in the room left of it; without one they sit at the edges.
@@ -168,4 +171,4 @@ def _status_bar(width: float, bezel: float, time: str, notch: bool, dark: bool) 
     network = icon("ui.wifi", small, stroke_width=line / small).translate(icons_x + small + gap, middle - small / 2 - 0.5)
     charge = icon("ui.battery", battery, filled=True, stroke_width=line / battery).translate(
         icons_x + 2 * (small + gap), middle - battery / 2)
-    return Group(clock, signal, network, charge).as_role(role("status", dark))
+    return Group(clock, signal, network, charge).as_role(role("status"))
