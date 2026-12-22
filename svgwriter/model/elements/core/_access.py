@@ -82,12 +82,18 @@ def _stroke_color(element: Element) -> Color | None:
 
 
 def _colored(marker: Element, color: Color) -> Element:
-    """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``."""
+    """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``; one made
+    from an element takes *color* as its ``color``, so what it paints in ``currentColor`` follows the line."""
     from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
+    from ...._internal._element_markers import FOLLOWS_COLOR
     from ...theme.theme import Theme
 
     copy = marker.clone()
     copy.attributes.pop("id", None)
+    if getattr(marker, FOLLOWS_COLOR, False):
+        object.__setattr__(copy, FOLLOWS_COLOR, True)
+        copy.set("color", color)
+        return copy
     themed = Theme.class_name(ROLE)
     for shape in copy.iter():
         if not isinstance(shape, str) and themed in shape.classes:
@@ -380,9 +386,10 @@ class AttributeAccess(_Host):
         if key in _MARKER_KEYS and isinstance(value, str):
             value = _marker_preset(value)
         elif key in _MARKER_KEYS and isinstance(value, AttributeAccess) and getattr(value, "tag", "marker") != "marker":
-            from ..paint import Marker
+            from ...._internal._element_markers import as_marker
 
-            value = Marker.from_element(cast("Element", value))
+            value = as_marker(cast("Element", value))
+            object.__setattr__(value, FOLLOWS_STROKE, True)
         value = self._page_value(key, value)
         if key in COLOR_ATTRIBUTES and isinstance(value, str):
             if not (key == "fill" and self.category is Category.ANIMATION):

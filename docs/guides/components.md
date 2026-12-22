@@ -61,7 +61,7 @@ Everything above with a name and parameters is also a **component**: `svg.paths.
 `arrow` shows the difference in one word. `svg.paths.arrow(x1, y1, x2, y2)` is a line with a head, sized by
 its ends; `marker_end="arrow"` (or `svg.markers.arrow()`) puts a head on the end of any line and grows with
 its stroke; `svg.icon("arrows.right")` is the interface arrow, the same at every placement. Any element can be
-a marker too: `marker_end=svg.icon("heart", size=8)` draws the icon at the end of the line.
+a marker too: `marker_end=svg.icon("heart")` draws the icon at the end of the line, in its stroke color.
 
 ```python
 doc = svg.Document(300, 60)
@@ -69,7 +69,7 @@ doc.add(svg.paths.arrow(10, 30, 80, 30, fill="none", stroke="teal", stroke_width
 doc.line(110, 30, 170, 30, stroke="teal", stroke_width=2, marker_end="arrow")
 doc.add(svg.icon("arrows.right", size=32, color="teal")).translate(190, 14)
 doc.line(240, 30, 280, 30, stroke="crimson", stroke_width=2,
-         marker_end=svg.icon("heart", size=8, filled=True, color="crimson"))
+         marker_end=svg.icon("heart", filled=True))
 ```
 
 ## A shape with a property

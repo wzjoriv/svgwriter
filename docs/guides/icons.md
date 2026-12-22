@@ -101,13 +101,14 @@ front can take another color and still read cleanly.
 ## Icons as markers
 
 An icon, like any drawn element, can end a line: `marker_end=svg.icon(...)` wraps it in a `<marker>` that
-turns with the line and counts in stroke widths, so its size is in stroke widths too
-(`svg.Marker.from_element(icon, size=6)` sets the longer side instead).
+turns with the line, five stroke widths across, and paints it in the line's stroke color unless the icon has a
+`color=` of its own. The marker shows the icon's one `<symbol>` too. `svg.Marker(icon, anchor=, size=)` sets
+the point on the vertex and the size in stroke widths ([markers](presets.md#markers)).
 
 ```python
 doc = svg.Document(160, 40)
 doc.path("M10 30 C50 0 90 40 140 12", fill="none", stroke="#be123c", stroke_width=2,
-         marker_end=svg.icon("heart", size=6, filled=True, color="#be123c"))
+         marker_end=svg.icon("heart", filled=True))
 ```
 
 ## Your own icon

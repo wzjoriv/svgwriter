@@ -20,6 +20,7 @@ __all__ = [
     "MULTI_ROWS",
     "FOLLOWERS",
     "DEFINITION_KEY",
+    "MARKER_STROKES",
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
     "PART_LAYER",
@@ -744,6 +745,8 @@ TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 
 FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
+MARKER_STROKES: Final = 5.0
+"""Width of a marker in stroke widths when none is given (the presets' and an element's made into one)."""
 DEFINITION_KEY: Final = "_definition_key"
 """On a definition: what it draws, so one equal definition already in a document stands in for it (an icon's symbol)."""
 LINK_WRAPPER: Final = "_link_wrapper"
