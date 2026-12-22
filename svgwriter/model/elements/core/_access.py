@@ -379,6 +379,10 @@ class AttributeAccess(_Host):
             value = normalize_choice(self.tag, key, value)
         if key in _MARKER_KEYS and isinstance(value, str):
             value = _marker_preset(value)
+        elif key in _MARKER_KEYS and isinstance(value, AttributeAccess) and getattr(value, "tag", "marker") != "marker":
+            from ..paint import Marker
+
+            value = Marker.from_element(cast("Element", value))
         value = self._page_value(key, value)
         if key in COLOR_ATTRIBUTES and isinstance(value, str):
             if not (key == "fill" and self.category is Category.ANIMATION):

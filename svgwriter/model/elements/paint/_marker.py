@@ -14,6 +14,9 @@ from .._behavior import (
 )
 from ..core import Category, GraphicsContainer
 
+DRAWN_TAGS = frozenset({"g", "a", "switch", "use", "text"})
+"""Tags besides the shapes and images that draw something a marker can show."""
+
 if TYPE_CHECKING:
     from ....types import Child, LengthLike, MarkerOrient, StyleLike, ViewBoxLike
 
@@ -97,6 +100,67 @@ class Marker(
     >>> m.get("orient")
     'auto'
     """
+
+    @classmethod
+    def from_element(cls, element: Element, size: float | None = None, *, orient: MarkerOrient = "auto",
+                     **kwargs: Any) -> Marker:
+        """Wrap any drawn element (a shape, a group, text, an image, an icon) in a marker centered on the vertex.
+
+        The marker counts in stroke widths (``markerUnits="strokeWidth"``), so it grows with the line: the
+        element's own units become stroke widths, or *size* sets its longer side. Its painted box is the
+        marker's ``viewBox`` and its center the point placed on the vertex. ``marker_end=element`` does
+        this by itself; an element already in a tree is copied.
+
+        Parameters
+        ----------
+        element : Element
+            What the marker draws.
+        size : float, optional
+            The longer side in stroke widths. Defaults to None, the element's own size (one unit per
+            stroke width).
+        orient : float or {"auto", "auto-start-reverse"}, optional
+            Rotation in degrees, or ``"auto"`` to turn with the line. Defaults to ``"auto"``.
+        **kwargs
+            Other attributes of the marker.
+
+        Returns
+        -------
+        Marker
+            The marker.
+
+        Raises
+        ------
+        TypeError
+            If *element* draws nothing by itself (a gradient, a filter, a ``<symbol>``, an animation).
+        ValueError
+            If *element* has no area to draw, or *size* is not positive.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> head = svg.Marker.from_element(svg.icon("heart", size=6, filled=True))
+        >>> head.get("orient"), head.get("markerWidth") == head.get("markerHeight")
+        ('auto', True)
+        >>> line = svg.line(0, 0, 80, 0, stroke="black", stroke_width=2, marker_end=svg.circle(0, 0, 2))
+        >>> line.get("marker-end").element.tag
+        'marker'
+        """
+        tag = element.tag
+        if element.category not in (Category.SHAPE, Category.GRAPHICS) and tag not in DRAWN_TAGS:
+            hint = "; place it with svg.Use(symbol, width=..., height=...)" if tag == "symbol" else ""
+            raise TypeError(f"<{tag}> draws nothing by itself, so it cannot be a marker; give a shape, a group, "
+                            f"text, an image or an icon{hint}")
+        if size is not None and not size > 0:
+            raise ValueError(f"a marker's size is a positive number of stroke widths, got {size!r}")
+        content = element.clone() if element.parent is not None else element
+        box = content.visual_bbox  # type: ignore[attr-defined]
+        if box is None or box.width <= 0 or box.height <= 0:
+            raise ValueError(f"<{tag}> has no area to draw, so it cannot be a marker")
+        scale = 1.0 if size is None else size / max(box.width, box.height)
+        center = box.center
+        return cls(content, ref_x=center.x, ref_y=center.y, marker_width=box.width * scale,
+                   marker_height=box.height * scale, orient=orient, view_box=(box.x, box.y, box.width, box.height),
+                   **kwargs)
 
     def __svgwriter__(self) -> Any:
         """The marker at the start, corner and end of a sample line (``doc.add(marker)``, notebook display); ``doc.define`` adds it undrawn."""

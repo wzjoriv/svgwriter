@@ -86,6 +86,36 @@ class TestMarkers:
         tip = np.nonzero(red.any(axis=0))[0].max()
         assert 4 * 120 < tip <= 4 * (120 + 8 * 1.2)  # the tip reaches about one stroke width past the end
 
+    def test_any_element_becomes_a_marker_sized_in_stroke_widths(self) -> None:
+        doc = svg.Document(120, 40)
+        line = doc.line(10, 20, 90, 20, stroke="black", stroke_width=2,
+                        marker_end=svg.icon("ui.stop", size=8, filled=True, color="red"))
+        marker = line.get("marker-end").element
+        assert marker.tag == "marker" and marker.parent is doc.root.defs and marker.get("orient") == "auto"
+        assert marker.get("markerWidth") == pytest.approx(5)  # the drawn square, one unit per stroke width
+        pixels = np.asarray(doc.rasterize())
+        assert pixels[20, 93, :3] == pytest.approx([1, 0, 0])  # five stroke widths wide: 85..95
+
+    def test_a_placed_element_is_copied_into_the_marker(self) -> None:
+        doc = svg.Document(40, 40)
+        dot = doc.add(svg.circle(5, 5, 2))
+        line = doc.line(0, 0, 30, 30, stroke="black", marker_start=dot)
+        assert dot.parent is doc.root and line.get("marker-start").element[0] is not dot
+
+    def test_size_sets_the_longer_side(self) -> None:
+        marker = svg.Marker.from_element(svg.rect(0, 0, 4, 2), size=8, orient="auto-start-reverse")
+        assert (marker.get("markerWidth"), marker.get("markerHeight")) == (8, 4)
+        assert (marker.get("refX"), marker.get("refY"), marker.get("orient")) == (2, 1, "auto-start-reverse")
+
+    @pytest.mark.parametrize(("value", "error", "match"), [
+        (svg.LinearGradient(), TypeError, "draws nothing"),
+        (svg.Symbol(svg.circle(0, 0, 1)), TypeError, "svg.Use"),
+        (svg.Group(), ValueError, "no area"),
+    ])
+    def test_what_cannot_be_a_marker_says_so(self, value: svg.Element, error: type, match: str) -> None:
+        with pytest.raises(error, match=match):
+            svg.line(0, 0, 10, 10, marker_mid=value)
+
 
 class TestFilters:
     def test_drop_shadow_is_a_valid_graph(self) -> None:
