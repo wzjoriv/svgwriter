@@ -65,7 +65,7 @@ class BrowserBackend(Backend):
         if item is None:
             return name == TEXT
         supports = getattr(item, "supports", None)
-        return bool(supports(name)) if defined(supports) else name in WRITABLE
+        return bool(supports(name)) if supports is not None and defined(supports) else name in WRITABLE
 
     def _settle(self, promise: Any, action: str) -> None:
         """Wait for *promise* where Pyodide can, raising ClipboardError when the page refuses."""

@@ -28,8 +28,10 @@ ENCODERS = {
 ANNEX_B = ["-c", "copy", "-bsf:v", "h264_mp4toannexb,h264_metadata=aud=insert", "-f", "h264", "-"]
 
 
-def ffmpeg() -> str | None:
-    return shutil.which("ffmpeg")
+def ffmpeg() -> str:
+    found = shutil.which("ffmpeg")
+    assert found is not None
+    return found
 
 
 def frames(count: int = 8, width: int = 32, height: int = 24) -> list[np.ndarray]:
@@ -44,6 +46,12 @@ def frames(count: int = 8, width: int = 32, height: int = 24) -> list[np.ndarray
         left = (index * 3) % (width - 8)
         rgba[4:12, left:left + 8, :3] = (250, 250, 40)
         found.append(rgba)
+    return found
+
+
+def ffprobe() -> str:
+    found = shutil.which("ffprobe")
+    assert found is not None
     return found
 
 
@@ -119,7 +127,7 @@ def reordered(images: list[np.ndarray], fps: float, folder: str) -> tuple[bytes,
     with open(path, "wb") as file:
         file.write(encode(images, "avc-reordered", fps, keys=len(images)))
     stream = _run([ffmpeg(), "-v", "error", "-i", path, *ANNEX_B])
-    command = [shutil.which("ffprobe"), "-v", "error", "-show_entries", "packet=pts", "-of", "json", path]
+    command = [ffprobe(), "-v", "error", "-show_entries", "packet=pts", "-of", "json", path]
     times = [int(packet["pts"]) for packet in json.loads(_run(command))["packets"]]
     ranked = sorted(times)
     return stream, [ranked.index(time) for time in times]
@@ -127,7 +135,7 @@ def reordered(images: list[np.ndarray], fps: float, folder: str) -> tuple[bytes,
 
 def probe(path: str) -> dict:
     """ffprobe's view of the first video stream and its frame times."""
-    command = [shutil.which("ffprobe"), "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
+    command = [ffprobe(), "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
                "stream=codec_name,width,height,nb_read_frames:frame=best_effort_timestamp_time", "-of", "json", path]
     return json.loads(_run(command))
 

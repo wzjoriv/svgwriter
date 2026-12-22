@@ -39,7 +39,7 @@ def _frames(count: int = 4, width: int = 6, height: int = 4, alpha: int = 255) -
     return made
 
 
-def _encode(frames: list, container: str, found: object) -> bytes:
+def _encode(frames: list, container: str, found: _webcodecs.WebCodecs | None) -> bytes:
     return asyncio.run(encode_web_video(frames, container, FPS, found))
 
 
@@ -202,6 +202,7 @@ class TestSaving:
     @pytest.mark.parametrize(("suffix", "magic"), [(".gif", b"GIF89a"), (".apng", b"\x89PNG")])
     def test_animated_images_need_no_encoder(self, pyodide, tmp_path, suffix: str, magic: bytes) -> None:
         footage = _animated().to_video(fps=FPS, format=suffix, cache=False)
+        assert footage.path is not None
         assert footage.path.read_bytes().startswith(magic)
         assert b"acTL" in footage.path.read_bytes() or suffix == ".gif"
 

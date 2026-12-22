@@ -163,7 +163,7 @@ def mux_webm(chunks: Sequence[VideoChunk], codec: str, width: int, height: int, 
         _text("MuxingApp", WRITING_APP), _text("WritingApp", WRITING_APP))))
     tracks = _tracks(codec, width, height, fps, alpha)
     clusters = _clusters(chunks)
-    placeholder = dict.fromkeys(("Info", "Tracks", "Cues"), 0)
+    placeholder: dict[str, int] = dict.fromkeys(("Info", "Tracks", "Cues"), 0)
     head_size = len(_seek_head(placeholder))
     cues_at = head_size + len(info) + len(tracks)
     cues = _cues(clusters, cues_at + len(_cues(clusters, 0)))

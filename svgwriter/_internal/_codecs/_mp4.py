@@ -88,7 +88,7 @@ def _table(kind: bytes, rows: Sequence[tuple[int, ...]], row: str, version: int 
     return _full(kind, version, 0, struct.pack(">I", len(rows)), *(struct.pack(">" + row, *entry) for entry in rows))
 
 
-def _times(chunks: Sequence[VideoChunk]) -> tuple[list[int], list[int], list[int], int]:
+def _times(chunks: Sequence[VideoChunk]) -> tuple[list[int], list[int], int, int]:
     """Decode durations, composition offsets, the presentation start and the presentation length, in media ticks.
 
     Decode times are the presentation times in order, moved earlier by the largest reordering so no frame

@@ -43,9 +43,11 @@ class WebEncoder(Protocol):
 
     def queued(self) -> int:
         """Frames waiting to be encoded."""
+        ...
 
     async def flush(self) -> tuple[list[VideoChunk], bytes | None]:
         """Finish encoding: every encoded frame in decoding order, and the H.264 decoder description if any."""
+        ...
 
     def close(self) -> None:
         """Release the encoder."""
@@ -56,9 +58,11 @@ class WebCodecs(Protocol):
 
     async def supports(self, config: Mapping[str, Any]) -> bool:
         """Whether the encoder takes *config* (``VideoEncoder.isConfigSupported``)."""
+        ...
 
     def encoder(self, config: Mapping[str, Any]) -> WebEncoder:
         """A new encoder configured with *config*."""
+        ...
 
 
 class Plan(NamedTuple):

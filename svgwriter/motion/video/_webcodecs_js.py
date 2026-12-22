@@ -67,7 +67,7 @@ class _JsEncoder:
         alpha = None
         if defined(metadata):
             decoder = getattr(metadata, "decoderConfig", None)
-            if defined(decoder) and defined(getattr(decoder, "description", None)):
+            if decoder is not None and defined(decoder) and defined(getattr(decoder, "description", None)):
                 self._description = self._codecs._bytes(decoder.description)
             side = getattr(metadata, "alphaSideData", None)
             if defined(side):

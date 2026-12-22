@@ -36,10 +36,16 @@ def test_animated_png_frames_through_canvaskit_match_skia(canvaskit: object) -> 
         assert np.abs(_pixels(mine) - _pixels(reference)).mean() < MEAN_LIMIT
 
 
-def test_animated_gif_through_canvaskit_has_every_frame(canvaskit: object) -> None:
+def _gif() -> bytes:
     data = _moving().export("gif", fps=FPS)
+    assert isinstance(data, bytes)
+    return data
+
+
+def test_animated_gif_through_canvaskit_has_every_frame(canvaskit: object) -> None:
+    data = _gif()
     select("skia")
-    reference = _moving().export("gif", fps=FPS)
+    reference = _gif()
     assert data[:6] == b"GIF89a" and data.count(b"\x21\xf9\x04") == reference.count(b"\x21\xf9\x04") == 4
 
 

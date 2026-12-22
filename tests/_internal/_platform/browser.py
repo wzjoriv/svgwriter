@@ -44,8 +44,8 @@ def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
     The ``pyodide`` fixture calls this and forgets the detected system afterward.
     """
     js = types.SimpleNamespace(navigator=types.SimpleNamespace(), Object=types.SimpleNamespace(fromEntries=dict))
-    ffi = types.ModuleType("pyodide.ffi")
-    package = types.ModuleType("pyodide")
+    ffi: Any = types.ModuleType("pyodide.ffi")
+    package: Any = types.ModuleType("pyodide")
     state = Browser(js, ffi)
 
     def run_sync(awaitable: Any) -> Any:
