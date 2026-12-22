@@ -10,13 +10,14 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._backend import lazy_backend, supports
-from ..._internal._constants import NONE, OBJECT_BOUNDING_BOX, USER_SPACE
+from ..._internal._constants import LINEAR_RGB, NONE, OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import (
     ENGINE_PRIMITIVES,
     NATIVE_BLEND_MODES,
     OPACITY,
     PICTURE_BOUNDS,
+    SRGB_ONLY_PRIMITIVES,
     STANDARD_INPUTS,
     SVGDOM_FEATURE,
 )
@@ -48,8 +49,9 @@ def needs_engine(element: Element) -> bool:
     -------
     bool
         True for a filtered embedded image or group holding one, which that renderer cannot draw, for a filter in
-        bounding-box ``primitiveUnits``, for one holding a primitive (or blend mode) it cannot run, and for an
-        element masked by a mask holding an embedded image. On a backend without that renderer every filtered
+        bounding-box ``primitiveUnits``, for one holding a primitive (or blend mode) it cannot run or mixes in
+        the wrong color space (a flood or a displacement map in linear light), and for an element masked by a
+        mask holding an embedded image. On a backend without that renderer every filtered
         element is True.
 
     Examples
@@ -66,8 +68,16 @@ def needs_engine(element: Element) -> bool:
         return False
     return not supports(SVGDOM_FEATURE, "rendering filters") or _embeds_image(element) or str(
         effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX or any(
-        getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or any(
+        getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or _mixed_in_srgb(child) or any(
             str(child.get(name)) in STANDARD_INPUTS for name in ("in", "in2")) for child in effects.iter())
+
+
+def _mixed_in_srgb(child: Element) -> bool:
+    """Whether *child* is a primitive skia's SVG renderer mixes in sRGB though it computes in linear light."""
+    from ...model.attributes.cascade import computed
+
+    return getattr(child, "tag", None) in SRGB_ONLY_PRIMITIVES and str(
+        computed(child, "color-interpolation-filters", LINEAR_RGB, [])) == LINEAR_RGB
 
 
 def _embeds_image(element: Element) -> bool:

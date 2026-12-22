@@ -62,9 +62,7 @@ PRIMITIVES = {
     "bounding box units": '<feOffset dx="0.1" dy="0.05"/><feGaussianBlur stdDeviation="0.03"/>',
     "srgb": '<feGaussianBlur stdDeviation="4"/><feColorMatrix type="hueRotate" values="90"/>',
 }
-ATTRIBUTES = {"bounding box units": 'primitiveUnits="objectBoundingBox"', "srgb": 'color-interpolation-filters="sRGB"',
-              "flood": 'color-interpolation-filters="sRGB"', "displacement": 'color-interpolation-filters="sRGB"'}
-"""Flood and displacement run in sRGB: skia's SVG renderer, which draws them on desktop, mixes them in sRGB."""
+ATTRIBUTES = {"bounding box units": 'primitiveUnits="objectBoundingBox"', "srgb": 'color-interpolation-filters="sRGB"'}
 
 
 def primitive_document(name: str) -> svg.Document:

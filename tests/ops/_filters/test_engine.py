@@ -179,3 +179,18 @@ def test_a_turned_filter_runs_upright_and_matches_the_unturned_one_turned(name: 
     plain, turned = drawn(0), drawn(90)
     assert np.abs(plain[..., :3] - 1).max() > 0.1
     assert np.abs(np.rot90(plain, -1) - turned).mean() < 0.01
+
+
+def test_fe_flood_in_linear_light_shows_its_own_color() -> None:
+    pixels = draw('<filter id="f" x="0" y="0" width="1" height="1"><feFlood flood-color="teal"/></filter>'
+                  '<rect width="100" height="100" filter="url(#f)"/>')
+    assert np.allclose(pixels[50, 50], (0, 128 / 255, 128 / 255, 1), atol=1 / 255)
+
+
+def test_fe_displacement_map_reads_its_map_in_linear_light() -> None:
+    # #bcbcbc is 0.5 in linear light, so the map moves nothing; read as sRGB (0.74) it would move by 9.5
+    pixels = draw('<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">'
+                  '<feFlood flood-color="#bcbcbc" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" '
+                  'scale="40" xChannelSelector="R" yChannelSelector="G"/></filter>'
+                  '<rect x="30" y="30" width="40" height="40" fill="red" filter="url(#f)"/>')
+    assert np.allclose(pixels[32, 32], RED, atol=0.02) and np.allclose(pixels[28, 28], WHITE, atol=0.02)

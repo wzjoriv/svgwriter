@@ -71,6 +71,7 @@ __all__ = [
     "SPOT_CUTOFF",
     "STAMP_SPACING",
     "STAMP_STYLES",
+    "SRGB_ONLY_PRIMITIVES",
     "STANDARD_INPUTS",
     "STROKE_PAINT",
     "SMOOTH_TENSION",
@@ -115,6 +116,9 @@ MASK_CANVAS: Final = 1e6
 PICTURE_BOUNDS: Final = 1e6
 FILTER_REGION_DEFAULT: Final = (-0.1, 1.2)
 ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "feDiffuseLighting", "feSpecularLighting"})
+SRGB_ONLY_PRIMITIVES: Final = frozenset({"feFlood", "feDisplacementMap"})
+"""Primitives skia's SVG renderer mixes in sRGB even in ``linearRGB``: it takes a flood color as linear and
+reads a displacement map unconverted, so these run in svgwriter's filter engine then."""
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
 """The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
