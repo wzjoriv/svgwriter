@@ -6,6 +6,15 @@ import pytest
 
 from svgwriter._internal._backend import active, select
 from svgwriter._internal._backend._canvaskit import install
+from svgwriter._internal._presets import FONTS
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY, bundled_typeface
+
+
+def _reread_bundled() -> None:
+    """Have the bundled family read its files again, into faces of the backend now selected."""
+    FONTS._builtins()
+    FONTS.builtins[BUNDLED_FAMILY] = bundled_typeface()
+    FONTS._changed()
 
 
 @pytest.fixture
@@ -24,9 +33,11 @@ def canvaskit() -> Iterator[object]:
     adapter = SkiaAdapter()
     install(adapter)
     select("canvaskit")
+    _reread_bundled()
     yield adapter
     select(None)
     install(None)
+    _reread_bundled()
 
 
 @pytest.fixture(params=["skia", "canvaskit"])

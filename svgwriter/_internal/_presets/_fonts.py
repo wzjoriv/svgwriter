@@ -75,14 +75,18 @@ class FontPresets(Registry["Typeface"]):
         Raises
         ------
         ValueError
-            If a family name is taken and *replace* is False (register a family's files together in one
-            call), or a source is not a font.
+            If a family name is taken, built-in DejaVu Sans included, and *replace* is False (register a
+            family's files together in one call), or a source is not a font.
         """
         from ...ops.typeface import font_families
 
         families = font_families(sources, name)
         if not replace:
+            self._builtins()
             for typeface in families:
+                if typeface.name in self.builtins and typeface.name not in self.user:
+                    raise ValueError(f"font family {typeface.name!r} is built in (it ships with svgwriter); pass "
+                                     "replace=True to draw it from these files instead")
                 if self.find(typeface.name, plugins=False) is not None:
                     raise ValueError(
                         f"font family {typeface.name!r} is already registered; register all of a family's files in "
