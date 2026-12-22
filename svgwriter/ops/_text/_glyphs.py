@@ -104,7 +104,7 @@ class GlyphBox:
         """
         outline = self.outline
         if color_glyphs and self.color is not None:
-            from ..._internal._typography._color_glyphs import color_outline
+            from ._color_glyphs import color_outline
 
             outline = outline + color_outline(self.color)
         return outline.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle))

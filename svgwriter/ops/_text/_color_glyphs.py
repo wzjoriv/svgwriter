@@ -4,29 +4,27 @@ Color glyphs (emoji) as elements and outlines: whichever color table a face uses
 
 from __future__ import annotations
 
-import warnings
 from collections import OrderedDict
 from typing import TYPE_CHECKING, Any
 
-from ._color_constants import OUTLINE_CACHE
+from ..._internal._typography._color_constants import OUTLINE_CACHE
+from ..._internal._typography._outlines import glyph_outline
 from ._colr import ColorShapes, _union
-from ._outlines import glyph_outline
 
 if TYPE_CHECKING:
+    from ..._internal._typography._shaping import ShapedGlyphs
     from ...model.elements import Group
     from ...model.pathdata import PathData
-    from ._shaping import ShapedGlyphs
 
-__all__ = ["color_group", "color_outline", "color_shapes", "has_layers"]
+__all__ = ["color_group", "color_outline", "color_shapes"]
 
 _OUTLINES: OrderedDict[tuple[Any, ...], PathData] = OrderedDict()
-_WARNED: set[str] = set()
 
 
 def _glyph_shapes(font: Any, glyph: int, foreground: str) -> ColorShapes:
     """The shapes of one glyph in the glyph frame, whatever table draws it."""
+    from ..._internal._typography._color_tables import color_tables, glyph_kind
     from ...model.elements import Image, Path
-    from ._color_tables import color_tables, glyph_kind
     from ._colr import colr_shapes
     from ._glyph_pictures import bitmap_image, svg_glyph
 
@@ -46,8 +44,8 @@ def _glyph_shapes(font: Any, glyph: int, foreground: str) -> ColorShapes:
     if kind == "bitmap":
         picture = bitmap_image(font, tables, glyph)
         if picture is None:
-            from ._emoji import render_color_glyphs
-            from ._shaping import ShapedGlyphs
+            from ..._internal._typography._emoji import render_color_glyphs
+            from ..._internal._typography._shaping import ShapedGlyphs
 
             pixels, grid = render_color_glyphs(ShapedGlyphs("", font, (glyph,), ((0.0, 0.0),)))
             rows, columns = pixels.shape
@@ -82,7 +80,7 @@ def color_shapes(shaped: ShapedGlyphs, foreground: str = "currentColor") -> Colo
 
     Examples
     --------
-    >>> from svgwriter._internal._typography._color_glyphs import color_shapes
+    >>> from svgwriter.ops._text._color_glyphs import color_shapes
     >>> from svgwriter._internal._typography._fonts import font_for
     >>> from svgwriter._internal._typography._shaping import ShapedGlyphs
     >>> font = font_for("a", "DejaVu Sans", 16)
@@ -126,7 +124,7 @@ def color_group(shaped: ShapedGlyphs, foreground: str = "currentColor") -> Group
 
     Examples
     --------
-    >>> from svgwriter._internal._typography._color_glyphs import color_group
+    >>> from svgwriter.ops._text._color_glyphs import color_group
     >>> from svgwriter._internal._typography._fonts import font_for
     >>> from svgwriter._internal._typography._shaping import ShapedGlyphs
     >>> font = font_for("a", "DejaVu Sans", 16)
@@ -139,19 +137,6 @@ def color_group(shaped: ShapedGlyphs, foreground: str = "currentColor") -> Group
     if shaped.text:
         group.set("aria-label", shaped.text)
     return group
-
-
-def has_layers() -> bool:
-    """Whether color glyphs can become shapes here (fontTools is installed); warns once when not."""
-    try:
-        import fontTools  # noqa: F401
-    except ImportError:
-        if "fonttools" not in _WARNED:
-            _WARNED.add("fonttools")
-            warnings.warn("emoji are left out of outlines: drawing color glyphs as shapes needs fontTools "
-                          "(pip install 'pysvgwriter[fonts]')", stacklevel=3)
-        return False
-    return True
 
 
 def color_outline(shaped: ShapedGlyphs) -> PathData:
@@ -172,13 +157,14 @@ def color_outline(shaped: ShapedGlyphs) -> PathData:
 
     Examples
     --------
-    >>> from svgwriter._internal._typography._color_glyphs import color_outline
+    >>> from svgwriter.ops._text._color_glyphs import color_outline
     >>> from svgwriter._internal._typography._fonts import font_for
     >>> from svgwriter._internal._typography._shaping import ShapedGlyphs
     >>> font = font_for("a", "DejaVu Sans", 16)
     >>> len(color_outline(ShapedGlyphs("a", font, tuple(font.textToGlyphs("a")), ((0.0, 0.0),)))) > 0
     True
     """
+    from ..._internal._typography._color_tables import has_layers
     from ...model.pathdata import PathData
 
     key = (shaped.font.getTypeface().uniqueID(), shaped.font.getSize(), shaped.glyphs, shaped.offsets)

@@ -17,29 +17,34 @@ Examples
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ...ops.typeface import Typeface
+    from ._emoji import emoji, emoji_font
 
-from ..._internal._component import COMPONENTS as _COMPONENTS
-from ..._internal._component import recorded as _recorded
 from ..._internal._presets import FONTS as _FONTS
 from ..._internal._presets import browsing as _browsing
-from ._emoji import _preview, emoji_font
-from ._emoji import emoji as _draw_emoji
 from ._fetch import fetch
 from .builder import FontBuilder
 
 __all__ = ["FontBuilder", "emoji", "emoji_font", "fetch", "get", "list", "swatches"]
 
-emoji = _recorded("emoji", category="text", preview=_preview)(_draw_emoji)
-_COMPONENTS.seal()
-
 get: Callable[[str], Typeface]
 list, get, swatches = _browsing(_FONTS, __name__)  # noqa: A001
+
+
+def __getattr__(name: str) -> Any:
+    """Import the emoji helpers on first use; their module registers the ``emoji`` component."""
+    if name in ("emoji", "emoji_font"):
+        from . import _emoji
+
+        value = getattr(_emoji, name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

@@ -12,7 +12,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._constants import EMOJI_PROBE
 from svgwriter._internal._render._rendering import renderable_copy
-from svgwriter._internal._typography import _color_glyphs, _emoji
+from svgwriter._internal._typography import _color_tables, _emoji
 from svgwriter._internal._typography._fonts import color_font, font_for
 from svgwriter.formats.export._exchange import export
 
@@ -130,7 +130,7 @@ def test_tikz_draws_emoji_layers_and_keeps_text() -> None:
 
 
 def test_tikz_draws_cells_without_fonttools(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(_color_glyphs, "has_layers", lambda: False)
+    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
     tikz = _text(export(_doc(SMILE), "tikz"))
     assert tikz.count("\\path[") > 20 and "shading" not in tikz
 
@@ -144,7 +144,7 @@ def test_outline_formats_draw_emoji_layers(name: str, recwarn: pytest.WarningsRe
 
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
 def test_outline_formats_warn_without_fonttools(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(_color_glyphs, "has_layers", lambda: False)
+    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
     with pytest.warns(UserWarning, match="color emoji"):
         export(_doc(), name)
 

@@ -1,19 +1,22 @@
 """
-Emoji drawn as shapes next to their text, for outputs that keep only outlines (plotters, CAD, TikZ).
+Emoji drawn as shapes: next to their text for outputs that keep only outlines (plotters, CAD), and as filled
+paths in page coordinates for vector formats without color fonts (TikZ).
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, SupportsFloat, cast
 
-from .._constants import NONE
-from .._generation import frozen_rules
+from ..._internal._constants import NONE
+from ..._internal._generation import frozen_rules
 
 if TYPE_CHECKING:
+    from ..._internal._flat._flatten import Item
+    from ...document import Document
     from ...model.elements import Group, Text
     from ...model.elements.core import Element
 
-__all__ = ["emoji_layers", "text_emoji"]
+__all__ = ["color_glyph_items", "emoji_layers", "text_emoji"]
 
 _CARRIED = ("clip-path", "mask", "filter", "opacity", "display", "visibility")
 """Attributes of a text that its emoji layers take over, since they are drawn beside it rather than in it."""
@@ -38,15 +41,15 @@ def text_emoji(text: Text) -> Group | None:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter._internal._render._emoji_layers import text_emoji
+    >>> from svgwriter.ops._text._emoji_layers import text_emoji
     >>> text_emoji(svg.Text("plain", x=0, y=10)) is None
     True
     """
+    from ..._internal._typography._emoji import may_draw_color
     from ...model.attributes.cascade import computed
     from ...model.elements import Group
     from ...model.transform.matrix import Matrix
-    from .._typography._color_glyphs import color_group
-    from .._typography._emoji import may_draw_color
+    from ._color_glyphs import color_group
 
     if not may_draw_color(text):
         return None
@@ -91,7 +94,7 @@ def emoji_layers(root: Element) -> Element:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter._internal._render._emoji_layers import emoji_layers
+    >>> from svgwriter.ops._text._emoji_layers import emoji_layers
     >>> text = svg.Text("plain", x=0, y=10)
     >>> emoji_layers(text) is text
     True
@@ -109,3 +112,63 @@ def emoji_layers(root: Element) -> Element:
                 continue
             parent.insert(parent.children.index(text) + 1, layer)
     return root
+
+
+def color_glyph_items(document: Document, pixels_per_em: float) -> list[Item]:
+    """Each emoji of *document* as filled paths in page coordinates, for vector formats without color fonts (TikZ).
+
+    Emoji of COLR and SVG fonts become their layers (solid and gradient fills); bitmap emoji, and every
+    emoji when fontTools is missing, become pixel cells (see
+    :func:`~svgwriter._internal._typography._emoji.color_glyph_cells`).
+
+    Parameters
+    ----------
+    document : Document
+        The document.
+    pixels_per_em : float
+        Resolution of the pixel cells, in cells per font size.
+
+    Returns
+    -------
+    list of Item
+        Filled paths in page coordinates, in paint order.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.ops._text._emoji_layers import color_glyph_items
+    >>> color_glyph_items(svg.Document(10, 10), 24)
+    []
+    """
+    from ..._internal._flat._flatten import flatten
+    from ..._internal._typography._color_tables import glyph_kind, has_layers
+    from ..._internal._typography._emoji import color_glyph_boxes, pixel_cells, render_color_glyphs
+    from ...model.attributes.cascade import computed
+    from .._render import page_size
+    from ._color_glyphs import color_group
+
+    boxes = list(color_glyph_boxes(document))
+    if not boxes:
+        return []
+    vector = has_layers()
+    with document._prepared():
+        width, height = page_size(document)
+    page = type(document)(width, height)
+    pictures = []
+    for box, matrix, alpha in boxes:
+        assert box.color is not None
+        typeface = box.color.font.getTypeface()
+        if not vector or any(glyph_kind(typeface, glyph) == "bitmap" for glyph in box.color.glyphs):
+            pixels, grid = render_color_glyphs(box.color, alpha, pixels_per_em)
+            pictures.append((pixels, matrix @ grid))
+            continue
+        fill = computed(box.source, "fill", "black", [])
+        writer = getattr(fill, "svg_value", None)
+        written = str(writer() if writer is not None else fill)
+        glyph = color_group(box.color, "black" if "url(" in written else written)
+        glyph.transform = matrix
+        if alpha != 1:
+            glyph.set("opacity", alpha)
+        page.add(glyph)
+    items = flatten(page, color_glyphs=False).items if len(page.root) else []
+    return items + pixel_cells(pictures)

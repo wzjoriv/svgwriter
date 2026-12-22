@@ -4,10 +4,12 @@ Layout, indexing and run access for ``<text>``.
 
 from __future__ import annotations
 
+import importlib
 import operator
 from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
+from ...._internal._constants import COLOR_GLYPH_PROVIDER
 from ...._internal._typography._settled import settled_value
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...transform.matrix import Point
@@ -416,11 +418,10 @@ class TextAccess(_Host):
 
     def _emoji(self, box: GlyphBox) -> Group:
         """The color layers of *box*'s emoji placed like the glyph, drawn in its run's style."""
-        from ...._internal._typography._color_glyphs import color_group
         from ...transform.matrix import Matrix
 
         assert box.color is not None
-        emoji = color_group(box.color)
+        emoji = importlib.import_module(COLOR_GLYPH_PROVIDER).color_group(box.color)
         style = self._run_style(box.source if box.source is not None else self)
         emoji.transform = Matrix.translate(box.x, box.y) @ Matrix.rotate(box.angle)
         if "fill" in style and "url(" not in str(style["fill"]):

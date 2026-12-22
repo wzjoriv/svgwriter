@@ -35,7 +35,7 @@ def served(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[list[str
     monkeypatch.setattr(_emoji_font, "emoji_font_path", lambda: tmp_path / "fonts" / "emoji.ttf")
     monkeypatch.setattr(_emoji_font, "EMOJI_FONT_SHA256", hashlib.sha256(data).hexdigest())
     monkeypatch.setattr(_emoji_font, "EMOJI_FONT_SIZE", len(data))
-    monkeypatch.setattr(_emoji_font, "EMOJI_FONT_FAMILY", FAMILY)
+    monkeypatch.setattr(_emoji, "EMOJI_FONT_FAMILY", FAMILY)
     _emoji_font.forget()
     yield fetched
     _emoji_font.forget()

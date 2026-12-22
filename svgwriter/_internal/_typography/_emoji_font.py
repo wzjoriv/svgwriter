@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING, Any
 
 from .._backend import lazy_backend
 from ._color_constants import (
-    EMOJI_FONT_FAMILY,
     EMOJI_FONT_FILE,
     EMOJI_FONT_FOLDER,
     EMOJI_FONT_LICENSE,
@@ -28,12 +27,10 @@ from ._color_constants import (
 
 if TYPE_CHECKING:
     import skia as sk
-
-    from ...ops.typeface import Typeface
 else:
     sk = lazy_backend(globals(), "drawing emoji")
 
-__all__ = ["cached_emoji_font", "download_emoji_font", "emoji_font_path", "emoji_typeface", "fallback_emoji", "forget"]
+__all__ = ["cached_emoji_font", "download_emoji_font", "emoji_font_file", "emoji_font_path", "fallback_emoji", "forget"]
 
 _CHECKED: set[Path] = set()
 
@@ -136,8 +133,8 @@ def download_emoji_font() -> Path:
     return target
 
 
-def emoji_typeface(*, download: bool = True) -> Typeface:
-    """The emoji font as a registered :class:`~svgwriter.Typeface` named ``"Noto Color Emoji"``.
+def emoji_font_file(*, download: bool = True) -> Path:
+    """The emoji font file, downloaded into the cache first when it is not there yet.
 
     Parameters
     ----------
@@ -146,8 +143,8 @@ def emoji_typeface(*, download: bool = True) -> Typeface:
 
     Returns
     -------
-    Typeface
-        The family.
+    pathlib.Path
+        The font file.
 
     Raises
     ------
@@ -158,17 +155,20 @@ def emoji_typeface(*, download: bool = True) -> Typeface:
 
     Examples
     --------
-    >>> from svgwriter._internal._typography._emoji_font import emoji_typeface
-    >>> # emoji_typeface().name
+    >>> from svgwriter._internal._typography._emoji_font import emoji_font_file
+    >>> try:
+    ...     found = emoji_font_file(download=False).suffix
+    ... except FileNotFoundError:
+    ...     found = ".ttf"
+    >>> found
+    '.ttf'
     """
-    from ...ops.typeface import Typeface
-
     path = cached_emoji_font()
     if path is None:
         if not download:
             raise FileNotFoundError(f"the emoji font is not downloaded yet; it goes to {emoji_font_path()}")
         path = download_emoji_font()
-    return Typeface.from_files(path, name=EMOJI_FONT_FAMILY)
+    return path
 
 
 def fallback_emoji(char: str, size: float) -> Any:

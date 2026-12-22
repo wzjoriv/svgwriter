@@ -7,8 +7,9 @@ from __future__ import annotations
 import warnings
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._component import COMPONENTS, recorded
 from ..._internal._constants import EMOJI_PROBE
-from ..._internal._typography._color_constants import EMOJI_SIZE
+from ..._internal._typography._color_constants import EMOJI_FONT_FAMILY, EMOJI_SIZE
 
 if TYPE_CHECKING:
     from ...model.elements import Element, Group
@@ -60,9 +61,10 @@ def emoji_font(*, download: bool = True) -> Typeface:
     >>> callable(svg.fonts.emoji_font)
     True
     """
-    from ..._internal._typography._emoji_font import emoji_typeface
+    from ..._internal._typography._emoji_font import emoji_font_file
+    from ...ops.typeface import Typeface
 
-    return emoji_typeface(download=download)
+    return Typeface.from_files(emoji_font_file(download=download), name=EMOJI_FONT_FAMILY)
 
 
 def _installed_vector() -> str | None:
@@ -79,7 +81,6 @@ def _installed_vector() -> str | None:
 
 def _default_family() -> str | Typeface:
     """The installed emoji font when it draws vector glyphs, else the open-license one, else a bitmap one."""
-    from ..._internal._typography._emoji_font import emoji_typeface
     from ..._internal._typography._fonts import color_font, font_for
 
     vector = _installed_vector()
@@ -87,7 +88,7 @@ def _default_family() -> str | Typeface:
         return vector
     typeface = font_for(EMOJI_PROBE, "sans-serif", EMOJI_SIZE).getTypeface()
     try:
-        return emoji_typeface()
+        return emoji_font()
     except (OSError, ValueError) as error:
         if not color_font(typeface):
             raise OSError(f"no color emoji font is installed and the open-license one could not be "
@@ -97,6 +98,14 @@ def _default_family() -> str | Typeface:
         return str(typeface.getFamilyName())
 
 
+def _preview() -> Element:
+    """A small sample for the swatch sheet that never downloads: the installed emoji font, else a star."""
+    if _installed_vector():
+        return emoji(EMOJI_PROBE, 48)
+    return emoji("\u2605", 48, font="DejaVu Sans", color="orange")
+
+
+@recorded("emoji", category="text", preview=_preview)
 def emoji(text: str, size: float = EMOJI_SIZE, *, font: str | Typeface | None = None,
           color: ColorLike | None = None, **attributes: Any) -> Group:
     """Emoji as editable shapes: each color layer a path filled with its color or gradient.
@@ -160,10 +169,10 @@ def emoji(text: str, size: float = EMOJI_SIZE, *, font: str | Typeface | None = 
     >>> star.get("color"), star[0].get("fill")
     ('orange', 'currentColor')
     """
-    from ..._internal._typography._color_glyphs import color_group
     from ..._internal._typography._fonts import resolve_font
     from ...model.elements import Group, Text
     from ...model.transform.matrix import Matrix
+    from ...ops._text_ops import color_group
 
     family = _default_family() if font is None else font
     name = family if isinstance(family, str) else family.name
@@ -191,10 +200,4 @@ def emoji(text: str, size: float = EMOJI_SIZE, *, font: str | Typeface | None = 
     return group
 
 
-def _preview() -> Element:
-    """A small sample for the swatch sheet that never downloads: the installed emoji font, else a star."""
-    from . import emoji as recorded
-
-    if _installed_vector():
-        return recorded(EMOJI_PROBE, 48)
-    return recorded("\u2605", 48, font="DejaVu Sans", color="orange")
+COMPONENTS.seal()

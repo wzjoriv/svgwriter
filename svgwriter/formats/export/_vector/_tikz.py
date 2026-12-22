@@ -13,7 +13,6 @@ from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading, _paint
 from ...._internal._losses import lost
 from ...._internal._numbers import format_number
-from ...._internal._typography._emoji import color_glyph_items
 from .._units import unit_scale
 from ._constants import (
     ANGLE_EPSILON,
@@ -216,6 +215,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
     >>> "begin{tikzpicture}" in to_tikz(doc)
     True
     """
+    from ....ops._text_ops import color_glyph_items
+
     scene = flatten(document, text=text, color_glyphs=False)
     scale = unit_scale(document, units_per_inch)
     bp, tex_pt = PX_PER_BP / scale, PX_PER_TEX_PT / scale

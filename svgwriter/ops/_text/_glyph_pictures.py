@@ -4,11 +4,13 @@ Color glyphs that are pictures: OpenType ``SVG `` documents as elements, ``sbix`
 
 from __future__ import annotations
 
+import importlib
 import re
 from typing import TYPE_CHECKING, Any
 
-from ._color_constants import PNG_GRAPHIC, SVG_GLYPH_ID
-from ._color_tables import ColorTables
+from ..._internal._typography._color_constants import PNG_GRAPHIC, SVG_GLYPH_ID
+from ..._internal._typography._color_tables import ColorTables
+from .._constants import MARKUP_PARSER
 
 if TYPE_CHECKING:
     from ...model.elements import Element
@@ -43,12 +45,11 @@ def svg_glyph(font: Any, tables: ColorTables, glyph: int) -> Element | None:
     --------
     >>> from svgwriter._internal._typography._color_tables import color_tables
     >>> from svgwriter._internal._typography._fonts import font_for
-    >>> from svgwriter._internal._typography._glyph_pictures import svg_glyph
+    >>> from svgwriter.ops._text._glyph_pictures import svg_glyph
     >>> font = font_for("a", "DejaVu Sans", 16)
     >>> svg_glyph(font, color_tables(font.getTypeface()), 1) is None
     True
     """
-    from ...formats.io.parser import parse
     from ...model.elements import Group
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
@@ -56,7 +57,7 @@ def svg_glyph(font: Any, tables: ColorTables, glyph: int) -> Element | None:
     document = tables.svg.get(glyph)
     if document is None:
         return None
-    root = parse(document)
+    root = importlib.import_module(MARKUP_PARSER).parse(document)
     wanted = SVG_GLYPH_ID.format(glyph)
     group = Group(transform=Matrix.scale(font.getSize() / tables.units))
     for child in list(root.children):
@@ -92,7 +93,7 @@ def bitmap_image(font: Any, tables: ColorTables, glyph: int) -> Element | None:
     --------
     >>> from svgwriter._internal._typography._color_tables import color_tables
     >>> from svgwriter._internal._typography._fonts import font_for
-    >>> from svgwriter._internal._typography._glyph_pictures import bitmap_image
+    >>> from svgwriter.ops._text._glyph_pictures import bitmap_image
     >>> font = font_for("a", "DejaVu Sans", 16)
     >>> bitmap_image(font, color_tables(font.getTypeface()), 1) is None
     True

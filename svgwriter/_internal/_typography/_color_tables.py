@@ -4,6 +4,7 @@ The color tables of a face (COLR, CPAL, SVG, sbix, CBDT) read with fontTools, on
 
 from __future__ import annotations
 
+import warnings
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
@@ -11,7 +12,7 @@ from typing import Any
 from .._platform import missing
 from ._color_constants import BITMAP_TABLES, COLOR_TABLE_CACHE, GLYPH_ID_PREFIX
 
-__all__ = ["ColorTables", "color_tables", "glyph_kind"]
+__all__ = ["ColorTables", "color_tables", "glyph_kind", "has_layers"]
 
 
 def _tag(name: str) -> int:
@@ -81,6 +82,7 @@ class ColorTables:
 
 
 _TABLES: OrderedDict[int, ColorTables] = OrderedDict()
+_WARNED: set[str] = set()
 
 
 def fonttools() -> Any:
@@ -96,6 +98,37 @@ def fonttools() -> Any:
     except ImportError as error:
         raise missing("fonttools", "drawing color glyphs as shapes") from error
     return ttLib
+
+
+def has_layers() -> bool:
+    """Whether color glyphs can become shapes here (fontTools is installed); warns once when not.
+
+    Returns
+    -------
+    bool
+        True when fontTools can be imported.
+
+    Warns
+    -----
+    UserWarning
+        The first time fontTools is missing: emoji are left out of outlines.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._color_tables import has_layers
+    >>> import importlib.util
+    >>> has_layers() == (importlib.util.find_spec("fontTools") is not None)
+    True
+    """
+    try:
+        import fontTools  # noqa: F401
+    except ImportError:
+        if "fonttools" not in _WARNED:
+            _WARNED.add("fonttools")
+            warnings.warn("emoji are left out of outlines: drawing color glyphs as shapes needs fontTools "
+                          "(pip install 'pysvgwriter[fonts]')", stacklevel=3)
+        return False
+    return True
 
 
 def color_tables(typeface: Any) -> ColorTables:

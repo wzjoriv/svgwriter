@@ -9,10 +9,16 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._backend import lazy_backend
-from ._color_constants import FOREGROUND_INDEX, FULL_TURN, SPREADS, SWEEP_WEDGES_PER_TURN
-from ._color_tables import ColorTables
-from ._outlines import glyph_outline
+from ..._internal._backend import lazy_backend
+from ..._internal._typography._color_constants import (
+    FOREGROUND_INDEX,
+    FULL_TURN,
+    SPREADS,
+    SWEEP_WEDGES_PER_TURN,
+)
+from ..._internal._typography._color_tables import ColorTables
+from ..._internal._typography._outlines import glyph_outline
+from .._skia import from_skia, to_skia
 
 if TYPE_CHECKING:
     import skia as sk
@@ -40,7 +46,7 @@ class ColorShapes:
 
     Examples
     --------
-    >>> from svgwriter._internal._typography._colr import ColorShapes
+    >>> from svgwriter.ops._text._colr import ColorShapes
     >>> ColorShapes().elements
     []
     """
@@ -72,12 +78,11 @@ def boolean(first: PathData, second: PathData, operation: str) -> PathData:
     Examples
     --------
     >>> from svgwriter import PathData
-    >>> from svgwriter._internal._typography._colr import boolean
+    >>> from svgwriter.ops._text._colr import boolean
     >>> len(boolean(PathData("M0 0H1V1Z"), PathData("M5 5H6V6Z"), "kIntersect"))
     0
     """
     from ...model.pathdata import PathData
-    from ...ops import from_skia, to_skia
 
     result = sk.Op(to_skia(first), to_skia(second), getattr(sk.PathOp, f"{operation}_PathOp"))
     return PathData() if result is None else from_skia(result)
@@ -370,7 +375,7 @@ def colr_shapes(font: Any, tables: ColorTables, glyph: int, foreground: str) -> 
     Examples
     --------
     >>> from svgwriter._internal._typography._color_tables import color_tables
-    >>> from svgwriter._internal._typography._colr import colr_shapes
+    >>> from svgwriter.ops._text._colr import colr_shapes
     >>> from svgwriter._internal._typography._fonts import font_for
     >>> font = font_for("a", "DejaVu Sans", 16)
     >>> colr_shapes(font, color_tables(font.getTypeface()), 1, "black").elements

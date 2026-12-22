@@ -9,8 +9,11 @@ license is ``fonts/LICENSE_DEJAVU`` next to this module.
 
 from __future__ import annotations
 
+import importlib
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
+
+from .._constants import TYPEFACE_LIBRARY
 
 if TYPE_CHECKING:
     from ...ops.typeface import Typeface
@@ -58,6 +61,5 @@ def bundled_typeface() -> Typeface:
     >>> typeface.name, [face.weight[0] for face in typeface.faces]
     ('DejaVu Sans', [400.0, 700.0])
     """
-    from ...ops.typeface import Typeface
-
-    return Typeface._deferred(BUNDLED_FAMILY, bundled_files)
+    typeface: type[Typeface] = importlib.import_module(TYPEFACE_LIBRARY).Typeface
+    return typeface._deferred(BUNDLED_FAMILY, bundled_files)

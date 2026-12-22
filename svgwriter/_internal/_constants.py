@@ -239,6 +239,8 @@ __all__ = [
     "INTERPOLATOR_LIBRARY",
     "FILTER_LIBRARY",
     "PATH_EFFECT_LIBRARY",
+    "TYPEFACE_LIBRARY",
+    "COLOR_GLYPH_PROVIDER",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "PRESS_DEPTH",
@@ -722,6 +724,11 @@ MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
+TYPEFACE_LIBRARY: Final = "svgwriter.ops.typeface"
+"""The module whose ``Typeface`` makes the built-in family of ``svg.registry.font``, imported when it loads."""
+COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
+"""The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,
+imported when a text with emoji is drawn so."""
 MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""

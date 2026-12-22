@@ -358,7 +358,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     color_glyphs : bool, optional
         Draw emoji: outlined text is followed by its color glyphs' layers as shapes (paths with solid and
         gradient fills, images of bitmap glyphs), and text runs keep them. False leaves them out when the
-        caller places them itself, see :func:`~svgwriter._internal._typography._emoji.color_glyph_items`.
+        caller places them itself, see :func:`~svgwriter.ops._text._emoji_layers.color_glyph_items`.
         Without fontTools, outlines lose emoji with a warning. Defaults to True.
     effect_scale : float, optional
         Draw each element with a filter or mask as a picture of how it looks, at this many pixels per user unit,
@@ -412,7 +412,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     from .._render._layers import ancestry, drawable_order, image_matrix
     from .._render._perspective import drawn_flat
     from .._render._rendering import expand_batches, renderable_copy, view_matrix
-    from .._typography._color_glyphs import has_layers
+    from .._typography._color_tables import has_layers
 
     with document._prepared():
         width, height = page_size(document)

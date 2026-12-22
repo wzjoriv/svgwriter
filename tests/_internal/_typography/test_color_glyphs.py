@@ -8,9 +8,10 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter._internal._typography import _color_glyphs
-from svgwriter._internal._typography._colr import _focal_form, _linear_ends, _sampled
+from svgwriter._internal._typography import _color_tables
 from svgwriter.formats.export._exchange import export
+from svgwriter.ops._text import _color_glyphs
+from svgwriter.ops._text._colr import _focal_form, _linear_ends, _sampled
 
 from . import _color_fonts as fonts
 
@@ -183,7 +184,7 @@ def test_outline_formats_draw_layers(v1: svg.Typeface, recwarn: pytest.WarningsR
 def test_without_fonttools_outlines_lose_emoji_with_a_warning(v1: svg.Typeface,
                                                                monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(_color_glyphs, "_OUTLINES", type(_color_glyphs._OUTLINES)())
-    monkeypatch.setattr(_color_glyphs, "_WARNED", set())
+    monkeypatch.setattr(_color_tables, "_WARNED", set())
 
     def missing(name: str, *args: Any, **kwargs: Any) -> Any:
         if name == "fontTools":
