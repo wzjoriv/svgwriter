@@ -9,35 +9,44 @@ from typing import TYPE_CHECKING, Any
 from ...._internal._typing import Self
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...pathdata.data import BBox, PathData
-from ...transform.matrix import Matrix
+from ...transform.matrix import IDENTITY, Matrix
 from .._behavior import PathOperand, positioned_bbox, user_units
 from ..core import Element
 
 if TYPE_CHECKING:
     from ..shapes import Path
+    from ._containers import Group
 
 __all__ = ["UseGeometry"]
 
+_USE_OWN = frozenset({"xlink:href", "href", "x", "y", "width", "height", "transform", "id"})
+"""Attributes of a ``<use>`` that place or name the instance, which its unlinked copy does not take over."""
+_VISIBLE = frozenset({"visible", "auto"})
+"""``overflow`` values that let a symbol's drawing show past its viewport."""
 
-def _symbol_outline(symbol: Element, use: Element) -> PathData:
-    """A ``<symbol>``'s children as one outline, its ``viewBox`` fitted into the ``<use>``'s width and height."""
+
+def _viewport_matrix(symbol: Element, use: Element) -> Matrix:
+    """The map from a ``<symbol>``'s ``viewBox`` into the ``<use>``'s width and height (identity without one)."""
     from ...._internal._render._layers import fit_box
     from ...attributes.viewbox import PreserveAspectRatio, ViewBox
-    from .._behavior import union_outline
 
-    data = union_outline(symbol)
     box = symbol.get("viewBox")
     if box is None:
-        return data
+        return IDENTITY
     view = box if isinstance(box, ViewBox) else ViewBox.from_string(str(box))
     width = user_units(use.get("width"), use, "x") or view.width
     height = user_units(use.get("height"), use, "y") or view.height
     ratio_text = symbol.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
         PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
-    fit = fit_box(width, height, view.width, view.height, ratio)
-    return data.transformed(fit @ Matrix.translate(-view.min_x, -view.min_y))
+    return fit_box(width, height, view.width, view.height, ratio) @ Matrix.translate(-view.min_x, -view.min_y)
 
+
+def _symbol_outline(symbol: Element, use: Element) -> PathData:
+    """A ``<symbol>``'s children as one outline, its ``viewBox`` fitted into the ``<use>``'s width and height."""
+    from .._behavior import union_outline
+
+    return union_outline(symbol).transformed(_viewport_matrix(symbol, use))
 
 if TYPE_CHECKING:
     from .._behavior import PathOperand as _Host
@@ -102,6 +111,66 @@ class UseGeometry(_Host):
         if isinstance(target, Element):
             return target
         return self.root.get_element_by_id(self.target) if self.target else None
+
+    def unlinked(self) -> Group:
+        """This linked clone as an unlinked one: a ``<g>`` holding a copy of what the ``<use>`` shows, drawn the same.
+
+        The group takes the ``<use>``'s attributes (style, class, transform) and places the copy where the
+        ``<use>`` draws it: moved by ``x``/``y``, and for a ``<symbol>`` its children fitted from the ``viewBox``
+        into the ``width`` and ``height`` (clipped to them only when its shapes reach outside). Put it in
+        the ``<use>``'s place to edit one instance on its own.
+
+        Returns
+        -------
+        Group
+            The copy; the original and the ``<use>`` are unchanged.
+
+        Raises
+        ------
+        ValueError
+            If the reference does not resolve to an element.
+
+        See Also
+        --------
+        Element.clone : ``clone(linked=True)`` makes a linked clone.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> mark = svg.Symbol(svg.circle(12, 12, 10), view_box=(0, 0, 24, 24))
+        >>> link = mark.clone(linked=True)
+        >>> link.width, link.height
+        (24.0, 24.0)
+        >>> link.width = link.height = 48
+        >>> copy = link.unlinked()
+        >>> copy[0].tag, copy.bbox
+        ('circle', BBox(x=4.0, y=4.0, width=40.0, height=40.0))
+        """
+        from ..shapes import Rect
+        from ._containers import Group
+
+        target = self.referenced()
+        if target is None:
+            raise ValueError(f"this <use> refers to {self.target or 'nothing'!r}, which is not in its document")
+        offset = Matrix.translate(user_units(self.get("x"), self, "x"), user_units(self.get("y"), self, "y"))
+        if target.tag == "symbol":
+            inner = Group(*(child.clone() for child in target.children if isinstance(child, Element)))
+            inner.matrix = offset @ _viewport_matrix(target, self)
+        else:
+            inner = Group(target.clone())
+            inner.matrix = offset
+        kept = {key: value for key, value in self.attributes.items() if key not in _USE_OWN}
+        view = positioned_bbox(self) if target.tag == "symbol" else None
+        painted = inner.bbox if view is not None else None
+        clipped = (view is not None and painted is not None and view.union(painted) != view
+                   and str(target.get("overflow") or "hidden") not in _VISIBLE)
+        if not kept and self.matrix.is_identity and not clipped:  # type: ignore[attr-defined]
+            return inner
+        holder = Group(inner, attributes=kept)
+        holder.matrix = self.matrix  # type: ignore[attr-defined]
+        if clipped:
+            holder.clip(Rect(view.x, view.y, view.width, view.height))  # type: ignore[union-attr]
+        return holder
 
     def _local_bbox(self) -> BBox | None:
         """Box of the referenced element, moved by ``x``/``y``.

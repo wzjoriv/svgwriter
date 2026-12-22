@@ -16,7 +16,9 @@ doc = svg.Document(420, 820)
 doc.add(svg.frames.phone(screen)).translate(16, 16)
 ```
 
-Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout.
+Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout. A frame
+wraps one piece of content in fixed decoration, where a layout arranges several children
+([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)).
 
 ## Fitting the content
 
@@ -36,12 +38,14 @@ doc.add(svg.frames.phone(photo, (300, 600), dark=True, status="7:30")).translate
 doc.add(svg.frames.phone(photo.clone(), (300, 600), notch=False, radius=18)).translate(380, 10)
 ```
 
-`screen=` is the screen's size in user units, and `radius=` its corner radius (13% of the shorter side by
-default).
+`screen=` is the screen's size: a pair in user units, a `PageSize` or a size name (`"phone"`, the default, is
+360 x 760 like `svg.Document(size="phone")`; `"phone-landscape"` turns it), and `radius=` is its corner radius
+(13% of the shorter side by default).
 
 ## Browser windows
 
-`size=` is the page area, under the tabs and the toolbar. `url=` fills the address field: an `https://`
+`size=` is the page area, under the tabs and the toolbar: a pair, a `PageSize` or a size name (`"desktop"`, the
+default, is 1280 x 800). `url=` fills the address field: an `https://`
 address shows a lock and drops the scheme, and the host is drawn darker than the path. `tabs=` lists the
 open tabs, the first one active; without it the window buttons move into the toolbar.
 

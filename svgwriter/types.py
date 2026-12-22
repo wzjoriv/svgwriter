@@ -45,6 +45,7 @@ from .model.elements.filters import CompositeOperator as _CompositeOperator
 from .model.elements.filters import Filter as _Filter
 from .model.elements.filters import FilterPrimitive as _FilterPrimitive
 from .model.elements.filters import StandardInput as _StandardInput
+from .model.elements.paint import Marker as _Marker
 from .model.pathdata.commands import PathCommand as _PathCommand
 from .model.pathdata.data import PathData as _PathData
 from .model.transform.matrix import Matrix as _Matrix
@@ -117,6 +118,7 @@ __all__ = [
     "LengthAdjust",
     "LigatureKeyword",
     "LengthLike",
+    "MarkerLike",
     "MarkerOrient",
     "NumbersLike",
     "Operator",
@@ -238,6 +240,9 @@ StopSpec: TypeAlias = tuple[float, _Color | str] | tuple[float, _Color | str, fl
 """A gradient stop: ``(offset, color)`` or ``(offset, color, opacity)``."""
 StyleLike: TypeAlias = _Style | Mapping[str, object] | str
 """A :class:`~svgwriter.Style`, a mapping of properties, or a CSS declaration string."""
+MarkerLike: TypeAlias = str | _Marker | _Element
+"""A ``marker_start``/``marker_mid``/``marker_end``: a preset name (``"arrow"``), a :class:`~svgwriter.Marker`, or
+any drawn element (an icon, a shape, a group), which becomes a marker that turns with the line."""
 MarkerOrient: TypeAlias = float | Literal["auto"]
 """A marker orientation: degrees or ``"auto"``."""
 FilterLike: TypeAlias = _Filter | _FilterPrimitive
