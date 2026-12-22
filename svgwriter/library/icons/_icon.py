@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 
 from ..._internal._component import MADE_BY
 from ..._internal._constants import DEFINITION_KEY
+from ..._internal._generation import generation, set_generation
 from ...model.elements import Element, Group, Symbol, Use
 from ._constants import BOARD, GRID, LINK, NAME, PART, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
 from ._registry import ICONS, IconDrawing
@@ -150,12 +151,19 @@ class Icon(Group):
             object.__setattr__(board, "parent", None)
 
     def _board(self, link: Use) -> Group:
-        """The unlinked copy of the ``<use>``, kept for measuring until it changes."""
-        key = (id(self), id(link.referenced()), link.width, link.height)
+        """The unlinked copy of the ``<use>``, kept for measuring until it changes; a throwaway, so making it
+        leaves the tree's generation (and the caches keyed on it) as it was."""
+        symbol = link.referenced()
+        drawing = symbol.__dict__.get(DEFINITION_KEY, id(symbol)) if symbol is not None else None
+        key = (id(self), drawing, link.width, link.height)
         kept = self.__dict__.get(BOARD)
         if kept is not None and kept[0] == key:
             return cast("Group", kept[1])
-        board = link.unlinked()
+        marker = generation()
+        try:
+            board = link.unlinked()
+        finally:
+            set_generation(marker)
         self.__dict__[BOARD] = (key, board)
         return board
 
