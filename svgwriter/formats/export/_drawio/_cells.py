@@ -146,15 +146,15 @@ def _rect(ops: list[Any], points: list[Point], box: Box) -> float | None:
 
 
 def _ellipse(ops: list[Any], points: list[Point], box: Box) -> bool:
-    """Whether the outline is an upright ellipse filling *box*: every point on it, the four extremes among them."""
+    """Whether the outline is an upright ellipse filling *box*: every point on it, spread over all four sides."""
     x, y, w, h = box
     if w <= 0 or h <= 0 or sum(letter == "M" for letter, _ in ops) != 1:
         return False
     a, b, cx, cy = w / 2, h / 2, x + w / 2, y + h / 2
-    on = all(abs(math.hypot((px - cx) / a, (py - cy) / b) - 1) <= GEOMETRY_TOLERANCE * 10 / min(a, b)
+    on = all(abs(math.hypot((px - cx) / a, (py - cy) / b) - 1) <= GEOMETRY_TOLERANCE * 50 / min(a, b)
              for px, py in points)
-    want = [(cx, y), (x + w, cy), (cx, y + h), (x, cy)]
-    return on and all(_near(target, points) for target in want)
+    sides = {(px >= cx, py >= cy) for px, py in points}
+    return on and len(sides) == 4
 
 
 def item_cell(item: Item) -> Cell:
@@ -175,6 +175,9 @@ def item_cell(item: Item) -> Cell:
     if not points:
         return Cell("line", paint_style(item, closed=False), points=[], element=item.source, link=item.link)
     box = _bounds(points)
+    curved = item.data.bbox
+    if curved is not None and any(letter == "C" for letter, _ in ops):
+        box = (curved.x, curved.y, curved.width, curved.height)
     closed = any(letter == "Z" for letter, _ in ops)
     if tag == "rect" and closed:
         radius = _rect(ops, points, box)
@@ -183,7 +186,7 @@ def item_cell(item: Item) -> Cell:
             if radius:
                 style.update(absoluteArcSize=1, arcSize=float(radius * 2))
             return Cell(SHAPE_RECT, {**style, **paint_style(item)}, box, element=item.source, link=item.link)
-    if tag in ("circle", "ellipse") and closed and _ellipse(ops, points, box):
+    if tag in ("circle", "ellipse", "path") and closed and _ellipse(ops, points, box):
         return Cell(SHAPE_ELLIPSE, {"ellipse": "", "whiteSpace": "wrap", "html": 1, **paint_style(item)}, box,
                     element=item.source, link=item.link)
     singles = sum(letter == "M" for letter, _ in ops) == 1

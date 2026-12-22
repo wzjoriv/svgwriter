@@ -12,15 +12,15 @@ import urllib.parse
 import zlib
 from xml.etree import ElementTree
 
+from ...._internal._magic import PNG_SIGNATURE
 from ..._constants import GZIP_WINDOW
 from ._constants import ENCODED_MODEL, MXFILE_RE, PNG_KEYWORD, URI_SAFE
 
 __all__ = [
-    "clipboard_text", "compress", "decompress", "diagram_models", "encode_uri", "format_style", "parse_style", "png_with_diagram",
-    "svg_with_diagram",
+    "clipboard_text", "compress", "decompress", "diagram_models", "encode_uri", "format_style", "holds_diagram", "parse_style",
+    "png_with_diagram", "svg_with_diagram",
 ]
 
-_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _RAW_WINDOW = -15
 _CONTENT_RE = re.compile(r"""\scontent\s*=\s*(["'])(.*?)\1""", re.DOTALL)
 
@@ -123,7 +123,7 @@ def png_with_diagram(png: bytes, mxfile: str) -> bytes:
 
 def _png_text(data: bytes) -> str | None:
     """The diagram a PNG keeps in an ``mxfile`` or ``mxGraphModel`` text chunk, or None."""
-    offset = len(_PNG_SIGNATURE)
+    offset = len(PNG_SIGNATURE)
     while offset + 8 <= len(data):
         length, kind = struct.unpack_from(">I4s", data, offset)
         body = data[offset + 8:offset + 8 + length]
@@ -139,9 +139,22 @@ def _png_text(data: bytes) -> str | None:
     return None
 
 
+def holds_diagram(png: bytes) -> bool:
+    """Whether *png* is a PNG carrying a draw.io diagram in its text chunks, as a ``.drawio.png`` does.
+
+    Examples
+    --------
+    >>> holds_diagram(png_with_diagram(PNG_SIGNATURE + b"\\0\\0\\0\\0IEND\\0\\0\\0\\0", "<mxfile/>"))
+    True
+    >>> holds_diagram(PNG_SIGNATURE)
+    False
+    """
+    return png.startswith(PNG_SIGNATURE) and _png_text(png) is not None
+
+
 def _container_xml(data: bytes) -> str:
     """The ``<mxfile>`` or ``<mxGraphModel>`` markup inside a draw.io file, SVG, PNG or clipboard text."""
-    if data.startswith(_PNG_SIGNATURE):
+    if data.startswith(PNG_SIGNATURE):
         found = _png_text(data)
         if found is None:
             raise ValueError("the PNG holds no draw.io diagram")

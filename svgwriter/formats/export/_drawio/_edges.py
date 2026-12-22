@@ -88,8 +88,7 @@ def edge_element(cell: Cell, glue: dict[str, Element], cells: dict[str, Cell], b
     A connector when both ends are shapes and the edge has no waypoints (or bends at right angles);
     otherwise a path through its points, ends on a shape meeting that shape's border.
     """
-    from ....model.elements.shapes import Path
-    from ....model.elements.shapes._connector import Connector
+    from ....model.elements.shapes import Connector, Path
 
     style = cell.style
     attributes = {**paints(style, edge=True), "fill": "none"}

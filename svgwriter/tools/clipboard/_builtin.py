@@ -11,7 +11,7 @@ from __future__ import annotations
 import base64
 import html
 import json
-from typing import Any
+from typing import Any, cast
 
 from ...document import Document
 from ...model.elements.structure import Image, Title
@@ -88,9 +88,7 @@ def _html(document: Document) -> bytes:
 
 def _excalidraw(document: Document) -> bytes:
     """Excalidraw's clipboard JSON: the scene's elements and image files, which it pastes as its own shapes."""
-    from ...formats.export._scene._excalidraw import to_excalidraw
-
-    scene = json.loads(to_excalidraw(document))
+    scene = json.loads(document.export("excalidraw"))
     payload: dict[str, Any] = {"type": EXCALIDRAW_CLIPBOARD, "elements": scene["elements"]}
     if scene["files"]:
         payload["files"] = scene["files"]
@@ -99,10 +97,7 @@ def _excalidraw(document: Document) -> bytes:
 
 def _drawio(document: Document) -> bytes:
     """draw.io's clipboard text: the cells as a bare ``<mxGraphModel>``, URL-encoded as draw.io copies them."""
-    from ...formats.export._drawio._codec import clipboard_text
-    from ...formats.export._drawio._write import drawio_model
-
-    return clipboard_text(drawio_model(document)).encode("ascii")
+    return cast("str", document.export("drawio", container="clipboard")).encode("ascii")
 
 
 def _text(source: Any) -> bytes:

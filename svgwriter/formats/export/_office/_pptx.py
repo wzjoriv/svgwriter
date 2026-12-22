@@ -8,6 +8,7 @@ import io
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
+from ....model.attributes.connectors import drawn_ids
 from . import require
 from ._constants import (
     BLANK_LAYOUT,
@@ -18,7 +19,7 @@ from ._constants import (
     SLIDE_MAX_EMU,
     SLIDE_MIN_EMU,
 )
-from ._pptx_connect import connector, drawn_ids, glue, is_wire, line_end
+from ._pptx_connect import connector, glue, is_wire, line_end
 from ._pptx_guides import page_guides, slide_guides
 from ._pptx_links import SlideLinks, link_of
 from ._pptx_shapes import Place, freeform, glue_targets, picture

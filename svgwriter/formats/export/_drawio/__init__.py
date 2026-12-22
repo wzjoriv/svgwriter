@@ -11,6 +11,7 @@ from ..._constants import PRIORITY_MARKUP
 from ..._format import Format
 from ..._sniff import text_head
 from .._fallback import FALLBACK_DPI, Fallback
+from ._codec import holds_diagram
 from ._constants import CONTAINERS, DRAWIO_RE, ENCODED_MODEL
 
 if TYPE_CHECKING:
@@ -18,7 +19,7 @@ if TYPE_CHECKING:
 
 __all__: list[str] = []
 
-Container = Literal["xml", "svg", "png"]
+Container = Literal["xml", "svg", "png", "clipboard"]
 
 
 def drawio(document: Document | Sequence[Document], *, compressed: bool = False, container: Container = "xml",
@@ -37,10 +38,10 @@ def drawio(document: Document | Sequence[Document], *, compressed: bool = False,
         The drawing, or several (one page each).
     compressed : bool, optional
         Compress each page, as older draw.io versions write. Defaults to False.
-    container : {"xml", "svg", "png"}, optional
-        A ``.drawio`` file, or an SVG or PNG picture of the first page carrying the diagram, which draw.io
-        opens for editing and everything else shows as a picture. Defaults to "xml"; ``.drawio.svg`` and
-        ``.drawio.png`` choose the others.
+    container : {"xml", "svg", "png", "clipboard"}, optional
+        A ``.drawio`` file, an SVG or PNG picture of the first page carrying the diagram (which draw.io
+        opens for editing and everything else shows as a picture), or the first page as the text draw.io
+        pastes. Defaults to "xml"; ``.drawio.svg`` and ``.drawio.png`` choose the pictures.
     fallback : {"image", "drop"}, optional
         What happens to elements with filters or masks: ``"image"`` embeds a picture, ``"drop"`` keeps
         their shapes without the effect. Defaults to "image".
@@ -121,6 +122,8 @@ class DrawioFormat(
         return read_drawio(data, page=page)
 
     def recognizes(self, data: bytes) -> bool:
-        """An ``<mxfile>`` or ``<mxGraphModel>`` root, or draw.io's URL-encoded clipboard text."""
+        """An ``<mxfile>`` or ``<mxGraphModel>`` root, draw.io's URL-encoded clipboard text, or a PNG holding a diagram."""
+        if holds_diagram(data):
+            return True
         text = text_head(data)
         return text is not None and (DRAWIO_RE.match(text) is not None or text.lstrip().startswith(ENCODED_MODEL))

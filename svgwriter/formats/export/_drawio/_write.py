@@ -6,14 +6,15 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from xml.etree import ElementTree
 
 from ...._internal._constants import CONNECTION_END, CONNECTION_START, CONNECTOR_TYPE, PLACED_MARKER
 from ...._internal._losses import lost
-from .._fallback import FALLBACK_DPI, Fallback, effect_scale
+from ....model.attributes.connectors import drawn_ids, head_kind
+from .._fallback import FALLBACK_DPI, Fallback, effect_scale, every_text
 from ._cells import Cell, font_style, image_cell, item_cell, outline_points, paint_style, text_cell
-from ._codec import compress, format_style, png_with_diagram, svg_with_diagram
+from ._codec import clipboard_text, compress, format_style, png_with_diagram, svg_with_diagram
 from ._constants import (
     ARROWS,
     HOST,
@@ -67,8 +68,6 @@ def _edge(item: Item) -> Cell:
 
 
 def _arrow(cell: Cell, name: str, marker: Element) -> None:
-    from .._office._pptx_connect import head_kind
-
     found = head_kind(marker, name)
     if found not in ARROWS:
         lost("marker drawn as a draw.io arrowhead", "markers drawn as draw.io arrowheads")
@@ -102,8 +101,6 @@ def _label(cell: Cell | None, run: TextRun, single: bool) -> bool:
 def _cells(scene: Scene) -> list[Cell]:
     """The cells of one page, in paint order, connectors and marker heads resolved."""
     from ...._internal._flat._text_runs import TextRun
-    from .._office._pptx_connect import drawn_ids
-
     sources = [entry[0] if isinstance(entry, tuple) else entry.source for entry in scene.painted_with_text()]
     drawn = drawn_ids(sources)
     runs = Counter(id(run.source) for run in scene.texts)
@@ -307,7 +304,7 @@ def drawio_model(document: Document, *, fallback: Fallback = "image", dpi: float
     """A bare ``<mxGraphModel>`` of *document* (no page settings), as draw.io copies and pastes it."""
     from ...._internal._flat._flatten import flatten
 
-    scene = flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale(fallback, dpi))
+    scene = flatten(document, handled=frozenset({"image"}), keep_text=every_text, effect_scale=effect_scale(fallback, dpi))
     return ElementTree.tostring(_model(scene, bare=True), encoding="unicode")
 
 
@@ -321,9 +318,10 @@ def to_drawio(documents: Document | Sequence[Document], *, compressed: bool = Fa
         The drawings, one page each.
     compressed : bool, optional
         Write each page compressed, as older draw.io versions do. Defaults to False: plain XML.
-    container : {"xml", "svg", "png"}, optional
-        What to write: a ``.drawio`` file, an SVG of the first page holding the diagram (a ``.drawio.svg``)
-        or a PNG of it holding the diagram (a ``.drawio.png``). Defaults to "xml"; the extensions choose it.
+    container : {"xml", "svg", "png", "clipboard"}, optional
+        What to write: a ``.drawio`` file, an SVG of the first page holding the diagram (a ``.drawio.svg``),
+        a PNG of it holding the diagram (a ``.drawio.png``), or the first page as draw.io's clipboard text.
+        Defaults to "xml"; the extensions choose the files.
     fallback : {"image", "drop"}, optional
         What happens to elements with filters or masks: ``"image"`` embeds a picture of them, ``"drop"``
         keeps their shapes without the effect. Defaults to "image".
@@ -346,13 +344,13 @@ def to_drawio(documents: Document | Sequence[Document], *, compressed: bool = Fa
     (2, 1, True)
     """
     from ...._internal._flat._flatten import flatten
-    from ....document import Document
-
-    pages = [documents] if isinstance(documents, Document) else list(documents)
+    pages = list(documents) if isinstance(documents, (list, tuple)) else [cast("Document", documents)]
+    if container == "clipboard":
+        return clipboard_text(drawio_model(pages[0], fallback=fallback, dpi=dpi))
     mxfile = ElementTree.Element("mxfile", {"host": HOST, "type": "device", "pages": str(len(pages))})
     scale = effect_scale(fallback, dpi)
     for number, document in enumerate(pages, start=1):
-        scene = flatten(document, handled=frozenset({"image"}), text=True, effect_scale=scale)
+        scene = flatten(document, handled=frozenset({"image"}), keep_text=every_text, effect_scale=scale)
         diagram = ElementTree.SubElement(mxfile, "diagram", {"id": f"page-{number}", "name": _title(document, number)})
         model = _model(scene, bare=False)
         if compressed:

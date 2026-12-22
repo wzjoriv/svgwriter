@@ -29,8 +29,8 @@ ENCODED_MODEL: Final = "%3CmxGraphModel%3E"
 STENCIL_PREFIX: Final = "stencil("
 PNG_KEYWORD: Final = "mxfile"
 """The PNG text chunk keyword under which draw.io keeps the diagram of a ``.drawio.png``."""
-CONTAINERS: Final = ("xml", "svg", "png")
-"""What a diagram is written as: a ``.drawio`` file, an SVG holding it, or a PNG holding it."""
+CONTAINERS: Final = ("xml", "svg", "png", "clipboard")
+"""What a diagram is written as: a ``.drawio`` file, an SVG or a PNG holding it, or the text draw.io pastes."""
 
 SHAPE_RECT: Final = "rect"
 SHAPE_ELLIPSE: Final = "ellipse"

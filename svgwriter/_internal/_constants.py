@@ -182,6 +182,10 @@ __all__ = [
     "PRIMITIVE_PREFIX",
     "VIEWPORT_FALLBACK",
     "MARKER_DEFAULT_SIZE",
+    "HEAD_OUTLINES",
+    "HEAD_ENDS",
+    "HEAD_TOLERANCE",
+    "AUTO_ORIENTS",
     "MARKER_PROPERTIES",
     "MARKER_SHORTHAND",
     "MOTION_HELPERS",
@@ -553,6 +557,18 @@ MARKER_PROPERTIES: Final = ("marker-start", "marker-mid", "marker-end")
 ARROW_HEAD_ROLE: Final = "arrow.head"
 """The theme role of the arrow marker presets' heads."""
 MARKER_DEFAULT_SIZE: Final = 3.0
+HEAD_OUTLINES: Final = {
+    "triangle": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0)),
+    "arrow": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0), (0.0, 0.75), (0.5, 0.5), (0.0, 0.25)),
+    "diamond": ((0.5, 0.0), (1.0, 0.5), (0.5, 1.0), (0.0, 0.5)),
+}
+"""Polygon markers, as corners in their ``viewBox`` scaled to a unit square, and the line end each one is."""
+HEAD_ENDS: Final = frozenset({"triangle", "arrow"})
+"""Line ends that point along the line, so a marker must turn with it (backwards at the start) to be one."""
+HEAD_TOLERANCE: Final = 1e-3
+"""Largest difference, as a share of the ``viewBox``, between a marker's corner and a line end's."""
+AUTO_ORIENTS: Final = frozenset({"auto", "auto-start-reverse"})
+"""The ``orient`` values of a marker that turns with its line."""
 MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
 PLACED_MARKER: Final = "_placed_marker"

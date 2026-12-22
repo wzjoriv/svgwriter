@@ -219,8 +219,9 @@ def to_emf(document: Document, *, effect_scale: float | None = None) -> bytes:
     """
     from ...._internal._flat._flatten import flatten
     from ...._internal._flat._text_runs import TextRun
+    from .._fallback import every_text
 
-    scene = flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale)
+    scene = flatten(document, handled=frozenset({"image"}), keep_text=every_text, effect_scale=effect_scale)
     width, height = max(scene.width, 1.0), max(scene.height, 1.0)
     records = _Records()
     records.add("SETMAPMODE", struct.pack("<I", MM_ANISOTROPIC))
