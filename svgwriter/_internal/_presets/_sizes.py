@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from .._registry import Registry
 
 if TYPE_CHECKING:
-    from ..._document.sizes import PageSize
+    from ...model.units.sizes import PageSize
     from ...types import LengthLike
 
 
@@ -34,7 +34,7 @@ class SizePresets(Registry["PageSize"]):
 
     def __call__(self, name: str, width: LengthLike, height: LengthLike, *, replace: bool = False) -> PageSize:
         """Register the size *width* by *height* as *name*; a taken name raises ValueError naming its owner."""
-        from ..._document.sizes import PageSize
+        from ...model.units.sizes import PageSize
 
         return self.register(PageSize.of(width, height), name=name, replace=replace)
 

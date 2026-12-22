@@ -15,7 +15,6 @@ from ._constants import (
     BROWSER_FIELD,
     BROWSER_ICON,
     BROWSER_RADIUS,
-    BROWSER_SIZE,
     BROWSER_STROKE,
     BROWSER_TAB,
     BROWSER_TABS,
@@ -27,15 +26,16 @@ from ._constants import (
     SCREEN,
     SECURE,
 )
-from ._frame import DeviceFrame, FitMode, fitted, frame_group, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, frame_group, marked, role
 
 if TYPE_CHECKING:
     from ...model.elements import Element
+    from ...model.units.sizes import PageSize
 
 __all__ = ["browser"]
 
 
-def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *, url: str | None = None,
+def browser(content: Element | None, size: str | PageSize | tuple[float, float] = "desktop", *, url: str | None = None,
             tabs: Sequence[str] | None = None, color_scheme: str = "auto", fit: FitMode = "contain",
             **properties: Any) -> DeviceFrame:
     """Draw a browser window around *content*: a strip of tabs, a toolbar with the address, and the page.
@@ -47,9 +47,10 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     ----------
     content : Element or None
         The page, drawn at any size; None leaves the page empty.
-    size : (float, float), optional
-        Width and height of the page area in user units; the tabs and toolbar are added above it. Defaults
-        to (1280, 800).
+    size : str, PageSize or (float, float), optional
+        The page area's size, with the tabs and toolbar added above it: a name from ``svg.sizes``
+        (``"desktop"``, ``"slide-16:9"``, ...), a :class:`~svgwriter.PageSize`, or a width and height in user
+        units. Defaults to ``"desktop"``, 1280 by 800.
     url : str, optional
         The address in the address field. One starting with ``https://`` shows a lock and drops the scheme;
         the host is drawn darker than the rest. Defaults to None, an empty field.
@@ -99,10 +100,12 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     (1280.0, 894.0)
     >>> window.screen.y
     94.0
+    >>> svg.frames.browser(None, "slide-4:3").screen.width
+    960.0
     >>> svg.frames.browser(None, (640, 400), color_scheme="dark").screen.y
     52.0
     """
-    width, height = float(size[0]), float(size[1])
+    width, height = device_size(size)
     if width <= 0 or height <= 0:
         raise ValueError(f"a browser's page area needs a positive width and height, got {size!r}")
     titles = [str(title) for title in tabs] if tabs else []

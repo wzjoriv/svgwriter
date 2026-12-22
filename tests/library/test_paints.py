@@ -1,10 +1,18 @@
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
+
+
+def _got(element: svg.Element, name: str) -> Any:
+    value = element.get(name)
+    assert value is not None, name
+    return value
 
 
 class TestPatterns:
@@ -36,14 +44,14 @@ class TestPatterns:
 class TestGradients:
     def test_oklch_samples_keep_ends_and_stay_vivid(self) -> None:
         paint = svg.gradients.blend("red", "blue")
-        assert paint[0].get("stop-color").hex == "#ff0000" and paint[-1].get("stop-color").hex == "#0000ff"
-        middle = paint[len(paint.children) // 2].get("stop-color")
+        assert _got(paint[0], "stop-color").hex == "#ff0000" and _got(paint[-1], "stop-color").hex == "#0000ff"
+        middle = _got(paint[len(paint.children) // 2], "stop-color")
         assert max(middle.r, middle.g, middle.b) > 0.5
 
     def test_theme_gradient_follows_the_current_theme(self) -> None:
         with svg.themes.get("dark"):
             dark = svg.gradients.theme()
-        assert dark[0].get("stop-color") == svg.themes.get("dark").palette.primary
+        assert _got(dark[0], "stop-color") == svg.themes.get("dark").palette.primary
 
     def test_angle_sets_the_direction(self) -> None:
         down = svg.gradients.blend("red", "blue", angle=90)
@@ -86,6 +94,84 @@ class TestMarkers:
         tip = np.nonzero(red.any(axis=0))[0].max()
         assert 4 * 120 < tip <= 4 * (120 + 8 * 1.2)  # the tip reaches about one stroke width past the end
 
+    def test_a_marker_fits_its_children_to_an_anchor_and_a_size(self) -> None:
+        head = svg.Marker(svg.polygon([(0, 0), (6, 3), (0, 6)]), anchor="end", size=4)
+        assert (head.get("refX"), head.get("refY")) == (6, 3)
+        assert (head.get("markerWidth"), head.get("markerHeight")) == (4, 4)
+        assert head.get("viewBox") == svg.ViewBox(0, 0, 6, 6)
+        wide = svg.Marker(svg.rect(0, 0, 4, 2), anchor="start")
+        assert (wide.get("refX"), wide.get("refY"), wide.get("markerWidth"), wide.get("markerHeight")) == (0, 1, 4, 2)
+        assert svg.Marker(svg.rect(0, 0, 4, 2), anchor=(1, 2)).get("refX") == 1
+        assert svg.Marker(svg.rect(0, 0, 4, 2), size=8).get("refX") == 2  # centered when only the size is given
+
+    def test_a_marker_without_anchor_or_size_is_as_given(self) -> None:
+        plain = svg.Marker(svg.circle(0, 0, 2), ref_x=1, marker_width=4)
+        assert plain.get("viewBox") is None and plain.get("refX") == 1 and plain.get("markerWidth") == 4
+
+    @pytest.mark.parametrize(("children", "size", "match"), [((), None, "paint nothing"),
+                                                             ((svg.circle(0, 0, 1),), 0, "positive")])
+    def test_fitting_needs_something_to_fit(self, children: tuple[svg.Element, ...], size: float | None,
+                                            match: str) -> None:
+        with pytest.raises(ValueError, match=match):
+            svg.Marker(*children, anchor="center", size=size)
+
+    def test_any_element_becomes_a_centered_marker_five_stroke_widths_across(self) -> None:
+        doc = svg.Document(120, 40)
+        line = doc.line(10, 20, 90, 20, stroke="black", stroke_width=2,
+                        marker_end=svg.icon("ui.stop", filled=True, color="red"))
+        marker = _got(line, "marker-end").element
+        assert marker.tag == "marker" and marker.parent is doc.root.defs and marker.get("orient") == "auto"
+        assert max(marker.get("markerWidth"), marker.get("markerHeight")) == pytest.approx(5)
+        pixels = np.asarray(doc.rasterize())
+        assert pixels[20, 94, :3] == pytest.approx([1, 0, 0])  # five stroke widths across the end: 85..95
+        assert pixels[20, 97, 3] == 0
+
+    def test_an_element_marker_follows_the_line_color(self) -> None:
+        doc = svg.Document(120, 40)
+        heart = svg.icon("ui.stop", filled=True)
+        doc.line(10, 10, 90, 10, stroke="red", stroke_width=2, marker_end=heart)
+        doc.line(10, 30, 90, 30, stroke="blue", stroke_width=2, marker_end=heart)
+        doc.line(10, 20, 90, 20, stroke="green", stroke_width=2, marker_end=svg.rect(0, 0, 4, 4))
+        doc.line(10, 36, 90, 36, stroke="green", stroke_width=2, marker_end=svg.rect(0, 0, 4, 4, fill="orange"))
+        pixels = np.asarray(doc.rasterize())
+        assert pixels[10, 93, :3] == pytest.approx([1, 0, 0]) and pixels[30, 93, :3] == pytest.approx([0, 0, 1])
+        assert pixels[20, 93, :3] == pytest.approx(svg.Color.from_string("green").rgb, abs=0.01)
+        assert pixels[36, 93, :3] == pytest.approx(svg.Color.from_string("orange").rgb, abs=0.01)
+
+    def test_a_placed_element_is_copied_into_the_marker(self) -> None:
+        doc = svg.Document(40, 40)
+        dot = doc.add(svg.circle(5, 5, 2))
+        line = doc.line(0, 0, 30, 30, stroke="black", marker_start=dot)
+        assert dot.parent is doc.root and _got(line, "marker-start").element[0] is not dot
+
+    def test_one_marker_per_document_for_the_same_or_equal_elements(self) -> None:
+        doc = svg.Document(100, 100)
+        dot = svg.circle(0, 0, 2)
+        for y in (10, 20, 30):
+            doc.line(0, y, 90, y, stroke="black", marker_end=dot)
+        doc.line(0, 40, 90, 40, stroke="black", marker_end=svg.circle(0, 0, 2))
+        doc.line(0, 50, 90, 50, stroke="black", marker_end=svg.circle(0, 0, 3))
+        assert doc.to_string().count("<marker") == 2
+
+    def test_icon_markers_share_the_icons_symbol(self) -> None:
+        doc = svg.Document(100, 100)
+        doc.add(svg.icon("heart"))
+        doc.line(0, 50, 90, 50, stroke="red", marker_end=svg.icon("heart", filled=True))
+        doc.line(0, 70, 90, 70, stroke="blue", marker_end=svg.icon("heart", filled=True))
+        doc.line(0, 90, 90, 90, stroke="blue", marker_start=svg.icon("heart"))
+        text = doc.to_string()
+        assert text.count('<symbol id="icon-ui-heart"') == 1 and text.count('<symbol id="icon-ui-heart-filled"') == 1
+        assert text.count("<marker") == 3  # the filled heart in red and in blue, the outline in blue
+
+    @pytest.mark.parametrize(("value", "error", "match"), [
+        (svg.LinearGradient(), TypeError, "draws nothing"),
+        (svg.Symbol(svg.circle(0, 0, 1)), TypeError, "svg.Use"),
+        (svg.Group(), ValueError, "no area"),
+    ])
+    def test_what_cannot_be_a_marker_says_so(self, value: svg.Element, error: type, match: str) -> None:
+        with pytest.raises(error, match=match):
+            svg.line(0, 0, 10, 10, marker_mid=value)
+
 
 class TestFilters:
     def test_drop_shadow_is_a_valid_graph(self) -> None:
@@ -119,5 +205,5 @@ def test_assigning_a_shortcut_name_sets_the_attribute() -> None:
     group = svg.group(svg.circle(0, 0, 1))
     group.filter = svg.filters.blur()
     group.clip_path = svg.ClipPath(svg.rect(0, 0, 1, 1))
-    assert group.get("filter").element.tag == "filter" and group.get("clip-path").element.tag == "clipPath"
+    assert _got(group, "filter").element.tag == "filter" and _got(group, "clip-path").element.tag == "clipPath"
     assert callable(group.filter)

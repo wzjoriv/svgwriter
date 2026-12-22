@@ -175,3 +175,25 @@ def test_a_frame_changed_after_drawing_names_the_missing_part() -> None:
     screen.parent.remove(screen)
     with pytest.raises(LookupError, match="no screen"):
         _ = frame.screen
+
+
+def test_the_default_screens_are_the_device_sizes() -> None:
+    phone, desktop = svg.sizes.phone, svg.sizes.desktop
+    assert (phone.width, phone.height) == (360.0, 760.0) and (desktop.width, desktop.height) == (1280.0, 800.0)
+    view = svg.Document(size="phone").root.get("viewBox")
+    assert view is not None and view.width == svg.frames.phone(None).screen.width
+    assert svg.frames.browser(None).screen.height == desktop.height
+
+
+@pytest.mark.parametrize("given", ["phone", svg.sizes.phone, (360, 760), (360.0, 760.0)])
+def test_a_phone_screen_takes_a_name_a_page_size_or_a_pair(given: str | svg.PageSize | tuple[float, float]) -> None:
+    frame = svg.frames.phone(None, given)
+    assert frame.bbox == svg.frames.phone(None).bbox and frame.screen.rx == svg.frames.phone(None).screen.rx
+
+
+def test_sizes_turn_and_convert_for_frames() -> None:
+    assert svg.frames.phone(None, "phone-landscape").screen.width == 760.0
+    assert svg.frames.browser(None, svg.PageSize.of("10in", "5in")).screen.width == 960.0
+    assert svg.frames.browser(None, "slide-16:9").screen.height == 720.0
+    with pytest.raises(svg.errors.UnknownNameError):
+        svg.frames.phone(None, "tablet")
