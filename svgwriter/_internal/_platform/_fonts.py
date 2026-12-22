@@ -151,7 +151,9 @@ class FontSummary:
 def font_summary() -> FontSummary:
     """Count the installed families and resolve the generic families and an emoji.
 
-    In the browser the families are the registered ones; with none, every name resolves to ``""``.
+    In the browser the families are the registered ones, the bundled DejaVu Sans among them, so the generic
+    names resolve to it unless a registered family takes their name; with no family at all, every name
+    resolves to ``""``.
 
     Returns
     -------
