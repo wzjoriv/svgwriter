@@ -86,28 +86,6 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
     return np.asarray(out, dtype=dtype).reshape(data.shape[:-1] + (-1,))
 
 
-def profile_bytes(profile: Any) -> bytes:
-    """The bytes of *profile*: those it was read from, or its own the first time it is seen.
-
-    Examples
-    --------
-    >>> from lcms2 import Profile
-    >>> from svgwriter._internal._color._transforms import profile_bytes
-    >>> profile = Profile.srgb()
-    >>> profile_bytes(profile) is profile_bytes(profile)
-    True
-    """
-    return _held(profile)[1]
-
-
-def _held(profile: Any) -> tuple[bytes, bytes]:
-    held = _HELD.get(profile)
-    if held is None:
-        data = profile.to_bytes()
-        held = _HELD[profile] = (hashlib.md5(data, usedforsecurity=False).digest(), data)
-    return held
-
-
 def profile_key(profile: Any) -> bytes:
     """A profile's identity: the MD5 of its bytes, worked out once per profile object.
 
@@ -120,14 +98,14 @@ def profile_key(profile: Any) -> bytes:
     >>> profile_key(Profile.srgb()) == profile_key(Profile.srgb())
     True
     """
-    return _held(profile)[0]
+    key = _KEYS.get(profile)
+    if key is None:
+        key = _KEYS[profile] = hashlib.md5(profile.to_bytes(), usedforsecurity=False).digest()
+    return key
 
 
-_HELD: WeakKeyDictionary[Any, tuple[bytes, bytes]] = WeakKeyDictionary()
-"""Each profile object seen with its key and its bytes as first seen.
-
-A profile read from bytes writes back exactly those bytes, but LittleCMS rewrites a built-in one once it has been
-used, so the first bytes are kept to identify and embed it."""
+_KEYS: WeakKeyDictionary[Any, bytes] = WeakKeyDictionary()
+"""Each profile object seen with its key."""
 
 
 @lru_cache(maxsize=1)
