@@ -9,7 +9,7 @@ Shapes, paths, text, color and how to arrange them.
 - {doc}`/guides/colors-and-images`: colors, color arrays and images as numpy arrays
 - {doc}`/guides/filters`: blur, shadows, lighting and custom filters
 - {doc}`/guides/presets`: ready-made patterns, gradients, filters and effects
-- {doc}`/guides/icons`: weather, interface and arrow icons in the current color
+- {doc}`/guides/icons`: weather, interface, arrow and shape icons in the current color, placed as symbols
 - {doc}`/guides/frames`: phones and browser windows around a drawing, for mockups
 - {doc}`/guides/units`: millimeters, inches, percentages and angles
 - {doc}`/guides/layout`: stacks, grids, boxes, callouts and pins

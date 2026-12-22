@@ -407,12 +407,18 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             ``False`` copies the whole subtree (pixels included), so edits
             never reach the original. ``True`` returns a ``<use>``
             referencing this element (giving it an id), so edits to the
-            original show through every linked clone.
+            original show through every linked clone. A linked clone of a
+            ``<symbol>`` with a ``viewBox`` is that size; set its ``width``
+            and ``height`` to draw it larger or smaller.
 
         Returns
         -------
         Element
             A copy of the same class, or a :class:`~svgwriter.Use`.
+
+        See Also
+        --------
+        Use.unlinked : Turn one linked clone into an unlinked copy.
 
         Notes
         -----
@@ -443,7 +449,13 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if linked:
             from ..structure import Use
 
-            return Use(self)
+            view = self.get("viewBox") if self.tag == "symbol" else None
+            if view is None:
+                return Use(self)
+            from ...attributes.viewbox import ViewBox
+
+            box = view if isinstance(view, ViewBox) else ViewBox.from_string(str(view))
+            return Use(self, width=box.width, height=box.height)
         duplicate = self._duplicate()
         placed = {id(old): new for old, new in zip(self.iter(), duplicate.iter(), strict=True)}
         for node in duplicate.iter():
