@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Protocol, TypeVar
 
-from .._internal._constants import ROLE_CLASS_PREFIX
+from .._internal._constants import ROLE_CLASS_PREFIX, SCOPE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
 from ..model.elements.core import Element
 from ..model.elements.structure import Group, Svg
 
@@ -128,6 +128,8 @@ def _sized_root(document: Any) -> Svg:
 def _themed_root(document: Any) -> Svg:
     """A sized copy of *document*'s root with its theme's role styles inlined, so it keeps them when nested.
 
+    Its theme scopes are inlined the same way, and the copy no longer opens them.
+
     A theme sheet is document-wide CSS: nested as it is, its rules would restyle the outer document's roles,
     and the outer sheet would restyle the copy's. So the copy's sheet is folded into the ``style`` of each
     element with a role (its own ``style`` still wins), and the ``role-`` classes and the sheet are dropped.
@@ -137,7 +139,10 @@ def _themed_root(document: Any) -> Svg:
     from ..model.elements.structure import StyleTag
     from ..model.theme.sheet import STYLE_ID, applied
 
-    with applied(document.theme, document.root, "light"):
+    scheme = document.color_scheme
+    if scheme == "auto" and document.theme.dark is not None:
+        scheme = "light"
+    with applied(document.theme, document.root, scheme):
         root = _sized_root(document)
     sheet = root.get_element_by_id(STYLE_ID)
     if not isinstance(sheet, StyleTag) or sheet.parent is None:
@@ -145,6 +150,8 @@ def _themed_root(document: Any) -> Svg:
     rules = parse_css(sheet.css)
     sheet.parent.remove(sheet)
     for element in root.iter():
+        for key in (SCOPE_THEME_KEY, SCOPE_SCHEME_KEY):
+            element.attributes.pop(key, None)
         classes = str(element.attributes.get("class", "")).split()
         if not any(name.startswith(ROLE_CLASS_PREFIX) for name in classes):
             continue
@@ -153,7 +160,7 @@ def _themed_root(document: Any) -> Svg:
             if name not in style:
                 style[name] = value
         element.style = style
-        kept = [name for name in classes if not name.startswith(ROLE_CLASS_PREFIX)]
+        kept = [name for name in classes if not name.startswith((ROLE_CLASS_PREFIX, SCOPE_CLASS_PREFIX))]
         if kept:
             element.attributes["class"] = " ".join(kept)
         else:

@@ -112,6 +112,9 @@ class JsDrawing:
     def _shader(self, spec: ShaderSpec) -> Any:
         shaders = self._ck.Shader
         kind = spec[0]
+        if kind == "noise":
+            _, noise, *settings = spec
+            return (shaders.MakeTurbulence if noise == "turbulence" else shaders.MakeFractalNoise)(*settings)
         if kind == "image":
             _, image, tile_x, tile_y, nearest, matrix = spec
             return self._js_image(image).makeShaderOptions(self._tiles[tile_x], self._tiles[tile_y],
@@ -142,6 +145,8 @@ class JsDrawing:
             return filters.MakeLuma()
         if kind == "blend":
             return filters.MakeBlend(self._ck.Color4f(*spec[1]), self._blends[spec[2]])
+        if kind != "compose":
+            raise unsupported(f"drawing with a {kind} color filter")
         outer, inner = self._color_filter(spec[1]), self._color_filter(spec[2])
         try:
             return filters.MakeCompose(outer, inner)
@@ -196,16 +201,6 @@ class JsDrawing:
             image.delete()
         return np.frombuffer(pixels.to_bytes(), np.uint8).reshape(height, width, CHANNELS)
 
-    def record(self, bounds: tuple[float, float, float, float]) -> tuple[Any, Any]:
-        recorder = self._ck.PictureRecorder.new()
-        return recorder, recorder.beginRecording(self._ck.LTRBRect(*bounds))
-
-    def finish(self, recorder: Any) -> Any:
-        try:
-            return recorder.finishRecordingAsPicture()
-        finally:
-            recorder.delete()
-
     def release(self, handle: Any) -> None:
         handle.delete()
 
@@ -245,9 +240,6 @@ class JsDrawing:
                    paint: PaintSpec | None) -> None:
         canvas.drawImageOptions(self._js_image(image), x, y, self._filters[nearest], self._no_mipmaps,
                                 self._paint(paint))
-
-    def draw_picture(self, canvas: Any, picture: Any) -> None:
-        canvas.drawPicture(picture)
 
     def encode(self, pixels: np.ndarray, premultiplied: bool, format: str, quality: int) -> bytes | None:
         data = np.ascontiguousarray(pixels, np.uint8)

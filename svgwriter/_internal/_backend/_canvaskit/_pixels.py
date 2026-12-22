@@ -1,6 +1,9 @@
 """
 Pixels in Python: ``skia.Image`` as an RGBA array, image info, color spaces, data, codecs and encoded formats;
 CanvasKit encodes and decodes.
+
+Half-float images (``kRGBA_F16_ColorType``) keep premultiplied ``float32`` pixels, so filter graphs run on them keep
+every shade; they are rounded to 8 bits only when CanvasKit draws or encodes them.
 """
 
 from __future__ import annotations
@@ -13,8 +16,9 @@ import numpy as np
 from ._support import Partial, adapter, unsupported
 
 if TYPE_CHECKING:
+    from ._image_filters import ImageFilter
     from ._paint import SamplingOptions, Shader, TileMode
-    from ._values import Matrix
+    from ._values import IPoint, IRect, Matrix
 
 __all__ = [
     "AlphaType",
@@ -36,7 +40,7 @@ FORMAT_NAMES: Final = {0: "png", 1: "jpeg", 2: "webp"}
 
 
 class ColorType(enum.IntEnum):
-    """How a pixel is stored; CanvasKit draws 8-bit RGBA."""
+    """How a pixel is stored; CanvasKit draws 8-bit RGBA, half floats are kept in Python."""
 
     kUnknown_ColorType = 0
     kRGBA_8888_ColorType = 4
@@ -78,6 +82,19 @@ def straight(pixels: np.ndarray) -> np.ndarray:
 def _eight_bit(color_type: Any, what: str) -> None:
     if int(color_type) != ColorType.kRGBA_8888_ColorType:
         raise unsupported(f"{what} with {ColorType(int(color_type)).name}")
+
+
+def _stored(color_type: Any, what: str) -> ColorType:
+    """*color_type* when pixels can be kept in it (8-bit or half-float RGBA)."""
+    kind = ColorType(int(color_type))
+    if kind not in (ColorType.kRGBA_8888_ColorType, ColorType.kRGBA_F16_ColorType):
+        raise unsupported(f"{what} with {kind.name}")
+    return kind
+
+
+def _rounded(pixels: np.ndarray) -> np.ndarray:
+    """Float pixels in ``0..1`` as ``uint8``."""
+    return np.clip(np.rint(pixels * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8)
 
 
 class ColorSpace(Partial):
@@ -133,6 +150,12 @@ class ImageInfo(Partial):
     def colorSpace(self) -> ColorSpace | None:
         """The color space, or None for the stored values."""
         return self._space
+
+    def bounds(self) -> IRect:
+        """The grid as a rectangle at the origin."""
+        from ._values import IRect
+
+        return IRect(0, 0, self._width, self._height)
 
     def bytesPerPixel(self) -> int:
         """Bytes per pixel."""
@@ -200,7 +223,8 @@ def _converted(pixels: np.ndarray, source: AlphaType, wanted: AlphaType) -> np.n
 
 
 class Image(Partial):
-    """Immutable pixels, as ``skia.Image``: an 8-bit RGBA array kept in Python."""
+    """Immutable pixels, as ``skia.Image``: an 8-bit RGBA array, or premultiplied floats for half-float images,
+    kept in Python."""
 
     __slots__ = ("__weakref__", "_alpha", "_pixels")
 
@@ -213,12 +237,17 @@ class Image(Partial):
     def fromarray(cls, array: np.ndarray, colorType: ColorType = ColorType.kRGBA_8888_ColorType,
                   alphaType: AlphaType = AlphaType.kUnpremul_AlphaType, colorSpace: ColorSpace | None = None,
                   copy: bool = True) -> Image:
-        """An image of the ``(rows, columns, 4)`` array *array*."""
-        _eight_bit(colorType, "Image.fromarray")
-        pixels = np.array(array, dtype=np.uint8, copy=True)
+        """An image of the ``(rows, columns, 4)`` array *array*: ``uint8``, or floats for half-float images."""
+        kind = _stored(colorType, "Image.fromarray")
+        floats = kind == ColorType.kRGBA_F16_ColorType
+        pixels = np.array(array, dtype=np.float32 if floats else np.uint8, copy=True)
         if pixels.ndim != 3 or pixels.shape[2] != CHANNELS:
             raise ValueError(f"expected an array of shape (rows, columns, {CHANNELS}), not {pixels.shape}")
         alpha = AlphaType(int(alphaType))
+        if floats:
+            if alpha == AlphaType.kUnpremul_AlphaType:
+                pixels[..., :3] *= pixels[..., 3:]
+            return cls(pixels, AlphaType.kPremul_AlphaType)
         return cls(pixels, AlphaType.kPremul_AlphaType if alpha == AlphaType.kOpaque_AlphaType else alpha)
 
     @classmethod
@@ -239,33 +268,79 @@ class Image(Partial):
         """Whether colors are premultiplied."""
         return self._alpha
 
+    def colorType(self) -> ColorType:
+        """How a pixel is stored."""
+        return ColorType.kRGBA_F16_ColorType if self._pixels.dtype != np.uint8 else ColorType.kRGBA_8888_ColorType
+
     def imageInfo(self) -> ImageInfo:
         """The size and storage."""
-        return ImageInfo(self.width(), self.height(), ColorType.kRGBA_8888_ColorType, self._alpha)
+        return ImageInfo(self.width(), self.height(), self.colorType(), self._alpha)
 
     def premultiplied(self) -> np.ndarray:
-        """The pixels multiplied by alpha, as CanvasKit draws them."""
+        """The pixels multiplied by alpha in 8 bits, as CanvasKit draws them."""
+        if self._pixels.dtype != np.uint8:
+            return _rounded(self._pixels)
         return _converted(self._pixels, self._alpha, AlphaType.kPremul_AlphaType)
+
+    def floats(self) -> np.ndarray:
+        """The premultiplied pixels as ``float32`` in ``0..1``."""
+        if self._pixels.dtype != np.uint8:
+            return np.array(self._pixels)
+        return self.premultiplied().astype(np.float32) / CHANNEL_MAX
 
     def toarray(self, colorType: ColorType = ColorType.kRGBA_8888_ColorType,
                 alphaType: AlphaType = AlphaType.kUnpremul_AlphaType, colorSpace: ColorSpace | None = None,
                 ) -> np.ndarray:
-        """The pixels as a new ``(rows, columns, 4)`` array."""
-        _eight_bit(colorType, "Image.toarray")
-        return np.array(_converted(self._pixels, self._alpha, AlphaType(int(alphaType))))
+        """The pixels as a new ``(rows, columns, 4)`` array: ``uint8``, or ``float16`` for half floats."""
+        alpha = AlphaType(int(alphaType))
+        if _stored(colorType, "Image.toarray") == ColorType.kRGBA_F16_ColorType:
+            pixels = self.floats()
+            if alpha == AlphaType.kUnpremul_AlphaType:
+                from ._color_math import unpremultiply
+
+                pixels = unpremultiply(pixels)
+            return pixels.astype(np.float16)
+        if self._pixels.dtype != np.uint8:
+            return np.array(_converted(_rounded(self._pixels), AlphaType.kPremul_AlphaType, alpha))
+        return np.array(_converted(self._pixels, self._alpha, alpha))
+
+    def makeSubset(self, subset: IRect) -> Image | None:
+        """The pixels inside *subset*, or None when it is not inside the image."""
+        left, top, right, bottom = (int(value) for value in subset)
+        if not (0 <= left < right <= self.width() and 0 <= top < bottom <= self.height()):
+            return None
+        return Image(np.array(self._pixels[top:bottom, left:right]), self._alpha)
+
+    def makeWithFilter(self, context: Any, filter: ImageFilter, subset: IRect, clipBounds: IRect, outSubset: IRect,
+                       offset: IPoint) -> Image | None:
+        """The image through *filter*, over *clipBounds*, as half floats; *outSubset* and *offset* say where."""
+        from ._image_filters import run_filter
+
+        left, top, right, bottom = (int(value) for value in clipBounds)
+        if left or top:
+            raise unsupported("Image.makeWithFilter with clip bounds away from the origin")
+        if right <= left or bottom <= top:
+            return None
+        pixels = run_filter(filter, self.floats(), (right, bottom))
+        outSubset.fLeft, outSubset.fTop, outSubset.fRight, outSubset.fBottom = 0, 0, right, bottom
+        offset.fX, offset.fY = 0, 0
+        return Image(np.ascontiguousarray(pixels, np.float32), AlphaType.kPremul_AlphaType)
 
     def readPixels(self, dstInfo: ImageInfo, dstPixels: np.ndarray, dstRowBytes: int | None = None,
                    srcX: int = 0, srcY: int = 0) -> bool:
         """Copy the pixels into *dstPixels* as *dstInfo* says."""
         if srcX or srcY:
             raise unsupported("Image.readPixels from an offset")
-        return _copy_out(self._pixels, self._alpha, dstInfo, dstPixels,
+        floats = self._pixels.dtype != np.uint8
+        return _copy_out(self.premultiplied() if floats else self._pixels,
+                         AlphaType.kPremul_AlphaType if floats else self._alpha, dstInfo, dstPixels,
                          dstInfo.minRowBytes() if dstRowBytes is None else int(dstRowBytes))
 
     def encodeToData(self, format: EncodedImageFormat = EncodedImageFormat.kPNG,
                      quality: int = DEFAULT_ENCODE_QUALITY) -> Data | None:
         """The image as PNG, JPEG or WebP, or None when encoding fails."""
-        encoded = adapter().encode(self._pixels, self._alpha == AlphaType.kPremul_AlphaType,
+        stored = self.premultiplied() if self._pixels.dtype != np.uint8 else self._pixels
+        encoded = adapter().encode(stored, self._alpha == AlphaType.kPremul_AlphaType,
                                    FORMAT_NAMES[int(format)], int(quality))
         return None if encoded is None else Data(encoded)
 

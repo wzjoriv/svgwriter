@@ -17,7 +17,7 @@ dependencies = [
     "uharfbuzz>=0.40",
     "tomlkit>=0.12",
     "click>=8.1",
-    "python-lcms2>=0.10.0",
+    "python-lcms2>=0.10.1",
 ]
 keywords = [
     "svg",
@@ -290,5 +290,5 @@ outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "tutorial.12_capstone.02_logo.logo:logo"
-variants = { dark = { theme = "dark" }, mono = { theme = "mono" } }
+variants = { dark = { theme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { theme = "dark", stride = true } }
 output = "docs/_static/logo"

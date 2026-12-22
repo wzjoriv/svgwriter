@@ -14,7 +14,6 @@ __all__ = [
     "BACKGROUND_ALPHA",
     "BACKGROUND_IMAGE",
     "BLEND",
-    "BOX_BLUR_SIGMA",
     "CAPS",
     "CHANNELS",
     "CHANNEL_MAX",
@@ -40,8 +39,8 @@ __all__ = [
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
+    "FRACTAL_NOISE",
     "FRAMED",
-    "GAUSSIAN_REACH",
     "GLYPH_CACHE",
     "JOINS",
     "LAYER_TEXT",
@@ -71,6 +70,7 @@ __all__ = [
     "SPOT_CUTOFF",
     "STAMP_SPACING",
     "STAMP_STYLES",
+    "SRGB_ONLY_PRIMITIVES",
     "STANDARD_INPUTS",
     "STROKE_PAINT",
     "SMOOTH_TENSION",
@@ -78,6 +78,7 @@ __all__ = [
     "TAPER_WIDTHS",
     "TRANSFER_CHANNELS",
     "TRANSFER_SHADER",
+    "TURBULENCE",
     "WIREFRAME_BOUNDS_DASH",
     "WIREFRAME_COLOR",
     "WIREFRAME_DROPPED",
@@ -114,23 +115,26 @@ MASK_CANVAS: Final = 1e6
 PICTURE_BOUNDS: Final = 1e6
 FILTER_REGION_DEFAULT: Final = (-0.1, 1.2)
 ENGINE_PRIMITIVES: Final = frozenset({"feImage", "feTile", "feConvolveMatrix", "feDiffuseLighting", "feSpecularLighting"})
+SRGB_ONLY_PRIMITIVES: Final = frozenset({"feFlood", "feDisplacementMap"})
+"""Primitives skia's SVG renderer mixes in sRGB even in ``linearRGB``: it takes a flood color as linear and
+reads a displacement map unconverted, so these run in svgwriter's filter engine then."""
 NATIVE_BLEND_MODES: Final = frozenset({"normal", "multiply", "screen", "darken", "lighten"})
 CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
 """The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
-BOX_BLUR_SIGMA: Final = 4.0
-GAUSSIAN_REACH: Final = 3
 EDGE_MODES: Final = {"duplicate": "kClamp", "wrap": "kRepeat", "none": "kDecal"}
 """The ``skia.TileMode`` member of each ``feConvolveMatrix`` edge mode."""
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})
 LIGHTING: Final = frozenset({"feDiffuseLighting", "feSpecularLighting"})
 SPOT_CUTOFF: Final = 90.0
 DISPLACEMENT: Final = "feDisplacementMap"
-FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT})
+TURBULENCE: Final = "feTurbulence"
+FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT, TURBULENCE})
 COLOR_MIXING: Final = frozenset({"feBlend", "feComposite", "feMerge", "feGaussianBlur", "feColorMatrix",
                                  "feComponentTransfer", "feMorphology", "feConvolveMatrix",
-                                 "feDiffuseLighting", "feSpecularLighting"})
+                                 "feDiffuseLighting", "feSpecularLighting", TURBULENCE})
+FRACTAL_NOISE: Final = "fractalNoise"
 
 CHANNEL_MAX: Final = 255
 

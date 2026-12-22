@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import importlib
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
+from .._constants import FONT_LIBRARY
 from .._registry import Registry
+from .._typography._bundled import BUNDLED_FAMILY
 
 if TYPE_CHECKING:
     from ...ops.typeface import Typeface
@@ -49,9 +52,7 @@ class FontPresets(Registry["Typeface"]):
 
     def _add_bundled(self) -> None:
         """Register the family shipped with the package, its files left unread until text uses it."""
-        from .._typography._bundled import BUNDLED_FAMILY, bundled_typeface
-
-        self._add_builtin(BUNDLED_FAMILY, bundled_typeface())
+        self._add_builtin(BUNDLED_FAMILY, importlib.import_module(FONT_LIBRARY)._bundled_typeface())
 
     def __call__(self, *sources: Any, name: str | None = None, replace: bool = False) -> list[str]:
         """Register the families in *sources* and return their names.

@@ -24,6 +24,7 @@ from ._color_constants import (
     EMOJI_FONT_SIZE,
     EMOJI_FONT_URL,
 )
+from ._font_match import layout_font
 
 if TYPE_CHECKING:
     import skia as sk
@@ -195,7 +196,7 @@ def fallback_emoji(char: str, size: float) -> Any:
     typeface = _cached_typeface()
     if typeface is None or not char or not sk.Font(typeface).unicharToGlyph(ord(char[0])):
         return None
-    return sk.Font(typeface, size)
+    return layout_font(typeface, size)
 
 
 @lru_cache(maxsize=1)

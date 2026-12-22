@@ -12,11 +12,11 @@ from typing import Any
 import tomlkit
 from tomlkit.exceptions import TOMLKitError
 
-from ..._document.sizes import PageSize, resolve_size
 from ...errors import ProjectError
 from ...formats import writers as format_writers
 from ...model.color import parse_color
 from ...model.units.lengths import Length
+from ...model.units.sizes import PageSize, resolve_size
 from ._constants import (
     ANIMATED_FORMATS,
     ASSET_FOLDER,

@@ -114,3 +114,12 @@ def test_dejavu_sans_is_replaced_on_purpose_and_comes_back(clean_fonts):
     assert _width(BUNDLED_FAMILY) == pytest.approx(139.5996, abs=1e-3)
     with pytest.raises(LookupError, match="built in"):
         svg.registry.font.unregister(BUNDLED_FAMILY)
+
+
+def test_an_installed_family_listed_first_draws_before_the_bundled_one() -> None:
+    from svgwriter._internal._typography._fonts import resolve_font
+
+    installed = resolve_font("serif", 10, 400, False).getTypeface().getFamilyName()
+    picked = resolve_font(f"'{installed}', 'DejaVu Sans', sans-serif", 10, 400, False)
+    assert picked.getTypeface().getFamilyName() == installed != "DejaVu Sans"
+    assert resolve_font("'DejaVu Sans', serif", 10, 400, False).getTypeface().getFamilyName() == "DejaVu Sans"

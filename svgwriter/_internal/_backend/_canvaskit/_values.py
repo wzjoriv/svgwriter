@@ -234,6 +234,10 @@ class Rect(Partial):
         self.fLeft, self.fTop = min(self.fLeft, other.fLeft), min(self.fTop, other.fTop)
         self.fRight, self.fBottom = max(self.fRight, other.fRight), max(self.fBottom, other.fBottom)
 
+    def roundOut(self) -> IRect:
+        """The smallest integer rectangle holding this one."""
+        return IRect(math.floor(self.fLeft), math.floor(self.fTop), math.ceil(self.fRight), math.ceil(self.fBottom))
+
     def offset(self, dx: float, dy: float) -> None:
         """Move by ``(dx, dy)``."""
         self.fLeft, self.fTop, self.fRight, self.fBottom = (self.fLeft + dx, self.fTop + dy, self.fRight + dx,
@@ -343,6 +347,14 @@ class Matrix(Partial):
     def getScaleY(self) -> float:
         """The y scale."""
         return self._values[4]
+
+    def getSkewX(self) -> float:
+        """The x skew."""
+        return self._values[1]
+
+    def getSkewY(self) -> float:
+        """The y skew."""
+        return self._values[3]
 
     def getTranslateX(self) -> float:
         """The x translation."""

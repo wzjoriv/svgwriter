@@ -7,13 +7,14 @@ import pytest
 from svgwriter._internal._backend import active, select
 from svgwriter._internal._backend._canvaskit import install
 from svgwriter._internal._presets import FONTS
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY, bundled_typeface
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY
+from svgwriter.ops.typeface import _bundled_typeface
 
 
 def _reread_bundled() -> None:
     """Have the bundled family read its files again, into faces of the backend now selected."""
     FONTS._builtins()
-    FONTS.builtins[BUNDLED_FAMILY] = bundled_typeface()
+    FONTS.builtins[BUNDLED_FAMILY] = _bundled_typeface()
     FONTS._changed()
 
 

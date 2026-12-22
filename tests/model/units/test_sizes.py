@@ -8,8 +8,8 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.__main__ import main
-from svgwriter._document._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS
-from svgwriter._document.sizes import resolve_size
+from svgwriter.model.units._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS
+from svgwriter.model.units.sizes import resolve_size
 
 
 class TestDocumentSize:
@@ -39,6 +39,8 @@ class TestDocumentSize:
         ("business-card-portrait", (2.0, 3.5)),
         ("instagram-portrait", (1080.0, 1350.0)),
         ("instagram-portrait-landscape", (1350.0, 1080.0)),
+        ("phone", (360.0, 760.0)),
+        ("desktop", (1280.0, 800.0)),
     ])
     def test_orientation_suffixes(self, name: str, expected: tuple[float, float]) -> None:
         page = svg.sizes.get(name)
@@ -169,3 +171,12 @@ def test_resolve_size_takes_a_pair_and_rejects_other_shapes() -> None:
         svg.Document(size=(1, 2, 3))
     with pytest.raises(TypeError, match="not both"):
         svg.Document(10, size=(1, 2))
+
+
+def test_a_size_draws_as_its_page_outline() -> None:
+    doc = svg.Document()
+    doc.add(svg.sizes.a4)
+    page = doc.root.find(svg.Rect)
+    assert page is not None
+    box = page.bbox
+    assert box is not None and box.height > box.width

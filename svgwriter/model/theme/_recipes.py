@@ -7,7 +7,7 @@ the duration of the output.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Iterable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, Final
@@ -255,10 +255,13 @@ def _replay_definition(element: Element, recipe: _Recipe, theme: Theme, root: El
     renew(element, fresh, root, held)
 
 
-def retheme(theme: Theme, root: Element, held: Held) -> None:
-    """Rebuild every preset under *root* that was made from a palette other than *theme*'s, until *held* is undone."""
+def retheme(theme: Theme, root: Element, held: Held, elements: Iterable[Element] | None = None) -> None:
+    """Rebuild every preset under *root* that was made from a palette other than *theme*'s, until *held* is undone.
+
+    *elements* limits it to those elements of the tree (a theme scope's); by default every element.
+    """
     palette = theme.palette
-    found = [(element, recipe) for element in root.iter()
+    found = [(element, recipe) for element in (root.iter() if elements is None else elements)
              if (recipe := element.__dict__.get(RECIPE)) is not None and recipe.palette is not palette]
     for element, recipe in found:
         if recipe.palette == palette:

@@ -77,7 +77,7 @@ def test_text_measures_the_same_through_canvaskit(canvaskit, clean_fonts) -> Non
     FONTS.restore({})
     select("canvaskit")
     svg.registry.font(box_font(FAMILY))
-    assert _measured("canvaskit") == pytest.approx(expected, abs=1e-2)
+    assert _measured("canvaskit") == pytest.approx(expected, abs=1e-4)
 
 
 def test_glyphs_cross_to_canvaskit_once(canvaskit, clean_fonts) -> None:
