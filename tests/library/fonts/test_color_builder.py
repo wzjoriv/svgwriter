@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import io
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
 import svgwriter as svg
 
 ttLib = pytest.importorskip("fontTools.ttLib")
+
+if TYPE_CHECKING:
+    from fontTools.ttLib import TTFont
 
 RED, BLUE = (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)
 
@@ -34,8 +38,14 @@ def _builder() -> svg.FontBuilder:
     return fb
 
 
-def _font(fb: svg.FontBuilder, file_format: str = "otf") -> ttLib.TTFont:
+def _font(fb: svg.FontBuilder, file_format: str = "otf") -> TTFont:
     return ttLib.TTFont(io.BytesIO(fb.to_bytes(file_format)))
+
+
+def _fill(element: svg.Element) -> Any:
+    paint = element.get("fill")
+    assert paint is not None
+    return paint
 
 
 def _rgb(pixels: object, row: int, column: int) -> tuple[float, ...]:
@@ -93,7 +103,7 @@ def test_emoji_reads_the_layers_back() -> None:
     assert (round(field.width), round(field.height)) == (60, 70)
     assert dot.center.x == pytest.approx(field.center.x, abs=0.5)
     shaded = svg.fonts.emoji("b", size=100, font=face)
-    assert [str(layer.get("fill").element.tag) for layer in shaded] == ["linearGradient", "radialGradient"]
+    assert [str(_fill(layer).element.tag) for layer in shaded] == ["linearGradient", "radialGradient"]
     plain = svg.fonts.emoji("c", size=100, font=face)
     assert plain[0].get("fill") == "currentColor"
 
@@ -105,6 +115,7 @@ def test_layers_look_like_the_font() -> None:
     native = svg.Document(200, 100)
     text = native.text("ab", x=0, y=80, font_size=100, font_family=face)
     shapes = svg.Document(200, 100)
+    assert text.bbox is not None
     shapes.add(svg.fonts.emoji("ab", size=100, font=face)).place(text.bbox.top_left, at="top_left")
     assert np.abs(native.rasterize()[..., :3] - shapes.rasterize()[..., :3]).mean() < 0.01
 
@@ -115,4 +126,4 @@ def test_strokes_and_opacity_become_layers() -> None:
     fb.glyph("o", ring)
     layers = svg.fonts.emoji("o", size=100, font=fb.typeface())
     assert [layer.get("fill") for layer in layers] == ["#ffff00", "#000000"]
-    assert float(layers[0].get("fill-opacity")) == pytest.approx(0.5, abs=0.01)
+    assert float(str(layers[0].get("fill-opacity"))) == pytest.approx(0.5, abs=0.01)

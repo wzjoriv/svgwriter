@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 
@@ -32,6 +34,17 @@ def _layers(char: str, font: svg.Typeface) -> svg.Group:
     return svg.fonts.emoji(char, size=SIZE, font=font)
 
 
+def _fill(element: svg.Element) -> Any:
+    paint = element.get("fill")
+    assert paint is not None
+    return paint
+
+
+def _number(value: Any) -> float:
+    assert value is not None
+    return float(value)
+
+
 def _box(element: svg.elements.Element) -> tuple[float, ...]:
     box = element.bbox
     assert box is not None
@@ -41,7 +54,7 @@ def _box(element: svg.elements.Element) -> tuple[float, ...]:
 def test_colrv1_layers_are_paths_with_palette_colors_and_gradients(v1: svg.Typeface) -> None:
     square, inner = _layers("A", v1)
     assert square.get("fill") == "#ff0000"
-    gradient = inner.get("fill").element
+    gradient = _fill(inner).element
     assert gradient.tag == "linearGradient"
     assert [str(stop.get("stop-color")) for stop in gradient] == ["#0000ff", "#008000"]
     assert _box(inner)[2:] == (40.0, 40.0)
@@ -49,27 +62,29 @@ def test_colrv1_layers_are_paths_with_palette_colors_and_gradients(v1: svg.Typef
 
 def test_linear_gradient_maps_font_units_into_the_glyph_frame(v1: svg.Typeface) -> None:
     inner = _layers("A", v1)[1]
-    gradient = inner.get("fill").element
-    start = gradient.matrix.map(float(gradient.get("x1")), float(gradient.get("y1")))
-    end = gradient.matrix.map(float(gradient.get("x2")), float(gradient.get("y2")))
+    gradient = _fill(inner).element
+    start = gradient.matrix.map(_number(gradient.get("x1")), _number(gradient.get("y1")))
+    end = gradient.matrix.map(_number(gradient.get("x2")), _number(gradient.get("y2")))
     assert (round(start.x, 6), round(start.y, 6)) == (20.0, 0.0)
     assert (round(end.x, 6), round(end.y, 6)) == (60.0, 0.0)
     assert gradient.get("gradientUnits") == "userSpaceOnUse"
 
 
 def test_radial_gradient_keeps_its_circle(v1: svg.Typeface) -> None:
-    gradient = _layers("B", v1)[0].get("fill").element
+    gradient = _fill(_layers("B", v1)[0]).element
     assert gradient.tag == "radialGradient"
-    assert [float(gradient.get(name)) for name in ("cx", "cy", "r", "fx", "fy")] == [400, 400, 400, 400, 400]
+    assert [_number(gradient.get(name)) for name in ("cx", "cy", "r", "fx", "fy")] == [400, 400, 400, 400, 400]
     assert [str(stop.get("stop-color")) for stop in gradient] == ["#ffffff", "#ff0000"]
 
 
 def test_sweep_gradient_becomes_wedges_inside_the_glyph(v1: svg.Typeface) -> None:
     wedges = _layers("C", v1)[0]
-    assert wedges.tag == "g" and len(wedges) == 90
-    first, middle = (svg.Color.from_string(str(wedges[index].get("fill"))) for index in (0, 45))
+    assert isinstance(wedges, svg.Group) and len(wedges) == 90
+    paths = [wedge for wedge in wedges if isinstance(wedge, svg.Path)]
+    assert len(paths) == 90
+    first, middle = (svg.Color.from_string(str(paths[index].get("fill"))) for index in (0, 45))
     assert first.r > 0.9 > first.b and middle.b > 0.9 > middle.r
-    whole = svg.ops.union(*wedges)
+    whole = svg.ops.union(*paths)
     assert _box(svg.Path(whole)) == (0.0, -80.0, 80.0, 80.0)
 
 
@@ -151,7 +166,7 @@ def test_bitmap_glyphs_have_no_silhouette_but_measure() -> None:
 def test_glyphs_give_each_emoji_its_layers_in_the_run_style(v1: svg.Typeface) -> None:
     text = svg.Text("AA", x=0, y=100, font_size=SIZE, font_family=v1, fill="navy", fill_opacity=0.5)
     first, second = text.glyphs()
-    assert (first.get("color"), float(first.get("opacity"))) == ("navy", 0.5)
+    assert (first.get("color"), _number(first.get("opacity"))) == ("navy", 0.5)
     assert len(first) == 2
     assert _box(second)[0] == pytest.approx(_box(first)[0] + 100)
 
@@ -160,6 +175,7 @@ def test_outline_formats_draw_layers(v1: svg.Typeface, recwarn: pytest.WarningsR
     doc = svg.Document(200, 120)
     doc.text("A", x=10, y=100, font_size=SIZE, font_family=v1, fill="teal")
     hpgl = export(doc, "hpgl")
+    assert isinstance(hpgl, str)
     assert hpgl.count("PD") >= 2
     assert not [warning for warning in recwarn if "emoji" in str(warning.message)]
 
@@ -169,7 +185,7 @@ def test_without_fonttools_outlines_lose_emoji_with_a_warning(v1: svg.Typeface,
     monkeypatch.setattr(_color_glyphs, "_OUTLINES", type(_color_glyphs._OUTLINES)())
     monkeypatch.setattr(_color_glyphs, "_WARNED", set())
 
-    def missing(name: str, *args: object, **kwargs: object) -> object:
+    def missing(name: str, *args: Any, **kwargs: Any) -> Any:
         if name == "fontTools":
             raise ImportError(name)
         return original(name, *args, **kwargs)

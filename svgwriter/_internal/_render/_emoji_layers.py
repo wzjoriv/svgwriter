@@ -4,7 +4,7 @@ Emoji drawn as shapes next to their text, for outputs that keep only outlines (p
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, SupportsFloat, cast
 
 from .._constants import NONE
 from .._generation import frozen_rules
@@ -69,7 +69,7 @@ def text_emoji(text: Text) -> Group | None:
         if "url(" not in written:
             glyph.set("color", fill)
         opacity = computed(box.source, "fill-opacity", None, [])
-        if opacity is not None and float(opacity) != 1:
+        if opacity is not None and float(cast("SupportsFloat | str", opacity)) != 1:
             glyph.set("opacity", opacity)
         layer.add(glyph)
     return layer if len(layer) else None

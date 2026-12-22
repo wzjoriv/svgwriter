@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -82,11 +83,17 @@ def test_text_falls_back_to_the_cached_font_only(served: list[str]) -> None:
     assert _emoji_font.fallback_emoji("\u4e00", 20) is None
 
 
+def _fill(element: svg.Element) -> Any:
+    paint = element.get("fill")
+    assert paint is not None
+    return paint
+
+
 def test_emoji_uses_the_open_font_without_a_vector_one_installed(served: list[str],
                                                                  monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(_emoji, "_installed_vector", lambda: None)
     square, inner = svg.fonts.emoji("A", size=100)
-    assert square.get("fill") == "#ff0000" and inner.get("fill").element.tag == "linearGradient"
+    assert square.get("fill") == "#ff0000" and _fill(inner).element.tag == "linearGradient"
     assert served == [EMOJI_FONT_URL]
 
 

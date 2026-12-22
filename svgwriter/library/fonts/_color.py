@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, SupportsFloat, cast
 
 from ...model.elements import Element, GraphicsContainer, PathOperand
 from ...model.pathdata import PathData
@@ -96,13 +96,17 @@ def _rgba(color: Any, alpha: float) -> RGBA:
     return (float(color.r), float(color.g), float(color.b), float(color.alpha) * alpha)
 
 
+def _number(value: object) -> float:
+    return float(cast("SupportsFloat | str", value))
+
+
 def _opacity(element: Element, name: str) -> float:
     value = 1.0
     node: Element | None = element
     while node is not None:
-        value *= float(node.get("opacity", 1.0))
+        value *= _number(node.get("opacity", 1.0))
         node = node.parent
-    return value * float(element.computed(f"{name}-opacity") or 1.0)
+    return value * _number(element.computed(f"{name}-opacity") or 1.0)
 
 
 def _layers(element: Element, matrix: Matrix) -> list[ColorLayer]:

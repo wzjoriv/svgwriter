@@ -128,7 +128,7 @@ def ot_svg() -> bytes:
     from fontTools.ttLib.tables.S_V_G_ import SVGDocument
 
     first = 4
-    table = newTable("SVG ")
+    table: Any = newTable("SVG ")
     table.docList = [SVGDocument(SVG_DOCUMENT.format(gid=first, other=first + 1), first, first + 1, False)]
     return build("Test SVG", extra={"SVG ": table})
 
@@ -149,7 +149,7 @@ def sbix() -> bytes:
     from fontTools.ttLib.tables.sbixGlyph import Glyph
     from fontTools.ttLib.tables.sbixStrike import Strike
 
-    table = newTable("sbix")
+    table: Any = newTable("sbix")
     strike = Strike(ppem=100, resolution=72)
     strike.glyphs["A"] = Glyph(glyphName="A", graphicType="png ", imageData=png(64, 64, (255, 0, 0, 255)),
                                originOffsetX=10, originOffsetY=0)
