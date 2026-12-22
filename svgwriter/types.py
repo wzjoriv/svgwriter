@@ -376,7 +376,7 @@ Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
 RendererName: TypeAlias = Literal["raster"] | str
 """A renderer by its name in ``svg.registry.renderer``: the built-in ``"raster"`` or one registered later."""
 FormatName: TypeAlias = Literal[
-    "bmp", "d2", "docx", "dot", "drawio", "dxf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
+    "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
     "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",
     "svgz", "text", "tiff", "tikz", "video", "webp", "wkt", "xlsx"] | str
 """A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format

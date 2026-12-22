@@ -40,6 +40,7 @@ SVG) and copying them by default would replace it:
 | `application/vnd.excalidraw.clipboard+json` | Excalidraw's clipboard JSON (`"type": "excalidraw/clipboard"`), from the Excalidraw export, in the text slot | Excalidraw shapes, text and images |
 | `application/vnd.jgraph.mxfile` | draw.io's clipboard text (a URL-encoded `<mxGraphModel>`), from the draw.io export, in the text slot | draw.io cells: shapes, connectors glued to them, labels |
 | `image/x-inkscape-svg` | the SVG markup, under Inkscape's own name (`org.inkscape.svg` on macOS) | Inkscape objects (Inkscape also pastes plain `image/svg+xml`) |
+| `image/emf` | the EMF export, as a Windows metafile (`CF_ENHMETAFILE`; `image/x-emf` on Linux) | a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape) |
 
 ```python
 svg.clipboard.copy(doc, formats=["application/vnd.excalidraw.clipboard+json"])  # then paste in Excalidraw

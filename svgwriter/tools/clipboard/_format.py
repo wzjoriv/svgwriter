@@ -152,7 +152,7 @@ class ClipboardFormats(Registry[ClipboardFormat]):
     Office drawing data (``application/x-office-drawing``, the
     Windows ``Art::GVML ClipFormat`` that pastes editable shapes into PowerPoint and Word); ``application/pdf``
     (macOS); ``image/png`` (also ``CF_DIBV5`` on Windows); ``image/jpeg``, ``image/tiff``, ``image/gif`` and
-    ``image/bmp`` (read only); Excalidraw elements (``application/vnd.excalidraw.clipboard+json``) and draw.io
+    ``image/bmp`` (read only); ``image/emf`` (a Windows metafile, opt-in); Excalidraw elements (``application/vnd.excalidraw.clipboard+json``) and draw.io
     cells (``application/vnd.jgraph.mxfile``), both opt-in on the plain-text slot; ``text/html``;
     ``text/plain``. Packages add formats through the
     ``svgwriter.clipboard_format`` entry-point group, whose object is a :class:`ClipboardFormat`.

@@ -35,6 +35,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
+| EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, circles, arcs, ellipses and layers |

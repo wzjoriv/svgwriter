@@ -17,12 +17,15 @@ from ...document import Document
 from ...model.elements.structure import Image, Title
 from ._constants import (
     DRAWIO_MIME,
+    EMF_LINUX,
+    EMF_MIME,
     EXCALIDRAW_CLIPBOARD,
     EXCALIDRAW_MIME,
     GVML_FORMAT,
     HTML_FORMAT,
     INKSCAPE_MACOS,
     INKSCAPE_MIME,
+    RANK_EMF,
     RANK_HTML,
     RANK_INKSCAPE,
     RANK_OFFICE,
@@ -62,6 +65,10 @@ def _office(document: Document) -> bytes:
 
 def _pdf(document: Document) -> bytes:
     return document.export("pdf")  # type: ignore[return-value]
+
+
+def _emf(document: Document) -> bytes:
+    return document.export("emf")  # type: ignore[return-value]
 
 
 def _png(document: Document) -> bytes:
@@ -130,6 +137,8 @@ _register(ClipboardFormat(OFFICE_MIME, windows=(GVML_FORMAT,), linux=(), write=_
 _register(ClipboardFormat("application/pdf", windows=("PDF", "Portable Document Format"), macos=("com.adobe.pdf",),
                           write=_drawing(_pdf), converts={Document: _document("pdf")}, rank=RANK_PDF,
                           platforms=("macos",)))
+_register(ClipboardFormat(EMF_MIME, windows=("CF_ENHMETAFILE",), linux=EMF_LINUX, write=_drawing(_emf), rank=RANK_EMF,
+                          opt_in=True))
 _register(ClipboardFormat("image/png", windows=("PNG", "CF_DIBV5"), macos=("public.png",), write=_drawing(_png),
                           converts={Image: _image, Document: _document(None)}, rank=RANK_PNG))
 for _mime, _windows, _macos in (("image/jpeg", ("JFIF", "image/jpeg"), ("public.jpeg",)),

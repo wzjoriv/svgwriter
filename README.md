@@ -111,7 +111,7 @@ Formats are found by name or file extension: `doc.save("figure.pdf")`, `svg.Docu
 `doc.export("eps")` for bytes.
 
 - **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, draw.io, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
-- **Out only:** Excel.
+- **Out only:** Excel and EMF.
 - **In only:** Markdown, plain text, Graphviz DOT, Mermaid, PlantUML, D2 and LaTeX math (`svg.latex(...)`).
 
 ```python

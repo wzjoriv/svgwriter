@@ -1,7 +1,8 @@
 """
 The Windows clipboard through ``user32`` and ``kernel32`` (ctypes only).
 
-Every format travels as an ``HGLOBAL``; three standard ones carry an encoding of their own that this backend
+Every format travels as an ``HGLOBAL`` except ``CF_ENHMETAFILE``, a metafile handle made from and read back as
+EMF bytes; three standard ones carry an encoding of their own that this backend
 translates so the rest of the package sees plain bytes: ``CF_UNICODETEXT`` (UTF-16 to UTF-8), ``HTML Format``
 (the CF_HTML header around a fragment, to and from plain HTML) and ``CF_DIB``/``CF_DIBV5`` (a bitmap without its
 file header, to and from PNG).
@@ -17,7 +18,7 @@ from ctypes import wintypes
 from typing import Any
 
 from ...._internal._errors import ClipboardError
-from .._constants import CF_NAMES, HANDLE_FORMATS, HTML_FORMAT, OPEN_ATTEMPTS, OPEN_PAUSE, SYNTHESIZED
+from .._constants import CF_ENHMETAFILE, CF_NAMES, HANDLE_FORMATS, HTML_FORMAT, OPEN_ATTEMPTS, OPEN_PAUSE, SYNTHESIZED
 from ._base import Backend
 
 __all__ = ["WindowsBackend", "dib_from_png", "html_fragment", "html_from_fragment", "png_from_dib"]
@@ -29,9 +30,10 @@ V5_SIZE = 124
 FILE_HEADER = 14
 
 
-def _api() -> tuple[Any, Any]:
+def _api() -> tuple[Any, Any, Any]:
     user32 = ctypes.WinDLL("user32", use_last_error=True)  # type: ignore[attr-defined]
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
+    gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)  # type: ignore[attr-defined]
     signatures = {
         (user32, "OpenClipboard"): ([wintypes.HWND], wintypes.BOOL),
         (user32, "CloseClipboard"): ([], wintypes.BOOL),
@@ -47,12 +49,15 @@ def _api() -> tuple[Any, Any]:
         (kernel32, "GlobalUnlock"): ([wintypes.HGLOBAL], wintypes.BOOL),
         (kernel32, "GlobalSize"): ([wintypes.HGLOBAL], ctypes.c_size_t),
         (kernel32, "GlobalFree"): ([wintypes.HGLOBAL], wintypes.HGLOBAL),
+        (gdi32, "SetEnhMetaFileBits"): ([wintypes.UINT, ctypes.c_char_p], wintypes.HANDLE),
+        (gdi32, "GetEnhMetaFileBits"): ([wintypes.HANDLE, wintypes.UINT, ctypes.c_char_p], wintypes.UINT),
+        (gdi32, "DeleteEnhMetaFile"): ([wintypes.HANDLE], wintypes.BOOL),
     }
     for (library, name), (arguments, result) in signatures.items():
         function = getattr(library, name)
         function.argtypes = arguments
         function.restype = result
-    return user32, kernel32
+    return user32, kernel32, gdi32
 
 
 class _Open:
@@ -78,11 +83,12 @@ class WindowsBackend(Backend):
     platform = "windows"
     user32: Any
     kernel32: Any
+    gdi32: Any
 
     def __init__(self) -> None:
         if sys.platform != "win32":  # pragma: no cover - only built on Windows
             raise ClipboardError("the Windows clipboard backend runs on Windows only")
-        self.user32, self.kernel32 = _api()
+        self.user32, self.kernel32, self.gdi32 = _api()
 
     def sequence(self) -> int:
         return int(self.user32.GetClipboardSequenceNumber())
@@ -118,6 +124,8 @@ class WindowsBackend(Backend):
 
     def read(self, name: str) -> bytes | None:
         number = self._number(name)
+        if number == CF_ENHMETAFILE:
+            return self._read_metafile()
         if number in HANDLE_FORMATS:
             return None
         with _Open(self.user32):
@@ -134,6 +142,25 @@ class WindowsBackend(Backend):
                 self.kernel32.GlobalUnlock(handle)
         return _decode(name, data)
 
+    def _read_metafile(self) -> bytes | None:
+        """The EMF bytes behind the clipboard's metafile handle."""
+        with _Open(self.user32):
+            handle = self.user32.GetClipboardData(CF_ENHMETAFILE)
+            size = self.gdi32.GetEnhMetaFileBits(handle, 0, None) if handle else 0
+            if not size:
+                return None
+            buffer = ctypes.create_string_buffer(size)
+            self.gdi32.GetEnhMetaFileBits(handle, size, buffer)
+        return buffer.raw
+
+    def _set_metafile(self, data: bytes) -> None:
+        handle = self.gdi32.SetEnhMetaFileBits(len(data), data)
+        if not handle:
+            raise ClipboardError("Windows rejected the metafile")
+        if not self.user32.SetClipboardData(CF_ENHMETAFILE, handle):
+            self.gdi32.DeleteEnhMetaFile(handle)
+            raise ClipboardError("Windows refused the clipboard format 'CF_ENHMETAFILE'")
+
     def write(self, items: list[tuple[str, bytes]]) -> list[str]:
         encoded = [(self._number(name), name, _encode(name, data)) for name, data in items]
         written: list[str] = []
@@ -141,6 +168,10 @@ class WindowsBackend(Backend):
             if not self.user32.EmptyClipboard():
                 raise ClipboardError("Windows refused to empty the clipboard")
             for number, name, data in encoded:
+                if number == CF_ENHMETAFILE:
+                    self._set_metafile(data)
+                    written.append(name)
+                    continue
                 handle = self.kernel32.GlobalAlloc(GMEM_MOVEABLE, max(len(data), 1))
                 if not handle:
                     raise ClipboardError("out of memory for the clipboard")

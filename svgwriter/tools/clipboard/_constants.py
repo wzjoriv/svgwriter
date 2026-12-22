@@ -27,7 +27,8 @@ CF_NAMES: Final = {
 """The standard Windows clipboard formats by number."""
 
 HANDLE_FORMATS: Final = frozenset({CF_BITMAP, CF_METAFILEPICT, CF_PALETTE, CF_ENHMETAFILE})
-"""Standard formats whose data is a GDI handle rather than memory; listed, but read as nothing."""
+"""Standard formats whose data is a GDI handle rather than memory; listed, and read as nothing except
+``CF_ENHMETAFILE``, whose metafile the Windows backend reads as EMF bytes."""
 
 SYNTHESIZED: Final = frozenset({"CF_TEXT", "CF_OEMTEXT", "CF_LOCALE", "CF_BITMAP", "CF_DIB"})
 """Formats Windows makes up from others (text from Unicode text, bitmaps from ``CF_DIBV5``); not listed."""
@@ -42,6 +43,10 @@ EXCALIDRAW_MIME: Final = "application/vnd.excalidraw.clipboard+json"
 """Excalidraw's name for its clipboard data; on the system clipboard it travels as plain text."""
 EXCALIDRAW_CLIPBOARD: Final = "excalidraw/clipboard"
 """The ``type`` of the JSON Excalidraw copies and pastes."""
+EMF_MIME: Final = "image/emf"
+EMF_LINUX: Final = ("image/x-emf", "image/emf")
+"""The names Inkscape and LibreOffice give metafiles on the Linux clipboard."""
+RANK_EMF: Final = 75
 DRAWIO_MIME: Final = "application/vnd.jgraph.mxfile"
 """draw.io's media type; its clipboard data travels as plain text."""
 GVML_FORMAT: Final = "Art::GVML ClipFormat"
