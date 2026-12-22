@@ -88,6 +88,7 @@ class Registry(Generic[T], Pictured):
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
         self._plugins_loaded = False
+        self._loading = False
         self.renamed: dict[str, str] = {}
         """Former built-in names and their current ones, named by the unknown-name error."""
         REGISTRIES.append(self)
@@ -145,10 +146,10 @@ class Registry(Generic[T], Pictured):
     def _add(self, name: str, item: T, *, replace: bool = False) -> T:
         """Store *item* under *name*; a taken name raises ValueError naming its owner unless *replace*.
 
-        A library entry registered while its module is being imported (one imported for another registry
+        A library entry registered while its module is being imported, or by the registry's own loader of built-ins, (one imported for another registry
         included, before or after it sets off the loading of the built-ins) is stored as built in with them.
         """
-        if importing_library(item) and name not in self.builtins:
+        if (self._loading or importing_library(item)) and name not in self.builtins:
             return self._add_builtin(name, item)
         self._builtins()
         current = self.user.get(name, self.builtins.get(name))
@@ -286,7 +287,11 @@ class Registry(Generic[T], Pictured):
     def _builtins(self) -> None:
         load, self._load_builtins = self._load_builtins, None
         if load is not None:
-            load()
+            self._loading = True
+            try:
+                load()
+            finally:
+                self._loading = False
             self.seal()
 
     def _plugins(self) -> bool:
