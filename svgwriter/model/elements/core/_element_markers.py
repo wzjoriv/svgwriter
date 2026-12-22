@@ -6,11 +6,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final
 
-from ._constants import MARKER_STROKES
+from ...._internal._constants import MARKER_STROKES
 
 if TYPE_CHECKING:
-    from ..model.elements import Marker
-    from ..model.elements.core import Element
+    from .. import Marker
+    from . import Element
 
 __all__ = ["FOLLOWS_COLOR", "as_marker"]
 
@@ -33,8 +33,8 @@ def as_marker(element: Element) -> Marker:
     ValueError
         If it has no area.
     """
-    from ..model.elements import Marker
-    from ..model.elements.core import Category
+    from .. import Marker
+    from . import Category
 
     if isinstance(element, Marker):
         return element

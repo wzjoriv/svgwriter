@@ -85,8 +85,8 @@ def _colored(marker: Element, color: Color) -> Element:
     """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``; one made
     from an element takes *color* as its ``color``, so what it paints in ``currentColor`` follows the line."""
     from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
-    from ...._internal._element_markers import FOLLOWS_COLOR
     from ...theme.theme import Theme
+    from ._element_markers import FOLLOWS_COLOR
 
     copy = marker.clone()
     copy.attributes.pop("id", None)
@@ -386,7 +386,7 @@ class AttributeAccess(_Host):
         if key in _MARKER_KEYS and isinstance(value, str):
             value = _marker_preset(value)
         elif key in _MARKER_KEYS and isinstance(value, AttributeAccess) and getattr(value, "tag", "marker") != "marker":
-            from ...._internal._element_markers import as_marker
+            from ._element_markers import as_marker
 
             value = as_marker(cast("Element", value))
             object.__setattr__(value, FOLLOWS_STROKE, True)
