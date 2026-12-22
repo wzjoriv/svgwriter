@@ -191,6 +191,8 @@ class AddedComponents(_Adding):
         Callout: type[svgwriter.model.layout.Callout]
         cascade: type[svgwriter.model.layout.Cascade]
         Cascade: type[svgwriter.model.layout.Cascade]
+        code_block: type[svgwriter.library.code.CodeBlock]
+        CodeBlock: type[svgwriter.library.code.CodeBlock]
         cross: type[svgwriter.library.paths.Cross]
         Cross: type[svgwriter.library.paths.Cross]
         gear: type[svgwriter.library.paths.Gear]

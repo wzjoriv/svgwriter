@@ -65,10 +65,10 @@ class CodeBlock(Group):
         Corner radius of the background. Defaults to 6.
     min_width : float, optional
         Least width of the block, so a band or background can span a wider box. Defaults to 0.
-    dark : bool, optional
-        Use the dark code roles (``code.dark``, ``code.keyword.dark``, ...) whatever the theme. Defaults to False.
     **attributes
-        Attributes of the block's group (``font_size=``, ``font_family=``, ``id=``, ...).
+        Attributes of the block's group (``font_size=``, ``font_family=``, ``id=``, ...); ``color_scheme="dark"``
+        draws the block in the dark side of the theme whatever is around it (see
+        :attr:`svgwriter.Element.color_scheme`).
 
     Raises
     ------
@@ -118,7 +118,6 @@ class CodeBlock(Group):
     background: bool = True
     corner_radius: float = CODE_RADIUS
     min_width: float = 0.0
-    dark: bool = False
 
     @property
     def lines(self) -> list[list[Token]]:
@@ -157,9 +156,9 @@ class CodeBlock(Group):
                                      None if given_family is None else str(given_family))
         look = CodeLook(size, family, float(self.line_height), float(self.padding), bool(self.line_numbers),
                         int(self.start), highlighted_lines(self.highlight), bool(self.background),
-                        float(self.corner_radius), float(self.min_width), bool(self.dark))
+                        float(self.corner_radius), float(self.min_width))
         drawn, _, _ = draw_lines(self._tokens(), look)
-        body = Group(*drawn).as_role(role("text", look.dark))
+        body = Group(*drawn).as_role(role("text"))
         if given_size is not None:
             body.set("font-size", size)
         if given_family is not None:

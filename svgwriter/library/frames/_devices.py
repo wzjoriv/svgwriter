@@ -22,7 +22,7 @@ from ._constants import (
     TABLET_LENS,
     TABLET_RADIUS,
 )
-from ._frame import DeviceFrame, FitMode, device_size, fitted, lifted, marked, role
+from ._frame import DeviceFrame, FitMode, device_size, fitted, frame_group, lifted, marked, role
 from ._phone import _status_bar
 
 if TYPE_CHECKING:
@@ -45,7 +45,7 @@ def _screen_size(screen: str | PageSize | tuple[float, float], device: str) -> t
 
 
 def tablet(content: Element | None, screen: str | PageSize | tuple[float, float] = "tablet", *,
-           status: bool | str = True, radius: float | None = None, shadow: float = 0, dark: bool = False,
+           status: bool | str = True, radius: float | None = None, shadow: float = 0, color_scheme: str = "auto",
            fit: FitMode = "contain", **properties: Any) -> DeviceFrame:
     """Draw a tablet around *content*: an even bezel with a camera, a status bar and a home indicator.
 
@@ -66,8 +66,10 @@ def tablet(content: Element | None, screen: str | PageSize | tuple[float, float]
         Corner radius of the screen. Defaults to None, 3% of the screen's shorter side.
     shadow : float, optional
         Elevation level of the tablet's shadow, 0 for none. Defaults to 0.
-    dark : bool, optional
-        Use the dark frame roles, a graphite body and light status text. Defaults to False.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the tablet and its screen show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark body and light status text, and the content's roles and unstyled text take the
+        dark theme too. Defaults to ``"auto"``, the theme around the frame.
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the screen. Defaults to ``"contain"``.
     **properties
@@ -82,6 +84,8 @@ def tablet(content: Element | None, screen: str | PageSize | tuple[float, float]
     ------
     ValueError
         If the screen has no area, `radius` does not fit it, or `shadow` is negative.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -91,7 +95,8 @@ def tablet(content: Element | None, screen: str | PageSize | tuple[float, float]
     Notes
     -----
     The frame is a component (``frames.tablet``) with the colors of :func:`phone`: ``frame.bezel``,
-    ``frame.camera``, ``frame.screen`` and ``frame.status``, or their ``.dark`` twins.
+    ``frame.camera``, ``frame.screen`` and ``frame.status``; ``color_scheme="dark"`` takes them from the dark
+    side of the theme.
 
     Examples
     --------
@@ -108,40 +113,40 @@ def tablet(content: Element | None, screen: str | PageSize | tuple[float, float]
         raise ValueError(f"a tablet screen's radius is between 0 and half its shorter side, got {radius!r}")
     bezel = TABLET_BEZEL
     outer_width, outer_height = width + 2 * bezel, height + 2 * bezel
-    frame = DeviceFrame(**properties)
-    frame.add(lifted(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel", dark)), shadow))
+    frame = frame_group("tablet", color_scheme, properties)
+    frame.add(lifted(Rect(0, 0, outer_width, outer_height, rx=corner + bezel).as_role(role("bezel")), shadow))
     frame.add(Rect(PHONE_RIM, PHONE_RIM, outer_width - 2 * PHONE_RIM, outer_height - 2 * PHONE_RIM,
                    rx=corner + bezel - PHONE_RIM).as_role("frame.camera"))
     landscape = width > height
     frame.add(_lens(bezel / 2, outer_height / 2, TABLET_LENS) if landscape
               else _lens(outer_width / 2, bezel / 2, TABLET_LENS))
-    face = marked(Rect(bezel, bezel, width, height, rx=corner).as_role(role("screen", dark)), SCREEN)
+    face = marked(Rect(bezel, bezel, width, height, rx=corner).as_role(role("screen")), SCREEN)
     display = Group(face, fitted(content, BBox(bezel, bezel, width, height), fit))
     if status:
-        display.add(_status_bar(width, bezel, PHONE_TIME if status is True else str(status), False, dark))
+        display.add(_status_bar(width, bezel, PHONE_TIME if status is True else str(status), False))
         home = TABLET_HOME * width
         display.add(Rect(bezel + (width - home) / 2, bezel + height - PHONE_HOME["bottom"] - PHONE_HOME["height"],
-                         home, PHONE_HOME["height"], rx=PHONE_HOME["height"] / 2).as_role(role("status", dark)))
+                         home, PHONE_HOME["height"], rx=PHONE_HOME["height"] / 2).as_role(role("status")))
     display.clip(Rect(bezel, bezel, width, height, rx=corner))
     frame.add(display)
     return frame
 
 
-def _base(width: float, top: float, dark: bool) -> Group:
+def _base(width: float, top: float) -> Group:
     """The laptop's base under a lid *width* wide: a flat deck reaching past the lid, a notch at its front."""
     over, tall, corner = LAPTOP_BASE["overhang"] * width, LAPTOP_BASE["height"], LAPTOP_BASE["radius"]
     left, right, bottom = -over, width + over, top + tall
     deck = Path(f"M{left} {top}H{right}V{bottom - corner}Q{right} {bottom} {right - corner} {bottom}"
-                f"H{left + corner}Q{left} {bottom} {left} {bottom - corner}Z").as_role(role("bezel", dark))
+                f"H{left + corner}Q{left} {bottom} {left} {bottom - corner}Z").as_role(role("bezel"))
     notch, depth = LAPTOP_BASE["notch"] * width, LAPTOP_BASE["depth"]
     start, end = (width - notch) / 2, (width + notch) / 2
     cut = Path(f"M{start} {top}Q{start} {top + depth} {start + depth} {top + depth}H{end - depth}"
-               f"Q{end} {top + depth} {end} {top}Z").as_role(role("control", dark))
+               f"Q{end} {top + depth} {end} {top}Z").as_role(role("control"))
     return Group(deck, cut)
 
 
 def laptop(content: Element | None, screen: str | PageSize | tuple[float, float] = "laptop", *,
-           radius: float = 0, shadow: float = 0, dark: bool = False, fit: FitMode = "contain",
+           radius: float = 0, shadow: float = 0, color_scheme: str = "auto", fit: FitMode = "contain",
            **properties: Any) -> DeviceFrame:
     """Draw a laptop around *content*: the open lid's bezel with a camera over a flat base.
 
@@ -159,8 +164,10 @@ def laptop(content: Element | None, screen: str | PageSize | tuple[float, float]
         Corner radius of the screen. Defaults to 0, square corners.
     shadow : float, optional
         Elevation level of the laptop's shadow, 0 for none. Defaults to 0.
-    dark : bool, optional
-        Use the dark frame roles, a graphite body. Defaults to False.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the laptop and its screen show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark body, and the content's roles and unstyled text take the dark theme too.
+        Defaults to ``"auto"``, the theme around the frame.
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the screen. Defaults to ``"contain"``.
     **properties
@@ -175,6 +182,8 @@ def laptop(content: Element | None, screen: str | PageSize | tuple[float, float]
     ------
     ValueError
         If the screen has no area, `radius` does not fit it, or `shadow` is negative.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -184,8 +193,8 @@ def laptop(content: Element | None, screen: str | PageSize | tuple[float, float]
     Notes
     -----
     The frame is a component (``frames.laptop``). Its colors are ``frame.bezel`` (the lid's rim and the
-    base), ``frame.camera`` (the bezel's glass), ``frame.screen`` and ``frame.control`` (the notch), or
-    their ``.dark`` twins.
+    base), ``frame.camera`` (the bezel's glass), ``frame.screen`` and ``frame.control`` (the notch);
+    ``color_scheme="dark"`` takes them from the dark side of the theme.
 
     Examples
     --------
@@ -204,13 +213,13 @@ def laptop(content: Element | None, screen: str | PageSize | tuple[float, float]
     side, top, rim = LAPTOP_BEZEL["side"], LAPTOP_BEZEL["top"], LAPTOP_BEZEL["rim"]
     lid_width, lid_height = width + 2 * side, height + top + LAPTOP_BEZEL["bottom"]
     lid = LAPTOP_BEZEL["radius"]
-    frame = DeviceFrame(**properties)
-    body = Group(Rect(0, 0, lid_width, lid_height, rx=lid).as_role(role("bezel", dark)),
-                 _base(lid_width, lid_height, dark))
+    frame = frame_group("laptop", color_scheme, properties)
+    body = Group(Rect(0, 0, lid_width, lid_height, rx=lid).as_role(role("bezel")),
+                 _base(lid_width, lid_height))
     frame.add(lifted(body, shadow))
     frame.add(Rect(rim, rim, lid_width - 2 * rim, lid_height - 2 * rim, rx=lid - rim).as_role("frame.camera"))
     frame.add(_lens(lid_width / 2, top / 2, LAPTOP_BEZEL["lens"]))
-    face = marked(Rect(side, top, width, height, rx=corner or None).as_role(role("screen", dark)), SCREEN)
+    face = marked(Rect(side, top, width, height, rx=corner or None).as_role(role("screen")), SCREEN)
     display = Group(face, fitted(content, BBox(side, top, width, height), fit))
     display.clip(Rect(side, top, width, height, rx=corner or None))
     frame.add(display)

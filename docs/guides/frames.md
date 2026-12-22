@@ -104,12 +104,14 @@ def settings(theme: str) -> svg.VStack:
 
 doc = svg.Document()
 doc.add(svg.HStack(svg.frames.window(settings("Light"), title="Settings", shadow=1),
-                   svg.frames.window(settings("Dark"), title="Settings", chrome="windows", dark=True, shadow=1),
+                   svg.frames.window(settings("Dark"), title="Settings", chrome="windows", color_scheme="dark",
+                                     shadow=1),
                    gap=40))
 doc.fit_to_content(padding=30)
 ```
 
-`radius=` rounds the corners (10 by default), and `dark=True` uses the dark frame roles.
+`radius=` rounds the corners (10 by default), and `color_scheme="dark"` draws the window and its content in
+the dark side of the theme ([Colors and dark frames](#colors-and-dark-frames)).
 
 ## Code blocks
 
@@ -131,7 +133,7 @@ class Point:
 doc = svg.Document()
 doc.add(svg.VStack(svg.CodeBlock(source, line_numbers=True, highlight=[8, 9]),
                    svg.CodeBlock("$ pip install pysvgwriter\nInstalled pysvgwriter", language=None, prompt="$ ",
-                                 dark=True),
+                                 color_scheme="dark"),
                    gap=20, align="start"))
 doc.fit_to_content(padding=20)
 ```
@@ -140,8 +142,9 @@ Highlighting needs Pygments, the `code` extra (`pip install "pysvgwriter[code]"`
 plain in the text color, and naming a language warns once. `prompt=` makes the code a terminal session: lines
 starting with the prompt are commands and the others output. `font_size=` and `font_family=` set the font,
 `padding=`, `line_height=`, `tab_size=` and `corner_radius=` the spacing, `background=False` drops the box
-and `dark=True` uses the dark code roles whatever the theme. The block is a component (`code_block`): setting
-a parameter (`block.code = new`) draws it again, and a saved file reopens it.
+and `color_scheme="dark"` draws the block in the dark side of the theme whatever is around it. The block is a
+component (`code_block`): setting a parameter (`block.code = new`) draws it again, and a saved file reopens
+it.
 
 The colors are theme roles, so `doc.theme = svg.themes.get("dracula")` restyles the code too:
 
@@ -155,7 +158,9 @@ The colors are theme roles, so `doc.theme = svg.themes.get("dracula")` restyles 
 | `code.prompt`, `code.output` | a session's prompts and output |
 | `code.gutter`, `code.highlight`, `code.background` | the line numbers, the highlighted lines' band and the box |
 
-Each has a `.dark` twin (`code.keyword.dark`, ...) for `dark=True`.
+A block with `color_scheme="dark"`, or inside a dark frame, takes these roles from the dark side of the theme.
+The token colors start from the palette (`primary`, `success`, `warning`, ...) and lean toward the
+foreground, so they read on the background and the surface.
 
 ## Code editors
 
@@ -175,7 +180,8 @@ code = '''def fibonacci(n: int) -> list[int]:
 doc = svg.Document()
 doc.add(svg.frames.editor(code, tabs=["fibonacci.py", "README.md"], files=["src/", "  fibonacci.py", "tests/",
                                                                       "  test_fibonacci.py", "README.md"],
-                          activity=True, highlight=5, title="numbers", dark=True, shadow=2))
+                          activity=True, highlight=5, title="numbers", color_scheme="dark",
+                          shadow=2))
 doc.fit_to_content(padding=30)
 ```
 
@@ -187,13 +193,14 @@ works as the content too, shown at its own size; pass a `CodeBlock` for full con
 
 `svg.frames.terminal(session)` is a terminal window. Lines starting with `prompt=` (`"$ "` by default) are
 commands, the prompt in the `code.prompt` role, and the rest is output; a block cursor follows the last line
-(`cursor=False` drops it). A terminal is dark by default; `dark=False` follows the theme:
+(`cursor=False` drops it). A terminal is dark by default (`color_scheme="dark"`); `color_scheme="auto"` follows the theme
+around it:
 
 ```python
 session = "$ python greet.py --name frames\nHi frames!\n$ ls\ngreet.py  notes.md\n$ "
 doc = svg.Document()
 doc.add(svg.HStack(svg.frames.terminal(session, title="shell"),
-                   svg.frames.terminal(session, title="shell", dark=False, chrome="plain", font_size=13),
+                   svg.frames.terminal(session, title="shell", color_scheme="auto", chrome="plain", font_size=13),
                    gap=30))
 doc.fit_to_content(padding=30)
 ```

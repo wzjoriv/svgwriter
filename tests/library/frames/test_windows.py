@@ -119,27 +119,25 @@ def test_the_editor_shows_any_drawing_as_it_is() -> None:
     assert frame.screen.width == 700 and frame.screen.height == 300
 
 
-def test_dark_windows_use_only_the_dark_roles() -> None:
-    frame = svg.frames.editor("x = 'a'", tabs=["a.py", "b.py"], files=["a.py"], activity=True, dark=True)
-    used = roles(frame)
-    assert used and not {name for name in used if name != "frame.camera" and not name.endswith(".dark")}
-
-
 def test_the_terminal_draws_a_session_with_a_cursor() -> None:
     frame = svg.frames.terminal("$ echo hi\nhi\n$ ", title="shell")
-    assert {"code.prompt.dark", "code.output.dark", "code.dark", "frame.chrome.dark"} <= roles(frame)
+    assert {"code.prompt", "code.output", "code", "frame.chrome"} <= roles(frame)
     assert frame.screen.width == TERMINAL_MINIMUM[0]
-    cursors = [rect for rect in frame.find_all("rect") if "role-code-dark" in rect.classes]
+    cursors = [rect for rect in frame.find_all("rect") if "role-code" in rect.classes]
     assert len(cursors) == 1
     assert not [rect for rect in svg.frames.terminal("$ ls", cursor=False).find_all("rect")
-                if "role-code-dark" in rect.classes]
-    light = roles(svg.frames.terminal("$ ls", dark=False))
-    assert "code.prompt" in light and "frame.chrome" in light
+                if "role-code" in rect.classes]
+
+
+def test_a_terminal_is_dark_unless_told_otherwise() -> None:
+    assert svg.frames.terminal("$ ls").color_scheme == "dark"
+    themed = svg.frames.terminal("$ ls", color_scheme="auto")
+    assert themed.color_scheme == "auto" and roles(themed) == roles(svg.frames.terminal("$ ls"))
 
 
 def test_a_terminal_without_a_prompt_is_all_output() -> None:
     frame = svg.frames.terminal("one\ntwo", prompt="")
-    spans = [span for span in frame.find_all("tspan") if "role-code-output-dark" in span.classes]
+    spans = [span for span in frame.find_all("tspan") if "role-code-output" in span.classes]
     assert [span.text_content for span in spans] == ["one", "two"]
 
 
@@ -150,12 +148,10 @@ def test_the_terminal_font_size_scales_the_session() -> None:
 
 
 def test_every_window_role_is_in_every_theme() -> None:
-    used: set[str] = set()
-    for dark in (False, True):
-        used |= roles(svg.frames.editor("@d\ndef f(): return 1  # c", tabs=["a.py", "b.py"], files=["a/", "  a.py"],
-                                        activity=True, highlight=1, chrome="windows", dark=dark, title="t"))
-        used |= roles(svg.frames.terminal("$ ls\nout\n$ ", dark=dark, title="t"))
-        used |= roles(svg.frames.window(None, title="t", dark=dark))
+    used = roles(svg.frames.editor("@d\ndef f(): return 1  # c", tabs=["a.py", "b.py"], files=["a/", "  a.py"],
+                                   activity=True, highlight=1, chrome="windows", title="t"))
+    used |= roles(svg.frames.terminal("$ ls\nout\n$ ", title="t"))
+    used |= roles(svg.frames.window(None, title="t"))
     for name in svg.themes.list():
         assert used <= set(svg.themes.get(name).roles), name
 

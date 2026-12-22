@@ -58,9 +58,9 @@ def test_highlighted_lines_get_a_band_across_the_block() -> None:
 def test_setting_a_parameter_draws_the_block_again() -> None:
     block = svg.CodeBlock("x = 1")
     block.code = "y = 2\nz = 3"
-    block.dark = True
+    block.highlight = 2
     assert texts(block) == ["y = 2", "z = 3"]
-    assert roles(block) and all(name.endswith(".dark") for name in roles(block))
+    assert "code.highlight" in roles(block)
 
 
 def test_the_font_size_on_the_block_sets_the_lines() -> None:
@@ -109,9 +109,26 @@ def test_languages_by_file_name_and_their_display_names() -> None:
 
 def test_every_code_role_is_in_every_theme() -> None:
     used = roles(svg.CodeBlock("@d\ndef f(x=1, *a):\n    return 'a' + x  # c", line_numbers=True, highlight=1))
-    used |= roles(svg.CodeBlock("+ new\n- old", language="diff", dark=True))
+    used |= roles(svg.CodeBlock("+ new\n- old", language="diff"))
     for name in svg.themes.list():
         assert used <= set(svg.themes.get(name).roles), name
+
+
+def test_a_dark_code_block_takes_its_roles_from_the_dark_theme() -> None:
+    doc = svg.Document(400, 200)
+    block = doc.add(svg.CodeBlock("x = 'a'", color_scheme="dark"))
+    assert block.color_scheme == "dark"
+    out = doc.to_string()
+    dark = svg.themes.get("dark")
+    assert f".theme-dark.theme-dark.role-code-background {{ fill:{dark.palette.surface.hex}" in out
+    assert ".theme-dark.theme-dark.role-code-string {" in out
+    opened = [node for node in svg.Document.from_string(out).root.iter() if isinstance(node, svg.CodeBlock)]
+    assert len(opened) == 1 and opened[0].color_scheme == "dark"
+
+
+def test_dark_is_the_color_scheme_of_a_code_block() -> None:
+    with pytest.raises(TypeError, match="dark"):
+        svg.CodeBlock("x", dark=True)
 
 
 def test_a_code_block_reopens_from_a_file() -> None:

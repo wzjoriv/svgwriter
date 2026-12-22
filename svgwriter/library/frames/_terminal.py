@@ -20,13 +20,13 @@ if TYPE_CHECKING:
 __all__ = ["terminal"]
 
 
-def _screen(text: str, prompt: str, cursor: bool, size: float | None, dark: bool) -> Group:
+def _screen(text: str, prompt: str, cursor: bool, size: float | None) -> Group:
     """The session as a code block without a background, and a block cursor after its last line."""
     from ...ops._text_ops import text_width
 
     pad, spacing = TERMINAL["padding"], TERMINAL["line_height"]
     block = CodeBlock(text, language=None, prompt=prompt, padding=pad, line_height=spacing, background=False,
-                      dark=dark, **({} if size is None else {"font_size": size}))
+                      **({} if size is None else {"font_size": size}))
     shown = Group(block)
     lines = block.lines
     if cursor and lines:
@@ -36,13 +36,13 @@ def _screen(text: str, prompt: str, cursor: bool, size: float | None, dark: bool
         step, tall = font * spacing, font * TERMINAL["cursor_height"]
         top = pad + (len(lines) - 1) * step + (step - tall) / 2
         left = pad + (text_width(last, font_family=family, font_size=font) if last else 0.0)
-        shown.add(Rect(left, top, font * TERMINAL["cursor_width"], tall).as_role("code.dark" if dark else "code"))
+        shown.add(Rect(left, top, font * TERMINAL["cursor_width"], tall).as_role("code"))
     return shown
 
 
 def terminal(content: str | Element | None, size: str | PageSize | tuple[float, float] | None = None, *,
              title: str | None = None, prompt: str = "$ ", cursor: bool = True, font_size: float | None = None,
-             chrome: Chrome = "mac", radius: float = WINDOW_RADIUS, shadow: float = 0, dark: bool = True,
+             chrome: Chrome = "mac", radius: float = WINDOW_RADIUS, shadow: float = 0, color_scheme: str = "dark",
              fit: FitMode | None = None, **properties: Any) -> DeviceFrame:
     """Draw a terminal window: a title bar over a screen of commands and their output.
 
@@ -71,8 +71,10 @@ def terminal(content: str | Element | None, size: str | PageSize | tuple[float, 
         Corner radius of the window. Defaults to 10.
     shadow : float, optional
         Elevation level of the window's shadow, 0 for none. Defaults to 0.
-    dark : bool, optional
-        Use the dark frame and code roles, as a terminal usually is. Defaults to True; False follows the theme.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the terminal and its session show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark terminal, and the session's roles and unstyled text take the dark theme too.
+        Defaults to ``"dark"``, as a terminal usually is; ``"auto"`` follows the theme around the frame.
     fit : {"contain", "cover", "fill"} or None, optional
         How the content is scaled to the screen; None keeps its size at the top left. Defaults to None.
     **properties
@@ -87,6 +89,8 @@ def terminal(content: str | Element | None, size: str | PageSize | tuple[float, 
     ------
     ValueError
         If the screen has no width or height, `chrome` is unknown, or `radius` or `shadow` is out of range.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -96,7 +100,8 @@ def terminal(content: str | Element | None, size: str | PageSize | tuple[float, 
     Notes
     -----
     The frame is a component (``frames.terminal``). Its colors are the ``frame.*`` roles of :func:`window`
-    and the ``code``, ``code.prompt`` and ``code.output`` roles (their ``.dark`` twins by default).
+    and the ``code``, ``code.prompt`` and ``code.output`` roles, from the dark side of the theme unless
+    `color_scheme` says otherwise.
 
     Examples
     --------
@@ -106,17 +111,18 @@ def terminal(content: str | Element | None, size: str | PageSize | tuple[float, 
     ['$ ', 'Installed pysvgwriter', '$ ']
     >>> shell.screen.y
     38.0
-    >>> svg.frames.terminal(None, (400, 200), dark=False).screen.width
+    >>> svg.frames.terminal(None, (400, 200), color_scheme="auto").screen.width
     400.0
     """
     chrome = check_chrome(chrome)  # type: ignore[assignment]
-    shown = _screen(content, prompt, cursor, font_size, dark) if isinstance(content, str) else content
+    shown = _screen(content, prompt, cursor, font_size) if isinstance(content, str) else content
     width, height = content_size(size, shown, TERMINAL_MINIMUM)
     if width <= 0 or height <= 0:
         raise ValueError(f"a terminal's screen needs a positive width and height, got {size!r}")
     total = WINDOW_TITLE + height
-    shell = WindowShell(width, total, check_radius(radius, width, total), shadow, dark, **properties)
+    shell = WindowShell(width, total, check_radius(radius, width, total), shadow, "terminal", color_scheme,
+                        properties)
     shell.screen(BBox(0, WINDOW_TITLE, width, height), shown, fit)
-    shell.add(Rect(0, WINDOW_TITLE - 1, width, 1).as_role(role("control", dark)))
-    shell.add(title_bar(title, chrome, width, dark))
+    shell.add(Rect(0, WINDOW_TITLE - 1, width, 1).as_role(role("control")))
+    shell.add(title_bar(title, chrome, width))
     return shell.done()

@@ -53,13 +53,6 @@ def test_a_browser_fits_on_a_laptop_screen() -> None:
     assert page.parent.bbox == pytest.approx(frame.screen.bbox)
 
 
-def test_dark_devices_use_the_dark_roles() -> None:
-    for make in (svg.frames.tablet, svg.frames.laptop):
-        used = {name.removeprefix("role-").replace("-", ".") for node in make(None, dark=True).iter()
-                for name in node.classes if name.startswith("role-")}
-        assert used and not {name for name in used if name != "frame.camera" and not name.endswith(".dark")}
-
-
 def test_device_frames_reopen_from_a_file() -> None:
     doc = svg.Document(2400, 1300)
     doc.add(svg.frames.tablet(svg.rect(0, 0, 820, 1180, fill="teal")))

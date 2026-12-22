@@ -20,7 +20,7 @@ from ._constants import (
     WINDOW_TEXT,
     WINDOW_TITLE,
 )
-from ._frame import DeviceFrame, FitMode, content_size, fitted, lifted, marked, role
+from ._frame import DeviceFrame, FitMode, content_size, fitted, frame_group, lifted, marked, role
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
@@ -45,12 +45,12 @@ def check_radius(radius: float, width: float, height: float) -> float:
     return corner
 
 
-def buttons(chrome: str, width: float, middle: float, dark: bool) -> Group:
+def buttons(chrome: str, width: float, middle: float) -> Group:
     """The window buttons centered on height *middle*: round ones at the left, glyphs at the right, or none."""
     if chrome == "mac":
         start, step, radius = WINDOW_BUTTONS["start"], WINDOW_BUTTONS["step"], WINDOW_BUTTONS["radius"]
         return Group(*(Circle(start + step * index, middle, radius) for index in range(3))).as_role(
-            role("control", dark))
+            role("control"))
     drawn = Group()
     if chrome == "windows":
         wide, size = WINDOW_BUTTONS["width"], WINDOW_BUTTONS["icon"]
@@ -58,19 +58,19 @@ def buttons(chrome: str, width: float, middle: float, dark: bool) -> Group:
         for index, name in enumerate(("ui.minus", "ui.maximize", "ui.close")):
             left = width - wide * (3 - index)
             drawn.add(icon(name, size, stroke_width=line).translate(left + (wide - size) / 2, middle - size / 2))
-        drawn.as_role(role("icon", dark))
+        drawn.as_role(role("icon"))
     return drawn
 
 
-def title_bar(title: str | None, chrome: str, width: float, dark: bool, *, height: float = WINDOW_TITLE) -> Group:
+def title_bar(title: str | None, chrome: str, width: float, *, height: float = WINDOW_TITLE) -> Group:
     """The window buttons and the title: centered beside round buttons or none, at the left beside glyphs."""
     middle = height / 2
-    bar = Group(buttons(chrome, width, middle, dark))
+    bar = Group(buttons(chrome, width, middle))
     if title:
         start = chrome == "windows"
         bar.add(Text(str(title), x=WINDOW_BUTTONS["start"] - WINDOW_BUTTONS["radius"] if start else width / 2,
                      y=middle + WINDOW_TEXT * 0.35, font_size=WINDOW_TEXT, text_anchor=None if start else "middle")
-                .as_role(role("text", dark)))
+                .as_role(role("text")))
     return bar
 
 
@@ -78,11 +78,11 @@ class WindowShell:
     """The body of a window *width* by *height*: its rounded fill, the area its content is clipped to, and
     its outline, with the parts in between added by the caller."""
 
-    def __init__(self, width: float, height: float, radius: float, shadow: float, dark: bool,
-                 **properties: Any) -> None:
-        self.width, self.height, self.radius, self.dark = width, height, radius, dark
-        self.frame = DeviceFrame(**properties)
-        self.frame.add(lifted(Rect(0, 0, width, height, rx=radius).as_role(role("chrome", dark)), shadow))
+    def __init__(self, width: float, height: float, radius: float, shadow: float, maker: str, color_scheme: str,
+                 properties: dict[str, Any]) -> None:
+        self.width, self.height, self.radius = width, height, radius
+        self.frame = frame_group(maker, color_scheme, properties)
+        self.frame.add(lifted(Rect(0, 0, width, height, rx=radius).as_role(role("chrome")), shadow))
         self.body = Group()
         self.body.clip(Rect(0, 0, width, height, rx=radius))
         self.frame.add(self.body)
@@ -94,20 +94,20 @@ class WindowShell:
 
     def screen(self, box: BBox, content: Element | None, fit: FitMode | None) -> None:
         """The screen at *box* (the ``frame.screen`` part) with *content* placed on it by *fit*."""
-        face = marked(Rect(box.x, box.y, box.width, box.height).as_role(role("screen", self.dark)), SCREEN)
+        face = marked(Rect(box.x, box.y, box.width, box.height).as_role(role("screen")), SCREEN)
         display = Group(face, fitted(content, box, fit))
         display.clip(Rect(box.x, box.y, box.width, box.height))
         self.add(display)
 
     def done(self) -> DeviceFrame:
         """The frame, with its outline drawn over everything."""
-        self.frame.add(Rect(0, 0, self.width, self.height, rx=self.radius).as_role(role("edge", self.dark)))
+        self.frame.add(Rect(0, 0, self.width, self.height, rx=self.radius).as_role(role("edge")))
         return self.frame
 
 
 def window(content: Element | None, size: str | PageSize | tuple[float, float] | None = None, *,
            title: str | None = None, chrome: Chrome = "mac", radius: float = WINDOW_RADIUS, shadow: float = 0,
-           dark: bool = False, fit: FitMode | None = "contain", **properties: Any) -> DeviceFrame:
+           color_scheme: str = "auto", fit: FitMode | None = "contain", **properties: Any) -> DeviceFrame:
     """Draw a desktop app window around *content*: a title bar with the window buttons and the title.
 
     The window's top left corner is at the origin, and the content area is under the title bar. Without a
@@ -131,8 +131,10 @@ def window(content: Element | None, size: str | PageSize | tuple[float, float] |
     shadow : float, optional
         How high the window floats over the page: an elevation level (1 for a card, 3 for an overlay), 0 for
         no shadow. Defaults to 0.
-    dark : bool, optional
-        Use the dark frame roles (``frame.chrome.dark``, ...). Defaults to False.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the window and its content show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark window, and the content's roles and unstyled text take the dark theme too.
+        Defaults to ``"auto"``, the theme around the frame.
     fit : {"contain", "cover", "fill"} or None, optional
         How the content is scaled to the area (see :meth:`~svgwriter.Element.fit`); None keeps its size at
         the top left. Defaults to ``"contain"``.
@@ -148,6 +150,8 @@ def window(content: Element | None, size: str | PageSize | tuple[float, float] |
     ------
     ValueError
         If the area has no width or height, `chrome` is unknown, or `radius` or `shadow` is out of range.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -159,8 +163,8 @@ def window(content: Element | None, size: str | PageSize | tuple[float, float] |
     -----
     The frame is a component (``frames.window``). Its colors are the theme's ``frame.chrome`` (the title
     bar), ``frame.screen``, ``frame.text`` (the title), ``frame.control`` (the round buttons), ``frame.icon``
-    (the glyphs) and ``frame.edge`` roles; ``dark=True`` uses their ``.dark`` twins. The buttons are drawn
-    for a mockup and stand for no particular system.
+    (the glyphs) and ``frame.edge`` roles; ``color_scheme="dark"`` takes them from the dark side of the
+    theme. The buttons are drawn for a mockup and stand for no particular system.
 
     Examples
     --------
@@ -177,8 +181,9 @@ def window(content: Element | None, size: str | PageSize | tuple[float, float] |
     if width <= 0 or height <= 0:
         raise ValueError(f"a window's content area needs a positive width and height, got {size!r}")
     total = WINDOW_TITLE + height
-    shell = WindowShell(width, total, check_radius(radius, width, total), shadow, dark, **properties)
+    shell = WindowShell(width, total, check_radius(radius, width, total), shadow, "window", color_scheme,
+                        properties)
     shell.screen(BBox(0, WINDOW_TITLE, width, height), content, fit)
-    shell.add(Rect(0, WINDOW_TITLE - 1, width, 1).as_role(role("control", dark)))
-    shell.add(title_bar(title, chrome, width, dark))
+    shell.add(Rect(0, WINDOW_TITLE - 1, width, 1).as_role(role("control")))
+    shell.add(title_bar(title, chrome, width))
     return shell.done()
