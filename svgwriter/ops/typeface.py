@@ -94,6 +94,7 @@ class Typeface(Pictured):
     """
 
     __slots__ = ("_faces", "_installed", "_name", "_pending")
+    _pending: Callable[[], Iterable[FontSource]] | None
 
     def __svgwriter__(self) -> Any:
         """A specimen: the family name and a sample line in each face (``doc.add(typeface)``, notebook display)."""
