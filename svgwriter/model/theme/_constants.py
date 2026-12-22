@@ -7,16 +7,13 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
+from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE
 
 __all__ = [
-    "CODE_DARK",
     "CODE_HIGHLIGHT_ALPHA",
     "CODE_MIX",
     "CODE_TOKENS",
     "FRAME_CAMERA",
-    "FRAME_WINDOW_DARK",
-    "FRAME_DARK",
     "FRAME_FIELD_MIX",
     "FRAME_SELECTION_ALPHA",
     "FRAME_SIDEBAR_MIX",
@@ -41,6 +38,11 @@ __all__ = [
     "DARK_KEYS",
     "DARK_MEDIA",
     "DEFAULT_THEME",
+    "SCHEME_COUNTERPARTS",
+    "SCHEME_DEFAULTS",
+    "SCOPE_CLASS_PREFIX",
+    "SCOPE_ROLE",
+    "SCOPE_SPECIFICITY",
     "CARD_BORDER_MIX",
     "CARD_RADIUS",
     "DOCUMENT_THEME_KEY",
@@ -133,7 +135,18 @@ DARK_HOSTS: Final = ("body.vscode-dark", 'body[data-jp-theme-light="false"]')
 """Notebook pages in a dark theme (VS Code, JupyterLab), whose SVG outputs follow it whatever the system setting."""
 LIGHT_HOSTS: Final = ("body.vscode-light", 'body[data-jp-theme-light="true"]')
 COLOR_SCHEMES: Final = ("auto", "light", "dark")
-"""``Document.color_scheme``: follow the viewer where the format can (SVG, HTML), or always one side of a pair."""
+"""``color_scheme`` of documents and elements: follow what is in effect (the viewer, where the format can), or
+always one side."""
+SCHEME_DEFAULTS: Final = {"light": DEFAULT_THEME, "dark": "dark"}
+"""The registered theme a side falls back to when a theme has no pairing and no built-in counterpart."""
+SCHEME_COUNTERPARTS: Final = {
+    "light": "dark", "dark": "light", "paper": "noir", "noir": "paper", "alucard": "dracula", "dracula": "alucard",
+    "one-light": "one-dark", "one-dark": "one-light",
+}
+"""The built-in themes that belong together: the other side of each, used when a theme has no ``dark`` pairing."""
+SCOPE_SPECIFICITY: Final = 2
+"""How many times a scope's class repeats in its rules, so they outrank every document-wide role rule (the
+notebook host rules included, which carry a type and a class)."""
 FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
 FONT_TABLES: Final = ("sizes", "weights", "scale")
 ROLE_STATES: Final = ("hover", "active", "focus")
@@ -241,12 +254,6 @@ FRAME_FIELD_MIX: Final = 0.94
 """How far a browser frame's address field (``frame.field``) blends the foreground into the background."""
 FRAME_CAMERA: Final = "#0b0c0f"
 """The black of a phone's front glass and camera (``frame.camera``), the same in every theme."""
-FRAME_DARK: Final = {"bezel": "#1b1d22", "edge": "#3a3e46", "screen": "#0e1014", "chrome": "#1f2228",
-                     "toolbar": "#2a2d34", "field": "#1b1d22", "text": "#f2f3f5", "icon": "#a3a9b3",
-                     "control": "#4a4f58"}
-"""The colors of the dark device frames (the ``frame.*.dark`` roles), the same in every theme."""
-FRAME_WINDOW_DARK: Final = {"sidebar": "#181a1f", "selection": "#2f3a4f", "accent": "#7aa2f7"}
-"""The dark colors of the window frames' extra roles (``frame.sidebar.dark``, ...), the same in every theme."""
 FRAME_SIDEBAR_MIX: Final = 0.96
 """How far an editor frame's side bar (``frame.sidebar``) blends the foreground into the background."""
 FRAME_SELECTION_ALPHA: Final = 0.14
@@ -267,12 +274,6 @@ CODE_MIX: Final = 0.55
 """How far the line numbers (``code.gutter``) blend the foreground into the background."""
 CODE_HIGHLIGHT_ALPHA: Final = 0.12
 """Opacity of the primary color behind a highlighted line of code (``code.highlight``)."""
-CODE_DARK: Final = {"text": "#d7dae0", "keyword": "#8fb4ff", "string": "#a6d98f", "comment": "#7f8898",
-                    "number": "#f0b37e", "constant": "#f0b37e", "function": "#7fd3e6", "type": "#e8c872",
-                    "decorator": "#e8c872", "operator": "#c3c8d1", "punctuation": "#9aa1ad", "inserted": "#a6d98f",
-                    "deleted": "#f28b82", "error": "#f28b82", "prompt": "#a6d98f", "output": "#aeb4be",
-                    "gutter": "#5f6673", "highlight": "#8fb4ff24", "background": "#16181d", "border": "#2c3038"}
-"""The colors of dark code (the ``code.*.dark`` roles), the same in every theme."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

@@ -6,8 +6,8 @@ and a home indicator; ``tablet`` and ``laptop`` do the same on a tablet and on a
 desktop app window, ``editor(code, tabs=[...], files=[...])`` shows code in a code editor and
 ``terminal(session)`` commands and their output. Each fits or places the content on the screen, clips it and
 returns a :class:`DeviceFrame` whose ``screen`` is a placement target. The colors are the theme's ``frame.*``
-and ``code.*`` roles, and ``dark=True`` draws a dark frame. All are components (``frames.phone``, ...), so
-saved files reopen them.
+and ``code.*`` roles, and ``color_scheme="dark"`` draws a dark frame with its content in the dark theme. All
+are components (``frames.phone``, ...), so saved files reopen them.
 
 Examples
 --------

@@ -58,11 +58,13 @@ class Theming:
 
     @property
     def color_scheme(self) -> str:
-        """Which side of a paired theme (see :attr:`Theme.dark <svgwriter.Theme.dark>`) the output shows.
+        """Which side of the theme (see :meth:`Theme.side <svgwriter.Theme.side>`) the output shows.
 
-        ``"auto"`` (the default) lets SVG and HTML follow the viewer's light or dark setting, while formats
-        with one look (PNG, PDF, Office, ...) show the light side; ``"light"`` or ``"dark"`` shows that side
-        everywhere. Themes without a pairing look the same either way.
+        ``"auto"`` (the default) shows the theme; a theme paired with a :attr:`~svgwriter.Theme.dark` one lets
+        SVG and HTML follow the viewer's light or dark setting, while formats with one look (PNG, PDF, Office,
+        ...) show the light side. ``"light"`` or ``"dark"`` shows that side everywhere: the paired theme, or for
+        a theme without a pairing its counterpart (``light`` and ``dark``, ``paper`` and ``noir``, ...).
+        Elements choose for their own content with :attr:`Element.color_scheme <svgwriter.Element.color_scheme>`.
 
         Examples
         --------
@@ -92,7 +94,7 @@ class Theming:
             refresh_shared(self.root)
             follow_strokes(self.root)
             scheme = self.color_scheme
-            shown = self._theme.dark if scheme == "dark" and self._theme.dark is not None else self._theme
+            shown = self._theme if scheme == "auto" else self._theme.side(scheme)
             if shown is not self._theme:
                 set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
             try:
