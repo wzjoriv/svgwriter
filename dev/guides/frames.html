@@ -491,12 +491,14 @@ the status bar shows:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-frames-1-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">screen=</span></code> is the screen’s size in user units, and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> its corner radius (13% of the shorter side by
-default).</p>
+<p><code class="docutils literal notranslate"><span class="pre">screen=</span></code> is the screen’s size: a pair in user units, a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> or a size name (<code class="docutils literal notranslate"><span class="pre">&quot;phone&quot;</span></code>, the default, is
+360 x 760 like <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;phone&quot;)</span></code>; <code class="docutils literal notranslate"><span class="pre">&quot;phone-landscape&quot;</span></code> turns it), and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> is its corner radius
+(13% of the shorter side by default).</p>
 </section>
 <section id="browser-windows">
 <h2>Browser windows<a class="headerlink" href="#browser-windows" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">size=</span></code> is the page area, under the tabs and the toolbar. <code class="docutils literal notranslate"><span class="pre">url=</span></code> fills the address field: an <code class="docutils literal notranslate"><span class="pre">https://</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">size=</span></code> is the page area, under the tabs and the toolbar: a pair, a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> or a size name (<code class="docutils literal notranslate"><span class="pre">&quot;desktop&quot;</span></code>, the
+default, is 1280 x 800). <code class="docutils literal notranslate"><span class="pre">url=</span></code> fills the address field: an <code class="docutils literal notranslate"><span class="pre">https://</span></code>
 address shows a lock and drops the scheme, and the host is drawn darker than the path. <code class="docutils literal notranslate"><span class="pre">tabs=</span></code> lists the
 open tabs, the first one active; without it the window buttons move into the toolbar.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>

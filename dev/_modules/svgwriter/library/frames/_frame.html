@@ -450,15 +450,22 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTENT</span><span class="p">,</span> <span class="n">PART</span><span class="p">,</span> <span class="n">SCREEN</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">Rect</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"device_size"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
 
 <span class="n">FitMode</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"contain"</span><span class="p">,</span> <span class="s2">"cover"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The width and height in user units of a screen given as a size name, a :class:`~svgwriter.PageSize` or a pair."""</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="p">(</span><span class="n">side</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">resolve_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span>
 
 
 <div class="viewcode-block" id="DeviceFrame">

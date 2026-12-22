@@ -462,22 +462,22 @@
     <span class="n">PHONE_ISLAND</span><span class="p">,</span>
     <span class="n">PHONE_RADIUS</span><span class="p">,</span>
     <span class="n">PHONE_RIM</span><span class="p">,</span>
-    <span class="n">PHONE_SCREEN</span><span class="p">,</span>
     <span class="n">PHONE_STATUS</span><span class="p">,</span>
     <span class="n">PHONE_TIME</span><span class="p">,</span>
     <span class="n">SCREEN</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">device_size</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"phone"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="phone">
 <a class="viewcode-back" href="../../../../reference/components.html#svgwriter.library.frames.phone">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">phone</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">screen</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">PHONE_SCREEN</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">phone</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">screen</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"phone"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
           <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dark</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
           <span class="n">fit</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.</span>
@@ -491,8 +491,10 @@
 <span class="sd">    ----------</span>
 <span class="sd">    content : Element or None</span>
 <span class="sd">        What the screen shows, drawn at any size; None leaves the screen empty.</span>
-<span class="sd">    screen : (float, float), optional</span>
-<span class="sd">        Width and height of the screen in user units. Defaults to (360, 760).</span>
+<span class="sd">    screen : str, PageSize or (float, float), optional</span>
+<span class="sd">        The screen's size: a name from ``svg.sizes`` (``"phone"``, ``"instagram-story"``, any with a</span>
+<span class="sd">        ``-landscape`` suffix), a :class:`~svgwriter.PageSize`, or a width and height in user units. Defaults</span>
+<span class="sd">        to ``"phone"``, 360 by 760, the same size as ``svg.Document(size="phone")``.</span>
 <span class="sd">    status : bool or str, optional</span>
 <span class="sd">        Draw the status bar: the time on the left, the signal, network and battery icons on the right, and</span>
 <span class="sd">        the home indicator at the bottom. A string is the time it shows. Defaults to True, showing ``"9:41"``.</span>
@@ -541,10 +543,12 @@
 <span class="sd">    (395.0, 788.0)</span>
 <span class="sd">    &gt;&gt;&gt; frame.screen.width, frame.screen.height</span>
 <span class="sd">    (360.0, 760.0)</span>
+<span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, "phone-landscape").screen.width</span>
+<span class="sd">    760.0</span>
 <span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx</span>
 <span class="sd">    39.0</span>
 <span class="sd">    """</span>
-    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">screen</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">screen</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">device_size</span><span class="p">(</span><span class="n">screen</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a phone screen needs a positive width and height, got </span><span class="si">{</span><span class="n">screen</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">corner</span> <span class="o">=</span> <span class="n">PHONE_RADIUS</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">radius</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span>
