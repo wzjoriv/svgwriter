@@ -1,22 +1,15 @@
 """
-Animated PNG (APNG) and animated WebP, assembled from frames that skia encodes one at a time.
+Animated PNG (APNG) and animated WebP, assembled from frames that the drawing backend encodes one at a time.
 """
 
 from __future__ import annotations
 
 import struct
-import zlib
 from collections.abc import Sequence
 
 import numpy as np
 
-from ...._internal._magic import PNG_SIGNATURE
 from ._constants import (
-    APNG_DELAY_DENOMINATOR,
-    BLEND_SOURCE,
-    CHUNK_HEADER,
-    CRC_SIZE,
-    DISPOSE_NONE,
     LOSSLESS,
     MILLISECONDS,
     RIFF_HEADER,
@@ -33,20 +26,6 @@ def _encode_png(frame: np.ndarray) -> bytes:
     from ....model.elements.structure import Pixels
 
     return Pixels.from_array(frame).encode("png")
-
-
-def _chunks(png: bytes) -> list[tuple[bytes, bytes]]:
-    """The ``(type, data)`` chunks of a PNG file."""
-    chunks, position = [], len(PNG_SIGNATURE)
-    while position < len(png):
-        length, kind = struct.unpack(">I4s", png[position:position + CHUNK_HEADER])
-        chunks.append((kind, png[position + CHUNK_HEADER:position + CHUNK_HEADER + length]))
-        position += CHUNK_HEADER + length + CRC_SIZE
-    return chunks
-
-
-def _chunk(kind: bytes, data: bytes) -> bytes:
-    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
 
 def encode_apng(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> bytes:
@@ -75,36 +54,12 @@ def encode_apng(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> b
     --------
     >>> import numpy as np
     >>> data = encode_apng([np.zeros((2, 2, 4), np.uint8), np.full((2, 2, 4), 255, np.uint8)], fps=10)
-    >>> data[:8] == PNG_SIGNATURE, b"acTL" in data
-    (True, True)
+    >>> data[1:4], b"acTL" in data
+    (b'PNG', True)
     """
-    if not len(frames):
-        raise ValueError("an animation needs at least one frame")
-    rows, columns = frames[0].shape[:2]
-    delay = max(round(APNG_DELAY_DENOMINATOR / fps), 1)
-    out = [PNG_SIGNATURE]
-    sequence = 0
-    for index, frame in enumerate(frames):
-        if frame.shape[:2] != (rows, columns):
-            raise ValueError(f"frame {index} is {frame.shape[1]}x{frame.shape[0]}, not {columns}x{rows}")
-        chunks = _chunks(_encode_png(frame))
-        if index == 0:
-            out.append(_chunk(b"IHDR", next(data for kind, data in chunks if kind == b"IHDR")))
-            out.append(_chunk(b"acTL", struct.pack(">II", len(frames), loop)))
-        control = struct.pack(">IIIIIHHBB", sequence, columns, rows, 0, 0, delay, APNG_DELAY_DENOMINATOR,
-                              DISPOSE_NONE, BLEND_SOURCE)
-        out.append(_chunk(b"fcTL", control))
-        sequence += 1
-        for kind, data in chunks:
-            if kind != b"IDAT":
-                continue
-            if index == 0:
-                out.append(_chunk(b"IDAT", data))
-            else:
-                out.append(_chunk(b"fdAT", struct.pack(">I", sequence) + data))
-                sequence += 1
-    out.append(_chunk(b"IEND", b""))
-    return b"".join(out)
+    from ...._internal._codecs._apng import encode_apng as chunked
+
+    return chunked([_encode_png(frame) for frame in frames], fps, loop=loop)
 
 
 def _riff_chunks(webp: bytes) -> list[tuple[bytes, bytes]]:
