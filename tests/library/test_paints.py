@@ -1,10 +1,18 @@
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
+
+
+def _got(element: svg.Element, name: str) -> Any:
+    value = element.get(name)
+    assert value is not None, name
+    return value
 
 
 class TestPatterns:
@@ -36,14 +44,14 @@ class TestPatterns:
 class TestGradients:
     def test_oklch_samples_keep_ends_and_stay_vivid(self) -> None:
         paint = svg.gradients.blend("red", "blue")
-        assert paint[0].get("stop-color").hex == "#ff0000" and paint[-1].get("stop-color").hex == "#0000ff"
-        middle = paint[len(paint.children) // 2].get("stop-color")
+        assert _got(paint[0], "stop-color").hex == "#ff0000" and _got(paint[-1], "stop-color").hex == "#0000ff"
+        middle = _got(paint[len(paint.children) // 2], "stop-color")
         assert max(middle.r, middle.g, middle.b) > 0.5
 
     def test_theme_gradient_follows_the_current_theme(self) -> None:
         with svg.themes.get("dark"):
             dark = svg.gradients.theme()
-        assert dark[0].get("stop-color") == svg.themes.get("dark").palette.primary
+        assert _got(dark[0], "stop-color") == svg.themes.get("dark").palette.primary
 
     def test_angle_sets_the_direction(self) -> None:
         down = svg.gradients.blend("red", "blue", angle=90)
@@ -111,7 +119,7 @@ class TestMarkers:
         doc = svg.Document(120, 40)
         line = doc.line(10, 20, 90, 20, stroke="black", stroke_width=2,
                         marker_end=svg.icon("ui.stop", filled=True, color="red"))
-        marker = line.get("marker-end").element
+        marker = _got(line, "marker-end").element
         assert marker.tag == "marker" and marker.parent is doc.root.defs and marker.get("orient") == "auto"
         assert max(marker.get("markerWidth"), marker.get("markerHeight")) == pytest.approx(5)
         pixels = np.asarray(doc.rasterize())
@@ -134,7 +142,7 @@ class TestMarkers:
         doc = svg.Document(40, 40)
         dot = doc.add(svg.circle(5, 5, 2))
         line = doc.line(0, 0, 30, 30, stroke="black", marker_start=dot)
-        assert dot.parent is doc.root and line.get("marker-start").element[0] is not dot
+        assert dot.parent is doc.root and _got(line, "marker-start").element[0] is not dot
 
     def test_one_marker_per_document_for_the_same_or_equal_elements(self) -> None:
         doc = svg.Document(100, 100)
@@ -197,5 +205,5 @@ def test_assigning_a_shortcut_name_sets_the_attribute() -> None:
     group = svg.group(svg.circle(0, 0, 1))
     group.filter = svg.filters.blur()
     group.clip_path = svg.ClipPath(svg.rect(0, 0, 1, 1))
-    assert group.get("filter").element.tag == "filter" and group.get("clip-path").element.tag == "clipPath"
+    assert _got(group, "filter").element.tag == "filter" and _got(group, "clip-path").element.tag == "clipPath"
     assert callable(group.filter)
