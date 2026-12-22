@@ -2,7 +2,8 @@
 
 :class:`FontBuilder` collects glyphs drawn with svgwriter shapes and writes
 ``.otf``, ``.ttf``, ``.woff`` and ``.woff2`` files, an icon stylesheet and a
-cheatsheet. Compiling needs the ``fonts`` extra (``pip install 'pysvgwriter[fonts]'``). The module is also
+cheatsheet; colored drawings become color glyphs. :func:`emoji` draws emoji as editable color layers and
+:func:`emoji_font` fetches the open-license Noto Color Emoji once. Compiling needs the ``fonts`` extra (``pip install 'pysvgwriter[fonts]'``). The module is also
 the catalog of the fonts registered with ``svg.registry.font``: ``list()``, ``get(name)`` and ``swatches()``,
 and ``await fetch(url)`` downloads font files into it (in the browser, the way text gets its fonts).
 
@@ -28,13 +29,13 @@ from ..._internal._component import recorded as _recorded
 from ..._internal._presets import FONTS as _FONTS
 from ..._internal._presets import browsing as _browsing
 from ._emoji import _preview, emoji_font
-from ._emoji import emoji as _emoji
+from ._emoji import emoji as _draw_emoji
 from ._fetch import fetch
 from .builder import FontBuilder
 
 __all__ = ["FontBuilder", "emoji", "emoji_font", "fetch", "get", "list", "swatches"]
 
-emoji = _recorded("emoji", category="text", preview=_preview)(_emoji)
+emoji = _recorded("emoji", category="text", preview=_preview)(_draw_emoji)
 _COMPONENTS.seal()
 
 get: Callable[[str], Typeface]

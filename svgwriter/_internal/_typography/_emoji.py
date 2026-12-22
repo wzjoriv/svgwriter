@@ -27,7 +27,40 @@ else:
     sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "color_glyph_items", "draw_glyphs",
-           "render_color_glyphs"]
+           "may_draw_color", "render_color_glyphs"]
+
+
+def may_draw_color(text: Any) -> bool:
+    """Whether *text* can hold color glyphs: it has characters beyond ASCII or one of its runs uses a color font.
+
+    A quick test before laying the text out: plain ASCII in ordinary fonts never draws emoji.
+
+    Parameters
+    ----------
+    text : Text
+        A text element.
+
+    Returns
+    -------
+    bool
+        False when the text surely draws no color glyph.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._typography._emoji import may_draw_color
+    >>> may_draw_color(svg.Text("plain")), may_draw_color(svg.Text("\U0001f600"))
+    (False, True)
+    """
+    from ._fonts import color_font, font_key, resolve_font
+
+    if not text.characters.isascii():
+        return True
+    for node in {id(e): e for e in [text, *text.iter()]}.values():
+        family, size, weight, italic = font_key(node, [])[:4]
+        if color_font(resolve_font(family, size, weight, italic).getTypeface()):
+            return True
+    return False
 
 
 def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: Sequence[tuple[float, float]],
@@ -154,7 +187,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
         root = document.root
         rules = rules_of(root)
         for text in [e for e in drawable_order(root) if isinstance(e, Text)]:
-            if text.characters.isascii() or _hidden(text, root):
+            if not may_draw_color(text) or _hidden(text, root):
                 continue
             placement, opacity = ancestry(text, root)
             for box in text.glyph_boxes():

@@ -46,8 +46,9 @@ def text_emoji(text: Text) -> Group | None:
     from ...model.elements import Group
     from ...model.transform.matrix import Matrix
     from .._typography._color_glyphs import color_group
+    from .._typography._emoji import may_draw_color
 
-    if text.characters.isascii():
+    if not may_draw_color(text):
         return None
     boxes = [box for box in text.glyph_boxes() if box.color is not None]
     if not boxes:
