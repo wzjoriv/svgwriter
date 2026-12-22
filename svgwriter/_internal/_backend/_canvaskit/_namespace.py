@@ -10,6 +10,7 @@ from .._names import GEOMETRY_NAMES, PAINT_NAMES, PIXEL_NAMES, TEXT_NAMES
 from ._blob import RSXform, TextBlob, TextBlobBuilder
 from ._canvas import PictureRecorder, Surface
 from ._effects import DashPathEffect, DiscretePathEffect, Path1DPathEffect
+from ._image_filters import ImageFilters, PerlinNoiseShader, RuntimeEffect, TableColorFilter
 from ._measure import PathMeasure, StrokeRec
 from ._paint import (
     BlendMode,
@@ -30,12 +31,10 @@ from ._support import CANVASKIT_TITLE, unsupported
 from ._text import Font, FontArguments, FontMgr, FontStyle, Typeface
 from ._values import IPoint, IRect, ISize, Matrix, Point, Point3, Rect, Size
 
-__all__ = ["PROVIDED_NAMES", "UNSUPPORTED_NAMES", "CanvasKitNamespace"]
+__all__ = ["PROVIDED_NAMES", "CanvasKitNamespace"]
 
-UNSUPPORTED_NAMES: Final = frozenset({"ImageFilters", "RuntimeEffect", "TableColorFilter"})
-"""Paint names left for the filters: CanvasKit has no table filter and no runtime color filters."""
-PROVIDED_NAMES: Final = (GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES | TEXT_NAMES) - UNSUPPORTED_NAMES
-"""The skia names CanvasKit stands in for."""
+PROVIDED_NAMES: Final = GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES | TEXT_NAMES
+"""The skia names CanvasKit stands in for: all but the streams and vector outputs."""
 
 
 class CanvasKitNamespace:
@@ -60,6 +59,7 @@ class CanvasKitNamespace:
     FontStyle = FontStyle
     GradientShader = GradientShader
     Image = Image
+    ImageFilters = ImageFilters
     ImageInfo = ImageInfo
     LumaColorFilter = LumaColorFilter
     PictureRecorder = PictureRecorder
@@ -83,6 +83,7 @@ class CanvasKitNamespace:
     Op = staticmethod(Op)
     Paint = Paint
     Path = Path
+    PerlinNoiseShader = PerlinNoiseShader
     Path1DPathEffect = Path1DPathEffect
     PathDirection = PathDirection
     PathFillType = PathFillType
@@ -92,9 +93,11 @@ class CanvasKitNamespace:
     Point3 = Point3
     RSXform = RSXform
     Rect = Rect
+    RuntimeEffect = RuntimeEffect
     Simplify = staticmethod(Simplify)
     Size = Size
     StrokeRec = StrokeRec
+    TableColorFilter = TableColorFilter
     TextBlob = TextBlob
     TextBlobBuilder = TextBlobBuilder
     Typeface = Typeface

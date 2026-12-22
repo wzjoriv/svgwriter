@@ -363,7 +363,7 @@ def test_missing_methods_say_they_are_not_supported_yet(canvaskit: object) -> No
         sk.Matrix().setRotate(3)
     with pytest.raises(ImportError, match=r"^Path\.Polygon is not supported through CanvasKit yet$"):
         sk.Path.Polygon  # noqa: B018
-    with pytest.raises(ImportError, match=r"^Paint\(ImageFilter=\.\.\.\) is not supported through CanvasKit yet$"):
-        sk.Paint(ImageFilter=None)
+    with pytest.raises(ImportError, match=r"^Paint\(MaskFilter=\.\.\.\) is not supported through CanvasKit yet$"):
+        sk.Paint(MaskFilter=None)
     with pytest.raises(AttributeError):
         sk.Path().__array__  # noqa: B018

@@ -1,5 +1,6 @@
 """
-Filtered elements drawn around skia's SVG renderer, for filters it cannot run.
+Filtered elements drawn around skia's SVG renderer, for filters it cannot run, and every filtered element on a
+backend without that renderer (CanvasKit), where the shape painter draws the content.
 """
 
 from __future__ import annotations
@@ -8,10 +9,18 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._backend import lazy_backend
-from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
+from ..._internal._backend import lazy_backend, supports
+from ..._internal._constants import LINEAR_RGB, NONE, OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
-from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
+from .._constants import (
+    ENGINE_PRIMITIVES,
+    NATIVE_BLEND_MODES,
+    OPACITY,
+    PICTURE_BOUNDS,
+    SRGB_ONLY_PRIMITIVES,
+    STANDARD_INPUTS,
+    SVGDOM_FEATURE,
+)
 from .._raster import draw_image, hidden, layer_markup, lifted, local_box, paint_svg, referenced, skia_matrix
 from ._filter_inputs import background_layer, standard_inputs
 from ._image_effects import paint_mask
@@ -40,8 +49,10 @@ def needs_engine(element: Element) -> bool:
     -------
     bool
         True for a filtered embedded image or group holding one, which that renderer cannot draw, for a filter in
-        bounding-box ``primitiveUnits``, for one holding a primitive (or blend mode) it cannot run, and for an
-        element masked by a mask holding an embedded image.
+        bounding-box ``primitiveUnits``, for one holding a primitive (or blend mode) it cannot run or mixes in
+        the wrong color space (a flood or a displacement map in linear light), and for an element masked by a
+        mask holding an embedded image. On a backend without that renderer every filtered
+        element is True.
 
     Examples
     --------
@@ -52,13 +63,21 @@ def needs_engine(element: Element) -> bool:
     """
     if _image_masked(element):
         return True
-    effects = referenced(element, "filter") if element.get("filter") is not None else None
+    effects = referenced(element, "filter") if element.get("filter") not in (None, NONE) else None
     if effects is None:
         return False
-    return _embeds_image(element) or str(
+    return not supports(SVGDOM_FEATURE, "rendering filters") or _embeds_image(element) or str(
         effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX or any(
-        getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or any(
+        getattr(child, "tag", None) in ENGINE_PRIMITIVES or _css_blend(child) or _mixed_in_srgb(child) or any(
             str(child.get(name)) in STANDARD_INPUTS for name in ("in", "in2")) for child in effects.iter())
+
+
+def _mixed_in_srgb(child: Element) -> bool:
+    """Whether *child* is a primitive skia's SVG renderer mixes in sRGB though it computes in linear light."""
+    from ...model.attributes.cascade import computed
+
+    return getattr(child, "tag", None) in SRGB_ONLY_PRIMITIVES and str(
+        computed(child, "color-interpolation-filters", LINEAR_RGB, [])) == LINEAR_RGB
 
 
 def _embeds_image(element: Element) -> bool:
@@ -107,6 +126,9 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
     from .._raster import layers
 
     width, height = size
+    if not supports(SVGDOM_FEATURE, "rendering filters"):
+        _paint_items(canvas, root, drawable_order(element, needs_engine), wrap, size, view)
+        return
     if not _embeds_image(element):
         paint_svg(canvas, layer_markup(root, wrap, others), width, height)
         return
@@ -117,6 +139,44 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
             draw_image(canvas, item, root, view)
         elif item is not None and needs_engine(item):
             draw_filtered(canvas, item, root, wrap, size, view)
+
+
+def _paint_items(canvas: skia.Canvas, root: Element, items: list[Element], wrap: Callable[[str], str],
+                 size: tuple[float, float], view: Matrix) -> None:
+    """Paint *items* (leaves of *root* in paint order) with the shape painter, drawing images, kept text and
+    filtered elements between its runs; for backends without skia's SVG renderer."""
+    from ...model.elements.structure import Image
+    from ...model.elements.text import Text
+    from .._raster import draw_image, draw_text, paint_shapes
+
+    run: list[Element] = []
+    for item in [*items, None]:
+        special = item is None or needs_engine(item) or isinstance(item, Text) or (
+            isinstance(item, Image) and item.pixels is not None)
+        if not special:
+            run.append(item)  # type: ignore[arg-type]
+            continue
+        if run:
+            paint_shapes(canvas, root, run, view)
+            run = []
+        if item is None:
+            continue
+        if needs_engine(item):
+            draw_filtered(canvas, item, root, wrap, size, view)
+        elif isinstance(item, Text):
+            draw_text(canvas, item, root, view, only_color=True, searchable=False)
+        else:
+            draw_image(canvas, item, root, view)
+
+
+def _paint_detached(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
+                    size: tuple[float, float], view: Matrix) -> None:
+    """Paint the detached *element* as the last child of *root* with the shape painter, so its references resolve."""
+    root.add(element)
+    try:
+        _paint_items(canvas, root, drawable_order(element, needs_engine), wrap, size, view)
+    finally:
+        element.remove()
 
 
 def _css_blend(child: Element) -> bool:
@@ -182,6 +242,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         return
     width, height = size
     inverse = skia_matrix(view.inverse())
+    svgdom = supports(SVGDOM_FEATURE, "rendering filters")
 
     def element_source(target: Element) -> skia.Picture:
         recorder = sk.PictureRecorder()
@@ -189,7 +250,10 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         recording.concat(inverse)
         copy = target.clone()
         copy.attributes.pop("id", None)
-        paint_svg(recording, layer_markup(root, wrap, hidden(root, [], atomic=needs_engine), copy), width, height)
+        if svgdom:
+            paint_svg(recording, layer_markup(root, wrap, hidden(root, [], atomic=needs_engine), copy), width, height)
+        else:
+            _paint_detached(recording, copy, root, wrap, size, view)
         return recorder.finishRecordingAsPicture()
 
     def background() -> skia.Picture:
@@ -198,7 +262,10 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         layer = background_layer(element, drawable_order(root, needs_engine))
         if layer:
             recording.concat(skia_matrix(matrix.inverse()))
-            paint_svg(recording, layer_markup(root, wrap, hidden(root, layer, atomic=needs_engine)), width, height)
+            if svgdom:
+                paint_svg(recording, layer_markup(root, wrap, hidden(root, layer, atomic=needs_engine)), width, height)
+            else:
+                _paint_items(recording, root, layer, wrap, size, view)
         return recorder.finishRecordingAsPicture()
 
     bounding = str(effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX
@@ -207,7 +274,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     def build(source: Any, blur: Callable[[float, float, Any], Any] | None) -> Any:
         return image_filter(effects, Frame(box, region, viewport, bounding, element_source, inputs, blur, source))
 
-    others = hidden(root, [element], atomic=needs_engine)
+    others = hidden(root, [element], atomic=needs_engine) if svgdom else []
     lineage = _lineage(element, root)
     opacities = [node.attributes.pop(OPACITY, None) for node in lineage]
     saved = {name: element.attributes.pop(name) for name in ("filter",) if name in element.attributes}

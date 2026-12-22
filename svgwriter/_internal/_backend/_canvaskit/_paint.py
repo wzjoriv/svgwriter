@@ -16,6 +16,7 @@ from ._values import Matrix, Point
 
 if TYPE_CHECKING:
     from ._effects import _PathEffect
+    from ._image_filters import ImageFilter
     from ._path import Path
 
 __all__ = [
@@ -179,13 +180,18 @@ class ColorFilter(Partial):
         self._spec = spec
 
     def filterColor(self, color: int) -> int:
-        """*color* through the filter, for the sRGB gamma filters."""
+        """*color* (a ``0xAARRGGBB`` integer) through the filter."""
         kind = self._spec[0]
-        if kind not in ("srgb_to_linear", "linear_to_srgb"):
-            raise unsupported(f"ColorFilter.filterColor on a {kind} filter")
-        convert = _linear if kind == "srgb_to_linear" else _encoded
         r, g, b, a = _unpacked(int(color))
-        return Color4f(convert(r), convert(g), convert(b), a).toColor()
+        if kind in ("srgb_to_linear", "linear_to_srgb"):
+            convert = _linear if kind == "srgb_to_linear" else _encoded
+            return Color4f(convert(r), convert(g), convert(b), a).toColor()
+        import numpy as np
+
+        from ._color_math import apply_color_filter, unpremultiply
+
+        pixel = np.array([[[r * a, g * a, b * a, a]]], np.float32)
+        return Color4f(*unpremultiply(apply_color_filter(self._spec, pixel))[0, 0].tolist()).toColor()
 
 
 class ColorFilters(metaclass=PartialType):
@@ -282,11 +288,11 @@ class _PaintStyle(enum.IntEnum):
 
 
 class Paint(Partial):
-    """How to draw, as ``skia.Paint``: color, alpha, antialiasing, stroke settings, blend mode, shader, color filter
-    and path effect. Image filters are not supported through CanvasKit yet."""
+    """How to draw, as ``skia.Paint``: color, alpha, antialiasing, stroke settings, blend mode, shader, color
+    filter, path effect and image filter (which a canvas runs when a layer saved with it is restored)."""
 
-    __slots__ = ("_antialias", "_blend", "_cap", "_color", "_effect", "_filter", "_join", "_miter", "_shader",
-                 "_spec", "_style", "_width")
+    __slots__ = ("_antialias", "_blend", "_cap", "_color", "_effect", "_filter", "_image_filter", "_join", "_miter",
+                 "_shader", "_spec", "_style", "_width")
 
     Style = _PaintStyle
     Cap = _Cap
@@ -301,7 +307,7 @@ class Paint(Partial):
                        "Alphaf": "setAlphaf", "Style": "setStyle", "StrokeWidth": "setStrokeWidth",
                        "StrokeCap": "setStrokeCap", "StrokeJoin": "setStrokeJoin", "StrokeMiter": "setStrokeMiter",
                        "BlendMode": "setBlendMode", "Shader": "setShader", "ColorFilter": "setColorFilter",
-                       "PathEffect": "setPathEffect"}
+                       "PathEffect": "setPathEffect", "ImageFilter": "setImageFilter"}
 
     def __init__(self, *other: Paint, **settings: Any) -> None:
         source = other[0] if other else None
@@ -312,6 +318,7 @@ class Paint(Partial):
         self._shader: Shader | None = None
         self._filter: ColorFilter | None = None
         self._effect: _PathEffect | None = None
+        self._image_filter: ImageFilter | None = None
         self._spec: PaintSpec | None = None
         if source is not None:
             for name in self.__slots__:
@@ -425,10 +432,13 @@ class Paint(Partial):
         """The path effect."""
         return self._effect
 
-    def setImageFilter(self, filter: Any) -> None:
-        """Image filters are not supported through CanvasKit yet."""
-        if filter is not None:
-            raise unsupported("Paint.setImageFilter")
+    def setImageFilter(self, filter: ImageFilter | None) -> None:
+        """Filter the layer saved with this paint by *filter* when it is restored."""
+        self._image_filter = filter
+
+    def getImageFilter(self) -> ImageFilter | None:
+        """The image filter."""
+        return self._image_filter
 
     def getFillPath(self, src: Path, dst: Path, cullRect: Any = None, resScale: float = 1.0) -> bool:
         """Write the area this paint covers drawing *src* into *dst*; False for a hairline, which covers none."""
