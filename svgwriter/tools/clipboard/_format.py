@@ -50,6 +50,12 @@ class ClipboardFormat(Pictured):
         The systems :func:`~svgwriter.tools.clipboard.copy` offers it on (``"windows"``, ``"macos"``,
         ``"linux"``); it is read wherever its names appear. Defaults to None, which is every system it has
         names for.
+    opt_in : bool, optional
+        Whether :func:`~svgwriter.tools.clipboard.copy` writes it only when named in ``formats=``. A format
+        that travels under another format's system names (the Excalidraw and draw.io data ride on the
+        plain-text slot) is opt-in: copied by default it would push the other out. On paste, a shared name
+        is listed under the format that is not opt-in, whose converters recognize the content. Defaults to
+        False.
 
     Examples
     --------
@@ -69,6 +75,7 @@ class ClipboardFormat(Pictured):
     converts: Mapping[type, Callable[[bytes], Any]] = field(default_factory=dict)
     rank: int = 0
     platforms: tuple[ClipboardPlatform, ...] | None = None
+    opt_in: bool = False
 
     def __post_init__(self) -> None:
         if "/" not in self.mime:
@@ -141,10 +148,13 @@ class ClipboardFormat(Pictured):
 class ClipboardFormats(Registry[ClipboardFormat]):
     """Clipboard formats by MIME type; register one with a call, ``svg.registry.clipboard_format(mime, ...)``.
 
-    Built in, richest first: ``image/svg+xml``; Office drawing data (``application/x-office-drawing``, the
+    Built in, richest first: ``image/svg+xml``; ``image/x-inkscape-svg`` (Inkscape's own name for SVG, opt-in);
+    Office drawing data (``application/x-office-drawing``, the
     Windows ``Art::GVML ClipFormat`` that pastes editable shapes into PowerPoint and Word); ``application/pdf``
     (macOS); ``image/png`` (also ``CF_DIBV5`` on Windows); ``image/jpeg``, ``image/tiff``, ``image/gif`` and
-    ``image/bmp`` (read only); ``text/html``; ``text/plain``. Packages add formats through the
+    ``image/bmp`` (read only); Excalidraw elements (``application/vnd.excalidraw.clipboard+json``) and draw.io
+    cells (``application/vnd.jgraph.mxfile``), both opt-in on the plain-text slot; ``text/html``;
+    ``text/plain``. Packages add formats through the
     ``svgwriter.clipboard_format`` entry-point group, whose object is a :class:`ClipboardFormat`.
 
     Examples
@@ -161,7 +171,8 @@ class ClipboardFormats(Registry[ClipboardFormat]):
                  macos: tuple[str, ...] | None = None, linux: tuple[str, ...] | None = None,
                  write: Callable[[Any], bytes | None] | None = None,
                  converts: Mapping[type, Callable[[bytes], Any]] | None = None, rank: int = 0,
-                 platforms: tuple[ClipboardPlatform, ...] | None = None, replace: bool = False) -> ClipboardFormat:
+                 platforms: tuple[ClipboardPlatform, ...] | None = None, opt_in: bool = False,
+                 replace: bool = False) -> ClipboardFormat:
         """Register the clipboard format *mime* and return it.
 
         Parameters
@@ -178,6 +189,8 @@ class ClipboardFormats(Registry[ClipboardFormat]):
             Order for copying and converting, highest first. Defaults to 0.
         platforms : tuple of str, optional
             The systems it is offered on. Defaults to None, which is every system it has names for.
+        opt_in : bool, optional
+            Write it only when ``copy`` names it in ``formats=``. Defaults to False.
         replace : bool, optional
             Replace a format registered under the MIME type, a built-in one included. Defaults to False.
 
@@ -191,7 +204,7 @@ class ClipboardFormats(Registry[ClipboardFormat]):
         ValueError
             If the MIME type is taken and *replace* is False, or a platform is unknown.
         """
-        entry = ClipboardFormat(mime, windows, macos, linux, write, converts or {}, rank, platforms)
+        entry = ClipboardFormat(mime, windows, macos, linux, write, converts or {}, rank, platforms, opt_in)
         return self.register(entry, replace=replace)
 
     def _prepare(self, name: str, item: ClipboardFormat) -> ClipboardFormat:

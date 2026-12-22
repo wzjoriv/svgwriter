@@ -41,6 +41,11 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
     PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a ``str`` as text. The Linux clipboard
     programs hold one format per copy, so there the richest one goes on.
 
+    Opt-in formats go on only when named: ``formats=["application/vnd.excalidraw.clipboard+json"]`` copies
+    elements Excalidraw pastes as its own shapes, ``formats=["application/vnd.jgraph.mxfile"]`` cells draw.io
+    pastes as its own; both travel as plain text, and those apps take a picture first when one is there,
+    so copy them alone.
+
     Parameters
     ----------
     obj : Document, Element, Image, str or list
@@ -60,7 +65,7 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
     ------
     ClipboardError
         If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program), a named format
-        does not fit *obj*, or none does.
+        does not fit *obj*, none does, or two named formats travel under the same system name.
     UnknownNameError
         If a name in *formats* is not a registered clipboard format.
 
@@ -75,15 +80,21 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
     >>> with using(MemoryBackend()):
     ...     svg.clipboard.copy(svg.rect(0, 0, 20, 10), formats=["text/plain", "image/svg+xml"])
     ['image/svg+xml', 'text/plain']
+    >>> with using(MemoryBackend()):
+    ...     svg.clipboard.copy(svg.rect(0, 0, 20, 10), formats=["application/vnd.excalidraw.clipboard+json"])
+    ...     svg.clipboard.paste()["text/plain"][:32]
+    ['application/vnd.excalidraw.clipboard+json']
+    b'{"type": "excalidraw/clipboard",'
     """
     backend = _backends.current()
     chosen = None if formats is None else [CLIPBOARD_FORMATS.get(mime) for mime in formats]
-    entries = [entry for entry in CLIPBOARD_FORMATS.ranked() if entry.offered_on(backend.platform)]
+    entries = [entry for entry in CLIPBOARD_FORMATS.ranked() if entry.offered_on(backend.platform) and not entry.opt_in]
     if chosen is not None:
         missing = [entry.mime for entry in chosen if not entry.offered_on(backend.platform)]
         if missing:
             raise ClipboardError(f"{', '.join(missing)} can't be written on {backend.platform}")
         entries = sorted(chosen, key=lambda entry: -entry.rank)
+        _check_slots(entries, backend.platform)
     source = _source(obj)
     items: list[tuple[str, bytes]] = []
     written: list[str] = []
@@ -99,6 +110,17 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
         raise ClipboardError(f"no clipboard format fits {type(obj).__name__}")
     backend.write(items)
     return written
+
+
+def _check_slots(entries: list[ClipboardFormat], platform: str) -> None:
+    """Raise when two formats asked for would land under one system name, the second replacing the first."""
+    taken: dict[str, str] = {}
+    for entry in entries:
+        for name in entry.names(platform):
+            if name in taken and taken[name] != entry.mime:
+                raise ClipboardError(f"{taken[name]} and {entry.mime} both travel as {name!r} on {platform}; "
+                                     f"copy one of them")
+            taken[name] = entry.mime
 
 
 def _written(entry: ClipboardFormat, source: Any, *, strict: bool) -> bytes | None:
@@ -144,7 +166,7 @@ def paste() -> Clip:
     """
     backend = _backends.current()
     known: dict[str, tuple[int, ClipboardFormat]] = {}
-    for entry in CLIPBOARD_FORMATS.ranked():
+    for entry in sorted(CLIPBOARD_FORMATS.ranked(), key=lambda entry: entry.opt_in):
         for preference, name in enumerate(entry.names(backend.platform)):
             known.setdefault(name, (preference, entry))
     best: dict[str, tuple[int, str, ClipboardFormat]] = {}

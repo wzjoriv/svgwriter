@@ -187,7 +187,7 @@ def line_end(item: Item, wires: dict[int, tuple[Any, Item]]) -> bool:
         return False
     if not math.isclose(item.fill_opacity, line.stroke_opacity) or (item.stroke is not None and item.stroke_width > 0):
         return False
-    kind = _head_kind(marker, name)
+    kind = head_kind(marker, name)
     if kind is None:
         return False
     outline = shape._element.spPr.find(_a("ln"))
@@ -214,7 +214,7 @@ def _head_size(marker: Element, name: str) -> str:
     return HEAD_SIZES[min(HEAD_SIZES, key=lambda size: abs(size - extent))]
 
 
-def _head_kind(marker: Element, name: str) -> str | None:
+def head_kind(marker: Element, name: str) -> str | None:
     """The DrawingML line end a ``<marker>`` draws at end *name*, or None when it draws none of them."""
     from ....model.attributes.viewbox import ViewBox
 

@@ -33,6 +33,17 @@ SYNTHESIZED: Final = frozenset({"CF_TEXT", "CF_OEMTEXT", "CF_LOCALE", "CF_BITMAP
 """Formats Windows makes up from others (text from Unicode text, bitmaps from ``CF_DIBV5``); not listed."""
 
 HTML_FORMAT: Final = "HTML Format"
+TEXT_NAMES: Final = {"windows": ("CF_UNICODETEXT",), "macos": ("public.utf8-plain-text",),
+                     "linux": ("text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING")}
+"""The plain-text slot on each system, which the Excalidraw and draw.io clipboard data travel in too."""
+INKSCAPE_MIME: Final = "image/x-inkscape-svg"
+INKSCAPE_MACOS: Final = "org.inkscape.svg"
+EXCALIDRAW_MIME: Final = "application/vnd.excalidraw.clipboard+json"
+"""Excalidraw's name for its clipboard data; on the system clipboard it travels as plain text."""
+EXCALIDRAW_CLIPBOARD: Final = "excalidraw/clipboard"
+"""The ``type`` of the JSON Excalidraw copies and pastes."""
+DRAWIO_MIME: Final = "application/vnd.jgraph.mxfile"
+"""draw.io's media type; its clipboard data travels as plain text."""
 GVML_FORMAT: Final = "Art::GVML ClipFormat"
 
 OPEN_ATTEMPTS: Final = 20
@@ -45,10 +56,12 @@ TOOL_TIMEOUT: Final = 10
 PLATFORMS: Final = ("windows", "macos", "linux")
 
 RANK_SVG: Final = 100
+RANK_INKSCAPE: Final = 95
 RANK_OFFICE: Final = 90
 RANK_PDF: Final = 80
 RANK_PNG: Final = 70
 RANK_PICTURE: Final = 60
+RANK_SCENE: Final = 50
 RANK_HTML: Final = 30
 RANK_TEXT: Final = 10
 
