@@ -218,6 +218,7 @@ def to_emf(document: Document, *, effect_scale: float | None = None) -> bytes:
     (True, True)
     """
     from ...._internal._flat._flatten import flatten
+    from ...._internal._flat._text_runs import TextRun
 
     scene = flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale)
     width, height = max(scene.width, 1.0), max(scene.height, 1.0)
@@ -230,11 +231,11 @@ def to_emf(document: Document, *, effect_scale: float | None = None) -> bytes:
     for entry in scene.painted_with_text():
         if isinstance(entry, tuple):
             _picture(records, *entry)
-        elif hasattr(entry, "data"):
+        elif isinstance(entry, TextRun):
+            _text(records, entry)
+        else:
             translucent += _shape(records, entry)
             shaded += entry.shading is not None
-        else:
-            _text(records, entry)
     lost("translucent shape written opaque (EMF has no transparency)",
          "translucent shapes written opaque (EMF has no transparency)", translucent)
     lost("gradient drawn as its average color", "gradients drawn as their average colors", shaded)

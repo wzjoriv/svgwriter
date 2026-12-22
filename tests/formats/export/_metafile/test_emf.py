@@ -16,6 +16,12 @@ from svgwriter.formats.export._metafile._constants import EMR
 NAMES = {number: name for name, number in EMR.items()}
 
 
+def _emf(doc: svg.Document) -> bytes:
+    data = doc.export("emf")
+    assert isinstance(data, bytes)
+    return data
+
+
 def _records(data: bytes) -> list[tuple[str, bytes]]:
     found, offset = [], 0
     while offset < len(data):
@@ -35,7 +41,7 @@ def _drawing() -> svg.Document:
 
 
 def test_the_stream_is_well_formed():
-    data = _drawing().export("emf")
+    data = _emf(_drawing())
     records = _records(data)
     assert records[0][0] == "HEADER" and records[-1][0] == "EOF"
     signature, _, size, count = struct.unpack_from("<IIII", records[0][1], 32)
@@ -43,7 +49,7 @@ def test_the_stream_is_well_formed():
 
 
 def test_shapes_become_paths_with_pens_and_brushes():
-    kinds = [name for name, _ in _records(_drawing().export("emf"))]
+    kinds = [name for name, _ in _records(_emf(_drawing()))]
     assert kinds.count("BEGINPATH") == 3 and kinds.count("EXTCREATEPEN") == 3
     assert "POLYBEZIERTO" in kinds and "STROKEANDFILLPATH" in kinds and "STROKEPATH" in kinds
 
@@ -51,7 +57,7 @@ def test_shapes_become_paths_with_pens_and_brushes():
 def test_text_stays_text():
     doc = svg.Document(100, 30)
     doc.text("Hi there", x=10, y=20, font_size=14, font_family="Arial", font_weight="bold")
-    records = dict(_records(doc.export("emf")))
+    records = dict(_records(_emf(doc)))
     font = records["EXTCREATEFONTINDIRECTW"]
     height, weight = struct.unpack_from("<i", font, 4)[0], struct.unpack_from("<i", font, 20)[0]
     face = font[32:96].decode("utf-16-le").rstrip("\x00")
@@ -66,7 +72,7 @@ def test_pictures_and_losses_are_reported():
     doc.add(svg.Image(np.ones((4, 4, 4)) * 0.5, 0, 0, 20, 20))
     doc.circle(30, 30, 8, fill="blue", fill_opacity=0.5)
     with pytest.warns(ExportLossWarning, match="translucent shape written opaque"):
-        kinds = [name for name, _ in _records(doc.export("emf"))]
+        kinds = [name for name, _ in _records(_emf(doc))]
     assert "ALPHABLEND" in kinds
 
 
@@ -77,6 +83,6 @@ def test_gdi_draws_it_like_the_original():
     doc = _drawing()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ExportLossWarning)
-        drawn = play(doc.export("emf"), 120, 60)
+        drawn = play(_emf(doc), 120, 60)
     expected = doc.rasterize(background="white")[..., :3]
     assert drawn.shape == expected.shape and np.abs(drawn - expected).mean() < 0.03

@@ -5,6 +5,7 @@ from __future__ import annotations
 import urllib.parse
 import warnings
 from pathlib import Path
+from typing import Any
 from xml.etree import ElementTree
 
 import numpy as np
@@ -13,29 +14,54 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ExportLossWarning
 from svgwriter.formats.export._drawio._codec import compress, decompress, diagram_models, parse_style
+from svgwriter.model.elements.core import Container
 
 SAMPLE = Path(__file__).parent.parent / "data" / "sample.drawio"
 
 
-def _quiet_open(path: Path, **options) -> svg.Document | list[svg.Document]:
+def _quiet_open(path: Path, **options) -> svg.Document:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ExportLossWarning)
         return svg.Document.open(path, **options)
 
 
-def _cells(text: str) -> list[ElementTree.Element]:
+def _text(data: bytes | str) -> str:
+    return data.decode("utf-8") if isinstance(data, bytes) else data
+
+
+def _number(value: Any) -> float:
+    assert value is not None
+    return float(value)
+
+
+def _at(node: svg.Document | svg.Element, *path: int) -> Any:
+    """The element reached from *node* by child positions."""
+    for index in path:
+        assert isinstance(node, (svg.Document, Container))
+        node = node[index]
+    return node
+
+
+def _detected(data: bytes) -> str:
+    found = svg.formats.detect(data)
+    assert found is not None
+    return found.name
+
+
+def _cells(data: bytes | str) -> list[ElementTree.Element]:
     """The ``mxCell`` elements of the first page, those inside ``UserObject`` included."""
-    model = diagram_models(text.encode())[0][1]
+    model = diagram_models(_text(data).encode())[0][1]
     return list(model.iter("mxCell"))
 
 
-def _vertices(text: str) -> list[ElementTree.Element]:
-    return [cell for cell in _cells(text) if cell.get("vertex") == "1"]
+def _vertices(data: bytes | str) -> list[ElementTree.Element]:
+    return [cell for cell in _cells(data) if cell.get("vertex") == "1"]
 
 
 def _flow() -> tuple[svg.Document, svg.Element, svg.Element]:
     doc = svg.Document(200, 80)
     start = doc.rect(10, 20, 50, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
+    assert start.bbox is not None
     end = doc.ellipse(start.bbox.right + 100, 40, 25, 20, fill="#d5e8d4", stroke="#82b366")
     return doc, start, end
 
@@ -45,11 +71,11 @@ class TestImport:
         doc = _quiet_open(SAMPLE)
         kinds = [type(element).__name__ for element in doc]
         assert kinds[:5] == ["Group", "Group", "Connector", "Group", "Connector"]
-        start = doc[0]
-        assert start[0].tag == "ellipse" and str(start[0].get("fill")) == "#d5e8d4"
-        assert start[1].characters == "Start" and start[1].get("text-anchor") == "middle"
-        assert doc[2].kind == "elbow" and doc[2].source is start[0]
-        assert doc[1][0].tag == "path" and doc[1][1].characters == "Ready?"
+        start = _at(doc, 0)
+        assert _at(start, 0).tag == "ellipse" and str(_at(start, 0).get("fill")) == "#d5e8d4"
+        assert _at(start, 1).characters == "Start" and _at(start, 1).get("text-anchor") == "middle"
+        assert doc[2].kind == "elbow" and doc[2].source is _at(start, 0)
+        assert _at(doc, 1, 0).tag == "path" and _at(doc, 1, 1).characters == "Ready?"
 
     def test_edge_styles_markers_and_labels(self) -> None:
         doc = _quiet_open(SAMPLE)
@@ -64,8 +90,8 @@ class TestImport:
         group = next(element for element in doc if type(element).__name__ == "Group" and len(element) == 2
                      and all(type(child).__name__ == "Group" for child in element))
         a, b = group
-        assert a[0].tag == "rect" and float(a[0].get("rx")) == pytest.approx(9.0)
-        assert str(b[0].get("fill")).startswith("url(#linearGradient")
+        assert _at(a, 0).tag == "rect" and _number(_at(a, 0).get("rx")) == pytest.approx(9.0)
+        assert str(_at(b, 0).get("fill")).startswith("url(#linearGradient")
         route = next(element for element in doc if type(element).__name__ == "Path")
         assert str(route.get("d")).count("L") == 2
         note = [element.characters for element in doc.root.iter() if element.tag == "text"]
@@ -75,19 +101,19 @@ class TestImport:
         with pytest.warns(ExportLossWarning, match="draw.io shape drawn as its box"):
             doc = svg.Document.open(SAMPLE)
         link = next(element for element in doc if element.tag == "a")
-        assert str(link.get("xlink:href")) == "https://example.com/docs" and "rotate(15" in str(link[0].get("transform"))
+        assert str(link.get("xlink:href")) == "https://example.com/docs" and "rotate(15" in str(_at(link, 0).get("transform"))
 
     def test_pages_and_compressed_pages(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", ExportLossWarning)
             pages = svg.Document.open_all(SAMPLE)
-        assert len(pages) == 2 and pages[1][0][1].characters == "Second"
+        assert len(pages) == 2 and _at(pages[1], 0, 1).characters == "Second"
         with pytest.raises(ValueError, match="has 2 pages, not a page 5"):
             _quiet_open(SAMPLE, page=5)
 
     def test_other_apps_diagrams_are_fitted_to_their_drawing(self) -> None:
         doc = _quiet_open(SAMPLE)
-        assert float(doc.root.get("width")) < 850
+        assert _number(doc.root.get("width")) < 850
 
     def test_renders(self) -> None:
         assert _quiet_open(SAMPLE).rasterize(background="white")[..., :3].min() < 0.3
@@ -111,6 +137,7 @@ class TestExport:
         doc.polyline([(5, 5), (30, 35), (55, 5)], fill="none", stroke="navy", stroke_width=2)
         cell = next(cell for cell in _cells(doc.export("drawio")) if cell.get("edge") == "1")
         points = cell.find("mxGeometry/Array")
+        assert points is not None
         assert parse_style(cell.get("style"))["endArrow"] == "none" and len(points) == 1
 
     def test_connectors_become_glued_edges_with_arrowheads(self) -> None:
@@ -135,6 +162,7 @@ class TestExport:
     def test_centered_text_becomes_the_shape_label(self) -> None:
         doc = svg.Document(120, 60)
         box = doc.rect(10, 10, 60, 40, fill="gold")
+        assert box.bbox is not None
         doc.text("Go", x=box.bbox.center[0], y=34, font_size=12, text_anchor="middle")
         doc.text("aside", x=80, y=34, font_size=12)
         cells = _vertices(doc.export("drawio"))
@@ -148,7 +176,7 @@ class TestExport:
         assert style["fontColor"] == "#dc143c" and style["fontStyle"] == "1"
         back = svg.Document.from_string(doc.export("drawio"))
         text = next(element for element in back.root.iter() if element.tag == "text")
-        assert (float(text.get("x")), float(text.get("y"))) == (10.0, 30.0)
+        assert (_number(text.get("x")), _number(text.get("y"))) == (10.0, 30.0)
 
     def test_groups_layers_and_links(self) -> None:
         doc = svg.Document(100, 60)
@@ -157,13 +185,15 @@ class TestExport:
         pair.rect(10, 10, 20, 20, fill="red")
         pair.rect(40, 10, 20, 20, fill="blue")
         doc.add(svg.A(svg.Rect(10, 40, 50, 10, fill="green"), href="https://example.com"))
-        text = doc.export("drawio")
+        text = _text(doc.export("drawio"))
         cells = _cells(text)
         layers = [cell for cell in cells if cell.get("parent") == "0"]
         group = next(cell for cell in cells if cell.get("style") == "group;")
         members = [cell for cell in cells if cell.get("parent") == group.get("id")]
         assert layers[0].get("value") == "Shapes" and layers[0].get("style") == "locked=1;"
-        assert len(members) == 2 and members[1].find("mxGeometry").get("x") == "30"
+        geometry = members[1].find("mxGeometry")
+        assert geometry is not None
+        assert len(members) == 2 and geometry.get("x") == "30"
         assert 'link="https://example.com"' in text
 
     def test_images_are_embedded(self) -> None:
@@ -177,7 +207,7 @@ class TestExport:
         one.accessible_title("First")
         one.rect(0, 0, 10, 10)
         two.circle(15, 15, 5)
-        text = svg.formats.get("drawio").write([one, two], compressed=True)
+        text = _text(svg.formats.get("drawio").write([one, two], compressed=True))
         names = [name for name, _ in diagram_models(text.encode())]
         assert names == ["First", "Page-2"] and "<mxGraphModel" not in text
         assert len(svg.Document.from_string(text, "drawio", page=None)) == 2
@@ -197,7 +227,7 @@ class TestContainers:
         path = doc.save(tmp_path / "flow.drawio.svg")
         markup = path.read_text(encoding="utf-8")
         assert markup.startswith("<?xml") and ' content="&lt;mxfile' in markup
-        assert svg.formats.detect(path.read_bytes()).name == "svg"
+        assert _detected(path.read_bytes()) == "svg"
         back = svg.Document.open(path)
         assert [element.tag for element in back] == ["rect", "ellipse"]
 
@@ -214,7 +244,7 @@ class TestContainers:
         doc, _, _ = _flow()
         text = clipboard_text(drawio_model(doc))
         assert text.startswith("%3CmxGraphModel%3E") and urllib.parse.unquote(text).startswith("<mxGraphModel>")
-        assert svg.formats.detect(text.encode()).name == "drawio"
+        assert _detected(text.encode()) == "drawio"
         assert len(svg.Document.from_string(text.encode())) == 2
 
     def test_compression_matches_drawio(self) -> None:

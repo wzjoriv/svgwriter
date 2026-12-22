@@ -101,6 +101,7 @@ def _label(cell: Cell | None, run: TextRun, single: bool) -> bool:
 
 def _cells(scene: Scene) -> list[Cell]:
     """The cells of one page, in paint order, connectors and marker heads resolved."""
+    from ...._internal._flat._text_runs import TextRun
     from .._office._pptx_connect import drawn_ids
 
     sources = [entry[0] if isinstance(entry, tuple) else entry.source for entry in scene.painted_with_text()]
@@ -113,7 +114,7 @@ def _cells(scene: Scene) -> list[Cell]:
         if isinstance(entry, tuple):
             cells.append(image_cell(*entry))
             continue
-        if not hasattr(entry, "data"):
+        if isinstance(entry, TextRun):
             if not _label(cells[-1] if cells else None, entry, runs[id(entry.source)] == 1):
                 cells.append(text_cell(entry))
             continue
@@ -345,8 +346,9 @@ def to_drawio(documents: Document | Sequence[Document], *, compressed: bool = Fa
     (2, 1, True)
     """
     from ...._internal._flat._flatten import flatten
+    from ....document import Document
 
-    pages = list(documents) if isinstance(documents, (list, tuple)) else [documents]
+    pages = [documents] if isinstance(documents, Document) else list(documents)
     mxfile = ElementTree.Element("mxfile", {"host": HOST, "type": "device", "pages": str(len(pages))})
     scale = effect_scale(fallback, dpi)
     for number, document in enumerate(pages, start=1):
