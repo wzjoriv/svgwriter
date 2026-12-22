@@ -11,13 +11,21 @@ import svgwriter as svg
 # %% [markdown]
 # The logo is a function of a theme, so its colors come from the theme's palette. With a single ink
 # (the `mono` theme) the mark is cut out of the tile instead.
+#
+# Every measure is a share of the tile, so the logo is drawn the way you would describe it: a rounded
+# tile, an arch whose feet and peak sit at set places from the tile's center, and a dot hanging in the
+# arch.
 
 # %%
 SIZE = 100.0
 PADDING = 4.0
 VARIANTS = ("light", "dark", "mono")
-STANDING = ((-22, 18), (0, -24), (22, 18), (0, 6))
-STRIDE = ((-24, 20), (5, -24), (22, 14), (3, 5))
+CORNER = 0.22
+STROKE = 0.12
+DOT = 0.07
+DOT_DROP = 5 / 7
+STANDING = ((-0.22, 0.18), (0.0, -0.24), (0.22, 0.18))
+STRIDE = ((-0.24, 0.20), (0.05, -0.24), (0.22, 0.14))
 
 
 def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Document:
@@ -37,11 +45,13 @@ def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Docum
     """
     palette = svg.Theme.of(theme).palette
     doc = svg.Document(root=svg.Svg(view_box=(-SIZE / 2, -SIZE / 2, SIZE, SIZE)))
-    ground = svg.rect(-SIZE / 2, -SIZE / 2, SIZE, SIZE, rx=SIZE * 0.22)
-    left, apex, right, center = STRIDE if stride else STANDING
-    pen = svg.path().move_to(*left).line_to(*apex).line_to(*right)
-    mark = pen.to_path(stroke="black", stroke_width=12, fill="none").stroked(12)
-    dot = svg.circle(*center, 7)
+    ground = svg.rect(width=SIZE, height=SIZE, rx=SIZE * CORNER)
+    ground.center = (0, 0)
+    left, apex, right = (ground.center + (x * SIZE, y * SIZE) for x, y in (STRIDE if stride else STANDING))
+    mark = svg.path().move_to(left).line_to(apex).line_to(right).to_path().stroked(SIZE * STROKE)
+    feet = (left + right) / 2
+    dot = svg.circle(r=SIZE * DOT)
+    dot.center = apex + (feet - apex) * DOT_DROP
     if palette.accent.hex == palette.primary.hex:
         doc += (ground - mark - dot).update(fill=palette.primary)
         return doc
