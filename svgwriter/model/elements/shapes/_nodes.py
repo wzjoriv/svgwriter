@@ -8,6 +8,7 @@ import operator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast
 
+from ...._internal._pictured import Pictured
 from ...pathdata.commands import ClosePath, CurveTo, MoveTo, PathCommand, QuadTo, SmoothCurveTo, SmoothQuadTo
 from ...pathdata.data import PathData
 from ...transform.matrix import Point
@@ -78,7 +79,7 @@ def _point(value: PointLike) -> Point:
     return Point(float(x), float(y))
 
 
-class PathNode:
+class PathNode(Pictured):
     """One node of a ``<path>``: its anchor point and the curve handles on either side; ``path[i]``.
 
     A node is the end point of a drawing command (``M``, ``L``, ``H``, ``V``, ``C``, ``S``, ``Q``, ``T``,
@@ -122,6 +123,22 @@ class PathNode:
     def __init__(self, path: Path, index: int) -> None:
         self.path = path
         self.index = index
+
+    def __svgwriter__(self) -> Any:
+        """The path with this node, its handles and its number marked (``doc.add(path[1])``, notebook display).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.path("M0 0 C10 0 20 10 30 10")[1]._repr_svg_().startswith("<svg")
+        True
+        """
+        from ...._internal._previews import path_node_picture
+
+        return path_node_picture(self)
+
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     def _number(self) -> int:
         """The number of this node's command in ``d``."""

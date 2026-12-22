@@ -19,7 +19,7 @@ from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
 from svgwriter.motion.video import Frame
-from svgwriter.ops import FaceMetrics, corners
+from svgwriter.ops import FaceMetrics, corners, frame_at_length
 from svgwriter.ops._text_ops import layout_glyphs
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
@@ -144,6 +144,8 @@ def _objects() -> dict[str, object]:
         "ease_overshoot": svg.Ease((0.3, -0.5, 0.7, 1.5)),
         "ease_steps": svg.Ease(("steps", 4)),
         "point": Point(3, 4),
+        "path_node": svg.path("M0 0 C10 0 20 10 30 10 L40 10")[1],
+        "path_frame": frame_at_length("M0 0 C10 0 20 10 30 10", 12),
         "decomposition": svg.Matrix.rotate(30).decompose(),
         "transform": svg.Transform.from_string("rotate(20) scale(1.5)"),
         "transform_op": Rotate(30),

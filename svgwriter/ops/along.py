@@ -6,11 +6,12 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, NamedTuple, TypeVar
+from typing import TYPE_CHECKING, Any, NamedTuple, TypeVar
 
 import numpy as np
 
 from .._internal._backend import lazy_backend
+from .._internal._pictured import Pictured
 from ..model.transform.matrix import Point
 from ..model.units.angles import Angle
 from ._constants import MEASURE_PRECISION
@@ -63,6 +64,22 @@ class PathFrame(NamedTuple):
     tangent: Point
     normal: Point
     angle: Angle
+
+    def __svgwriter__(self) -> Any:
+        """The point with the tangent and normal as arrows (``doc.add(frame)``, notebook display).
+
+        Examples
+        --------
+        >>> from svgwriter.ops import frame_at_length
+        >>> frame_at_length("M0 0 L0 10", 4)._repr_svg_().startswith("<svg")
+        True
+        """
+        from .._internal._previews import path_frame_picture
+
+        return path_frame_picture(self)
+
+    _repr_svg_ = Pictured._repr_svg_
+    _repr_png_ = Pictured._repr_png_
 
     @classmethod
     def _of(cls, point: Point, tangent: Point) -> PathFrame:
