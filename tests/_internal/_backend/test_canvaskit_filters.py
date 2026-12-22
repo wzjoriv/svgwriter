@@ -1,88 +1,15 @@
 from __future__ import annotations
 
-import base64
-
 import numpy as np
 import pytest
 
 import svgwriter as svg
 from svgwriter._internal._backend import active, select
 
+from .filter_cases import PRIMITIVES, SVG_HEAD, filtered_demo, preset_document, primitive_document
+
 MEAN_LIMIT = 1.0
 """Mean difference per premultiplied channel in 0..255, as the parity check allows."""
-SVG_HEAD = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="90">'
-
-
-def _picture_uri() -> str:
-    ys, xs = np.mgrid[0:16, 0:16]
-    pixels = np.zeros((16, 16, 4))
-    pixels[..., 0], pixels[..., 1], pixels[..., 2], pixels[..., 3] = xs / 15, ys / 15, 0.5, 1
-    return "data:image/png;base64," + base64.b64encode(svg.Image(pixels).encode("png")).decode()
-
-
-PRIMITIVES = {
-    "blur": '<feGaussianBlur stdDeviation="3"/>',
-    "wide blur": '<feGaussianBlur stdDeviation="6 2"/>',
-    "offset": '<feOffset dx="5" dy="-3"/>',
-    "color matrix": '<feColorMatrix type="saturate" values="0.3"/>',
-    "luminance to alpha": '<feColorMatrix type="luminanceToAlpha"/>',
-    "component transfer": '<feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="2.2"/>'
-                          '<feFuncG type="table" tableValues="0 1 0.3"/><feFuncA type="discrete" tableValues="0 0.5 1"/>'
-                          '<feFuncB type="linear" slope="0.5" intercept="0.2"/></feComponentTransfer>',
-    "flood": '<feFlood flood-color="teal" flood-opacity="0.5"/><feComposite in2="SourceGraphic" operator="in"/>',
-    "dilate": '<feMorphology operator="dilate" radius="3 1"/>',
-    "erode": '<feMorphology operator="erode" radius="2"/>',
-    "multiply": '<feOffset dx="8" dy="6" result="o"/><feBlend in="SourceGraphic" in2="o" mode="multiply"/>',
-    "hue": '<feFlood flood-color="purple" result="f"/><feBlend in="SourceGraphic" in2="f" mode="hue"/>',
-    "color dodge": '<feFlood flood-color="#808080" result="f"/><feBlend in="SourceGraphic" in2="f" mode="color-dodge"/>',
-    "xor": '<feOffset dx="10" dy="6" result="o"/><feComposite in="SourceGraphic" in2="o" operator="xor"/>',
-    "arithmetic": '<feOffset dx="10" dy="6" result="o"/><feComposite in="SourceGraphic" in2="o" operator="arithmetic" '
-                  'k1="0.5" k2="0.5" k3="0.5" k4="0.1"/>',
-    "merge": '<feOffset dx="6" dy="6" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/>'
-             '</feMerge>',
-    "convolve": '<feConvolveMatrix order="3" kernelMatrix="1 0 0 0 1 0 0 0 -1" bias="0.2"/>',
-    "displacement": '<feTurbulence baseFrequency="0.05" numOctaves="2" result="t"/><feDisplacementMap '
-                    'in="SourceGraphic" in2="t" scale="12" xChannelSelector="R" yChannelSelector="G"/>',
-    "turbulence": '<feTurbulence baseFrequency="0.03 0.06" numOctaves="3" seed="4"/>',
-    "fractal noise": '<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2"/>',
-    "image pixels": '<feImage x="10" y="10" width="40" height="30" xlink:href="{picture}"/>',
-    "image element": '<feImage xlink:href="#target"/>',
-    "tile": '<feOffset x="20" y="15" width="12" height="10"/><feTile/>',
-    "diffuse distant light": '<feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feDiffuseLighting surfaceScale="4" '
-                             'lighting-color="#ffcc88"><feDistantLight azimuth="45" elevation="40"/></feDiffuseLighting>',
-    "specular point light": '<feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feSpecularLighting surfaceScale="3" '
-                            'specularExponent="12"><fePointLight x="30" y="20" z="40"/></feSpecularLighting>',
-    "specular spot light": '<feSpecularLighting in="SourceAlpha" surfaceScale="2"><feSpotLight x="10" y="10" z="60" '
-                           'pointsAtX="60" pointsAtY="50" limitingConeAngle="30"/></feSpecularLighting>',
-    "fill paint": '<feComposite in="FillPaint" in2="SourceAlpha" operator="in"/>',
-    "background image": '<feBlend in="SourceGraphic" in2="BackgroundImage" mode="multiply"/>',
-    "bounding box units": '<feOffset dx="0.1" dy="0.05"/><feGaussianBlur stdDeviation="0.03"/>',
-    "srgb": '<feGaussianBlur stdDeviation="4"/><feColorMatrix type="hueRotate" values="90"/>',
-}
-ATTRIBUTES = {"bounding box units": 'primitiveUnits="objectBoundingBox"', "srgb": 'color-interpolation-filters="sRGB"',
-              "flood": 'color-interpolation-filters="sRGB"', "displacement": 'color-interpolation-filters="sRGB"'}
-"""Flood and displacement run in sRGB: skia's SVG renderer, which draws them on desktop, mixes them in sRGB."""
-
-
-def _primitive_document(name: str) -> svg.Document:
-    body = PRIMITIVES[name].format(picture=_picture_uri())
-    return svg.Document.from_string(
-        f'{SVG_HEAD}<defs><linearGradient id="g"><stop offset="0" stop-color="#3b82f6"/>'
-        '<stop offset="1" stop-color="#facc15"/></linearGradient><circle id="target" cx="40" cy="40" r="15" '
-        f'fill="orange"/></defs><filter id="f" {ATTRIBUTES.get(name, "")}>{body}</filter>'
-        '<g enable-background="new"><rect width="120" height="90" fill="#e2e8f0"/>'
-        '<rect x="60" y="0" width="60" height="45" fill="#14b8a6"/><g filter="url(#f)">'
-        '<rect x="20" y="15" width="50" height="40" fill="#ef4444" rx="6"/>'
-        '<circle cx="75" cy="55" r="22" fill="url(#g)" stroke="navy" stroke-width="2"/></g></g></svg>')
-
-
-def _preset_document(name: str, transform: str | None = None) -> svg.Document:
-    doc = svg.Document(120, 90)
-    doc.rect(0, 0, 120, 90, fill="#f1f5f9")
-    group = doc.add(svg.Group(filter=svg.filters.get(name)(), transform=transform))
-    group.add(svg.rect(20, 15, 50, 40, fill="#ef4444", rx=6))
-    group.add(svg.circle(75, 55, 22, fill=svg.LinearGradient.horizontal("#3b82f6", "#facc15")))
-    return doc
 
 
 def _premultiplied(pixels: np.ndarray) -> np.ndarray:
@@ -100,20 +27,24 @@ def _gap(make: object, scale: float = 1.0) -> float:
 
 @pytest.mark.parametrize("name", svg.filters.list())
 def test_each_filter_preset_draws_through_canvaskit_as_through_skia(canvaskit: object, name: str) -> None:
-    assert _gap(lambda: _preset_document(name)) <= MEAN_LIMIT
+    assert _gap(lambda: preset_document(name)) <= MEAN_LIMIT
 
 
 @pytest.mark.parametrize("scale", [1.0, 2.0])
 @pytest.mark.parametrize("name", sorted(PRIMITIVES))
 def test_each_filter_primitive_draws_through_canvaskit_as_through_skia(canvaskit: object, name: str,
                                                                        scale: float) -> None:
-    assert _gap(lambda: _primitive_document(name), scale) <= MEAN_LIMIT
+    assert _gap(lambda: primitive_document(name), scale) <= MEAN_LIMIT
 
 
 def test_a_turned_filter_runs_upright_and_is_turned_after(canvaskit: object) -> None:
-    assert _gap(lambda: _preset_document("drop_shadow", "rotate(25 60 45)")) <= MEAN_LIMIT
-    pixels = _preset_document("bevel", "rotate(25 60 45)").rasterize()
+    assert _gap(lambda: preset_document("drop_shadow", "rotate(25 60 45)")) <= MEAN_LIMIT
+    pixels = preset_document("bevel", "rotate(25 60 45)").rasterize()
     assert np.abs(pixels[45, 45, :3] - [0.945, 0.961, 0.976]).max() > 0.1
+
+
+def test_a_drawing_using_filters_like_the_demos_draws_through_canvaskit_as_through_skia(canvaskit: object) -> None:
+    assert _gap(filtered_demo) <= MEAN_LIMIT
 
 
 def test_runtime_color_filters_run_only_the_component_transfer(canvaskit: object) -> None:
