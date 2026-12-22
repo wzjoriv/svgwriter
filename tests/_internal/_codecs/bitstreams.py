@@ -142,3 +142,26 @@ def decode_stream(data: bytes, form: str, width: int, height: int) -> np.ndarray
     """The frames ffmpeg decodes from a raw IVF or Annex B stream."""
     out = _run([ffmpeg(), "-v", "error", "-f", form, "-i", "-", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], data)
     return np.frombuffer(out, np.uint8).reshape(-1, height, width, 4)
+
+
+def apng_frames(data: bytes) -> list[bytes]:
+    """Each frame of an animated PNG whose frames cover the whole image, as a PNG file of its own."""
+    import zlib
+
+    from svgwriter._internal._codecs._apng import png_chunks
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+    chunks = png_chunks(data)
+    header = next(body for kind, body in chunks if kind == b"IHDR")
+    frames: list[list[bytes]] = []
+    for kind, body in chunks:
+        if kind == b"fcTL":
+            frames.append([])
+        elif kind == b"IDAT":
+            frames[-1].append(body)
+        elif kind == b"fdAT":
+            frames[-1].append(body[4:])
+    return [data[:8] + chunk(b"IHDR", header) + b"".join(chunk(b"IDAT", part) for part in parts) + chunk(b"IEND", b"")
+            for parts in frames]
