@@ -262,7 +262,8 @@ def test_exporters_accept_png_options() -> None:
     for name in ("bmp", "gif", "ppm"):
         data = _doc().export(name, scale=2, padding=1, background="white", quality=50)
         assert Pixels.decode(data).shape == (20, 36)
-    assert Pixels.decode(_doc().export("gif", pixels=10)).shape == (10, 10)
+    assert Pixels.decode(_doc().export("gif", pixels=10)).shape == (5, 10)
+    assert Pixels.decode(_doc().export("gif", pixels=(10, 10))).shape == (10, 10)
 
 
 def test_gif_exporter_keeps_transparent_background() -> None:

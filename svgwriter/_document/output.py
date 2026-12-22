@@ -259,7 +259,8 @@ class Output:
         scale : float, optional
             Pixels per user unit. Defaults to 1.0.
         pixels : (int, int) or int, optional
-            Output size in pixels as ``(width, height)``, or one int for a square. Defaults to None, which
+            Output size in pixels as ``(width, height)``, or one int for the longer side (the other follows
+            the page's aspect). Defaults to None, which
             uses the document size times `scale`.
         padding : float, optional
             Margin around the content, in user units. Defaults to 0.0.
