@@ -56,7 +56,7 @@ from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
 from ..._internal._numbers import format_number
-from ..._internal._parts import PARTS, apply_edits, saved_edits
+from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.color.ramp import Ramp
@@ -475,7 +475,7 @@ def _params_of(element: Element, maker: Maker) -> dict[str, Any] | None:
             params[name] = value
     if isinstance(maker, FunctionComponent) and PARTS in element.__dict__:
         edits = saved_edits(element)
-        if edits:
+        if edits or callable(getattr(element, OWN_PARTS, None)):  # an icon also saves that its parts are its own
             params["parts"] = edits
     return params
 

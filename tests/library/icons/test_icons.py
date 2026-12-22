@@ -46,7 +46,7 @@ def test_every_icon_fits_the_grid_in_the_current_color(name: str, filled: bool) 
     paints = {str(element.get(key)) for element in drawn.iter() for key in ("fill", "stroke")
               if element.get(key) not in (None, "none")}
     assert paints == {INK}
-    assert drawn.parts and all(part in drawn.iter() for part in drawn.parts.values())
+    assert list(drawn.parts) and all(drawn.parts[name] in drawn.iter() for name in drawn.parts)
 
 
 def test_size_scales_but_keeps_the_stroke_in_grid_units() -> None:
@@ -63,7 +63,7 @@ def test_stroke_colors_the_filled_shapes_too() -> None:
 
 def test_parts_by_name_survive_a_clone() -> None:
     rain = svg.icon("rain").clone()
-    assert rain["drops"].tag == "path" and rain[0].tag == "g"
+    assert rain["drops"].tag == "path" and rain.parts.cloud is rain[0]
     with pytest.raises(KeyError, match="'cloud', 'drops'"):
         rain["sun"]
 
@@ -152,7 +152,7 @@ def test_reading_a_part_copies_the_drawing_in_for_that_placement_only() -> None:
 def test_boxes_match_the_drawing_at_every_size() -> None:
     for size in (16, 24, 48):
         linked, inline = svg.icon("search", size, stroke_width=1.5), svg.icon("search", size, stroke_width=1.5)
-        _ = inline.parts
+        _ = inline.parts.lens
         assert linked.bbox == pytest.approx(inline.bbox) and linked.visual_bbox == pytest.approx(inline.visual_bbox)
 
 
@@ -162,11 +162,19 @@ def test_icons_reopen_as_icons_under_their_full_name() -> None:
     edited = doc.add(svg.icon("sun")).translate(24, 0)
     edited["rays"].stroke = "orange"
     text = doc.to_string()
-    assert "&quot;weather.rain&quot;" in text and text.count('svgwriter:component="icon"') == 1
+    assert "&quot;weather.rain&quot;" in text and text.count('svgwriter:component="icon"') == 2
     back = svg.Document.from_string(text)
     assert isinstance(back[0], svg.icons.Icon) and back[0].name == "weather.rain" and back[0].linked
-    assert not isinstance(back[1], svg.icons.Icon)
+    assert isinstance(back[1], svg.icons.Icon) and not back[1].linked
+    assert str(back[1].parts.rays.stroke) == "orange"
     assert back.to_string() == text
+
+
+def test_a_placement_whose_parts_were_only_read_reopens_with_its_own_parts() -> None:
+    doc = svg.Document(24, 24)
+    _ = doc.add(svg.icon("sun")).parts.rays
+    back = svg.Document.from_string(doc.to_string())[0]
+    assert isinstance(back, svg.icons.Icon) and not back.linked
 
 
 def test_a_reopened_file_keeps_one_symbol_per_icon() -> None:

@@ -9,9 +9,9 @@ from collections.abc import Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast, overload
 
-from ..._internal._component import MADE_BY
 from ..._internal._constants import DEFINITION_KEY
 from ..._internal._generation import generation, set_generation
+from ..._internal._parts import Parts, adopt, part_map
 from ...model.elements import Element, Group, Symbol, Use
 from ._constants import BOARD, GRID, LINK, NAME, PART, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
 from ._registry import ICONS, IconDrawing
@@ -31,8 +31,9 @@ class Icon(Group):
     Made by :func:`svgwriter.icon`. Everything a :class:`~svgwriter.Group` does works on it. It holds a
     linked clone of the icon's symbol (a ``<use>``, see :meth:`~svgwriter.Element.clone`), which the
     document defines once however many times the icon is placed. A string index (``icon["drops"]``) or
-    :attr:`parts` first turns it into an unlinked clone (copy on write, :meth:`~svgwriter.Use.unlinked`),
-    so a part can be restyled or animated without changing the other placements.
+    :attr:`parts` first turns it into an unlinked clone (copy on write, :meth:`~svgwriter.Use.unlinked`):
+    the parts become the icon's own children, so a part can be restyled or animated without changing the
+    other placements, and its edits are saved with the icon.
 
     Examples
     --------
@@ -40,8 +41,8 @@ class Icon(Group):
     >>> rain = svg.icon("rain")
     >>> rain.name, rain[0].tag
     ('weather.rain', 'use')
-    >>> rain["drops"].tag, rain[0].tag
-    ('path', 'g')
+    >>> rain["drops"].tag, [child.tag for child in rain]
+    ('path', ['path', 'path'])
     """
 
     @property
@@ -72,22 +73,18 @@ class Icon(Group):
         return self._link() is not None
 
     @property
-    def parts(self) -> dict[str, Element]:
-        """The named parts, by name, in drawing order; reading them gives the icon its own copy of the drawing.
+    def parts(self) -> Parts:
+        """The named parts (``icon.parts.drops``, ``icon.parts["drops"]``); reading one makes the drawing the icon's own.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.icon("sun").parts)
+        >>> sun = svg.icon("sun")
+        >>> list(sun.parts)
         ['rays', 'disc']
+        >>> sun.parts.rays.stroke = "orange"
         """
-        self._inline()
-        found: dict[str, Element] = {}
-        for element in self.iter():
-            label = element.__dict__.get(PART)
-            if isinstance(label, str):
-                found.setdefault(label, element)
-        return found
+        return Parts(self)
 
     @overload
     def __getitem__(self, index: int) -> Element: ...
@@ -96,7 +93,7 @@ class Icon(Group):
     @overload
     def __getitem__(self, index: str) -> Element: ...
     def __getitem__(self, index: int | slice | str) -> Element | list[Element]:
-        """A child by position, or a named part by name (copying the drawing in first).
+        """A child by position, or a named part by name (making the drawing the icon's own first).
 
         Raises
         ------
@@ -105,11 +102,11 @@ class Icon(Group):
         """
         if not isinstance(index, str):
             return super().__getitem__(index)
-        parts = self.parts
+        parts = part_map(self)
         if index not in parts:
             names = ", ".join(map(repr, parts)) or "none"
             raise KeyError(f"icon {self.name!r} has no part {index!r}; its parts are {names}")
-        return parts[index]
+        return parts[index]  # type: ignore[no-any-return]
 
     def _link(self) -> Use | None:
         """The ``<use>`` showing the icon's symbol, or None once the drawing is inline."""
@@ -167,8 +164,8 @@ class Icon(Group):
         self.__dict__[BOARD] = (key, board)
         return board
 
-    def _inline(self) -> None:
-        """Turn the linked clone of the symbol into an unlinked one, drawn the same: this placement's own."""
+    def _own_parts(self) -> None:
+        """Turn the linked clone into an unlinked one whose pieces are the icon's children, named as drawn."""
         link = self._link()
         if link is None:
             return
@@ -176,9 +173,18 @@ class Icon(Group):
         self.__dict__.pop(BOARD, None)
         at = self.children.index(link)
         self.remove(link)
-        self.insert(at, board)
-        self.__dict__.pop(MADE_BY, None)
-
+        if board.attributes.keys() - {"transform"}:
+            self.insert(at, board)  # the <use> carried attributes of its own: keep them on one group
+            return
+        named: dict[str, Element] = {}
+        for offset, piece in enumerate([child for child in board.children if isinstance(child, Element)]):
+            board.remove(piece)
+            piece.matrix = board.matrix @ piece.matrix  # type: ignore[attr-defined]
+            self.insert(at + offset, piece)
+            label = piece.__dict__.get(PART)
+            if isinstance(label, str):
+                named.setdefault(label, piece)
+        adopt(self, named)
 
 def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: Any) -> Icon:
     """Place the icon *name*, *size* wide and tall, in the current color.
@@ -220,8 +226,8 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
 
     Notes
     -----
-    The icon is a component (``icon``): a saved file keeps the name and size and opens as the icon again.
-    One whose parts were read or changed is saved as its drawing.
+    The icon is a component (``icon``): a saved file keeps the name and size, and the edits of its parts,
+    and opens as the icon again.
 
     Examples
     --------

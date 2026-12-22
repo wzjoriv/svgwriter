@@ -81,10 +81,10 @@ without a solid variant draws its outline.
 
 ## Named parts
 
-An icon's pieces are named parts, reached with a string index (`icon["drops"]`) or all at once through
-`icon.parts`. Reading them gives that placement its own copy of the drawing in place of the `<use>` (copy on
-write; `icon.linked` turns False), so a part can be colored or animated on its own without changing the other
-placements:
+An icon's pieces are named parts, reached with a string index (`icon["drops"]`) or through `icon.parts`
+(`icon.parts.drops`, `list(icon.parts)`), as for charts and other components. Reading one turns that
+placement's `<use>` into its own copy of the drawing (copy on write; `icon.linked` turns False), so a part can
+be colored or animated on its own without changing the other placements:
 
 ```python
 doc = svg.Document(64, 64)
@@ -95,7 +95,7 @@ rain["drops"].animate.translate(-1, 3, duration=0.8, repeat="indefinite")
 print(list(rain.parts))
 ```
 
-Such a placement saves as the drawing it now is, not as the icon. Clouds hide what is behind them with a clear gap (`weather.partly_cloudy`, `weather.clouds`), so a part in
+A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (`weather.partly_cloudy`, `weather.clouds`), so a part in
 front can take another color and still read cleanly.
 
 ## Icons as markers
