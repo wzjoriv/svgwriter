@@ -18,7 +18,15 @@ from ctypes import wintypes
 from typing import Any
 
 from ...._internal._errors import ClipboardError
-from .._constants import CF_ENHMETAFILE, CF_NAMES, HANDLE_FORMATS, HTML_FORMAT, OPEN_ATTEMPTS, OPEN_PAUSE, SYNTHESIZED
+from .._constants import (
+    CF_ENHMETAFILE,
+    CF_NAMES,
+    HANDLE_FORMATS,
+    HTML_FORMAT,
+    OPEN_ATTEMPTS,
+    OPEN_PAUSE,
+    SYNTHESIZED,
+)
 from ._base import Backend
 
 __all__ = ["WindowsBackend", "dib_from_png", "html_fragment", "html_from_fragment", "png_from_dib"]

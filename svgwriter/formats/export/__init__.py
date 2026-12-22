@@ -36,7 +36,21 @@ def load_formats() -> None:
     >>> from svgwriter.formats.export import load_formats
     >>> load_formats()
     """
-    from . import _diagram, _drawio, _geo, _html, _metafile, _office, _plotter, _raster, _scene, _svg, _text, _vector, _video  # noqa: F401
+    from . import (  # noqa: F401
+        _diagram,
+        _drawio,
+        _geo,
+        _html,
+        _metafile,
+        _office,
+        _plotter,
+        _raster,
+        _scene,
+        _svg,
+        _text,
+        _vector,
+        _video,
+    )
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
