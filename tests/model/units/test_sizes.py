@@ -176,5 +176,7 @@ def test_resolve_size_takes_a_pair_and_rejects_other_shapes() -> None:
 def test_a_size_draws_as_its_page_outline() -> None:
     doc = svg.Document()
     doc.add(svg.sizes.a4)
-    page = doc.root.find("rect")
-    assert page is not None and page.get("height") > page.get("width")
+    page = doc.root.find(svg.Rect)
+    assert page is not None
+    box = page.bbox
+    assert box is not None and box.height > box.width

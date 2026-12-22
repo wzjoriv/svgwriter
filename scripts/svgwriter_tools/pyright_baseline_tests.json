@@ -27,11 +27,6 @@
   "reportArgumentType": 4,
   "reportOptionalMemberAccess": 1
  },
- "tests/_document/test_sizes.py": {
-  "reportArgumentType": 2,
-  "reportAttributeAccessIssue": 2,
-  "reportOptionalMemberAccess": 12
- },
  "tests/_internal/_animation/test_easing.py": {
   "reportArgumentType": 1,
   "reportAttributeAccessIssue": 7,
@@ -240,9 +235,6 @@
  },
  "tests/formats/export/test_vector_fallback.py": {
   "reportArgumentType": 1,
-  "reportOperatorIssue": 1
- },
- "tests/formats/inkscape/test_extension.py": {
   "reportOperatorIssue": 1
  },
  "tests/formats/inkscape/test_inkscape.py": {
@@ -638,6 +630,11 @@
   "reportAttributeAccessIssue": 9,
   "reportOperatorIssue": 1,
   "reportOptionalMemberAccess": 16
+ },
+ "tests/model/units/test_sizes.py": {
+  "reportArgumentType": 2,
+  "reportAttributeAccessIssue": 2,
+  "reportOptionalMemberAccess": 12
  },
  "tests/model/units/test_unit_arrays.py": {
   "reportArgumentType": 1,
