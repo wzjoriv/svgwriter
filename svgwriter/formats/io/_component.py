@@ -48,6 +48,9 @@ from ..._internal._constants import (
     NOTEBOOK_SCOPE_RE,
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
+    SCOPE_ATTRIBUTES,
+    SCOPE_CLASS_PREFIX,
+    SCOPE_ROLE,
     SVG_NS,
     URL_REFERENCE_RE,
 )
@@ -171,8 +174,8 @@ def _text(text: str | None) -> str:
     return " ".join(text.split()) if text else ""
 
 
-_INK_CLASS: Final = f"role-{INK_ROLE}"
-"""The class writing gives strokeless lines; it is a write-time default, not an edit."""
+_WRITTEN_CLASSES: Final = frozenset({f"{ROLE_CLASS_PREFIX}{INK_ROLE}", f"{ROLE_CLASS_PREFIX}{SCOPE_ROLE}"})
+"""The classes writing gives strokeless lines and theme scopes; write-time defaults, not edits."""
 
 
 def _classes(node: ET.Element) -> tuple[list[str], bool]:
@@ -184,7 +187,7 @@ def _classes(node: ET.Element) -> tuple[list[str], bool]:
         else:
             plain = NOTEBOOK_SCOPE_RE.sub("", name)
             names.append(plain if plain.startswith(ROLE_CLASS_PREFIX) else name)
-    return [name for name in names if name != _INK_CLASS], filtered
+    return [name for name in names if name not in _WRITTEN_CLASSES and not name.startswith(SCOPE_CLASS_PREFIX)], filtered
 
 
 def _has_role(classes: list[str]) -> bool:
@@ -661,8 +664,10 @@ def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
 
 
 def _strip(element: Element, prefixes: set[str]) -> None:
+    """Drop *element*'s component data; the attributes of a theme scope stay."""
     for key in [key for key in element.attributes
-                if key.partition(":")[0] in prefixes or (key.startswith("{") and is_component_uri(key[1:]))]:
+                if (key.partition(":")[0] in prefixes or (key.startswith("{") and is_component_uri(key[1:])))
+                and split_name(key)[1] not in SCOPE_ATTRIBUTES]:
         del element.attributes[key]
 
 

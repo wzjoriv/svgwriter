@@ -373,8 +373,7 @@
  },
  "tests/library/test_paints.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 3,
-  "reportOptionalMemberAccess": 7
+  "reportAttributeAccessIssue": 3
  },
  "tests/model/attributes/test_cascade.py": {
   "reportArgumentType": 4,
