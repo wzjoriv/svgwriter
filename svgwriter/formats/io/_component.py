@@ -814,13 +814,25 @@ def _swap(old: Element, new: Element, references: _References, *, final: bool = 
     index = next(i for i, child in enumerate(parent.children) if child is old)
     parent.children[index] = new
     object.__setattr__(new, "parent", parent)
+    place: tuple[Element, int, set[int]] | None = None
     if final:
         kept = {ref for node in new.iter() for ref in _pointed(node, named=True)}
         orphans = {ref for ref in gone if references[ref] <= 0 and ref not in kept}
         for defs in [child for child in parent.root.children if isinstance(child, Element) and child.tag == "defs"]:
             for target in [child for child in defs.children if isinstance(child, Element) and str(child.id) in orphans]:
+                at = defs.children.index(target)
                 defs.remove(target)
+                if place is None or place[0] is defs and at < place[1]:
+                    place = (defs, at, set())
+        if place is not None:
+            place[2].update(id(child) for child in place[0].children)
     parent._define_references(new)  # gradients and markers the rebuilt object made join the file's <defs>
+    if place is not None:
+        defs, at, before = place
+        added = [child for child in defs.children if id(child) not in before]
+        for offset, child in enumerate(added):  # the rebuilt definitions take the place of the ones they replace
+            defs.children.remove(child)
+            defs.children.insert(at + offset, child)
     references.count(new, 1)
     return None
 

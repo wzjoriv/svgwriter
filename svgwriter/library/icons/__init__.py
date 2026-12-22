@@ -19,9 +19,12 @@ Examples
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
+from ..._internal._component import COMPONENTS as _COMPONENTS
+from ..._internal._component import recorded as _recorded
 from ..._internal._presets import browsing, catalog
+from ._constants import PREVIEW_SIZE as _PREVIEW_SIZE
 from ._icon import Icon, icon
 from ._registry import ICONS
 
@@ -31,6 +34,19 @@ if TYPE_CHECKING:
     from ._registry import IconDrawing
 
 __all__ = ["Icon", "get", "icon", "list", "swatches"]
+
+
+
+def _full_name(args: tuple[Any, ...], kwargs: dict[str, Any]) -> tuple[tuple[Any, ...], dict[str, Any]]:
+    """The arguments of an ``icon`` call with the name as the full one, so the file reopens the same icon."""
+    if args:
+        return (ICONS.resolve(args[0]) or args[0], *args[1:]), kwargs
+    return args, {**kwargs, "name": ICONS.resolve(kwargs["name"]) or kwargs["name"]}
+
+
+icon = _recorded("icon", category="icons", preview=lambda: icon("weather.partly_cloudy", _PREVIEW_SIZE),
+                 saved=_full_name)(icon)
+_COMPONENTS.seal()
 
 __getattr__, __dir__ = catalog(ICONS, __name__)
 get: Callable[[str], IconDrawing]

@@ -1,34 +1,46 @@
 """
-Making icons: :func:`icon` draws a registered icon into an :class:`Icon` group with its parts named.
+Making icons: :func:`icon` places a registered icon's ``<symbol>`` through a ``<use>`` in an :class:`Icon` group.
 """
 
 from __future__ import annotations
 
 import inspect
-from collections.abc import Iterable, Mapping
-from typing import Any, cast, overload
+from collections.abc import Iterable, Iterator, Mapping
+from contextlib import contextmanager
+from typing import TYPE_CHECKING, Any, cast, overload
 
-from ...model.elements import Element, Group
-from ._constants import GRID, NAME, PART, STYLE
+from ..._internal._component import MADE_BY
+from ..._internal._constants import DEFINITION_KEY
+from ...model.elements import Element, Group, Symbol, Use
+from ._constants import BOARD, GRID, LINK, NAME, PART, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
 from ._registry import ICONS, IconDrawing
+
+if TYPE_CHECKING:
+    from ...model.pathdata.data import BBox, PathData
 
 __all__ = ["Icon", "icon"]
 
+_TEMPLATES: dict[tuple[str, bool, IconDrawing], Symbol] = {}
+"""The symbol of each icon drawn so far, by full name, variant and drawing function; placements use copies."""
+
 
 class Icon(Group):
-    """A drawn icon: a group *size* wide whose pieces are reached by part name (``icon["drops"]``).
+    """A placed icon: a group *size* wide showing the icon's shared ``<symbol>``, its pieces reached by part name.
 
-    Made by :func:`svgwriter.icon`. Everything a :class:`~svgwriter.Group` does works on it; a string index
-    returns a named part, so a part can be restyled or animated on its own.
+    Made by :func:`svgwriter.icon`. Everything a :class:`~svgwriter.Group` does works on it. It holds a
+    linked clone of the icon's symbol (a ``<use>``, see :meth:`~svgwriter.Element.clone`), which the
+    document defines once however many times the icon is placed. A string index (``icon["drops"]``) or
+    :attr:`parts` first turns it into an unlinked clone (copy on write, :meth:`~svgwriter.Use.unlinked`),
+    so a part can be restyled or animated without changing the other placements.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> rain = svg.icon("rain")
-    >>> rain.name, sorted(rain.parts)
-    ('weather.rain', ['cloud', 'drops'])
-    >>> rain["drops"].tag
-    'path'
+    >>> rain.name, rain[0].tag
+    ('weather.rain', 'use')
+    >>> rain["drops"].tag, rain[0].tag
+    ('path', 'g')
     """
 
     @property
@@ -44,8 +56,23 @@ class Icon(Group):
         return str(self.__dict__.get(NAME, ""))
 
     @property
+    def linked(self) -> bool:
+        """Whether the icon still shows the shared symbol: False once a part was read and the drawing copied in.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> sun = svg.icon("sun")
+        >>> before = sun.linked
+        >>> _ = sun["rays"]
+        >>> before, sun.linked
+        (True, False)
+        """
+        return self._link() is not None
+
+    @property
     def parts(self) -> dict[str, Element]:
-        """The named parts, by name, in drawing order.
+        """The named parts, by name, in drawing order; reading them gives the icon its own copy of the drawing.
 
         Examples
         --------
@@ -53,6 +80,7 @@ class Icon(Group):
         >>> list(svg.icon("sun").parts)
         ['rays', 'disc']
         """
+        self._inline()
         found: dict[str, Element] = {}
         for element in self.iter():
             label = element.__dict__.get(PART)
@@ -67,7 +95,7 @@ class Icon(Group):
     @overload
     def __getitem__(self, index: str) -> Element: ...
     def __getitem__(self, index: int | slice | str) -> Element | list[Element]:
-        """A child by position, or a named part by name.
+        """A child by position, or a named part by name (copying the drawing in first).
 
         Raises
         ------
@@ -82,19 +110,79 @@ class Icon(Group):
             raise KeyError(f"icon {self.name!r} has no part {index!r}; its parts are {names}")
         return parts[index]
 
+    def _link(self) -> Use | None:
+        """The ``<use>`` showing the icon's symbol, or None once the drawing is inline."""
+        for child in self.children:
+            if isinstance(child, Use) and LINK in child.__dict__:
+                return child
+        return None
+
+    def _local_bbox(self) -> BBox | None:
+        with self._drawing_in():
+            return super()._local_bbox()
+
+    def _visual_bbox(self) -> BBox | None:
+        with self._drawing_in():
+            return super()._visual_bbox()
+
+    def local_outline(self) -> PathData:
+        """Union of the outlines of the icon's drawing and any other children."""
+        with self._drawing_in():
+            return super().local_outline()
+
+    @contextmanager
+    def _drawing_in(self) -> Iterator[None]:
+        """Measure with the drawing in place of the ``<use>``, styled as the symbol is drawn here."""
+        link = self._link()
+        if link is None:
+            yield
+            return
+        board = self._board(link)
+        at = self.children.index(link)
+        object.__setattr__(board, "parent", self)
+        list.__setitem__(self.children, at, board)
+        try:
+            yield
+        finally:
+            list.__setitem__(self.children, at, link)
+            object.__setattr__(board, "parent", None)
+
+    def _board(self, link: Use) -> Group:
+        """The unlinked copy of the ``<use>``, kept for measuring until it changes."""
+        key = (id(self), id(link.referenced()), link.width, link.height)
+        kept = self.__dict__.get(BOARD)
+        if kept is not None and kept[0] == key:
+            return cast("Group", kept[1])
+        board = link.unlinked()
+        self.__dict__[BOARD] = (key, board)
+        return board
+
+    def _inline(self) -> None:
+        """Turn the linked clone of the symbol into an unlinked one, drawn the same: this placement's own."""
+        link = self._link()
+        if link is None:
+            return
+        board = link.unlinked()
+        self.__dict__.pop(BOARD, None)
+        at = self.children.index(link)
+        self.remove(link)
+        self.insert(at, board)
+        self.__dict__.pop(MADE_BY, None)
 
 def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: Any) -> Icon:
-    """Draw the icon *name*, *size* wide and tall, in the current color.
+    """Place the icon *name*, *size* wide and tall, in the current color.
 
     Every icon is drawn on a 24-unit grid with round-capped 2-unit strokes in ``currentColor``, so the
     color comes from ``color=`` (or ``stroke=``), a theme role that sets ``color`` or the parent's color.
-    Stroke widths stay in grid units at every size.
+    Stroke widths stay in grid units at every size. The drawing is a ``<symbol>`` the document defines once
+    per icon (and once more for its solid variant); each placement is a ``<use>`` of it. Reading a part
+    (``icon["drops"]``) gives that placement its own copy of the drawing to restyle or animate.
 
     Parameters
     ----------
     name : str
-        The icon's full name (``"weather.rain"``) or the last part of it when no other icon ends with it
-        (``"rain"``). ``svg.icons.list()`` names them all.
+        The icon's full name (``"weather.rain"``) or the last part of it when it finds one icon (``"rain"``).
+        ``svg.icons.list()`` names them all.
     size : float, optional
         Width and height in user units. Defaults to 24, one user unit per grid unit.
     filled : bool, optional
@@ -119,13 +207,19 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
     svgwriter.icons : Browse the icons (``list``, ``get``, ``swatches``).
     svgwriter.registry.icon : Add your own.
 
+    Notes
+    -----
+    The icon is a component (``icon``): a saved file keeps the name and size and opens as the icon again.
+    One whose parts were read or changed is saved as its drawing.
+
     Examples
     --------
     >>> import svgwriter as svg
-    >>> doc = svg.Document(48, 48)
+    >>> doc = svg.Document(96, 48)
     >>> rain = doc.add(svg.icon("rain", size=48, color="steelblue"))
-    >>> rain.name, str(rain.get("color"))
-    ('weather.rain', 'steelblue')
+    >>> more = doc.add(svg.icon("rain", size=48)).translate(48, 0)
+    >>> rain.name, str(rain.get("color")), doc.to_string().count("<symbol")
+    ('weather.rain', 'steelblue', 1)
     >>> svg.icon("heart", filled=True)["heart"].get("fill")
     'currentColor'
     """
@@ -137,23 +231,37 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
         style["stroke"] = STYLE["stroke"]
     holder = Icon(**style)
     cast("dict[str, Any]", holder.__dict__)[NAME] = full
-    board = holder.group()
+    solid = filled and _takes_filled(draw)
+    link = _symbol(full, draw, solid).clone(linked=True)
     if size != GRID:
-        board.scale(size / GRID, about=(0, 0))
-    _fill(board, _drawn(draw, filled=filled))
+        link.width = link.height = size
+    link.__dict__[LINK] = True
+    holder.add(link)
     return holder
 
 
-def _drawn(draw: IconDrawing, *, filled: bool) -> Any:
-    """What *draw* returns, asking for the solid variant when it takes ``filled``."""
+def _symbol(full: str, draw: IconDrawing, filled: bool) -> Symbol:
+    """A fresh copy of the symbol drawing icon *full*, made the first time it is asked for."""
+    key = (full, filled, draw)
+    template = _TEMPLATES.get(key)
+    if template is None:
+        template = Symbol(view_box=(0, 0, GRID, GRID), id=SYMBOL_PREFIX + full.replace(".", "-")
+                          + (VARIANT_SUFFIX if filled else ""))
+        _fill(template, draw(filled=True) if filled else draw())
+        template.__dict__[DEFINITION_KEY] = key
+        _TEMPLATES[key] = template
+    return cast("Symbol", template.clone())
+
+
+def _takes_filled(draw: IconDrawing) -> bool:
+    """Whether *draw* has a solid variant (takes ``filled``)."""
     try:
-        takes = "filled" in inspect.signature(draw).parameters
+        return "filled" in inspect.signature(draw).parameters
     except (TypeError, ValueError):
-        takes = False
-    return draw(filled=filled) if takes else draw()
+        return False
 
 
-def _fill(board: Group, drawn: Any) -> None:
+def _fill(board: Element, drawn: Any) -> None:
     """Add what a drawing function returned: a mapping of part names to pieces, an element or a list."""
     if isinstance(drawn, Mapping):
         for label, piece in drawn.items():
