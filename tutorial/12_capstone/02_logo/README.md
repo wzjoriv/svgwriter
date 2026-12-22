@@ -12,19 +12,31 @@ import svgwriter as svg
 The logo is a function of a theme, so its colors come from the theme's palette. With a single ink
 (the `mono` theme) the mark is cut out of the tile instead.
 
+Every measure is a share of the tile, so the logo is drawn the way you would describe it: a rounded
+tile, an arch whose feet and peak sit at set places from the tile's center, and a dot hanging in the
+arch.
+
 ```python
 SIZE = 100.0
 PADDING = 4.0
 VARIANTS = ("light", "dark", "mono")
+CORNER = 0.22
+STROKE = 0.12
+DOT = 0.07
+DOT_DROP = 5 / 7
+STANDING = ((-0.22, 0.18), (0.0, -0.24), (0.22, 0.18))
+STRIDE = ((-0.24, 0.20), (0.05, -0.24), (0.22, 0.14))
 
 
-def logo(theme: svg.Theme | str = "light") -> svg.Document:
+def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Document:
     """The logo as a document, colored by a theme.
 
     Parameters
     ----------
     theme : Theme or str
         A theme or the name of a registered one (``"light"``, ``"dark"``, ``"mono"``, ...).
+    stride : bool, optional
+        Draw the occasional alternative mark, leaning forward mid-stride. Defaults to False.
 
     Returns
     -------
@@ -33,10 +45,13 @@ def logo(theme: svg.Theme | str = "light") -> svg.Document:
     """
     palette = svg.Theme.of(theme).palette
     doc = svg.Document(root=svg.Svg(view_box=(-SIZE / 2, -SIZE / 2, SIZE, SIZE)))
-    ground = svg.rect(-SIZE / 2, -SIZE / 2, SIZE, SIZE, rx=SIZE * 0.22)
-    pen = svg.path().move_to(-22, 18).line_to(0, -24).line_to(22, 18)
-    mark = pen.to_path(stroke="black", stroke_width=12, fill="none").stroked(12)
-    dot = svg.circle(0, 6, 7)
+    ground = svg.rect(width=SIZE, height=SIZE, rx=SIZE * CORNER)
+    ground.center = (0, 0)
+    left, apex, right = (ground.center + (x * SIZE, y * SIZE) for x, y in (STRIDE if stride else STANDING))
+    mark = svg.path().move_to(left).line_to(apex).line_to(right).to_path().stroked(SIZE * STROKE)
+    feet = (left + right) / 2
+    dot = svg.circle(r=SIZE * DOT)
+    dot.center = apex + (feet - apex) * DOT_DROP
     if palette.accent.hex == palette.primary.hex:
         doc += (ground - mark - dot).update(fill=palette.primary)
         return doc
@@ -70,13 +85,21 @@ logo("mono")
 
 <p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Logo" width="480"></p>
 
+The occasional alternative: the same mark leaning forward mid-stride.
+
+```python
+logo(stride=True)
+```
+
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Logo" width="480"></p>
+
 Any theme works, including a variant made on the spot.
 
 ```python
 logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#f472b6"}))
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Logo" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Logo" width="480"></p>
 
 Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
 and app icons. Next: [12.3 Project: brand
@@ -86,6 +109,7 @@ kit](../03_project_brand_kit/) puts the whole course together in a brand kit.
 if __name__ == "__main__":
     for variant in VARIANTS:
         logo(variant).save(f"02_logo-{variant}.svg")
+    logo(stride=True).save("02_logo-stride.svg")
     light = logo()
     for size in (16, 32, 48, 64, 128, 256, 512, 1024):
         light.save(f"02_logo-{size}.png", pixels=size, padding=PADDING)

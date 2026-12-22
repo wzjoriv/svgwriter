@@ -121,7 +121,8 @@ class Registry(Generic[T], Pictured):
         Raises
         ------
         ValueError
-            If the name is taken and `replace` is False; the message names the owner.
+            If the name is taken and `replace` is False (the message names the owner), or is a method of the
+            catalogs (``show``, ``list``, ``get``, ``find``, ``swatches``, ...), which would hide the entry.
         """
 
         def decorate(entry: T) -> T:
@@ -150,6 +151,9 @@ class Registry(Generic[T], Pictured):
         included, before or after it sets off the loading of the built-ins), or by the registry's own loader of
         built-ins, is stored as built in with them.
         """
+        if not name.startswith("_") and hasattr(Catalog, name):
+            raise ValueError(f"{self.kind} name {name!r} is reserved: it is a method of the catalog "
+                             f"(svg.<catalog>.{name}), so the entry could not be reached as an attribute; pick another name")
         if (self._loading or importing_library(item)) and name not in self.builtins:
             return self._add_builtin(name, item)
         self._builtins()

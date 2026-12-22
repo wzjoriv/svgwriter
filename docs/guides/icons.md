@@ -1,8 +1,9 @@
 # Icons
 
-`svg.icon(name)` draws one of about sixty built-in icons: weather, interface controls and arrows. Each is
-drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so icons from the three sets sit
-together and take their color from wherever they are placed.
+`svg.icon(name)` places one of about seventy built-in icons: weather, interface controls, arrows and the
+`svg.paths` shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
+icons from every set sit together and take their color from wherever they are placed. How icons differ from
+shapes, frames and layouts is in [Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components).
 
 ```python
 import svgwriter as svg
@@ -20,9 +21,42 @@ for index, name in enumerate(["sun", "rain", "storm", "search", "settings", "arr
 sheet = svg.icons.swatches()
 ```
 
-Names have a set and a name, joined by a dot: `weather.rain`, `ui.search`, `arrows.left`. The name alone finds
-an icon when no other icon ends with it, so `svg.icon("rain")` is `svg.icon("weather.rain")`; a name two
-icons share raises an error that lists both. A misspelled name suggests the closest ones.
+Names have a set and a name, joined by a dot: `weather.rain`, `ui.search`, `arrows.left`, `shapes.spiral`.
+The name alone finds an icon when no other icon ends with it, so `svg.icon("rain")` is
+`svg.icon("weather.rain")`; a name two icons share raises an error that lists both. A misspelled name
+suggests the closest ones.
+
+## Shapes as icons
+
+The `shapes.` set holds the `svg.paths` shapes (`heart`, `star`, `gear`, `arrow`, `cross`, `spiral`, `wave`,
+`grid`, `regular_polygon`, `rounded_rect`, `callout`), drawn on the grid in icon style by the same functions:
+`svg.icon("shapes.heart")` is the outline `svg.paths.heart(12, 12, 18)` draws. The closed ones have a solid
+variant. A short name gives way to the other sets: `"heart"` and `"star"` are `ui.heart` and `ui.star`,
+while `"spiral"` finds `shapes.spiral`.
+
+```python
+doc = svg.Document(200, 40)
+for index, name in enumerate(["shapes.heart", "shapes.star", "gear", "spiral", "wave", "shapes.arrow"]):
+    doc.add(svg.icon(name, size=28, color="#0f766e")).translate(6 + 33 * index, 6)
+```
+
+## One symbol, many placements
+
+The first `svg.icon("rain")` in a document defines one `<symbol id="icon-weather-rain">` (its 24-unit grid
+is the `viewBox`), and every placement is a `<use>` of it inside the icon's group, so a page of forty rain
+icons holds the drawing once. The solid variant is a second symbol. Everything else works as for any group:
+boxes, layouts, `fit`, export to PNG, PDF, PowerPoint and the other formats.
+
+```python
+doc = svg.Document(120, 24)
+for index in range(5):
+    doc.add(svg.icon("rain", size=20, color="steelblue")).translate(24 * index, 2)
+print(doc.to_string().count("<symbol"), doc.to_string().count("<use"))  # 1 5
+```
+
+An icon is a placed linked clone (`symbol.clone(linked=True)`); reading a part turns it into an unlinked
+clone ([Named parts](#named-parts)). It is also a component: a saved file keeps the name and size and opens as
+the icon again.
 
 ## Size, color and weight
 
@@ -47,8 +81,10 @@ without a solid variant draws its outline.
 
 ## Named parts
 
-An icon's pieces are named parts, reached with a string index (`icon["drops"]`) or all at once through
-`icon.parts`. A part can be colored or animated on its own without redrawing the icon:
+An icon's pieces are named parts, reached with a string index (`icon["drops"]`) or through `icon.parts`
+(`icon.parts.drops`, `list(icon.parts)`), as for charts and other components. Reading one turns that
+placement's `<use>` into its own copy of the drawing (copy on write; `icon.linked` turns False), so a part can
+be colored or animated on its own without changing the other placements:
 
 ```python
 doc = svg.Document(64, 64)
@@ -59,8 +95,21 @@ rain["drops"].animate.translate(-1, 3, duration=0.8, repeat="indefinite")
 print(list(rain.parts))
 ```
 
-Clouds hide what is behind them with a clear gap (`weather.partly_cloudy`, `weather.clouds`), so a part in
+A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (`weather.partly_cloudy`, `weather.clouds`), so a part in
 front can take another color and still read cleanly.
+
+## Icons as markers
+
+An icon, like any drawn element, can end a line: `marker_end=svg.icon(...)` wraps it in a `<marker>` that
+turns with the line, five stroke widths across, and paints it in the line's stroke color unless the icon has a
+`color=` of its own. The marker shows the icon's one `<symbol>` too. `svg.Marker(icon, anchor=, size=)` sets
+the point on the vertex and the size in stroke widths ([markers](presets.md#markers)).
+
+```python
+doc = svg.Document(160, 40)
+doc.path("M10 30 C50 0 90 40 140 12", fill="none", stroke="#be123c", stroke_width=2,
+         marker_end=svg.icon("heart", filled=True))
+```
 
 ## Your own icon
 

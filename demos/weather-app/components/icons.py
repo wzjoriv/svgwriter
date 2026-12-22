@@ -17,7 +17,7 @@ LABELS = {"sunny": "Sunny", "clear-night": "Clear", "partly": "Partly cloudy", "
 def icon(condition: str, size: float) -> svg.icons.Icon:
     """The icon for *condition*, a *size* by *size* group with its corner at the origin."""
     drawn = svg.icon(ICONS[condition], size, filled=True)
-    for name, part in drawn.parts.items():
-        part.as_role("icon.cloud.dark" if name == "cloud" and condition in DARK else ROLES[name])
+    for name in drawn.parts:
+        drawn.parts[name].as_role("icon.cloud.dark" if name == "cloud" and condition in DARK else ROLES[name])
     drawn.add(svg.rect(0, 0, size, size, fill="none", stroke="none"))
     return drawn
