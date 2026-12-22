@@ -12,6 +12,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
 from svgwriter.library.scene3d._math import face_normals
 from svgwriter.library.scene3d.render import bsp, render
 from svgwriter.library.scene3d.render.project import collect
@@ -53,11 +54,12 @@ def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int)
     return color.reshape(size, size, 3)
 
 
-def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options) -> float:
+def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, reference: scene3d.Node | None = None,
+              **options) -> float:
     doc = svg.Document(SIZE, SIZE)
     doc.add(scene3d.View3D(world, camera, width=SIZE, height=SIZE, background="white", **options))
     drawn = doc.to_object("numpy")[..., :3].astype(float) * 255
-    expected = _ray_cast(world, camera, SIZE)
+    expected = _ray_cast(world if reference is None else reference, camera, SIZE)
     same = np.ones(expected.shape[:2], dtype=bool)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
@@ -65,6 +67,33 @@ def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options)
     same[[0, -1], :] = same[:, [0, -1]] = False
     wrong = (np.abs(drawn - expected).max(axis=-1) > 40) & same
     return float(wrong.sum() / same.sum())
+
+
+def _letters(convex: bool) -> scene3d.World:
+    """Two words passing through each other, fronts and backs in one color and sides in another; with
+    *convex*, every face is cut into the convex pieces the renderer paints (for the ray cast)."""
+    world = scene3d.World()
+    for content, turn, (cap, side) in (("e3", 0, ("#2040d0", "#d03020")), ("%B", 35, ("#20a040", "#c0a020"))):
+        word = scene3d.text(content, depth=0.4, size=1.4, font_family=FONT)
+        faces = word.face_list()
+        if convex:
+            split = word._convex_split()
+            assert split is not None
+            faces = [piece.tolist() for piece in split[0]]
+            owners = split[1]
+        else:
+            owners = np.arange(len(faces))
+        flat = np.abs(word.face_normals[owners][:, 2]) > 0.99
+        holder = world.add(scene3d.Group3D()).rotate_y(turn)
+        for mask, color in ((flat, cap), (~flat, side)):
+            holder.add(scene3d.Mesh(word.vertices, [face for face, keep in zip(faces, mask, strict=True) if keep],
+                                    material=scene3d.Flat(color)))
+    return world
+
+
+def test_letters_with_holes_and_hollows_paint_in_the_right_order() -> None:
+    camera = scene3d.PerspectiveCamera(fov=45).orbit(azimuth=30, elevation=20, distance=3.2)
+    assert _mismatch(_letters(False), camera, _letters(True)) < MISMATCH
 
 
 def _interpenetrating() -> scene3d.World:
@@ -170,10 +199,24 @@ def test_hidden_faces_are_dropped_unless_kept() -> None:
     assert "#ff0000" in {face.fill for face in render(see_through, camera, SIZE, SIZE)}
 
 
+def test_faces_with_fewer_corners_hide_behind_larger_ones() -> None:
+    from svgwriter.library.scene3d.render.occlusion import hidden
+    from svgwriter.library.scene3d.render.polygons import Polygons
+
+    triangle = np.array([[2.0, 2], [3, 2], [2, 3]])
+    square = np.array([[0.0, 0], [10, 0], [10, 10], [0, 10]])
+    assert hidden(Polygons.from_list([triangle, square], np.array([0, 1]), 2), np.ones(2, bool), 1e-9).tolist() \
+        == [True, False]
+
+
 def test_seam_width_is_an_option() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25)
-    assert all(face.stroke_width == svg.Length(0.75) for face in scene3d.View3D(scene3d.box(), camera).faces)
-    assert all(face.get("stroke") is None for face in scene3d.View3D(scene3d.box(), camera, seam=0).faces)
+    view = scene3d.View3D(scene3d.box(), camera)
+    assert view.stroke_width == svg.Length(0.75) and view.stroke_linejoin == "round"
+    assert all(face.stroke == face.fill and face.get("stroke-width") is None for face in view.faces)
+    assert scene3d.View3D(scene3d.box(), camera, stroke_width=2).stroke_width == svg.Length(2)
+    bare = scene3d.View3D(scene3d.box(), camera, seam=0)
+    assert all(face.get("stroke") is None for face in bare.faces) and bare.get("stroke-width") is None
     with pytest.raises(ValueError, match="seam"):
         scene3d.View3D(scene3d.box(), camera, seam=-1)
     with pytest.raises(ValueError, match="visibility"):

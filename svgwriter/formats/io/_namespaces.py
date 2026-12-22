@@ -44,7 +44,7 @@ def document_namespaces(element: Element, options: SerializeOptions
         if prefix in KNOWN_NAMESPACES:
             declared.setdefault(f"xmlns:{prefix}", KNOWN_NAMESPACES[prefix])
     names = {uri: key.partition(":")[2] for key, uri in declared.items() if ":" in key}
-    known = {uri: prefix for prefix, uri in KNOWN_NAMESPACES.items()}
+    known = {uri: prefix for prefix, uri in KNOWN_NAMESPACES.items()} | {COMPONENT_NS: COMPONENT_PREFIX}
     for uri in sorted(attribute_uris | element_uris):
         if uri in names or uri == SVG_NS:
             continue

@@ -7,7 +7,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._backend import lazy_backend
+from ..._internal._backend import lazy_backend, on_switch
 from ..._internal._numbers import number_values
 from .._constants import TRANSFER_CHANNELS, TRANSFER_SHADER
 
@@ -55,6 +55,9 @@ def _effect(source: str) -> Any:
         return sk.RuntimeEffect.MakeForColorFilter(source)
     except RuntimeError:
         return None
+
+
+on_switch(_effect.cache_clear)
 
 
 def transfer_filter(primitive: Element) -> Any:

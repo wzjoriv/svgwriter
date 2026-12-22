@@ -5,8 +5,8 @@
 from __future__ import annotations
 
 import functools
-from collections.abc import Callable, Iterable
-from typing import TYPE_CHECKING, Any, ClassVar, overload
+from collections.abc import Callable, Iterable, Iterator
+from typing import TYPE_CHECKING, Any, ClassVar, SupportsIndex, overload
 
 from ...._internal._lazy import lazy_numpy
 from ...._internal._typing import Self
@@ -18,6 +18,7 @@ from .._behavior import offset
 from ..core import Element
 from ._base import Shape
 from ._commands import PathCommands
+from ._nodes import PathNode, node_commands, node_index, node_slice
 from ._path_shapes import PathShapes
 
 if TYPE_CHECKING:
@@ -51,6 +52,7 @@ if TYPE_CHECKING:
         FontVariantLigatures,
         FontVariations,
         ImageRendering,
+        MarkerLike,
         OpticalSizing,
         Overflow,
         PaintLike,
@@ -64,6 +66,7 @@ if TYPE_CHECKING:
         Visibility,
         WritingMode,
     )
+    from ...theme.theme import Theme
     from .._behavior import XmlSpace
     from ..core import AttrValue
     from ..text import TextDecoration
@@ -194,10 +197,10 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
         kerning: LengthLike | str | None = None,
         letter_spacing: LengthLike | str | None = None,
         lighting_color: ColorLike | None = None,
-        marker: str | Element | None = None,
-        marker_end: str | Element | None = None,
-        marker_mid: str | Element | None = None,
-        marker_start: str | Element | None = None,
+        marker: MarkerLike | None = None,
+        marker_end: MarkerLike | None = None,
+        marker_mid: MarkerLike | None = None,
+        marker_start: MarkerLike | None = None,
         overflow: Overflow | None = None,
         pointer_events: PointerEvents | None = None,
         shape_rendering: ShapeRendering | None = None,
@@ -210,6 +213,8 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         required_features: str | Sequence[str] | None = None,
         required_extensions: str | Sequence[str] | None = None,
         system_language: str | Sequence[str] | None = None,
@@ -227,7 +232,7 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
         ----------
         d, path_length
             See the class docstring.
-        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
+        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.Transformable`, :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -235,14 +240,14 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
         """
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
-            system_language, external_resources_required, None, None, None, None, None, None, class_, style, fill,
-            fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin,
-            stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path,
-            mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift,
-            clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering,
-            cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font,
-            font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing,
-            font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
+            system_language, external_resources_required, None, None, None, None, None, None, class_, style, theme,
+            color_scheme, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap,
+            stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility,
+            color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline,
+            baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile,
+            color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity,
+            font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
+            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
             stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, transform,
@@ -299,6 +304,72 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
     @nodes.setter
     def nodes(self, value: object) -> None:
         self.d = self.d.with_nodes(value)
+
+    def __len__(self) -> int:
+        """Number of nodes: drawing commands other than ``Z``."""
+        return len(node_commands(self.d))
+
+    def __bool__(self) -> bool:
+        """Always true: a path is an element even before it has nodes."""
+        return True
+
+    @overload
+    def __getitem__(self, index: SupportsIndex) -> PathNode: ...
+    @overload
+    def __getitem__(self, index: slice) -> Path: ...
+    def __getitem__(self, index: SupportsIndex | slice) -> PathNode | Path:
+        """A live :class:`PathNode` (``path[i]``), or the nodes ``path[a:b]`` as a new ``<path>``.
+
+        Nodes are the end points of the drawing commands, ``Z`` excluded, counted from 0; negative
+        numbers count from the end. A slice starts with a move to its first node and keeps the
+        commands after it, so it draws that stretch of the outline; a subpath stays closed when all its
+        nodes are in the slice. The new path keeps this one's presentation attributes and transform.
+
+        Parameters
+        ----------
+        index : int or slice
+            A node number, or a slice of them without a step.
+
+        Returns
+        -------
+        PathNode or Path
+            The node, or the stretch of path.
+
+        Raises
+        ------
+        IndexError
+            If the node number is out of range.
+        TypeError
+            If *index* is a float: a place along the path is ``at_length(d)`` or ``frame_at(t)``.
+        ValueError
+            If the slice has a step.
+
+        See Also
+        --------
+        nodes : Every end and control point as one array.
+        between : A stretch by length instead of by node.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> p = svg.path("M0 0 L10 0 C20 0 20 10 30 10 Z", stroke="red")
+        >>> len(p), p[2].point, p[2].handle_in
+        (3, Point(x=30.0, y=10.0), Point(x=20.0, y=10.0))
+        >>> str(p[1:])
+        '<path d="M10 0 C20 0 20 10 30 10" stroke="red"/>'
+        >>> [node.point.x for node in p]
+        [0.0, 10.0, 30.0]
+        """
+        if isinstance(index, slice):
+            piece = self._result(node_slice(self.d, index))
+            if not self.matrix.is_identity:
+                piece.matrix = self.matrix
+            return piece
+        return PathNode(self, node_index(index, len(self)))
+
+    def __iter__(self) -> Iterator[PathNode]:  # type: ignore[override]
+        """Every node in drawing order."""
+        return (PathNode(self, number) for number in range(len(self)))
 
     @classmethod
     def from_points(cls, points: Iterable[tuple[float, float]], *, closed: bool = False, **kwargs: Any) -> Self:

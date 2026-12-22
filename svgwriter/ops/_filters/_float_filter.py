@@ -11,7 +11,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ..._internal._backend import lazy_backend
-from .._constants import BOX_BLUR_SIGMA, GAUSSIAN_REACH, PICTURE_BOUNDS
+from ..._internal._blur import gaussian
+from .._constants import PICTURE_BOUNDS
 
 if TYPE_CHECKING:
     import skia
@@ -20,51 +21,6 @@ else:
     sk = lazy_backend(globals(), "rendering filters")
 
 __all__ = ["filter_in_float"]
-
-
-def _span(pixels: np.ndarray, axis: int, start: int, stop: int) -> np.ndarray:
-    """The slice ``start:stop`` of *pixels* along *axis*."""
-    return pixels[(slice(None),) * axis + (slice(start, stop),)]
-
-
-def _box(pixels: np.ndarray, axis: int, before: int, after: int) -> np.ndarray:
-    """Sum of each pixel's window from *before* pixels back to *after* ahead along *axis*, zero outside."""
-    size = before + after + 1
-    pad = [(0, 0)] * pixels.ndim
-    pad[axis] = (before + 1, after)
-    sums = np.cumsum(np.pad(pixels, pad), axis=axis)
-    length = pixels.shape[axis]
-    return np.subtract(_span(sums, axis, size, size + length), _span(sums, axis, 0, length))
-
-
-def _gaussian(pixels: np.ndarray, axis: int, sigma: float) -> np.ndarray:
-    """*pixels* blurred along *axis*: the exact kernel below ``BOX_BLUR_SIGMA``, three box passes above, as SVG allows."""
-    if sigma <= 0:
-        return pixels
-    if sigma >= BOX_BLUR_SIGMA:
-        d = math.floor(sigma * 3 * math.sqrt(2 * math.pi) / 4 + 0.5)
-        half = d // 2
-        windows = [(half, half)] * 3 if d % 2 else [(half, half - 1), (half - 1, half), (half, half)]
-        margin = 3 * half
-        pad = [(0, 0)] * pixels.ndim
-        pad[axis] = (margin, margin)
-        spread = np.pad(pixels, pad)
-        for before, after in windows:
-            spread = _box(spread, axis, before, after)
-        return _span(spread, axis, margin, margin + pixels.shape[axis]) / math.prod(
-            before + after + 1 for before, after in windows)
-    reach = math.ceil(GAUSSIAN_REACH * sigma)
-    offsets = np.arange(-reach, reach + 1)
-    weights = np.exp(-offsets ** 2 / (2 * sigma * sigma))
-    weights = (weights / weights.sum()).astype(pixels.dtype)
-    pad = [(0, 0)] * pixels.ndim
-    pad[axis] = (reach, reach)
-    padded = np.pad(pixels, pad)
-    length = pixels.shape[axis]
-    result = np.zeros_like(pixels)
-    for index, weight in enumerate(weights):
-        result += weight * _span(padded, axis, index, index + length)
-    return result
 
 
 def _run(image: skia.Image, graph: Any, local: skia.Matrix, size: tuple[int, int]) -> skia.Image | None:
@@ -129,7 +85,7 @@ class _Atlas:
         """An ``feGaussianBlur`` of *first* with user-space deviations, blurred here and read from the atlas."""
         pixels = self.rows[0] if first is self.source else _pixels(self.run(first), self.size)
         pixels = pixels.astype(np.float32)
-        pixels = _gaussian(_gaussian(pixels, 1, sigma_x * self._scales[0]), 0, sigma_y * self._scales[1])
+        pixels = gaussian(gaussian(pixels, 1, sigma_x * self._scales[0]), 0, sigma_y * self._scales[1])
         self.rows.append(np.clip(pixels, 0.0, None).astype(np.float16))
         return self.node(len(self.rows) - 1)
 
@@ -140,7 +96,9 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
 
     A raster layer would hold each step's result in 8 bits, which turns smooth dark gradients into
     bands once a filter works in linear light. Skia blurs such pixels slowly, so the graph's
-    Gaussian blurs run on the pixels here unless the element is rotated or skewed.
+    Gaussian blurs run on the pixels here. A rotated or skewed element is filtered upright, at its
+    mean scale, and the result is drawn turned: skia cannot run lighting, convolution or tiles in a
+    turned space.
 
     Parameters
     ----------
@@ -162,8 +120,11 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
     if visible.isEmpty():
         return
     device = canvas.getTotalMatrix()
+    if device.getSkewX() or device.getSkewY():
+        _filter_turned(canvas, build, paint, content, region, device)
+        return
     bounds = visible
-    if region is not None and not (device.getSkewX() or device.getSkewY()):
+    if region is not None:
         reach = canvas.imageInfo().bounds()
         limit = sk.IRect.MakeLTRB(reach.left() - reach.width(), reach.top() - reach.height(),
                                     reach.right() + reach.width(), reach.bottom() + reach.height())
@@ -179,7 +140,7 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
     image: skia.Image | None = surface.makeImageSnapshot()
     local = sk.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
     inverse = sk.Matrix()
-    if local.getSkewX() or local.getSkewY() or not local.invert(inverse):
+    if not local.invert(inverse):
         graph = build(None, None)
         if graph is not None:
             image = _run(image, graph, local, (bounds.width(), bounds.height()))
@@ -193,4 +154,34 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
     canvas.save()
     canvas.resetMatrix()
     canvas.drawImage(image, bounds.x(), bounds.y(), sk.SamplingOptions(), paint)
+    canvas.restore()
+
+
+def _filter_turned(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, float, Any], Any] | None], Any],
+                   paint: skia.Paint, content: Callable[[skia.Canvas], None], region: skia.Rect | None,
+                   device: skia.Matrix) -> None:
+    """Filter upright at *device*'s mean scale on a canvas of its own, then draw the result turned by *device*."""
+    scale = math.sqrt(abs(device.getScaleX() * device.getScaleY() - device.getSkewX() * device.getSkewY()))
+    inverse = sk.Matrix()
+    if not scale or not device.invert(inverse):
+        return
+    reach = canvas.imageInfo().bounds()
+    area = inverse.mapRect(sk.Rect.MakeLTRB(reach.left() - reach.width(), reach.top() - reach.height(),
+                                            reach.right() + reach.width(), reach.bottom() + reach.height()))
+    if region is not None and not area.intersect(region):
+        return
+    upright = sk.Matrix.Scale(scale, scale).mapRect(area).roundOut()
+    if upright.isEmpty():
+        return
+    info = sk.ImageInfo.Make(upright.width(), upright.height(), sk.kRGBA_F16_ColorType, sk.kPremul_AlphaType)
+    surface = sk.Surface.MakeRaster(info)
+    target = surface.getCanvas()
+    target.translate(-upright.x(), -upright.y())
+    target.scale(scale, scale)
+    target.clipRect(area, doAntiAlias=True)
+    filter_in_float(target, build, sk.Paint(), content, area)
+    canvas.save()
+    canvas.translate(upright.x() / scale, upright.y() / scale)
+    canvas.scale(1 / scale, 1 / scale)
+    canvas.drawImage(surface.makeImageSnapshot(), 0, 0, sk.SamplingOptions(sk.FilterMode.kLinear), paint)
     canvas.restore()

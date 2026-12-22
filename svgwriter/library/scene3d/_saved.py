@@ -35,12 +35,14 @@ _RENAMED_STATE: dict[str, str] = {"priority": "render_order"}
 
 def _kinds() -> dict[str, type]:
     from .camera import OrthographicCamera, PerspectiveCamera
+    from .label import Label3D
     from .layout import Arc3D, Grid3D, Stack3D
     from .mesh import Mesh
     from .world import Group3D, Node, World
 
     return {"node": Node, "group": Group3D, "world": World, "mesh": Mesh, "perspective": PerspectiveCamera,
-            "orthographic": OrthographicCamera, "stack": Stack3D, "grid": Grid3D, "arc": Arc3D}
+            "orthographic": OrthographicCamera, "stack": Stack3D, "grid": Grid3D, "arc": Arc3D,
+            "label": Label3D}
 
 
 def value_data(value: Any) -> Any:
@@ -210,6 +212,12 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         data["t"] = list(node.t.values)
     if kind == "world" and node.background is not None:  # type: ignore[attr-defined]
         data["background"] = value_data(node.background)  # type: ignore[attr-defined]
+    if kind == "world" and node.ground is not None:  # type: ignore[attr-defined]
+        data["ground"] = {key: value_data(value) for key, value in vars(node.ground).items()}  # type: ignore[attr-defined]
+    if kind == "label":
+        data["label"] = {"text": node.text, "size": node.size, "color": value_data(node.color),  # type: ignore[attr-defined]
+                         "face_camera": node.face_camera, "on_top": node.on_top,  # type: ignore[attr-defined]
+                         "font": {key: value_data(value) for key, value in node.font.items()}}  # type: ignore[attr-defined]
     if kind == "mesh":
         material = node.material  # type: ignore[attr-defined]
         index = next((i for i, seen in enumerate(materials) if seen is material), None)
@@ -275,7 +283,16 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
     visible = bool(data.get("visible", True))
     node: Any
     if cls.__name__ == "World":
-        node = cls(background=read_value(data.get("background")), name=name)
+        from .world import Ground
+
+        ground = data.get("ground")
+        node = cls(background=read_value(data.get("background")), name=name,
+                   ground=None if ground is None else Ground(**{key: read_value(value) for key, value in ground.items()}))
+    elif "label" in data:
+        settings = dict(data["label"])
+        font = {key: read_value(value) for key, value in settings.pop("font", {}).items()}
+        node = cls(settings.pop("text"), **{key: read_value(value) for key, value in settings.items()}, **font,
+                   name=name, visible=visible)
     elif cls.__name__ == "Mesh":
         vertices = _read_array(data["vertices"], _FLOAT)
         faces: Any = _read_array(data["faces"], "<i8")

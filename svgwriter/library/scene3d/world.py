@@ -9,6 +9,7 @@ coordinates into its parent's.
 from __future__ import annotations
 
 from collections.abc import Iterator
+from dataclasses import dataclass
 from numbers import Real
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
@@ -18,14 +19,23 @@ from ..._internal._pictured import Pictured
 from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ...model.units import Angle
-from ._constants import ALIGN_SHARE, ALIGNMENTS, AXES, CENTER, DEFAULT_UP
+from ._constants import (
+    ALIGN_SHARE,
+    ALIGNMENTS,
+    AXES,
+    CENTER,
+    DEFAULT_UP,
+    SHADOW_BLUR,
+    SHADOW_KINDS,
+    SHADOW_OPACITY,
+)
 from ._math import as_matrix_3d, as_point_3d, frame_at, transform_points
 
 if TYPE_CHECKING:
-    from ...types import AngleLike, ArrayLike, ColorLike, Point3DLike
+    from ...types import AngleLike, ArrayLike, ColorLike, GroundShadow, Point3DLike
     from .layout import Align
 
-__all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
+__all__ = ["Ground", "Group3D", "Node", "World", "mesh_points", "placed"]
 
 N = TypeVar("N", bound="Node")
 
@@ -584,6 +594,10 @@ class World(Group3D):
     ----------
     background : color, optional
         Paint behind everything in a view of this world. Defaults to None (transparent).
+    ground : Ground or float, optional
+        The level things stand on, which catches their shadows: a :class:`Ground`, or its height ``y``
+        for one with planar shadows. Kept as :attr:`ground`; set it again at any time. Defaults to None,
+        no shadows.
     name : str, optional
         A name for the world. Defaults to None.
 
@@ -596,11 +610,100 @@ class World(Group3D):
     >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=4)
     >>> len(scene3d.View3D(world, camera, width=120, height=90).faces)
     3
+
+    A ground at ``y = 0`` that catches the box's shadow:
+
+    >>> world.ground = 0
+    >>> world.ground
+    Ground(y=0.0, shadow='planar', opacity=0.3, blur=2.0, color='shadow')
     """
 
-    def __init__(self, *, background: ColorLike | None = None, name: str | None = None) -> None:
+    def __init__(self, *, background: ColorLike | None = None, ground: Ground | float | None = None,
+                 name: str | None = None) -> None:
         super().__init__(name=name)
         self.background = background
+        self.ground = ground  # type: ignore[assignment]
+
+    @property
+    def ground(self) -> Ground | None:
+        """The level that catches shadows, or None for no shadows; set a :class:`Ground` or a height.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World(ground=scene3d.Ground(-1, shadow="contact"))
+        >>> world.ground.y, world.ground.shadow
+        (-1.0, 'contact')
+        """
+        return self._ground
+
+    @ground.setter
+    def ground(self, value: Ground | float | None) -> None:
+        self._ground = value if value is None or isinstance(value, Ground) else Ground(float(value))
+
+
+@dataclass(frozen=True)
+class Ground:
+    """A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.
+
+    The shadows are drawn in a view as one soft dark shape over the faces lying on the ground (a
+    :func:`~svgwriter.scene3d.plane` floor at the same height) and under everything else; the ground
+    itself is not drawn. The light is the view's: its ``light`` direction, or the key light that moves
+    with the camera.
+
+    Parameters
+    ----------
+    y : float, optional
+        The ground's height. Defaults to 0.
+    shadow : {"planar", "contact"} or None, optional
+        ``"planar"`` casts each mesh's outline along the light onto the ground; ``"contact"`` puts a
+        soft round spot under each object of the world (its direct children), darker the closer it
+        stands; None casts nothing. Defaults to ``"planar"``.
+    opacity : float, optional
+        Darkness of the shadows, 0 to 1. Defaults to 0.3.
+    blur : float, optional
+        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.
+        Defaults to 2.
+    color : color, optional
+        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.
+
+    Raises
+    ------
+    ValueError
+        If the shadow kind is unknown, the opacity is outside 0 to 1, or the blur is negative.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter import scene3d
+    >>> world = scene3d.World(ground=scene3d.Ground(blur=0))
+    >>> _ = world.add(scene3d.plane(4, 4))
+    >>> _ = world.add(scene3d.box()).translate(0, 0.5, 0)
+    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=6)
+    >>> view = scene3d.View3D(world, camera, width=200, height=150)
+    >>> view.shadow.tag, len(view.shadow), len(view.faces)
+    ('g', 1, 4)
+    """
+
+    y: float = 0.0
+    shadow: GroundShadow | None = "planar"
+    opacity: float = SHADOW_OPACITY
+    blur: float = SHADOW_BLUR
+    color: ColorLike = "shadow"
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "y", float(self.y))
+        if self.shadow is not None:
+            kind = str(self.shadow).replace("-", "_")
+            if kind not in SHADOW_KINDS:
+                raise ValueError(f"shadow is one of {', '.join(map(repr, SHADOW_KINDS))} or None, got {self.shadow!r}")
+            object.__setattr__(self, "shadow", kind)
+        if not 0 <= self.opacity <= 1:
+            raise ValueError(f"opacity is between 0 and 1, got {self.opacity}")
+        if not self.blur >= 0:
+            raise ValueError(f"blur is 0 or more, got {self.blur}")
+        object.__setattr__(self, "opacity", float(self.opacity))
+        object.__setattr__(self, "blur", float(self.blur))
 
 
 def placed(node: Node, matrix: np.ndarray) -> Iterator[tuple[Node, np.ndarray]]:

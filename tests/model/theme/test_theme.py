@@ -7,7 +7,6 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme import Fonts, Palette
-from svgwriter.model.theme._constants import FRAME_DARK
 
 pytestmark = pytest.mark.pure
 
@@ -82,9 +81,7 @@ class TestTheme:
             style = theme.style(role)
             if "font-family" not in style:
                 continue
-            if role.startswith("frame.") and role.endswith(".dark"):
-                grounds = tuple(svg.Color(FRAME_DARK[ground]) for ground in ("screen", "toolbar", "field"))
-            elif role in ("label", "chart.inside"):
+            if role in ("label", "chart.inside"):
                 grounds = (p.primary,)
             else:
                 grounds = (p.background, p.surface)

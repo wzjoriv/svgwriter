@@ -17,11 +17,11 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
+    "AlphaLike", "Anchor", "GroundShadow", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
-    "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
+    "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
@@ -105,6 +105,12 @@ def test_public_parameters_name_their_types():
 
 def test_new_aliases_cover_their_forms():
     assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.elements.FilterPrimitive}
+    assert set(typing.get_args(svg.types.MarkerLike)) == {str, svg.Marker, svg.Element}
+    import inspect as _inspect
+
+    for name in ("marker", "marker_start", "marker_mid", "marker_end"):
+        annotation = str(_inspect.signature(svg.Path).parameters[name].annotation)
+        assert annotation == "MarkerLike | None", (name, annotation)
     assert "multiply" in typing.get_args(svg.types.BlendModeName)
     assert "ease-in-out" in typing.get_args(svg.types.EaseName)
     from svgwriter._internal._constants import BUILTIN_EVENTS

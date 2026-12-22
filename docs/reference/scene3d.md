@@ -10,6 +10,8 @@ is imported until first used.
 ```{eval-rst}
 .. autoclass:: svgwriter.library.scene3d.World
    :members:
+.. autoclass:: svgwriter.library.scene3d.Ground
+   :members:
 .. autoclass:: svgwriter.library.scene3d.Group3D
    :members:
 .. autoclass:: svgwriter.library.scene3d.Node
@@ -30,6 +32,9 @@ is imported until first used.
 .. autofunction:: svgwriter.library.scene3d.surface
 .. autofunction:: svgwriter.library.scene3d.prism
 .. autofunction:: svgwriter.library.scene3d.extrude
+.. autofunction:: svgwriter.library.scene3d.text
+.. autoclass:: svgwriter.library.scene3d.Label3D
+   :members:
 .. autoclass:: svgwriter.library.scene3d.Camera
    :members:
 .. autoclass:: svgwriter.library.scene3d.PerspectiveCamera

@@ -8,6 +8,8 @@ name (``material="flat"``). The module is their catalog too: ``list()``, ``get(n
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -19,11 +21,36 @@ from ....model.theme.theme import THEMES, active_theme, note_theme_read
 from .._constants import AMBIENT, DEFAULT_COLOR
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Generator
 
     from ....types import ColorLike
 
 __all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
+
+_UNKNOWN: ContextVar[set[str] | None] = ContextVar("svgwriter_scene3d_unknown_colors", default=None)
+
+
+@contextmanager
+def later_names() -> Generator[set[str], None, None]:
+    """Paint names no color or palette knows yet with the default color, gathering them in the yielded set.
+
+    A view is drawn before the document whose theme may define them is written; that document redraws it.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.materials import later_names
+    >>> with later_names() as names:
+    ...     _ = scene3d.Flat("brand").rgb
+    >>> names
+    {'brand'}
+    """
+    names: set[str] = set()
+    token = _UNKNOWN.set(names)
+    try:
+        yield names
+    finally:
+        _UNKNOWN.reset(token)
 
 
 class Material(Pictured):
@@ -74,7 +101,13 @@ class Material(Pictured):
         """The base color as red, green and blue from 0 to 1, palette names read from the active theme.
 
         A :class:`~svgwriter.scene3d.View3D` drawn with a palette name follows the theme of the document it is
-        written in: a dark document redraws it with the dark palette.
+        written in: a dark document redraws it with the dark palette, and a name only that document's theme
+        has is read from it.
+
+        Raises
+        ------
+        ValueError
+            If the color is neither a color nor a palette name of the active theme.
 
         Examples
         --------
@@ -90,6 +123,13 @@ class Material(Pictured):
             if color in palette.keys():
                 note_theme_read()
                 color = palette[color]
+            elif (waiting := _UNKNOWN.get()) is not None and color.isidentifier():
+                try:
+                    Color(color)
+                except ValueError:
+                    note_theme_read()
+                    waiting.add(color)
+                    color = DEFAULT_COLOR
         red, green, blue = (color if isinstance(color, Color) else Color(color)).rgb  # type: ignore[arg-type]
         return (float(red), float(green), float(blue))
 

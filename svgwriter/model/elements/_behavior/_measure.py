@@ -1,19 +1,23 @@
 """
-Exact measurement for path operands: simplification, stroking, exact boxes, hit tests and arc length.
+Exact measurement for path operands: simplification, stroking, offsets, exact boxes, hit tests, arc length and frames.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast, overload
 
+from ...._internal._constants import DEFAULT_MITER_LIMIT
 from ...._internal._frames import spaced_box
+from ...._internal._page import to_page
+from ...._internal._providers import provider
 from ...pathdata.data import BBox
+from ...pathdata.frame import PathFrame
 from ...transform.matrix import Point
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ....types import Cap, Join, PointLike, PointsLike
+    from ....types import Cap, Join, LengthLike, PointLike, PointsLike
     from ...pathdata.data import PathData
     from ..shapes import Path
     from ._geometry import PathOperand
@@ -90,7 +94,6 @@ class Measurement(_Host):
         >>> outline.exact_bbox.height, outline.get("fill")
         (2.0, 'red')
         """
-        from ...._internal._constants import DEFAULT_MITER_LIMIT
         from ....ops.measure import stroked
         from ...units.lengths import Length
 
@@ -107,6 +110,53 @@ class Measurement(_Host):
         for name in ("stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-dasharray"):
             path.discard(name)
         return path
+
+    def offset(self, distance: LengthLike, *, join: Join = "miter", miter_limit: float = DEFAULT_MITER_LIMIT) -> Path:
+        """The parallel curve *distance* to the left of the outline's direction of travel, as a new ``<path>``.
+
+        Positive distances go to the left as the outline is drawn (on screen), negative ones to the
+        right: rectangles, circles and ellipses are drawn clockwise on screen, so a positive distance
+        grows them and a negative one shrinks them. Overlaps at the inside of corners and tight bends
+        are cut away; see :func:`svgwriter.ops.offset`.
+
+        Parameters
+        ----------
+        distance : float, str or Length
+            How far, measured in parent coordinates like :attr:`length`.
+        join : {"miter", "round", "bevel"}, optional
+            How the curve goes around the outside of a corner. Defaults to "miter".
+        miter_limit : float, optional
+            Longest miter, as a multiple of *distance*, before it becomes a bevel. Defaults to 4.0.
+
+        Returns
+        -------
+        Path
+            The parallel curve, with this element's presentation attributes.
+
+        Raises
+        ------
+        ValueError
+            If *join* is not a known join.
+
+        See Also
+        --------
+        svgwriter.ops.offset : The same curve as path data.
+        stroked : Both sides at once, as an area to fill.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.rect(0, 0, 10, 10, fill="gold").offset(2).d)
+        'M-2 -2 L12 -2 L12 12 L-2 12 Z'
+        >>> lane = svg.path("M0 0 C40 0 60 40 100 40", stroke="gray", fill="none")
+        >>> edge = lane.offset(-6, join="round")
+        >>> edge.get("stroke"), edge.at(0)
+        ('gray', Point(x=0.0, y=6.0))
+        """
+        offset = provider("offset").offset
+
+        return self._result(offset(cast("PathOperand", self), to_page(distance, cast("PathOperand", self)),
+                                   join=join, miter_limit=miter_limit))
 
     @property
     def exact_bbox(self) -> BBox:
@@ -288,3 +338,36 @@ class Measurement(_Host):
         from ....ops.measure import normal_at_length
 
         return normal_at_length(cast("PathOperand", self), distance)
+
+    def frame_at_length(self, distance: float) -> PathFrame:
+        """The point, direction of travel, normal and angle *distance* along the outline (skia).
+
+        Parameters
+        ----------
+        distance : float
+            Distance from the start of the outline, in user units; clamped to ``0..length``.
+
+        Returns
+        -------
+        PathFrame
+            The point with the unit tangent, the unit normal (to the left of the direction of travel)
+            and the tangent's angle, as :meth:`rotate` takes it.
+
+        Raises
+        ------
+        ValueError
+            If the outline has zero length.
+
+        See Also
+        --------
+        frame_at : The same at a fraction of the length.
+        place_along : Put an element there, facing along the outline.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> frame = svg.rect(0, 0, 10, 10).frame_at_length(15)
+        >>> frame.point, frame.tangent, frame.normal, frame.angle.degrees
+        (Point(x=10.0, y=5.0), Point(x=0.0, y=1.0), Point(x=1.0, y=0.0), 90.0)
+        """
+        return PathFrame._of(self.at_length(distance), self.tangent_at_length(distance))

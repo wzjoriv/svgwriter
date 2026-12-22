@@ -89,13 +89,12 @@ def _output(gamut: Any) -> Any:
     from pathlib import Path
 
     from ..._internal._color._icc_output import output_profile
-    from ..._internal._color._transforms import profile_bytes
 
     if isinstance(gamut, PathLike):
         return output_profile(Path(gamut).read_bytes())
     if isinstance(gamut, (str, bytes, bytearray, memoryview)):
         return output_profile(gamut if isinstance(gamut, str) else bytes(gamut))
-    return output_profile(profile_bytes(gamut))
+    return output_profile(gamut.to_bytes())
 
 
 def _distance(first: np.ndarray, second: np.ndarray) -> np.ndarray:

@@ -36,6 +36,7 @@ if TYPE_CHECKING:
         FontVariantLigatures,
         FontVariations,
         ImageRendering,
+        MarkerLike,
         OpticalSizing,
         Overflow,
         PaintLike,
@@ -49,6 +50,7 @@ if TYPE_CHECKING:
         Visibility,
         WritingMode,
     )
+    from ...theme.theme import Theme
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
     from ..text import TextDecoration
@@ -185,10 +187,10 @@ class FeBlend(TwoInputs, tag="feBlend"):
         kerning: LengthLike | str | None = None,
         letter_spacing: LengthLike | str | None = None,
         lighting_color: ColorLike | None = None,
-        marker: str | Element | None = None,
-        marker_end: str | Element | None = None,
-        marker_mid: str | Element | None = None,
-        marker_start: str | Element | None = None,
+        marker: MarkerLike | None = None,
+        marker_end: MarkerLike | None = None,
+        marker_mid: MarkerLike | None = None,
+        marker_start: MarkerLike | None = None,
         overflow: Overflow | None = None,
         pointer_events: PointerEvents | None = None,
         shape_rendering: ShapeRendering | None = None,
@@ -201,6 +203,8 @@ class FeBlend(TwoInputs, tag="feBlend"):
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         xml_base: str | None = None,
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
@@ -214,7 +218,7 @@ class FeBlend(TwoInputs, tag="feBlend"):
         ----------
         mode, in2, in_, result, x, y, width, height
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attributes
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -236,16 +240,17 @@ class FeBlend(TwoInputs, tag="feBlend"):
             kwargs["height"] = height
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
-            None, None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
-            stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
-            display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
-            alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
-            color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
-            flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
-            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
-            glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
-            marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
-            stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode
+            None, None, class_, style, theme, color_scheme, fill, fill_opacity, fill_rule, stroke, stroke_width,
+            stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray,
+            stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family,
+            font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule,
+            color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction,
+            dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch,
+            font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning,
+            font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical,
+            image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start,
+            overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering,
+            unicode_bidi, word_spacing, writing_mode
         )
         # endregion
         super().__init__(**kwargs)
@@ -340,10 +345,10 @@ class FeComposite(TwoInputs, tag="feComposite"):
         kerning: LengthLike | str | None = None,
         letter_spacing: LengthLike | str | None = None,
         lighting_color: ColorLike | None = None,
-        marker: str | Element | None = None,
-        marker_end: str | Element | None = None,
-        marker_mid: str | Element | None = None,
-        marker_start: str | Element | None = None,
+        marker: MarkerLike | None = None,
+        marker_end: MarkerLike | None = None,
+        marker_mid: MarkerLike | None = None,
+        marker_start: MarkerLike | None = None,
         overflow: Overflow | None = None,
         pointer_events: PointerEvents | None = None,
         shape_rendering: ShapeRendering | None = None,
@@ -356,6 +361,8 @@ class FeComposite(TwoInputs, tag="feComposite"):
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         xml_base: str | None = None,
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
@@ -369,7 +376,7 @@ class FeComposite(TwoInputs, tag="feComposite"):
         ----------
         operator, k1, k2, k3, k4, in2, in_, result, x, y, width, height
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attributes
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -391,16 +398,17 @@ class FeComposite(TwoInputs, tag="feComposite"):
             kwargs["height"] = height
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
-            None, None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
-            stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
-            display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
-            alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
-            color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
-            flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
-            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
-            glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
-            marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
-            stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode
+            None, None, class_, style, theme, color_scheme, fill, fill_opacity, fill_rule, stroke, stroke_width,
+            stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray,
+            stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family,
+            font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule,
+            color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction,
+            dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch,
+            font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning,
+            font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical,
+            image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start,
+            overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering,
+            unicode_bidi, word_spacing, writing_mode
         )
         # endregion
         super().__init__(**kwargs)
