@@ -16,7 +16,9 @@ doc = svg.Document(420, 820)
 doc.add(svg.frames.phone(screen)).translate(16, 16)
 ```
 
-Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout.
+Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout. A frame
+wraps one piece of content in fixed decoration, where a layout arranges several children
+([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)).
 
 ## Fitting the content
 

@@ -26,6 +26,8 @@ Looking for something specific:
 - lines that follow the shapes they join (`doc.line(a, b)`): {doc}`guides/documents`
 - icons (`svg.icon`), device frames (`svg.frames`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
   {doc}`guides/frames`, {doc}`guides/3d`
+- shapes, icons, frames, layouts and components side by side:
+  [Shapes, icons, frames and components](guides/components.md#shapes-icons-frames-and-components)
 - every class and function: {doc}`reference/index`; the command line: {doc}`development/cli`;
   everything you can register: {doc}`development/registries`
 
