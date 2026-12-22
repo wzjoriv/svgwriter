@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import re
+import zlib
 from pathlib import Path
 
 import pytest
@@ -175,6 +177,16 @@ class TestOutputs:
         assert svg.Color(tuple(pixels[30, 100][:3])).hex == DARK.palette.surface.hex  # type: ignore[arg-type]
         assert svg.Color(tuple(pixels[50, 50][:3])).hex == DARK.palette.foreground.hex  # type: ignore[arg-type]
         assert svg.Color(tuple(pixels[120, 200][:3])).hex == LIGHT.palette.background.hex  # type: ignore[arg-type]
+
+    def test_pdf_paints_the_scope(self, tmp_path: Path) -> None:
+        doc = page(svg.group(svg.rect(20, 20, 100, 80).as_role("box"), color_scheme="dark"))
+        path = tmp_path / "scoped.pdf"
+        doc.save(path)
+        data = path.read_bytes()
+        streams = re.findall(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S)
+        text = b"".join(zlib.decompress(stream) if stream[:1] == b"x" else stream for stream in streams).decode("latin-1")
+        fill = " ".join(f"{round(channel, 4):g}".removeprefix("0") for channel in DARK.palette.surface.rgb[:3])
+        assert f"{fill} rg" in text
 
     def test_notebook_viewers_without_sheets_get_the_scope_as_attributes(self) -> None:
         markup = notebook_markup(page(card(color_scheme="dark")).to_string())
