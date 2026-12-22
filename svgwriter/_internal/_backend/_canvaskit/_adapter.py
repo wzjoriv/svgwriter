@@ -55,10 +55,12 @@ Shape = tuple[Commands, int]
 ShaderSpec = tuple[Any, ...]
 """``("linear", (x0, y0, x1, y1), colors, positions, tile, matrix)``, ``("radial", (cx, cy, r), ...)``,
 ``("conical", (x0, y0, r0, x1, y1, r1), ...)`` with colors as RGBA float tuples and matrix as 9 numbers or None,
-or ``("image", image, tile_x, tile_y, nearest, matrix)``; tiles in ``TileMode`` order."""
+``("image", image, tile_x, tile_y, nearest, matrix)``; tiles in ``TileMode`` order; or
+``("noise", "turbulence" | "fractal", frequency_x, frequency_y, octaves, seed, tile_width, tile_height)``."""
 FilterSpec = tuple[Any, ...]
 """``("matrix", 20 numbers)``, ``("srgb_to_linear",)``, ``("linear_to_srgb",)``, ``("luma",)``,
-``("blend", rgba, mode)`` or ``("compose", outer, inner)``; modes in ``BlendMode`` order."""
+``("blend", rgba, mode)`` or ``("compose", outer, inner)``; modes in ``BlendMode`` order. ``("table", tables)`` and
+``("transfer", functions)`` only run in image filter graphs, in numpy."""
 
 
 class FontSpec(NamedTuple):

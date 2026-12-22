@@ -112,6 +112,10 @@ def to_image(image):
 
 def to_shader(spec):
     kind = spec[0]
+    if kind == "noise":
+        _, noise, fx, fy, octaves, seed, width, height = spec
+        make = skia.PerlinNoiseShader.MakeTurbulence if noise == "turbulence" else skia.PerlinNoiseShader.MakeFractalNoise
+        return make(fx, fy, octaves, seed, skia.ISize(width, height) if width and height else None)
     if kind == "image":
         _, image, tile_x, tile_y, nearest, matrix = spec
         sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)

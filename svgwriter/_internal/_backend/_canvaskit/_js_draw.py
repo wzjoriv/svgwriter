@@ -112,6 +112,9 @@ class JsDrawing:
     def _shader(self, spec: ShaderSpec) -> Any:
         shaders = self._ck.Shader
         kind = spec[0]
+        if kind == "noise":
+            _, noise, *settings = spec
+            return (shaders.MakeTurbulence if noise == "turbulence" else shaders.MakeFractalNoise)(*settings)
         if kind == "image":
             _, image, tile_x, tile_y, nearest, matrix = spec
             return self._js_image(image).makeShaderOptions(self._tiles[tile_x], self._tiles[tile_y],
@@ -142,6 +145,8 @@ class JsDrawing:
             return filters.MakeLuma()
         if kind == "blend":
             return filters.MakeBlend(self._ck.Color4f(*spec[1]), self._blends[spec[2]])
+        if kind != "compose":
+            raise unsupported(f"drawing with a {kind} color filter")
         outer, inner = self._color_filter(spec[1]), self._color_filter(spec[2])
         try:
             return filters.MakeCompose(outer, inner)
