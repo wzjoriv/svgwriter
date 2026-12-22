@@ -1,4 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50" version="1.1">
-  <style id="se806c1_svgwriter-theme" type="text/css">.se806c1_role-badge { fill:#f6f4fe;font-size:21px;opacity:0.7 }</style>
-  <rect x="10" y="10" width="100" height="30" rx="15" style="stroke:#7c3aed;stroke-width:2" class="se806c1_role-badge" fill="#f6f4fe" font-size="21px" opacity="0.7" stroke="#7c3aed" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="140" viewBox="0 0 420 140" version="1.1" font-family="sans-serif">
+  <style id="sa2c96c_svgwriter-theme" type="text/css">.sa2c96c_role-background { fill:#ffffff;stroke:none }
+.sa2c96c_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.sa2c96c_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+/* theme scopes */
+.sa2c96c_theme-dark.sa2c96c_theme-dark.sa2c96c_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.sa2c96c_theme-dark.sa2c96c_theme-dark.sa2c96c_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.sa2c96c_theme-dark.sa2c96c_theme-dark.sa2c96c_role-title { fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="420" height="140" class="sa2c96c_role-background" fill="#ffffff" stroke="none"/>
+  <g>
+    <rect x="16" y="16" width="180" height="108" rx="10" class="sa2c96c_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text x="32" y="56" class="sa2c96c_role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Day</text>
+    <text x="32" y="96">plain text</text>
+  </g>
+  <g svgwriter:color-scheme="dark" class="sa2c96c_role-scope sa2c96c_theme-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="224" y="16" width="180" height="108" rx="10" class="sa2c96c_role-box sa2c96c_theme-dark" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <text x="240" y="56" class="sa2c96c_role-title sa2c96c_theme-dark" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="24px" font-weight="700">Night</text>
+    <text x="240" y="96">plain text</text>
+  </g>
 </svg>

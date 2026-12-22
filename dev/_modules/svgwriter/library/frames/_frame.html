@@ -457,7 +457,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">Rect</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"device_size"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"device_size"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"frame_group"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
 
 <span class="n">FitMode</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"contain"</span><span class="p">,</span> <span class="s2">"cover"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">]</span>
 
@@ -535,9 +535,22 @@
     <span class="k">return</span> <span class="n">element</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dark</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The theme role ``frame.&lt;name&gt;``, or its dark twin."""</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.dark"</span> <span class="k">if</span> <span class="n">dark</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme role ``frame.&lt;name&gt;``."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frame_group</span><span class="p">(</span><span class="n">maker</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">properties</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DeviceFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The frame's group, showing the theme's *color_scheme* side, with the caller's *properties*.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        For ``dark=``, which ``color_scheme=`` replaced.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">properties</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">maker</span><span class="si">}</span><span class="s2">() takes color_scheme=</span><span class="se">\"</span><span class="s2">dark</span><span class="se">\"</span><span class="s2"> for a dark frame and content (formerly dark=True)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DeviceFrame</span><span class="p">(</span><span class="n">color_scheme</span><span class="o">=</span><span class="n">color_scheme</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">FitMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>

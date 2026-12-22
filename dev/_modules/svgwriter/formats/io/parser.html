@@ -454,9 +454,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._color._icc_constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICC_PAINTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ASCIIMATH_SOURCE</span><span class="p">,</span>
+    <span class="n">COMPONENT_NS</span><span class="p">,</span>
     <span class="n">LATEX_SOURCE</span><span class="p">,</span>
     <span class="n">MATHML_SOURCE</span><span class="p">,</span>
     <span class="n">MEDIA_DATA</span><span class="p">,</span>
+    <span class="n">SCOPE_ATTRIBUTES</span><span class="p">,</span>
     <span class="n">SVG_NS</span><span class="p">,</span>
     <span class="n">XLINK_NS</span><span class="p">,</span>
     <span class="n">XML_NS</span><span class="p">,</span>
@@ -558,6 +560,11 @@
         <span class="n">key_ns</span><span class="p">,</span> <span class="n">key_local</span> <span class="o">=</span> <span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key_ns</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_ink_of</span><span class="p">(</span><span class="n">key_local</span><span class="p">):</span>
             <span class="n">inks</span><span class="p">[</span><span class="n">_ink_of</span><span class="p">(</span><span class="n">key_local</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">elif</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key_ns</span><span class="p">)</span> <span class="ow">and</span> <span class="n">key_local</span> <span class="ow">in</span> <span class="n">SCOPE_ATTRIBUTES</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">note_scope</span>
+
+            <span class="n">attributes</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="se">{{</span><span class="si">{</span><span class="n">COMPONENT_NS</span><span class="si">}</span><span class="se">}}</span><span class="si">{</span><span class="n">key_local</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">note_scope</span><span class="p">()</span>
         <span class="k">elif</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key_local</span> <span class="ow">in</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">:</span>
             <span class="n">_complain</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dropping unsupported scripting attribute </span><span class="si">{</span><span class="n">key_local</span><span class="si">!r}</span><span class="s2"> on &lt;</span><span class="si">{</span><span class="n">local</span><span class="si">}</span><span class="s2">&gt;"</span><span class="p">,</span> <span class="n">strictness</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -598,7 +605,7 @@
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">components</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
             <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_ink_of</span><span class="p">(</span><span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
-            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
+            <span class="ow">and</span> <span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SCOPE_ATTRIBUTES</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
         <span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>
 
     <span class="n">_add_text</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
