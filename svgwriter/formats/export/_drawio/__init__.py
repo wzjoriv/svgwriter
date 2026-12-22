@@ -61,7 +61,7 @@ def drawio(document: Document | Sequence[Document], *, compressed: bool = False,
     >>> import svgwriter as svg
     >>> doc = svg.Document(120, 50)
     >>> start = doc.rect(5, 10, 40, 30, rx=4, fill="#dae8fc", stroke="#6c8ebf")
-    >>> end = doc.circle(start.bbox().right + 50, 25, 15, fill="#d5e8d4", stroke="#82b366")
+    >>> end = doc.circle(start.bbox.right + 50, 25, 15, fill="#d5e8d4", stroke="#82b366")
     >>> _ = doc.line(start, end, stroke="black", marker_end="arrow")
     >>> text = doc.export("drawio")
     >>> "<mxfile" in text, "endArrow=block" in text

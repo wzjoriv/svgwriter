@@ -61,8 +61,8 @@ import svgwriter as svg
 
 doc = svg.Document(260, 90)
 ask = doc.rect(10, 25, 80, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
-doc.text("Ask", x=ask.bbox().center[0], y=50, font_size=14, text_anchor="middle")
-done = doc.ellipse(ask.bbox().right + 120, 45, 40, 22, fill="#d5e8d4", stroke="#82b366")
+doc.text("Ask", x=ask.bbox.center[0], y=50, font_size=14, text_anchor="middle")
+done = doc.ellipse(ask.bbox.right + 120, 45, 40, 22, fill="#d5e8d4", stroke="#82b366")
 doc.line(ask, done, stroke="black", marker_end="arrow")
 
 doc.save("flow.drawio")          # open it in draw.io and move the boxes: the arrow follows

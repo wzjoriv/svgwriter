@@ -36,7 +36,7 @@ def _vertices(text: str) -> list[ElementTree.Element]:
 def _flow() -> tuple[svg.Document, svg.Element, svg.Element]:
     doc = svg.Document(200, 80)
     start = doc.rect(10, 20, 50, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
-    end = doc.ellipse(start.bbox().right + 100, 40, 25, 20, fill="#d5e8d4", stroke="#82b366")
+    end = doc.ellipse(start.bbox.right + 100, 40, 25, 20, fill="#d5e8d4", stroke="#82b366")
     return doc, start, end
 
 
@@ -65,7 +65,7 @@ class TestImport:
                      and all(type(child).__name__ == "Group" for child in element))
         a, b = group
         assert a[0].tag == "rect" and float(a[0].get("rx")) == pytest.approx(9.0)
-        assert "Gradient" in type(b[0].get("fill")).__name__
+        assert str(b[0].get("fill")).startswith("url(#linearGradient")
         route = next(element for element in doc if type(element).__name__ == "Path")
         assert str(route.get("d")).count("L") == 2
         note = [element.characters for element in doc.root.iter() if element.tag == "text"]
@@ -75,10 +75,12 @@ class TestImport:
         with pytest.warns(ExportLossWarning, match="draw.io shape drawn as its box"):
             doc = svg.Document.open(SAMPLE)
         link = next(element for element in doc if element.tag == "a")
-        assert link.get("href") == "https://example.com/docs" and "rotate(15" in str(link[0].get("transform"))
+        assert str(link.get("xlink:href")) == "https://example.com/docs" and "rotate(15" in str(link[0].get("transform"))
 
     def test_pages_and_compressed_pages(self) -> None:
-        pages = _quiet_open(SAMPLE, page=None)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ExportLossWarning)
+            pages = svg.Document.open_all(SAMPLE)
         assert len(pages) == 2 and pages[1][0][1].characters == "Second"
         with pytest.raises(ValueError, match="has 2 pages, not a page 5"):
             _quiet_open(SAMPLE, page=5)
@@ -133,7 +135,7 @@ class TestExport:
     def test_centered_text_becomes_the_shape_label(self) -> None:
         doc = svg.Document(120, 60)
         box = doc.rect(10, 10, 60, 40, fill="gold")
-        doc.text("Go", x=box.bbox().center[0], y=34, font_size=12, text_anchor="middle")
+        doc.text("Go", x=box.bbox.center[0], y=34, font_size=12, text_anchor="middle")
         doc.text("aside", x=80, y=34, font_size=12)
         cells = _vertices(doc.export("drawio"))
         assert [cell.get("value") for cell in cells] == ["Go", "aside"]
