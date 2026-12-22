@@ -26,7 +26,6 @@ from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
 from ...model.elements.structure import Group, Layer, StyleTag
-from ...model.theme._scopes import note_scope
 from ._color_profiles import paint_fallback, reopen_colors
 from ._component import is_component_uri, restore
 from ._constants import CSS_TYPE, INK_SUFFIX, PSEUDO_ATTRIBUTE_RE, STYLESHEET_PI
@@ -119,6 +118,8 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         if key_ns is not None and is_component_uri(key_ns) and _ink_of(key_local):
             inks[_ink_of(key_local)] = value
         elif key_ns is not None and is_component_uri(key_ns) and key_local in SCOPE_ATTRIBUTES:
+            from ...model.theme.scopes import note_scope
+
             attributes[f"{{{COMPONENT_NS}}}{key_local}"] = value
             note_scope()
         elif key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:

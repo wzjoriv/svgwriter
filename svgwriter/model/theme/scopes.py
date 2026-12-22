@@ -165,7 +165,7 @@ def find_scopes(theme: Theme, scheme: str, root: Element) -> list[Scope]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.model.theme._scopes import find_scopes
+    >>> from svgwriter.model.theme.scopes import find_scopes
     >>> root = svg.Svg(svg.group(svg.rect(0, 0, 1, 1).as_role("box"), color_scheme="dark"))
     >>> [(scope.name, scope.theme.name, len(scope.members)) for scope in find_scopes(svg.themes.light, "auto", root)]
     [('theme-dark', 'dark', 2)]
@@ -275,7 +275,7 @@ def release_scopes(root: Element) -> None:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.model.theme._scopes import release_scopes
+    >>> from svgwriter.model.theme.scopes import release_scopes
     >>> doc = svg.Document(20, 20)
     >>> _ = doc.group(svg.text("Hi").as_role("caption"), color_scheme="dark")
     >>> root = svg.io.parse(doc.to_string())

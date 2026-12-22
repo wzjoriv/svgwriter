@@ -17,8 +17,8 @@ from .theme import Theme, role_state
 
 if TYPE_CHECKING:
     from ..elements.core import Element
-    from ._scopes import Scope
     from ._specs import RoleEffect, RolePathEffect
+    from .scopes import Scope
 
 Found = tuple[Theme, str, "RoleEffect"]
 """A role effect found for a class: the theme it comes from, the role and the effect."""

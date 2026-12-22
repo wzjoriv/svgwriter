@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Protocol, TypeVar
 
-from .._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from .._internal._constants import ROLE_CLASS_PREFIX, SCOPE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
 from ..model.elements.core import Element
 from ..model.elements.structure import Group, Svg
 
@@ -137,7 +137,6 @@ def _themed_root(document: Any) -> Svg:
     from ..model.attributes.cascade import css_declarations
     from ..model.attributes.rules import parse_css
     from ..model.elements.structure import StyleTag
-    from ..model.theme._constants import SCOPE_CLASS_PREFIX
     from ..model.theme.sheet import STYLE_ID, applied
 
     scheme = document.color_scheme

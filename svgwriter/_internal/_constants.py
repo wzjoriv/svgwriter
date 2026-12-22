@@ -153,6 +153,8 @@ __all__ = [
     "COMPONENT_PREFIX",
     "COMPONENT_VERSION",
     "SCOPE_ATTRIBUTES",
+    "SCOPE_CLASS_PREFIX",
+    "SCOPE_ROLE",
     "SCOPE_SCHEME_KEY",
     "SCOPE_THEME_KEY",
     "VIEWPORT_AXES",
@@ -791,6 +793,11 @@ COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 fingerprint of its plain content."""
 SCOPE_ATTRIBUTES: Final = ("theme", "color-scheme")
 """The svgwriter attributes of a theme scope (``el.theme``, ``el.color_scheme``): kept in files, never component data."""
+SCOPE_ROLE: Final = "scope"
+"""The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
+unstyled content inside it."""
+SCOPE_CLASS_PREFIX: Final = "theme-"
+"""The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
 SCOPE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}theme"
 """The attribute holding an element's own theme (a theme, or its name in a parsed file)."""
 SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"

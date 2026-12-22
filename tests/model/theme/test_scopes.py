@@ -10,7 +10,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._pictured import notebook_markup
 from svgwriter.errors import ThemeError
-from svgwriter.model.theme._scopes import SCOPE_MARKER, find_scopes
+from svgwriter.model.theme.scopes import SCOPE_MARKER, find_scopes
 
 DARK = svg.themes.get("dark")
 LIGHT = svg.themes.get("light")

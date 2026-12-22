@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
+from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE
 
 __all__ = [
     "FRAME_CAMERA",
@@ -139,11 +139,6 @@ SCHEME_COUNTERPARTS: Final = {
     "one-light": "one-dark", "one-dark": "one-light",
 }
 """The built-in themes that belong together: the other side of each, used when a theme has no ``dark`` pairing."""
-SCOPE_ROLE: Final = "scope"
-"""The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
-unstyled content inside it."""
-SCOPE_CLASS_PREFIX: Final = "theme-"
-"""The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
 SCOPE_SPECIFICITY: Final = 2
 """How many times a scope's class repeats in its rules, so they outrank every document-wide role rule (the
 notebook host rules included, which carry a type and a class)."""

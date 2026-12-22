@@ -49,6 +49,8 @@ from ..._internal._constants import (
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
     SCOPE_ATTRIBUTES,
+    SCOPE_CLASS_PREFIX,
+    SCOPE_ROLE,
     SVG_NS,
     URL_REFERENCE_RE,
 )
@@ -62,7 +64,6 @@ from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.color.ramp import Ramp
 from ...model.elements.core import Element
-from ...model.theme._constants import SCOPE_CLASS_PREFIX, SCOPE_ROLE
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
 from ._markup import split_name

@@ -242,13 +242,13 @@ class StyleMethods(_Host):
         >>> ".theme-dark.theme-dark.role-background { fill:#111827" in doc.to_string()
         True
         """
-        from ...theme._scopes import element_theme
+        from ...theme.scopes import element_theme
 
         return element_theme(self)
 
     @theme.setter
     def theme(self, value: Theme | str | None) -> None:
-        from ...theme._scopes import set_theme
+        from ...theme.scopes import set_theme
 
         set_theme(self, value)
 
@@ -278,7 +278,7 @@ class StyleMethods(_Host):
 
     @color_scheme.setter
     def color_scheme(self, value: str | None) -> None:
-        from ...theme._scopes import set_scheme
+        from ...theme.scopes import set_scheme
 
         set_scheme(self, value)
 

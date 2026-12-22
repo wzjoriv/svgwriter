@@ -33,7 +33,7 @@ _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
 if TYPE_CHECKING:
     from ..attributes.rules import Rule
     from ..elements.core import Element
-    from ._scopes import Scope
+    from .scopes import Scope
 
 __all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
@@ -283,7 +283,7 @@ def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generato
     """
     from ._font_check import check_families
     from ._output import theme_output
-    from ._scopes import find_scopes, scope_marks, scope_roles, shown_theme
+    from .scopes import find_scopes, scope_marks, scope_roles, shown_theme
 
     scopes = find_scopes(theme, color_scheme, root)
     theme, paired = shown_theme(theme, color_scheme)
@@ -411,7 +411,7 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
     """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules, *scoped* the rules
     of theme scopes after a marker."""
     from ..elements.structure import StyleTag, Title
-    from ._scopes import SCOPE_MARKER
+    from .scopes import SCOPE_MARKER
 
     css = sheet_css(theme, roles) if paired else theme.to_css(roles).to_css()
     if scoped:

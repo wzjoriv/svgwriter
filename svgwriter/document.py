@@ -114,7 +114,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  **kwargs: Any) -> None:
-        from .model.theme._scopes import release_scopes
+        from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme
         from .model.theme.theme import Theme, set_document_theme
 
