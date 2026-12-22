@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32" version="1.1">
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(2 2)">
-    <g transform="scale(1.1667)">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M8 12.5 L11 15.5 L16.5 9"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="160" height="48" viewBox="0 0 160 48" version="1.1">
+  <defs>
+    <symbol id="s0877c1_icon-ui-heart" viewBox="0 0 24 24">
+      <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z"/>
+    </symbol>
+    <symbol id="s0877c1_icon-ui-heart-filled" viewBox="0 0 24 24">
+      <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="crimson" transform="translate(4 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;size&quot;:40,&quot;color&quot;:&quot;crimson&quot;}" svgwriter:hash="e3c6f4a6f454cb36">
+    <use width="40" height="40" xlink:href="#s0877c1_icon-ui-heart"/>
   </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(34 2)">
-    <g transform="scale(1.1667)">
-      <circle cx="12" cy="12" r="9" fill="currentColor"/>
-      <path d="M8 12.5 L11 15.5 L16.5 9" stroke="white"/>
-    </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="crimson" transform="translate(58 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;size&quot;:40,&quot;filled&quot;:true,&quot;color&quot;:&quot;crimson&quot;}" svgwriter:hash="e3c6f4a6f454cb36">
+    <use width="40" height="40" xlink:href="#s0877c1_icon-ui-heart-filled"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" color="slateblue" transform="translate(112 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;size&quot;:40,&quot;stroke&quot;:&quot;slateblue&quot;,&quot;stroke_width&quot;:1.25}" svgwriter:hash="e3c6f4a6f454cb36">
+    <use width="40" height="40" xlink:href="#s0877c1_icon-ui-heart"/>
   </g>
 </svg>

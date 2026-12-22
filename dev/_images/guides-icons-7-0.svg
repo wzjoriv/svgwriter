@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="32" viewBox="0 0 64 32" version="1.1">
+  <defs>
+    <symbol id="s311ded_icon-brand-badge" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12.5 L11 15.5 L16.5 9"/>
+    </symbol>
+    <symbol id="s311ded_icon-brand-badge-filled" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="currentColor"/>
+      <path d="M8 12.5 L11 15.5 L16.5 9" stroke="white"/>
+    </symbol>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(2 2)">
+    <use width="28" height="28" xlink:href="#s311ded_icon-brand-badge"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(34 2)">
+    <use width="28" height="28" xlink:href="#s311ded_icon-brand-badge-filled"/>
+  </g>
+</svg>

@@ -863,12 +863,18 @@
 <span class="sd">            ``False`` copies the whole subtree (pixels included), so edits</span>
 <span class="sd">            never reach the original. ``True`` returns a ``&lt;use&gt;``</span>
 <span class="sd">            referencing this element (giving it an id), so edits to the</span>
-<span class="sd">            original show through every linked clone.</span>
+<span class="sd">            original show through every linked clone. A linked clone of a</span>
+<span class="sd">            ``&lt;symbol&gt;`` with a ``viewBox`` is that size; set its ``width``</span>
+<span class="sd">            and ``height`` to draw it larger or smaller.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Element</span>
 <span class="sd">            A copy of the same class, or a :class:`~svgwriter.Use`.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        Use.unlinked : Turn one linked clone into an unlinked copy.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -899,7 +905,13 @@
         <span class="k">if</span> <span class="n">linked</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Use</span>
 
-            <span class="k">return</span> <span class="n">Use</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+            <span class="n">view</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"viewBox"</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"symbol"</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">view</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Use</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">...attributes.viewbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
+
+            <span class="n">box</span> <span class="o">=</span> <span class="n">view</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">ViewBox</span><span class="p">)</span> <span class="k">else</span> <span class="n">ViewBox</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">view</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">Use</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
         <span class="n">duplicate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
         <span class="n">placed</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">old</span><span class="p">):</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
         <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">duplicate</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>

@@ -1,118 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120" version="1.1">
-  <style type="text/css">.sa5f5d1_filtered-1{filter:url(#sa5f5d1_filter1)}.sa5f5d1_filtered-2{filter:url(#sa5f5d1_filter2)}.sa5f5d1_filtered-3{filter:url(#sa5f5d1_filter3)}.sa5f5d1_filtered-4{filter:url(#sa5f5d1_filter4)}.sa5f5d1_filtered-5{filter:url(#sa5f5d1_filter5)}</style>
-  <style id="sa5f5d1_svgwriter-theme" type="text/css">.sa5f5d1_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="90" viewBox="0 0 700 90" version="1.1" font-family="sans-serif">
+  <style type="text/css">.s5addcd_filtered-1{filter:url(#s5addcd_filter2)}.s5addcd_filtered-2{filter:url(#s5addcd_filter1)}</style>
   <defs>
-    <linearGradient id="sa5f5d1_linearGradient1" x1="0.0302" y1="0.329" x2="0.9698" y2="0.671">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="0.1" stop-color="#9733dd"/>
-      <stop offset="0.2" stop-color="#ad2dc7"/>
-      <stop offset="0.3" stop-color="#c028af"/>
-      <stop offset="0.4" stop-color="#d02594"/>
-      <stop offset="0.5" stop-color="#db2777"/>
-      <stop offset="0.6" stop-color="#ea3e60"/>
-      <stop offset="0.7" stop-color="#f45548"/>
-      <stop offset="0.8" stop-color="#f96d2e"/>
-      <stop offset="0.9" stop-color="#f98611"/>
-      <stop offset="1" stop-color="#f59e0b"/>
+    <linearGradient id="s5addcd_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#e0fbfc"/>
+      <stop offset="0.1" stop-color="#d0f0f4"/>
+      <stop offset="0.2" stop-color="#c1e4ed"/>
+      <stop offset="0.3" stop-color="#b2d9e6"/>
+      <stop offset="0.4" stop-color="#a4cddf"/>
+      <stop offset="0.5" stop-color="#98c1d9"/>
+      <stop offset="0.6" stop-color="#8cb7d1"/>
+      <stop offset="0.7" stop-color="#80adc8"/>
+      <stop offset="0.8" stop-color="#74a3c0"/>
+      <stop offset="0.9" stop-color="#6899b8"/>
+      <stop offset="1" stop-color="#5c8fb0"/>
     </linearGradient>
-    <linearGradient id="sa5f5d1_linearGradient2" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
-      <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
-      <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.3" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.4" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.5" stop-opacity="0.12" stop-color="#f4f6f8">
-        <animate attributeName="offset" values="0.1;0.9;0.1" dur="5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.6" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.7" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.8" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
+    <filter id="s5addcd_filter1" x="0.2226" y="-0.7091" width="0.292" height="2.206" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s5addcd_feGaussianBlur1" in="SourceGraphic" stdDeviation="8.078 0" result="feGaussianBlur1-out"/>
+      <feOffset id="s5addcd_feOffset1" in="feGaussianBlur1-out" dx="-10.098" dy="0" result="feOffset1-out">
+        <animate attributeName="dx" values="-6.059;-16.156;-6.059" dur="1.6s" repeatCount="indefinite"/>
+      </feOffset>
+      <feColorMatrix id="s5addcd_feColorMatrix1" in="feOffset1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feColorMatrix1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="s5addcd_linearGradient2" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.05" stop-color="#fde898"/>
+      <stop offset="0.1" stop-color="#fddd7f"/>
+      <stop offset="0.15" stop-color="#fdd163"/>
+      <stop offset="0.2" stop-color="#fec543"/>
+      <stop offset="0.25" stop-color="#ffb703"/>
+      <stop offset="0.3" stop-color="#ffa500"/>
+      <stop offset="0.35" stop-color="#ff9200"/>
+      <stop offset="0.4" stop-color="#ff7f00"/>
+      <stop offset="0.45" stop-color="#ff6b00"/>
+      <stop offset="0.5" stop-color="#fb5607"/>
+      <stop offset="0.55" stop-color="#f04a11"/>
+      <stop offset="0.6" stop-color="#e43e16"/>
+      <stop offset="0.65" stop-color="#d9311a"/>
+      <stop offset="0.7" stop-color="#cd231d"/>
+      <stop offset="0.75" stop-color="#c1121f"/>
+      <stop offset="0.8" stop-color="#af0f1c"/>
+      <stop offset="0.85" stop-color="#9d0b19"/>
+      <stop offset="0.9" stop-color="#8c0816"/>
+      <stop offset="0.95" stop-color="#7b0612"/>
+      <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="sa5f5d1_filter1" x="-56" y="-52" width="252" height="224" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sa5f5d1_feGaussianBlur1" in="SourceAlpha" stdDeviation="25" result="feGaussianBlur1-out"/>
-      <feOffset id="sa5f5d1_feOffset1" in="feGaussianBlur1-out" dx="0" dy="15" result="feOffset1-out"/>
-      <feFlood id="sa5f5d1_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sa5f5d1_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sa5f5d1_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s5addcd_filter2" x="0.6939" y="-0.9" width="0.3753" height="2.8" color-interpolation-filters="sRGB">
+      <feTurbulence id="s5addcd_feTurbulence1" baseFrequency="0.0156 0.039" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
+        <animate attributeName="baseFrequency" values="0.0156 0.039;0.0187 0.0507;0.014 0.0453;0.0156 0.039" dur="1.2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="s5addcd_feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.845" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
+      <feGaussianBlur id="s5addcd_feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="5.127" result="feGaussianBlur2-out"/>
+      <feFlood id="s5addcd_feFlood1" flood-color="#ff7b00" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s5addcd_feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="feDisplacementMap1-out"/>
       </feMerge>
-    </filter>
-    <linearGradient id="sa5f5d1_linearGradient3" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#b2b8bd"/>
-      <stop offset="0.22" stop-color="#1c1f21"/>
-      <stop offset="0.45" stop-color="#ced1d5"/>
-      <stop offset="0.5" stop-color="#40454a"/>
-      <stop offset="0.72" stop-color="#89929a"/>
-      <stop offset="1" stop-color="#050506"/>
-    </linearGradient>
-    <filter id="sa5f5d1_filter2" x="69" y="-52" width="252" height="224" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sa5f5d1_feGaussianBlur2" in="SourceAlpha" stdDeviation="3.125" result="feGaussianBlur2-out"/>
-      <feSpecularLighting id="sa5f5d1_feSpecularLighting1" in="feGaussianBlur2-out" surfaceScale="6.25" lighting-color="white" specularConstant="0.6" specularExponent="20" result="feSpecularLighting1-out">
-        <feDistantLight azimuth="200" elevation="45">
-          <animate attributeName="azimuth" values="200;250;200" dur="6s" repeatCount="indefinite"/>
-        </feDistantLight>
-      </feSpecularLighting>
-      <feComposite id="sa5f5d1_feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feComposite id="sa5f5d1_feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
-      <feColorMatrix result="feComposite35-out-alpha" in="feComposite3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feTurbulence id="sa5f5d1_feTurbulence1" baseFrequency="0.36" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="sa5f5d1_feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
-      <feComposite id="sa5f5d1_feComposite4" in="feComposite3-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.12" k4="-0.06" result="feComposite4-out"/>
-      <feComposite in="feComposite4-out" in2="feComposite35-out-alpha" operator="in"/>
-    </filter>
-    <filter id="sa5f5d1_filter3" x="194" y="-52" width="252" height="224" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="sa5f5d1_feGaussianBlur3" in="SourceAlpha" stdDeviation="6.25" result="feGaussianBlur3-out"/>
-      <feOffset id="sa5f5d1_feOffset2" in="feGaussianBlur3-out" dx="5" dy="5" result="feOffset2-out">
-        <animate attributeName="dx" values="5;5;10;5;5" dur="3s" repeatCount="indefinite"/>
-        <animate attributeName="dy" values="5;5;10;5;5" dur="3s" repeatCount="indefinite"/>
-      </feOffset>
-      <feFlood id="sa5f5d1_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sa5f5d1_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="sa5f5d1_feComposite5" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite5-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite5-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <pattern id="sa5f5d1_pattern1" x="0" y="0" width="13.5" height="13.5" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="13.5" height="13.5" fill="#f3e9d2"/>
-      <circle cx="6.75" cy="6.75" r="2.75" fill="#0f766e"/>
-      <circle cx="0" cy="0" r="2.75" fill="#0f766e"/>
-      <circle cx="13.5" cy="0" r="2.75" fill="#0f766e"/>
-      <circle cx="0" cy="13.5" r="2.75" fill="#0f766e"/>
-      <circle cx="13.5" cy="13.5" r="2.75" fill="#0f766e"/>
-    </pattern>
-    <filter id="sa5f5d1_filter4" x="319" y="-52" width="252" height="224" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feComponentTransfer id="sa5f5d1_feComponentTransfer1" result="feComponentTransfer1-out">
-        <feFuncR type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-        <feFuncG type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-        <feFuncB type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.3333 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 0.6667 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
-      </feComponentTransfer>
-      <feColorMatrix result="feComponentTransfer1-out-alpha" in="feComponentTransfer1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feTurbulence id="sa5f5d1_feTurbulence2" baseFrequency="0.36" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence2-out">
-        <animate attributeName="seed" values="0;1;2;3" calcMode="discrete" dur="0.6s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feColorMatrix id="sa5f5d1_feColorMatrix2" in="feTurbulence2-out" type="saturate" values="0" result="feColorMatrix2-out"/>
-      <feComposite id="sa5f5d1_feComposite6" in="feComponentTransfer1-out" in2="feColorMatrix2-out" operator="arithmetic" k2="1" k3="0.3" k4="-0.15" result="feComposite6-out"/>
-      <feComposite in="feComposite6-out" in2="feComponentTransfer1-out-alpha" operator="in"/>
-    </filter>
-    <filter id="sa5f5d1_filter5" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
-      <feDiffuseLighting id="sa5f5d1_feDiffuseLighting1" in="SourceAlpha" surfaceScale="0" lighting-color="#fde5a7" diffuseConstant="1" result="feDiffuseLighting1-out">
-        <feSpotLight x="-0.1" y="-0.6" z="1.2" pointsAtX="-0.1" pointsAtY="0.5" pointsAtZ="0" specularExponent="12" limitingConeAngle="28">
-          <animate attributeName="x" values="-0.1;0.5;1.1" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="pointsAtX" values="-0.1;0.5;1.1" dur="4s" repeatCount="indefinite"/>
-        </feSpotLight>
-      </feDiffuseLighting>
-      <feComposite id="sa5f5d1_feComposite7" in="SourceGraphic" in2="feDiffuseLighting1-out" operator="arithmetic" k1="1" k2="0.2" result="feComposite7-out"/>
-      <feComposite in="feComposite7-out" in2="SourceAlpha" operator="in"/>
     </filter>
   </defs>
-  <rect x="0" y="0" width="640" height="120" fill="url(#sa5f5d1_linearGradient1) #d2477a"/>
-  <rect x="16" y="20" width="108" height="80" rx="12" fill="url(#sa5f5d1_linearGradient2) #f4f6f8" stroke-opacity="0.7" stroke="#fafbfc" stroke-width="3" class="sa5f5d1_filtered-1"/>
-  <rect x="141" y="20" width="108" height="80" rx="12" fill="url(#sa5f5d1_linearGradient3) #62676b" stroke="#1c1f21" stroke-width="1.5" class="sa5f5d1_filtered-2"/>
-  <rect x="266" y="20" width="108" height="80" rx="12" fill="#0ea5e9" stroke="white" stroke-width="10" stroke-linejoin="round" paint-order="stroke" class="sa5f5d1_filtered-3"/>
-  <rect x="391" y="20" width="108" height="80" rx="12" fill="url(#sa5f5d1_pattern1) #0f766e" stroke="#0f766e" stroke-width="2" class="sa5f5d1_filtered-4"/>
-  <rect x="516" y="20" width="108" height="80" rx="12" fill="#0ea5e9" class="sa5f5d1_filtered-5"/>
+  <rect x="0" y="0" width="700" height="90" fill="#0f172a"/>
+  <text x="15" y="60" fill="white" font-size="44">A bitter <tspan visibility="hidden">Wind</tspan> carried <tspan visibility="hidden">sparks</tspan></text>
+  <text x="15" y="60" fill="url(#s5addcd_linearGradient2) #dc6826" font-size="44" class="s5addcd_filtered-1"><tspan visibility="hidden">A bitter Wind carried </tspan>sparks</text>
+  <text x="15" y="60" fill="url(#s5addcd_linearGradient1) #9ac3d7" font-size="44" class="s5addcd_filtered-2"><tspan visibility="hidden">A bitter </tspan>Wind<tspan visibility="hidden"> carried sparks</tspan></text>
 </svg>
