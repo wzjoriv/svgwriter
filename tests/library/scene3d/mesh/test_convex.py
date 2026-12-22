@@ -23,6 +23,7 @@ def _turns_left(points: np.ndarray) -> bool:
 
 @pytest.mark.parametrize("content", ["3", "e", "B", "%", "@", "W"])
 def test_letter_faces_become_convex_pieces_of_the_same_area(content: str) -> None:
+    pytest.importorskip("skia", reason="letter outlines need skia")
     word = scene3d.text(content, size=1.5)
     for face in word.face_list()[:2]:
         corners = word.vertices[face]

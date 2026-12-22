@@ -44,7 +44,7 @@ class Label3D(Node):
         A name to find the node by. Defaults to None.
     visible : bool, optional
         Whether the label is drawn. Defaults to True.
-    **font
+    **properties
         Font attributes in Python spelling (``font_family``, ``font_weight``...), as for :class:`~svgwriter.Text`.
 
     Raises
@@ -80,7 +80,7 @@ class Label3D(Node):
 
     def __init__(self, text: str, *, size: float = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
                  face_camera: bool = True, on_top: bool = False, name: str | None = None, visible: bool = True,
-                 **font: Any) -> None:
+                 **properties: Any) -> None:
         from ...model.elements import Text
         from .materials import Flat
         from .mesh import Mesh
@@ -90,7 +90,7 @@ class Label3D(Node):
         if not size > 0:
             raise ValueError(f"a label's size is positive, got {size}")
         super().__init__(name=name, visible=visible)
-        pieces = nest(_outline_contours(Text(str(text), font_size=float(size), **font).outline()))
+        pieces = nest(_outline_contours(Text(str(text), font_size=float(size), **properties).outline()))
         if not pieces:
             raise ValueError(f"the label {text!r} draws nothing")
         flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])
@@ -106,7 +106,7 @@ class Label3D(Node):
         vertices = np.column_stack([flat - middle, np.zeros(len(flat))]) + 0.0
         self._text = str(text)
         self._size = float(size)
-        self._font = dict(font)
+        self._font = dict(properties)
         self._mesh: Mesh = Mesh(vertices, faces, material=Flat(color, double_sided=True, render_order=LABEL_ORDER))
         self.face_camera = bool(face_camera)
         self.on_top = bool(on_top)

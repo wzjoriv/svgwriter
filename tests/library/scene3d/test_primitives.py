@@ -77,6 +77,7 @@ def test_extrude_takes_pieces_and_holes() -> None:
 
 
 def test_text_is_a_solid_of_the_letters() -> None:
+    pytest.importorskip("skia", reason="letter outlines need skia")
     word = scene3d.text("oil", depth=0.5, size=2)
     low, high = word.bounds  # type: ignore[misc]
     assert np.allclose(np.add(low, high), 0) and high[2] == 0.25

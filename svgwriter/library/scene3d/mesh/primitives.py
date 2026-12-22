@@ -398,7 +398,7 @@ def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Mate
 
 @SHAPES3D.register
 def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Material | str | None = None,
-         name: str | None = None, **font: Any) -> Mesh:
+         name: str | None = None, **properties: Any) -> Mesh:
     """Words as a solid: the outlines of the text's letters pushed back and front along z.
 
     Parameters
@@ -413,7 +413,7 @@ def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Mater
         A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
         A name to find the mesh by. Defaults to None.
-    **font
+    **properties
         Font attributes of the text in Python spelling (``font_family``, ``font_weight``, ``font_style``,
         ``letter_spacing``...), as for :class:`~svgwriter.Text`.
 
@@ -447,7 +447,7 @@ def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Mater
     from ._outlines import nest, solid
 
     _positive(depth, size)
-    outline = Text(content, font_size=float(size), **font).outline()
+    outline = Text(content, font_size=float(size), **properties).outline()
     pieces = nest(_outline_contours(outline))
     if not pieces:
         raise ValueError(f"the text {content!r} draws nothing")
