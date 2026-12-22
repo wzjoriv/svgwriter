@@ -92,7 +92,7 @@ def test_dejavu_sans_is_built_in_and_read_only_when_used():
     bundled = fonts.get(BUNDLED_FAMILY)
     assert fonts.faces("sans-serif") == [] and bundled._pending is not None
     assert [style.weight for _, style in fonts.faces("dejavu sans")] == [(400, 400), (700, 700)]
-    assert bundled._pending is None and [face.source.name for face in bundled.faces] == list(BUNDLED_FILES)
+    assert bundled._pending is None and [face.source and face.source.name for face in bundled.faces] == list(BUNDLED_FILES)
 
 
 def test_dejavu_sans_draws_text_and_keeps_the_default_font():
