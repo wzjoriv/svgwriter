@@ -1,29 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="253.7734" height="114.4614" viewBox="0 0 253.7734 114.4614" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="337.7734" height="114.4614" viewBox="0 0 337.7734 114.4614" version="1.1">
   <g transform="translate(7.7734 19.5938)">
-    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">font (3)</text>
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">font (4)</text>
     <g>
-      <g transform="translate(13.6359 60.6566) scale(1.4563)">
+      <g transform="translate(13.6349 60.7042) scale(1.4605)">
+        <g>
+          <text x="0" y="0" fill="#1e1e1e" font-family="DejaVu Sans" font-size="32">Aa</text>
+        </g>
+      </g>
+      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">DejaVu Sans</text>
+    </g>
+    <g>
+      <g transform="translate(97.6349 60.7042) scale(1.4605)">
         <g>
           <text x="0" y="0" fill="#1e1e1e" font-family="My Hand" font-size="32">Aa</text>
         </g>
       </g>
-      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">My Hand</text>
+      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">My Hand</text>
     </g>
     <g>
-      <g transform="translate(97.6359 60.6566) scale(1.4563)">
+      <g transform="translate(181.6349 60.7042) scale(1.4605)">
         <g>
           <text x="0" y="0" fill="#1e1e1e" font-family="Blocks" font-size="32">Aa</text>
         </g>
       </g>
-      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">Blocks</text>
+      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">Blocks</text>
     </g>
     <g>
-      <g transform="translate(181.6359 60.6566) scale(1.4563)">
+      <g transform="translate(265.6349 60.7042) scale(1.4605)">
         <g>
           <text x="0" y="0" fill="#1e1e1e" font-family="Squares" font-size="32">Aa</text>
         </g>
       </g>
-      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">Squares</text>
+      <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">Squares</text>
     </g>
   </g>
 </svg>

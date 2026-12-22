@@ -442,18 +442,18 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.scene3d.mesh.primitives</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism`` and ``extrude`` (also</span>
+<span class="sd">Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude`` and ``text`` (also</span>
 <span class="sd">``svg.registry.shape3d``).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHAPES3D</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CURVE_STEPS</span><span class="p">,</span> <span class="n">EPSILON</span><span class="p">,</span> <span class="n">PRISM_SIDES</span><span class="p">,</span> <span class="n">ROUND_SEGMENTS</span><span class="p">,</span> <span class="n">SPHERE_RINGS</span><span class="p">,</span> <span class="n">SPHERE_SEGMENTS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRISM_SIDES</span><span class="p">,</span> <span class="n">ROUND_SEGMENTS</span><span class="p">,</span> <span class="n">SPHERE_RINGS</span><span class="p">,</span> <span class="n">SPHERE_SEGMENTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_normals</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lambert</span><span class="p">,</span> <span class="n">Material</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span><span class="p">,</span> <span class="n">as_face_colors</span>
@@ -463,7 +463,7 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">Geometry</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">,</span> <span class="s2">"extrude"</span><span class="p">,</span> <span class="s2">"plane"</span><span class="p">,</span> <span class="s2">"prism"</span><span class="p">,</span> <span class="s2">"sphere"</span><span class="p">,</span> <span class="s2">"surface"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">,</span> <span class="s2">"extrude"</span><span class="p">,</span> <span class="s2">"plane"</span><span class="p">,</span> <span class="s2">"prism"</span><span class="p">,</span> <span class="s2">"sphere"</span><span class="p">,</span> <span class="s2">"surface"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">]</span>
 
 <span class="n">_BOX_FACES</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">]])</span>
 
@@ -793,9 +793,10 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    outline : shape, PathData, str or array_like</span>
-<span class="sd">        One closed outline. Points ``(N, 2)`` lie in the world's xy plane, y up; a shape, path data or a</span>
-<span class="sd">        path string is read as drawn on the page, y down, so it stands upright facing the front, and its</span>
-<span class="sd">        curves become straight pieces.</span>
+<span class="sd">        The outline. Points ``(N, 2)`` are one closed outline in the world's xy plane, y up; a shape, path</span>
+<span class="sd">        data or a path string is read as drawn on the page, y down, so it stands upright facing the front,</span>
+<span class="sd">        and may have several pieces and holes (a ring, the letters of a word), its curves cut into</span>
+<span class="sd">        straight pieces.</span>
 <span class="sd">    depth : float, optional</span>
 <span class="sd">        Thickness along z, centered on ``z = 0``. Defaults to 1.</span>
 <span class="sd">    material : Material or str, optional</span>
@@ -806,18 +807,24 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Mesh</span>
-<span class="sd">        A polygon facing the front (+z), one facing the back and a quad per edge of the outline; the</span>
-<span class="sd">        outline keeps its x and y.</span>
+<span class="sd">        For each piece, a polygon facing the front (+z), one facing the back and a quad per edge of its</span>
+<span class="sd">        outline and of its holes; the outline keeps its x and y.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the depth is not positive, the outline has fewer than three distinct corners, encloses no area,</span>
-<span class="sd">        or has more than one piece (holes are not supported).</span>
+<span class="sd">        If the depth is not positive, or the outline has fewer than three distinct corners or encloses no area.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    prism : A regular polygon extruded along y.</span>
+<span class="sd">    text : Words as a solid.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    A contour inside an odd number of others is a hole (the even-odd rule), whatever its direction. Each</span>
+<span class="sd">    hole is joined to its piece by a cut of no width, so a front or back is one polygon however many holes</span>
+<span class="sd">    it has.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -829,75 +836,88 @@
 <span class="sd">    &gt;&gt;&gt; key = scene3d.extrude(svg.rect(0, 0, 1, 1, rx=0.2), depth=0.3)</span>
 <span class="sd">    &gt;&gt;&gt; key.vertices[:, 1].min().item(), key.vertices[:, 1].max().item()</span>
 <span class="sd">    (-1.0, 0.0)</span>
+
+<span class="sd">    A frame: a square with a square hole has a front, a back and eight walls:</span>
+
+<span class="sd">    &gt;&gt;&gt; frame = scene3d.extrude("M0 0 H4 V4 H0 Z M1 1 H3 V3 H1 Z", depth=0.5)</span>
+<span class="sd">    &gt;&gt;&gt; len(frame.faces)</span>
+<span class="sd">    10</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._outlines</span><span class="w"> </span><span class="kn">import</span> <span class="n">nest</span><span class="p">,</span> <span class="n">outline_contours</span><span class="p">,</span> <span class="n">solid</span>
+
     <span class="n">_positive</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span>
-    <span class="n">flat</span> <span class="o">=</span> <span class="n">_outline_points</span><span class="p">(</span><span class="n">outline</span><span class="p">)</span>
-    <span class="n">flat</span> <span class="o">=</span> <span class="n">flat</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">flat</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">EPSILON</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"an outline to extrude has at least 3 distinct corners, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">flat</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">flat</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="n">area</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">area</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">EPSILON</span><span class="p">:</span>
+    <span class="n">contours</span> <span class="o">=</span> <span class="n">outline_contours</span><span class="p">(</span><span class="n">outline</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">contour</span><span class="p">)</span> <span class="k">for</span> <span class="n">contour</span> <span class="ow">in</span> <span class="n">contours</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"an outline to extrude has at least 3 distinct corners, got </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">contours</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="n">nest</span><span class="p">(</span><span class="n">contours</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pieces</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the outline to extrude encloses no area"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">area</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">flat</span> <span class="o">=</span> <span class="n">flat</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
-    <span class="n">front</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">depth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)])</span>
-    <span class="n">back</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="o">-</span><span class="n">depth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)])</span>
-    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
-    <span class="n">following</span> <span class="o">=</span> <span class="p">(</span><span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">count</span>
-    <span class="n">faces</span> <span class="o">=</span> <span class="p">[(</span><span class="n">order</span> <span class="o">+</span> <span class="n">count</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">order</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
-             <span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">order</span><span class="p">,</span> <span class="n">following</span><span class="p">,</span> <span class="n">following</span> <span class="o">+</span> <span class="n">count</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="n">count</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()]</span>
-    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">back</span><span class="p">,</span> <span class="n">front</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
+    <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span> <span class="o">=</span> <span class="n">solid</span><span class="p">(</span><span class="n">pieces</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_outline_points</span><span class="p">(</span><span class="n">outline</span><span class="p">:</span> <span class="n">Geometry</span> <span class="o">|</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The corners ``(N, 2)`` of one closed outline in the world's xy plane, curves cut into straight pieces."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+<div class="viewcode-block" id="text">
+<a class="viewcode-back" href="../../../../../reference/scene3d.html#svgwriter.library.scene3d.text">[docs]</a>
+<span class="nd">@SHAPES3D</span><span class="o">.</span><span class="n">register</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mesh</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Words as a solid: the outlines of the text's letters pushed back and front along z.</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">PathData</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="s2">"outline"</span><span class="p">):</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">points</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"outline points have shape (N, 2), got </span><span class="si">{</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">points</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="n">outline</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">outline</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">PathData</span><span class="p">):</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">outline</span><span class="p">()</span>  <span class="c1"># type: ignore[union-attr]</span>
-    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[</span><span class="n">piece</span> <span class="k">for</span> <span class="n">piece</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">piece</span><span class="o">.</span><span class="n">normalize</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"extrude takes one closed outline, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span><span class="si">}</span><span class="s2"> pieces"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_flatten</span><span class="p">(</span><span class="n">pieces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    content : str</span>
+<span class="sd">        The words, one line.</span>
+<span class="sd">    depth : float, optional</span>
+<span class="sd">        Thickness along z, centered on ``z = 0``. Defaults to 0.2.</span>
+<span class="sd">    size : float, optional</span>
+<span class="sd">        The font size in world units (about the height of a line). Defaults to 1.</span>
+<span class="sd">    material : Material or str, optional</span>
+<span class="sd">        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.</span>
+<span class="sd">    name : str, optional</span>
+<span class="sd">        A name to find the mesh by. Defaults to None.</span>
+<span class="sd">    **properties</span>
+<span class="sd">        Font attributes of the text in Python spelling (``font_family``, ``font_weight``, ``font_style``,</span>
+<span class="sd">        ``letter_spacing``...), as for :class:`~svgwriter.Text`.</span>
 
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Mesh</span>
+<span class="sd">        The letters, reading along +x and standing up along +y, facing the front (+z), their box centered on</span>
+<span class="sd">        the origin.</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_flatten</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">endpoint_to_center</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.pathdata.commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArcTo</span><span class="p">,</span> <span class="n">ClosePath</span><span class="p">,</span> <span class="n">CurveTo</span><span class="p">,</span> <span class="n">LineTo</span><span class="p">,</span> <span class="n">MoveTo</span><span class="p">,</span> <span class="n">QuadTo</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the depth or size is not positive, or the text draws nothing (empty or only spaces).</span>
 
-    <span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">CURVE_STEPS</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
-    <span class="n">points</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">current</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">normalize</span><span class="p">():</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">ClosePath</span><span class="p">):</span>
-            <span class="k">continue</span>
-        <span class="n">end</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">command</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="p">(</span><span class="n">MoveTo</span><span class="p">,</span> <span class="n">LineTo</span><span class="p">)):</span>
-            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">end</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">CurveTo</span><span class="p">):</span>
-            <span class="n">one</span><span class="p">,</span> <span class="n">two</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">command</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y1</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">command</span><span class="o">.</span><span class="n">x2</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y2</span><span class="p">])</span>
-            <span class="n">t</span> <span class="o">=</span> <span class="n">steps</span>
-            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">current</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t</span> <span class="o">*</span> <span class="n">one</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">two</span> <span class="o">+</span> <span class="n">t</span> <span class="o">**</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">end</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">QuadTo</span><span class="p">):</span>
-            <span class="n">one</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">command</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y1</span><span class="p">]),</span> <span class="n">steps</span>
-            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">current</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">*</span> <span class="n">one</span> <span class="o">+</span> <span class="n">t</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">end</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">ArcTo</span><span class="p">):</span>
-            <span class="n">arc</span> <span class="o">=</span> <span class="n">endpoint_to_center</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="o">*</span><span class="n">current</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="p">),</span> <span class="n">command</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">rotation</span><span class="p">,</span>
-                                     <span class="n">command</span><span class="o">.</span><span class="n">large_arc</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">sweep</span><span class="p">)</span>
-            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">end</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="k">if</span> <span class="n">arc</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">arc</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">CURVE_STEPS</span><span class="p">)[</span><span class="mi">1</span><span class="p">:])</span>
-        <span class="n">current</span> <span class="o">=</span> <span class="n">end</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    extrude : Any outline as a solid.</span>
+<span class="sd">    Label3D : Flat text that faces the camera.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">    &gt;&gt;&gt; word = scene3d.text("Hi", depth=0.25)</span>
+<span class="sd">    &gt;&gt;&gt; word.vertices[:, 2].max().item()</span>
+<span class="sd">    0.125</span>
+<span class="sd">    &gt;&gt;&gt; low, high = word.bounds</span>
+<span class="sd">    &gt;&gt;&gt; [round(a + b, 6) for a, b in zip(low, high)]</span>
+<span class="sd">    [0.0, 0.0, 0.0]</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._outlines</span><span class="w"> </span><span class="kn">import</span> <span class="n">nest</span><span class="p">,</span> <span class="n">outline_contours</span><span class="p">,</span> <span class="n">solid</span>
+
+    <span class="n">_positive</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+    <span class="n">outline</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">size</span><span class="p">),</span> <span class="o">**</span><span class="n">properties</span><span class="p">)</span><span class="o">.</span><span class="n">outline</span><span class="p">()</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="n">nest</span><span class="p">(</span><span class="n">outline_contours</span><span class="p">(</span><span class="n">outline</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pieces</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the text </span><span class="si">{</span><span class="n">content</span><span class="si">!r}</span><span class="s2"> draws nothing"</span><span class="p">)</span>
+    <span class="n">vertices</span><span class="p">,</span> <span class="n">faces</span> <span class="o">=</span> <span class="n">solid</span><span class="p">(</span><span class="n">pieces</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+    <span class="n">middle</span> <span class="o">=</span> <span class="p">(</span><span class="n">vertices</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">vertices</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">vertices</span> <span class="o">-</span> <span class="p">(</span><span class="n">middle</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">middle</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
+
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>

@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="405.7072" height="269.9977" viewBox="-27.7274 -24.1105 405.7072 269.9977" version="1.1">
-  <style id="sf921bf_svgwriter-theme" type="text/css">.sf921bf_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.sf921bf_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.sf921bf_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
-  <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:[3,5,4,6],&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;curve&quot;:&quot;smooth&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="fbb5d2c62f098e23">
-    <g transform="translate(12 203)">
-      <text x="42.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">1</text>
-      <text x="126.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">2</text>
-      <text x="211.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">3</text>
-      <text x="295.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">4</text>
+  <style id="s27d9fb_svgwriter-theme" type="text/css">.s27d9fb_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s27d9fb_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s27d9fb_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:[3,5,4,6],&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;curve&quot;:&quot;smooth&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="681b9340b28fa078">
+    <g transform="translate(12.1177 203)">
+      <text x="42.2353" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">1</text>
+      <text x="126.7059" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">2</text>
+      <text x="211.1765" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">3</text>
+      <text x="295.647" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">4</text>
     </g>
-    <g transform="translate(12 7.7)">
-      <line x1="0" y1="195.3" x2="338" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sf921bf_role-chart-grid"/>
-      <line x1="0" y1="130.2" x2="338" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sf921bf_role-chart-grid"/>
-      <line x1="0" y1="65.1" x2="338" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sf921bf_role-chart-grid"/>
-      <line x1="0" y1="0" x2="338" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sf921bf_role-chart-grid"/>
-      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">3</text>
-      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">4</text>
-      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">5</text>
-      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf921bf_role-chart-tick">6</text>
+    <g transform="translate(12.1177 7.7)">
+      <line x1="0" y1="195.3" x2="337.8823" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s27d9fb_role-chart-grid"/>
+      <line x1="0" y1="130.2" x2="337.8823" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s27d9fb_role-chart-grid"/>
+      <line x1="0" y1="65.1" x2="337.8823" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s27d9fb_role-chart-grid"/>
+      <line x1="0" y1="0" x2="337.8823" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s27d9fb_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">3</text>
+      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">4</text>
+      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">5</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s27d9fb_role-chart-tick">6</text>
     </g>
     <g>
-      <path d="M54.25 203 C82.4167 159.6 110.5833 83.65 138.75 72.8 C166.9167 61.95 195.0833 148.75 223.25 137.9 C251.4167 127.05 279.5833 51.1 307.75 7.7" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sf921bf_role-chart-line-1"/>
+      <path d="M54.35 203 C82.5067 159.6 110.6633 83.65 138.82 72.8 C166.9767 61.95 195.1333 148.75 223.29 137.9 C251.4467 127.05 279.6033 51.1 307.76 7.7" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s27d9fb_role-chart-line-1"/>
     </g>
   </g>
 </svg>

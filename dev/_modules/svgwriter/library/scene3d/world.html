@@ -452,6 +452,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
@@ -461,14 +462,23 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">chainable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform.matrix3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix3D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALIGN_SHARE</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="n">AXES</span><span class="p">,</span> <span class="n">CENTER</span><span class="p">,</span> <span class="n">DEFAULT_UP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ALIGN_SHARE</span><span class="p">,</span>
+    <span class="n">ALIGNMENTS</span><span class="p">,</span>
+    <span class="n">AXES</span><span class="p">,</span>
+    <span class="n">CENTER</span><span class="p">,</span>
+    <span class="n">DEFAULT_UP</span><span class="p">,</span>
+    <span class="n">SHADOW_BLUR</span><span class="p">,</span>
+    <span class="n">SHADOW_KINDS</span><span class="p">,</span>
+    <span class="n">SHADOW_OPACITY</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_matrix_3d</span><span class="p">,</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">frame_at</span><span class="p">,</span> <span class="n">transform_points</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">Point3DLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">GroundShadow</span><span class="p">,</span> <span class="n">Point3DLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Align</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Group3D"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="s2">"World"</span><span class="p">,</span> <span class="s2">"mesh_points"</span><span class="p">,</span> <span class="s2">"placed"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ground"</span><span class="p">,</span> <span class="s2">"Group3D"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="s2">"World"</span><span class="p">,</span> <span class="s2">"mesh_points"</span><span class="p">,</span> <span class="s2">"placed"</span><span class="p">]</span>
 
 <span class="n">N</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Node"</span><span class="p">)</span>
 
@@ -1074,6 +1084,10 @@
 <span class="sd">    ----------</span>
 <span class="sd">    background : color, optional</span>
 <span class="sd">        Paint behind everything in a view of this world. Defaults to None (transparent).</span>
+<span class="sd">    ground : Ground or float, optional</span>
+<span class="sd">        The level things stand on, which catches their shadows: a :class:`Ground`, or its height ``y``</span>
+<span class="sd">        for one with planar shadows. Kept as :attr:`ground`; set it again at any time. Defaults to None,</span>
+<span class="sd">        no shadows.</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        A name for the world. Defaults to None.</span>
 
@@ -1086,11 +1100,103 @@
 <span class="sd">    &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=4)</span>
 <span class="sd">    &gt;&gt;&gt; len(scene3d.View3D(world, camera, width=120, height=90).faces)</span>
 <span class="sd">    3</span>
+
+<span class="sd">    A ground at ``y = 0`` that catches the box's shadow:</span>
+
+<span class="sd">    &gt;&gt;&gt; world.ground = 0</span>
+<span class="sd">    &gt;&gt;&gt; world.ground</span>
+<span class="sd">    Ground(y=0.0, shadow='planar', opacity=0.3, blur=2.0, color='shadow')</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ground</span><span class="p">:</span> <span class="n">Ground</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="n">background</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="n">background</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ground</span> <span class="o">=</span> <span class="n">ground</span>  <span class="c1"># type: ignore[assignment]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ground</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ground</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The level that catches shadows, or None for no shadows; set a :class:`Ground` or a height.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; world = scene3d.World(ground=scene3d.Ground(-1, shadow="contact"))</span>
+<span class="sd">        &gt;&gt;&gt; world.ground.y, world.ground.shadow</span>
+<span class="sd">        (-1.0, 'contact')</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ground</span>
+
+    <span class="nd">@ground</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ground</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Ground</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ground</span> <span class="o">=</span> <span class="n">value</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Ground</span><span class="p">)</span> <span class="k">else</span> <span class="n">Ground</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="Ground">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Ground">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Ground</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.</span>
+
+<span class="sd">    The shadows are drawn in a view as one soft dark shape over the faces lying on the ground (a</span>
+<span class="sd">    :func:`~svgwriter.scene3d.plane` floor at the same height) and under everything else; the ground</span>
+<span class="sd">    itself is not drawn. The light is the view's: its ``light`` direction, or the key light that moves</span>
+<span class="sd">    with the camera.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    y : float, optional</span>
+<span class="sd">        The ground's height. Defaults to 0.</span>
+<span class="sd">    shadow : {"planar", "contact"} or None, optional</span>
+<span class="sd">        ``"planar"`` casts each mesh's outline along the light onto the ground; ``"contact"`` puts a</span>
+<span class="sd">        soft round spot under each object of the world (its direct children), darker the closer it</span>
+<span class="sd">        stands; None casts nothing. Defaults to ``"planar"``.</span>
+<span class="sd">    opacity : float, optional</span>
+<span class="sd">        Darkness of the shadows, 0 to 1. Defaults to 0.3.</span>
+<span class="sd">    blur : float, optional</span>
+<span class="sd">        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.</span>
+<span class="sd">        Defaults to 2.</span>
+<span class="sd">    color : color, optional</span>
+<span class="sd">        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the shadow kind is unknown, the opacity is outside 0 to 1, or the blur is negative.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">    &gt;&gt;&gt; world = scene3d.World(ground=scene3d.Ground(blur=0))</span>
+<span class="sd">    &gt;&gt;&gt; _ = world.add(scene3d.plane(4, 4))</span>
+<span class="sd">    &gt;&gt;&gt; _ = world.add(scene3d.box()).translate(0, 0.5, 0)</span>
+<span class="sd">    &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=6)</span>
+<span class="sd">    &gt;&gt;&gt; view = scene3d.View3D(world, camera, width=200, height=150)</span>
+<span class="sd">    &gt;&gt;&gt; view.shadow.tag, len(view.shadow), len(view.faces)</span>
+<span class="sd">    ('g', 1, 4)</span>
+<span class="sd">    """</span>
+
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">shadow</span><span class="p">:</span> <span class="n">GroundShadow</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"planar"</span>
+    <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_OPACITY</span>
+    <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_BLUR</span>
+    <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"shadow"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kind</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SHADOW_KINDS</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shadow is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">SHADOW_KINDS</span><span class="p">))</span><span class="si">}</span><span class="s2"> or None, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blur</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blur is 0 or more, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="p">))</span></div>
 
 
 

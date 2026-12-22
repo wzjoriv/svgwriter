@@ -145,6 +145,30 @@ for a character, layout falls back per character to a system font that has one, 
 Hindi, Bengali, Urdu, Chinese, Japanese and other scripts render with any family; `xml:lang` (for
 example `"zh"` or `"ja"`) steers that choice for shared CJK characters.
 
+### The bundled font
+
+svgwriter ships one font family, DejaVu Sans in regular and bold, cut down to Latin, Greek, punctuation,
+arrows, currency, math and geometric symbols, with its kerning and ligatures kept. It is a built-in entry
+of `svg.registry.font`, so `font_family="DejaVu Sans"` draws the same glyphs on Windows, macOS, Linux and
+in the browser. Use it for output that must not depend on the fonts a machine has installed, such as
+tests, image comparisons or files built on several machines. The default font does not change: unstyled
+text and `sans-serif` still use the system's sans-serif. The font files are read the first time text uses
+the family.
+
+```python
+label = svg.text("Total: 42 °C", x=0, y=40, font_family="DejaVu Sans", font_size=32)
+print(label.bbox.width > 0)
+```
+
+In the browser no fonts are installed, so DejaVu Sans is the default there: it draws unstyled text,
+generic names (`sans-serif`, `serif`, `monospace`) and families that are not registered, and it is the
+first fallback for characters a registered family lacks. A family loaded with `await svg.fonts.fetch(url)`
+is used wherever its name is given. Characters outside the bundled set (Cyrillic, Arabic, CJK, emoji)
+need a font that has them, registered or fetched.
+
+DejaVu Sans is free to use, change and redistribute under the Bitstream Vera license with the DejaVu
+and Arev changes; the license text ships in the package next to the font files.
+
 ## Emoji
 
 Emoji come from the system's color emoji font (Segoe UI Emoji on Windows, Apple Color Emoji on
@@ -296,7 +320,8 @@ Projects register every file in `assets/fonts` when they build, so those familie
 outlines, PNG and PDF text, and `embed_fonts`. Give it font files, folders of them, their contents,
 `{(weight, style): file}` mappings or typefaces; faces group by the family stored in each file unless
 `name=` is given, and the call returns the family names. A registered family wins over an installed one
-of the same name, and every `Typeface` made from files registers itself here.
+of the same name, and every `Typeface` made from files registers itself here. One family is built in,
+DejaVu Sans (see [the bundled font](#the-bundled-font)).
 
 ```python
 data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="83.2195" viewBox="-8 -8 119 49.5156" version="1.1" font-family="sans-serif">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;baseline&quot;}" svgwriter:hash="bd926e046a6ef21a">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="84.8425" viewBox="-8 -8 116.7236 49.5156" version="1.1" font-family="sans-serif">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;baseline&quot;}" svgwriter:hash="116ad69c5cff5515">
     <text font-size="12" transform="translate(0 27.1582)">Pricing</text>
-    <text font-size="30" transform="translate(42 27.1582)">Plan</text>
+    <text font-size="30" transform="translate(40.6797 27.1582)">Plan</text>
   </g>
 </svg>

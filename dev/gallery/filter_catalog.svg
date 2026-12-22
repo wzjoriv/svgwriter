@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="808" height="1051.25" viewBox="0 0 808 1051.25" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="788.3359" height="1051.25" viewBox="0 0 788.3359 1051.25" version="1.1" font-family="sans-serif">
   <style id="svgwriter-theme" type="text/css">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
 .role-filter-ink { flood-color:#1f2933 }</style>
   <defs>
@@ -310,128 +310,128 @@
       <feDisplacementMap in="SourceGraphic" in2="feTurbulence7-out" scale="24" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
-  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;#eef2ff&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:6,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="fd16ca0ea04a44a4">
-    <rect x="0" y="0" width="808" height="1051.25" fill="#eef2ff"/>
-    <g transform="translate(26 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bba8954e0b470065">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;#eef2ff&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:6,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="1cdc2b2d7ff38839">
+    <rect x="0" y="0" width="788.3359" height="1051.25" fill="#eef2ff"/>
+    <g transform="translate(24.3613 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c667c5fd99355bec">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter1)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">bevel</text>
+      <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">bevel</text>
     </g>
-    <g transform="translate(158 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="538fd2e42ed19a7e">
+    <g transform="translate(153.084 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="aabd89fd039534c7">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter2)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(37.5 110.8633)">blur</text>
+      <text fill="#475569" font-size="12" transform="translate(37.9951 110.8633)">blur</text>
     </g>
-    <g transform="translate(290 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4d4f790f81d8a756">
+    <g transform="translate(281.8066 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="663fdad59bf1ed1b">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter3)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(19.5 110.8633)">brightness</text>
+      <text fill="#475569" font-size="12" transform="translate(20.3174 110.8633)">brightness</text>
     </g>
-    <g transform="translate(412 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="703c73e90accead4">
-      <g transform="translate(10)">
+    <g transform="translate(402.168 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="784a03a44c2d7546">
+      <g transform="translate(8.3613)">
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter4)"/>
       </g>
       <text fill="#475569" font-size="12" transform="translate(0 110.8633)">chromatic_aberration</text>
     </g>
-    <g transform="translate(554 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="126fcf8fa364fb49">
+    <g transform="translate(539.252 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2b94616f7c76002a">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter5)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(26.5 110.8633)">contrast</text>
+      <text fill="#475569" font-size="12" transform="translate(26.6572 110.8633)">contrast</text>
     </g>
-    <g transform="translate(686 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="40e9fd1f7000f694">
+    <g transform="translate(667.9746 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7553c8c037b075e4">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter6)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(36.5 110.8633)">cool</text>
+      <text fill="#475569" font-size="12" transform="translate(36.9932 110.8633)">cool</text>
     </g>
-    <g transform="translate(26 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f061edb4573e8056">
+    <g transform="translate(24.3613 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a40003bce513715b">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter7)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">dilate</text>
+      <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">dilate</text>
     </g>
-    <g transform="translate(158 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="25d68b776e79dc7d">
+    <g transform="translate(153.084 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a1551ea042a4c153">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter8)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(25 110.8633)">displace</text>
+      <text fill="#475569" font-size="12" transform="translate(25.9863 110.8633)">displace</text>
     </g>
-    <g transform="translate(290 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="56a26d8d9ca61063">
+    <g transform="translate(281.8066 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8389ac65f5fef875">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter9)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(10.5 110.8633)">drop_shadow</text>
+      <text fill="#475569" font-size="12" transform="translate(11.9736 110.8633)">drop_shadow</text>
     </g>
-    <g transform="translate(422 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ecb197939252fc28">
+    <g transform="translate(410.5293 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1c02b874bcb1db5f">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter10)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(25.5 110.8633)">duotone</text>
+      <text fill="#475569" font-size="12" transform="translate(26.3115 110.8633)">duotone</text>
     </g>
-    <g transform="translate(554 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2bc9b33eb72ef381">
+    <g transform="translate(539.252 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d1d67c9f14641d16">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter11)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(23 110.8633)">elevation</text>
+      <text fill="#475569" font-size="12" transform="translate(23.9824 110.8633)">elevation</text>
     </g>
-    <g transform="translate(686 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="761ab954b3477c7a">
+    <g transform="translate(667.9746 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="80b8994c36519afb">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter12)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(26.5 110.8633)">emboss</text>
+      <text fill="#475569" font-size="12" transform="translate(26.9912 110.8633)">emboss</text>
     </g>
-    <g transform="translate(26 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d68f522cf48c5ceb">
+    <g transform="translate(24.3613 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4be4cb5c13997701">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter13)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(32 110.8633)">erode</text>
+      <text fill="#475569" font-size="12" transform="translate(32.6543 110.8633)">erode</text>
     </g>
-    <g transform="translate(158 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="394bcf9108370f01">
+    <g transform="translate(153.084 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="98807358e9f945d7">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter14)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(32.5 110.8633)">faded</text>
+      <text fill="#475569" font-size="12" transform="translate(32.9854 110.8633)">faded</text>
     </g>
-    <g transform="translate(290 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8213e42d4322fdf8">
+    <g transform="translate(281.8066 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cbbef293d205d4dc">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter15)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(29.5 110.8633)">frosted</text>
+      <text fill="#475569" font-size="12" transform="translate(29.6572 110.8633)">frosted</text>
     </g>
-    <g transform="translate(422 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c5f4c20b3f9ff43c">
+    <g transform="translate(410.5293 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a6fde54028fd9f0b">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter16)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33.5 110.8633)">glitch</text>
+      <text fill="#475569" font-size="12" transform="translate(33.9932 110.8633)">glitch</text>
     </g>
-    <g transform="translate(554 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="31724629de6ca6b5">
+    <g transform="translate(539.252 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="aeff54a5c56a0a97">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter17)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(35 110.8633)">glow</text>
+      <text fill="#475569" font-size="12" transform="translate(35.6602 110.8633)">glow</text>
     </g>
-    <g transform="translate(686 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b624cc21dd09699f">
+    <g transform="translate(667.9746 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="55b73e16b2808a61">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <g filter="url(#filter18)">
@@ -440,203 +440,203 @@
           <circle cx="70" cy="48" r="15" fill="#0f766e"/>
         </g>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(37.5 110.8633)">goo</text>
+      <text fill="#475569" font-size="12" transform="translate(37.9893 110.8633)">goo</text>
     </g>
-    <g transform="translate(26 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a4438b9eb712acd7">
+    <g transform="translate(24.3613 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="961eb15809450c9d">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter19)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(34 110.8633)">grain</text>
+      <text fill="#475569" font-size="12" transform="translate(34.6582 110.8633)">grain</text>
     </g>
-    <g transform="translate(158 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="eaa88be2f6d4368a">
+    <g transform="translate(153.084 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6e689982ddb3c166">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter20)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(21.5 110.8633)">grayscale</text>
+      <text fill="#475569" font-size="12" transform="translate(22.3213 110.8633)">grayscale</text>
     </g>
-    <g transform="translate(290 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="68d77f124a63383c">
+    <g transform="translate(281.8066 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e5198cae34aa8e8f">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter21)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(18.5 110.8633)">hue_rotate</text>
+      <text fill="#475569" font-size="12" transform="translate(19.3096 110.8633)">hue_rotate</text>
     </g>
-    <g transform="translate(422 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7c631cdda494f981">
+    <g transform="translate(410.5293 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0425f06f29ab5576">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter22)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(9 110.8633)">inner_shadow</text>
+      <text fill="#475569" font-size="12" transform="translate(10.6406 110.8633)">inner_shadow</text>
     </g>
-    <g transform="translate(554 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f8da3ceea04e951e">
+    <g transform="translate(539.252 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="36cc0c6dae85b302">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter23)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">invert</text>
+      <text fill="#475569" font-size="12" transform="translate(33.3281 110.8633)">invert</text>
     </g>
-    <g transform="translate(686 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="eaab49c8b1a3f807">
+    <g transform="translate(667.9746 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="442d5e08844ed3d6">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter24)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(11 110.8633)">long_shadow</text>
+      <text fill="#475569" font-size="12" transform="translate(12.6387 110.8633)">long_shadow</text>
     </g>
-    <g transform="translate(26 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f9be0a8f17d36911">
+    <g transform="translate(24.3613 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8c345675d9d9bf6b">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter25)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(28.5 110.8633)">mosaic</text>
+      <text fill="#475569" font-size="12" transform="translate(28.9951 110.8633)">mosaic</text>
     </g>
-    <g transform="translate(158 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d25c2e7905534476">
+    <g transform="translate(153.084 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="07d96dc19920cf83">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter26)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(34 110.8633)">neon</text>
+      <text fill="#475569" font-size="12" transform="translate(34.6523 110.8633)">neon</text>
     </g>
-    <g transform="translate(290 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7afb8a6b2c6fcaec">
+    <g transform="translate(281.8066 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="20703f704692410e">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter27)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(37.5 110.8633)">noir</text>
+      <text fill="#475569" font-size="12" transform="translate(37.9951 110.8633)">noir</text>
     </g>
-    <g transform="translate(422 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b3d6fe2b456903b5">
+    <g transform="translate(410.5293 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="83d2fa0e68ffaa5d">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter28)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">noise</text>
+      <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">noise</text>
     </g>
-    <g transform="translate(554 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d9af2ca45a435dfc">
+    <g transform="translate(539.252 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bf6dd1aa575d5a4e">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter29)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(28.5 110.8633)">opacity</text>
+      <text fill="#475569" font-size="12" transform="translate(28.9893 110.8633)">opacity</text>
     </g>
-    <g transform="translate(686 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="eeecd184944500fc">
+    <g transform="translate(667.9746 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b1b6865438aa43af">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter30)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(29.5 110.8633)">outline</text>
+      <text fill="#475569" font-size="12" transform="translate(30.3193 110.8633)">outline</text>
     </g>
-    <g transform="translate(26 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="552bb4d71fe58631">
+    <g transform="translate(24.3613 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4d43a8e8c25ace66">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter31)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(19.5 110.8633)">point_light</text>
+      <text fill="#475569" font-size="12" transform="translate(20.6455 110.8633)">point_light</text>
     </g>
-    <g transform="translate(158 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5d4823f25aae4314">
+    <g transform="translate(153.084 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="461b17eeb30f375c">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter32)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(23 110.8633)">posterize</text>
+      <text fill="#475569" font-size="12" transform="translate(23.6543 110.8633)">posterize</text>
     </g>
-    <g transform="translate(290 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="14de74c82d09bcc1">
+    <g transform="translate(281.8066 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a4ea749598728035">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter33)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(34.5 110.8633)">relief</text>
+      <text fill="#475569" font-size="12" transform="translate(34.9951 110.8633)">relief</text>
     </g>
-    <g transform="translate(422 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5ac77d105d17e860">
+    <g transform="translate(410.5293 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0fbd11fae9de0811">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter34)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(32.5 110.8633)">ripple</text>
+      <text fill="#475569" font-size="12" transform="translate(33.3252 110.8633)">ripple</text>
     </g>
-    <g transform="translate(554 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b62227ba645a592e">
+    <g transform="translate(539.252 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b6a3efa4628d3893">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter35)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(26 110.8633)">saturate</text>
+      <text fill="#475569" font-size="12" transform="translate(26.3203 110.8633)">saturate</text>
     </g>
-    <g transform="translate(686 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2fde5deb916ac1e3">
+    <g transform="translate(667.9746 663.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="927d122fbbc5cba0">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter36)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">sepia</text>
+      <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">sepia</text>
     </g>
-    <g transform="translate(26 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="90c648ae38299cd7">
+    <g transform="translate(24.3613 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="388273172c7d01c8">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter37)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(25.5 110.8633)">sharpen</text>
+      <text fill="#475569" font-size="12" transform="translate(26.3174 110.8633)">sharpen</text>
     </g>
-    <g transform="translate(158 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f52d07b03e0fd672">
+    <g transform="translate(153.084 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="30c4fbc65f42991f">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter38)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(30.5 110.8633)">sketch</text>
+      <text fill="#475569" font-size="12" transform="translate(30.6592 110.8633)">sketch</text>
     </g>
-    <g transform="translate(290 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d989aa5daaa66f58">
+    <g transform="translate(281.8066 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="470a9a0ea9d4a0be">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter39)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(26.5 110.8633)">solarize</text>
+      <text fill="#475569" font-size="12" transform="translate(27.3252 110.8633)">solarize</text>
     </g>
-    <g transform="translate(422 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4cfb013487c0060c">
+    <g transform="translate(410.5293 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0b096bba19090308">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter40)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(21.5 110.8633)">spot_light</text>
+      <text fill="#475569" font-size="12" transform="translate(22.3154 110.8633)">spot_light</text>
     </g>
-    <g transform="translate(554 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6fd07db4c851d432">
+    <g transform="translate(539.252 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b5a4dfbad77e979e">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter41)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(22.5 110.8633)">threshold</text>
+      <text fill="#475569" font-size="12" transform="translate(23.3174 110.8633)">threshold</text>
     </g>
-    <g transform="translate(686 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6be140f49810d57f">
+    <g transform="translate(667.9746 792.4375)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2e7f2d30c9f127e8">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter42)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(26.5 110.8633)">vignette</text>
+      <text fill="#475569" font-size="12" transform="translate(26.9854 110.8633)">vignette</text>
     </g>
-    <g transform="translate(26 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="84ee5fe2e008aa2d">
+    <g transform="translate(24.3613 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="338f8768468471ce">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter43)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(28 110.8633)">vintage</text>
+      <text fill="#475569" font-size="12" transform="translate(28.6523 110.8633)">vintage</text>
     </g>
-    <g transform="translate(158 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6d319de13baf5ab6">
+    <g transform="translate(153.084 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bde2b33ad99466b9">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter44)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">warm</text>
+      <text fill="#475569" font-size="12" transform="translate(33.334 110.8633)">warm</text>
     </g>
-    <g transform="translate(290 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="01ac8613be7a7b34">
+    <g transform="translate(281.8066 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ca063af67d392655">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter45)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(19.5 110.8633)">watercolor</text>
+      <text fill="#475569" font-size="12" transform="translate(20.3232 110.8633)">watercolor</text>
     </g>
-    <g transform="translate(422 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cdc43341835c9402">
+    <g transform="translate(410.5293 921.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d16c5a8474245d8e">
       <g>
         <rect x="0" y="0" width="96" height="96" fill="none"/>
         <rect x="18" y="18" width="60" height="60" rx="8" fill="#6366f1" stroke="#312e81" filter="url(#filter46)"/>
       </g>
-      <text fill="#475569" font-size="12" transform="translate(33.5 110.8633)">wave</text>
+      <text fill="#475569" font-size="12" transform="translate(33.9932 110.8633)">wave</text>
     </g>
   </g>
 </svg>

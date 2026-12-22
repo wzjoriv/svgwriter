@@ -451,6 +451,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -462,11 +464,36 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AMBIENT</span><span class="p">,</span> <span class="n">DEFAULT_COLOR</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Generator</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flat"</span><span class="p">,</span> <span class="s2">"Lambert"</span><span class="p">,</span> <span class="s2">"Material"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+
+<span class="n">_UNKNOWN</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_scene3d_unknown_colors"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">later_names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Paint names no color or palette knows yet with the default color, gathering them in the yielded set.</span>
+
+<span class="sd">    A view is drawn before the document whose theme may define them is written; that document redraws it.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.library.scene3d.materials import later_names</span>
+<span class="sd">    &gt;&gt;&gt; with later_names() as names:</span>
+<span class="sd">    ...     _ = scene3d.Flat("brand").rgb</span>
+<span class="sd">    &gt;&gt;&gt; names</span>
+<span class="sd">    {'brand'}</span>
+<span class="sd">    """</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">_UNKNOWN</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">names</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">_UNKNOWN</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Material">
@@ -519,7 +546,13 @@
 <span class="w">        </span><span class="sd">"""The base color as red, green and blue from 0 to 1, palette names read from the active theme.</span>
 
 <span class="sd">        A :class:`~svgwriter.scene3d.View3D` drawn with a palette name follows the theme of the document it is</span>
-<span class="sd">        written in: a dark document redraws it with the dark palette.</span>
+<span class="sd">        written in: a dark document redraws it with the dark palette, and a name only that document's theme</span>
+<span class="sd">        has is read from it.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the color is neither a color nor a palette name of the active theme.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -535,6 +568,13 @@
             <span class="k">if</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">palette</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
                 <span class="n">note_theme_read</span><span class="p">()</span>
                 <span class="n">color</span> <span class="o">=</span> <span class="n">palette</span><span class="p">[</span><span class="n">color</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">waiting</span> <span class="o">:=</span> <span class="n">_UNKNOWN</span><span class="o">.</span><span class="n">get</span><span class="p">())</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">color</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">Color</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                    <span class="n">note_theme_read</span><span class="p">()</span>
+                    <span class="n">waiting</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+                    <span class="n">color</span> <span class="o">=</span> <span class="n">DEFAULT_COLOR</span>
         <span class="n">red</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">blue</span> <span class="o">=</span> <span class="p">(</span><span class="n">color</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="k">else</span> <span class="n">Color</span><span class="p">(</span><span class="n">color</span><span class="p">))</span><span class="o">.</span><span class="n">rgb</span>  <span class="c1"># type: ignore[arg-type]</span>
         <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">red</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">green</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">blue</span><span class="p">))</span>
 

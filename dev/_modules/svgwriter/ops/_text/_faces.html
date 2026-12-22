@@ -462,7 +462,7 @@
     <span class="n">REGULAR_SUBFAMILY</span><span class="p">,</span>
     <span class="n">STANDALONE_SUFFIXES</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceStyle</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">Range</span><span class="p">,</span> <span class="n">axis_tag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceStyle</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">Range</span><span class="p">,</span> <span class="n">axis_tag</span><span class="p">,</span> <span class="n">layout_font</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_names</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_count</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._sfnt</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">sfnt_bytes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">FAMILY_IDENTIFIER</span>
@@ -570,9 +570,9 @@
 <span class="sd">    reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">sk</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">layout_font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">sk</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">layout_font</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Face">
