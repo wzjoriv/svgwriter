@@ -258,7 +258,7 @@ PathLike: TypeAlias = str | os.PathLike[str]
 Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
 """What ``svg.clipboard.copy`` takes: a document, an element, text, a list of those, or anything
 :meth:`Document.from_object <svgwriter.Document.from_object>` reads (a matplotlib figure, a pixel array)."""
-ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
+ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux", "browser"]
 """A system with a clipboard, as clipboard formats name it."""
 
 Anchor: TypeAlias = Literal["start", "middle", "end"]

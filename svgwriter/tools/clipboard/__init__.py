@@ -30,7 +30,9 @@ Notes
 -----
 Windows needs nothing extra; macOS needs the ``[clipboard]`` extra (pyobjc); Linux uses ``wl-copy`` and
 ``wl-paste`` (Wayland) or ``xclip`` (X11), whichever the session has. Without a display (a server,
-``SVGWRITER_HEADLESS`` set) every call raises :class:`~svgwriter.errors.ClipboardError` at once.
+``SVGWRITER_HEADLESS`` set) every call raises :class:`~svgwriter.errors.ClipboardError` at once. In Pyodide the
+page's ``navigator.clipboard`` is the clipboard: copying works from a click or key press, and pasting, which has
+to wait on the page, works where Pyodide can wait (JavaScript Promise Integration).
 
 Examples
 --------
