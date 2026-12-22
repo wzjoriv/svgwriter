@@ -3,7 +3,7 @@ import math
 import pytest
 
 import svgwriter as svg
-from svgwriter.ops import between, sample, sample_frames
+from svgwriter.ops import PathFrame, between, frame_at, frame_at_length, sample, sample_frames
 
 
 class TestPositions:
@@ -75,3 +75,98 @@ class TestDistribute:
         assert all(math.isclose(abs(m.position), 10, rel_tol=1e-4) for m in marks)
         assert len({(round(m.position.x), round(m.position.y)) for m in marks}) == 4
         assert svg.ops.distribute([], along="M0 0 L1 0") == []
+
+    def test_sets_the_facing_instead_of_adding_to_it(self):
+        tilted = svg.rect(-1, -1, 2, 2).rotate(30)
+        svg.ops.distribute([tilted], along=svg.line(0, 0, 0, 10))
+        assert tilted.matrix.decompose().angle == pytest.approx(90)
+
+
+FRAME_SHAPES = {
+    "line": lambda: svg.line(0, 0, 30, 40),
+    "rect": lambda: svg.rect(0, 0, 20, 10),
+    "circle": lambda: svg.circle(5, 5, 10),
+    "curve": lambda: svg.path("M0 0 C40 -20 60 60 100 20"),
+    "moved": lambda: svg.ellipse(0, 0, 20, 8).rotate(30).translate(5, 5),
+}
+
+
+class TestFrames:
+    @pytest.mark.parametrize("name", list(FRAME_SHAPES))
+    @pytest.mark.parametrize("t", [0.0, 0.3, 0.77, 1.0])
+    def test_orthonormal_and_the_angle_matches_the_tangent(self, name, t):
+        shape = FRAME_SHAPES[name]()
+        frame = shape.frame_at(t)
+        assert isinstance(frame, PathFrame)
+        assert math.hypot(*frame.tangent) == pytest.approx(1) and math.hypot(*frame.normal) == pytest.approx(1)
+        assert frame.tangent.x * frame.normal.x + frame.tangent.y * frame.normal.y == pytest.approx(0, abs=1e-9)
+        assert frame.normal == pytest.approx(shape.normal_at(t))
+        angle = math.radians(frame.angle.degrees)
+        assert (math.cos(angle), math.sin(angle)) == pytest.approx(tuple(frame.tangent))
+        assert frame.point == pytest.approx(shape.at(t)) and frame.tangent == pytest.approx(shape.tangent_at(t))
+
+    def test_fraction_and_distance_forms_agree(self):
+        wave = svg.path("M0 0 C40 -20 60 60 100 20")
+        by_fraction, by_length = wave.frame_at(0.4), wave.frame_at_length(0.4 * wave.length)
+        assert by_fraction.point == pytest.approx(by_length.point) and by_fraction.angle == pytest.approx(by_length.angle)
+        assert frame_at(wave, 0.4) == wave.frame_at(0.4) and frame_at_length(wave, 9) == wave.frame_at_length(9)
+        assert frame_at_length("M0 0 L10 0", 50).point == (10, 0)
+
+    def test_angle_turns_like_rotate(self):
+        frame = svg.line(0, 0, 0, 10).frame_at(0.5)
+        arrow = svg.line(0, 0, 1, 0).rotate(frame.angle, about=(0, 0))
+        assert arrow.tangent_at(0) == pytest.approx(tuple(frame.tangent))
+        assert frame.angle == 90 and svg.line(0, 0, -1, -1).frame_at(0).angle.degrees == pytest.approx(-135)
+
+    def test_sample_frames_are_frames(self):
+        frames = sample_frames(svg.rect(0, 0, 10, 10), 8)
+        assert all(isinstance(frame, PathFrame) for frame in frames)
+        assert [frame.angle.degrees for frame in frames[1::2]] == pytest.approx([0, 90, 180, -90])
+
+    def test_zero_length_raises(self):
+        with pytest.raises(ValueError, match="zero length"):
+            svg.path("M0 0").frame_at(0.5)
+
+
+class TestPlaceAlong:
+    def test_moves_the_anchor_on_and_faces_along(self):
+        car = svg.rect(-4, -2, 8, 4).place_along(svg.line(0, 0, 0, 100), 0.25)
+        assert car.position == pytest.approx((0, 25))
+        assert car.matrix.decompose().angle == pytest.approx(90)
+
+    def test_placing_again_moves_and_turns_instead_of_adding_up(self):
+        road = svg.path("M0 0 C40 -20 60 60 100 20")
+        car = svg.rect(-4, -2, 8, 4).rotate(70)
+        for t in (0.1, 0.6, 0.6):
+            car.place_along(road, t)
+            frame = road.frame_at(t)
+            assert car.position == pytest.approx(tuple(frame.point), abs=1e-6)
+            assert car.matrix.decompose().angle == pytest.approx(frame.angle.degrees)
+
+    def test_by_length_named_point_and_offset(self):
+        road = svg.line(0, 0, 100, 0)
+        sign = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="bottom_center", offset=3)
+        assert tuple(sign.bbox) == pytest.approx((25, -7, 10, 4), abs=1e-5)
+        below = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="top_center", offset=-3)
+        assert tuple(below.bbox) == pytest.approx((25, 3, 10, 4), abs=1e-5)
+        assert svg.circle(0, 0, 1).place_along(road, svg.px(40), by="length").position == pytest.approx((40, 0))
+
+    def test_offset_lands_on_the_offset_path(self):
+        road = svg.path("M0 0 C40 -20 60 60 100 20")
+        dot = svg.circle(0, 0, 1).place_along(road, 0.5, offset=5, orient=False)
+        frame = road.frame_at(0.5)
+        assert dot.position == pytest.approx((frame.point.x + 5 * frame.normal.x, frame.point.y + 5 * frame.normal.y))
+        assert dot.matrix.decompose().angle == pytest.approx(0)
+
+    def test_paths_under_other_parents_are_read_where_they_are_drawn(self):
+        doc = svg.Document(200, 200)
+        road = doc.add(svg.Group().translate(50, 0).rotate(90, about=(0, 0))).add(svg.line(0, 0, 100, 0))
+        car = doc.add(svg.rect(-4, -2, 8, 4)).place_along(road, 0.5)
+        assert car.position == pytest.approx((0, 100))
+        assert car.matrix.decompose().angle == pytest.approx(90)
+
+    def test_errors(self):
+        with pytest.raises(ValueError, match="by must be"):
+            svg.circle(0, 0, 1).place_along("M0 0 L1 0", 0.5, by="percent")
+        with pytest.raises(ValueError, match="zero length"):
+            svg.circle(0, 0, 1).place_along("M0 0", 0.5)

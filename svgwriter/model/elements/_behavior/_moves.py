@@ -4,6 +4,7 @@ Transform methods for transformable elements: translate, rotate, scale, skew, fl
 
 from __future__ import annotations
 
+import math
 from numbers import Real
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -19,7 +20,8 @@ from ._space import SpaceMethods
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
-    from ....types import Pivot, TransformLike
+    from ....ops.along import PathFrame
+    from ....types import Geometry, LengthLike, Pivot, TransformLike
     from ...pathdata.data import BBox
     from ..core import Element
 
@@ -391,6 +393,87 @@ class TransformMethods(SpaceMethods, _Host):
         sx, sy = new.width / current.width, new.height / current.height
         move = Matrix(sx, 0.0, 0.0, sy, new.x - current.x * sx, new.y - current.y * sy)
         return self._compose(move, False, pivot=False)
+
+    def place_along(self, path: Geometry, position: LengthLike = 0.0, *,
+                    by: Literal["fraction", "length"] = "fraction", at: str | None = None,
+                    offset: LengthLike = 0.0, orient: bool = True) -> Self:
+        """Move the element onto a path, turned to face along it, and return ``self``.
+
+        The anchor (or the point *at*) lands on the path, and with *orient* the element turns so its
+        own +x axis follows the direction of travel and its -y axis (the top of text) points to the
+        left of it. The turn replaces any rotation the element had, so placing again at another
+        position moves and turns it there instead of adding up.
+
+        Parameters
+        ----------
+        path : shape, text, PathData or str
+            The path to follow, in this element's parent coordinates; an element's outline is read
+            where it is drawn, even under another parent.
+        position : float, str or Length, optional
+            Where along the path: a fraction of its length, or a distance from its start with
+            ``by="length"``. Defaults to 0, the start.
+        by : {"fraction", "length"}, optional
+            How *position* is measured. Defaults to "fraction".
+        at : str, optional
+            A named point of the element's own box (``"bottom_center"``, ``"baseline_left"``, ...;
+            see :attr:`anchor`), read before turning. Defaults to None, the anchor.
+        offset : float, str or Length, optional
+            Distance off the path to the left of its direction of travel (negative: to the right),
+            the same side as :meth:`~svgwriter.model.elements.PathOperand.offset`. Defaults to 0.
+        orient : bool, optional
+            Turn the element to face along the path; False only moves it. Defaults to True.
+
+        Returns
+        -------
+        Transformable
+            This element.
+
+        Raises
+        ------
+        ValueError
+            If the path has zero length, *by* is unknown or *at* is not a known point name.
+
+        See Also
+        --------
+        place : Move to a coordinate.
+        frame_at : The point and direction this method uses.
+        svgwriter.ops.distribute : Spread several shapes along a path.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> road = svg.line(0, 0, 0, 100)
+        >>> car = svg.rect(-4, -2, 8, 4).place_along(road, 0.25)
+        >>> car.position, round(car.bbox.width, 3)
+        (Point(x=0.0, y=25.0), 4.0)
+        >>> sign = svg.rect(0, 0, 10, 4).place_along(svg.line(0, 0, 100, 0), 30, by="length", at="bottom_center", offset=3)
+        >>> [round(value, 3) for value in sign.bbox]
+        [25.0, -7.0, 10.0, 4.0]
+        """
+        from ...._internal._page import to_page
+        from ....ops.along import frame_at_length
+        from ....ops.measure import length
+
+        if by not in ("fraction", "length"):
+            raise ValueError(f"by must be 'fraction' or 'length', got {by!r}")
+        distance = to_page(position, self)  # type: ignore[arg-type]
+        frame = frame_at_length(path, distance * length(path) if by == "fraction" else distance)
+        return self._put_on(frame, getattr(path, "parent", None), at, to_page(offset, self), orient)  # type: ignore[arg-type]
+
+    def _put_on(self, frame: PathFrame, space: Element | None, at: str | None, shift: float, orient: bool) -> Self:
+        """Place the element on *frame* (read in *space*'s user space), as :meth:`place_along` describes."""
+        from ...._internal._frames import convert, spaced
+
+        point = Point(frame.point.x + shift * frame.normal.x, frame.point.y + shift * frame.normal.y)
+        ahead = Point(point.x + frame.tangent.x, point.y + frame.tangent.y)
+        if space is not None:
+            point, ahead = convert(spaced(point, space), self.parent), convert(spaced(ahead, space), self.parent)
+        if orient:
+            heading = math.degrees(math.atan2(ahead[1] - point[1], ahead[0] - point[0]))
+            facing = math.degrees(math.atan2(self.matrix.b, self.matrix.a))
+            self.rotate(heading - facing, about=at)
+        here = self.matrix.map(*(self.anchor if at is None else self._local_point(at)))
+        return self._compose(Matrix.translate(point[0] - here.x, point[1] - here.y), False, pivot=False)
 
     def reset(self) -> Self:
         """Drop the transform and return ``self``.

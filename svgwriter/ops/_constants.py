@@ -55,6 +55,10 @@ __all__ = [
     "MISSING_GLYPH",
     "NATIVE_BLEND_MODES",
     "NEW_BACKGROUND",
+    "OFFSET_AREA_SAMPLES",
+    "OFFSET_END_TOLERANCE",
+    "OFFSET_RESOLUTION",
+    "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
     "OPEN_BOOLEAN_WARNING",
     "PAINT_INPUTS",
@@ -147,6 +151,14 @@ ARITHMETIC_TERMS: Final = 4
 
 DEFAULT_STROKE_WIDTH: Final = 1.0
 MEASURE_PRECISION: Final = 16.0
+OFFSET_AREA_SAMPLES: Final = 9
+"""Points taken on each segment to find which way a closed contour turns."""
+OFFSET_END_TOLERANCE: Final = 1e-9
+"""Share of an open line's length within which a piece of stroke outline counts as nearest to an end (its cap)."""
+OFFSET_RESOLUTION: Final = 16.0
+"""Stroker resolution scale for offsets: curves are fitted this many times closer than for drawing."""
+OFFSET_STEPS_PER_DISTANCE: Final = 16
+"""Polyline steps per offset distance when telling which side of an open line a piece of outline lies on."""
 CORNER_TOLERANCE: Final = 0.01
 ARC_HANDLE: Final = 4 / 3
 LENGTH_SEARCH_STEPS: Final = 48
