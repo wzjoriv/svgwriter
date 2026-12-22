@@ -151,15 +151,17 @@ class View3D(Group):
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
-        ground = getattr(world, "ground", None)
+        ground: Ground | None = getattr(world, "ground", None)
         level = ground.y if ground is not None and ground.shadow is not None else None
         cast: tuple[list[np.ndarray], list[float]] = ([], [])
+        shadow: Group | None = None
         with theme_probe() as themed, later_names() as waiting:
             drawn = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam),
                                   light=light, ground=level)
-            if level is not None:
+            if ground is not None and level is not None:
                 cast = shadow_outlines(world, camera, across, down, ground, _light_in_world(camera, light))
-            shadow = _shadow_group(*cast, ground) if cast[0] else None
+                if cast[0]:
+                    shadow = _shadow_group(cast[0], cast[1], ground)
         faces = drawn.faces
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
@@ -361,7 +363,7 @@ def _repaint(view: Element) -> None:
         children[place] = face_path(replace(face, fill=str(hexes[source])), grouped=True)
     old = view.__dict__.get("_shadow")
     if old is not None and any(child is old for child in children):
-        children[next(number for number, child in enumerate(children) if child is old)] = _shadow_group(*cast, ground)
+        children[next(number for number, child in enumerate(children) if child is old)] = _shadow_group(cast[0], cast[1], ground)
     for child in view.children:
         if isinstance(child, Element):
             child.parent = None
@@ -389,16 +391,15 @@ def _shadow_group(outlines: list[np.ndarray], strengths: list[float], ground: Gr
     from .render.emit import Face, face_path
 
     color = Color(Flat(ground.color).rgb).hex
-    group = Group(fill=color, opacity=ground.opacity, stroke="none")
+    group = Group(fill=color, opacity=ground.opacity, stroke="none",
+                  filter=blur(ground.blur) if ground.blur > 0 else None)
     for strength in sorted(set(strengths), reverse=True):
         shapes = tuple(outline for outline, value in zip(outlines, strengths, strict=True) if value == strength)
-        path = face_path(Face(shapes, color, 1.0, 0.0))
+        path = face_path(Face(shapes, color, 1.0, seam=0.0))
         path.attributes.pop("fill", None)
         if strength < 1:
             path.fill_opacity = round(strength, 4)
         group.add(path)
-    if ground.blur > 0:
-        group.filter = blur(ground.blur)
     return group
 
 
