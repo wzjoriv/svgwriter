@@ -11,7 +11,8 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any, cast
 
-__all__ = ["EDITS", "PARTS", "Parts", "apply_edits", "assembled", "capture", "fill", "part_map", "saved_edits"]
+__all__ = ["EDITS", "OWN_PARTS", "PARTS", "Parts", "adopt", "apply_edits", "assembled", "capture", "fill", "part_map",
+           "saved_edits"]
 
 PARTS = "_component_parts"
 """Instance field: the named parts drawn last, by name."""
@@ -19,10 +20,21 @@ EDITS = "_component_part_edits"
 """Instance field: each edited part's changed attributes (a removed one maps to None)."""
 _BASE = "_component_part_base"
 """Instance field: each named part's attributes as drawn, to tell the edits apart."""
+OWN_PARTS = "_own_parts"
+"""Method an element may define to make its parts its own children before they are read or edited (an icon
+turning its linked clone into an unlinked one)."""
+
+
+def _own(element: Any) -> None:
+    """Let *element* make its parts its own children first, when it defines :data:`OWN_PARTS`."""
+    own = getattr(element, OWN_PARTS, None)
+    if callable(own):
+        own()
 
 
 def part_map(element: Any) -> dict[str, Any]:
     """The named parts of *element*: its drawn parts, and a layout's ``box``."""
+    _own(element)
     found = {name: part for name, part in element.__dict__.get(PARTS, {}).items() if part.parent is element}
     own = getattr(element, "_layout_parts", None)
     if callable(own):
@@ -63,10 +75,15 @@ def fill(element: Any, drawn: Any) -> None:
         pieces = [drawn]
     else:
         pieces = drawn
-    edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
     for piece in pieces:
         element.add(piece)
-    element.__dict__[PARTS] = named
+    adopt(element, named)
+
+
+def adopt(element: Any, named: Mapping[str, Any]) -> None:
+    """Make *named* (children already in *element*) its named parts, as drawn, and apply its edits to them."""
+    edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
+    element.__dict__[PARTS] = dict(named)
     element.__dict__[_BASE] = {name: dict(part.attributes) for name, part in named.items()}
     for name, change in edits.items():
         part = named.get(name)
@@ -81,6 +98,7 @@ def fill(element: Any, drawn: Any) -> None:
 
 def apply_edits(element: Any, edits: Mapping[str, Mapping[str, Any]]) -> None:
     """Apply saved part edits to *element*'s named parts, keeping them as its edits."""
+    _own(element)
     element.__dict__[EDITS] = {name: dict(change) for name, change in edits.items()}
     named = element.__dict__.get(PARTS, {})
     for name, change in edits.items():

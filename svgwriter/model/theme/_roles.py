@@ -18,13 +18,13 @@ from ._constants import (
     ELEVATION_ROLES,
     FRAME_CAMERA,
     FRAME_CHROME_MIX,
-    FRAME_DARK,
     FRAME_FIELD_MIX,
     HEADING_LEVELS,
     HEADING_TOP_STEPS,
     LINE_WIDTH,
     MUTED_MIX,
     RULE_DASH,
+    SCOPE_ROLE,
     SERIES_TINT,
     SHADOW_ALPHA,
     THIN_LINE_WIDTH,
@@ -86,7 +86,7 @@ def _stroke(color: str, width: float = LINE_WIDTH) -> dict[str, object]:
 
 
 def _frame_roles() -> dict[str, dict[str, object]]:
-    """The device frame roles (``frame.bezel``, ...), each with a ``.dark`` twin for ``dark=True`` frames."""
+    """The device frame roles (``frame.bezel``, ...); a dark frame takes them from the dark theme it is scoped to."""
     def ink(color: str, weight: str) -> dict[str, object]:
         return {"fill": color, "color": color, "stroke": "none", "font-family": "{fonts.family}",
                 "font-weight": "{fonts.weights." + weight + "}"}
@@ -103,14 +103,7 @@ def _frame_roles() -> dict[str, dict[str, object]]:
         "icon": ink("{palette.muted}", "regular"),
         "control": _fill("{palette.border}"),
     }
-    dark = {"bezel": {"fill": FRAME_DARK["bezel"], "stroke": FRAME_DARK["edge"], "stroke-width": THIN_LINE_WIDTH},
-            "edge": _stroke(FRAME_DARK["edge"], THIN_LINE_WIDTH),
-            **{name: _fill(FRAME_DARK[name]) for name in ("screen", "chrome", "toolbar", "field", "control")},
-            "status": ink(FRAME_DARK["text"], "bold"), "text": ink(FRAME_DARK["text"], "regular"),
-            "icon": ink(FRAME_DARK["icon"], "regular")}
-    return {**{f"frame.{name}": style for name, style in light.items()},
-            **{f"frame.{name}.dark": style for name, style in dark.items()},
-            "frame.camera": _fill(FRAME_CAMERA)}
+    return {**{f"frame.{name}": style for name, style in light.items()}, "frame.camera": _fill(FRAME_CAMERA)}
 
 
 STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
@@ -129,6 +122,7 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     "filter.shadow": {"flood-color": "{palette.shadow}"},
     "filter.ink": {"flood-color": "{palette.foreground}"},
     "ink": {"stroke": "{palette.foreground}"},
+    SCOPE_ROLE: {"fill": "{palette.foreground}", "color": "{palette.foreground}"},
     "arrow.line": _stroke("{palette.foreground}"),
     "arrow.head": _fill("{palette.foreground}"),
     "text": _text("{palette.foreground}", "text"),

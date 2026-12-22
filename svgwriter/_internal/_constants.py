@@ -20,6 +20,8 @@ __all__ = [
     "ROLE_FILTER_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
+    "DEFINITION_KEY",
+    "MARKER_STROKES",
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
     "PART_LAYER",
@@ -154,6 +156,11 @@ __all__ = [
     "COMPONENT_NS_BASE",
     "COMPONENT_PREFIX",
     "COMPONENT_VERSION",
+    "SCOPE_ATTRIBUTES",
+    "SCOPE_CLASS_PREFIX",
+    "SCOPE_ROLE",
+    "SCOPE_SCHEME_KEY",
+    "SCOPE_THEME_KEY",
     "VIEWPORT_AXES",
     "TILE_OFFSETS",
     "TILE_COPY_SUFFIX",
@@ -726,7 +733,7 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
-MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
+MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
 WIPE_PAD: Final = 0.01
@@ -747,6 +754,10 @@ TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 
 FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
+MARKER_STROKES: Final = 5.0
+"""Width of a marker in stroke widths when none is given (the presets' and an element's made into one)."""
+DEFINITION_KEY: Final = "_definition_key"
+"""On a definition: what it draws, so one equal definition already in a document stands in for it (an icon's symbol)."""
 LINK_WRAPPER: Final = "_link_wrapper"
 """Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
@@ -774,8 +785,9 @@ NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 ROLE_CLASS_PREFIX: Final = "role-"
-ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
-"""A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
+ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)((?:role|theme)-[\w-]+)")
+"""A theme role class (``role-title``) or theme scope class (``theme-dark``) in a ``class`` attribute or a CSS
+selector; group 2 is the class."""
 
 MULTI_ROWS: Final = 8
 """The most rows a several-option list shows before it scrolls, in the notebook panel and the preview form."""
@@ -789,6 +801,17 @@ COMPONENT_PREFIX: Final = "svgwriter"
 COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 """The attributes a component carries, in writing order: its name, its component ancestors, its parameters, a
 fingerprint of its plain content."""
+SCOPE_ATTRIBUTES: Final = ("theme", "color-scheme")
+"""The svgwriter attributes of a theme scope (``el.theme``, ``el.color_scheme``): kept in files, never component data."""
+SCOPE_ROLE: Final = "scope"
+"""The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
+unstyled content inside it."""
+SCOPE_CLASS_PREFIX: Final = "theme-"
+"""The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
+SCOPE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}theme"
+"""The attribute holding an element's own theme (a theme, or its name in a parsed file)."""
+SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"
+"""The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,
     "depth": 32,

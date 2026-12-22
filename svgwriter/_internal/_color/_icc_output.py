@@ -17,7 +17,6 @@ from ._icc_constants import (
     OUTPUT_INTENTS,
     PROFILE_CACHE,
 )
-from ._transforms import profile_bytes
 
 __all__ = ["press_values", "IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
            "print_intent", "to_profile"]
@@ -91,7 +90,7 @@ def output_profile(icc: str | bytes) -> OutputProfile:
 
         key = icc.strip()
         profile = PROFILES.get(key)
-        data = profile_bytes(profile)
+        data = profile.to_bytes()
     else:
         key = None
         data = bytes(icc)

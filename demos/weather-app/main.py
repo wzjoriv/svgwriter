@@ -64,6 +64,7 @@ class WeatherApp(svg.video.Scene):
         super().__init__()
 
     def build(self, doc: svg.Document) -> None:
+        doc.color_scheme = "light"  # the sheet keeps its light side in dark viewers; the phones show the dark one
         backdrop = doc.rect(0, 0, self.width, self.height).as_role("background")
         hours, days, towns = rows("hourly"), rows("daily"), rows("towns")
         palette = doc.theme.palette

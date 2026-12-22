@@ -25,6 +25,7 @@ from ._transformable import Transformable
 if TYPE_CHECKING:
     from ....ops.typeface import Typeface
     from ....types import Child, Display, LengthLike, PaintLike, StyleLike, TextAnchor, Visibility
+    from ...theme.theme import Theme
 
 __all__ = [
     "ConditionalAttributes",
@@ -147,6 +148,11 @@ class StyleAttributes(StyleMethods, Element):
         Class names. Defaults to None.
     style : Style, mapping or str, optional
         Inline CSS declarations. Defaults to None.
+    theme : Theme or str, optional
+        The theme the element and its content are drawn in (see :attr:`theme`). Defaults to None, the theme
+        around it.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme they show (see :attr:`color_scheme`). Defaults to None, following what is around.
     **kwargs
         Passed on to the next base class.
 
@@ -156,6 +162,8 @@ class StyleAttributes(StyleMethods, Element):
     >>> g = svg.group(class_=["a", "b"], style="fill: red")
     >>> g.classes, g.style["fill"]
     (['a', 'b'], 'red')
+    >>> svg.group(color_scheme="dark").color_scheme
+    'dark'
     """
 
     def __init__(
@@ -163,6 +171,8 @@ class StyleAttributes(StyleMethods, Element):
         *args: Child,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)
@@ -170,6 +180,10 @@ class StyleAttributes(StyleMethods, Element):
             self._assign(class_=_words(class_))
         if style is not None:
             self.style = Style(style)
+        if theme is not None:
+            self.theme = theme
+        if color_scheme is not None:
+            self.color_scheme = color_scheme
 
 
 class PresentationAttributes(PresentationMethods, StyleAttributes):

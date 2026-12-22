@@ -90,13 +90,13 @@ corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.tips = 7`) and the shape redraws, and a saved file opens as the class
-again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
+again ([components](components.md)). Each shape is also an icon in the `shapes.` set (`svg.icon("shapes.heart")`), drawn by the same function ([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
 (and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
 `star(10, 4)`, `gear(20, teeth=8)`, `regular_polygon(10, 6)`, `heart(10)`, `cross(10)`, `dot()`), and a point
 can replace them (`star((30, 30), 24)`). The count of positional numbers decides: `star(0, 0, 10)` is
-unchanged; in the short form pass optional parameters beyond the second number (`points=` of a star) by keyword. `arrow((0, 0), (40, 10))` takes its ends as points.
+unchanged; in the short form pass optional parameters beyond the second number (`tips=` of a star) by keyword. `arrow((0, 0), (40, 10))` takes its ends as points.
 
 ```python
 row = svg.Document()
