@@ -64,13 +64,6 @@ def test_the_raster_frame_renderer_draws_through_canvaskit(canvaskit: SkiaAdapte
     assert "draw_path" in canvaskit.calls
 
 
-def test_filters_say_they_are_not_supported_through_canvaskit_yet(canvaskit: object) -> None:
-    doc = svg.Document(40, 20)
-    doc.rect(5, 5, 10, 10, fill="red").filter = svg.filters.blur(2)
-    with pytest.raises(ImportError, match=r"^raster output needs filters, which is not supported through CanvasKit"):
-        doc.export("png")
-
-
 def test_images_round_trip_through_encoding_and_decoding(canvaskit: object) -> None:
     sk = active("drawing")
     pixels = np.zeros((2, 3, 4), np.uint8)
@@ -133,8 +126,10 @@ def test_paths_count_their_changes(canvaskit: object) -> None:
     assert counts == sorted(set(counts))
 
 
-def test_half_precision_pixels_say_they_are_not_supported_yet(canvaskit: object) -> None:
+def test_half_precision_surfaces_draw_in_eight_bits_and_report_half_floats(canvaskit: object) -> None:
     sk = active("drawing")
-    info = sk.ImageInfo.Make(2, 2, sk.kRGBA_F16_ColorType, sk.kPremul_AlphaType)
-    with pytest.raises(ImportError, match=r"^Surface\.MakeRaster with kRGBA_F16_ColorType is not supported"):
-        sk.Surface.MakeRaster(info)
+    surface = sk.Surface.MakeRaster(sk.ImageInfo.Make(2, 2, sk.kRGBA_F16_ColorType, sk.kPremul_AlphaType))
+    assert surface.getCanvas().imageInfo().colorType() == sk.kRGBA_F16_ColorType
+    surface.getCanvas().clear(sk.Color4f(1, 0, 0, 1))
+    pixels = surface.makeImageSnapshot().toarray(colorType=sk.kRGBA_F16_ColorType, alphaType=sk.kPremul_AlphaType)
+    assert pixels.dtype == np.float16 and pixels[0, 0].tolist() == [1, 0, 0, 1]
