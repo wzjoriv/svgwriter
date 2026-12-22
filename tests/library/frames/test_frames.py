@@ -170,12 +170,13 @@ def test_a_frame_changed_after_drawing_names_the_missing_part() -> None:
 def test_the_default_screens_are_the_device_sizes() -> None:
     phone, desktop = svg.sizes.phone, svg.sizes.desktop
     assert (phone.width, phone.height) == (360.0, 760.0) and (desktop.width, desktop.height) == (1280.0, 800.0)
-    assert svg.Document(size="phone").root.get("viewBox").width == svg.frames.phone(None).screen.width
+    view = svg.Document(size="phone").root.get("viewBox")
+    assert view is not None and view.width == svg.frames.phone(None).screen.width
     assert svg.frames.browser(None).screen.height == desktop.height
 
 
 @pytest.mark.parametrize("given", ["phone", svg.sizes.phone, (360, 760), (360.0, 760.0)])
-def test_a_phone_screen_takes_a_name_a_page_size_or_a_pair(given: object) -> None:
+def test_a_phone_screen_takes_a_name_a_page_size_or_a_pair(given: str | svg.PageSize | tuple[float, float]) -> None:
     frame = svg.frames.phone(None, given)
     assert frame.bbox == svg.frames.phone(None).bbox and frame.screen.rx == svg.frames.phone(None).screen.rx
 

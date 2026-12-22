@@ -26,8 +26,8 @@ from ._constants import (
 from ._frame import DeviceFrame, FitMode, device_size, fitted, lifted, marked, role
 
 if TYPE_CHECKING:
-    from ..._document.sizes import PageSize
     from ...model.elements import Element
+    from ...model.units.sizes import PageSize
 
 __all__ = ["phone"]
 

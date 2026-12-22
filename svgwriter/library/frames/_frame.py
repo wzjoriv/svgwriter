@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
-from ..._document.sizes import PageSize, resolve_size
 from ...model.elements import Group
+from ...model.units.sizes import PageSize, resolve_size
 from ._constants import CONTENT, PART, SCREEN
 
 if TYPE_CHECKING:

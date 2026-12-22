@@ -7,14 +7,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 
-from .._internal._pictured import Pictured
-from .._internal._presets import SIZES
-from .._internal._registry import Catalog
-from ..model.units.lengths import Length, Unit
+from ..._internal._pictured import Pictured
+from ..._internal._presets import SIZES
+from ..._internal._registry import Catalog
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
+from .lengths import Length, Unit
 
 if TYPE_CHECKING:
-    from ..types import LengthLike
+    from ...types import LengthLike
 
 __all__ = ["PageSize", "resolve_size", "sizes"]
 
@@ -65,7 +65,7 @@ class PageSize(Pictured):
 
     def __svgwriter__(self) -> Any:
         """The page to scale with its size (``doc.add(size)``, notebook display)."""
-        from .._internal._previews import page_picture
+        from ..._internal._previews import page_picture
 
         return page_picture(self)
 
