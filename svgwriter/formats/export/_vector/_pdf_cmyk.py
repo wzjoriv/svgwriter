@@ -354,8 +354,9 @@ def _ink_image(info: dict[str, Any], pixels: Any, separation: _Separation) -> by
 
     space = pixels.color.space
     profile = space.profile
-    own = profile is None or space.key == profile_key(separation.target.profile)
-    return ink_stream(info, pixels, _CMYK if own else separation.profile(profile.to_bytes(), 4))
+    if profile is None or space.key == profile_key(separation.target.profile):
+        return ink_stream(info, pixels, _CMYK)
+    return ink_stream(info, pixels, separation.profile(profile.to_bytes(), 4))
 
 
 def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> bytes | None:
