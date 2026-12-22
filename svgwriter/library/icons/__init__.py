@@ -1,10 +1,12 @@
-"""Icons drawn on a 24-unit grid in the current color: browse them here, draw one with ``svg.icon(name)``.
+"""Icons drawn on a 24-unit grid in the current color: browse them here, place one with ``svg.icon(name)``.
 
-The built-in icons come in three sets named with dots, ``weather.`` (``weather.rain``, ``weather.sun``, ...),
-``ui.`` (``ui.search``, ``ui.play``, ...) and ``arrows.`` (``arrows.left``, ``arrows.refresh``, ...); the last
-part alone finds an icon when no other ends with it (``svg.icon("rain")``). Every line is a round-capped
-2-unit stroke in ``currentColor``, and many icons have a solid variant (``filled=True``). An icon's pieces
-are named parts (``icon["drops"]``) to restyle or animate on their own. Add your own with
+The built-in icons come in four sets named with dots, ``weather.`` (``weather.rain``, ``weather.sun``, ...),
+``ui.`` (``ui.search``, ``ui.play``, ...), ``arrows.`` (``arrows.left``, ``arrows.refresh``, ...) and
+``shapes.`` (the ``svg.paths`` shapes: ``shapes.heart``, ``shapes.spiral``, ...); the last part alone finds an
+icon when no other ends with it (``svg.icon("rain")``), the ``shapes.`` set giving way to the others. Every
+line is a round-capped 2-unit stroke in ``currentColor``, and many icons have a solid variant
+(``filled=True``). A document defines each icon once as a ``<symbol>`` and places it with ``<use>``; an
+icon's pieces are named parts (``icon["drops"]``) to restyle or animate on their own. Add your own with
 ``svg.registry.icon``; nothing here loads until an icon is first used.
 
 Examples

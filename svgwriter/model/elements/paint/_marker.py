@@ -138,9 +138,9 @@ class Marker(
         Examples
         --------
         >>> import svgwriter as svg
-        >>> head = svg.Marker.from_element(svg.icon("heart", size=6, filled=True))
-        >>> head.get("orient"), head.get("markerWidth") == head.get("markerHeight")
-        ('auto', True)
+        >>> head = svg.Marker.from_element(svg.icon("ui.stop", size=8, filled=True))
+        >>> head.get("orient"), head.get("markerWidth"), head.get("refX")
+        ('auto', 5.0, 4.0)
         >>> line = svg.line(0, 0, 80, 0, stroke="black", stroke_width=2, marker_end=svg.circle(0, 0, 2))
         >>> line.get("marker-end").element.tag
         'marker'

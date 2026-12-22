@@ -118,10 +118,12 @@ class Icon(Group):
         return None
 
     def _local_bbox(self) -> BBox | None:
+        """The box of the drawing the ``<use>`` shows, and of any other children."""
         with self._drawing_in():
             return super()._local_bbox()
 
     def _visual_bbox(self) -> BBox | None:
+        """The painted box, the drawing's strokes taking this icon's style."""
         with self._drawing_in():
             return super()._visual_bbox()
 
@@ -168,6 +170,7 @@ class Icon(Group):
         self.remove(link)
         self.insert(at, board)
         self.__dict__.pop(MADE_BY, None)
+
 
 def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: Any) -> Icon:
     """Place the icon *name*, *size* wide and tall, in the current color.
