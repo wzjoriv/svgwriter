@@ -65,7 +65,7 @@ class PageSize(Pictured):
 
     def __svgwriter__(self) -> Any:
         """The page to scale with its size (``doc.add(size)``, notebook display)."""
-        from .._internal._previews import page_picture
+        from ..._internal._previews import page_picture
 
         return page_picture(self)
 
