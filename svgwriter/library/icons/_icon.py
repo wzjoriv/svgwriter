@@ -161,7 +161,7 @@ class Icon(Group):
             board = link.unlinked()
         finally:
             set_generation(marker)
-        self.__dict__[BOARD] = (key, board)
+        vars(self)[BOARD] = (key, board)
         return board
 
     def _own_parts(self) -> None:
@@ -170,7 +170,7 @@ class Icon(Group):
         if link is None:
             return
         board = link.unlinked()
-        self.__dict__.pop(BOARD, None)
+        vars(self).pop(BOARD, None)
         at = self.children.index(link)
         self.remove(link)
         if board.attributes.keys() - {"transform"}:
@@ -265,7 +265,7 @@ def _symbol(full: str, draw: IconDrawing, filled: bool) -> Symbol:
         template = Symbol(view_box=(0, 0, GRID, GRID), id=SYMBOL_PREFIX + full.replace(".", "-")
                           + (VARIANT_SUFFIX if filled else ""))
         _fill(template, draw(filled=True) if filled else draw())
-        template.__dict__[DEFINITION_KEY] = key
+        vars(template)[DEFINITION_KEY] = key
         _TEMPLATES[key] = template
     return cast("Symbol", template.clone())
 

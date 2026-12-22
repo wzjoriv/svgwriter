@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
 
 
-def _mark(**kwargs: object) -> svg.Symbol:
+def _mark(**kwargs: Any) -> svg.Symbol:
     return svg.Symbol(svg.circle(12, 12, 10), view_box=(0, 0, 24, 24), **kwargs)
 
 
