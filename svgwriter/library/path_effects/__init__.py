@@ -25,14 +25,14 @@ if TYPE_CHECKING:
     from ...model.pathdata import PathData
 
 from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
-from ..._internal._presets import browsing
+from ..._internal._presets import browsing as _browsing
 from ...ops import dash, roughen, smooth, stamp, taper
 
 __all__ = ["dash", "get", "list", "roughen", "smooth", "stamp", "swatches", "taper"]
 
 
 get: Callable[[str], Callable[..., PathData]]
-list, get, swatches = browsing(_PATH_EFFECTS, __name__)
+list, get, swatches = _browsing(_PATH_EFFECTS, __name__)
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 

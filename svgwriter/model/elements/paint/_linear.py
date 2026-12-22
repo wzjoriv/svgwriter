@@ -38,6 +38,7 @@ if TYPE_CHECKING:
         FontVariantLigatures,
         FontVariations,
         ImageRendering,
+        MarkerLike,
         OpticalSizing,
         Overflow,
         PaintLike,
@@ -51,6 +52,7 @@ if TYPE_CHECKING:
         Visibility,
         WritingMode,
     )
+    from ...theme.theme import Theme
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
     from ..text import TextDecoration
@@ -150,10 +152,10 @@ class LinearGradient(Gradient, tag="linearGradient"):
         kerning: LengthLike | str | None = None,
         letter_spacing: LengthLike | str | None = None,
         lighting_color: ColorLike | None = None,
-        marker: str | Element | None = None,
-        marker_end: str | Element | None = None,
-        marker_mid: str | Element | None = None,
-        marker_start: str | Element | None = None,
+        marker: MarkerLike | None = None,
+        marker_end: MarkerLike | None = None,
+        marker_mid: MarkerLike | None = None,
+        marker_start: MarkerLike | None = None,
         overflow: Overflow | None = None,
         pointer_events: PointerEvents | None = None,
         shape_rendering: ShapeRendering | None = None,
@@ -166,6 +168,8 @@ class LinearGradient(Gradient, tag="linearGradient"):
         writing_mode: WritingMode | None = None,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         href: str | Element | None = None,
         xlink_title: str | None = None,
         xlink_show: str | None = None,
@@ -186,7 +190,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         ----------
         *stops, x1, y1, x2, y2, gradient_units, spread_method
             See the class docstring.
-        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
+        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.Transformable`, :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -198,14 +202,14 @@ class LinearGradient(Gradient, tag="linearGradient"):
             kwargs["spread_method"] = spread_method
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, external_resources_required,
-            href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, class_, style, fill,
-            fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin,
-            stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path,
-            mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift,
-            clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering,
-            cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font,
-            font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing,
-            font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
+            href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, class_, style, theme,
+            color_scheme, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap,
+            stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility,
+            color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline,
+            baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile,
+            color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity,
+            font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
+            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
             stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, transform,

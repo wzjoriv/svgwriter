@@ -9,7 +9,7 @@ from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast, overload
 
-from ...._internal._constants import FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
+from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
 from ._categories import ContentModel
@@ -263,8 +263,12 @@ def _equal_definition(target: Element, root: Element) -> Element | None:
     """The definition already in *root*'s ``<defs>`` that *target* equals, or None.
 
     Only a shareable definition with a generated id is compared (an id given by hand is kept as asked),
-    so the same preset used by three lines is written once.
+    so the same preset used by three lines is written once. A definition carrying a ``DEFINITION_KEY`` (an
+    icon's symbol) is matched by that key, or by its id and text (a reopened file's copy of it).
     """
+    key = target.__dict__.get(DEFINITION_KEY)
+    if key is not None:
+        return _keyed_twin(target, key, root)
     if target.tag not in _SHAREABLE or not target._auto_id:
         return None
     candidates = [c for c in root.defs.children if getattr(c, "tag", None) == target.tag]  # type: ignore[attr-defined]
@@ -272,6 +276,25 @@ def _equal_definition(target: Element, root: Element) -> Element | None:
         return None
     wanted = _definition_text(target)
     return next((c for c in candidates if _definition_text(c) == wanted), None)  # type: ignore[arg-type]
+
+
+def _keyed_twin(target: Element, key: object, root: Element) -> Element | None:
+    """The definition in *root*'s ``<defs>`` with *target*'s key, or with its id and text (which then takes the key)."""
+    ident = target.attributes.get("id")
+    same: list[Element] = []
+    for candidate in root.defs.children:  # type: ignore[attr-defined]
+        if getattr(candidate, "tag", None) != target.tag:
+            continue
+        if candidate.__dict__.get(DEFINITION_KEY) == key:
+            return candidate  # type: ignore[no-any-return]
+        if ident is not None and candidate.attributes.get("id") == ident:
+            same.append(candidate)
+    wanted = _definition_text(target) if same else ""
+    for candidate in same:
+        if DEFINITION_KEY not in candidate.__dict__ and _definition_text(candidate) == wanted:
+            candidate.__dict__[DEFINITION_KEY] = key
+            return candidate
+    return None
 
 
 def _repoint(element: Element, target: Element, twin: Element) -> bool:

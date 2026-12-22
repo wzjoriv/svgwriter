@@ -9,8 +9,8 @@ import inspect
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, ClassVar
 
-from ..._document.sizes import PageSize, resolve_size
 from ..._internal._animation._scenes import adopt
+from ...model.units.sizes import PageSize, resolve_size
 from ._animation import DEFAULT_FPS, animation_duration
 from ._animation import frames as document_frames
 from ._constants import SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH

@@ -385,6 +385,93 @@ class Theme(ThemeFiles, Pictured):
         """
         return self._dark
 
+    def side(self, scheme: str) -> Theme:
+        """The theme that shows this one in the light or dark *scheme*.
+
+        The dark side is the paired :attr:`dark` theme, else this theme when its background is already dark;
+        the light side is this theme when it is paired (a pair's own theme is its light side) or light. A theme
+        that is not that side takes its counterpart: the built-in theme that belongs with it (``light`` and
+        ``dark``, ``paper`` and ``noir``, ``alucard`` and ``dracula``, ``one-light`` and ``one-dark``), found
+        through what it extends, else ``dark`` or ``light``. Pair a theme with ``dark=`` to choose its dark side.
+
+        Parameters
+        ----------
+        scheme : {"light", "dark"}
+            The side wanted.
+
+        Returns
+        -------
+        Theme
+            The theme for that side.
+
+        Raises
+        ------
+        ValueError
+            If *scheme* is neither ``"light"`` nor ``"dark"``.
+
+        See Also
+        --------
+        svgwriter.Element.color_scheme : Shows a part of a drawing in one side.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.get("light").side("dark").name, svg.themes.get("dracula").side("light").name
+        ('dark', 'alucard')
+        >>> brand = svg.themes.get("paper").replace(name="brand")
+        >>> brand.side("light") is brand, brand.side("dark").name
+        (True, 'noir')
+        >>> duo = svg.themes.get("light").replace(dark="dracula")
+        >>> duo.side("dark").name
+        'dracula'
+        """
+        from ._constants import SCHEME_COUNTERPARTS, SCHEME_DEFAULTS
+
+        if scheme not in SCHEME_DEFAULTS:
+            raise ValueError(f"a theme's side is 'light' or 'dark', got {scheme!r}{suggest(str(scheme), SCHEME_DEFAULTS)}")
+        if scheme == "dark" and self._dark is not None:
+            return self._dark
+        if self._dark is not None or self.is_dark == (scheme == "dark"):
+            return self
+        extends = self._extends
+        names = [self._name, *((extends,) if isinstance(extends, str) else extends or ())]
+        for name in names:
+            other = SCHEME_COUNTERPARTS.get(name)
+            if other is not None:
+                found = themes.get(other)
+                if found.is_dark == (scheme == "dark"):
+                    return found
+        return themes.get(SCHEME_DEFAULTS[scheme])
+
+    @property
+    def is_dark(self) -> bool:
+        """Whether the background is dark: light text on a dark ground.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.get("noir").is_dark, svg.themes.get("paper").is_dark
+        (True, False)
+        """
+        return bool(self._palette.background.is_dark)
+
+    def svg_value(self, precision: int | None = None) -> str:
+        """The theme's name, as an element's ``theme`` writes it into the file; *precision* is not used.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.themes.get("dark").svg_value()
+        'dark'
+        """
+        return self._name
+
+    def __copy__(self) -> Theme:
+        return self
+
+    def __deepcopy__(self, memo: dict[int, object]) -> Theme:
+        return self
+
     def effect(self, role: str) -> Mapping[str, object] | None:
         """The effect *role* applies to its elements when a document is written, or None.
 
@@ -775,6 +862,22 @@ def set_document_theme(root: Element, theme: Theme | None) -> None:
     bump()
 
 
+def _scoped_role(element: Element, role: str) -> bool:
+    """Whether a theme scope around *element* (itself included) has *role*, any side of it."""
+    from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+
+    node: Element | None = element
+    while node is not None:
+        value = node.attributes.get(SCOPE_THEME_KEY)
+        if value is not None or SCOPE_SCHEME_KEY in node.attributes:
+            found = value if isinstance(value, Theme) else THEMES.find(str(value)) if value is not None else None
+            sides = [found] if found is not None else [themes.get(name) for name in THEMES.list()]
+            if any(role in side.roles or side._dark is not None and role in side._dark.roles for side in sides):
+                return True
+        node = node.parent
+    return False
+
+
 def check_roles(element: Element, roles: Iterable[str]) -> None:
     """Raise ThemeError for a role the known theme lacks: *element*'s chosen document theme, else a ``with`` theme.
 
@@ -784,7 +887,7 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
     if theme is None:
         return
     for role in roles:
-        if role not in theme.roles:
+        if role not in theme.roles and not _scoped_role(element, role):
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
                              f"{suggest(role, theme.roles)}")
 

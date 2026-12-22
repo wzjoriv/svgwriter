@@ -67,22 +67,32 @@ def test_the_phone_options_change_what_is_drawn() -> None:
                                                                                           "ui.battery"}
 
 
-def test_dark_frames_use_the_dark_roles() -> None:
-    light, dark = roles(svg.frames.phone(None)), roles(svg.frames.phone(None, dark=True))
-    assert "frame.bezel" in light and "frame.status" in light
-    assert "frame.bezel.dark" in dark and "frame.status.dark" in dark
-    assert not {name for name in dark if name != "frame.camera" and not name.endswith(".dark")}
-    assert "frame.toolbar.dark" in roles(svg.frames.browser(None, dark=True))
+@pytest.mark.parametrize("make", [svg.frames.phone, svg.frames.browser])
+def test_a_dark_frame_shows_itself_and_its_content_in_the_dark_theme(make: object) -> None:
+    content = svg.group(svg.text("Hi", x=10, y=30), svg.text("note", x=10, y=60).as_role("caption"))
+    frame = make(content, color_scheme="dark")  # type: ignore[operator]
+    assert frame.color_scheme == "dark" and roles(frame) == roles(make(None))  # type: ignore[operator]
+    doc = svg.Document(1400, 1000)
+    doc.add(frame)
+    out = doc.to_string()
+    dark = svg.themes.get("dark")
+    assert f".theme-dark.theme-dark.role-frame-screen {{ fill:{dark.palette.background.hex}" in out
+    assert f".theme-dark.theme-dark.role-scope {{ fill:{dark.palette.foreground.hex}" in out
+    assert f".theme-dark.theme-dark.role-caption {{ fill:{dark.palette.muted.hex}" in out
+
+
+@pytest.mark.parametrize("make", [svg.frames.phone, svg.frames.browser])
+def test_dark_is_now_the_color_scheme(make: object) -> None:
+    with pytest.raises(TypeError, match=r'color_scheme="dark".*formerly dark=True'):
+        make(None, dark=True)  # type: ignore[operator]
 
 
 def test_every_frame_role_is_in_every_theme() -> None:
-    used = roles(svg.frames.phone(None)) | roles(svg.frames.phone(None, dark=True))
-    used |= roles(svg.frames.browser(None, url="https://a.org/b", tabs=["A", "B", "C"]))
-    used |= roles(svg.frames.browser(None, url="https://a.org/b", tabs=["A", "B"], dark=True))
+    used = roles(svg.frames.phone(None)) | roles(svg.frames.browser(None, url="https://a.org/b", tabs=["A", "B", "C"]))
     for name in svg.themes.list():
         theme = svg.themes.get(name)
         assert used <= set(theme.roles), name
-    assert len(used) == 21
+    assert len(used) == 11
 
 
 @pytest.mark.parametrize(("screen", "radius"), [((0, 760), None), ((360, -1), None), ((360, 760), 200),
@@ -136,7 +146,7 @@ def test_the_screen_is_a_placement_target_wherever_the_frame_moves() -> None:
 def test_frames_are_components_that_reopen_from_a_file(tmp_path: Path) -> None:
     assert svg.components.list("frames") == ["frames.browser", "frames.phone"]
     doc = svg.Document(1200, 900)
-    doc.add(svg.frames.phone(svg.VStack(svg.text("Hi", font_size=20), width=360, height=760), dark=True,
+    doc.add(svg.frames.phone(svg.VStack(svg.text("Hi", font_size=20), width=360, height=760), color_scheme="dark",
                              status="10:10"))
     doc.add(svg.frames.browser(svg.rect(0, 0, 300, 200, fill="tomato"), (300, 200), url="https://a.org",
                                tabs=["A"])).translate(420, 0)
@@ -145,6 +155,7 @@ def test_frames_are_components_that_reopen_from_a_file(tmp_path: Path) -> None:
     opened = svg.Document.open(path)
     frames = [node for node in opened.root.iter() if isinstance(node, svg.frames.DeviceFrame)]
     assert [type(frame.display).__name__ for frame in frames] == ["VStack", "Rect"]
+    assert [frame.color_scheme for frame in frames] == ["dark", "auto"]
     assert opened.to_string().count("<clipPath") == doc.to_string().count("<clipPath")
 
 
@@ -164,3 +175,25 @@ def test_a_frame_changed_after_drawing_names_the_missing_part() -> None:
     screen.parent.remove(screen)
     with pytest.raises(LookupError, match="no screen"):
         _ = frame.screen
+
+
+def test_the_default_screens_are_the_device_sizes() -> None:
+    phone, desktop = svg.sizes.phone, svg.sizes.desktop
+    assert (phone.width, phone.height) == (360.0, 760.0) and (desktop.width, desktop.height) == (1280.0, 800.0)
+    view = svg.Document(size="phone").root.get("viewBox")
+    assert view is not None and view.width == svg.frames.phone(None).screen.width
+    assert svg.frames.browser(None).screen.height == desktop.height
+
+
+@pytest.mark.parametrize("given", ["phone", svg.sizes.phone, (360, 760), (360.0, 760.0)])
+def test_a_phone_screen_takes_a_name_a_page_size_or_a_pair(given: str | svg.PageSize | tuple[float, float]) -> None:
+    frame = svg.frames.phone(None, given)
+    assert frame.bbox == svg.frames.phone(None).bbox and frame.screen.rx == svg.frames.phone(None).screen.rx
+
+
+def test_sizes_turn_and_convert_for_frames() -> None:
+    assert svg.frames.phone(None, "phone-landscape").screen.width == 760.0
+    assert svg.frames.browser(None, svg.PageSize.of("10in", "5in")).screen.width == 960.0
+    assert svg.frames.browser(None, "slide-16:9").screen.height == 720.0
+    with pytest.raises(svg.errors.UnknownNameError):
+        svg.frames.phone(None, "tablet")

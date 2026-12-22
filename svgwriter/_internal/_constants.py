@@ -10,9 +10,39 @@ from typing import Final
 __all__ = [
     "ACCENT",
     "ACTIVATE",
+    "SHOUT_SPIKES",
+    "CALLOUT_SHAPE",
+    "NEON_BLUR",
+    "DEFAULT_QUALITY",
+    "SOURCE_GRAPHIC",
+    "NEAREST_RENDERING",
+    "DEFAULT_FPS",
+    "ELEVATION_ROLES",
+    "ROLE_FILTER_KEY",
+    "MULTI_ROWS",
+    "FOLLOWERS",
+    "DEFINITION_KEY",
+    "MARKER_STROKES",
+    "LINK_WRAPPER",
+    "ISOLATED_LAYERS",
+    "PART_LAYER",
+    "INLINE_STYLE",
+    "ROLE_CLASS_PREFIX",
+    "ROLE_CLASS_RE",
+    "EFFECT_FREE",
+    "HOVER_SHEET_ID",
+    "ANIMATION_TAGS",
+    "HOVER_STYLE",
+    "BUILTIN_EVENTS",
+    "BUILTIN_EVENT_BACKS",
+    "CONVERTER_LIBRARY",
+    "MATERIAL_LIBRARY",
+    "SHAPE_3D_LIBRARY",
+    "ID_ATTRIBUTE_RE",
+    "TIMING_ATTRIBUTE_RE",
+    "PAGE_LENGTH_DIGITS",
     "ANCHOR_SHIFT",
     "ANIMATED_DEFAULTS",
-    "ANIMATION_TAGS",
     "ARC_RADIUS",
     "ASCIIMATH_SOURCE",
     "ASPECT_CONTENT",
@@ -27,9 +57,6 @@ __all__ = [
     "BOUNCE_TIMES",
     "BOUNCE_VALUES",
     "BOX_BLUR_SIGMA",
-    "BUILTIN_EVENTS",
-    "BUILTIN_EVENT_BACKS",
-    "CALLOUT_SHAPE",
     "CHANNEL_MAX",
     "CHIP",
     "CJK_START",
@@ -54,7 +81,6 @@ __all__ = [
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
     "CONTAINERS",
-    "CONVERTER_LIBRARY",
     "CORNER_RAY",
     "CREATE_DRAW_SHARE",
     "CURRENT_COLOR",
@@ -63,12 +89,10 @@ __all__ = [
     "DEFAULT_DURATION",
     "DEFAULT_FAMILY",
     "DEFAULT_FONT_SIZE",
-    "DEFAULT_FPS",
     "DEFAULT_INDENT",
     "DEFAULT_MITER",
     "DEFAULT_MITER_LIMIT",
     "DEFAULT_PRECISION",
-    "DEFAULT_QUALITY",
     "DEFAULT_SIZE",
     "DISPLAY_SCALE",
     "DOCTYPE",
@@ -83,8 +107,6 @@ __all__ = [
     "EASE_NEWTON_STEPS",
     "EASE_PLOT_SAMPLES",
     "EASE_SAMPLES",
-    "EFFECT_FREE",
-    "ELEVATION_ROLES",
     "EMOJI_CELL_LEVELS",
     "EMOJI_END",
     "EMOJI_JOINERS",
@@ -103,7 +125,6 @@ __all__ = [
     "EYE_MARGIN",
     "FEATURE_PREFIX",
     "FILTER_LIBRARY",
-    "FOLLOWERS",
     "FOLLOW_KEY",
     "FOLLOW_LEAF_TAGS",
     "FOLLOW_LOST",
@@ -132,19 +153,14 @@ __all__ = [
     "HEADING_SIZE",
     "HIDDEN_VISIBILITY",
     "HIGHLIGHT",
-    "HOVER_SHEET_ID",
-    "HOVER_STYLE",
-    "ID_ATTRIBUTE_RE",
     "ID_REFERENCE_RE",
     "IMAGE_CLIP_ID",
     "INDEFINITE",
     "INHERIT",
     "INKSCAPE_LABEL",
     "INKSCAPE_NS",
-    "INLINE_STYLE",
     "INTERPOLATOR_LIBRARY",
     "INTERVAL_LIMIT",
-    "ISOLATED_LAYERS",
     "JOIN_TOLERANCE",
     "KNOWN_NAMESPACES",
     "LABEL_SIZE",
@@ -154,11 +170,29 @@ __all__ = [
     "LATIN_EXTENDED_ADDITIONAL",
     "LAYER_SEPARATOR",
     "LEGACY_COLOR_RE",
+    "LINK_CACHE",
+    "SODIPODI_NS",
+    "NAMEDVIEW_TAG",
+    "XML_FALSE",
+    "XML_TRUE",
+    "SCOPE_ATTRIBUTES",
+    "SCOPE_CLASS_PREFIX",
+    "SCOPE_ROLE",
+    "SCOPE_SCHEME_KEY",
+    "SCOPE_THEME_KEY",
+    "VIEWPORT_AXES",
+    "TILE_OFFSETS",
+    "TILE_COPY_SUFFIX",
+    "USER_SPACE",
+    "SVG_DATA_URI",
+    "VISIBILITY",
+    "LINKED_OVERSAMPLE",
+    "PAINT_ORDER",
+    "PAINT_ORDER_DEFAULT",
+    "PAINT_ORDER_GROUP",
+    "NESTED_VIEWPORT_ID",
     "LINEAR_RGB",
     "LINEAR_STOP_STEPS",
-    "LINKED_OVERSAMPLE",
-    "LINK_CACHE",
-    "LINK_WRAPPER",
     "LIST_ALL_NAMES",
     "MARKABLE",
     "MARKED_TOGETHER",
@@ -167,7 +201,6 @@ __all__ = [
     "MARKER_FREE",
     "MARKER_PROPERTIES",
     "MARKER_SHORTHAND",
-    "MATERIAL_LIBRARY",
     "MATHML_SOURCE",
     "MATHTEXT_SIZE",
     "MATH_FAMILY",
@@ -193,11 +226,6 @@ __all__ = [
     "MPL_CURVE4",
     "MPL_LINETO",
     "MPL_MOVETO",
-    "MULTI_ROWS",
-    "NAMEDVIEW_TAG",
-    "NEAREST_RENDERING",
-    "NEON_BLUR",
-    "NESTED_VIEWPORT_ID",
     "NONE",
     "NON_CONTENT",
     "NORMAL_WEIGHT",
@@ -207,13 +235,8 @@ __all__ = [
     "NUMBER_RE",
     "OBJECT_BOUNDING_BOX",
     "OUTLINE",
-    "PAGE_LENGTH_DIGITS",
     "PAGE_PREVIEW",
-    "PAINT_ORDER",
-    "PAINT_ORDER_DEFAULT",
-    "PAINT_ORDER_GROUP",
     "PAINT_PROPERTIES",
-    "PART_LAYER",
     "PATH_EFFECT_LIBRARY",
     "PC_PER_INCH",
     "PERCENT",
@@ -237,9 +260,6 @@ __all__ = [
     "Q_PER_INCH",
     "RENDER_LANGUAGE",
     "RGBA_CHANNELS",
-    "ROLE_CLASS_PREFIX",
-    "ROLE_CLASS_RE",
-    "ROLE_FILTER_KEY",
     "RTL_ANCHORS",
     "RULER_MAX",
     "RULER_MIN",
@@ -251,15 +271,11 @@ __all__ = [
     "SERVER_UNITS",
     "SHAKE_DISTANCE",
     "SHAKE_STEPS",
-    "SHAPE_3D_LIBRARY",
     "SHEET_CELL",
     "SHEET_COLUMNS",
     "SHEET_LIMIT",
     "SHEET_SAMPLE",
-    "SHOUT_SPIKES",
     "SIDES",
-    "SODIPODI_NS",
-    "SOURCE_GRAPHIC",
     "SPECIMEN_FACES",
     "SPECIMEN_TEXT",
     "SPREAD_PERIODS_MAX",
@@ -271,7 +287,6 @@ __all__ = [
     "STAND_IN_HOOK",
     "STROKE",
     "SUGGESTIONS",
-    "SVG_DATA_URI",
     "SVG_NS",
     "SVG_VERSION",
     "SVG_VIEW_PART_RE",
@@ -283,8 +298,6 @@ __all__ = [
     "TEXT_TABLE",
     "TEX_DISPLAY_ENVIRONMENTS",
     "TEX_SIZE",
-    "TILE_COPY_SUFFIX",
-    "TILE_OFFSETS",
     "TIMECOUNT_RE",
     "TIMELINE_HORIZON",
     "TIMELINE_ROW",
@@ -292,18 +305,14 @@ __all__ = [
     "TIMELINE_WIDTH",
     "TIMEOUT_SECONDS",
     "TIME_SCALE",
-    "TIMING_ATTRIBUTE_RE",
     "TRANSFORM_3D_DATA",
     "TRANSFORM_ANIMATIONS",
     "URL_OPEN",
     "URL_PREFIX",
     "URL_REFERENCE_RE",
-    "USER_SPACE",
     "USE_GEOMETRY",
     "USE_NESTING",
-    "VIEWPORT_AXES",
     "VIEWPORT_FALLBACK",
-    "VISIBILITY",
     "VISIBLE_OVERFLOW",
     "WIPE_MASK",
     "WIPE_PAD",
@@ -313,9 +322,7 @@ __all__ = [
     "XHTML_NS",
     "XLINK_HREF",
     "XLINK_NS",
-    "XML_FALSE",
     "XML_NS",
-    "XML_TRUE",
     "ZIAMATH_ENVIRONMENTS",
     "ZIAMATH_SIZE",
 ]
@@ -724,7 +731,7 @@ MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
-MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
+MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
 WIPE_PAD: Final = 0.01
@@ -745,6 +752,10 @@ TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 
 FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
+MARKER_STROKES: Final = 5.0
+"""Width of a marker in stroke widths when none is given (the presets' and an element's made into one)."""
+DEFINITION_KEY: Final = "_definition_key"
+"""On a definition: what it draws, so one equal definition already in a document stands in for it (an icon's symbol)."""
 LINK_WRAPPER: Final = "_link_wrapper"
 """Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
@@ -772,8 +783,9 @@ NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
 ROLE_CLASS_PREFIX: Final = "role-"
-ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
-"""A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
+ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)((?:role|theme)-[\w-]+)")
+"""A theme role class (``role-title``) or theme scope class (``theme-dark``) in a ``class`` attribute or a CSS
+selector; group 2 is the class."""
 
 MULTI_ROWS: Final = 8
 """The most rows a several-option list shows before it scrolls, in the notebook panel and the preview form."""
@@ -787,6 +799,17 @@ COMPONENT_PREFIX: Final = "svgwriter"
 COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 """The attributes a component carries, in writing order: its name, its component ancestors, its parameters, a
 fingerprint of its plain content."""
+SCOPE_ATTRIBUTES: Final = ("theme", "color-scheme")
+"""The svgwriter attributes of a theme scope (``el.theme``, ``el.color_scheme``): kept in files, never component data."""
+SCOPE_ROLE: Final = "scope"
+"""The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
+unstyled content inside it."""
+SCOPE_CLASS_PREFIX: Final = "theme-"
+"""The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
+SCOPE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}theme"
+"""The attribute holding an element's own theme (a theme, or its name in a parsed file)."""
+SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"
+"""The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,
     "depth": 32,
