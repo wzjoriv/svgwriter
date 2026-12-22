@@ -9,7 +9,7 @@ description = "SVG 1.1 as Python objects: draw, transform, combine, render and c
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "svgwriter/_internal/_typography/fonts/LICENSE_DEJAVU"]
 authors = [{ name = "Josue N Rivera" }]
 dependencies = [
     "skia-python>=87; sys_platform != 'emscripten'",
@@ -136,6 +136,7 @@ svgwriter = [
     "**/*.pyi",
     "tools/project/templates/**/*",
     "tools/**/assets/*",
+    "_internal/_typography/fonts/*",
 ]
 
 [tool.pytest.ini_options]
