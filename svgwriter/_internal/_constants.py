@@ -722,7 +722,7 @@ MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
-MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
+MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
 WIPE_PAD: Final = 0.01

@@ -264,6 +264,8 @@ PATH_EFFECTS(dash)
 PATH_EFFECTS(stamp, fills=True)
 PATH_EFFECTS(taper, fills=True)
 
+
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+from . import smooth as _smooth  # noqa: E402,F401
 
 __dir__ = _public_dir(globals())

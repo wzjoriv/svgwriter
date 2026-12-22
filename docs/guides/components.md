@@ -375,8 +375,8 @@ chart = doc.components.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
 badge = doc.components.Star(200, 30, 20, fill="gold")
 ```
 
-A component can be as small as a styled shape: `svg.paths.dot`, `dashed_line` and `outline` are function
-components, so a saved file opens them as `dot(...)` again.
+A component can be as small as a styled shape, but `svg.paths.dot` and `dashed_line` are plain functions that
+return a `Circle` and a `Line`, so a saved file opens them as those classes, not as components.
 
 ## Components from packages
 
