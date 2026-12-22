@@ -198,6 +198,16 @@ def test_hidden_faces_are_dropped_unless_kept() -> None:
     assert "#ff0000" in {face.fill for face in render(see_through, camera, SIZE, SIZE)}
 
 
+def test_faces_with_fewer_corners_hide_behind_larger_ones() -> None:
+    from svgwriter.library.scene3d.render.occlusion import hidden
+    from svgwriter.library.scene3d.render.polygons import Polygons
+
+    triangle = np.array([[2.0, 2], [3, 2], [2, 3]])
+    square = np.array([[0.0, 0], [10, 0], [10, 10], [0, 10]])
+    assert hidden(Polygons.from_list([triangle, square], np.array([0, 1]), 2), np.ones(2, bool), 1e-9).tolist() \
+        == [True, False]
+
+
 def test_seam_width_is_an_option() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25)
     view = scene3d.View3D(scene3d.box(), camera)

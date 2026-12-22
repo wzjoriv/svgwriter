@@ -27,8 +27,9 @@ def _edges(polygons: Polygons, corners: int) -> np.ndarray:
     direction = there - here
     normal = np.stack([-direction[..., 1], direction[..., 0]], axis=-1)
     length = np.linalg.norm(normal, axis=-1, keepdims=True)
-    normal = np.divide(normal, length, out=np.zeros_like(normal), where=length > 0)
-    offset = np.where((length[..., 0] > 0) & (slot < counts), -(normal * here).sum(axis=-1), 1.0)
+    real = (length > 0) & (slot < counts)[..., None]
+    normal = np.divide(normal, length, out=np.zeros_like(normal), where=real)
+    offset = np.where(real[..., 0], -(normal * here).sum(axis=-1), 1.0)
     return np.concatenate([normal, offset[..., None]], axis=-1)
 
 
