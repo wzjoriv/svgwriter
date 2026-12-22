@@ -78,7 +78,10 @@ class TestWriting:
     def test_geometry_is_kept_when_a_smooth_command_is_written_out(self) -> None:
         p = svg.path("M0 0 C0 10 20 10 20 0 S40 -10 40 0 S60 10 60 0")
         before = p.sample(50)
-        p[1].handle_out = p[1].handle_out
+        node = p[1]
+        handle = node.handle_out
+        assert handle is not None
+        node.handle_out = handle
         assert "S" in str(p.d) and np.allclose(p.sample(50), before)
 
     def test_lines_arcs_and_ends_have_no_handles_to_set(self) -> None:

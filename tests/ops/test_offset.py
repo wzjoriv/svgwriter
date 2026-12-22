@@ -7,6 +7,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.ops import offset, sample
+from svgwriter.types import Geometry
 
 DENSE = 3000
 PROBES = 300
@@ -24,7 +25,7 @@ SHAPES = {
 }
 
 
-def _distances(curve: object, source: object) -> np.ndarray:
+def _distances(curve: Geometry, source: Geometry) -> np.ndarray:
     """Distance from points spread along *curve* to *source*: a fine polyline plus its exact corners."""
     dense, probes = sample(source, DENSE), sample(curve, PROBES)
     if svg.ops.at(source, 0) == svg.ops.at(source, 1):

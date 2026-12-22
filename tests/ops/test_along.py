@@ -1,4 +1,5 @@
 import math
+from typing import Any
 
 import pytest
 
@@ -58,8 +59,9 @@ class TestBetween:
         line = svg.line(0, 0, 10, 0)
         with pytest.raises(ValueError, match="comes before"):
             line.between(0.8, 0.2)
+        unknown: Any = "percent"
         with pytest.raises(ValueError, match="by must be"):
-            line.between(0, 1, by="percent")
+            line.between(0, 1, by=unknown)
 
 
 class TestDistribute:
@@ -146,8 +148,10 @@ class TestPlaceAlong:
     def test_by_length_named_point_and_offset(self):
         road = svg.line(0, 0, 100, 0)
         sign = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="bottom_center", offset=3)
+        assert sign.bbox is not None
         assert tuple(sign.bbox) == pytest.approx((25, -7, 10, 4), abs=1e-5)
         below = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="top_center", offset=-3)
+        assert below.bbox is not None
         assert tuple(below.bbox) == pytest.approx((25, 3, 10, 4), abs=1e-5)
         assert svg.circle(0, 0, 1).place_along(road, svg.px(40), by="length").position == pytest.approx((40, 0))
 
@@ -166,7 +170,8 @@ class TestPlaceAlong:
         assert car.matrix.decompose().angle == pytest.approx(90)
 
     def test_errors(self):
+        unknown: Any = "percent"
         with pytest.raises(ValueError, match="by must be"):
-            svg.circle(0, 0, 1).place_along("M0 0 L1 0", 0.5, by="percent")
+            svg.circle(0, 0, 1).place_along("M0 0 L1 0", 0.5, by=unknown)
         with pytest.raises(ValueError, match="zero length"):
             svg.circle(0, 0, 1).place_along("M0 0", 0.5)
