@@ -11,9 +11,11 @@ from typing import TYPE_CHECKING, Final
 from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._constants import (
     ASCIIMATH_SOURCE,
+    COMPONENT_NS,
     LATEX_SOURCE,
     MATHML_SOURCE,
     MEDIA_DATA,
+    SCOPE_ATTRIBUTES,
     SVG_NS,
     XLINK_NS,
     XML_NS,
@@ -24,6 +26,7 @@ from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
 from ...model.elements.structure import Group, Layer, StyleTag
+from ...model.theme._scopes import note_scope
 from ._color_profiles import paint_fallback, reopen_colors
 from ._component import is_component_uri, restore
 from ._constants import CSS_TYPE, INK_SUFFIX, PSEUDO_ATTRIBUTE_RE, STYLESHEET_PI
@@ -115,6 +118,9 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         key_ns, key_local = split_name(key)
         if key_ns is not None and is_component_uri(key_ns) and _ink_of(key_local):
             inks[_ink_of(key_local)] = value
+        elif key_ns is not None and is_component_uri(key_ns) and key_local in SCOPE_ATTRIBUTES:
+            attributes[f"{{{COMPONENT_NS}}}{key_local}"] = value
+            note_scope()
         elif key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:
             _complain(f"dropping unsupported scripting attribute {key_local!r} on <{local}>", strictness)
         elif key_ns is None:
@@ -155,7 +161,7 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         element = cls.from_attributes(attributes)
     if components is not None and any(
             key.startswith("{") and is_component_uri(key[1:]) and not _ink_of(split_name(key)[1])
-            for key in node.attrib):
+            and split_name(key)[1] not in SCOPE_ATTRIBUTES for key in node.attrib):
         components.append((element, node))
 
     _add_text(element, node.text)

@@ -11,7 +11,6 @@ from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY
 
 __all__ = [
     "FRAME_CAMERA",
-    "FRAME_DARK",
     "FRAME_FIELD_MIX",
     "FRAME_CHROME_MIX",
     "ROLE_ATTRIBUTES",
@@ -34,6 +33,11 @@ __all__ = [
     "DARK_KEYS",
     "DARK_MEDIA",
     "DEFAULT_THEME",
+    "SCHEME_COUNTERPARTS",
+    "SCHEME_DEFAULTS",
+    "SCOPE_CLASS_PREFIX",
+    "SCOPE_ROLE",
+    "SCOPE_SPECIFICITY",
     "CARD_BORDER_MIX",
     "CARD_RADIUS",
     "DOCUMENT_THEME_KEY",
@@ -126,7 +130,23 @@ DARK_HOSTS: Final = ("body.vscode-dark", 'body[data-jp-theme-light="false"]')
 """Notebook pages in a dark theme (VS Code, JupyterLab), whose SVG outputs follow it whatever the system setting."""
 LIGHT_HOSTS: Final = ("body.vscode-light", 'body[data-jp-theme-light="true"]')
 COLOR_SCHEMES: Final = ("auto", "light", "dark")
-"""``Document.color_scheme``: follow the viewer where the format can (SVG, HTML), or always one side of a pair."""
+"""``color_scheme`` of documents and elements: follow what is in effect (the viewer, where the format can), or
+always one side."""
+SCHEME_DEFAULTS: Final = {"light": DEFAULT_THEME, "dark": "dark"}
+"""The registered theme a side falls back to when a theme has no pairing and no built-in counterpart."""
+SCHEME_COUNTERPARTS: Final = {
+    "light": "dark", "dark": "light", "paper": "noir", "noir": "paper", "alucard": "dracula", "dracula": "alucard",
+    "one-light": "one-dark", "one-dark": "one-light",
+}
+"""The built-in themes that belong together: the other side of each, used when a theme has no ``dark`` pairing."""
+SCOPE_ROLE: Final = "scope"
+"""The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
+unstyled content inside it."""
+SCOPE_CLASS_PREFIX: Final = "theme-"
+"""The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
+SCOPE_SPECIFICITY: Final = 2
+"""How many times a scope's class repeats in its rules, so they outrank every document-wide role rule (the
+notebook host rules included, which carry a type and a class)."""
 FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
 FONT_TABLES: Final = ("sizes", "weights", "scale")
 ROLE_STATES: Final = ("hover", "active", "focus")
@@ -234,10 +254,6 @@ FRAME_FIELD_MIX: Final = 0.94
 """How far a browser frame's address field (``frame.field``) blends the foreground into the background."""
 FRAME_CAMERA: Final = "#0b0c0f"
 """The black of a phone's front glass and camera (``frame.camera``), the same in every theme."""
-FRAME_DARK: Final = {"bezel": "#1b1d22", "edge": "#3a3e46", "screen": "#0e1014", "chrome": "#1f2228",
-                     "toolbar": "#2a2d34", "field": "#1b1d22", "text": "#f2f3f5", "icon": "#a3a9b3",
-                     "control": "#4a4f58"}
-"""The colors of the dark device frames (the ``frame.*.dark`` roles), the same in every theme."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

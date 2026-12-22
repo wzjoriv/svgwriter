@@ -5,7 +5,7 @@ The theme ``<style>`` sheet of a tree: the roles it uses and the sheet written w
 from __future__ import annotations
 
 import re
-from collections.abc import Generator
+from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
@@ -33,12 +33,13 @@ _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
 if TYPE_CHECKING:
     from ..attributes.rules import Rule
     from ..elements.core import Element
+    from ._scopes import Scope
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
-def used_roles(theme: Theme, root: Element) -> list[str]:
+def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, strict: bool = True) -> list[str]:
     """The roles of *theme* that elements under *root* carry, in theme order.
 
     Parameters
@@ -47,6 +48,11 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
         The theme whose roles are looked for.
     root : Element
         The tree to search, including itself.
+    scopes : sequence of Scope, optional
+        The tree's theme scopes: a role the theme lacks is fine on an element whose scope's theme has it.
+        Defaults to none.
+    strict : bool, optional
+        Raise for a role no theme defines; False leaves it out. Defaults to True.
 
     Returns
     -------
@@ -56,7 +62,7 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
     Raises
     ------
     ThemeError
-        If an element carries a ``role-`` class that the theme does not define.
+        If an element carries a ``role-`` class that neither the theme nor the theme of its scope defines.
 
     Examples
     --------
@@ -67,12 +73,17 @@ def used_roles(theme: Theme, root: Element) -> list[str]:
     ['box', 'dot']
     """
     by_class = {Theme.class_name(role): role for role in theme.roles if role_state(role) is None}
+    allowed: dict[int, Scope] = {id(member): scope for scope in scopes for member in scope.members}
     found: set[str] = set()
     for element in root.iter():
         for name in str(element.attributes.get("class", "")).split():
             if not name.startswith(ROLE_CLASS_PREFIX):
                 continue
             if name not in by_class:
+                scope = allowed.get(id(element))
+                if not strict or scope is not None and scope.owns(name.removeprefix(ROLE_CLASS_PREFIX)
+                                                                  .replace("-", ".")):
+                    continue
                 raise ThemeError(unknown_role_message(theme, element, name))
             found.add(by_class[name])
     return [role for role in theme.roles if role in found or (role_state(role) or ("",))[0] in found]
@@ -136,7 +147,27 @@ def check_color_scheme(value: str) -> str:
     return value
 
 
-def sheet_css(theme: Theme, roles: list[str]) -> str:
+def role_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
+    """The rules of *theme*'s *roles*, each selector after *prefix* (a theme scope's classes).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import role_css
+    >>> role_css(svg.themes.get("mono"), ["dot"], ".theme-dark")
+    '.theme-dark.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }'
+    """
+    if not prefix:
+        return theme.to_css(roles).to_css()
+    from ..attributes.style import StyleSheet
+
+    wanted = set(roles)
+    return StyleSheet((prefix + Theme.selector(role), {name: value for name, value in style.items()
+                                                       if name not in ROLE_ATTRIBUTES})
+                      for role, style in theme._styles.items() if role in wanted).to_css()
+
+
+def sheet_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
     """The theme sheet text for *roles*: their rules, and for a paired theme the dark side's rules.
 
     The dark rules come three ways: under ``@media (prefers-color-scheme: dark)``, for the viewer's
@@ -144,6 +175,7 @@ def sheet_css(theme: Theme, roles: list[str]) -> str:
     JupyterLab's ``data-jp-theme-light="false"``), which win whatever the system setting; and the light
     rules again behind the light-theme classes inside the media block, so a light notebook stays light.
     Only roles whose style differs between the two sides are repeated, with the properties that differ.
+    Each selector starts with *prefix*, the classes of a theme scope, when one is given.
 
     Examples
     --------
@@ -155,7 +187,7 @@ def sheet_css(theme: Theme, roles: list[str]) -> str:
     """
     from ..attributes.style import StyleSheet
 
-    css = theme.to_css(roles).to_css()
+    css = role_css(theme, roles, prefix)
     dark = theme.dark
     if dark is None:
         return css
@@ -172,7 +204,8 @@ def sheet_css(theme: Theme, roles: list[str]) -> str:
 
     def rules(side: Theme, other: Theme, hosts: tuple[str, ...]) -> str:
         return StyleSheet(
-            (", ".join(f"{host} {Theme.selector(role)}" for host in hosts) if hosts else Theme.selector(role),
+            (", ".join(f"{host} {prefix}{Theme.selector(role)}" for host in hosts) if hosts
+             else prefix + Theme.selector(role),
              declarations(side, other, role))
             for role in changed).to_css()
 
@@ -250,34 +283,56 @@ def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generato
     """
     from ._font_check import check_families
     from ._output import theme_output
+    from ._scopes import find_scopes, scope_marks, scope_roles, shown_theme
 
-    paired = theme.dark is not None and color_scheme == "auto"
-    if theme.dark is not None and color_scheme == "dark":
-        theme = theme.dark
-    roles = used_roles(theme, root)
+    scopes = find_scopes(theme, color_scheme, root)
+    theme, paired = shown_theme(theme, color_scheme)
+    roles = used_roles(theme, root, scopes)
+    scoped = {id(scope): scope_roles(scope) for scope in scopes}
     existing = root.get_element_by_id(STYLE_ID)
-    with theme_output(theme, roles, root) as changed:
+    with theme_output(theme, roles, root, scopes, scoped) as changed:
         if changed:
-            roles = used_roles(theme, root)  # effects and paints bring roles of their own (filter.shadow)
-        if not roles and existing is None:
+            roles = used_roles(theme, root, scopes)  # effects and paints bring roles of their own (filter.shadow)
+            scoped = {id(scope): scope_roles(scope) for scope in scopes}
+        if not roles and existing is None and not scopes:
             yield
             return
-        check_families(theme, roles)
-        if paired:
-            check_families(theme.dark, [role for role in roles if role in theme.dark._styles])  # type: ignore[union-attr]
-        with _role_attributes(theme, roles, root), _role_instances(theme, roles, root), \
-                _sheet(theme, roles, root, existing, paired):
+        for side, side_roles, both in [(theme, roles, paired)] + [(scope.theme, scoped[id(scope)], scope.paired)
+                                                                   for scope in scopes]:
+            check_families(side, side_roles)
+            if both:
+                check_families(side.dark, [role for role in side_roles if role in side.dark._styles])  # type: ignore[union-attr]
+        extra = "\n".join(_scope_css(scope, scoped[id(scope)]) for scope in scopes)
+        with _role_attributes(theme, roles, root, scopes), _role_instances(theme, roles, root), \
+                scope_marks(scopes), _sheet(theme, roles, root, existing, paired, extra):
             yield
+
+
+def _scope_css(scope: Scope, roles: list[str]) -> str:
+    """The rules of a theme scope: its theme's *roles* behind its classes, its paints under its own ids."""
+    css = sheet_css(scope.theme, roles, scope.prefix) if scope.paired else role_css(scope.theme, roles, scope.prefix)
+    return css.replace(f"url(#{ROLE_CLASS_PREFIX}", f"url(#{scope.name}-{ROLE_CLASS_PREFIX}")
 
 
 @contextmanager
-def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator[None, None, None]:
-    """Set role geometry (``rx``, ``ry``, ``r``) on elements that carry the role and lack it, for the block."""
-    by_class = {Theme.class_name(role): theme.attributes(role) for role in roles if role_state(role) is None}
-    by_class = {name: values for name, values in by_class.items() if values}
+def _role_attributes(theme: Theme, roles: list[str], root: Element,
+                     scopes: Sequence[Scope] = ()) -> Generator[None, None, None]:
+    """Set role geometry (``rx``, ``ry``, ``r``) on elements that carry the role and lack it, for the block.
+
+    An element in a theme scope takes the geometry of its scope's theme for the roles that theme has.
+    """
+    def geometry(side: Theme, names: Sequence[str]) -> dict[str, dict[str, object]]:
+        return {Theme.class_name(role): side.attributes(role) for role in names if role_state(role) is None}
+
+    document = geometry(theme, roles)
+    tables: dict[int, dict[str, dict[str, object]]] = {}
+    for scope in scopes:
+        table = {**document, **geometry(scope.theme, [role for role in scope.theme.roles if role_state(role) is None])}
+        tables.update((id(member), table) for member in scope.members)
     added: list[tuple[Element, str]] = []
-    if by_class:
+    if any(document.values()) or any(values for table in tables.values() for values in table.values()):
         for element in root.iter():
+            by_class = tables.get(id(element), document)
             for name in str(element.attributes.get("class", "")).split():
                 for key, value in by_class.get(name, {}).items():
                     if key not in element.attributes:
@@ -352,11 +407,16 @@ def _role_instances(theme: Theme, roles: list[str], root: Element) -> Generator[
 
 @contextmanager
 def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | None,
-           paired: bool) -> Generator[None, None, None]:
-    """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules."""
+           paired: bool, scoped: str = "") -> Generator[None, None, None]:
+    """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules, *scoped* the rules
+    of theme scopes after a marker."""
     from ..elements.structure import StyleTag, Title
+    from ._scopes import SCOPE_MARKER
 
-    css = page_lengths(sheet_css(theme, roles) if paired else theme.to_css(roles).to_css(), root)
+    css = sheet_css(theme, roles) if paired else theme.to_css(roles).to_css()
+    if scoped:
+        css = "\n".join(part for part in (css, SCOPE_MARKER, scoped) if part)
+    css = page_lengths(css, root)
     if isinstance(existing, StyleTag):
         saved = existing.css
         existing.css = css
@@ -409,11 +469,7 @@ def sheet_theme(root: Element) -> Theme | None:
     css = sheet.css
     for name in themes.list():
         theme = themes.get(name)
-        try:
-            roles = used_roles(theme, root)
-        except ThemeError:
-            continue
-        if sheet_css(theme, roles) == css:
+        if sheet_css(theme, used_roles(theme, root, strict=False)) == css:
             return theme
     prefix = "." + ROLE_CLASS_PREFIX
     roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):

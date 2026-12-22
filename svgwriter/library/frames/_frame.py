@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from ...model.elements import Element, Rect
     from ...model.pathdata.data import BBox
 
-__all__ = ["DeviceFrame", "FitMode", "fitted", "marked", "role"]
+__all__ = ["DeviceFrame", "FitMode", "fitted", "frame_group", "marked", "role"]
 
 FitMode = Literal["contain", "cover", "fill"]
 
@@ -82,9 +82,22 @@ def marked(element: Any, name: str) -> Any:
     return element
 
 
-def role(name: str, dark: bool) -> str:
-    """The theme role ``frame.<name>``, or its dark twin."""
-    return f"frame.{name}.dark" if dark else f"frame.{name}"
+def role(name: str) -> str:
+    """The theme role ``frame.<name>``."""
+    return f"frame.{name}"
+
+
+def frame_group(maker: str, color_scheme: str, properties: dict[str, Any]) -> DeviceFrame:
+    """The frame's group, showing the theme's *color_scheme* side, with the caller's *properties*.
+
+    Raises
+    ------
+    TypeError
+        For ``dark=``, which ``color_scheme=`` replaced.
+    """
+    if "dark" in properties:
+        raise TypeError(f"{maker}() takes color_scheme=\"dark\" for a dark frame and content (formerly dark=True)")
+    return DeviceFrame(color_scheme=color_scheme, **properties)
 
 
 def fitted(content: Element | None, box: BBox, mode: FitMode) -> Group:

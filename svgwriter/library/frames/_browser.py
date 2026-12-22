@@ -27,7 +27,7 @@ from ._constants import (
     SCREEN,
     SECURE,
 )
-from ._frame import DeviceFrame, FitMode, fitted, marked, role
+from ._frame import DeviceFrame, FitMode, fitted, frame_group, marked, role
 
 if TYPE_CHECKING:
     from ...model.elements import Element
@@ -36,7 +36,7 @@ __all__ = ["browser"]
 
 
 def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *, url: str | None = None,
-            tabs: Sequence[str] | None = None, dark: bool = False, fit: FitMode = "contain",
+            tabs: Sequence[str] | None = None, color_scheme: str = "auto", fit: FitMode = "contain",
             **properties: Any) -> DeviceFrame:
     """Draw a browser window around *content*: a strip of tabs, a toolbar with the address, and the page.
 
@@ -56,8 +56,10 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     tabs : sequence of str, optional
         Titles of the open tabs, the first one active; long titles are shortened to fit. Defaults to None:
         no strip of tabs, and the window buttons sit in the toolbar.
-    dark : bool, optional
-        Use the dark frame roles (``frame.chrome.dark``, ``frame.toolbar.dark``, ...). Defaults to False.
+    color_scheme : {"auto", "light", "dark"}, optional
+        The side of the theme the window and the page show (see :attr:`svgwriter.Element.color_scheme`):
+        ``"dark"`` draws a dark window, and the page's roles and unstyled text take the dark theme too. Defaults
+        to ``"auto"``, the theme around the frame.
     fit : {"contain", "cover", "fill"}, optional
         How the content is scaled to the page area: whole inside it, covering it (cropped), or stretched.
         Defaults to ``"contain"``.
@@ -73,6 +75,8 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     ------
     ValueError
         If the page area has no width or height.
+    TypeError
+        For ``dark=``: ``color_scheme="dark"`` replaced it.
 
     See Also
     --------
@@ -84,7 +88,7 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     Its colors are the theme's ``frame.*`` roles: ``frame.chrome`` (the tab strip), ``frame.toolbar`` (the
     active tab and the toolbar), ``frame.field`` (the address field), ``frame.text``, ``frame.icon``,
     ``frame.control`` (the window buttons), ``frame.screen`` (the page) and ``frame.edge`` (the outline);
-    ``dark=True`` uses their ``.dark`` twins.
+    ``color_scheme="dark"`` takes them from the dark side of the theme.
 
     Examples
     --------
@@ -95,7 +99,7 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     (1280.0, 894.0)
     >>> window.screen.y
     94.0
-    >>> svg.frames.browser(None, (640, 400), dark=True).screen.y
+    >>> svg.frames.browser(None, (640, 400), color_scheme="dark").screen.y
     52.0
     """
     width, height = float(size[0]), float(size[1])
@@ -105,32 +109,32 @@ def browser(content: Element | None, size: tuple[float, float] = BROWSER_SIZE, *
     strip = BROWSER_TABS if titles else 0.0
     top = strip + BROWSER_TOOLBAR
     corner = BROWSER_RADIUS
-    frame = DeviceFrame(**properties)
-    frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome", dark)))
+    frame = frame_group("browser", color_scheme, properties)
+    frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome")))
     if titles:
-        frame.add(Rect(0, strip, width, BROWSER_TOOLBAR).as_role(role("toolbar", dark)))
-        frame.add(_tabs(titles, width, dark))
+        frame.add(Rect(0, strip, width, BROWSER_TOOLBAR).as_role(role("toolbar")))
+        frame.add(_tabs(titles, width))
     else:
-        frame.add(Rect(0, 0, width, BROWSER_TOOLBAR + corner, rx=corner).as_role(role("toolbar", dark)))
-    frame.add(_controls(strip / 2 if titles else BROWSER_TOOLBAR / 2, dark))
-    frame.add(_toolbar(url, width, strip, offset=0.0 if titles else BROWSER_TAB["start"], dark=dark))
-    page = marked(Rect(0, top, width, height).as_role(role("screen", dark)), SCREEN)
+        frame.add(Rect(0, 0, width, BROWSER_TOOLBAR + corner, rx=corner).as_role(role("toolbar")))
+    frame.add(_controls(strip / 2 if titles else BROWSER_TOOLBAR / 2))
+    frame.add(_toolbar(url, width, strip, offset=0.0 if titles else BROWSER_TAB["start"]))
+    page = marked(Rect(0, top, width, height).as_role(role("screen")), SCREEN)
     display = Group(page, fitted(content, BBox(0, top, width, height), fit))
     display.clip(Rect(0, top - corner, width, height + corner, rx=corner))
     frame.add(display)
-    frame.add(Rect(0, top - 1, width, 1).as_role(role("control", dark)))
-    frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("edge", dark)))
+    frame.add(Rect(0, top - 1, width, 1).as_role(role("control")))
+    frame.add(Rect(0, 0, width, top + height, rx=corner).as_role(role("edge")))
     return frame
 
 
-def _tinted(drawn: Element, dark: bool) -> Group:
+def _tinted(drawn: Element) -> Group:
     """*drawn* in a group taking the ``frame.icon`` role, so the icon keeps its own fill and takes the color."""
-    return Group(drawn).as_role(role("icon", dark))
+    return Group(drawn).as_role(role("icon"))
 
 
-def _controls(middle: float, dark: bool) -> Group:
+def _controls(middle: float) -> Group:
     """The three round window buttons at the left, centered on height *middle*."""
-    return Group(*(Circle(22 + 20 * index, middle, 6) for index in range(3))).as_role(role("control", dark))
+    return Group(*(Circle(22 + 20 * index, middle, 6) for index in range(3))).as_role(role("control"))
 
 
 def _tab_outline(left: float, right: float, bottom: float) -> str:
@@ -147,7 +151,7 @@ def _shortened(title: str, room: float) -> str:
     return title if len(title) <= fits else title[:max(1, fits - 1)].rstrip() + ELLIPSIS
 
 
-def _tabs(titles: list[str], width: float, dark: bool) -> Group:
+def _tabs(titles: list[str], width: float) -> Group:
     """The strip of tabs: the first one active and joined to the toolbar, the others as titles with dividers."""
     start, padding, close = BROWSER_TAB["start"], BROWSER_TAB["padding"], BROWSER_TAB["close"]
     plus_room = BROWSER_TABS
@@ -160,51 +164,50 @@ def _tabs(titles: list[str], width: float, dark: bool) -> Group:
         left = start + index * wide
         words = _shortened(title, wide - 2 * padding - close - 6)
         if index == 0:
-            strip.add(Path(_tab_outline(left, left + wide, BROWSER_TABS)).as_role(role("toolbar", dark)))
-            strip.add(Text(words, x=left + padding, y=baseline, font_size=BROWSER_TEXT).as_role(role("text", dark)))
+            strip.add(Path(_tab_outline(left, left + wide, BROWSER_TABS)).as_role(role("toolbar")))
+            strip.add(Text(words, x=left + padding, y=baseline, font_size=BROWSER_TEXT).as_role(role("text")))
         else:
-            strip.add(Text(words, x=left + padding, y=baseline, font_size=BROWSER_TEXT).as_role(role("icon", dark)))
+            strip.add(Text(words, x=left + padding, y=baseline, font_size=BROWSER_TEXT).as_role(role("icon")))
             if index > 1:
-                strip.add(Rect(left - 0.5, middle - 8, 1, 16).as_role(role("control", dark)))
+                strip.add(Rect(left - 0.5, middle - 8, 1, 16).as_role(role("control")))
         strip.add(_tinted(icon("ui.close", close, stroke_width=line)
-                          .translate(left + wide - padding - close, middle - close / 2), dark))
+                          .translate(left + wide - padding - close, middle - close / 2)))
     plus = BROWSER_ICON * 0.8
     strip.add(_tinted(icon("ui.plus", plus, stroke_width=BROWSER_STROKE * ICON_GRID / plus)
-                      .translate(start + len(titles) * wide + (plus_room - plus) / 2, middle - plus / 2), dark))
+                      .translate(start + len(titles) * wide + (plus_room - plus) / 2, middle - plus / 2)))
     return strip
 
 
-def _address(url: str, x: float, middle: float, dark: bool) -> Text:
+def _address(url: str, x: float, middle: float) -> Text:
     """The address at *x*: the host in the text color and the rest of it muted."""
     shown = url[len(SECURE):] if url.startswith(SECURE) else url
     cut = shown.find("/", shown.find("//") + 2 if "//" in shown else 0)
     host, rest = (shown, "") if cut < 0 else (shown[:cut], shown[cut:])
     address = Text(x=x, y=middle + BROWSER_TEXT * 0.35, font_size=BROWSER_TEXT)
-    address.add(TSpan(host).as_role(role("text", dark)))
+    address.add(TSpan(host).as_role(role("text")))
     if rest:
-        address.add(TSpan(rest).as_role(role("icon", dark)))
+        address.add(TSpan(rest).as_role(role("icon")))
     return address
 
 
-def _toolbar(url: str | None, width: float, top: float, *, offset: float, dark: bool) -> Group:
+def _toolbar(url: str | None, width: float, top: float, *, offset: float) -> Group:
     """The back, forward and reload buttons, the address field and the menu button, from height *top*."""
     middle = top + BROWSER_TOOLBAR / 2
     size, line = BROWSER_ICON, BROWSER_STROKE * ICON_GRID / BROWSER_ICON
     bar = Group()
     for index, name in enumerate(("arrows.left", "arrows.right", "arrows.refresh")):
-        bar.add(_tinted(icon(name, size, stroke_width=line).translate(offset + 18 + 32 * index, middle - size / 2),
-                        dark))
+        bar.add(_tinted(icon(name, size, stroke_width=line).translate(offset + 18 + 32 * index, middle - size / 2)))
     left = offset + BROWSER_FIELD["start"]
     tall = BROWSER_FIELD["height"]
     bar.add(Rect(left, middle - tall / 2, width - BROWSER_FIELD["end"] - left, tall, rx=tall / 2)
-            .as_role(role("field", dark)))
+            .as_role(role("field")))
     text_x = left + 16
     if url is not None and url.startswith(SECURE):
         lock = BROWSER_FIELD["lock"]
         bar.add(_tinted(icon("ui.lock", lock, stroke_width=BROWSER_STROKE * ICON_GRID / lock)
-                        .translate(left + 14, middle - lock / 2), dark))
+                        .translate(left + 14, middle - lock / 2)))
         text_x = left + 14 + lock + 8
     if url:
-        bar.add(_address(url, text_x, middle, dark))
-    bar.add(_tinted(icon("ui.more", size).translate(width - 18 - size, middle - size / 2), dark))
+        bar.add(_address(url, text_x, middle))
+    bar.add(_tinted(icon("ui.more", size).translate(width - 18 - size, middle - size / 2)))
     return bar
