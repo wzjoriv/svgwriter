@@ -289,5 +289,5 @@ outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "tutorial.12_capstone.02_logo.logo:logo"
-variants = { dark = { theme = "dark" }, mono = { theme = "mono" } }
+variants = { dark = { theme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { theme = "dark", stride = true } }
 output = "docs/_static/logo"
