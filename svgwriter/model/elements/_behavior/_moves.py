@@ -172,6 +172,10 @@ class TransformMethods(SpaceMethods, _Host):
     def rotate(self, degrees: float | Angle, *, about: Pivot | None = None, local: bool = False) -> Self:
         """Rotate by *degrees* (clockwise on screen) and return ``self``.
 
+        The element turns about its :attr:`anchor` unless *about* says otherwise: SVG's
+        ``rotate(a cx cy)`` is ``rotate(a, about=(cx, cy))``, and ``rotate(a)`` in SVG, which turns
+        about the origin, is ``rotate(a, about=(0, 0))``.
+
         Parameters
         ----------
         degrees : float or Angle
@@ -200,6 +204,8 @@ class TransformMethods(SpaceMethods, _Host):
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
         >>> svg.rect(0, 0, 10, 10).rotate(90, about="top_left").bbox
         BBox(x=-10.0, y=0.0, width=10.0, height=10.0)
+        >>> svg.rect(0, 0, 10, 10).rotate(90, about=(20, 0)).bbox
+        BBox(x=10.0, y=-20.0, width=10.0, height=10.0)
         """
         angle = float(degrees) if isinstance(degrees, Real) else Angle.from_string(degrees).degrees
         return self._compose(Matrix.rotate(angle), local, about)

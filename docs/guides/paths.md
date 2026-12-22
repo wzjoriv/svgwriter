@@ -210,6 +210,48 @@ board += [svg.circle(x, y, 3, fill="gold", stroke="black") for x, y in points]
 `normal_at` is the tangent turned a quarter counter-clockwise on screen, which points outwards on
 rectangles, circles and ellipses. `sample` and `distribute` on a closed outline do not repeat the start.
 
+## Following a path
+
+Three tools put things along a path and beside it:
+
+- `frame_at(t)` (or `frame_at_length(d)`) gives the point, the unit tangent, the unit normal and the `angle` that
+  `rotate()` takes, all at once.
+- `offset(distance, join=)` draws the parallel curve: positive distances go to the left of the direction of travel
+  (on screen), negative ones to the right. Rectangles, circles and ellipses are drawn clockwise on screen, so a
+  positive distance grows them. Overlaps at the inside of corners and tight bends are cut away, and `join=`
+  (`"miter"`, `"round"`, `"bevel"`) shapes the outside of corners.
+- `place_along(path, t, by=, at=, offset=)` moves an element onto the path, its anchor (or the point `at`) on it,
+  and turns it to face along. Placing it again moves and turns it there; the turns do not add up.
+
+```python
+import math
+
+spine = svg.path("M30 110 C110 10 190 190 290 70", stroke="#0f766e", fill="none")
+
+
+def width(t):
+    return 6 + 26 * math.sin(math.pi * t)
+
+
+ribbon = spine.taper(width)                                     # widest in the middle
+rails = [spine.offset(side, join="round").update(stroke="#94a3b8", stroke_dasharray="4 3")
+         for side in (22, -22)]                                 # parallel curves on either side
+stripes = []
+for step in range(1, 12):
+    frame = spine.frame_at(step / 12)                           # point, tangent, normal, angle
+    across = frame.normal * (width(step / 12) / 2)
+    stripes.append(svg.line(frame.point + across, frame.point - across, stroke="white", stroke_width=2))
+arrow = svg.polygon([(-6, -6), (8, 0), (-6, 6)], fill="#0f766e").place_along(spine, 1)
+label = svg.text("downstream", font_size=12, fill="#334155").place_along(spine, 0.25, at="bottom_center", offset=26)
+
+river = svg.Document(320, 180)
+river += [*rails, ribbon, *stripes, arrow, label]
+```
+
+To turn an element yourself, `rotate(frame.angle, about=frame.point)` turns it about the point on the path;
+`rotate` turns about the element's anchor unless `about=` names another point, so SVG's `rotate(a cx cy)` is
+`rotate(a, about=(cx, cy))`.
+
 ## Corners
 
 `corners()` lists the sharp vertices: their number (segment end points counted in drawing order),
