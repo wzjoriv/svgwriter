@@ -15,7 +15,7 @@ from typing import Any, Final
 import pytest
 
 BLOCKED: Final = frozenset({"skia", "uharfbuzz"})
-"""The native modules with no Pyodide wheel (uharfbuzz has one, but it reads fonts through skia)."""
+"""The native modules: skia has no Pyodide wheel, and uharfbuzz is blocked so the code paths without it stay tested."""
 PURE_MARK: Final = "pytest.mark.pure"
 
 

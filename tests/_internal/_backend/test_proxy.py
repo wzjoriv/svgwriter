@@ -53,7 +53,7 @@ def test_canvaskit_binds_a_view_naming_each_module_action(canvaskit: object) -> 
     first["sk"] = lazy_backend(first, "PDF export")
     second["sk"] = lazy_backend(second, "raster output")
     first["sk"].Path  # type: ignore[attr-defined]  # noqa: B018
-    with pytest.raises(ImportError, match="^raster output needs skia's Font"):
-        second["sk"].Font  # type: ignore[attr-defined]  # noqa: B018
+    with pytest.raises(ImportError, match="^raster output needs skia's ImageFilters"):
+        second["sk"].ImageFilters  # type: ignore[attr-defined]  # noqa: B018
     with pytest.raises(ImportError, match="^PDF export needs skia's PDF"):
         first["sk"].PDF  # type: ignore[attr-defined]  # noqa: B018

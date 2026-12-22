@@ -151,6 +151,8 @@ class FontSummary:
 def font_summary() -> FontSummary:
     """Count the installed families and resolve the generic families and an emoji.
 
+    In the browser the families are the registered ones; with none, every name resolves to ``""``.
+
     Returns
     -------
     FontSummary
@@ -167,6 +169,8 @@ def font_summary() -> FontSummary:
     from .._typography._fonts import font_for, resolve_font
 
     manager = sk.FontMgr.RefDefault()
+    if not manager.countFamilies():
+        return FontSummary(0, dict.fromkeys((*SUMMARY_GENERICS, "emoji"), ""), [str(folder) for folder in font_dirs()])
     resolved = {generic: resolve_font(generic, 1.0, "normal", False).getTypeface().getFamilyName()
                 for generic in SUMMARY_GENERICS}
     emoji = font_for(EMOJI_SAMPLE, SUMMARY_FAMILY, 1.0)
