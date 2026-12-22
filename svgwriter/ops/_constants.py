@@ -40,6 +40,7 @@ __all__ = [
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
+    "FRACTAL_NOISE",
     "FRAMED",
     "GAUSSIAN_REACH",
     "GLYPH_CACHE",
@@ -77,6 +78,7 @@ __all__ = [
     "TAPER_WIDTHS",
     "TRANSFER_CHANNELS",
     "TRANSFER_SHADER",
+    "TURBULENCE",
     "WIREFRAME_BOUNDS_DASH",
     "WIREFRAME_COLOR",
     "WIREFRAME_DROPPED",
@@ -126,10 +128,12 @@ LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight
 LIGHTING: Final = frozenset({"feDiffuseLighting", "feSpecularLighting"})
 SPOT_CUTOFF: Final = 90.0
 DISPLACEMENT: Final = "feDisplacementMap"
-FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT})
+TURBULENCE: Final = "feTurbulence"
+FRAMED: Final = frozenset({"feImage", "feTile", DISPLACEMENT, TURBULENCE})
 COLOR_MIXING: Final = frozenset({"feBlend", "feComposite", "feMerge", "feGaussianBlur", "feColorMatrix",
                                  "feComponentTransfer", "feMorphology", "feConvolveMatrix",
-                                 "feDiffuseLighting", "feSpecularLighting"})
+                                 "feDiffuseLighting", "feSpecularLighting", TURBULENCE})
+FRACTAL_NOISE: Final = "fractalNoise"
 
 CHANNEL_MAX: Final = 255
 

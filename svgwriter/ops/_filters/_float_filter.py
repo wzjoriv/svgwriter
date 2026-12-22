@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "rendering filters")
 
-__all__ = ["filter_in_float"]
+__all__ = ["filter_in_float", "gaussian"]
 
 
 def _span(pixels: np.ndarray, axis: int, start: int, stop: int) -> np.ndarray:
@@ -37,7 +37,7 @@ def _box(pixels: np.ndarray, axis: int, before: int, after: int) -> np.ndarray:
     return np.subtract(_span(sums, axis, size, size + length), _span(sums, axis, 0, length))
 
 
-def _gaussian(pixels: np.ndarray, axis: int, sigma: float) -> np.ndarray:
+def gaussian(pixels: np.ndarray, axis: int, sigma: float) -> np.ndarray:
     """*pixels* blurred along *axis*: the exact kernel below ``BOX_BLUR_SIGMA``, three box passes above, as SVG allows."""
     if sigma <= 0:
         return pixels
@@ -129,7 +129,7 @@ class _Atlas:
         """An ``feGaussianBlur`` of *first* with user-space deviations, blurred here and read from the atlas."""
         pixels = self.rows[0] if first is self.source else _pixels(self.run(first), self.size)
         pixels = pixels.astype(np.float32)
-        pixels = _gaussian(_gaussian(pixels, 1, sigma_x * self._scales[0]), 0, sigma_y * self._scales[1])
+        pixels = gaussian(gaussian(pixels, 1, sigma_x * self._scales[0]), 0, sigma_y * self._scales[1])
         self.rows.append(np.clip(pixels, 0.0, None).astype(np.float16))
         return self.node(len(self.rows) - 1)
 
