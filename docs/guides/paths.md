@@ -130,6 +130,23 @@ poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), rng.random(50) * 1
 print(poly.points.shape)        # (50, 2), read-only
 ```
 
+One node at a time, `path[i]` is a live `PathNode`: the anchor `point` (or `x`, `y`) and the curve handles
+`handle_in` and `handle_out` (None next to lines and arcs). Writing to it rewrites `d`. Nodes are the end points
+of the drawing commands; `Z` is not one, and an arc's radii stay on its command (`node.command`). `len(path)`
+counts the nodes and `path[a:b]` is a new `<path>` drawing that stretch. A float index is an error, since
+`path[0.5]` would read like a position along the path: that is `at(0.5)`, `at_length(d)` or `frame_at(t)`.
+
+```python
+swoosh = svg.path("M10 60 C40 10 80 10 110 60 L150 60", fill="none", stroke="#7c3aed", stroke_width=3)
+swoosh[0].handle_out = (30, 8)        # pull the curve higher at the start
+swoosh[-1].x += 20                    # lengthen the tail
+tail = swoosh[1:].update(stroke="#f59e0b")   # the nodes from 1 on, as their own path
+handles = [svg.circle(*point, 3, fill="#7c3aed") for node in swoosh for point in (node.handle_in, node.handle_out)
+           if point is not None]
+sketch = svg.Document(190, 80)
+sketch += [swoosh, tail, *handles]
+```
+
 ## Boolean operations
 
 Shapes, text, groups and `<use>` all have outlines, so they combine:
