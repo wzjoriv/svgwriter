@@ -60,6 +60,9 @@ CASES = {
     "taper": lambda: ops.taper(svg.line(0, 0, 100, 0), 0, 10, 0),
     "arc round trip": lambda: ops.from_skia(ops.to_skia(svg.PathData("M0 0 A5 5 0 1 0 10 0 Z"))),
     "sample_frames": lambda: ops.sample_frames(svg.circle(0, 0, 10), 5),
+    "frame_at_length": lambda: ops.frame_at_length("M0 0 C10 -10 20 10 30 0", 12),
+    "offset closed": lambda: ops.offset(svg.polygon([(0, 0), (40, 0), (40, 30), (20, 8), (0, 30)]), -2),
+    "offset open round": lambda: ops.offset("M0 0 L30 0 L30 30 Q40 40 60 30", 3, join="round"),
     "element length": lambda: svg.rect(0, 0, 10, 5).length,
     "raw path API": _raw,
 }
