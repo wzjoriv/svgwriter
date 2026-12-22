@@ -18,7 +18,7 @@ from svgwriter._internal._platform import (
 )
 from svgwriter.errors import ClipboardError
 
-from .browser import Browser, browser  # noqa: F401
+from .browser import Browser
 
 
 async def _answer() -> int:
@@ -37,7 +37,7 @@ def test_desktop_waits_with_its_own_loop_but_not_inside_a_running_one() -> None:
     asyncio.run(inside())
 
 
-def test_browser_waits_only_with_promise_integration(browser: Browser) -> None:
+def test_browser_waits_only_with_promise_integration(pyodide: Browser) -> None:
     made = []
 
     def make():
@@ -48,11 +48,11 @@ def test_browser_waits_only_with_promise_integration(browser: Browser) -> None:
     with pytest.raises(ClipboardError, match="Promise Integration .*use await answer"):
         wait(make, "answering", "await answer()", ClipboardError)
     assert not made
-    browser.promise_integration = True
-    assert wait(make, "answering", "await answer()") == 42 and made and browser.waited
+    pyodide.promise_integration = True
+    assert wait(make, "answering", "await answer()") == 42 and made and pyodide.waited
 
 
-def test_programs_are_never_found_or_started_in_the_browser(browser: Browser) -> None:
+def test_programs_are_never_found_or_started_in_the_browser(pyodide: Browser) -> None:
     assert find_executable(sys.executable) is None
     with pytest.raises(OSError, match="cannot run in the browser"):
         open_tree([sys.executable, "-c", "pass"])
@@ -61,11 +61,11 @@ def test_programs_are_never_found_or_started_in_the_browser(browser: Browser) ->
     assert "install it with" not in str(error)
 
 
-def test_the_page_clipboard_is_found_only_where_it_exists(browser: Browser) -> None:
+def test_the_page_clipboard_is_found_only_where_it_exists(pyodide: Browser) -> None:
     assert page_clipboard() is None and not available("clipboard")
-    browser.js.navigator.clipboard = types.SimpleNamespace(write=None)
-    assert page_clipboard() is browser.js.navigator.clipboard and available("clipboard")
-    browser.js.navigator.clipboard = browser.ffi.jsnull
+    pyodide.js.navigator.clipboard = types.SimpleNamespace(write=None)
+    assert page_clipboard() is pyodide.js.navigator.clipboard and available("clipboard")
+    pyodide.js.navigator.clipboard = pyodide.ffi.jsnull
     assert page_clipboard() is None
 
 

@@ -1,7 +1,7 @@
 """
-A stand-in for Pyodide on CPython: ``sys.platform`` reads ``emscripten``, and ``js`` and ``pyodide.ffi`` are fakes a
-test fills in (``js.navigator``, ``js.VideoEncoder``, ...). Promises are Python awaitables; ``run_sync`` runs them
-when the test says JavaScript Promise Integration is on.
+A stand-in for Pyodide on CPython, behind the ``pyodide`` fixture: ``sys.platform`` reads ``emscripten``, and ``js``
+and ``pyodide.ffi`` are fakes a test fills in (``js.navigator``, ``js.VideoEncoder``, ...). Promises are Python
+awaitables; ``run_sync`` runs them when the test says JavaScript Promise Integration is on.
 """
 
 from __future__ import annotations
@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 import sys
 import types
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -39,9 +38,11 @@ def _to_js(value: Any, dict_converter: Any = None, **_: Any) -> Any:
     return value
 
 
-@pytest.fixture
-def browser(monkeypatch: pytest.MonkeyPatch) -> Iterator[Browser]:
-    """Pyodide as far as svgwriter can tell, with JavaScript Promise Integration off until the test turns it on."""
+def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
+    """Pyodide as far as svgwriter can tell, with JavaScript Promise Integration off until the test turns it on.
+
+    The ``pyodide`` fixture calls this and forgets the detected system afterward.
+    """
     js = types.SimpleNamespace(navigator=types.SimpleNamespace(), Object=types.SimpleNamespace(fromEntries=dict))
     ffi = types.ModuleType("pyodide.ffi")
     package = types.ModuleType("pyodide")
@@ -69,5 +70,4 @@ def browser(monkeypatch: pytest.MonkeyPatch) -> Iterator[Browser]:
     for module in (_capabilities, _hints):
         monkeypatch.setattr(module, "system", lambda: pyodide)
     _system.system.cache_clear()
-    yield state
-    _system.system.cache_clear()
+    return state
