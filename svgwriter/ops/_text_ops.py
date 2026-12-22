@@ -237,5 +237,5 @@ def text_outline(
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x
     shift = Matrix.translate(x - ANCHOR_SHIFT[text_anchor] * width, y)
-    return sum((box.placed() for box in boxes), PathData()).transformed(shift)
+    return sum((box.placed(color_glyphs=True) for box in boxes), PathData()).transformed(shift)
 

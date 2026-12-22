@@ -44,8 +44,9 @@ class GlyphBox:
     source : object, optional
         The element the character came from, if any. Defaults to None.
     color : ShapedGlyphs, optional
-        Color glyphs (an emoji) drawn for the cluster this character starts, which have no
-        outline. Defaults to None.
+        Color glyphs (an emoji) drawn for the cluster this character starts. Their layers are
+        not in ``outline`` (they are drawn in their own colors); ``placed(color_glyphs=True)`` adds
+        their silhouette. Defaults to None.
     ligature : ShapedGlyphs, optional
         The ligature glyph drawn for the characters starting here, when ``font-variant-ligatures``
         joins them; the characters it joins after this one have no outline. Defaults to None.
@@ -81,8 +82,14 @@ class GlyphBox:
     _repr_svg_ = Pictured._repr_svg_
     _repr_png_ = Pictured._repr_png_
 
-    def placed(self) -> PathData:
+    def placed(self, *, color_glyphs: bool = False) -> PathData:
         """The outline rotated by ``angle`` and moved to ``(x, y)``.
+
+        Parameters
+        ----------
+        color_glyphs : bool, optional
+            Add the silhouette of the box's color glyph (an emoji): the union of its layers'
+            outlines, empty for bitmap emoji. Defaults to False, the outline drawn in the text's fill.
 
         Returns
         -------
@@ -95,18 +102,24 @@ class GlyphBox:
         >>> len(layout_glyphs("A")[0].placed()) > 0
         True
         """
-        return self.outline.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle))
+        outline = self.outline
+        if color_glyphs and self.color is not None:
+            from ..._internal._typography._color_glyphs import color_outline
+
+            outline = outline + color_outline(self.color)
+        return outline.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle))
 
     def placed_bbox(self) -> BBox | None:
         """The box of :meth:`placed` without moving the outline when the glyph is upright.
 
         The outline's own box is computed once per glyph shape (outlines are shared through the
-        glyph cache), so measuring text costs one shift per character.
+        glyph cache), so measuring text costs one shift per character. A color glyph (an emoji)
+        counts with the bounds its font gives it, so text measures what it draws.
 
         Returns
         -------
         BBox or None
-            The glyph's box in text space; None for a glyph without outline.
+            The glyph's box in text space; None for a glyph without outline or color glyph.
 
         Examples
         --------
@@ -115,10 +128,33 @@ class GlyphBox:
         >>> box.placed_bbox() == box.placed().bbox
         True
         """
+        colored = _color_bounds(self.color) if self.color is not None else None
         if self.angle:
-            return self.placed().bbox
-        found = self.outline.bbox
+            found = self.placed().bbox
+            if colored is not None:
+                corners = PathData(f"M{colored.x} {colored.y}h{colored.width}v{colored.height}h{-colored.width}z")
+                found = _joined(found, corners.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle)).bbox)
+            return found
+        found = _joined(self.outline.bbox, colored)
         return None if found is None else BBox(found.x + self.x, found.y + self.y, found.width, found.height)
+
+
+def _color_bounds(color: ShapedGlyphs) -> BBox | None:
+    """The box the font gives a cluster's color glyphs, origin on the baseline."""
+    found = None
+    for rect, (dx, dy) in zip(color.font.getBounds(list(color.glyphs)), color.offsets, strict=True):
+        if rect.width() > 0 and rect.height() > 0:
+            found = _joined(found, BBox(rect.left() + dx, rect.top() + dy, rect.width(), rect.height()))
+    return found
+
+
+def _joined(first: BBox | None, second: BBox | None) -> BBox | None:
+    if first is None or second is None:
+        return first or second
+    left, top = min(first.x, second.x), min(first.y, second.y)
+    right = max(first.x + first.width, second.x + second.width)
+    bottom = max(first.y + first.height, second.y + second.height)
+    return BBox(left, top, right - left, bottom - top)
 
 
 def _pick(values: Sequence[float], index: int) -> float | None:

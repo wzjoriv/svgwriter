@@ -13,7 +13,7 @@ from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading, _paint
 from ...._internal._losses import lost
 from ...._internal._numbers import format_number
-from ...._internal._typography._emoji import color_glyph_cells
+from ...._internal._typography._emoji import color_glyph_items
 from .._units import unit_scale
 from ._constants import (
     ANGLE_EPSILON,
@@ -183,7 +183,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
 
     The document is flattened first: gradients become TikZ shadings and images are skipped. Text is
     written as ``\\node`` commands typeset by LaTeX (``text=False`` writes glyph outlines instead).
-    LaTeX cannot typeset color emoji, so they are drawn as small filled pixel cells.
+    LaTeX cannot typeset color emoji, so they are drawn as shapes: their color layers (needs fontTools),
+    or small filled pixel cells for bitmap emoji.
 
     Parameters
     ----------
@@ -228,7 +229,7 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
 
     body = []
     simplified = translucent = 0
-    for item in [*scene.items, *color_glyph_cells(document, TIKZ_EMOJI_PIXELS)]:
+    for item in [*scene.items, *color_glyph_items(document, TIKZ_EMOJI_PIXELS)]:
         if not len(item.data):
             continue
         options = []

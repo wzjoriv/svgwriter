@@ -12,7 +12,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._constants import EMOJI_PROBE
 from svgwriter._internal._render._rendering import renderable_copy
-from svgwriter._internal._typography import _emoji
+from svgwriter._internal._typography import _color_glyphs, _emoji
 from svgwriter._internal._typography._fonts import color_font, font_for
 from svgwriter.formats.export._exchange import export
 
@@ -110,15 +110,31 @@ def test_eps_places_masked_images() -> None:
     assert "%%LanguageLevel: 3" in eps
 
 
-def test_tikz_draws_cells_and_keeps_text() -> None:
+@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+def test_tikz_draws_emoji_layers_and_keeps_text() -> None:
     tikz = export(_doc(), "tikz")
     plain = export(_doc("hi"), "tikz")
     assert tikz.count("\\path[") > plain.count("\\path[") + len(EMOJI)
+    assert "shading" in tikz
     assert "{hi}" in tikz and SMILE not in tikz
 
 
+def test_tikz_draws_cells_without_fonttools(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_color_glyphs, "has_layers", lambda: False)
+    tikz = export(_doc(SMILE), "tikz")
+    assert tikz.count("\\path[") > 20 and "shading" not in tikz
+
+
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
-def test_outline_formats_warn(name: str) -> None:
+def test_outline_formats_draw_emoji_layers(name: str, recwarn: pytest.WarningsRecorder) -> None:
+    drawn, plain = export(_doc(SMILE), name), export(_doc("hi"), name)
+    assert len(drawn) > 3 * len(plain)
+    assert not [w for w in recwarn if "emoji" in str(w.message)]
+
+
+@pytest.mark.parametrize("name", ["dxf", "hpgl"])
+def test_outline_formats_warn_without_fonttools(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_color_glyphs, "has_layers", lambda: False)
     with pytest.warns(UserWarning, match="color emoji"):
         export(_doc(), name)
 

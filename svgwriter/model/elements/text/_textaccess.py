@@ -132,6 +132,9 @@ class TextAccess(_Host):
     def local_outline(self) -> PathData:
         """Glyph outlines of the text in local coordinates.
 
+        An emoji counts with its silhouette, the union of its color layers' outlines (bitmap emoji
+        have none), so ``to_path()``, boolean operations and clipping keep its shape.
+
         Returns
         -------
         PathData
@@ -145,7 +148,7 @@ class TextAccess(_Host):
         """
         from ...pathdata.data import PathData
 
-        return sum((box.placed() for box in self.glyph_boxes()), PathData())
+        return sum((box.placed(color_glyphs=True) for box in self.glyph_boxes()), PathData())
 
     def __len__(self) -> int:
         """Number of user-perceived characters (grapheme clusters)."""
@@ -289,7 +292,8 @@ class TextAccess(_Host):
         """Outline paths split by run.
 
         Consecutive characters that come from the same element share one
-        ``<path>``, styled like that element. A run with ``text-decoration`` lines
+        ``<path>``, styled like that element; an emoji adds its silhouette (see
+        :meth:`local_outline`). A run with ``text-decoration`` lines
         (its own or its ``tspan`` and ``<text>`` ancestors') is followed by a
         ``<path>`` of those lines in the same style.
 
@@ -308,8 +312,8 @@ class TextAccess(_Host):
         """
         return self._run_outlines(self.glyph_boxes())
 
-    def _run_outlines(self, boxes: list[GlyphBox]) -> list[Path]:
-        """:meth:`run_outlines` from glyph boxes already laid out."""
+    def _run_outlines(self, boxes: list[GlyphBox], *, color_glyphs: bool = True) -> list[Path]:
+        """:meth:`run_outlines` from glyph boxes already laid out; without *color_glyphs* emoji are left out."""
         from ...pathdata.data import PathData
 
         paths: list[Path] = []
@@ -320,7 +324,7 @@ class TextAccess(_Host):
                 paths += self._run_paths(data, lines, current)
                 data = lines = PathData()
             current = box.source
-            data = data + box.placed()
+            data = data + box.placed(color_glyphs=color_glyphs)
             lines = lines + self._decoration_lines(box, boxes[index + 1] if index + 1 < len(boxes) else None)
         if len(data) or len(lines):
             paths += self._run_paths(data, lines, current)
@@ -369,7 +373,10 @@ class TextAccess(_Host):
     def glyphs(self, *, skip_blank: bool = False) -> Group:
         """One outline ``<path>`` per character, in a ``<g>`` carrying this text's transform.
 
-        Each path is styled like its run (``tspan`` styles included).
+        Each path is styled like its run (``tspan`` styles included). An emoji becomes a ``<g>`` of its
+        color layers instead (paths with their colors and gradients, or an image for bitmap emoji), whose
+        layers drawn in the text color take the run's fill; the characters it joins after its first
+        (skin tones, ZWJ partners) are empty paths.
 
         Parameters
         ----------
@@ -398,11 +405,33 @@ class TextAccess(_Host):
 
         group = Group(transform=self.matrix)
         for box in self.glyph_boxes():
+            if box.color is not None:
+                group.add(self._emoji(box))
+                continue
             data = box.placed()
             if skip_blank and not len(data):
                 continue
             group.add(self._styled_path(data, box.source))
         return group
+
+    def _emoji(self, box: GlyphBox) -> Group:
+        """The color layers of *box*'s emoji placed like the glyph, drawn in its run's style."""
+        from ...._internal._typography._color_glyphs import color_group
+        from ...transform.matrix import Matrix
+
+        assert box.color is not None
+        emoji = color_group(box.color)
+        style = self._run_style(box.source if box.source is not None else self)
+        emoji.transform = Matrix.translate(box.x, box.y) @ Matrix.rotate(box.angle)
+        if "fill" in style and "url(" not in str(style["fill"]):
+            emoji.set("color", style["fill"])
+        opacity = float(style.get("opacity", 1)) * float(style.get("fill-opacity", 1))  # type: ignore[arg-type]
+        if opacity != 1:
+            emoji.set("opacity", opacity)
+        for name in ("visibility", "display"):
+            if name in style:
+                emoji.set(name, style[name])
+        return emoji
 
     def span(self, text: str, **kwargs: Any) -> TSpan:
         """Append a ``<tspan>`` and return it.

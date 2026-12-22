@@ -356,9 +356,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         Tags the caller draws itself (``{"image"}`` for formats that embed
         pictures), left out of the warning. Defaults to an empty set.
     color_glyphs : bool, optional
-        Leave emoji to the outlines or text runs, warning when outlines lose them (color
-        glyphs have no outline); False when the caller places them itself, see
-        :func:`~svgwriter._internal._typography._emoji.color_glyph_images`. Defaults to True.
+        Draw emoji: outlined text is followed by its color glyphs' layers as shapes (paths with solid and
+        gradient fills, images of bitmap glyphs), and text runs keep them. False leaves them out when the
+        caller places them itself, see :func:`~svgwriter._internal._typography._emoji.color_glyph_items`.
+        Without fontTools, outlines lose emoji with a warning. Defaults to True.
     effect_scale : float, optional
         Draw each element with a filter or mask as a picture of how it looks, at this many pixels per user unit,
         instead of dropping the effect (for callers that embed images). Defaults to None (effects dropped).
@@ -411,6 +412,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     from .._render._layers import ancestry, drawable_order, image_matrix
     from .._render._perspective import drawn_flat
     from .._render._rendering import expand_batches, renderable_copy, view_matrix
+    from .._typography._color_glyphs import has_layers
 
     with document._prepared():
         width, height = page_size(document)
@@ -424,7 +426,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
                 if element.parent is not None:
                     element.parent.remove(element)
-        root = renderable_copy(source, keep_text=keep_text, pad_spreads=True)
+        layers = color_glyphs and not text and keep_text is None and _has_emoji(document) and has_layers()
+        root = renderable_copy(source, keep_text=keep_text, pad_spreads=True, color_layers=layers)
         fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
         if patterns:
             _expand_patterns(root)
@@ -487,7 +490,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             source=leaf,
             layer=_layer_of(leaf, refs),
         ))
-    if color_glyphs and not text and _has_emoji(document):
+    if color_glyphs and not text and not layers and _has_emoji(document):
         skipped.append("color emoji")
     skipped += sorted(effect_owners)
     _report(skipped, effect_owners, handled)

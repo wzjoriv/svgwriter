@@ -26,7 +26,8 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "measuring text")
 
-__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "render_color_glyphs"]
+__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "color_glyph_items", "draw_glyphs",
+           "render_color_glyphs"]
 
 
 def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: Sequence[tuple[float, float]],
@@ -198,8 +199,67 @@ def color_glyph_images(document: Document, pixels_per_em: float = EMOJI_PIXELS_P
     return images
 
 
+def color_glyph_items(document: Document, pixels_per_em: float) -> list[Item]:
+    """Each emoji of *document* as filled paths in page coordinates, for vector formats without color fonts (TikZ).
+
+    Emoji of COLR and SVG fonts become their layers (solid and gradient fills); bitmap emoji, and every
+    emoji when fontTools is missing, become pixel cells (see :func:`color_glyph_cells`).
+
+    Parameters
+    ----------
+    document : Document
+        The document.
+    pixels_per_em : float
+        Resolution of the pixel cells, in cells per font size.
+
+    Returns
+    -------
+    list of Item
+        Filled paths in page coordinates, in paint order.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._typography._emoji import color_glyph_items
+    >>> color_glyph_items(svg.Document(10, 10), 24)
+    []
+    """
+    from ...document import Document
+    from ...model.attributes.cascade import computed
+    from ...ops._render import page_size
+    from .._flat._flatten import flatten
+    from ._color_glyphs import color_group, has_layers
+    from ._color_tables import glyph_kind
+
+    boxes = list(color_glyph_boxes(document))
+    if not boxes:
+        return []
+    vector = has_layers()
+    with document._prepared():
+        width, height = page_size(document)
+    page = Document(width, height)
+    pictures = []
+    for box, matrix, alpha in boxes:
+        assert box.color is not None
+        typeface = box.color.font.getTypeface()
+        if not vector or any(glyph_kind(typeface, glyph) == "bitmap" for glyph in box.color.glyphs):
+            pixels, grid = render_color_glyphs(box.color, alpha, pixels_per_em)
+            pictures.append((pixels, matrix @ grid))
+            continue
+        fill = computed(box.source, "fill", "black", [])
+        writer = getattr(fill, "svg_value", None)
+        written = str(writer() if writer is not None else fill)
+        glyph = color_group(box.color, "black" if "url(" in written else written)
+        glyph.transform = matrix
+        if alpha != 1:
+            glyph.set("opacity", alpha)
+        page.add(glyph)
+    items = flatten(page, color_glyphs=False).items if len(page.root) else []
+    return items + _cells(pictures)
+
+
 def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
-    """Each emoji of *document* as filled pixel cells, for vector formats that cannot embed images (TikZ).
+    """Each emoji of *document* as filled pixel cells, for vector formats that cannot embed images.
 
     Colors and opacities are rounded to ``EMOJI_CELL_LEVELS`` steps so neighboring pixels merge:
     each row's runs of one color become one rectangle, and each color one path.
@@ -223,13 +283,18 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
     >>> color_glyph_cells(svg.Document(10, 10), 24)
     []
     """
+    return _cells(color_glyph_images(document, pixels_per_em))
+
+
+def _cells(pictures: list[tuple[Pixels, Matrix]]) -> list[Item]:
+    """Pixels placed on the page as one filled path per rounded color."""
     from ...model.color.color import Color
     from .._flat._flatten import Item
     from .._pathbuilder import PathBuilder
 
     items: list[Item] = []
     step = EMOJI_CELL_LEVELS - 1
-    for pixels, matrix in color_glyph_images(document, pixels_per_em):
+    for pixels, matrix in pictures:
         levels = np.rint(pixels.rgba() * step).astype(int)
         cells: dict[tuple[int, ...], list[tuple[float, float]]] = {}
         for row, line in enumerate(levels):
