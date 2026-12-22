@@ -167,7 +167,7 @@ async def checks() -> dict[str, list]:
 
     async def pdf():
         try:
-            svg.circle(5, 5, 4).export("pdf")
+            svg.Document(10, 10).export("pdf")
         except Exception as error:  # noqa: BLE001
             return _refused(error, "PDF", "SVG, PNG or JPEG")
         return False, "PDF export worked"
