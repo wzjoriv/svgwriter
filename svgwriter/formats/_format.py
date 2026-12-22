@@ -131,7 +131,7 @@ class Format:
         Whether the format holds only time-based media (video), so a still document cannot be written
         unless the export is given a ``duration``. Defaults to False.
     links : bool, optional
-        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:
+        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw, draw.io). Defaults to False:
         an export of a document with links reports them dropped.
     extension_options : dict of str to dict, optional
         Write options an extension implies, under any given explicitly: ``{".tex": {"standalone": True}}``

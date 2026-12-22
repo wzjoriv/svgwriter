@@ -128,25 +128,33 @@ def _rect(ops: list[Any], points: list[Point], box: Box) -> float | None:
     if w <= 0 or h <= 0 or sum(letter == "M" for letter, _ in ops) != 1:
         return None
     top = [p[0] - x for p in points if abs(p[1] - y) <= GEOMETRY_TOLERANCE]
-    radius = min(top) if top else 0.0
-    if radius > min(w, h) / 2 + GEOMETRY_TOLERANCE:
+    r = min(top) if top else 0.0
+    if r > min(w, h) / 2 + GEOMETRY_TOLERANCE:
         return None
-    r = radius
     want = [(x + r, y), (x + w - r, y), (x + w, y + r), (x + w, y + h - r), (x + w - r, y + h), (x + r, y + h),
             (x, y + h - r), (x, y + r)]
-    if not all(_near(point, want) for point in points) or not all(_near(target, points) for target in want):
+    corners = [(x + r, y + r), (x + w - r, y + r), (x + w - r, y + h - r), (x + r, y + h - r)]
+
+    def fits(point: Point) -> bool:
+        return _near(point, want) or (r > 0 and any(abs(math.dist(point, c) - r) <= GEOMETRY_TOLERANCE * 10
+                                                    for c in corners))
+
+    if not all(fits(point) for point in points) or not all(_near(target, points) for target in want):
         return None
     curves = any(letter == "C" for letter, _ in ops)
     return r if (r > GEOMETRY_TOLERANCE) == curves else None
 
 
 def _ellipse(ops: list[Any], points: list[Point], box: Box) -> bool:
-    """Whether the outline is an upright ellipse filling *box*."""
+    """Whether the outline is an upright ellipse filling *box*: every point on it, the four extremes among them."""
     x, y, w, h = box
     if w <= 0 or h <= 0 or sum(letter == "M" for letter, _ in ops) != 1:
         return False
-    want = [(x + w / 2, y), (x + w, y + h / 2), (x + w / 2, y + h), (x, y + h / 2)]
-    return all(_near(point, want) for point in points) and all(_near(target, points) for target in want)
+    a, b, cx, cy = w / 2, h / 2, x + w / 2, y + h / 2
+    on = all(abs(math.hypot((px - cx) / a, (py - cy) / b) - 1) <= GEOMETRY_TOLERANCE * 10 / min(a, b)
+             for px, py in points)
+    want = [(cx, y), (x + w, cy), (cx, y + h), (x, cy)]
+    return on and all(_near(target, points) for target in want)
 
 
 def item_cell(item: Item) -> Cell:

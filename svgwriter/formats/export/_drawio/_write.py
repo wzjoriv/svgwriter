@@ -108,6 +108,7 @@ def _cells(scene: Scene) -> list[Cell]:
     runs = Counter(id(run.source) for run in scene.texts)
     cells: list[Cell] = []
     wires: dict[int, Cell] = {}
+    heads: set[tuple[int, str]] = set()
     for entry in scene.painted_with_text():
         if isinstance(entry, tuple):
             cells.append(image_cell(*entry))
@@ -118,7 +119,8 @@ def _cells(scene: Scene) -> list[Cell]:
             continue
         owner = _wire_of(entry)
         if owner is not None and id(owner[0]) in wires:
-            if entry.stroke is None or entry.fill is not None:
+            if (id(owner[0]), owner[1]) not in heads:
+                heads.add((id(owner[0]), owner[1]))
                 _arrow(wires[id(owner[0])], owner[1], owner[2])
             continue
         if _is_wire(entry.source, drawn):
@@ -163,9 +165,8 @@ def _groups(cells: list[Cell], layer_of: dict[int, str]) -> list[Cell]:
                 parent = made[id(group)].id
         cell.parent = parent
         ordered.append(cell)
-    for group in made.values():
-        members = [cell for cell in shapes if cell.parent == group.id]
-        boxes = [cell.box for cell in members if cell.box is not None]
+    for group in reversed(made.values()):  # inner groups first: an outer group's box holds theirs
+        boxes = [cell.box for cell in ordered if cell.parent == group.id and cell.box is not None]
         left, top = min(b[0] for b in boxes), min(b[1] for b in boxes)
         group.box = (left, top, max(b[0] + b[2] for b in boxes) - left, max(b[1] + b[3] for b in boxes) - top)
     return ordered
@@ -344,9 +345,8 @@ def to_drawio(documents: Document | Sequence[Document], *, compressed: bool = Fa
     (2, 1, True)
     """
     from ...._internal._flat._flatten import flatten
-    from ....document import Document
 
-    pages = [documents] if isinstance(documents, Document) else list(documents)
+    pages = list(documents) if isinstance(documents, (list, tuple)) else [documents]
     mxfile = ElementTree.Element("mxfile", {"host": HOST, "type": "device", "pages": str(len(pages))})
     scale = effect_scale(fallback, dpi)
     for number, document in enumerate(pages, start=1):

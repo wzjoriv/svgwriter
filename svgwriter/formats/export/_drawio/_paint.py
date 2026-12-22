@@ -126,7 +126,7 @@ def label_texts(value: str, style: dict[str, str], box: tuple[float, float, floa
     if not lines or style.get("noLabel") == "1":
         return []
     size = float(style.get("fontSize") or (11 if edge else 12))
-    spacing = float(style.get("spacing") or (0 if "text" in style and "spacing" not in style else 2))
+    spacing = float(style.get("spacing", 2))
     x, y, w, h = box
     left, right = x + spacing + float(style.get("spacingLeft") or 0), x + w - spacing - float(style.get("spacingRight") or 0)
     top, bottom = y + spacing + float(style.get("spacingTop") or 0), y + h - spacing - float(style.get("spacingBottom") or 0)

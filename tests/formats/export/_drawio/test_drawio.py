@@ -66,7 +66,7 @@ class TestImport:
         a, b = group
         assert a[0].tag == "rect" and float(a[0].get("rx")) == pytest.approx(9.0)
         assert "Gradient" in type(b[0].get("fill")).__name__
-        route = next(element for element in doc if element.tag == "path" and "C" not in str(element.get("d")))
+        route = next(element for element in doc if type(element).__name__ == "Path")
         assert str(route.get("d")).count("L") == 2
         note = [element.characters for element in doc.root.iter() if element.tag == "text"]
         assert ["A note", "on two lines"] == [line for line in note if line in ("A note", "on two lines")]
@@ -131,10 +131,12 @@ class TestExport:
         assert wire.kind == "elbow" and str(wire.d) == str(doc[-1].d)
 
     def test_centered_text_becomes_the_shape_label(self) -> None:
-        doc, start, _ = _flow()
-        doc.text("Go", x=start.bbox().center[0], y=44, font_size=12, text_anchor="middle")
+        doc = svg.Document(120, 60)
+        box = doc.rect(10, 10, 60, 40, fill="gold")
+        doc.text("Go", x=box.bbox().center[0], y=34, font_size=12, text_anchor="middle")
+        doc.text("aside", x=80, y=34, font_size=12)
         cells = _vertices(doc.export("drawio"))
-        assert cells[0].get("value") == "Go" and len(cells) == 2
+        assert [cell.get("value") for cell in cells] == ["Go", "aside"]
 
     def test_free_text_keeps_its_baseline(self) -> None:
         doc = svg.Document(100, 40)
