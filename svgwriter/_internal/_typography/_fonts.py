@@ -31,7 +31,7 @@ from .._constants import (
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
 from ._embedded import document_faces
-from ._font_match import FaceStyle, instance, match_rank, static_font
+from ._font_match import FaceStyle, instance, layout_font, match_rank, static_font
 from ._variations import Axes, varied
 
 if TYPE_CHECKING:
@@ -123,13 +123,13 @@ def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool
     for family in families:
         face = registered_face(family, weight_value(weight), italic)
         if face is not None:
-            return sk.Font(face, size)
+            return layout_font(face, size)
     typeface = None
     for family in families or [DEFAULT_FAMILY]:
         for concrete in generic_candidates(family):
             match = sk.Typeface(concrete, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
             if match.getFamilyName().lower() == concrete.lower():
-                return sk.Font(match, size)
+                return layout_font(match, size)
         candidate = sk.Typeface(family, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
         if family.lower() in GENERIC_FAMILIES or candidate.getFamilyName().lower() == family.lower():
             typeface = candidate
@@ -138,7 +138,7 @@ def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool
         typeface = sk.Typeface(families[-1], sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
         warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
                       stacklevel=4)
-    return sk.Font(typeface, size)
+    return layout_font(typeface, size)
 
 
 def _font_hint(families: list[str]) -> str:
@@ -213,7 +213,7 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
         name = match.getFamilyName() if match is not None else None
     if name is None:
         return font
-    return varied(sk.Font(sk.Typeface(name, style), size), axes)
+    return varied(layout_font(sk.Typeface(name, style), size), axes)
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
