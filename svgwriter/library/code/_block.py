@@ -50,7 +50,7 @@ class CodeBlock(Group):
     prompt : str, optional
         Makes the code a terminal session: lines starting with it are commands, the prompt in the
         ``code.prompt`` role and the command highlighted in `language`, and the other lines are output
-        (``code.output``). Defaults to None, all code.
+        (``code.output``); ``""`` makes every line output. Defaults to None, all code.
     highlight : int or collection of int, optional
         Numbers of lines to mark with a band across the block (counted from `start`). Defaults to ().
     padding : float, optional
@@ -97,7 +97,7 @@ class CodeBlock(Group):
     4
     >>> block.code = "x = 1"
     >>> [line.text_content for line in block.find_all("text")]
-    ['x = 1']
+    ['1', 'x = 1']
     >>> bare = svg.CodeBlock("plain words", language=None, background=False)
     >>> [rect.classes for rect in bare.find_all("rect")]
     [[]]
@@ -130,6 +130,12 @@ class CodeBlock(Group):
         >>> svg.CodeBlock("a\\nb", language=None).lines
         [[(None, 'a')], [(None, 'b')]]
         """
+        try:
+            return self._tokens()
+        except AttributeError as error:  # an unknown language would read as a missing attribute
+            raise ValueError(str(error)) from error
+
+    def _tokens(self) -> list[list[Token]]:
         return split(str(self.code), self.language, int(self.tab_size), self.prompt)
 
     def draw(self) -> list[Element]:
@@ -152,7 +158,7 @@ class CodeBlock(Group):
         look = CodeLook(size, family, float(self.line_height), float(self.padding), bool(self.line_numbers),
                         int(self.start), highlighted_lines(self.highlight), bool(self.background),
                         float(self.corner_radius), float(self.min_width), bool(self.dark))
-        drawn, _, _ = draw_lines(self.lines, look)
+        drawn, _, _ = draw_lines(self._tokens(), look)
         body = Group(*drawn).as_role(role("text", look.dark))
         if given_size is not None:
             body.set("font-size", size)

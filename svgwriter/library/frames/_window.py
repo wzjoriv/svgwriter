@@ -173,7 +173,7 @@ def window(content: Element | None, size: str | PageSize | tuple[float, float] |
     38.0
     """
     chrome = check_chrome(chrome)  # type: ignore[assignment]
-    width, height = content_size(size, content, WINDOW_MINIMUM)
+    width, height = content_size(size, content, (0.0, 0.0), empty=WINDOW_MINIMUM)
     if width <= 0 or height <= 0:
         raise ValueError(f"a window's content area needs a positive width and height, got {size!r}")
     total = WINDOW_TITLE + height

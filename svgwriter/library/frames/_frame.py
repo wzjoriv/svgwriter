@@ -27,13 +27,16 @@ def device_size(size: str | PageSize | tuple[float, float]) -> tuple[float, floa
 
 
 def content_size(size: str | PageSize | tuple[float, float] | None, content: Element | None,
-                 minimum: tuple[float, float]) -> tuple[float, float]:
-    """The screen's size: *size* when given, else the content's own size and at least *minimum*."""
+                 minimum: tuple[float, float], *, empty: tuple[float, float] | None = None) -> tuple[float, float]:
+    """The screen's size: *size* when given, else the content's own size and at least *minimum*.
+
+    Without content to measure it is *empty*, or *minimum* when that is None.
+    """
     if size is not None:
         return device_size(size)
     box = None if content is None else content.bbox
     if box is None:
-        return minimum
+        return minimum if empty is None else empty
     return max(box.width, minimum[0]), max(box.height, minimum[1])
 
 

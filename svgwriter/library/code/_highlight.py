@@ -60,7 +60,7 @@ def split(code: str, language: str | None, tab_size: int, prompt: str | None = N
 
     Without Pygments every line is one plain token, and naming a language warns once that the code is drawn
     plain. With a *prompt*, lines starting with it are commands (the prompt a ``prompt`` token, the command
-    highlighted) and the others are ``output``.
+    highlighted) and the others are ``output``; an empty prompt makes every line output.
 
     Examples
     --------
@@ -70,7 +70,7 @@ def split(code: str, language: str | None, tab_size: int, prompt: str | None = N
     [[('prompt', '$ '), (None, 'ls')], [('output', 'notes.txt')]]
     """
     code = code.replace("\r\n", "\n").replace("\r", "\n")
-    if prompt:
+    if prompt is not None:
         return [_session_line(line, language, tab_size, prompt) for line in code.split("\n")]
     if _plain(language):
         return [[(None, line.expandtabs(tab_size))] if line else [] for line in code.split("\n")]
@@ -103,7 +103,7 @@ def split(code: str, language: str | None, tab_size: int, prompt: str | None = N
 
 def _session_line(line: str, language: str | None, tab_size: int, prompt: str) -> list[Token]:
     """A line of a session: a prompt and its highlighted command, or a line of output."""
-    if not line.startswith(prompt):
+    if not prompt or not line.startswith(prompt):
         return [("output", line.expandtabs(tab_size))] if line else []
     command = line[len(prompt):]
     return [("prompt", prompt), *(split(command, language, tab_size)[0] if command else [])]
