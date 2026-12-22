@@ -117,15 +117,18 @@ def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: boo
 
 
 def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool) -> Any:
-    """The skia font for a CSS family list, weight and slant; warns when the family is missing."""
+    """The skia font for a CSS family list, weight and slant; warns when the family is missing.
+
+    The first family of the list that is registered or installed draws, as in CSS; a registered family wins
+    over an installed one of the same name.
+    """
     slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
     families = [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
-    for family in families:
+    typeface = None
+    for family in families or [DEFAULT_FAMILY]:
         face = registered_face(family, weight_value(weight), italic)
         if face is not None:
             return layout_font(face, size)
-    typeface = None
-    for family in families or [DEFAULT_FAMILY]:
         for concrete in generic_candidates(family):
             match = sk.Typeface(concrete, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
             if match.getFamilyName().lower() == concrete.lower():
