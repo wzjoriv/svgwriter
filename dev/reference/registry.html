@@ -513,7 +513,8 @@ which is <code class="docutils literal notranslate"><span class="pre">&quot;svg.
 <dd class="field-even"><p><em>object</em> – The registered entry, or a decorator that registers and returns it.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the name is taken and <cite>replace</cite> is False; the message names the owner.</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the name is taken and <cite>replace</cite> is False (the message names the owner), or is a method of the
+    catalogs (<code class="docutils literal notranslate"><span class="pre">show</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">swatches</span></code>, …), which would hide the entry.</p>
 </dd>
 </dl>
 </dd></dl>
