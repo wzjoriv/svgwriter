@@ -166,3 +166,16 @@ def test_fe_turbulence_draws_noise_for_a_filtered_image() -> None:
                   f'numOctaves="2"/></filter><g filter="url(#f)"><image width="100" height="100" '
                   f'xlink:href="{png_uri((0, 0, 1))}"/></g>')
     assert pixels[..., 2].std() > 0.05 and not np.allclose(pixels[50, 50], (0, 0, 1, 1), atol=0.05)
+
+
+@pytest.mark.parametrize("name", ["bevel", "mosaic", "emboss", "relief"])
+def test_a_turned_filter_runs_upright_and_matches_the_unturned_one_turned(name: str) -> None:
+    def drawn(turn: float) -> np.ndarray:
+        doc = svg.Document(100, 100)
+        group = doc.add(svg.Group(filter=svg.filters.get(name)(), transform=f"rotate({turn} 50 50)"))
+        group.add(svg.rect(20, 30, 60, 40, fill="#ef4444", rx=6))
+        return doc.rasterize(background="white")
+
+    plain, turned = drawn(0), drawn(90)
+    assert np.abs(plain[..., :3] - 1).max() > 0.1
+    assert np.abs(np.rot90(plain, -1) - turned).mean() < 0.01

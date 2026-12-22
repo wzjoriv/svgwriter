@@ -37,10 +37,9 @@ def test_each_filter_primitive_draws_through_canvaskit_as_through_skia(canvaskit
     assert _gap(lambda: primitive_document(name), scale) <= MEAN_LIMIT
 
 
-def test_a_turned_filter_runs_upright_and_is_turned_after(canvaskit: object) -> None:
-    assert _gap(lambda: preset_document("drop_shadow", "rotate(25 60 45)")) <= MEAN_LIMIT
-    pixels = preset_document("bevel", "rotate(25 60 45)").rasterize()
-    assert np.abs(pixels[45, 45, :3] - [0.945, 0.961, 0.976]).max() > 0.1
+@pytest.mark.parametrize("name", ["drop_shadow", "bevel", "mosaic", "emboss"])
+def test_a_turned_filter_draws_through_canvaskit_as_through_skia(canvaskit: object, name: str) -> None:
+    assert _gap(lambda: preset_document(name, "rotate(25 60 45)")) <= MEAN_LIMIT
 
 
 def test_a_drawing_using_filters_like_the_demos_draws_through_canvaskit_as_through_skia(canvaskit: object) -> None:
