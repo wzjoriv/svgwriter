@@ -236,7 +236,7 @@ def scope_marks(scopes: list[Scope]) -> Generator[None, None, None]:
     def mark(element: Element, names: list[str]) -> None:
         old = element.attributes.get("class")
         own = str(old).split() if old else []
-        saved.append((element, old, element.attributes.stamp))  # type: ignore[attr-defined]
+        saved.append((element, old, getattr(element.attributes, "stamp", None)))
         element.attributes["class"] = " ".join(own + [name for name in names if name not in own])
 
     for scope in scopes:
