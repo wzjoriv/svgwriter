@@ -350,12 +350,12 @@ def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, Any])
 
 def _ink_image(info: dict[str, Any], pixels: Any, separation: _Separation) -> bytes:
     """CMYK pixels as their own ink: ``DeviceCMYK`` when they are the press's ink, else in their own profile."""
-    from ...._internal._color._transforms import profile_bytes, profile_key
+    from ...._internal._color._transforms import profile_key
 
     space = pixels.color.space
     profile = space.profile
     own = profile is None or space.key == profile_key(separation.target.profile)
-    return ink_stream(info, pixels, _CMYK if own else separation.profile(profile_bytes(profile), 4))
+    return ink_stream(info, pixels, _CMYK if own else separation.profile(profile.to_bytes(), 4))
 
 
 def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> bytes | None:
