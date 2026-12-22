@@ -4,7 +4,7 @@ Resolve role sources (mappings, functions, ``{section.name}`` references and exp
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, MutableMapping
 from typing import TYPE_CHECKING, Any, Final, cast
 
 from ...errors import ThemeError
@@ -74,7 +74,7 @@ def resolve_value(theme: Theme, where: str, value: object) -> object:
     return REFERENCE_RE.sub(lambda m: _text(_reference(theme, where, m.group(1))), value)
 
 
-def _special(theme: Theme, name: str, where: str, prop: str, raw: object, style: Style,
+def _special(theme: Theme, name: str, where: str, prop: str, raw: object, style: MutableMapping[str, object],
              specials: dict[str, Any] | None) -> None:
     """Check and collect a role's effect or gradient/pattern paint *raw*, given as *prop*."""
     if specials is None:
@@ -149,7 +149,7 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
     without, they are errors (hover styles and parsed sheets take plain CSS only).
     """
     where = f"roles.{name}" if where is None else where
-    style = Style()
+    style: dict[str, object] = {}
     for prop, raw in role_source(theme, where, source).items():
         if prop in (EFFECT_KEY, PATH_EFFECT_KEY) or (prop in PAINT_SPEC_PROPERTIES and is_paint_spec(raw)):
             _special(theme, name, where, prop, raw, style, specials)
@@ -164,4 +164,4 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
         style[prop] = value
         if isinstance(value, Color) and value.a < 1 and prop in OPACITY_PROPERTIES:
             style[OPACITY_PROPERTIES[prop]] = value.a
-    return style
+    return Style(style)

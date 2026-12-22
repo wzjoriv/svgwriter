@@ -7,24 +7,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 
-from .._internal._pictured import Pictured
-from .._internal._presets import SIZES
-from .._internal._registry import Catalog
-from ..model.units.lengths import Length, Unit
+from ..._internal._pictured import Pictured
+from ..._internal._presets import SIZES
+from ..._internal._registry import Catalog
 from ._constants import BUILTIN_SIZES, IDENTIFIER_SEPARATORS, LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX
+from .lengths import Length, Unit
 
 if TYPE_CHECKING:
-    from ..types import LengthLike
+    from ...types import LengthLike
 
 __all__ = ["PageSize", "resolve_size", "sizes"]
-
-
-def _length(value: LengthLike) -> Length:
-    return value if isinstance(value, Length) else Length.from_string(value) if isinstance(value, str) else Length(float(value))
-
-
-def _identifier(name: str) -> str:
-    return IDENTIFIER_SEPARATORS.sub("_", name).strip("_")
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,9 +57,13 @@ class PageSize(Pictured):
 
     def __svgwriter__(self) -> Any:
         """The page to scale with its size (``doc.add(size)``, notebook display)."""
-        from .._internal._previews import page_picture
+        from ..._internal._previews import page_picture
 
         return page_picture(self)
+
+    @staticmethod
+    def _length(value: LengthLike) -> Length:
+        return value if isinstance(value, Length) else Length.from_string(value) if isinstance(value, str) else Length(float(value))
 
     @classmethod
     def of(cls, width: LengthLike, height: LengthLike) -> PageSize:
@@ -94,7 +90,7 @@ class PageSize(Pictured):
         >>> svg.PageSize.of("50cm", "70cm")
         PageSize(width=50.0, height=70.0, unit=<Unit.CM: 'cm'>)
         """
-        first, second = _length(width), _length(height)
+        first, second = PageSize._length(width), PageSize._length(height)
         if first.unit is not second.unit:
             raise ValueError(f"width and height need one unit, not {first} and {second}")
         return cls(first.value, second.value, first.unit)
@@ -119,7 +115,7 @@ class PageSize(Pictured):
         return f"{width} x {height}"
 
 
-class _Sizes(Catalog[PageSize]):
+class SizeCatalog(Catalog[PageSize]):
     """The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.<your own>``.
 
     A catalog of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every
@@ -160,9 +156,17 @@ class _Sizes(Catalog[PageSize]):
     favicon: PageSize
     apple_touch_icon: PageSize
     icon: PageSize
+    phone: PageSize
+    desktop: PageSize
 
     def __init__(self) -> None:
         super().__init__(SIZES)
+        for name, (width, height) in BUILTIN_SIZES.items():
+            SIZES._add_builtin(name, PageSize.of(width, height))
+
+    @staticmethod
+    def _identifier(name: str) -> str:
+        return IDENTIFIER_SEPARATORS.sub("_", name).strip("_")
 
     def find(self, name: str) -> PageSize | None:
         """The size named *name*, turned for a ``-landscape`` or ``-portrait`` suffix, or None."""
@@ -222,15 +226,15 @@ class _Sizes(Catalog[PageSize]):
         if name.startswith("_"):
             raise AttributeError(name)
         for registered in SIZES:
-            if _identifier(registered) == name:
+            if self._identifier(registered) == name:
                 return SIZES.get(registered)
         raise AttributeError(f"no size {name!r}; svg.sizes.list() lists every size")
 
     def __dir__(self) -> list[str]:
-        return sorted({*object.__dir__(self), *(_identifier(registered) for registered in SIZES)})
+        return sorted({*object.__dir__(self), *(self._identifier(registered) for registered in SIZES)})
 
 
-sizes: Final[_Sizes] = _Sizes()
+sizes: Final[SizeCatalog] = SizeCatalog()
 """The registered sizes, by name or as attributes (``svg.sizes.a4``, ``svg.sizes.get("letter-landscape")``)."""
 
 
@@ -244,6 +248,3 @@ def resolve_size(size: str | PageSize | tuple[LengthLike, LengthLike]) -> PageSi
         return PageSize.of(*size)
     raise TypeError(f"size must be a size name, a PageSize or a (width, height) pair, not {size!r}")
 
-
-for _name, (_width, _height) in BUILTIN_SIZES.items():
-    SIZES._add_builtin(_name, PageSize.of(_width, _height))

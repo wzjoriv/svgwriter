@@ -1,5 +1,5 @@
 """
-Glyph outlines kept once per face and glyph, at the size skia makes glyph paths, and scaled to each size.
+Glyph outlines kept once per face and glyph in font units, and scaled to each size.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import numpy as np
 
 from .._backend import lazy_backend
 from .._presets import FONTS
-from ._font_constants import OUTLINE_CACHE, PATH_EM
+from ._font_constants import DEFAULT_EM, OUTLINE_CACHE
 
 if TYPE_CHECKING:
     import skia as sk
@@ -21,7 +21,7 @@ else:
 
 __all__ = ["glyph_outline"]
 
-_Outline = tuple[tuple[tuple[type, int], ...], np.ndarray]
+_Outline = tuple[tuple[tuple[type, int], ...], np.ndarray, float]
 _KEPT: dict[tuple[int, int], _Outline | None] = {}
 
 
@@ -31,8 +31,8 @@ def _scalable(path: Any) -> bool:
             and not path.getSegmentMasks() & int(sk.Path.kConic_SegmentMask))
 
 
-def _recorded(path: Any) -> _Outline:
-    """The command kinds of *path* with their coordinate counts, and its coordinates as float32."""
+def _recorded(path: Any, em: float) -> _Outline:
+    """The command kinds of *path* with their coordinate counts, its coordinates as float32, and the size *em*."""
     from ...ops import from_skia
 
     kinds: list[tuple[type, int]] = []
@@ -41,26 +41,89 @@ def _recorded(path: Any) -> _Outline:
         fields = [value for name, value in vars(command).items() if name != "relative"]
         kinds.append((type(command), len(fields)))
         values.extend(fields)
-    return tuple(kinds), np.asarray(values, dtype=np.float32)
+    return tuple(kinds), np.asarray(values, dtype=np.float32), em
+
+
+class _Pen:
+    """Collects a HarfBuzz outline into a skia path in font units, y down.
+
+    A line back to the contour's start right before its close is left out, as skia leaves it out.
+    """
+
+    def __init__(self) -> None:
+        self.path = sk.Path()
+        self._start = (0.0, 0.0)
+        self._line: tuple[float, float] | None = None
+
+    def _flush(self) -> None:
+        if self._line is not None:
+            self.path.lineTo(*self._line)
+            self._line = None
+
+    def moveTo(self, point: tuple[float, float]) -> None:  # noqa: N802
+        self._flush()
+        self._start = (point[0], -point[1])
+        self.path.moveTo(*self._start)
+
+    def lineTo(self, point: tuple[float, float]) -> None:  # noqa: N802
+        self._flush()
+        self._line = (point[0], -point[1])
+
+    def qCurveTo(self, control: tuple[float, float], end: tuple[float, float]) -> None:  # noqa: N802
+        self._flush()
+        self.path.quadTo(control[0], -control[1], end[0], -end[1])
+
+    def curveTo(self, first: tuple[float, float], second: tuple[float, float],  # noqa: N802
+                end: tuple[float, float]) -> None:
+        self._flush()
+        self.path.cubicTo(first[0], -first[1], second[0], -second[1], end[0], -end[1])
+
+    def closePath(self) -> None:  # noqa: N802
+        if self._line == self._start:
+            self._line = None
+        self._flush()
+        self.path.close()
+
+
+def _font_units(font: Any, glyph: int) -> tuple[Any, float] | None:
+    """The outline of *glyph* in font units read from the font file by HarfBuzz, with the units per em.
+
+    None without ``uharfbuzz`` and for color fonts, whose color glyphs skia leaves without an outline. The points are the file's own, so the outline is the same on every
+    platform; skia's paths come back rounded to 1/4096 em where FreeType makes them.
+    """
+    from ._fonts import color_font
+    from ._shaping import harfbuzz, hb_font
+
+    typeface = font.getTypeface()
+    if harfbuzz() is None or color_font(typeface):
+        return None
+    shaper, upem = hb_font(typeface)[:2]
+    pen = _Pen()
+    shaper.draw_glyph_with_pen(glyph, pen)
+    return pen.path, float(upem or DEFAULT_EM)
 
 
 def _unit_outline(font: Any, glyph: int) -> _Outline | None:
-    """The kept outline of *glyph* at :data:`PATH_EM`, or None when it cannot be scaled exactly."""
+    """The kept outline of *glyph* in font units, or None when it cannot be scaled exactly."""
     key = (font.getTypeface().uniqueID(), glyph)
     if key not in _KEPT:
         if len(_KEPT) >= OUTLINE_CACHE:
             _KEPT.clear()
-        path = font.makeWithSize(PATH_EM).getPath(glyph)
-        _KEPT[key] = _recorded(path) if path is not None and _scalable(path) else None
+        drawn = _font_units(font, glyph)
+        if drawn is None:
+            em = float(font.getTypeface().getUnitsPerEm() or DEFAULT_EM)
+            drawn = font.makeWithSize(em).getPath(glyph), em
+        path, em = drawn
+        _KEPT[key] = _recorded(path, em) if path is not None and _scalable(path) else None
     return _KEPT[key]
 
 
 def glyph_outline(font: Any, glyph: int) -> PathData | None:
     """The outline of *glyph* in *font* at the font's size, origin on the baseline; None when it has none.
 
-    skia makes every glyph path unhinted at one size and scales it, so the outline is kept once per
-    face (its variation position included, as each position is its own typeface) and glyph, and scaled
-    here with the same single-precision arithmetic: the result equals ``from_skia(font.getPath(glyph))``.
+    The outline is read once per face (its variation position included, as each position is its own
+    typeface) and glyph from the font file in font units, so it is the same on every platform, and scaled
+    here in single precision.
 
     Parameters
     ----------
@@ -78,10 +141,9 @@ def glyph_outline(font: Any, glyph: int) -> PathData | None:
     --------
     >>> from svgwriter._internal._typography._fonts import font_for
     >>> from svgwriter._internal._typography._outlines import glyph_outline
-    >>> from svgwriter.ops import from_skia
     >>> font = font_for("a", "sans-serif", 13.7)
     >>> glyph = font.textToGlyphs("a")[0]
-    >>> glyph_outline(font, glyph) == from_skia(font.getPath(glyph))
+    >>> glyph_outline(font, glyph).bbox.height > 0
     True
     """
     from ...model.pathdata import PathData
@@ -91,8 +153,8 @@ def glyph_outline(font: Any, glyph: int) -> PathData | None:
     if unit is None:
         path = font.getPath(glyph)
         return None if path is None else from_skia(path)
-    kinds, values = unit
-    scaled = (values * (np.float32(font.getSize()) / np.float32(PATH_EM))).tolist()
+    kinds, values, em = unit
+    scaled = (values * (np.float32(font.getSize()) / np.float32(em))).tolist()
     commands = []
     start = 0
     for kind, count in kinds:

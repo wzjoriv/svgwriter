@@ -249,11 +249,14 @@ def listed(name: str) -> Callable[[C], C]:
 F = TypeVar("F", bound=Callable[..., Any])
 
 
-def recorded(name: str, *, category: str, preview: Preview) -> Callable[[F], F]:
+def recorded(name: str, *, category: str, preview: Preview,
+             saved: Callable[[tuple[Any, ...], dict[str, Any]], tuple[tuple[Any, ...], dict[str, Any]]] | None = None,
+             ) -> Callable[[F], F]:
     """Register a built-in shape function as a function component, keeping the function itself.
 
     The function stays what it was (its overloads and broadcasting too); each call's element remembers the
-    call, so a saved file opens it by calling the function again. ``svg.components.get(name)`` returns the
+    call, so a saved file opens it by calling the function again. *saved* rewrites the arguments remembered
+    (a short name saved as the full one). ``svg.components.get(name)`` returns the
     :class:`FunctionComponent` it is registered as.
     """
     def apply(function: F) -> F:
@@ -264,7 +267,8 @@ def recorded(name: str, *, category: str, preview: Preview) -> Callable[[F], F]:
         @functools.wraps(function)
         def call(*args: Any, **kwargs: Any) -> Any:
             made = function(*args, **kwargs)
-            made.__dict__[MADE_BY] = (maker, args, dict(kwargs))
+            kept = (args, dict(kwargs)) if saved is None else saved(args, dict(kwargs))
+            made.__dict__[MADE_BY] = (maker, *kept)
             return made
 
         return cast("F", call)

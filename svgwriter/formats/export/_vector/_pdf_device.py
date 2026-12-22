@@ -40,13 +40,12 @@ class _Spaces:
         self.spots: dict[bytes, tuple[str, Ref]] = {}
 
     def icc(self, color: Color) -> tuple[str, Ref]:
-        from ...._internal._color._transforms import profile_bytes
         from ._pdf_rewrite import stream_object
 
         key = color.space.key
         if key not in self.refs:
             ref = Ref(self.first_new + len(self.added))
-            self.added.append(stream_object({"N": color.space.size}, profile_bytes(color.space.profile), compress=True))
+            self.added.append(stream_object({"N": color.space.size}, color.space.profile.to_bytes(), compress=True))
             self.refs[key] = (f"SWICC{len(self.refs)}", ref)
         return self.refs[key]
 

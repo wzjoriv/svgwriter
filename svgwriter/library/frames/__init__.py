@@ -4,7 +4,7 @@
 home indicator; ``svg.frames.browser(content, url=..., tabs=[...])`` puts it in a browser window under its
 tabs and address. Each fits the content to the screen, clips it to the rounded corners and returns a
 :class:`DeviceFrame` whose ``screen`` is a placement target. The colors are the theme's ``frame.*`` roles,
-and ``dark=True`` draws a dark frame. Both are components (``frames.phone``, ``frames.browser``), so saved
+and ``color_scheme="dark"`` draws a dark frame with its content in the dark theme. Both are components (``frames.phone``, ``frames.browser``), so saved
 files reopen them.
 
 Examples

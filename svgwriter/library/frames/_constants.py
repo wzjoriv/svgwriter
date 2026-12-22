@@ -10,7 +10,6 @@ __all__ = [
     "BROWSER_FIELD",
     "BROWSER_ICON",
     "BROWSER_RADIUS",
-    "BROWSER_SIZE",
     "BROWSER_TAB",
     "BROWSER_TABS",
     "BROWSER_STROKE",
@@ -28,7 +27,6 @@ __all__ = [
     "PHONE_ISLAND",
     "PHONE_RADIUS",
     "PHONE_RIM",
-    "PHONE_SCREEN",
     "PHONE_STATUS",
     "PHONE_TIME",
     "SECURE",
@@ -42,8 +40,6 @@ SCREEN: Final = "screen"
 CONTENT: Final = "content"
 """The part name of the group holding a frame's fitted content."""
 
-PHONE_SCREEN: Final = (360.0, 760.0)
-"""Width and height of a phone's screen."""
 PHONE_BEZEL: Final = 14.0
 """Width of the band around a phone's screen: the metal rim and the black front glass."""
 PHONE_RIM: Final = 3.5
@@ -66,8 +62,6 @@ PHONE_HOME: Final = {"width": 0.36, "height": 5.0, "bottom": 9.0}
 LENS: Final = ("#1c2230", "#34486b")
 """The camera lens's outer and inner colors."""
 
-BROWSER_SIZE: Final = (1280.0, 800.0)
-"""Width and height of a browser's page area."""
 BROWSER_RADIUS: Final = 12.0
 """Corner radius of a browser window."""
 BROWSER_TABS: Final = 42.0

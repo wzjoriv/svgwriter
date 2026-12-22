@@ -7,6 +7,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
+from .._internal._backend import on_switch
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
 from .._internal._typography._font_constants import KERNING_OFF
@@ -82,6 +83,7 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
 
 
 FONTS.on_change(glyph_shape.cache_clear)
+on_switch(glyph_shape.cache_clear)
 
 
 def text_width(

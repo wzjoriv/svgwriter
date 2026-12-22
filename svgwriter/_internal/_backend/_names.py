@@ -15,7 +15,7 @@ GEOMETRY_NAMES: Final = frozenset({
 })
 PAINT_NAMES: Final = frozenset({
     "BlendMode", "Color", "Color4f", "ColorChannel", "ColorFilters", "GradientShader", "ImageFilters", "LumaColorFilter", "Paint",
-    "PictureRecorder", "RuntimeEffect", "SamplingOptions", "FilterMode", "TableColorFilter", "TileMode",
+    "PerlinNoiseShader", "PictureRecorder", "RuntimeEffect", "SamplingOptions", "FilterMode", "TableColorFilter", "TileMode",
 })
 PIXEL_NAMES: Final = frozenset({
     "Codec", "ColorSpace", "Data", "Image", "ImageInfo", "Surface", "kPremul_AlphaType", "kRGBA_8888_ColorType",

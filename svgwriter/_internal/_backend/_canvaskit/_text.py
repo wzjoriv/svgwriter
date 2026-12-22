@@ -465,6 +465,9 @@ class Font(Partial):
         """Set the horizontal skew."""
         self._skew_x = float(skew)
 
+    def setLinearMetrics(self, linear: bool) -> None:
+        """Accepted for skia's interface: CanvasKit fonts here always measure with linear (unhinted) advances."""
+
     def isEmbolden(self) -> bool:
         """Always False: CanvasKit fonts here are never emboldened."""
         return False

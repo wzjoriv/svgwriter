@@ -36,6 +36,7 @@ SKIPPED = {
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",
+    "Scope": "a theme scope found while a document is written; the drawing it belongs to previews it",
     "Attr": "an attribute descriptor on element classes",
     "LengthAttr": "an attribute descriptor on element classes",
     "StyleKeywords": "a typed dict of presentation keywords; nothing to draw",

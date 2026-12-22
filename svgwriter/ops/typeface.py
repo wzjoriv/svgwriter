@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 from .._internal._constants import NORMAL_WEIGHT
 from .._internal._pictured import Pictured
 from .._internal._presets import FONTS as _FONTS
+from .._internal._typography._bundled import BUNDLED_FAMILY, bundled_files
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
 )
@@ -477,3 +478,9 @@ def _entries(sources: Iterable[Any]) -> Iterator[tuple[Any, Any]]:
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+
+
+
+def _bundled_typeface() -> Typeface:
+    """The bundled family, its files read when its faces are first needed; the font registry loads it by name."""
+    return Typeface._deferred(BUNDLED_FAMILY, bundled_files)

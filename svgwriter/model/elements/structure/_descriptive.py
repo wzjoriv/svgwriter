@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from typing import Literal
 
+    from ...theme.theme import Theme
     from .._behavior import XmlSpace
     from ..core import AttrValue
 # endregion
@@ -57,6 +58,8 @@ class Desc(_Descriptive, tag="desc"):
         *,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         xml_base: str | None = None,
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
@@ -70,7 +73,7 @@ class Desc(_Descriptive, tag="desc"):
         ----------
         text
             See the class docstring.
-        class_, style, xml_base, xml_lang, xml_space, id, attributes
+        class_, style, theme, color_scheme, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -78,7 +81,7 @@ class Desc(_Descriptive, tag="desc"):
         """
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
-            None, None, class_, style
+            None, None, class_, style, theme, color_scheme
         )
         super().__init__(text, **kwargs)
     # endregion
@@ -112,6 +115,8 @@ class Title(_Descriptive, tag="title"):
         *,
         class_: str | Sequence[str] | None = None,
         style: StyleLike | None = None,
+        theme: Theme | str | None = None,
+        color_scheme: str | None = None,
         xml_base: str | None = None,
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
@@ -125,7 +130,7 @@ class Title(_Descriptive, tag="title"):
         ----------
         text
             See the class docstring.
-        class_, style, xml_base, xml_lang, xml_space, id, attributes
+        class_, style, theme, color_scheme, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -133,7 +138,7 @@ class Title(_Descriptive, tag="title"):
         """
         self._forward_common(
             kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
-            None, None, class_, style
+            None, None, class_, style, theme, color_scheme
         )
         super().__init__(text, **kwargs)
     # endregion
