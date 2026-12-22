@@ -105,6 +105,7 @@ if TYPE_CHECKING:
     Cascade: type[svgwriter.model.layout.Cascade]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
+    emoji: svgwriter.library.components.FunctionComponent[..., Any]
     gear: type[svgwriter.library.paths.Gear]
     Gear: type[svgwriter.library.paths.Gear]
     grid: type[svgwriter.model.layout.Grid]
