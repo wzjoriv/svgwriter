@@ -11,7 +11,7 @@ import importlib
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ._browser import can_wait, in_browser, javascript, page_clipboard, wait
+    from ._browser import can_wait, defined, in_browser, javascript, page_clipboard, wait
     from ._capabilities import (
         Capabilities,
         Capability,
@@ -45,6 +45,7 @@ if TYPE_CHECKING:
 
 _LAZY: dict[str, str] = {
     "can_wait": "._browser",
+    "defined": "._browser",
     "in_browser": "._browser",
     "javascript": "._browser",
     "page_clipboard": "._browser",
@@ -91,6 +92,7 @@ __all__ = [
     "can_wait",
     "capabilities",
     "capability_of",
+    "defined",
     "distro_system",
     "fallback_families",
     "find_executable",

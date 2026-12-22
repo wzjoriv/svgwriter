@@ -17,7 +17,7 @@ from typing import Any, TypeVar
 
 from ._constants import BROWSER_PLATFORM, FFI_MODULE, JS_MODULE
 
-__all__ = ["can_wait", "in_browser", "javascript", "page_clipboard", "wait"]
+__all__ = ["can_wait", "defined", "in_browser", "javascript", "page_clipboard", "wait"]
 
 T = TypeVar("T")
 
@@ -46,9 +46,20 @@ def javascript() -> Any:
     return importlib.import_module(JS_MODULE) if in_browser() else None
 
 
-def _defined(value: Any) -> bool:
-    """Whether a JavaScript value is neither ``null`` nor ``undefined``."""
-    return value is not None and value is not getattr(importlib.import_module(FFI_MODULE), "jsnull", None)
+def defined(value: Any) -> bool:
+    """Whether a JavaScript value from Pyodide is neither ``null`` (``jsnull``) nor ``undefined`` (None).
+
+    Examples
+    --------
+    >>> from svgwriter._internal._platform import defined
+    >>> defined(None)
+    False
+    """
+    if value is None:
+        return False
+    if not in_browser():
+        return True
+    return value is not getattr(importlib.import_module(FFI_MODULE), "jsnull", None)
 
 
 def page_clipboard() -> Any:
@@ -62,8 +73,8 @@ def page_clipboard() -> Any:
     """
     scope = javascript()
     navigator = getattr(scope, "navigator", None) if scope is not None else None
-    found = getattr(navigator, "clipboard", None) if navigator is not None and _defined(navigator) else None
-    return found if found is not None and _defined(found) else None
+    found = getattr(navigator, "clipboard", None) if defined(navigator) else None
+    return found if defined(found) else None
 
 
 def _running_loop() -> asyncio.AbstractEventLoop | None:
