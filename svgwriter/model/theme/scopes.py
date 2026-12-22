@@ -239,14 +239,14 @@ def scope_marks(scopes: list[Scope]) -> Generator[None, None, None]:
         saved.append((element, old, getattr(element.attributes, "stamp", None)))
         element.attributes["class"] = " ".join(own + [name for name in names if name not in own])
 
+    inked = {id(root) for scope in scopes for root in scope.roots
+             if not isinstance(root, Shape) and computed(root, "fill", None) is None}
     for scope in scopes:
-        roots = {id(root) for root in scope.roots}
         for element in scope.members:
-            names = [scope.name] if _role_classes(element) else []
-            if id(element) in roots and not isinstance(element, Shape) and computed(element, "fill", None) is None:
-                names = [ink, scope.name]
-            if names:
-                mark(element, names)
+            if id(element) in inked:
+                mark(element, [ink, scope.name])
+            elif _role_classes(element):
+                mark(element, [scope.name])
     token = _MARKED.set(True)
     try:
         yield

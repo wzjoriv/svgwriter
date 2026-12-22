@@ -41,7 +41,8 @@ def _tables(theme: Theme, roles: Sequence[str], scopes: Sequence[Scope], scoped:
         mine = {Theme.class_name(role) for role in own if role_state(role) is None}
         merged = {name: found for name, found in document.items() if name not in mine}
         merged.update(table(scope.theme, own))
-        members.update((id(member), merged) for member in scope.members)
+        if merged != document:
+            members.update((id(member), merged) for member in scope.members)
     return document, members
 
 
@@ -80,11 +81,13 @@ def theme_output(theme: Theme, roles: list[str], root: Element, scopes: Sequence
         with quiet():
             for side, role, prop, paint, name in paints:
                 _place_paint(root, paint.build(side, f"roles.{role}.{prop}"), name, held)
-            if any(effects) or any(path_effects):
+            has_effects, has_path_effects = (any(table[0].values()) or any(table[1].values())
+                                             for table in (effects, path_effects))
+            if has_effects or has_path_effects:
                 arranged.enter_context(settled(root))
-            if any(effects):
+            if has_effects:
                 _apply_effects(effects, scopes, root, held)
-            if any(path_effects):
+            if has_path_effects:
                 _apply_path_effects(path_effects, scopes, root, held)
         with arranged:
             yield bool(held or paints)
