@@ -404,6 +404,7 @@ class Placement(Points, _Host):
         """
         from ...._internal._frames import space_matrix
 
+        _settle_ancestors(self)
         return space_matrix(self)  # type: ignore[arg-type]
 
     def to_page(self, point: PointLike) -> Point:
@@ -445,6 +446,7 @@ class Placement(Points, _Host):
         top = top_space(self)  # type: ignore[arg-type]
         if space_of(point) is not None:
             return spaced(convert(point, top), top)  # type: ignore[no-any-return]
+        _settle_ancestors(self)
         return spaced(space_matrix(self).map(float(point[0]), float(point[1])), top)  # type: ignore[arg-type]
 
     def from_page(self, point: PointLike) -> Point:
@@ -487,6 +489,7 @@ class Placement(Points, _Host):
 
         if space_of(point) is not None:
             return spaced(convert(point, self), self)  # type: ignore[arg-type, no-any-return]
+        _settle_ancestors(self)
         return spaced(space_matrix(self).inverse().map(float(point[0]), float(point[1])), self)  # type: ignore[arg-type]
 
     def _named_point(self, name: str) -> Point:
@@ -554,3 +557,15 @@ def _area(target: Any) -> BBox:
         raise TypeError("align() needs a document with a size to align on its page")
     return BBox(0.0, 0.0, *(side.to_user_units() if isinstance(side, Length) else float(side)
                             for side in (width, height)))
+
+
+def _settle_ancestors(element: Any) -> None:
+    """Let every layout group above *element* place its children, outermost first, so its page position is
+    current."""
+    chain = []
+    node = element
+    while node is not None:
+        chain.append(node)
+        node = node.parent
+    for node in reversed(chain):
+        settle_parent(node)

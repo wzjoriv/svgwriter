@@ -413,6 +413,15 @@ class TestNamedPoints:
         with pytest.raises(TypeError, match="needs a document with a size"):
             svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
 
+    def test_page_position_inside_nested_layouts_is_settled_first(self):
+        doc = svg.Document(200, 200)
+        inner = svg.rect(0, 0, 10, 10)
+        holder = svg.Group(inner)
+        doc.add(svg.VStack(svg.rect(0, 0, 10, 10), svg.HStack(svg.rect(0, 0, 3, 3), holder, gap=2), gap=5, padding=7))
+        assert inner.page_matrix.map(0, 0) == pytest.approx((12, 22))
+        assert inner.to_page((0, 0)) == pytest.approx((12, 22))
+        assert inner.from_page((12, 22)) == pytest.approx((0, 0))
+
     def test_align_rejects_unknown_targets(self):
         with pytest.raises(TypeError, match="align"):
             svg.rect(0, 0, 1, 1).align("x")
