@@ -212,7 +212,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`) and matplotlib's mathtext for `svg.latex`.
+- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`), matplotlib's mathtext for `svg.latex`, and [ziaplot](https://ziaplot.readthedocs.io/) plots as editable elements (`doc.add(plot)`).
 
   ::::{tab-set}
   :sync-group: installer

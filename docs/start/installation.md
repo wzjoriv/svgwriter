@@ -36,14 +36,17 @@ the install commands and what works in the browser:
 
 | Extra | Enables |
 |---|---|
+| `3d` | 3D worlds drawn as vector SVG |
 | `cli` | arrow-key prompts in `svgwriter new` |
+| `clipboard` | `svg.clipboard` on macOS |
+| `code` | syntax highlighting in code blocks |
 | `fonts` | making and subsetting fonts, WOFF2 |
 | `geo` | shapely geometries in and out |
 | `graph` | networkx, igraph and rustworkx graphs |
 | `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |
 | `office` | PowerPoint, Word and Excel files |
-| `plot` | matplotlib figures and mathtext |
+| `plot` | matplotlib figures and mathtext, ziaplot plots |
 | `widget` | notebook panels (`svg.explore`) |
 
 Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
