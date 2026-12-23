@@ -370,8 +370,11 @@ class Interactions(PresetAccessor[R_co]):
         halo = _preset(_interactions.halo)
         highlight = _preset(_interactions.highlight)
         hover = _preset(_interactions.hover)
+        lift = _preset(_interactions.lift)
         reveal = _preset(_interactions.reveal)
+        tilt = _preset(_interactions.tilt)
         underline = _preset(_interactions.underline)
+        zoom = _preset(_interactions.zoom)
 
 
 class SelectionInteractions(Interactions["CharacterSelection"]):

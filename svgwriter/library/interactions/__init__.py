@@ -19,10 +19,15 @@ from ._constants import BRIGHTEN_AMOUNT as _BRIGHTEN_AMOUNT
 from ._constants import ELEVATE_LEVEL as _ELEVATE_LEVEL
 from ._constants import HALO_RADIUS as _HALO_RADIUS
 from ._constants import HOVER_OPACITY as _HOVER_OPACITY
+from ._constants import HOVER_SECONDS as _HOVER_SECONDS
 from ._constants import HOVER_STROKE_WIDTH as _HOVER_STROKE_WIDTH
+from ._constants import LIFT_HEIGHT as _LIFT_HEIGHT
+from ._constants import LIFT_LEVEL as _LIFT_LEVEL
 from ._constants import PRESS_OPACITY as _PRESS_OPACITY
 from ._constants import PRESS_SECONDS as _PRESS_SECONDS
 from ._constants import REVEAL_SECONDS as _REVEAL_SECONDS
+from ._constants import TILT_ANGLE as _TILT_ANGLE
+from ._constants import ZOOM_FACTOR as _ZOOM_FACTOR
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -30,7 +35,8 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...types import ColorLike, LengthLike
 
-__all__ = ["brighten", "button", "elevate", "get", "halo", "highlight", "hover", "list", "reveal", "underline"]
+__all__ = ["brighten", "button", "elevate", "get", "halo", "highlight", "hover", "lift", "list", "reveal", "tilt", "underline",
+           "zoom"]
 
 
 @_INTERACTIONS
@@ -265,6 +271,87 @@ def reveal(element: Element, target: Element, *, duration: float = _REVEAL_SECON
     target.set("pointer-events", "none")
     target.animate.on("hover", element).tween("opacity", 0, shown, duration=duration)
 
+
+
+@_INTERACTIONS
+def lift(element: Element, *, height: float = _LIFT_HEIGHT, level: float = _LIFT_LEVEL,
+         duration: float = _HOVER_SECONDS) -> None:
+    """Rise under the pointer onto a deeper shadow, like a card picked up, and settle back when it leaves.
+
+    Parameters
+    ----------
+    element : Element
+        The card, tile or button.
+    height : float, optional
+        How far it rises, in user units. Defaults to 3.
+    level : float, optional
+        How high its shadow makes it seem, as for :func:`svgwriter.library.filters.elevation`. Defaults to 2.
+    duration : float, optional
+        Seconds the rise takes, and the settling back. Defaults to 0.15.
+
+    Notes
+    -----
+    The shadow is the element's filter while the pointer is over it, so it replaces a filter the element
+    already has for that time.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(width=80, height=50)
+    >>> card = doc.rect(10, 10, 60, 30, rx=6, id="card", fill="white").interact.lift()
+    >>> str(card.children[0].get("begin")), str(card.children[1].get("begin"))
+    ('card.mouseover', 'card.mouseout')
+    """
+    _add_hover_style(element, filter=_FILTERS.get("elevation")(level))
+    element.animate.on("hover").translate(0, -height, duration=duration, ease="ease-out")
+
+
+@_INTERACTIONS
+def zoom(element: Element, *, factor: float = _ZOOM_FACTOR, duration: float = _HOVER_SECONDS) -> None:
+    """Grow a little about the center under the pointer, and shrink back when it leaves.
+
+    Parameters
+    ----------
+    element : Element
+        The tile, thumbnail or button.
+    factor : float, optional
+        How much it grows (1.08 is 8 % larger). Defaults to 1.08.
+    duration : float, optional
+        Seconds the growth takes, and the shrinking back. Defaults to 0.15.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(width=80, height=80)
+    >>> tile = doc.rect(20, 20, 40, 40, id="tile").interact.zoom(factor=1.2)
+    >>> [node.get("type") for node in tile.children if "mouseover" in str(node.get("begin"))]
+    ['translate', 'scale', 'translate']
+    """
+    element.animate.on("hover").scale(factor, duration=duration, ease="ease-out")
+
+
+@_INTERACTIONS
+def tilt(element: Element, *, angle: float = _TILT_ANGLE, duration: float = _HOVER_SECONDS) -> None:
+    """Turn slightly about the center under the pointer, and straighten when it leaves.
+
+    Parameters
+    ----------
+    element : Element
+        The card, sticker or icon.
+    angle : float, optional
+        Degrees it turns, clockwise; negative turns the other way. Defaults to 4.
+    duration : float, optional
+        Seconds the turn takes, and the straightening. Defaults to 0.15.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(width=80, height=80)
+    >>> card = doc.rect(20, 20, 40, 40, id="card").interact.tilt(angle=-6)
+    >>> card.children[0].get("type"), card.children[0].get("values").split(";")[1]
+    ('rotate', '-6 40 40')
+    """
+    element.animate.on("hover").rotate(angle, duration=duration, ease="ease-out")
 
 get: Callable[[str], Callable[..., None]]
 list, get = _browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture

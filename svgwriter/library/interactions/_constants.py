@@ -11,10 +11,15 @@ __all__ = [
     "ELEVATE_LEVEL",
     "HALO_RADIUS",
     "HOVER_OPACITY",
+    "HOVER_SECONDS",
     "HOVER_STROKE_WIDTH",
+    "LIFT_HEIGHT",
+    "LIFT_LEVEL",
     "PRESS_OPACITY",
     "PRESS_SECONDS",
     "REVEAL_SECONDS",
+    "TILT_ANGLE",
+    "ZOOM_FACTOR",
 ]
 
 HOVER_OPACITY: Final = 0.85
@@ -33,3 +38,13 @@ HALO_RADIUS: Final = 4.0
 """Blur radius of the halo round an element under the pointer."""
 REVEAL_SECONDS: Final = 0.15
 """How long a revealed element takes to fade in, and to fade out."""
+HOVER_SECONDS: Final = 0.15
+"""How long a lifted, zoomed or tilted element takes to move under the pointer, and to move back."""
+LIFT_HEIGHT: Final = 3.0
+"""How far a lifted element rises under the pointer, in user units."""
+LIFT_LEVEL: Final = 2.0
+"""How high the shadow under a lifted element makes it seem (the ``elevation`` filter's level)."""
+ZOOM_FACTOR: Final = 1.08
+"""How much a zoomed element grows under the pointer."""
+TILT_ANGLE: Final = 4.0
+"""Degrees a tilted element turns under the pointer."""

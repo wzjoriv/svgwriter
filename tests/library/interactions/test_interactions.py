@@ -109,7 +109,7 @@ def test_every_interaction_is_typed_and_reacts_to_the_pointer(name):
     assert "#card:hover" in text or 'begin="card.mouseover"' in text or 'begin="card.mousedown"' in text
 
 
-@pytest.mark.parametrize("name", ["elevate", "brighten", "halo"])
+@pytest.mark.parametrize("name", ["elevate", "brighten", "halo", "lift"])
 def test_filtered_hovers_show_their_filter_only_under_the_pointer(name):
     doc = svg.Document(width=60, height=60)
     getattr(doc.circle(30, 30, 12, id="dot", fill="teal").interact, name)()
@@ -119,6 +119,26 @@ def test_filtered_hovers_show_their_filter_only_under_the_pointer(name):
     assert doc.snapshot(1).root.get_element_by_id("dot").get("filter") is None
     hovered = doc.snapshot(1, events=[("dot", "mouseover", 0.5)]).root.find(svg.Circle)
     assert str(hovered.get("filter")) == f"url(#{filter_id})"
+
+
+@pytest.mark.parametrize(("name", "moved"), [
+    ("lift", lambda box: box.y < 20),
+    ("zoom", lambda box: box.width > 40),
+    ("tilt", lambda box: box.width > 40 and box.height > 40),
+])
+def test_moving_hovers_hold_while_the_pointer_is_over_and_settle_back(name, moved):
+    doc = svg.Document(width=80, height=80)
+    getattr(doc.rect(20, 20, 40, 40, id="card", fill="teal").interact, name)()
+    events = [((40, 40), "mouseover", 0.5), ((40, 40), "mouseout", 3)]
+
+    def box(t):
+        return doc.snapshot(t, events=events).root.get_element_by_id("card").bbox
+
+    rest = box(0.2)
+    assert (rest.x, rest.y, rest.width, rest.height) == pytest.approx((20, 20, 40, 40))
+    assert moved(box(1)) and moved(box(2.9))
+    settled = box(4)
+    assert (settled.x, settled.y, settled.width, settled.height) == pytest.approx((20, 20, 40, 40))
 
 
 def test_underline_is_a_link_style():

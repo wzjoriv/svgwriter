@@ -203,8 +203,9 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
 flashes it when pressed, `el.interact.highlight(stroke=...)` outlines it on hover, `elevate(level=)` floats it
-on a deeper shadow, `halo(color=)` makes it glow, `brighten(amount=)` lightens a photo or tile, `underline()`
-styles a text like a link, and `trigger.interact.reveal(tooltip)` fades another element in while the pointer
+on a deeper shadow, `lift(height=)` also raises it, `zoom(factor=)` grows it and `tilt(angle=)` turns it
+slightly (each holds while the pointer stays and settles back when it leaves), `halo(color=)` makes it glow,
+`brighten(amount=)` lightens a photo or tile, `underline()` styles a text like a link, and `trigger.interact.reveal(tooltip)` fades another element in while the pointer
 is over the trigger (`el.interact("button")` takes the name as data):
 
 ```python
