@@ -49,7 +49,7 @@ def _project(root: Path, manifest_extra: str = "", main: str = MAIN) -> svg.Proj
 def test_themes_table_and_theme_choice(tmp_path: Path) -> None:
     project = _project(tmp_path / "kit")
     assert list(project.themes) == ["light", "dark"] and project.theme_name == "light"
-    assert project.themes["default"].dark.palette["primary"].hex == "#123456"
+    assert project.themes["dark"].palette["primary"].hex == "#123456"
     controls = project.controls()
     assert isinstance(controls["theme"], svg.widgets.ThemePicker)
     assert controls["theme"].labels == ("light", "dark") and controls["theme"].initial == "light"
@@ -143,7 +143,7 @@ def test_expected_losses_must_be_a_list_of_names(tmp_path: Path) -> None:
 
 def test_project_theme_property(tmp_path: Path) -> None:
     project = _project(tmp_path / "kit")
-    assert project.theme.name == "kit" and project.theme is project.themes["default"]
+    assert project.theme.name == "kit" and project.theme is project.themes["light"]
     root = tmp_path / "plain"
     root.mkdir()
     (root / "svgwriter.toml").write_text('[project]\ntheme = "dark"\n', encoding="utf-8")

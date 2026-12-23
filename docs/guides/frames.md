@@ -243,8 +243,8 @@ The frames take their colors from the theme's `frame.*` roles, so a theme restyl
 
 `color_scheme="dark"` draws the frame and its content in the dark side of the theme (see
 [Part of a drawing in another theme](themes.md#part-of-a-drawing-in-another-theme)): a dark body with light
-status text, and on the screen the content's roles take the dark theme and unstyled text draws light. On a
-`light` page that side is the built-in `dark` theme; pair your theme with `dark=` to choose it:
+status text, and on the screen the content's roles take the dark side and unstyled text draws light. On a
+`default` page that side is Default Dark; give your theme a `dark=` side to choose it:
 
 ```python
 app = svg.VStack(svg.text("Inbox", font_size=28, font_weight="bold"),

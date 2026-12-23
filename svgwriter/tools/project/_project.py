@@ -211,7 +211,7 @@ class Project:
         """The project theme (``project.theme`` in the manifest), loaded from the project folder and cached.
 
         With a ``[themes]`` table it is the entry named by :attr:`theme_name` (the default variant);
-        ``project.themes["default"].dark`` gives the others. Without any theme it is the theme active when first read.
+        ``project.themes["dark"]`` gives the others. Without any theme it is the theme active when first read.
 
         Returns
         -------

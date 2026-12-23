@@ -32,7 +32,7 @@ that gives them writes them as attributes on its elements instead (an `rx` set o
 `theme.replace(roles={"card": {"rx": 4}})` rounds every card less.
 
 Measuring sees the roles too. An element in a document is measured with the document's theme, and one
-not yet added with the theme in effect (an active `with theme:` block, else `light`), so a layout built
+not yet added with the theme in effect (an active `with theme:` block, else `default`), so a layout built
 before it joins the page sizes `svg.text("Note").as_role("caption")` at the caption size. A role's
 resolved values are readable while you build: `doc.theme.style("caption")["font-size"]` is `11px`.
 
@@ -210,7 +210,7 @@ doc += svg.HStack(card, menu, gap=24, padding=16)
 doc.theme = "brutalist"                                 # hard offset shadows instead
 ```
 
-Each theme decides what elevation looks like: soft shadows on `light`, darker ones on the dark themes,
+Each theme decides what elevation looks like: soft shadows on `default`, darker ones on the dark sides,
 solid offset shadows on `mono`, `brutalist` and `sketch`, none on `print`. Change one level with
 `replace(roles={"raised": {"effect": {"name": "elevation", "level": 2.5}}})`, or all three with a mapping
 over `("card", "raised", "overlay")`.
@@ -399,27 +399,33 @@ stagger = 0.1
 
 ## Built-in themes
 
-| Theme | Character | Signature effects |
-| --- | --- | --- |
-| `light` | the default: slate text, teal titles and shapes, amber dots | soft layered elevation |
-| `dark` | light text on near-black, mint titles, amber accent | deep shadows; a soft glow on `accent` |
-| `paper` | warm cream ground, brown ink, serif type | warm, low shadows under square-ish cards |
-| `print` | for papers: serif fonts, dark gray text, ink-blue emphasis, orange second color | none: flat, square panels that print cleanly |
-| `mono` | black and white only, black borders | solid offset shadows |
-| `noir` | dark paper: warm off-white on charcoal, pale blue accent | a faint silver glow on `title`, a blue one on `accent` |
-| `brutalist` | yellow ground, black 2px borders, electric blue, heavy weights | big solid offset shadows on square panels |
-| `dracula`, `alucard` | the Dracula palette, dark and light | `dracula`: a purple glow on `title`, a cyan one on `accent` |
-| `one-dark`, `one-light` | the One palettes, dark and light | `one-dark`: a cyan glow on `accent` |
-| `sketch` | hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid | wobbly outlines on shapes and chart bars, pencil offset shadows |
+Each built-in theme is a family with a light and a dark side; `color_scheme` picks the side (see
+[Light and dark](#light-and-dark)). The side's `label` is the name docs and menus show.
 
-Body and caption text in every built-in theme meets WCAG AA contrast (4.5:1) against both `background`
-and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns one;
-`svg.themes.list()` lists them and `svg.themes.swatches()` shows them side by side. Your own are in
-[Your own theme](#your-own-theme).
+| Theme | Light side | Dark side | Character | Signature effects |
+| --- | --- | --- | --- | --- |
+| `default` | Default | Default Dark | slate text, teal titles and shapes, amber dots; dark: light text on near-black, mint titles | soft layered elevation; dark: deep shadows, a soft glow on `accent` |
+| `paper` | Paper | Noir | warm cream ground, brown ink, serif type; dark: warm off-white on charcoal, pale blue accent | warm, low shadows under square-ish cards; dark: a faint silver glow on `title` |
+| `print` | Print | Default Dark | for papers: serif fonts, dark gray text, ink-blue emphasis, orange second color | none: flat, square panels that print cleanly |
+| `mono` | Mono | Default Dark | black and white only, black borders | solid offset shadows |
+| `brutalist` | Brutalist | Default Dark | yellow ground, black 2px borders, electric blue, heavy weights | big solid offset shadows on square panels |
+| `dracula` | Alucard | Dracula | the Dracula palette | dark: a purple glow on `title`, a cyan one on `accent` |
+| `one` | One Light | One Dark | the One palettes | dark: a cyan glow on `accent` |
+| `sketch` | Sketch | Default Dark | hand-drawn: paper white, graphite outlines with a wobble, handwriting fonts, dashed grid | wobbly outlines on shapes and chart bars, pencil offset shadows |
 
-`dracula` and `alucard` follow the Dracula palette (MIT licensed, draculatheme.com); `one-dark` and
-`one-light` follow Atom's One Dark and One Light themes (MIT licensed). Where an official comment gray is
-too faint for caption text, the theme uses a lighter gray from the same palette.
+`dracula` is dark as it is (its light side is Alucard); the others are light. Body and caption text on every
+side meets WCAG AA contrast (4.5:1) against both `background` and `surface`; titles, which are large, meet 3:1.
+`svg.themes.get(name)` returns one; `svg.themes.list()` lists them and `svg.themes.swatches()` shows them side by
+side. Your own are in [Your own theme](#your-own-theme).
+
+The built-in themes are TOML files in `svgwriter/model/theme/builtin/`, in the same format as your own
+[theme files](#theme-files): `default.toml` declares every key, and the others `extend` it. The names
+`light`, `dark`, `noir`, `alucard`, `one-light` and `one-dark` were themes of their own before the families;
+asking for one says what it is now (`theme 'noir' is now theme='paper', color_scheme='dark'`).
+
+The Dracula family follows the Dracula palette (MIT licensed, draculatheme.com) and the One family Atom's One
+Dark and One Light themes (MIT licensed). Where an official comment gray is too faint for caption text, the
+theme uses a lighter gray from the same palette.
 
 Palette roles: `background`, `foreground`, `surface`, `border`, `muted`, `primary`, `on_primary` (ink on
 `primary`), `secondary`, `accent`, `link`, `success`, `warning`, `error`, `shadow`. Unless a theme gives them, five
@@ -432,6 +438,9 @@ are [expressions](#expressions) or references to the others:
 | `shadow` | `=alpha({palette.foreground}, 0.2)` |
 | `on_primary` | `=readable({palette.primary}, {palette.background}, {palette.foreground})` |
 | `link` | `{palette.secondary}` |
+
+The [theme key reference](../reference/theme-keys.md) lists every palette, dimension and motion key with its
+default, kind and range.
 
 ## Variants
 
@@ -461,59 +470,69 @@ A role value may also be a reference, `"{palette.primary}"` or `"{fonts.sizes.ti
 text (`"1px solid {palette.border}"`), or an expression starting with `=`. Unknown roles and references and reference cycles
 raise `svg.errors.ThemeError` with the path of the value.
 
+`theme.keys(prefix)` lists the keys of a theme as rows: what is written, what it works out to, where it comes
+from (the theme that sets it, or the built-in file that declares it) and what it does. `theme.explain(key)`
+follows one key through every key it uses:
+
+```python
+import svgwriter as svg
+
+print(svg.themes.get("default").explain("palette.on_primary"))
+for row in svg.themes.get("paper").keys("dimensions.code"):
+    print(row.key, row.written, row.value, row.origin)
+```
+
+On the command line, `svgwriter theme keys paper --prefix dimensions` and
+`svgwriter theme explain paper palette.muted --color-scheme dark` do the same.
+
 ## Light and dark
 
-A theme can be paired with a dark theme, so a drawing follows the viewer's light or dark setting. `dark=` takes a
-theme, a registered name, or the changes (`palette`, `fonts`, `roles`, `motion`) over the light side, which then
-follow the light side's own changes:
+A theme holds both sides of a look. `color_scheme` on a document picks which one the output shows:
+
+- `None` (the default): the theme as it is, `default` light and `dracula` dark.
+- `"light"` or `"dark"`: that side everywhere, so `svg.Document(theme="paper", color_scheme="dark")` is Noir.
+- `"auto"`: SVG and HTML follow the viewer's light or dark setting. The dark side's rules go under
+  `@media (prefers-color-scheme: dark)`, so one file shows the right side in any browser; in notebooks the
+  drawing follows the notebook's own theme in VS Code and JupyterLab. Formats with one look (PNG, PDF,
+  PowerPoint, Word, ...) show the light side.
+
+`theme.side("dark")` is a side as a theme of its own; a theme with no dark side of its own borrows `default`'s.
+`theme.dark` and `theme.light` give the side a theme names itself (None when it names none, or already is that
+side). `dark=` gives
+your theme one: a theme, a registered name (its dark side), or the changes (`label`, `palette`, `fonts`, `roles`,
+`motion`) over the light side, which then follow the light side's own changes. Both sides share the theme's
+[dimensions](#dimensions).
 
 ```python
 import svgwriter as svg
 
 duo = svg.themes.get("paper").replace(name="duo", dark={
+    "label": "Duo Night",
     "palette": {"background": "#24201b", "foreground": "#efe6d8", "surface": "#2f2a23",
                 "primary": "#e0a37a", "accent": "#d9b45a"},
 })
 pictures = []
 for scheme in ("light", "dark"):
-    doc = svg.Document(220, 110, theme=duo)
-    doc.color_scheme = scheme                  # one side each, for this page
+    doc = svg.Document(220, 110, theme=duo, color_scheme=scheme)
     doc.rect(0, 0, 220, 110).as_role("background")
     doc.rect(16, 16, 110, 78, rx=8).as_role("box")
     doc.circle(170, 55, 30).as_role("shape")
-    doc.text(scheme, x=30, y=60).as_role("title")
+    doc.text(duo.side(scheme).label, x=30, y=60).as_role("title")
     pictures.append(doc)
+print(duo.dark.label, duo.side("light").label)
 ```
 
-SVG and HTML output write the dark side's rules under `@media (prefers-color-scheme: dark)`, so one file shows
-the right side in any browser. In notebooks the drawing follows the notebook's own theme in VS Code and
-JupyterLab (by the classes their pages carry), and the system setting elsewhere; the plain attributes
-written for viewers that drop style sheets (GitHub) show the light side, and the sheet wins wherever it is
-read. Formats with one look (PNG, PDF, PowerPoint, Word, ...) show the light side. `doc.color_scheme` picks:
-`"auto"` (the default) as above, or `"light"` or `"dark"` everywhere.
-
-A theme without a pairing still has a dark and a light side: `theme.side("dark")` is the paired theme, the theme
-itself when its background is already dark, else its counterpart among the built-in themes, found through what
-it extends:
-
-| Theme | Other side |
-| --- | --- |
-| `light` | `dark` |
-| `paper` | `noir` |
-| `alucard` | `dracula` |
-| `one-light` | `one-dark` |
-| any other light theme | `dark` |
-| any other dark theme | `light` |
-
-So `doc.color_scheme = "dark"` on a `light` document draws it in `dark`. Pair your theme with `dark=` to choose
-its dark side instead; a pair's own theme is its light side.
-
 Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
-light side. In a theme file, `dark` is a registered name or a table:
+light side, and Python code that reads `doc.theme.palette` gets the theme as it is; pass `theme.dark` to code
+that wants the dark colors. In a theme file, `dark` (or `light`, for a dark theme) is a registered name or a
+table, and `label` names a side:
 
 ```toml
 name = "duo"
 extends = "paper"
+
+[dark]
+label = "Duo Night"
 
 [dark.palette]
 background = "#24201b"
@@ -522,6 +541,45 @@ foreground = "#efe6d8"
 [dark.roles.box]
 stroke-width = 2
 ```
+
+A file that starts from one side writes `extends = {theme = "default", color_scheme = "dark"}`.
+
+## Dimensions
+
+Sizes are theme keys too. The `[dimensions]` table holds four base tokens, `radius` (8), `padding` (12), `gap`
+(8) and `line_height` (1.2), and the sizes of components worked out from them: a code block's `code.padding` is
+`{dimensions.padding}` and its `code.radius` is `={dimensions.radius} - 2`, a callout's `callout.radius` follows
+`radius`, a chart legend's gap is `={dimensions.gap} * 2`. A component parameter left at None takes the theme's
+value (`svg.CodeBlock(..., padding=None)` is `code.padding`), and one you pass wins. Change a base token and
+every size that follows it changes too:
+
+```python
+import svgwriter as svg
+
+roomy = svg.themes.get("default").replace(name="roomy", dimensions={"radius": 14, "padding": "1em",
+                                                                    "chart": {"bar": {"radius": 4}}})
+print(roomy.dimension("code.radius"), roomy.dimensions["code.padding"])
+print(roomy.explain("dimensions.code.radius"))
+with roomy:
+    snippet = svg.Document(240, 60)
+    snippet += svg.CodeBlock("print('rounder')")
+```
+
+```toml
+[dimensions]
+radius = 14
+padding = "1em"            # lengths take units: px, mm, pt, em (the text size)
+
+[dimensions.chart.bar]
+radius = 4
+```
+
+Every key has a kind (a length in user units, a plain number, a ratio from 0 to 1, an angle, a duration, a
+choice of names, a list) and a range; a value of the wrong kind or out of range is an error naming the key.
+Lengths written with units are converted (`em` against `fonts.sizes.text`), values may be `{dimensions.x}`
+references and `=` expressions, and an unknown key suggests the closest ones. A dark side keeps its theme's
+dimensions. `theme.dimensions` holds every value worked out, and the
+[theme key reference](../reference/theme-keys.md) lists them all with what they do.
 
 ## Part of a drawing in another theme
 
@@ -539,7 +597,7 @@ day = doc.group(svg.rect(16, 16, 180, 108, rx=10).as_role("box"),
 night = doc.group(svg.rect(224, 16, 180, 108, rx=10).as_role("box"),
                   svg.text("Night", x=240, y=56).as_role("title"), svg.text("plain text", x=240, y=96),
                   color_scheme="dark")
-print(night.color_scheme, doc.theme.side("dark").name)
+print(night.color_scheme, doc.theme.side("dark").label)
 ```
 
 - **What changes:** the roles inside take the scope's theme. A role that theme lacks keeps the document theme's
@@ -547,15 +605,14 @@ print(night.color_scheme, doc.theme.side("dark").name)
   `foreground` instead of black (text, icons in `currentColor`, plain shapes), unless a fill reaches the scope
   from around it.
 - **Nesting:** the nearest scope wins. Each scope takes what it does not set from around it: a group with
-  `theme="paper"` inside a `color_scheme="dark"` group shows the dark side of `paper`, which is `noir`.
+  `theme="paper"` inside a `color_scheme="dark"` group shows the dark side of `paper`, which is Noir.
 - **Sides:** `color_scheme="dark"` shows [`theme.side("dark")`](#light-and-dark) of the theme in effect; `"auto"`
-  (the default) follows what is around. A scope with a paired theme and no scheme of its own follows the viewer
-  as a paired document does.
+  (the default) follows what is around.
 - **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
-  too: a `card` in a dark scope gets the dark theme's shadow, a `sketch` scope wobbles only its own shapes.
+  too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
 
-The SVG keeps the classes: elements in a scope also carry its class (`theme-dark`) and the sheet adds rules after
-the document's own, such as `.theme-dark.theme-dark.role-box { ... }` (the class repeats so the rule outranks
+The SVG keeps the classes: elements in a scope also carry its class (`theme-default-dark`, from the side's label) and the sheet adds rules after
+the document's own, such as `.theme-default-dark.theme-default-dark.role-box { ... }` (the class repeats so the rule outranks
 every document-wide one). Notebook viewers that drop the sheet get the scope's values as attributes, images, PDF
 and office formats draw it, and a saved file opens with the scope again. A scope whose theme is not registered
 where the file is opened keeps the look it was saved with.
@@ -696,6 +753,11 @@ Every error is a `ThemeError` that names the key, and the file when one was load
 
 ## Errors and safety
 
+Reading a theme file stops at its first problem. `svg.Theme.check(path)`, or `svgwriter theme check FILE` on
+the command line, reports every problem at once, one line per key: invalid TOML, unknown keys with the closest
+names, values of the wrong kind or out of range with the column of the expression, cycles, and the keys that
+use a broken key (`palette.accent: uses palette.primary, which has an error`).
+
 Role values are checked once they resolve, so theme files are safe to take from untrusted sources:
 
 - A value that could leave its CSS declaration (braces, `;`, `<`, `>`, `@`, `\`, comments or unbalanced
@@ -723,7 +785,7 @@ Role values are checked once they resolve, so theme files are safe to take from 
 
 - `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it.
 - `with theme:` makes a theme the default for documents created in the block. It is a context variable,
-  so threads and async tasks each keep their own; outside any block the default is `light`.
+  so threads and async tasks each keep their own; outside any block the default is `default`.
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
   `theme.palette.primary` gives a single color.
 
@@ -760,7 +822,7 @@ A package ships themes through the `svgwriter.theme` entry-point group (see
 ## Theme files
 
 `theme.save(path)` writes TOML and `svg.Theme.open(path)` reads it. A file extends a registered theme
-(`light` unless `extends` says otherwise) and holds only literals, references and
+(`default` unless `extends` says otherwise) and holds only literals, references and
 [expressions](#expressions); nothing in it runs.
 
 ```toml
@@ -782,7 +844,8 @@ fill = "{palette.primary}"
 fill = "{palette.accent}"
 ```
 
-A file may also hold a [`[motion]`](#motion) table and a [`dark`](#light-and-dark) entry, and roles may give
+A file may also hold a `label`, a [`[motion]`](#motion) and a [`[dimensions]`](#dimensions) table and a
+[`dark`](#light-and-dark) entry, and roles may give
 `effect`, `path-effect`, `fill` and `stroke` as inline tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python element
 cannot be saved).
 
@@ -796,8 +859,8 @@ that holds it, so a dark variant repeats nothing it shares with the main theme. 
 extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
 `svg.Theme.open` reads such files, since `from_toml` has no folder to resolve against.
 
-`extends` also takes a list, applied in order with later entries winning: `extends = ["dark", "roles.toml"]`
-starts from `dark`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)
+`extends` also takes a list, applied in order with later entries winning: `extends = ["paper", "roles.toml"]`
+starts from `paper`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)
 over it. A listed file contributes only what it sets (and what it extends itself), so a file holding just
 `[roles]` adds roles without resetting the palette. Chains and cycle errors work as above, and `save` writes
 only what differs from the combined base.

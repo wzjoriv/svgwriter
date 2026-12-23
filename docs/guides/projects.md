@@ -116,7 +116,7 @@ current for a block, as a build does.
 name = "my-poster"          # output files are named after it; defaults to the folder name
 entry = "main:build"        # module:object; also "main.ipynb:build"
 size = "a4"                 # a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]
-theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "dark"
+theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "paper"
 fonts = "assets/fonts"      # folder whose .ttf/.otf/.ttc files are registered
 assets = "assets"           # folder that Project.asset() resolves against
 
@@ -157,7 +157,7 @@ table holds settings of other tools and is ignored, as in `pyproject.toml`.
 `[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can `extends = "theme.toml"` to hold only what differs (see
 [Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
-else the first entry) and `project.themes["default"].dark` any other. `svg.widgets.ThemePicker()` offers them as a
+else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemePicker()` offers them as a
 control, handing the page function the chosen `svg.Theme`:
 
 ```python
@@ -297,7 +297,7 @@ notebook. `project.explore(build)` puts the same drawing beside a live panel of 
 # project = svg.Project.load()
 # project.explore(build)                    # a panel of every control
 # project.draw(build, layout="60%")          # one still
-# project.theme, project.themes["default"].dark      # the loaded themes
+# project.theme, project.themes["dark"]      # the loaded themes
 ```
 
 ## Animations and components of your own

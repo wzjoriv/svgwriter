@@ -340,7 +340,7 @@ print(card.box.rx)
 
 A `Overlay` with one child is the plain box around it: the rect fits the child plus `padding` and fits
 again whenever the child changes. The shadow tokens are the theme's `card`, `raised` and `overlay`
-[elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `light`, solid
+[elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `default`, solid
 offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: color the
 children themselves, and give a `TextBlock` its text color with `text_fill=`.
 
