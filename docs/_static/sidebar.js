@@ -1,5 +1,16 @@
-// Keeps the left sidebar where it was when a page link is followed, instead of jumping back to the top.
+// Keeps the left sidebar where it was when a page link is followed, instead of jumping back to the top,
+// and lets the browser fetch a docs page while the pointer rests on its link.
 (() => {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "*/_downloads/*" } }] },
+                   eagerness: "moderate" }],
+    });
+    document.head.appendChild(rules);
+  }
+
   const KEY = "svgwriter-sidebar-scroll";
 
   function restore() {
