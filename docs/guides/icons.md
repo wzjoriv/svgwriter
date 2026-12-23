@@ -1,7 +1,7 @@
 # Icons
 
-`svg.icon(name)` places one of about seventy built-in icons: weather, interface controls, arrows and the
-`svg.paths` shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
+`svg.icon(name)` places one of about three hundred built-in icons, from interface controls, media and devices
+to travel, weather, health and the `svg.paths` shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
 icons from every set sit together and take their color from wherever they are placed. How icons differ from
 shapes, frames and layouts is in [Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components).
 
@@ -22,9 +22,44 @@ sheet = svg.icons.swatches()
 ```
 
 Names have a set and a name, joined by a dot: `weather.rain`, `ui.search`, `arrows.left`, `shapes.spiral`.
+
+| Set | What is in it |
+| --- | --- |
+| `ui` | actions and controls: search, settings, lock, filter, sort, link, bookmark, flag, tag, zoom, help |
+| `arrows` | straight, diagonal and turning arrows, chevrons, sync, swap, expand and collapse |
+| `text` | editor buttons: bold, italic, alignment, lists, indents, quote |
+| `layout` | windows, panels, columns, tiles, layers and the window buttons |
+| `media` | the player's controls, volume, microphone, camera, video, image, music |
+| `communication` | mail, inbox, chat, phone, send, reply, contact, megaphone |
+| `devices` | laptop, phone, tablet, watch, printer, keyboard, battery, network, chip |
+| `files` | pages, folders, archive, clipboard, cloud upload and download, code and its history |
+| `data` | database, table and the kinds of chart |
+| `commerce` | cart, bag, card, wallet, receipt, gift, store, price tag, delivery |
+| `travel` | map pin, map, compass, route, vehicles, globe, buildings, luggage, tickets |
+| `weather` | sun, moon, clouds, rain, snow, wind, sunrise, rainbow |
+| `nature` | leaf, tree, flower, mountain, flame, water, paw |
+| `people` | a person, a group, adding and removing someone, an identity card |
+| `time` | clock, calendar, timer, stopwatch, hourglass, alarm, history |
+| `education` | books, graduation cap, flask, atom, light bulb, puzzle |
+| `health` | heartbeat, first aid, pill, bandage, hospital |
+| `social` | like, comment, repost, hashtag, trophy, sparkles |
+| `shapes` | the `svg.paths` shapes ([below](#shapes-as-icons)) |
+
 The name alone finds an icon when no other icon ends with it, so `svg.icon("rain")` is
 `svg.icon("weather.rain")`; a name two icons share raises an error that lists both. A misspelled name
 suggests the closest ones.
+
+## Light, dark and system
+
+`weather.sun`, `weather.moon` and `ui.contrast` (a circle half solid) make the usual switch between a light
+look, a dark one and following the system:
+
+```python
+doc = svg.Document(112, 40)
+sun = doc.add(svg.icon("sun", size=32, color="#b45309")).translate(4, 4)
+moon = doc.add(svg.icon("moon", size=32, color="#4338ca")).right_of(sun, gap=6)
+doc.add(svg.icon("contrast", size=32, color="#1f2937")).right_of(moon, gap=6)
+```
 
 ## Shapes as icons
 
@@ -76,7 +111,7 @@ without a color takes its parent's. `stroke=` colors the filled shapes too. A th
 restyles every icon it is given to.
 
 `filled=True` draws the solid variant: suns, clouds, hearts, stars, the play and pause buttons and more.
-Shapes with a mark inside (`ui.info`, `ui.lock`, `ui.location`) cut the mark out of the solid shape. An icon
+Shapes with a mark inside (`ui.info`, `ui.lock`, `travel.location`) cut the mark out of the solid shape. An icon
 without a solid variant draws its outline.
 
 ## Named parts
