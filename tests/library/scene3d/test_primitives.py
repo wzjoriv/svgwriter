@@ -108,3 +108,54 @@ def test_new_primitives_are_registered_and_render() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=6)
     for mesh in (scene3d.box(radius=0.2), scene3d.prism(), scene3d.extrude(svg.rect(-1, -0.5, 2, 1, rx=0.3), 0.4)):
         assert scene3d.View3D(mesh, camera).faces
+
+
+SOLIDS = {"cylinder": lambda: scene3d.cylinder(1, 2), "cone": lambda: scene3d.cone(1, 2),
+          "pyramid": lambda: scene3d.pyramid(), "capsule": lambda: scene3d.capsule(0.5, 3),
+          "torus": lambda: scene3d.torus(1, 0.3)}
+
+
+@pytest.mark.parametrize("name", ["cylinder", "cone", "pyramid", "capsule"])
+def test_round_solids_face_outwards(name: str) -> None:
+    assert _faces_out(SOLIDS[name]())
+
+
+def test_torus_faces_point_away_from_its_tube() -> None:
+    ring = scene3d.torus(1, 0.3, segments=12, rings=8)
+    centers = np.array([ring.vertices[face].mean(axis=0) for face in ring.face_list()])
+    rim = centers.copy()
+    rim[:, 1] = 0
+    rim *= 1 / np.linalg.norm(rim, axis=1, keepdims=True)
+    assert ((ring.face_normals * (centers - rim)).sum(axis=1) > 0).all()
+
+
+def test_round_solids_keep_their_size() -> None:
+    sizes = {name: np.ptp(make().vertices, axis=0).round(6).tolist() for name, make in SOLIDS.items()}
+    assert sizes["cylinder"] == pytest.approx([2, 2, 2], abs=0.01) and sizes["capsule"] == pytest.approx([1, 3, 1], abs=0.01)
+    assert sizes["cone"][1] == 2.0 and sizes["torus"] == pytest.approx([2.6, 0.6, 2.6], abs=0.02)
+    assert scene3d.pyramid(3).face_sizes.tolist() == [3, 3, 3, 3]
+
+
+def test_round_solids_check_their_options() -> None:
+    with pytest.raises(ValueError, match="3 segments"):
+        scene3d.cylinder(segments=2)
+    with pytest.raises(ValueError, match="3 sides"):
+        scene3d.pyramid(2)
+    with pytest.raises(ValueError, match="thinner"):
+        scene3d.torus(0.5, 0.5)
+    with pytest.raises(ValueError, match="twice its radius"):
+        scene3d.capsule(0.5, 0.8)
+
+
+@pytest.mark.parametrize("name", list(SOLIDS))
+def test_round_solids_are_registered_render_and_reopen(name: str) -> None:
+    assert svg.registry.shape3d.get(name) is getattr(scene3d, name)
+    solid = SOLIDS[name]()
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=7)
+    doc = svg.Document(160, 120)
+    view = doc.add(scene3d.View3D(solid, camera, width=160, height=120))
+    assert view.faces
+    back = svg.Document.from_string(doc.to_string())[0]
+    assert isinstance(back, scene3d.View3D)
+    mesh = back.world if isinstance(back.world, scene3d.Mesh) else back.world.children[0]
+    assert np.allclose(mesh.vertices, solid.vertices) and np.array_equal(mesh.faces, solid.faces)

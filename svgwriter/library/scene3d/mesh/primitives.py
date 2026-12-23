@@ -1,6 +1,6 @@
 """
-Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude`` and ``text`` (also
-``svg.registry.shape3d``).
+Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude``, ``text``, ``cylinder``,
+``cone``, ``pyramid``, ``torus`` and ``capsule`` (also ``svg.registry.shape3d``).
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
     from ....types import ArrayLike, ColorLike, Geometry
 
-__all__ = ["box", "extrude", "plane", "prism", "sphere", "surface", "text"]
+__all__ = ["box", "capsule", "cone", "cylinder", "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _BOX_FACES = np.array([[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]])
 
@@ -459,3 +459,271 @@ def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Mater
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+
+
+def _ring(sides: int, radius: float, y: float) -> np.ndarray:
+    """*sides* corners round the y axis at height *y*, one side facing the front (+z), as in :func:`prism`."""
+    angle = 2 * np.pi * (np.arange(sides) + 0.5) / sides
+    return np.stack([radius * np.sin(angle), np.full(sides, y), radius * np.cos(angle)], axis=-1)
+
+
+def _clean(vertices: np.ndarray) -> np.ndarray:
+    return np.round(vertices, 15) + 0.0
+
+
+@SHAPES3D.register
+def cylinder(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS,
+             material: Material | str | None = None, name: str | None = None) -> Mesh:
+    """An upright round column, standing along y: a can, a pillar, a coin (with a small height).
+
+    Parameters
+    ----------
+    radius : float, optional
+        Radius. Defaults to 0.5.
+    height : float, optional
+        Length along y. Defaults to 1.
+    segments : int, optional
+        Faces around the side, at least 3. Defaults to 32.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        A *segments*-sided prism: a polygon at each end and a quad per segment.
+
+    Raises
+    ------
+    ValueError
+        If the radius or the height is not positive or there are fewer than 3 segments.
+
+    See Also
+    --------
+    prism : A column with a few flat sides.
+    capsule : A column with round ends.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> can = scene3d.cylinder(1, 2, segments=12)
+    >>> can.face_sizes.tolist()[:3], len(can.faces)
+    ([12, 12, 4], 14)
+    """
+    if segments < 3:
+        raise ValueError(f"a cylinder has at least 3 segments, got {segments}")
+    return prism(segments, radius, height, material=material, name=name)
+
+
+def _cone(sides: int, radius: float, height: float, material: Material | str | None, name: str | None) -> Mesh:
+    _positive(radius, height)
+    if sides < 3:
+        raise ValueError(f"a cone or pyramid has at least 3 sides, got {sides}")
+    base = _ring(sides, radius, -height / 2)
+    vertices = _clean(np.concatenate([base, [[0.0, height / 2, 0.0]]]))
+    order = np.arange(sides)
+    following = (order + 1) % sides
+    faces = [order[::-1].tolist(), *np.stack([order, following, np.full(sides, sides)], axis=-1).tolist()]
+    return Mesh(vertices, faces, material=material, name=name)
+
+
+@SHAPES3D.register
+def cone(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS,
+         material: Material | str | None = None, name: str | None = None) -> Mesh:
+    """A round base narrowing to a point straight above it, standing along y.
+
+    Parameters
+    ----------
+    radius : float, optional
+        Radius of the base. Defaults to 0.5.
+    height : float, optional
+        Length along y, base to tip. Defaults to 1.
+    segments : int, optional
+        Faces around the side, at least 3. Defaults to 32.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        The base polygon, facing down, and a triangle per segment meeting at the tip.
+
+    Raises
+    ------
+    ValueError
+        If the radius or the height is not positive or there are fewer than 3 segments.
+
+    See Also
+    --------
+    pyramid : A few flat sides instead of a round one.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> tip = scene3d.cone(1, 2, segments=8)
+    >>> tip.face_sizes.tolist()[:2], float(tip.vertices[:, 1].max())
+    ([8, 3], 1.0)
+    """
+    return _cone(segments, radius, height, material, name)
+
+
+@SHAPES3D.register
+def pyramid(sides: int = 4, radius: float = 0.5, height: float = 1.0, *, material: Material | str | None = None,
+            name: str | None = None) -> Mesh:
+    """A regular polygon base rising to a point, standing along y: square by default.
+
+    Parameters
+    ----------
+    sides : int, optional
+        Corners of the base, at least 3. Defaults to 4.
+    radius : float, optional
+        Distance from the axis to each corner of the base. Defaults to 0.5.
+    height : float, optional
+        Length along y, base to tip. Defaults to 1.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        The base, facing down, and a triangle per side; one side faces the front (+z).
+
+    Raises
+    ------
+    ValueError
+        If the radius or the height is not positive or there are fewer than 3 sides.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> scene3d.pyramid().face_sizes.tolist()
+    [4, 3, 3, 3, 3]
+    """
+    return _cone(sides, radius, height, material, name)
+
+
+@SHAPES3D.register
+def torus(radius: float = 0.5, tube: float = 0.2, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
+          material: Material | str | None = None, name: str | None = None) -> Mesh:
+    """A ring doughnut lying flat on the ground (the xz plane), its hole along y.
+
+    Parameters
+    ----------
+    radius : float, optional
+        From the center to the middle of the tube. Defaults to 0.5.
+    tube : float, optional
+        Radius of the tube, below *radius*. Defaults to 0.2.
+    segments : int, optional
+        Faces around the ring, at least 3. Defaults to 32.
+    rings : int, optional
+        Faces around the tube, at least 3. Defaults to 16.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        ``segments * rings`` quad faces.
+
+    Raises
+    ------
+    ValueError
+        If a radius is not positive, the tube is not thinner than the ring or there are too few faces.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> ring = scene3d.torus(1, 0.25, segments=8, rings=8)
+    >>> ring.faces.shape, np.ptp(ring.vertices, axis=0).round(6).tolist()
+    ((64, 4), [2.5, 0.5, 2.5])
+    """
+    _positive(radius, tube)
+    if tube >= radius:
+        raise ValueError(f"the tube ({tube}) must be thinner than the ring's radius ({radius})")
+    if segments < 3 or rings < 3:
+        raise ValueError(f"a torus needs segments >= 3 and rings >= 3, got {segments} and {rings}")
+    around = np.linspace(0, 2 * np.pi, segments, endpoint=False)[:, None]
+    across = np.linspace(0, 2 * np.pi, rings, endpoint=False)[None, :]
+    reach = radius + tube * np.cos(across)
+    vertices = _clean(np.stack([reach * np.sin(around), np.broadcast_to(tube * np.sin(across), (segments, rings)),
+                                reach * np.cos(around)], axis=-1).reshape(-1, 3))
+    step, band = np.meshgrid(np.arange(segments), np.arange(rings), indexing="ij")
+    after, next_band = (step + 1) % segments, (band + 1) % rings
+    faces = np.stack([step * rings + band, step * rings + next_band, after * rings + next_band, after * rings + band],
+                     axis=-1).reshape(-1, 4)
+    polygons = vertices[faces]
+    centers = polygons.mean(axis=1)
+    rim = np.stack([np.sin(around[:, 0]), np.zeros(segments), np.cos(around[:, 0])], axis=-1) * radius
+    outward = centers - np.repeat(rim, rings, axis=0)
+    inward = (face_normals(polygons) * outward).sum(axis=1) < 0
+    return Mesh(vertices, np.where(inward[:, None], faces[:, ::-1], faces), material=material, name=name)
+
+
+@SHAPES3D.register
+def capsule(radius: float = 0.25, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
+            material: Material | str | None = None, name: str | None = None) -> Mesh:
+    """A column with half a ball at each end, standing along y: a pill, a rounded post.
+
+    Parameters
+    ----------
+    radius : float, optional
+        Radius of the column and its round ends. Defaults to 0.25.
+    height : float, optional
+        Length along y, both ends included; at least twice the radius. Defaults to 1.
+    segments : int, optional
+        Faces around the column, at least 3. Defaults to 32.
+    rings : int, optional
+        Bands from end to end across the two round ends, at least 2. Defaults to 16.
+    material : Material or str, optional
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
+    name : str, optional
+        A name to find the mesh by. Defaults to None.
+
+    Returns
+    -------
+    Mesh
+        Quad faces: those of a sphere split at its equator, with one band of column between the halves.
+
+    Raises
+    ------
+    ValueError
+        If a size is not positive, the height is below twice the radius or there are too few faces.
+
+    See Also
+    --------
+    cylinder : Flat ends.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> pill = scene3d.capsule(0.5, 3, segments=8, rings=4)
+    >>> pill.faces.shape, np.ptp(pill.vertices, axis=0).round(6).tolist()
+    ((40, 4), [1.0, 3.0, 1.0])
+    """
+    _positive(radius, height)
+    if height < 2 * radius:
+        raise ValueError(f"a capsule is at least twice its radius tall, got height {height} and radius {radius}")
+    if segments < 3 or rings < 2:
+        raise ValueError(f"a capsule needs segments >= 3 and rings >= 2, got {segments} and {rings}")
+    half = max(int(rings) // 2, 1)
+    latitude = np.concatenate([np.linspace(-np.pi / 2, 0, half + 1), np.linspace(0, np.pi / 2, half + 1)])[:, None]
+    shift = np.where(np.arange(2 * half + 2) <= half, -(height / 2 - radius), height / 2 - radius)[:, None]
+    longitude = np.linspace(0, 2 * np.pi, segments, endpoint=False)[None, :]
+    count = 2 * half + 2
+    vertices = _clean(np.stack([radius * np.cos(latitude) * np.sin(longitude),
+                                np.broadcast_to(radius * np.sin(latitude) + shift, (count, segments)),
+                                radius * np.cos(latitude) * np.cos(longitude)], axis=-1).reshape(-1, 3))
+    ring, step = np.meshgrid(np.arange(count - 1), np.arange(segments), indexing="ij")
+    following = (step + 1) % segments
+    faces = np.stack([ring * segments + step, ring * segments + following,
+                      (ring + 1) * segments + following, (ring + 1) * segments + step], axis=-1).reshape(-1, 4)
+    return Mesh(vertices, _outward(vertices, faces), material=material, name=name)
