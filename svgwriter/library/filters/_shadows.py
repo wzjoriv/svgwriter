@@ -198,8 +198,8 @@ def bloom(radius: float = BLOOM_RADIUS, *, threshold: float = BLOOM_THRESHOLD, s
     ['feComponentTransfer', 'feColorMatrix', 'feGaussianBlur', 'feComposite']
     """
     slope = 1 / max(1 - threshold, 1e-6)
-    cut = {"slope": round(slope, 6), "intercept": round(-threshold * slope, 6)}
-    bright = FeComponentTransfer(*(kind(TransferType.LINEAR, **cut) for kind in (FeFuncR, FeFuncG, FeFuncB)),
+    cut, lift = round(slope, 6), round(-threshold * slope, 6)
+    bright = FeComponentTransfer(*(kind(TransferType.LINEAR, slope=cut, intercept=lift) for kind in (FeFuncR, FeFuncG, FeFuncB)),
                                  in_=StandardInput.SOURCE_GRAPHIC)
     shining = FeColorMatrix(ColorMatrixType.MATRIX, [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
                             in_=bright)

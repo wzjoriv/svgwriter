@@ -13,7 +13,6 @@ from typing import TYPE_CHECKING
 from ..._internal._presets import FILTERS
 from ...model.color.color import as_color
 from ...model.elements import FeOffset, Filter
-from ...model.elements.animation import AnimateTransform
 from ...model.elements.core import Element
 from ..gradients import blend
 from ..registry import effect
@@ -55,6 +54,8 @@ SHIFT_BACK = "0 0;1 0;0 0"
 
 def _drift(sheet: LinearGradient, values: str, duration: float) -> None:
     """Move *sheet* across its box through *values* endlessly, by its ``gradientTransform``."""
+    from ...model.elements.animation import AnimateTransform
+
     sheet.add(AnimateTransform("translate", attribute_name="gradientTransform", values=values, dur=duration,
                                repeat_count=INDEFINITE))
 

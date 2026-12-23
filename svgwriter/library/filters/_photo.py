@@ -575,11 +575,11 @@ def thermal(colors: Sequence[ColorLike] = THERMAL_COLORS, **kwargs: Any) -> Filt
     if len(ramp) < 2:  # noqa: PLR2004
         raise ValueError("thermal needs two or more colors, dark to bright")
     gray = FeColorMatrix(ColorMatrixType.MATRIX, _brightness_rows((1.0, 1.0, 1.0)), in_=StandardInput.SOURCE_GRAPHIC)
-    tables = {"red": [color.r for color in ramp], "green": [color.g for color in ramp],
-              "blue": [color.b for color in ramp]}
-    functions = {name: kind(TransferType.TABLE, table_values=[round(value, 6) for value in values])
-                 for (name, values), kind in zip(tables.items(), (FeFuncR, FeFuncG, FeFuncB), strict=True)}
-    return region(gray, FeComponentTransfer(**functions, in_=gray), margin="0%", extent="100%", **kwargs)
+    red, green, blue = ([round(value, 6) for value in channel] for channel in zip(*((c.r, c.g, c.b) for c in ramp), strict=True))
+    mapped = FeComponentTransfer(red=FeFuncR(TransferType.TABLE, table_values=red),
+                                 green=FeFuncG(TransferType.TABLE, table_values=green),
+                                 blue=FeFuncB(TransferType.TABLE, table_values=blue), in_=gray)
+    return region(gray, mapped, margin="0%", extent="100%", **kwargs)
 
 
 @filter
