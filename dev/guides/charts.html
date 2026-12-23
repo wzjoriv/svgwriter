@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -843,7 +844,7 @@ the accent color and grays the rest; <code class="docutils literal notranslate">
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">380</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">},</span> <span class="n">highlight</span><span class="o">=</span><span class="s2">"Q2"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>      <span class="c1"># the same chart, dark</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>      <span class="c1"># the same chart, dark</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

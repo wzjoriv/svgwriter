@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -476,8 +477,8 @@
           <section id="project-a-themed-card">
 <span id="36-project-a-themed-card"></span><h1>3.6 Project: a themed card<a class="headerlink" href="#project-a-themed-card" title="Link to this heading">¶</a></h1>
 <p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.ipynb"><code class="docutils literal notranslate"><span class="pre">themed_card.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.py"><code class="docutils literal notranslate"><span class="pre">themed_card.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_color_and_style/06_project_themed_card">the lesson folder</a></p>
-<p>You will build: a recipe card drawn once with roles and theme colors, then shown in the light theme, the dark
-theme and a tomato theme of your own, side by side.</p>
+<p>You will build: a recipe card drawn once with roles and theme colors, then shown in the default theme, its dark
+side and a tomato theme of your own, side by side.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">themed_card.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">themed_card.ipynb</span></code>.</p>
 <p>Skills from this module: gradients (lesson 1), color steps and readable ink (lesson 2), roles and built-in
 themes (lesson 3) and a theme of your own (lesson 4).</p>
@@ -494,7 +495,7 @@ the detail under the name.</p>
 <span class="n">STEPS</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Chop"</span><span class="p">,</span> <span class="s2">"2 tomatoes, 1 onion"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Fry"</span><span class="p">,</span> <span class="s2">"5 minutes in olive oil"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Simmer"</span><span class="p">,</span> <span class="s2">"20 minutes, then salt"</span><span class="p">)]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"light"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A recipe card colored only by *theme*."""</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">)</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">palette</span>
@@ -527,15 +528,16 @@ the detail under the name.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-110.svg"><img alt="Figure 1 of Project: a themed card" class="align-center" src="../../../_images/03-110.svg" style="width: 260px;" />
 </a>
-<p>The same card in the dark theme. Nothing in <code class="docutils literal notranslate"><span class="pre">recipe</span></code> changed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">recipe</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+<p>The same card in the dark side of <code class="docutils literal notranslate"><span class="pre">default</span></code>: <code class="docutils literal notranslate"><span class="pre">theme.dark</span></code> is that side as a theme of its own, so the colors
+<code class="docutils literal notranslate"><span class="pre">recipe</span></code> reads from <code class="docutils literal notranslate"><span class="pre">doc.theme.palette</span></code> are the dark ones. Nothing in <code class="docutils literal notranslate"><span class="pre">recipe</span></code> changed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">recipe</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-111.svg"><img alt="Figure 2 of Project: a themed card" class="align-center" src="../../../_images/05-111.svg" style="width: 260px;" />
 </a>
-<p>A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
+<p>A theme of your own: <code class="docutils literal notranslate"><span class="pre">default</span></code> with a deep tomato red (dark enough for white ink), an accent mixed in
 OKLCH and a serif font.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tomato</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tomato</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span>
     <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"primary"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
@@ -555,7 +557,7 @@ OKLCH and a serif font.</p>
 whole document and keeps its own theme on the sheet.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">GAP</span> <span class="o">=</span> <span class="mi">16</span>
 <span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">THEMES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">,</span> <span class="n">tomato</span><span class="p">]</span>
+<span class="n">THEMES</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">,</span> <span class="n">tomato</span><span class="p">]</span>
 <span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span> <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
@@ -567,7 +569,7 @@ Next: <a class="reference internal" href="../../04_images_and_effects/01_pixels/
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_themed_cards.svg"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="p">:</span>
     <span class="n">card</span> <span class="o">=</span> <span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
-    <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"06_card_</span><span class="si">{</span><span class="n">card</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.svg"</span><span class="p">)</span>
+    <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"06_card_</span><span class="si">{</span><span class="n">card</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">label</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="w"> </span><span class="s1">'-'</span><span class="p">)</span><span class="si">}</span><span class="s2">.svg"</span><span class="p">)</span>
 <span class="n">tomato</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_tomato.toml"</span><span class="p">)</span>
 </pre></div>
 </div>

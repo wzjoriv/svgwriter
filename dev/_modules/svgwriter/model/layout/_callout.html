@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -478,17 +479,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLOUT_SHAPE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">CALLOUT_PADDING</span><span class="p">,</span>
-    <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
-    <span class="n">CALLOUT_TAIL</span><span class="p">,</span>
-    <span class="n">CALLOUT_TAIL_OFFSET</span><span class="p">,</span>
-    <span class="n">CALLOUT_TARGET_GAP</span><span class="p">,</span>
-    <span class="n">POINTS</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLOUT_TAIL</span><span class="p">,</span> <span class="n">CALLOUT_TAIL_OFFSET</span><span class="p">,</span> <span class="n">POINTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._corners</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_per_corner</span><span class="p">,</span> <span class="n">is_per_side</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._layout_box</span><span class="w"> </span><span class="kn">import</span> <span class="n">single_length</span><span class="p">,</span> <span class="n">style_box</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span><span class="p">,</span> <span class="n">resolve</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._overlay</span><span class="w"> </span><span class="kn">import</span> <span class="n">Overlay</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pins</span><span class="w"> </span><span class="kn">import</span> <span class="n">point_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextBlock</span>
@@ -533,11 +528,13 @@
 <span class="sd">        An element the tip points at, just off its edge, wherever either of them moves (:attr:`target`).</span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    padding : length or sequence of lengths, optional</span>
-<span class="sd">        Space between the outline and the content. Defaults to 8.</span>
+<span class="sd">        Space between the outline and the content. Defaults to None, the theme's ``callout.padding`` dimension</span>
+<span class="sd">        (8 in ``default``).</span>
 <span class="sd">    fill : str, Color or paint, optional</span>
 <span class="sd">        Bubble fill. Defaults to the theme's ``"surface"`` role.</span>
 <span class="sd">    corner_radius : length, optional</span>
-<span class="sd">        Corner radius of the box. Defaults to 8.</span>
+<span class="sd">        Corner radius of the box. Defaults to None, the theme's ``callout.radius`` (8 in ``default``, which</span>
+<span class="sd">        follows ``dimensions.radius``).</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        `stroke`, `stroke_width`, `shadow`, `align`, `width`, `max_width` and the other :class:`Overlay` and</span>
 <span class="sd">        ``&lt;g&gt;`` arguments.</span>
@@ -568,7 +565,8 @@
 
     <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"shape"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="n">CALLOUT_SHAPE</span><span class="p">),</span> <span class="s2">"tail"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"tail"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"tail_offset"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"tail_offset"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-        <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"padding"</span><span class="p">,</span> <span class="n">CALLOUT_PADDING</span><span class="p">),</span> <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_bubble_radius"</span><span class="p">,</span> <span class="n">CALLOUT_RADIUS</span><span class="p">)}</span>
+        <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_padding_given"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_bubble_radius"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+    <span class="n">_padding_given</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -577,9 +575,9 @@
         <span class="n">tail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">tail_offset</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">target</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">padding</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">=</span> <span class="n">CALLOUT_PADDING</span><span class="p">,</span>
+        <span class="n">padding</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="s2">"surface"</span><span class="p">,</span>
-        <span class="n">corner_radius</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
+        <span class="n">corner_radius</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="n">shape</span>
@@ -587,8 +585,41 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">tail_offset</span> <span class="o">=</span> <span class="n">tail_offset</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">content</span> <span class="o">=</span> <span class="p">[</span><span class="n">TextBlock</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">children</span><span class="p">]</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">content</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">padding</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">fill</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="n">corner_radius</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">content</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">0</span> <span class="k">if</span> <span class="n">padding</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">padding</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">fill</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="n">corner_radius</span><span class="p">,</span>
+                         <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_padding_given</span> <span class="o">=</span> <span class="n">padding</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">target</span> <span class="o">=</span> <span class="n">target</span>
+
+    <span class="nd">@property</span>  <span class="c1"># type: ignore[override]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_padding</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PaddingLike</span><span class="p">:</span>
+        <span class="n">given</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_padding_given</span>
+        <span class="k">return</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="s2">"callout.padding"</span><span class="p">]</span> <span class="k">if</span> <span class="n">given</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">given</span>
+
+    <span class="nd">@_padding</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_padding</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_padding_given</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">padding</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PaddingLike</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Space between the outline and the content; None for the theme's ``callout.padding``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; say = svg.Callout("Hi")</span>
+<span class="sd">        &gt;&gt;&gt; say.padding</span>
+<span class="sd">        8</span>
+<span class="sd">        &gt;&gt;&gt; say.padding = 2</span>
+<span class="sd">        &gt;&gt;&gt; say.padding</span>
+<span class="sd">        2</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span>
+
+    <span class="nd">@padding</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">padding</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">edges</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span><span class="p">:</span>
@@ -715,8 +746,9 @@
         <span class="n">bx</span><span class="p">,</span> <span class="n">by</span> <span class="o">=</span> <span class="n">fx</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">fy</span> <span class="o">*</span> <span class="n">height</span>
         <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">box_exit</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">bx</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">by</span> <span class="o">-</span> <span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
         <span class="n">reach</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">ex</span><span class="p">,</span> <span class="n">by</span> <span class="o">-</span> <span class="n">ey</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">reach</span> <span class="o">&gt;</span> <span class="n">CALLOUT_TARGET_GAP</span><span class="p">:</span>
-            <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">ex</span> <span class="o">+</span> <span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">ex</span><span class="p">)</span> <span class="o">*</span> <span class="n">CALLOUT_TARGET_GAP</span> <span class="o">/</span> <span class="n">reach</span><span class="p">,</span> <span class="n">ey</span> <span class="o">+</span> <span class="p">(</span><span class="n">by</span> <span class="o">-</span> <span class="n">ey</span><span class="p">)</span> <span class="o">*</span> <span class="n">CALLOUT_TARGET_GAP</span> <span class="o">/</span> <span class="n">reach</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="s2">"callout.target_gap"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">reach</span> <span class="o">&gt;</span> <span class="n">gap</span><span class="p">:</span>
+            <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">ex</span> <span class="o">+</span> <span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">ex</span><span class="p">)</span> <span class="o">*</span> <span class="n">gap</span> <span class="o">/</span> <span class="n">reach</span><span class="p">,</span> <span class="n">ey</span> <span class="o">+</span> <span class="p">(</span><span class="n">by</span> <span class="o">-</span> <span class="n">ey</span><span class="p">)</span> <span class="o">*</span> <span class="n">gap</span> <span class="o">/</span> <span class="n">reach</span>
         <span class="k">return</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">ex</span><span class="p">,</span> <span class="n">ey</span><span class="p">)</span>
 
     <span class="nd">@property</span>
@@ -812,7 +844,8 @@
         <span class="n">tip</span> <span class="o">=</span> <span class="p">(</span><span class="n">fx</span> <span class="o">*</span> <span class="n">width</span> <span class="o">+</span> <span class="n">resolve</span><span class="p">(</span><span class="n">offset</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scale</span><span class="p">),</span> <span class="n">fy</span> <span class="o">*</span> <span class="n">height</span> <span class="o">+</span> <span class="n">resolve</span><span class="p">(</span><span class="n">offset</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scale</span><span class="p">))</span>
         <span class="n">corner_radius</span> <span class="o">=</span> <span class="n">single_length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"corner_radius"</span><span class="p">))</span>
         <span class="n">outline</span> <span class="o">=</span> <span class="n">callout</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">),</span> <span class="n">tail</span><span class="o">=</span><span class="n">tip</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_shape</span><span class="p">,</span>
-                          <span class="n">corner_radius</span><span class="o">=</span><span class="n">CALLOUT_RADIUS</span> <span class="k">if</span> <span class="n">corner_radius</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">resolve</span><span class="p">(</span><span class="n">corner_radius</span><span class="p">,</span> <span class="n">scale</span><span class="p">))</span>
+                          <span class="n">corner_radius</span><span class="o">=</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="s2">"callout.radius"</span><span class="p">]</span> <span class="k">if</span> <span class="n">corner_radius</span> <span class="ow">is</span> <span class="kc">None</span>
+                          <span class="k">else</span> <span class="n">resolve</span><span class="p">(</span><span class="n">corner_radius</span><span class="p">,</span> <span class="n">scale</span><span class="p">))</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"d"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">rect</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"d"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">d</span><span class="p">:</span>
             <span class="n">rect</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span></div>

@@ -1,8 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="90" viewBox="0 0 360 90" version="1.1">
-  <style type="text/css">@font-face { font-family: "Example Icons"; src: url(data:font/otf;base64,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) format("opentype"); font-weight: 400; font-style: normal; font-stretch: 100%; }</style>
-  <rect x="0" y="0" width="360" height="90" fill="#0f172a"/>
-  <text x="24" y="66" fill="#fbbf24" font-family="Example Icons" font-size="56">&#57344;</text>
-  <text x="108" y="66" fill="#fbbf24" font-family="Example Icons" font-size="56">&#57345;</text>
-  <text x="192" y="66" fill="#fbbf24" font-family="Example Icons" font-size="56">&#57346;</text>
-  <text x="276" y="66" fill="#fbbf24" font-family="Example Icons" font-size="56">&#57347;</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" version="1.1">
+  <style id="s495697_svgwriter-theme" type="text/css">.s495697_role-card { fill:#f8f8f8;stroke:#d3d3d3;stroke-width:1px }
+.s495697_role-background { fill:#ffffff;stroke:none }
+.s495697_role-shape { fill:#004b8d;stroke:none }
+.s495697_role-dot { fill:#004b8d;stroke:#004b8d;stroke-width:1px }
+.s495697_role-arrow-line { fill:none;stroke:#222222;stroke-width:2px }
+.s495697_role-text { fill:#222222;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:400 }
+.s495697_role-title { fill:#004b8d;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }
+.s495697_role-caption { fill:#5f5f5f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:11px;font-weight:400 }
+.s495697_role-label { fill:#ffffff;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:700 }</style>
+  <rect x="0" y="0" width="320" height="220" rx="12" class="s495697_role-background" fill="#ffffff" stroke="none"/>
+  <text x="20" y="38" class="s495697_role-title" fill="#004b8d" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">Pipeline</text>
+  <text class="s495697_role-caption" transform="translate(20.7388 57.5176)" fill="#5f5f5f" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="11px" font-weight="400">theme: Print</text>
+  <rect x="0" y="0" width="76" height="50" rx="0" class="s495697_role-card" transform="translate(20.8086 91.6572)" fill="#f8f8f8" stroke="#d3d3d3" stroke-width="1px"/>
+  <text class="s495697_role-text" transform="translate(44.8838 121.8525)" fill="#222222" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">read</text>
+  <rect x="0" y="0" width="76" height="50" rx="0" class="s495697_role-card" transform="translate(124.8086 91.6572)" fill="#f8f8f8" stroke="#d3d3d3" stroke-width="1px"/>
+  <path d="M101.8086 116.6572 L119.8086 116.6572 M114.6124 119.6572 L119.8086 116.6572 M114.6124 113.6572 L119.8086 116.6572" fill="none" class="s495697_role-arrow-line" stroke="#222222" stroke-width="2px"/>
+  <text class="s495697_role-text" transform="translate(146.8809 121.8525)" fill="#222222" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">draw</text>
+  <rect x="0" y="0" width="76" height="50" rx="0" class="s495697_role-card" transform="translate(228.8086 91.6572)" fill="#f8f8f8" stroke="#d3d3d3" stroke-width="1px"/>
+  <path d="M205.8086 116.6572 L223.8086 116.6572 M218.6124 119.6572 L223.8086 116.6572 M218.6124 113.6572 L223.8086 116.6572" fill="none" class="s495697_role-arrow-line" stroke="#222222" stroke-width="2px"/>
+  <text class="s495697_role-text" transform="translate(253.2905 120.0376)" fill="#222222" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="400">save</text>
+  <circle cx="0" cy="0" r="5" class="s495697_role-dot" transform="translate(26 192)" fill="#004b8d" stroke="#004b8d" stroke-width="1px"/>
+  <circle cx="0" cy="0" r="5" class="s495697_role-dot" transform="translate(42 192)" fill="#004b8d" stroke="#004b8d" stroke-width="1px"/>
+  <circle cx="0" cy="0" r="5" class="s495697_role-dot" transform="translate(58 192)" fill="#004b8d" stroke="#004b8d" stroke-width="1px"/>
+  <rect x="0" y="0" width="80" height="24" rx="12" class="s495697_role-shape" transform="translate(220 180)" fill="#004b8d" stroke="none"/>
+  <text class="s495697_role-label" transform="translate(241.9634 197.1816)" fill="#ffffff" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="14px" font-weight="700">done</text>
+  <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" class="s495697_role-shape" transform="translate(290.6852 34)" fill="#004b8d" stroke="none"/>
 </svg>

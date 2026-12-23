@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -935,12 +936,12 @@
 <span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
 <span class="sd">    ...     project = svg.Project.new(f"{folder}/card")</span>
 <span class="sd">    ...     _ = (project.root / "svgwriter.toml").write_text(</span>
-<span class="sd">    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\ndark = "dark"\\n')</span>
-<span class="sd">    ...     _ = (project.root / "theme.toml").write_text('extends = "light"\\n')</span>
+<span class="sd">    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\nnight = "dracula"\\n')</span>
+<span class="sd">    ...     _ = (project.root / "theme.toml").write_text('extends = "default"\\n')</span>
 <span class="sd">    ...     with svg.Project.load(project.root):</span>
 <span class="sd">    ...         choice = svg.widgets.ThemePicker()</span>
-<span class="sd">    ...         print(choice.labels, choice.initial, choice.argument("dark").name)</span>
-<span class="sd">    ('light', 'dark') light dark</span>
+<span class="sd">    ...         print(choice.labels, choice.initial, choice.argument("night").name)</span>
+<span class="sd">    ('light', 'night') light dracula</span>
 <span class="sd">    """</span>
 
     <span class="n">options</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>

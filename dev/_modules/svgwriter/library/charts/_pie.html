@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -477,10 +478,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHART_HEIGHT</span><span class="p">,</span> <span class="n">CHART_WIDTH</span><span class="p">,</span> <span class="n">DONUT_HOLE</span><span class="p">,</span> <span class="n">PIE_LABEL_GAP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHART_HEIGHT</span><span class="p">,</span> <span class="n">CHART_WIDTH</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span><span class="p">,</span> <span class="n">series_table</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">paint</span><span class="p">,</span> <span class="n">value_text</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">highlighted</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">text_width</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">dimension</span><span class="p">,</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">highlighted</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">text_width</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Donut"</span><span class="p">,</span> <span class="s2">"Pie"</span><span class="p">]</span>
 
@@ -611,12 +612,14 @@
         <span class="n">size</span> <span class="o">=</span> <span class="n">font_size</span><span class="p">(</span><span class="s2">"chart.tick"</span><span class="p">)</span>
         <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mi">2</span>
         <span class="n">room_x</span><span class="p">,</span> <span class="n">room_y</span> <span class="o">=</span> <span class="n">cx</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cy</span> <span class="o">-</span> <span class="mi">2</span>
+        <span class="n">label_gap</span> <span class="o">=</span> <span class="n">dimension</span><span class="p">(</span><span class="s2">"pie.label_gap"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
             <span class="n">widest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">text_width</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"chart.tick"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">categories</span><span class="p">)</span>
-            <span class="n">room_x</span> <span class="o">-=</span> <span class="n">widest</span> <span class="o">+</span> <span class="n">PIE_LABEL_GAP</span>
-            <span class="n">room_y</span> <span class="o">-=</span> <span class="n">size</span> <span class="o">+</span> <span class="n">PIE_LABEL_GAP</span>
+            <span class="n">room_x</span> <span class="o">-=</span> <span class="n">widest</span> <span class="o">+</span> <span class="n">label_gap</span>
+            <span class="n">room_y</span> <span class="o">-=</span> <span class="n">size</span> <span class="o">+</span> <span class="n">label_gap</span>
         <span class="n">outer</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">room_x</span><span class="p">,</span> <span class="n">room_y</span><span class="p">),</span> <span class="mf">8.0</span><span class="p">)</span>
-        <span class="n">inner</span> <span class="o">=</span> <span class="n">outer</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hole</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">0.95</span><span class="p">)</span>
+        <span class="n">hole</span> <span class="o">=</span> <span class="n">dimension</span><span class="p">(</span><span class="s2">"donut.hole"</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hole</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hole</span><span class="p">)</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">outer</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">0.95</span><span class="p">)</span>
         <span class="n">picked</span> <span class="o">=</span> <span class="n">highlighted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highlight</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">categories</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
         <span class="n">slices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -631,7 +634,7 @@
             <span class="n">middle</span> <span class="o">=</span> <span class="n">angle</span> <span class="o">+</span> <span class="n">sweep</span> <span class="o">/</span> <span class="mi">2</span>
             <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">middle</span><span class="p">),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">middle</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
-                <span class="n">reach</span> <span class="o">=</span> <span class="n">outer</span> <span class="o">+</span> <span class="n">PIE_LABEL_GAP</span>
+                <span class="n">reach</span> <span class="o">=</span> <span class="n">outer</span> <span class="o">+</span> <span class="n">label_gap</span>
                 <span class="n">anchor</span> <span class="o">=</span> <span class="s2">"middle"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.25</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"start"</span> <span class="k">if</span> <span class="n">dx</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"end"</span><span class="p">)</span>
                 <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cx</span> <span class="o">+</span> <span class="n">reach</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">reach</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">+</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.35</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dy</span><span class="p">))</span>
                                    <span class="o">+</span> <span class="p">(</span><span class="n">size</span> <span class="o">*</span> <span class="mf">0.7</span> <span class="k">if</span> <span class="n">dy</span> <span class="o">&gt;</span> <span class="mf">0.75</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"chart.tick"</span><span class="p">,</span> <span class="n">anchor</span><span class="p">))</span>
@@ -658,7 +661,8 @@
 <span class="sd">    data, labels, width, height, highlight, values, names, start, format, caption, colors</span>
 <span class="sd">        As for :class:`Pie`.</span>
 <span class="sd">    hole : float, optional</span>
-<span class="sd">        Radius of the hole as a share of the radius. Defaults to 0.6.</span>
+<span class="sd">        Radius of the hole as a share of the radius. Defaults to None, the theme's ``chart.donut.hole``</span>
+<span class="sd">        dimension (0.6 in ``default``).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -668,7 +672,7 @@
 <span class="sd">    '70%'</span>
 <span class="sd">    """</span>
 
-    <span class="n">hole</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DONUT_HOLE</span></div>
+    <span class="n">hole</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 </pre></div>
         </article>

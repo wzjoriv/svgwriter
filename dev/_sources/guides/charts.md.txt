@@ -309,7 +309,7 @@ import svgwriter as svg
 doc = svg.Document(380, 240)
 doc.rect(0, 0, 380, 240).as_role("background")
 doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
-doc.theme = svg.themes.get("dark")      # the same chart, dark
+doc.theme = svg.themes.get("default").dark      # the same chart, dark
 ```
 
 ## Many points

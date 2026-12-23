@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -467,10 +468,10 @@
 <span class="sd">Theme scopes: elements that show their subtree in another theme, or in one side of the theme in effect</span>
 <span class="sd">(``el.theme``, ``el.color_scheme``), resolved while a document is written.</span>
 
-<span class="sd">Each distinct look a tree's scopes show gets a class (``theme-dark``). While the tree is written, every element</span>
-<span class="sd">of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each role</span>
-<span class="sd">(``.theme-dark.theme-dark.role-box``), repeated so they outrank the document's own role rules; the nearest scope</span>
-<span class="sd">wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,</span>
+<span class="sd">Each distinct look a tree's scopes show gets a class (``theme-default-dark``). While the tree is written, every</span>
+<span class="sd">element of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each</span>
+<span class="sd">role (``.theme-default-dark.theme-default-dark.role-box``), repeated so they outrank the document's own role rules;</span>
+<span class="sd">the nearest scope wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,</span>
 <span class="sd">the scope's ink for the unstyled content inside it.</span>
 <span class="sd">"""</span>
 
@@ -523,7 +524,7 @@
 <span class="sd">    theme : Theme</span>
 <span class="sd">        The theme the scope shows.</span>
 <span class="sd">    paired : bool</span>
-<span class="sd">        Whether it follows the viewer: the theme's :attr:`~Theme.dark` side under ``prefers-color-scheme``.</span>
+<span class="sd">        Whether it follows the viewer: the theme's dark side under ``prefers-color-scheme`` (``"auto"``).</span>
 <span class="sd">    name : str</span>
 <span class="sd">        The class its elements take while the tree is written.</span>
 <span class="sd">    roots : list of Element</span>
@@ -594,7 +595,7 @@
 <div class="viewcode-block" id="set_scheme">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.scopes.set_scheme">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">set_scheme</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is in effect."""</span>
+<span class="w">    </span><span class="sd">"""Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is around it."""</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">==</span> <span class="n">COLOR_SCHEMES</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
         <span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">SCOPE_SCHEME_KEY</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span>
@@ -608,16 +609,23 @@
 
 <div class="viewcode-block" id="shown_theme">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.scopes.shown_theme">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">shown_theme</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Theme</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The theme *scheme* shows of *theme*, and whether it follows the viewer (``"auto"`` with a dark pairing)."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shown_theme</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Theme</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The theme *scheme* shows of *theme*, and whether it follows the viewer.</span>
+
+<span class="sd">    None shows the theme as it is; ``"auto"`` its light side, with the dark side following the viewer; ``"light"``</span>
+<span class="sd">    and ``"dark"`` that side.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">scheme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">theme</span><span class="p">,</span> <span class="kc">False</span>
     <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="n">COLOR_SCHEMES</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="n">theme</span><span class="p">,</span> <span class="n">theme</span><span class="o">.</span><span class="n">dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">light</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">light</span><span class="p">,</span> <span class="n">light</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">light</span>
     <span class="k">return</span> <span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">scheme</span><span class="p">),</span> <span class="kc">False</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_class_of</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">paired</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">taken</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="n">base</span> <span class="o">=</span> <span class="n">SCOPE_CLASS_PREFIX</span> <span class="o">+</span> <span class="p">(</span><span class="n">_UNSAFE_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">"theme"</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">SCOPE_CLASS_PREFIX</span> <span class="o">+</span> <span class="p">(</span><span class="n">_UNSAFE_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">theme</span><span class="o">.</span><span class="n">label</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">"theme"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">paired</span><span class="p">:</span>
         <span class="n">base</span> <span class="o">+=</span> <span class="s2">"-auto"</span>
     <span class="n">name</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="n">base</span><span class="p">,</span> <span class="mi">1</span>
@@ -630,7 +638,7 @@
 
 <div class="viewcode-block" id="find_scopes">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.scopes.find_scopes">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">find_scopes</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Scope</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_scopes</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Scope</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The scopes under *root* of a document showing *theme* in *scheme*, outermost first.</span>
 
 <span class="sd">    An element opens a scope when it has its own theme or color scheme; what it leaves unset comes from around</span>
@@ -640,8 +648,8 @@
 <span class="sd">    ----------</span>
 <span class="sd">    theme : Theme</span>
 <span class="sd">        The document's theme.</span>
-<span class="sd">    scheme : {"auto", "light", "dark"}</span>
-<span class="sd">        The document's color scheme.</span>
+<span class="sd">    scheme : {"auto", "light", "dark"} or None</span>
+<span class="sd">        The document's color scheme; None shows the theme as it is.</span>
 <span class="sd">    root : Element</span>
 <span class="sd">        The tree.</span>
 
@@ -655,8 +663,8 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.scopes import find_scopes</span>
 <span class="sd">    &gt;&gt;&gt; root = svg.Svg(svg.group(svg.rect(0, 0, 1, 1).as_role("box"), color_scheme="dark"))</span>
-<span class="sd">    &gt;&gt;&gt; [(scope.name, scope.theme.name, len(scope.members)) for scope in find_scopes(svg.themes.light, "auto", root)]</span>
-<span class="sd">    [('theme-dark', 'dark', 2)]</span>
+<span class="sd">    &gt;&gt;&gt; [(scope.name, scope.theme.label, len(scope.members)) for scope in find_scopes(svg.themes.default, None, root)]</span>
+<span class="sd">    [('theme-default-dark', 'Default Dark', 2)]</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
@@ -667,7 +675,7 @@
     <span class="n">document</span> <span class="o">=</span> <span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">shown</span><span class="p">),</span> <span class="n">paired</span><span class="p">)</span>
     <span class="n">scopes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">],</span> <span class="n">Scope</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">taken</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-    <span class="n">stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">Theme</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Scope</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="n">root</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+    <span class="n">stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">Theme</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">Scope</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="n">root</span><span class="p">,</span> <span class="n">theme</span><span class="p">,</span> <span class="n">scheme</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
     <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
         <span class="n">element</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">scope</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
         <span class="n">attributes</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">attributes</span>

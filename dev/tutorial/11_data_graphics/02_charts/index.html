@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -476,7 +477,7 @@
           <section id="charts">
 <span id="112-charts"></span><h1>11.2 Charts<a class="headerlink" href="#charts" title="Link to this heading">¶</a></h1>
 <p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/02_charts/charts.ipynb"><code class="docutils literal notranslate"><span class="pre">charts.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/02_charts/charts.py"><code class="docutils literal notranslate"><span class="pre">charts.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/11_data_graphics/02_charts">the lesson folder</a></p>
-<p>You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme
+<p>You will build: a small dashboard of native charts with a title and a legend, restyled in the dark side of its theme
 (edited through the charts’ parameters and named parts), and a matplotlib figure dropped into a drawing.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">charts.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">charts.ipynb</span></code>. The matplotlib cell is skipped
 when matplotlib is not installed.</p>
@@ -544,10 +545,10 @@ and a title, put together with the layouts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-128.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-128.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-129.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-129.svg" style="width: 480px;" />
 </a>
-<p>Colors come from the document’s theme, so one line switches the whole board to dark.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+<p>Colors come from the document’s theme, so one line switches the whole board to the theme’s dark side.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
 <span class="n">doc</span>
 </pre></div>
 </div>

@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -550,14 +551,11 @@ and <code class="docutils literal notranslate"><span class="pre">contrast</span>
 </a>
 <p>A theme has a palette too. <code class="docutils literal notranslate"><span class="pre">doc.theme.palette</span></code> names the colors by job (<code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>,
 <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> for ink on the primary color), so drawings can use the theme’s colors by role.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">background</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#0f766e
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> #ffffff #ffffff
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#0f766e #ffffff #ffffff
 </pre></div>
 </div>
 <p>Everything together on one card: the theme’s primary color, its tints, an OKLCH blend and readable labels.

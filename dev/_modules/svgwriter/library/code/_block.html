@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -476,11 +477,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">Group</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CODE_PADDING</span><span class="p">,</span> <span class="n">CODE_RADIUS</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">,</span> <span class="n">TAB_SIZE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TAB_SIZE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._highlight</span><span class="w"> </span><span class="kn">import</span> <span class="n">Token</span><span class="p">,</span> <span class="n">split</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">CodeLook</span><span class="p">,</span> <span class="n">draw_lines</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CodeBlock"</span><span class="p">,</span> <span class="s2">"highlighted_lines"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_given</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">theme_value</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">value</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">highlighted_lines</span><span class="p">(</span><span class="n">highlight</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
@@ -524,15 +530,17 @@
 <span class="sd">    highlight : int or collection of int, optional</span>
 <span class="sd">        Numbers of lines to mark with a band across the block (counted from `start`). Defaults to ().</span>
 <span class="sd">    padding : float, optional</span>
-<span class="sd">        Space around the code, in user units. Defaults to 12.</span>
+<span class="sd">        Space around the code, in user units. Defaults to None, the theme's ``code.padding`` dimension (12 in</span>
+<span class="sd">        ``default``).</span>
 <span class="sd">    line_height : float, optional</span>
-<span class="sd">        Distance between baselines as a multiple of the font size. Defaults to 1.5.</span>
+<span class="sd">        Distance between baselines as a multiple of the font size. Defaults to None, the theme's</span>
+<span class="sd">        ``code.line_height`` (1.5 in ``default``).</span>
 <span class="sd">    tab_size : int, optional</span>
 <span class="sd">        Columns between tab stops. Defaults to 4.</span>
 <span class="sd">    background : bool, optional</span>
 <span class="sd">        Draw the rounded background (the ``code.background`` role). Defaults to True.</span>
 <span class="sd">    corner_radius : float, optional</span>
-<span class="sd">        Corner radius of the background. Defaults to 6.</span>
+<span class="sd">        Corner radius of the background. Defaults to None, the theme's ``code.radius`` (6 in ``default``).</span>
 <span class="sd">    min_width : float, optional</span>
 <span class="sd">        Least width of the block, so a band or background can span a wider box. Defaults to 0.</span>
 <span class="sd">    **attributes</span>
@@ -557,7 +565,9 @@
 <span class="sd">    ``code.keyword``, ``code.string``, ``code.comment``, ``code.number``, ``code.constant``,</span>
 <span class="sd">    ``code.function``, ``code.type``, ``code.decorator``, ``code.operator``, ``code.punctuation``,</span>
 <span class="sd">    ``code.inserted``, ``code.deleted``, ``code.prompt``, ``code.output`` and ``code.error``; the line</span>
-<span class="sd">    numbers are ``code.gutter``, the bands ``code.highlight``. A theme sets any of them.</span>
+<span class="sd">    numbers are ``code.gutter``, the bands ``code.highlight``. A theme sets any of them, and its</span>
+<span class="sd">    ``[dimensions.code]`` table sets the sizes left at None (``padding``, ``radius``, ``line_height``,</span>
+<span class="sd">    ``gutter_gap``).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -582,11 +592,11 @@
     <span class="n">start</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">prompt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">highlight</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">()</span>
-    <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CODE_PADDING</span>
-    <span class="n">line_height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_HEIGHT</span>
+    <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">line_height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">tab_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">TAB_SIZE</span>
     <span class="n">background</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CODE_RADIUS</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">min_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
 
     <span class="nd">@property</span>
@@ -626,9 +636,12 @@
         <span class="n">given_size</span><span class="p">,</span> <span class="n">given_family</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"font-size"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"font-family"</span><span class="p">)</span>
         <span class="n">size</span><span class="p">,</span> <span class="n">family</span> <span class="o">=</span> <span class="n">CodeLook</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">given_size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">font_size</span><span class="p">(</span><span class="n">given_size</span><span class="p">),</span>
                                      <span class="kc">None</span> <span class="k">if</span> <span class="n">given_family</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">given_family</span><span class="p">))</span>
-        <span class="n">look</span> <span class="o">=</span> <span class="n">CodeLook</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line_height</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">padding</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line_numbers</span><span class="p">),</span>
-                        <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">),</span> <span class="n">highlighted_lines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highlight</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">background</span><span class="p">),</span>
-                        <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">corner_radius</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_width</span><span class="p">))</span>
+        <span class="n">sizes</span> <span class="o">=</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span>
+        <span class="n">look</span> <span class="o">=</span> <span class="n">CodeLook</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="n">_given</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line_height</span><span class="p">,</span> <span class="n">sizes</span><span class="p">[</span><span class="s2">"code.line_height"</span><span class="p">]),</span>
+                        <span class="n">_given</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">padding</span><span class="p">,</span> <span class="n">sizes</span><span class="p">[</span><span class="s2">"code.padding"</span><span class="p">]),</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line_numbers</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">),</span>
+                        <span class="n">highlighted_lines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highlight</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">background</span><span class="p">),</span>
+                        <span class="n">_given</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">corner_radius</span><span class="p">,</span> <span class="n">sizes</span><span class="p">[</span><span class="s2">"code.radius"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_width</span><span class="p">),</span>
+                        <span class="nb">float</span><span class="p">(</span><span class="n">sizes</span><span class="p">[</span><span class="s2">"code.gutter_gap"</span><span class="p">]))</span>
         <span class="n">drawn</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">draw_lines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tokens</span><span class="p">(),</span> <span class="n">look</span><span class="p">)</span>
         <span class="n">body</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">drawn</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role_name</span><span class="p">(</span><span class="s2">"code"</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">given_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Show" href="show.html"><link rel="prev" title="Themes" href="theme.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Show" href="show.html"><link rel="prev" title="Theme keys" href="theme-keys.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
@@ -624,9 +625,9 @@ as a still instead, so what you see matches what you did; <code class="docutils 
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Story</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">Story</span><span class="o">.</span><span class="n">height</span>
 <span class="go">(1080.0, 1920.0)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
-<span class="gp">... </span>    <span class="n">theme</span> <span class="o">=</span> <span class="s2">"dark"</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Night</span><span class="p">()</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'dark'</span>
+<span class="gp">... </span>    <span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">default</span><span class="o">.</span><span class="n">dark</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Night</span><span class="p">()</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">label</span>
+<span class="go">'Default Dark'</span>
 </pre></div>
 </div>
 <dl class="py attribute">
@@ -1948,14 +1949,14 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="theme.html">
+          <a class="prev-page" href="theme-keys.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Themes</div>
+                <div class="title">Theme keys</div>
                 
               </div>
             </a>

@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="497" height="195" viewBox="-8.5 -8.5 497 195" version="1.1">
-  <style id="sdb7f6e_svgwriter-theme" type="text/css">.sdb7f6e_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sdb7f6e_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.sdb7f6e_role-frame-screen { fill:#ffffff;stroke:none }
-.sdb7f6e_role-frame-chrome { fill:#edeeef;stroke:none }
-.sdb7f6e_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.sdb7f6e_role-frame-control { fill:#bcbfc2;stroke:none }
-.sdb7f6e_role-code-prompt { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
-.sdb7f6e_role-code-output { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+  <style id="s479e72_svgwriter-theme" type="text/css">.s479e72_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s479e72_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s479e72_role-frame-screen { fill:#ffffff;stroke:none }
+.s479e72_role-frame-chrome { fill:#edeeef;stroke:none }
+.s479e72_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s479e72_role-frame-control { fill:#bcbfc2;stroke:none }
+.s479e72_role-code-prompt { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.s479e72_role-code-output { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
 /* theme scopes */
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-frame-screen { fill:#111827;stroke:none }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-frame-chrome { fill:#222937;stroke:none }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-frame-control { fill:#515662;stroke:none }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-code-prompt { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
-.sdb7f6e_theme-dark.sdb7f6e_theme-dark.sdb7f6e_role-code-output { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-frame-screen { fill:#111827;stroke:none }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-frame-chrome { fill:#222937;stroke:none }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-frame-control { fill:#515662;stroke:none }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-code-prompt { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.s479e72_theme-default-dark.s479e72_theme-default-dark.s479e72_role-code-output { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
   <defs>
-    <clipPath id="sdb7f6e_clipPath1">
+    <clipPath id="s479e72_clipPath1">
       <rect x="0" y="0" width="480" height="178" rx="10"/>
     </clipPath>
-    <clipPath id="sdb7f6e_clipPath2">
+    <clipPath id="s479e72_clipPath2">
       <rect x="0" y="38" width="480" height="140"/>
     </clipPath>
   </defs>
-  <g svgwriter:color-scheme="dark" class="sdb7f6e_role-scope sdb7f6e_theme-dark" fill="#e5e7eb" color="#e5e7eb">
-    <rect x="0" y="0" width="480" height="178" rx="10" class="sdb7f6e_role-frame-chrome" fill="#edeeef" stroke="none"/>
-    <g clip-path="url(#sdb7f6e_clipPath1)">
-      <g clip-path="url(#sdb7f6e_clipPath2)">
-        <rect x="0" y="38" width="480" height="140" class="sdb7f6e_role-frame-screen" fill="#ffffff" stroke="none"/>
+  <g svgwriter:color-scheme="dark" class="s479e72_role-scope s479e72_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="0" y="0" width="480" height="178" rx="10" class="s479e72_role-frame-chrome" fill="#edeeef" stroke="none"/>
+    <g clip-path="url(#s479e72_clipPath1)">
+      <g clip-path="url(#s479e72_clipPath2)">
+        <rect x="0" y="38" width="480" height="140" class="s479e72_role-frame-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(0 38)">
           <g>
-            <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;$ pip install pysvgwriter\nInstalled pysvgwriter\n$ &quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:&quot;$ &quot;,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:14.0,&quot;line_height&quot;:1.45,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:6.0,&quot;min_width&quot;:0.0}" svgwriter:hash="42b296036b3432de">
-              <g class="sdb7f6e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+            <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;$ pip install pysvgwriter\nInstalled pysvgwriter\n$ &quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:&quot;$ &quot;,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:14.0,&quot;line_height&quot;:1.45,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="42b296036b3432de">
+              <g class="s479e72_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
                 <rect x="0" y="0" width="238.7178" height="88.9" fill="none" stroke="none"/>
-                <text x="14" y="29.05" xml:space="preserve"><tspan class="sdb7f6e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>pip install pysvgwriter</text>
-                <text x="14" y="49.35" xml:space="preserve"><tspan class="sdb7f6e_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">Installed pysvgwriter</tspan></text>
-                <text x="14" y="69.65" xml:space="preserve"><tspan class="sdb7f6e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan></text>
+                <text x="14" y="29.05" xml:space="preserve"><tspan class="s479e72_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>pip install pysvgwriter</text>
+                <text x="14" y="49.35" xml:space="preserve"><tspan class="s479e72_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">Installed pysvgwriter</tspan></text>
+                <text x="14" y="69.65" xml:space="preserve"><tspan class="s479e72_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan></text>
               </g>
             </g>
-            <rect x="30.8574" y="56.35" width="8.4" height="16.8" class="sdb7f6e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+            <rect x="30.8574" y="56.35" width="8.4" height="16.8" class="s479e72_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
           </g>
         </g>
       </g>
-      <rect x="0" y="37" width="480" height="1" class="sdb7f6e_role-frame-control" fill="#bcbfc2" stroke="none"/>
+      <rect x="0" y="37" width="480" height="1" class="s479e72_role-frame-control" fill="#bcbfc2" stroke="none"/>
       <g>
-        <g class="sdb7f6e_role-frame-control" fill="#bcbfc2" stroke="none">
+        <g class="s479e72_role-frame-control" fill="#bcbfc2" stroke="none">
           <circle cx="20" cy="19" r="6"/>
           <circle cx="40" cy="19" r="6"/>
           <circle cx="60" cy="19" r="6"/>
         </g>
-        <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="sdb7f6e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">zsh</text>
+        <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="s479e72_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">zsh</text>
       </g>
     </g>
-    <rect x="0" y="0" width="480" height="178" rx="10" class="sdb7f6e_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="0" width="480" height="178" rx="10" class="s479e72_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>

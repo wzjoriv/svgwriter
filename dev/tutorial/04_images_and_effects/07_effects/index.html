@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -565,7 +566,7 @@ Any filter also works as an effect of the same name: <code class="docutils liter
 <span class="n">goo</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-16.png"><img alt="Figure 4 of Effects" class="align-center" src="../../../_images/09-16.png" style="width: 240px;" />
+<a class="reference internal image-reference" href="../../../_images/09-17.png"><img alt="Figure 4 of Effects" class="align-center" src="../../../_images/09-17.png" style="width: 240px;" />
 </a>
 <p>Path effects reshape an outline into a new path: <code class="docutils literal notranslate"><span class="pre">roughen(6,</span> <span class="pre">2)</span></code> redraws it in 6-unit pieces that wobble up
 to 2 units, <code class="docutils literal notranslate"><span class="pre">dash(6,</span> <span class="pre">4)</span></code> cuts it into 6-unit dashes with 4-unit gaps, and <code class="docutils literal notranslate"><span class="pre">taper(1,</span> <span class="pre">8,</span> <span class="pre">1)</span></code> makes a brush
@@ -581,7 +582,7 @@ stroke 1 unit wide at the ends and 8 in the middle.</p>
 <span class="n">strokes</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-112.svg"><img alt="Figure 5 of Effects" class="align-center" src="../../../_images/11-112.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/11-113.svg"><img alt="Figure 5 of Effects" class="align-center" src="../../../_images/11-113.svg" style="width: 420px;" />
 </a>
 <p>Make your own: <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.effect</span></code> registers a function by name, and it works like the built-in ones.
 (<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code> and <code class="docutils literal notranslate"><span class="pre">marker</span></code> do the same.)</p>

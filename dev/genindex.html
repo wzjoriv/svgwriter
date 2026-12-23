@@ -396,6 +396,7 @@
 <li class="toctree-l2"><a class="reference internal" href="reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/widgets.html">Widgets</a></li>
@@ -1934,14 +1935,14 @@
 </li>
         <li><a href="reference/presets.html#svgwriter.library.markers.diamond">diamond() (in module svgwriter.library.markers)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.DIFFERENCE">DIFFERENCE (BlendMode attribute)</a>
 
         <ul>
           <li><a href="reference/ops.html#svgwriter.ops.BooleanOperation.DIFFERENCE">(BooleanOperation attribute)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.difference">difference() (Angle method)</a>
 
         <ul>
@@ -1956,7 +1957,11 @@
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Quantity.dimension">dimension (Quantity property)</a>
 </li>
+        <li><a href="reference/theme.html#svgwriter.model.theme.Theme.dimension">dimension() (Theme method)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.quantities.dimension_name">dimension_name() (in module svgwriter.model.units.quantities)</a>
+</li>
+        <li><a href="reference/theme.html#svgwriter.model.theme.Theme.dimensions">dimensions (Theme property)</a>
 </li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Bar.direction">direction (Bar attribute)</a>
 
@@ -3415,6 +3420,8 @@
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Rule.label">(Rule attribute)</a>
 </li>
+          <li><a href="reference/theme.html#svgwriter.model.theme.Theme.label">(Theme property)</a>
+</li>
         </ul></li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Label3D">Label3D (class in svgwriter.library.scene3d)</a>
 </li>
@@ -3562,6 +3569,8 @@
 </li>
         <li><a href="reference/types.html#svgwriter.types.LigatureKeyword">LigatureKeyword (in module svgwriter.types)</a>
 </li>
+        <li><a href="reference/theme.html#svgwriter.model.theme.Theme.light">light (Theme property)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeDistantLight.light_vector">light_vector() (FeDistantLight method)</a>
 
         <ul>
@@ -3572,10 +3581,10 @@
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.LIGHTEN">LIGHTEN (BlendMode attribute)</a>
 </li>
-        <li><a href="reference/color.html#svgwriter.Color.lighten">lighten() (Color method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/color.html#svgwriter.Color.lighten">lighten() (Color method)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.StyleKeywords.lighting_color">lighting_color (StyleKeywords attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.LightSource">LightSource (class in svgwriter.model.elements.filters)</a>
@@ -4331,9 +4340,11 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.CalcMode.PACED">PACED (CalcMode attribute)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.padding">padding (CodeBlock attribute)</a>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Callout.padding">padding (Callout property)</a>
 
         <ul>
+          <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.padding">(CodeBlock attribute)</a>
+</li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.padding">(Layout property)</a>
 </li>
         </ul></li>
@@ -5314,6 +5325,8 @@
         <li><a href="reference/video.html#svgwriter.motion.video.Scene">Scene (class in svgwriter.motion.video)</a>
 </li>
         <li><a href="reference/errors.html#svgwriter.errors.SceneError">SceneError</a>
+</li>
+        <li><a href="reference/theme.html#svgwriter.model.theme.Theme.schema">schema (Theme property)</a>
 </li>
         <li><a href="reference/theme.html#svgwriter.model.theme.scopes.Scope">Scope (class in svgwriter.model.theme.scopes)</a>
 </li>
@@ -7428,10 +7441,10 @@
           <li><a href="reference/ops.html#svgwriter.ops.wiggle">(in module svgwriter.ops)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.effects.wind">wind() (in module svgwriter.library.effects)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/components.html#svgwriter.library.mockups.Window">Window (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.windows">windows (ClipboardFormat attribute)</a>
@@ -7447,6 +7460,8 @@
 </li>
         </ul></li>
         <li><a href="reference/color.html#svgwriter.Color.with_alpha">with_alpha() (Color method)</a>
+</li>
+        <li><a href="reference/color.html#svgwriter.Color.with_lightness">with_lightness() (Color method)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.PathData.with_nodes">with_nodes() (PathData method)</a>
 </li>

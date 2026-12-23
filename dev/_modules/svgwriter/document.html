@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/widgets.html">Widgets</a></li>
@@ -534,7 +535,10 @@
 <span class="sd">    theme : Theme or str, optional</span>
 <span class="sd">        Styles elements marked with ``as_role``. Defaults to None, which keeps the theme that wrote</span>
 <span class="sd">        the theme sheet of an existing `root`, else takes :meth:`Theme.current() &lt;svgwriter.Theme.current&gt;`</span>
-<span class="sd">        (``"light"`` outside a ``with theme:`` block).</span>
+<span class="sd">        (``"default"`` outside a ``with theme:`` block).</span>
+<span class="sd">    color_scheme : {"light", "dark", "auto"}, optional</span>
+<span class="sd">        The side of the theme the output shows (see :attr:`color_scheme`): ``theme="paper", color_scheme="dark"``</span>
+<span class="sd">        draws Noir. Defaults to None, the theme as it is.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Forwarded to :class:`~svgwriter.model.elements.Svg`.</span>
 
@@ -580,7 +584,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Svg</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">release_scopes</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">release_role_filters</span><span class="p">,</span> <span class="n">sheet_theme</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">set_document_theme</span>
@@ -602,6 +606,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">chosen</span> <span class="ow">or</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">chosen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">set_document_theme</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># the fallback may still change, so as_role waits for output</span>
+        <span class="k">if</span> <span class="n">color_scheme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">color_scheme</span> <span class="o">=</span> <span class="n">color_scheme</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">:</span> <span class="n">Stack</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="n">Stack</span><span class="p">([</span><span class="n">root</span><span class="p">])</span>
         <span class="n">attach_cursor</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stack</span><span class="p">)</span>
 
@@ -648,7 +654,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; doc = svg.Document(60, 40, theme="dark")</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(60, 40, color_scheme="dark")</span>
 <span class="sd">        &gt;&gt;&gt; _ = doc.circle(20, 20, 10, fill=doc.linear_gradient())</span>
 <span class="sd">        &gt;&gt;&gt; twin = doc.clone()</span>
 <span class="sd">        &gt;&gt;&gt; twin.to_string() == doc.to_string(), twin.theme is doc.theme</span>

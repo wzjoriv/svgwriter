@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -480,7 +481,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._callouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Outline</span><span class="p">,</span> <span class="n">outline_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
     <span class="n">CROSS_THICKNESS_RATIO</span><span class="p">,</span>
     <span class="n">HEART_CURVES</span><span class="p">,</span>
     <span class="n">HEART_MIDLINE</span><span class="p">,</span>
@@ -596,7 +596,7 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">tail</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">shape</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span> <span class="o">=</span> <span class="n">CALLOUT_SHAPE</span><span class="p">,</span>
-    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
+    <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a speech bubble whose tail points at *tail*.</span>
@@ -618,7 +618,8 @@
 <span class="sd">        ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.</span>
 <span class="sd">        Defaults to ``"speech"``.</span>
 <span class="sd">    corner_radius : float, optional</span>
-<span class="sd">        Radius of the body's corners, for the outlines that round them. Defaults to 8.0.</span>
+<span class="sd">        Radius of the body's corners, for the outlines that round them. Defaults to None, the theme's</span>
+<span class="sd">        ``callout.radius`` dimension (8 in ``default``).</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.</span>
 
@@ -645,6 +646,10 @@
 <span class="sd">    &gt;&gt;&gt; str(callout(0, 0, 100, 40, tail=(20, 70), shape="thought").d).count("Z")</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">corner_radius</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
+        <span class="n">corner_radius</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="s2">"callout.radius"</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">outline_data</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="p">(</span><span class="n">tail</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tail</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">corner_radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 

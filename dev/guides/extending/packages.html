@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/widgets.html">Widgets</a></li>
@@ -521,7 +522,7 @@ laid out:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># avatar/looks.py</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"avatar"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#f59e0b"</span><span class="p">})</span>
+<span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"avatar"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#f59e0b"</span><span class="p">})</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">blush</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#fda4af"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -580,7 +581,7 @@ way; <a class="reference internal" href="../../development/registries.html"><spa
 <section id="when-entries-load">
 <h2>When entries load<a class="headerlink" href="#when-entries-load" title="Link to this heading">¶</a></h2>
 <p>Entry points load the first time a registry is listed or asked for a name it does not have, so they
-cost nothing until then, and a built-in lookup such as <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;dark&quot;)</span></code> never loads them. A plugin
+cost nothing until then, and a built-in lookup such as <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;default&quot;).dark</span></code> never loads them. A plugin
 that fails to import is reported once as a <code class="docutils literal notranslate"><span class="pre">RuntimeWarning</span></code> naming the entry point, and the rest of
 svgwriter keeps working.</p>
 <p>A package with a command line of its own ships it as its own console script

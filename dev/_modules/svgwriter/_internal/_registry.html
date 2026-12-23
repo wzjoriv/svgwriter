@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -551,7 +552,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; "dark" in svg.registry.theme.list(), svg.registry.theme.group</span>
+<span class="sd">    &gt;&gt;&gt; "paper" in svg.registry.theme.list(), svg.registry.theme.group</span>
 <span class="sd">    (True, 'svgwriter.theme')</span>
 <span class="sd">    """</span>
 
@@ -572,7 +573,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_plugins_loaded</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_loading</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">renamed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="w">        </span><span class="sd">"""Former built-in names and their current ones, named by the unknown-name error."""</span>
+<span class="w">        </span><span class="sd">"""Former built-in names and their current ones, named by the unknown-name error; a value with ``=`` is</span>
+<span class="sd">        the whole new spelling (``"theme='paper', color_scheme='dark'"``)."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">origins</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="w">        </span><span class="sd">"""The module that registered each built-in entry, by name."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_user_origins</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -776,7 +778,10 @@
 <span class="sd">        "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
-            <span class="k">return</span> <span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; it is now </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">renamed</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">if</span> <span class="s2">"="</span> <span class="ow">in</span> <span class="n">now</span><span class="p">:</span>
+                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is now </span><span class="si">{</span><span class="n">now</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; it is now </span><span class="si">{</span><span class="n">now</span><span class="si">!r}</span><span class="s2">"</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
         <span class="n">close</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">SUGGESTIONS</span><span class="p">)</span>
         <span class="n">hint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; did you mean </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">))</span><span class="si">}</span><span class="s2">?"</span> <span class="k">if</span> <span class="n">close</span> <span class="k">else</span> <span class="s2">""</span>
@@ -855,7 +860,7 @@
 <span class="w">    </span><span class="sd">"""A read-only view of a registry: the entries by name, built-in and registered ones alike.</span>
 
 <span class="sd">    Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry</span>
-<span class="sd">    under ``svg.registry.&lt;kind&gt;``. An entry is also an attribute (``svg.themes.dark``).</span>
+<span class="sd">    under ``svg.registry.&lt;kind&gt;``. An entry is also an attribute (``svg.themes.default.dark``).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -865,9 +870,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.themes.get("dark") is svg.themes.dark is svg.registry.theme.get("dark")</span>
+<span class="sd">    &gt;&gt;&gt; svg.themes.get("paper") is svg.themes.paper is svg.registry.theme.get("paper")</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; "dark" in svg.themes, hasattr(svg.themes, "register")</span>
+<span class="sd">    &gt;&gt;&gt; "paper" in svg.themes, hasattr(svg.themes, "register")</span>
 <span class="sd">    (True, False)</span>
 <span class="sd">    """</span>
 
@@ -905,7 +910,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.themes.get("dark") is svg.themes.dark</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.get("default").dark is svg.themes.default.dark</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
@@ -948,7 +953,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; "dark" in svg.themes.list()</span>
+<span class="sd">        &gt;&gt;&gt; "paper" in svg.themes.list()</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">list</span><span class="p">()</span></div>

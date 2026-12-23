@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
@@ -1087,7 +1088,7 @@ have <code class="docutils literal notranslate"><span class="pre">{{</span> <spa
 <span class="sig-name descname"><span class="pre">presets</span></span><a class="headerlink" href="#svgwriter.tools.project.presets" title="Link to this definition">¶</a></dt>
 <dd><p>the entries by name, built-in and registered ones alike.</p>
 <p>Catalogs (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.renderers</span></code>) look entries up; adding one goes through the registry
-under <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>. An entry is also an attribute (<code class="docutils literal notranslate"><span class="pre">svg.themes.dark</span></code>).</p>
+under <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>. An entry is also an attribute (<code class="docutils literal notranslate"><span class="pre">svg.themes.default.dark</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>registry</strong> (<a class="reference internal" href="registry.html#svgwriter.registry.Registry" title="svgwriter.registry.Registry"><em>Registry</em></a>) – The registry viewed.</p>
@@ -1095,9 +1096,9 @@ under <code class="docutils literal notranslate"><span class="pre">svg.registry.
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">dark</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">paper</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">)</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="s2">"register"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"paper"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="p">,</span> <span class="s2">"register"</span><span class="p">)</span>
 <span class="go">(True, False)</span>
 </pre></div>
 </div>

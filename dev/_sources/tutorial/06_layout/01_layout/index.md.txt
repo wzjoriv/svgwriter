@@ -61,7 +61,7 @@ display = svg.HStack(svg.Spacer(), svg.text("1,234.5", font_size=32).as_role("ti
                      padding=(10, 14), fill="surface", corner_radius=10)
 card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
                   fill="background", corner_radius=20)
-doc = svg.Document(theme="dark")
+doc = svg.Document(color_scheme="dark")
 doc += card
 doc.save("01_calculator.svg")
 states = [doc.clone()]
@@ -163,7 +163,7 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
     return card
 
 
-shelf = svg.Document(theme="light")
+shelf = svg.Document(theme="default")
 shelf += svg.HStack(
     tag("Honeycrisp apples", 2, 49, "$0.16 / oz", "LOCAL", "#dcfce7", "#15803d", 1),
     tag("Sourdough loaf", 5, 99, "$0.25 / oz", "FRESH", "#e0f2fe", "#1d4ed8", 2),
@@ -215,7 +215,7 @@ notes = svg.Cascade(
 )
 bubble = svg.Callout("Three things before noon, and the tags come first.", width=150, tail="left",
                      tail_offset=(-18, 10), stroke="#44403c", font_size=13)
-desk = svg.Document(theme="light")
+desk = svg.Document(theme="default")
 desk += svg.HStack(notes, bubble, gap=40, padding=24, align="center", fill="#f5f5f4")
 desk.save("01_callouts.svg")
 desk
@@ -233,7 +233,7 @@ outline as a plain path. Next: [6.2 Components](../02_components/index.md) makes
 that survive saving.
 
 ```python
-kinds = svg.Document(theme="light")
+kinds = svg.Document(theme="default")
 kinds += svg.HStack(*(svg.Callout(name.title(), shape=name, stroke="#44403c", font_size=13, tail_offset=(18, 22))
                       for name in ("speech", "rect", "round", "thought", "shout")),
                     gap=28, padding=(20, 24, 40, 24), align="start", fill="#f5f5f4")

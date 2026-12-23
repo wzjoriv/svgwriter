@@ -13,7 +13,7 @@ import svgwriter as svg
 ```
 
 A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
-This one is the light theme with a white background, near-black ink, one blue accent and a big title.
+This one is the default theme with a white background, near-black ink, one blue accent and a big title.
 `slide` returns the slide and its title, so the rest of the slide can be placed from the title. The
 subtitle's `baseline_left` hangs from the title's: four tenths of the title size for its descenders, then a
 subtitle line and a half, so every slide has the same spacing.
@@ -21,7 +21,7 @@ subtitle line and a half, so every slide has the same spacing.
 ```python
 WIDTH, HEIGHT, MARGIN = 480, 270, 36
 INK, ACCENT = "#0b0f19", "#2563eb"
-THEME = svg.themes.get("light").replace(
+THEME = svg.themes.get("default").replace(
     name="launch", palette={"background": "#ffffff", "surface": "#ffffff", "border": "#d1d5db",
                             "primary": INK, "foreground": INK, "accent": ACCENT},
     fonts={"sizes": {"title": 30, "subtitle": 12, "text": 13}})

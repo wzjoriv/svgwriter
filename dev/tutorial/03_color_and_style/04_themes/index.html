@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -487,12 +488,13 @@ Roles bring effects too: <code class="docutils literal notranslate"><span class=
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">220</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">card</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"light"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A small diagram drawn only with roles."""</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">card</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A small diagram drawn only with roles, in one side of a theme."""</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="n">color_scheme</span><span class="p">)</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="k">if</span> <span class="n">color_scheme</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">color_scheme</span><span class="p">)</span>
     <span class="n">frame</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
     <span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Pipeline"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
-    <span class="n">caption</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"theme: </span><span class="si">{</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">caption</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"theme: </span><span class="si">{</span><span class="n">shown</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
     <span class="n">previous</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"read"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">,</span> <span class="s2">"save"</span><span class="p">):</span>
         <span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">76</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"card"</span><span class="p">)</span>
@@ -521,29 +523,37 @@ Roles bring effects too: <code class="docutils literal notranslate"><span class=
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-1.png"><img alt="Figure 1 of Themes" class="align-center" src="../../../_images/03-1.png" style="width: 320px;" />
 </a>
-<p>The same drawing in other built-in themes: <code class="docutils literal notranslate"><span class="pre">dark</span></code>, <code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">mono</span></code> and <code class="docutils literal notranslate"><span class="pre">brutalist</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+<p>Every built-in theme is a family with a light and a dark side. <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> shows the dark one
+(<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> follows the viewer’s own setting), so the drawing needs no second version.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-1.png"><img alt="Figure 2 of Themes" class="align-center" src="../../../_images/05-1.png" style="width: 320px;" />
 </a>
+<p>The same drawing in other built-in themes: <code class="docutils literal notranslate"><span class="pre">paper</span></code> and its dark side Noir, <code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">mono</span></code> and
+<code class="docutils literal notranslate"><span class="pre">brutalist</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">)</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/07-1.png"><img alt="Figure 3 of Themes" class="align-center" src="../../../_images/07-1.png" style="width: 320px;" />
+</a>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="s2">"print"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/06-1.svg"><img alt="Figure 3 of Themes" class="align-center" src="../../../_images/06-1.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/08-1.svg"><img alt="Figure 4 of Themes" class="align-center" src="../../../_images/08-1.svg" style="width: 320px;" />
 </a>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="s2">"mono"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-1.png"><img alt="Figure 4 of Themes" class="align-center" src="../../../_images/07-1.png" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/09-11.png"><img alt="Figure 5 of Themes" class="align-center" src="../../../_images/09-11.png" style="width: 320px;" />
 </a>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="p">(</span><span class="s2">"brutalist"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/08-1.png"><img alt="Figure 5 of Themes" class="align-center" src="../../../_images/08-1.png" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/10-1.png"><img alt="Figure 6 of Themes" class="align-center" src="../../../_images/10-1.png" style="width: 320px;" />
 </a>
-<p>Each theme gives its roles a signature effect, subtle by default: <code class="docutils literal notranslate"><span class="pre">noir</span></code> and <code class="docutils literal notranslate"><span class="pre">dracula</span></code> let the title glow,
-the dark themes put a soft halo on <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">sketch</span></code> draws outlines with a wobble. Layouts take part
+<p>Each theme gives its roles a signature effect, subtle by default: Noir and <code class="docutils literal notranslate"><span class="pre">dracula</span></code> let the title glow,
+the dark sides put a soft halo on <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">sketch</span></code> draws outlines with a wobble. Layouts take part
 through their box: <code class="docutils literal notranslate"><span class="pre">shadow=&quot;card&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raised&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;overlay&quot;</span></code> floats the whole stack.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">panel</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A stack floating on the theme's `raised` elevation, with a glowing accent bar."""</span>
@@ -560,30 +570,41 @@ through their box: <code class="docutils literal notranslate"><span class="pre">
 <span class="n">panel</span><span class="p">(</span><span class="s2">"dracula"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/10-1.png"><img alt="Figure 6 of Themes" class="align-center" src="../../../_images/10-1.png" style="width: 241px;" />
+<a class="reference internal image-reference" href="../../../_images/12-11.png"><img alt="Figure 7 of Themes" class="align-center" src="../../../_images/12-11.png" style="width: 241px;" />
 </a>
-<p>Every theme side by side. <code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code> names them all, and a <code class="docutils literal notranslate"><span class="pre">Grid</span></code> (module 6) lays the cards out,
-four to a row. Each card is a whole document, and keeps its own theme on the sheet.</p>
+<p>Every theme side by side. <code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code> names the families, <code class="docutils literal notranslate"><span class="pre">theme.side(&quot;dark&quot;)</span></code> gives a family’s
+dark side and its <code class="docutils literal notranslate"><span class="pre">label</span></code> the name to show (<code class="docutils literal notranslate"><span class="pre">Noir</span></code>, <code class="docutils literal notranslate"><span class="pre">One</span> <span class="pre">Dark</span></code>); themes with no dark side of their own
+borrow <code class="docutils literal notranslate"><span class="pre">default</span></code>’s, so each look appears once. A <code class="docutils literal notranslate"><span class="pre">Grid</span></code> (module 6) lays the cards out, four to a row.
+Each card is a whole document, and keeps its own theme on the sheet.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">GAP</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">looks</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Each distinct look, by label: its theme and side, in registration order."""</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">list</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">):</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">side</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">side</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">sheet</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""One card per theme in a grid, in registration order."""</span>
+<span class="w">    </span><span class="sd">"""One card per look in a grid."""</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-    <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">card</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">list</span><span class="p">()),</span> <span class="n">columns</span><span class="o">=</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">card</span><span class="p">(</span><span class="o">*</span><span class="n">look</span><span class="p">)</span> <span class="k">for</span> <span class="n">look</span> <span class="ow">in</span> <span class="n">looks</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">columns</span><span class="o">=</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
 
 
 <span class="n">sheet</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/12-1.svg"><img alt="Figure 7 of Themes" class="align-center" src="../../../_images/12-1.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/14-1.svg"><img alt="Figure 8 of Themes" class="align-center" src="../../../_images/14-1.svg" style="width: 480px;" />
 </a>
 <p>Save the sheet and one file per theme. Next: <a class="reference internal" href="../05_custom_themes/index.html"><span class="std std-doc">3.5 Custom themes</span></a> makes a theme
 of your own.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_themes.svg"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">list</span><span class="p">():</span>
-    <span class="n">card</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"04_theme_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.svg"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="n">looks</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">card</span><span class="p">(</span><span class="o">*</span><span class="n">look</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"04_theme_</span><span class="si">{</span><span class="n">label</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="w"> </span><span class="s1">'-'</span><span class="p">)</span><span class="si">}</span><span class="s2">.svg"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

@@ -33,12 +33,12 @@ TITLE_END, OUTRO_START, END = 4.0, 27.0, 31.0
 ## One theme for the whole video
 
 A theme gives the video one palette and one set of fonts (lesson 3.4). A scene takes it as a class
-attribute, `theme = "one-dark"`, so the text below only says what it is (`as_role("title")`,
-`as_role("caption")`) and the theme decides how it looks. The shapes take their colors from the same
+attribute, `theme = svg.themes.get("one").dark` (One Dark), so the text below only says what it is
+(`as_role("title")`, `as_role("caption")`) and the theme decides how it looks. The shapes take their colors from the same
 palette, so nothing clashes.
 
 ```python
-THEME = svg.themes.get("one-dark")
+THEME = svg.themes.get("one").dark
 COLORS = THEME.palette
 WIDTH, HEIGHT = 480, 270
 CENTER, RADIUS = (118, 132), 62

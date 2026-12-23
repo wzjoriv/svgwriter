@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -612,7 +613,7 @@ an adapter of their own.</p>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="sa">b</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"&gt;&lt;rect id="box" width="40" height="20"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
 <span class="n">host</span><span class="o">.</span><span class="n">run_code</span><span class="p">(</span><span class="s1">'doc["box"].rotate(10)</span><span class="se">\n</span><span class="s1">doc.circle(70, 25, 10, fill="gold")'</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
-<span class="n">host</span><span class="o">.</span><span class="n">apply_theme</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
+<span class="n">host</span><span class="o">.</span><span class="n">apply_theme</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]),</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">host</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"from-host.png"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"dpi=192"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -645,8 +646,8 @@ your permissions, so run only code you trust.</p></li>
 <li><p><strong>Save with svgwriter</strong> saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
 TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
 Excalidraw.</p></li>
-<li><p><strong>Apply svgwriter Theme</strong> styles objects that carry svgwriter roles with a built-in theme or a
-<code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, and can give the selection a role first.</p></li>
+<li><p><strong>Apply svgwriter Theme</strong> styles objects that carry svgwriter roles with a built-in theme (its light or dark
+side, or following the viewer) or a <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, and can give the selection a role first.</p></li>
 <li><p><strong>Insert svgwriter Icon</strong> adds one of the built-in icons (<a class="reference internal" href="icons.html"><span class="doc">Icons</span></a>) in a chosen size and color,
 centered on the selection or the page.</p></li>
 </ul>

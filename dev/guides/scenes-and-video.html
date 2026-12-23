@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -612,7 +613,7 @@ except that a backend naming a suffix comes before one that takes any file.</p>
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code> subclass is one animation: class attributes set <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code> and
 <code class="docutils literal notranslate"><span class="pre">renderer</span></code> (defaults 640 by 360, 30 fps, the SMIL length, <code class="docutils literal notranslate"><span class="pre">&quot;raster&quot;</span></code>), and <code class="docutils literal notranslate"><span class="pre">theme</span></code> the document’s
-<a class="reference internal" href="themes.html"><span class="std std-doc">theme</span></a> (<code class="docutils literal notranslate"><span class="pre">theme</span> <span class="pre">=</span> <span class="pre">&quot;dark&quot;</span></code>; default the current one), <code class="docutils literal notranslate"><span class="pre">build(doc)</span></code> draws into an empty
+<a class="reference internal" href="themes.html"><span class="std std-doc">theme</span></a> (<code class="docutils literal notranslate"><span class="pre">theme</span> <span class="pre">=</span> <span class="pre">svg.themes.get(&quot;one&quot;).dark</span></code>; default the current one), <code class="docutils literal notranslate"><span class="pre">build(doc)</span></code> draws into an empty
 document of that size once, and <code class="docutils literal notranslate"><span class="pre">step(seconds)</span></code> sets the state for each frame. SMIL animations in
 the drawing play as well, so a scene can use presets, Python, or both.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pulse</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>

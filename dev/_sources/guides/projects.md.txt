@@ -116,7 +116,7 @@ current for a block, as a build does.
 name = "my-poster"          # output files are named after it; defaults to the folder name
 entry = "main:build"        # module:object; also "main.ipynb:build"
 size = "a4"                 # a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]
-theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "dark"
+theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "paper"
 fonts = "assets/fonts"      # folder whose .ttf/.otf/.ttc files are registered
 assets = "assets"           # folder that Project.asset() resolves against
 

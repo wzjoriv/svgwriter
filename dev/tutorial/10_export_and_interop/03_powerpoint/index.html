@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
@@ -484,13 +485,13 @@ the office extra: <code class="docutils literal notranslate"><span class="pre">p
 </pre></div>
 </div>
 <p>A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
-This one is the light theme with a white background, near-black ink, one blue accent and a big title.
+This one is the default theme with a white background, near-black ink, one blue accent and a big title.
 <code class="docutils literal notranslate"><span class="pre">slide</span></code> returns the slide and its title, so the rest of the slide can be placed from the title. The
 subtitle’s <code class="docutils literal notranslate"><span class="pre">baseline_left</span></code> hangs from the title’s: four tenths of the title size for its descenders, then a
 subtitle line and a half, so every slide has the same spacing.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">MARGIN</span> <span class="o">=</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">36</span>
 <span class="n">INK</span><span class="p">,</span> <span class="n">ACCENT</span> <span class="o">=</span> <span class="s2">"#0b0f19"</span><span class="p">,</span> <span class="s2">"#2563eb"</span>
-<span class="n">THEME</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+<span class="n">THEME</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"launch"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#ffffff"</span><span class="p">,</span> <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#ffffff"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"#d1d5db"</span><span class="p">,</span>
                             <span class="s2">"primary"</span><span class="p">:</span> <span class="n">INK</span><span class="p">,</span> <span class="s2">"foreground"</span><span class="p">:</span> <span class="n">INK</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="n">ACCENT</span><span class="p">},</span>
     <span class="n">fonts</span><span class="o">=</span><span class="p">{</span><span class="s2">"sizes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"subtitle"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="mi">13</span><span class="p">}})</span>
@@ -595,7 +596,7 @@ picture for a LaTeX paper.</p>
 <span class="n">compare</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-125.svg"><img alt="Figure 4 of PowerPoint" class="align-center" src="../../../_images/11-125.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-126.svg"><img alt="Figure 4 of PowerPoint" class="align-center" src="../../../_images/11-126.svg" style="width: 480px;" />
 </a>
 <section id="a-deck-made-in-powerpoint">
 <h2>A deck made in PowerPoint<a class="headerlink" href="#a-deck-made-in-powerpoint" title="Link to this heading">¶</a></h2>

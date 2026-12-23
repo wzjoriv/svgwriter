@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="197.1225" viewBox="-38 -8 77.1094 76" version="1.1" font-family="sans-serif">
-  <style id="sf08c63_svgwriter-theme" type="text/css">.sf08c63_role-surface { fill:#f4f6f8;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="118.6062" viewBox="-31.542 -20.2682 130.6309 77.4682" version="1.1" font-family="sans-serif">
+  <style id="s81a27f_svgwriter-theme" type="text/css">.s81a27f_role-surface { fill:#f4f6f8;stroke:none }</style>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L23.1094 0 A8 8 0 0 1 31.1094 8 L31.1094 27.2 A8 8 0 0 1 23.1094 35.2 L8 35.2 A8 8 0 0 1 0 27.2 L0 27.2 L-30 60 L0 17.8672 Z" class="sf08c63_role-surface" fill="#f4f6f8" stroke="none"/>
-    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;}" svgwriter:hash="ed4d9c08fca24e18">
-      <text><tspan x="0" y="15.1469">Hi</tspan></text>
+    <path d="M91.0889 17.6 L80.6185 22.4558 L86.726 29.0301 L73.4868 31.4282 L74.3016 38.72 L60.3091 38.2954 L55.7071 45.1946 L43.0915 42.0119 L33.7734 47.4682 L24.4554 42.0119 L16 49.2 L7.2378 38.2954 L-6.7547 38.72 L-5.9399 31.4282 L-19.1791 29.0301 L-13.0717 22.4558 L-23.542 17.6 L-13.0717 12.7442 L-19.1791 6.1699 L-5.9399 3.7718 L-6.7547 -3.52 L7.2378 -3.0954 L11.8398 -9.9946 L24.4554 -6.8119 L33.7734 -12.2682 L43.0915 -6.8119 L55.7071 -9.9946 L60.3091 -3.0954 L74.3016 -3.52 L73.4868 3.7718 L86.726 6.1699 L80.6185 12.7442 Z" class="s81a27f_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hmm...&quot;}" svgwriter:hash="325ebea349be82e6">
+      <text><tspan x="0" y="15.1469">Hmm...</tspan></text>
     </g>
   </g>
 </svg>

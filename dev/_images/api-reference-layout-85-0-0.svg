@@ -1,7 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="128.5714" viewBox="-8 -8 56 36" version="1.1">
-  <style id="s56b972_svgwriter-theme" type="text/css">.s56b972_role-surface { fill:#f4f6f8;stroke:none }</style>
-  <g>
-    <path d="M6 0H34A6 6 0 0 1 40 6V20H0V6A6 6 0 0 1 6 0Z" class="s56b972_role-surface" fill="#f4f6f8" stroke="none"/>
-    <rect x="0" y="0" width="30" height="10" transform="translate(5 5)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
+  <circle id="s8145c6_dot" cx="0" cy="0" r="5"/>
+  <circle id="s8145c6_dot-2" cx="0" cy="0" r="5"/>
 </svg>

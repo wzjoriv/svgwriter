@@ -398,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
@@ -478,7 +479,7 @@
 <p>The document, its shortcuts and its export entry points.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.Document">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><span class="pre">PageSize</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Svg" title="svgwriter.model.elements.structure.Svg"><span class="pre">Svg</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/document.html#Document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.PageSize" title="svgwriter.PageSize"><span class="pre">PageSize</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Svg" title="svgwriter.model.elements.structure.Svg"><span class="pre">Svg</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/document.html#Document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.Document" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Building</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Sizing</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Theming</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Typography</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Output</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Access</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">DrawingAids</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ElementFactory</span></code></p>
 <p>An SVG document under construction.</p>
 <p>Shortcut methods (<code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.linear_gradient(...)</span></code>)
@@ -499,7 +500,9 @@ inches, so the <code class="docutils literal notranslate"><span class="pre">view
 <li><p><strong>root</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Svg" title="svgwriter.model.elements.structure.Svg"><em>Svg</em></a><em>, </em><em>optional</em>) – Use an existing root instead of creating one. Defaults to None.</p></li>
 <li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Styles elements marked with <code class="docutils literal notranslate"><span class="pre">as_role</span></code>. Defaults to None, which keeps the theme that wrote
 the theme sheet of an existing <cite>root</cite>, else takes <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current()</span></code>
-(<code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> outside a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block).</p></li>
+(<code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code> outside a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block).</p></li>
+<li><p><strong>color_scheme</strong> (<em>{&quot;light&quot;</em><em>, </em><em>&quot;dark&quot;</em><em>, </em><em>&quot;auto&quot;}</em><em>, </em><em>optional</em>) – The side of the theme the output shows (see <a class="reference internal" href="#svgwriter.Document.color_scheme" title="svgwriter.Document.color_scheme"><code class="xref py py-attr docutils literal notranslate"><span class="pre">color_scheme</span></code></a>): <code class="docutils literal notranslate"><span class="pre">theme=&quot;paper&quot;,</span> <span class="pre">color_scheme=&quot;dark&quot;</span></code>
+draws Noir. Defaults to None, the theme as it is.</p></li>
 <li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Svg</span></code>.</p></li>
 </ul>
 </dd>
@@ -558,14 +561,42 @@ add a <code class="docutils literal notranslate"><span class="pre">clone()</span
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'light'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"dark"</span>
+<span class="go">'default'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"paper"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'dark'</span>
+<span class="go">'paper'</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/api-reference-document-1-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-1-0-0.svg" style="width: 60px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.Document.color_scheme">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">color_scheme</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.Document.color_scheme" title="Link to this definition">¶</a></dt>
+<dd><p>Which side of the theme (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.side</span></code>) the output shows.</p>
+<p>None (the default) shows the theme as it is: <code class="docutils literal notranslate"><span class="pre">default</span></code> light, <code class="docutils literal notranslate"><span class="pre">dracula</span></code> dark. <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> shows that side everywhere (<code class="docutils literal notranslate"><span class="pre">theme=&quot;paper&quot;,</span> <span class="pre">color_scheme=&quot;dark&quot;</span></code> is Noir). <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> lets SVG
+and HTML follow the viewer’s light or dark setting (and the notebook’s own theme in VS Code and
+JupyterLab), while formats with one look (PNG, PDF, Office, …) show the light side. Elements choose for
+their own content with <code class="xref py py-attr docutils literal notranslate"><span class="pre">Element.color_scheme</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"prefers-color-scheme"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">color_scheme</span> <span class="o">=</span> <span class="s2">"dark"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"prefers-color-scheme"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="s2">"#99f6e4"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
+<span class="go">(False, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">color_scheme</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-0.svg" style="width: 120px;" />
 </a>
 </figure>
 </dd></dl>
@@ -590,7 +621,7 @@ root.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">linear_gradient</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">twin</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span> <span class="o">==</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="n">twin</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span>
@@ -601,9 +632,9 @@ root.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-3-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-document-2-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-2-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-3-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-document-3-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -649,7 +680,7 @@ fitted to their content. <a class="reference internal" href="#svgwriter.Document
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-3-0-0.svg" style="width: 18px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-4-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-4-0-0.svg" style="width: 18px;" />
 </a>
 </figure>
 </dd></dl>
@@ -770,7 +801,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-6-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-6-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-7-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -819,7 +850,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-7-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-7-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-8-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -853,7 +884,7 @@ Objects panel) matches is returned.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-8-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-8-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -899,7 +930,7 @@ of the added elements for several.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-9-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-10-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -931,7 +962,7 @@ of the added elements for several.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-10-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-11-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -959,7 +990,7 @@ of the added elements for several.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-11-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-11-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-12-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-12-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1003,33 +1034,7 @@ of the added elements for several.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-13-0-0.svg" />
-</figure>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.Document.color_scheme">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">color_scheme</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.Document.color_scheme" title="Link to this definition">¶</a></dt>
-<dd><p>Which side of the theme (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.side</span></code>) the output shows.</p>
-<p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (the default) shows the theme; a theme paired with a <code class="xref py py-attr docutils literal notranslate"><span class="pre">dark</span></code> one lets
-SVG and HTML follow the viewer’s light or dark setting, while formats with one look (PNG, PDF, Office,
-…) show the light side. <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> shows that side everywhere: the paired theme, or for
-a theme without a pairing its counterpart (<code class="docutils literal notranslate"><span class="pre">light</span></code> and <code class="docutils literal notranslate"><span class="pre">dark</span></code>, <code class="docutils literal notranslate"><span class="pre">paper</span></code> and <code class="docutils literal notranslate"><span class="pre">noir</span></code>, …).
-Elements choose for their own content with <code class="xref py py-attr docutils literal notranslate"><span class="pre">Element.color_scheme</span></code>.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">dark</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">"prefers-color-scheme"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
-<span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">color_scheme</span> <span class="o">=</span> <span class="s2">"dark"</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">"prefers-color-scheme"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">(),</span> <span class="s2">"#99f6e4"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
-<span class="go">(False, True)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-14-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" style="width: 120px;" />
-</a>
+<img alt="What the code above draws" src="../_images/api-reference-document-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2874,6 +2879,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document"><code class="docutils literal notranslate"><span class="pre">Document</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.Document.root"><code class="docutils literal notranslate"><span class="pre">Document.root</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.theme"><code class="docutils literal notranslate"><span class="pre">Document.theme</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.color_scheme"><code class="docutils literal notranslate"><span class="pre">Document.color_scheme</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.clone"><code class="docutils literal notranslate"><span class="pre">Document.clone()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.from_object"><code class="docutils literal notranslate"><span class="pre">Document.from_object()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.from_string"><code class="docutils literal notranslate"><span class="pre">Document.from_string()</span></code></a></li>
@@ -2889,7 +2895,6 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.add_style"><code class="docutils literal notranslate"><span class="pre">Document.add_style()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.auto_size"><code class="docutils literal notranslate"><span class="pre">Document.auto_size</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.body"><code class="docutils literal notranslate"><span class="pre">Document.body()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Document.color_scheme"><code class="docutils literal notranslate"><span class="pre">Document.color_scheme</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.content_bbox"><code class="docutils literal notranslate"><span class="pre">Document.content_bbox()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.current"><code class="docutils literal notranslate"><span class="pre">Document.current</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.define"><code class="docutils literal notranslate"><span class="pre">Document.define()</span></code></a></li>

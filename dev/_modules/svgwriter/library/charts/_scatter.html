@@ -397,6 +397,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
@@ -483,7 +484,6 @@
     <span class="n">CHART_HEIGHT</span><span class="p">,</span>
     <span class="n">CHART_WIDTH</span><span class="p">,</span>
     <span class="n">SCATTER_OPACITY</span><span class="p">,</span>
-    <span class="n">SCATTER_SIZE</span><span class="p">,</span>
     <span class="n">SCATTER_SIZES</span><span class="p">,</span>
     <span class="n">TICKS</span><span class="p">,</span>
     <span class="n">VALUE_ROOM</span><span class="p">,</span>
@@ -493,7 +493,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">nan_range</span><span class="p">,</span> <span class="n">value_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot_area</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">PlotArea</span><span class="p">,</span> <span class="n">locate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._scale</span><span class="w"> </span><span class="kn">import</span> <span class="n">seconds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">series_role</span><span class="p">,</span> <span class="n">text</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">dimension</span><span class="p">,</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">series_role</span><span class="p">,</span> <span class="n">text</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Histogram"</span><span class="p">,</span> <span class="s2">"Scatter"</span><span class="p">]</span>
 
@@ -643,7 +643,7 @@
             <span class="k">else</span> <span class="n">area</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="n">shown</span><span class="p">])</span>
         <span class="n">px</span> <span class="o">=</span> <span class="n">area</span><span class="o">.</span><span class="n">left</span> <span class="o">+</span> <span class="n">across</span>
         <span class="n">py</span> <span class="o">=</span> <span class="n">area</span><span class="o">.</span><span class="n">top</span> <span class="o">+</span> <span class="n">area</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">ys</span><span class="p">[</span><span class="n">shown</span><span class="p">])</span>
-        <span class="n">diameters</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">SCATTER_SIZE</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
+        <span class="n">diameters</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">dimension</span><span class="p">(</span><span class="s2">"scatter.size"</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">diameters</span><span class="p">):</span>
             <span class="n">amounts</span> <span class="o">=</span> <span class="n">values_of</span><span class="p">(</span><span class="n">diameters</span><span class="p">,</span> <span class="s2">"Scatter"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">amounts</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
