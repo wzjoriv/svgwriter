@@ -49,8 +49,10 @@ def _bare_import(check: str) -> str:
     return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
 
 
-IMPORT_BUDGET = 400
-"""Ceiling on the modules ``import svgwriter`` loads (about 365 today: no numpy, text, animation, layout or themes), so heavy imports do not creep back in."""
+IMPORT_BUDGET = 360
+"""Ceiling on the non-standard-library modules ``import svgwriter`` loads (334 today: no numpy, text, animation,
+layout or themes), so heavy imports do not creep back in. Standard-library modules are left out: which of them the
+interpreter loads at startup changes between Python versions."""
 
 
 def test_bare_import_skips_heavy_modules() -> None:
@@ -78,8 +80,9 @@ def test_lazy_tags_name_every_lazy_class() -> None:
 
 
 def test_import_budget() -> None:
-    count = int(_bare_import("print(len(set(sys.modules) - before))"))
-    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} modules (budget {IMPORT_BUDGET})"
+    count = int(_bare_import("print(len([name for name in set(sys.modules) - before "
+                             "if name.partition('.')[0] not in sys.stdlib_module_names]))"))
+    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} non-stdlib modules (budget {IMPORT_BUDGET})"
 
 
 def test_lazy_names_listed_and_resolved() -> None:

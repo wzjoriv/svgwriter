@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +92,8 @@ def test_runtime_error_maps_to_the_script_line(runner: CliRunner, script: Path) 
     status, report = _report(runner, str(script))
     error = report["error"]
     assert status == 1
-    assert (error["type"], error["file"], error["line"], error["column"]) == ("AttributeError", str(script), 5, 12)
+    column = 12 if sys.version_info >= (3, 11) else 5
+    assert (error["type"], error["file"], error["line"], error["column"]) == ("AttributeError", str(script), 5, column)
     assert error["traceback"].startswith("Traceback") and "line 7, in <module>" in error["traceback"]
 
 

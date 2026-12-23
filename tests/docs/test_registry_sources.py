@@ -2,7 +2,11 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 import svgwriter as svg
+
+pytest.importorskip("docutils")
 
 ROOT = Path(__file__).resolve().parents[2]
 
