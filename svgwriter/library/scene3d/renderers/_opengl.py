@@ -91,7 +91,7 @@ def _context() -> Any:
     """The offscreen OpenGL context and its program, made on first use and kept for the process."""
     if _CONTEXT:
         return _CONTEXT[0]
-    import moderngl
+    import moderngl  # pyright: ignore[reportMissingImports]
 
     try:
         context = _standalone(moderngl)
