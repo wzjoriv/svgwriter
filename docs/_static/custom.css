@@ -64,7 +64,9 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .sidebar-logo { max-width: 75%; }
 
 /* Replay button on animated figures (replay.js). */
-.replay-host { position: relative; }
+.replay-host { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.replay-host > img, .replay-host > svg, .replay-host > object, .replay-host > a { max-width: 100%; }
+.replay-host:has(> .align-center), .replay-host:has(> a > .align-center) { display: table; margin: 0 auto; }
 .replay-button { position: absolute; top: 0.35rem; right: 0.35rem; width: 1.9rem; height: 1.9rem; padding: 0;
   border: 1px solid var(--color-background-border); border-radius: 50%; background: var(--color-background-primary);
   color: var(--color-foreground-secondary); font-size: 1.05rem; line-height: 1; cursor: pointer; opacity: 0.75;

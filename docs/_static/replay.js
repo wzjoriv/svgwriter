@@ -28,17 +28,20 @@
     }
   };
 
+  // Each animated figure gets its own wrapper holding the figure (or the link around it) and its button.
   const addButton = (el) => {
-    let host = el.parentElement;
-    if (host && host.tagName === "A") host = host.parentElement;
-    if (!host || host.querySelector(":scope > .replay-button")) return;
-    host.classList.add("replay-host");
+    const target = el.parentElement && el.parentElement.tagName === "A" ? el.parentElement : el;
+    if (target.parentElement && target.parentElement.classList.contains("replay-host")) return;
+    const host = document.createElement("span");
+    host.className = "replay-host";
+    target.replaceWith(host);
+    host.appendChild(target);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "replay-button";
     button.title = "Replay the animation";
     button.setAttribute("aria-label", "Replay the animation");
-    button.textContent = "↻";
+    button.textContent = "\u21bb";
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
