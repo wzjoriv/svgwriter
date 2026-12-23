@@ -353,13 +353,13 @@ def to_cube(look: Callable[[Color], Any] | Any, path: str | PathLike[str] | None
     return target
 
 
-_RENAMED: Final = {"Ramp": "svg.colors.Colormap", "ramps": "svg.colors.colormaps"}
+_RENAMED: Final = {"Ramp": "use svg.colors.Colormap", "ramps": "use svg.colors.colormaps"}
 """Former names and what replaced them, for the error naming the new one."""
 
 
 def __getattr__(name: str) -> Color:
     if name in _RENAMED:
-        raise AttributeError(f"svg.colors.{name} is gone; use {_RENAMED[name]}", name=name)
+        raise AttributeError(f"svg.colors.{name} is gone; {_RENAMED[name]}", name=name)
     if name.startswith("_"):
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     return get(name)
