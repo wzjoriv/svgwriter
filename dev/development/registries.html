@@ -491,7 +491,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </div>
 <p>The catalogs you browse (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.components</span></code>,
 …) look entries up in the same registries, so <code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.registry.theme.list()</span></code> agree.
-<code class="docutils literal notranslate"><span class="pre">getattr(svg.registry,</span> <span class="pre">kind)</span></code> is the registry of a kind held in a variable. From the command line,
+<code class="docutils literal notranslate"><span class="pre">svg.registry.list()</span></code> names every kind, and <code class="docutils literal notranslate"><span class="pre">getattr(svg.registry,</span> <span class="pre">kind)</span></code> is the registry of a kind held in a variable. From the command line,
 <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> list three of them (<a class="reference internal" href="cli.html"><span class="doc">Command line</span></a>).</p>
 </section>
 <section id="add-an-entry">
@@ -543,8 +543,33 @@ walk through writing entries of each kind; this page is the map.</p>
 </section>
 <section id="every-registry">
 <h2>Every registry<a class="headerlink" href="#every-registry" title="Link to this heading">¶</a></h2>
-<p>The Guide column links to the section that shows each registry in use.</p>
-<p><strong>Drawing</strong>: things to draw and ways to dress them.</p>
+<p>The kinds come in four groups, and <code class="docutils literal notranslate"><span class="pre">svg.registry.list(tag)</span></code> lists one (<code class="docutils literal notranslate"><span class="pre">svg.registry.list(&quot;presets&quot;)</span></code>);
+access stays flat (<code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code>). The Guide column links to the section that shows each registry in use.</p>
+<p><strong>Components</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;components&quot;</span></code>): things that reopen as themselves.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
+<td><p>an element class or function saved with its arguments and rebuilt on opening (<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code>, the mockups (<code class="docutils literal notranslate"><span class="pre">svg.mockups.Phone</span></code>, <code class="docutils literal notranslate"><span class="pre">Tablet</span></code>, <code class="docutils literal notranslate"><span class="pre">Laptop</span></code>, <code class="docutils literal notranslate"><span class="pre">Browser</span></code>, <code class="docutils literal notranslate"><span class="pre">Window</span></code>, <code class="docutils literal notranslate"><span class="pre">Editor</span></code>, <code class="docutils literal notranslate"><span class="pre">Terminal</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.CodeBlock</span></code>, reopened files</p></td>
+<td><p><a class="reference internal" href="../guides/components.html#components-from-packages"><span class="std std-ref">Components from packages</span></a>, <a class="reference internal" href="../guides/mockups.html#saving-and-your-own-mockups"><span class="std std-ref">Mockups of your own</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code></p></td>
+<td><p>a function drawing on the 24-unit grid, returning its parts by name (<code class="docutils literal notranslate"><span class="pre">filled=</span></code> for a solid variant)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.icons</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/icons.html#your-own-icon"><span class="std std-ref">Your own icon</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Presets</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;presets&quot;</span></code>): ready-made pieces and looks.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -565,60 +590,36 @@ walk through writing entries of each kind; this page is the map.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.Callout(shape=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(shape=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.callouts</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/layout.html#callouts"><span class="std std-ref">Callouts</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
-<td><p>an element class or function saved with its arguments and rebuilt on opening (<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code>, the mockups (<code class="docutils literal notranslate"><span class="pre">svg.mockups.Phone</span></code>, <code class="docutils literal notranslate"><span class="pre">Tablet</span></code>, <code class="docutils literal notranslate"><span class="pre">Laptop</span></code>, <code class="docutils literal notranslate"><span class="pre">Browser</span></code>, <code class="docutils literal notranslate"><span class="pre">Window</span></code>, <code class="docutils literal notranslate"><span class="pre">Editor</span></code>, <code class="docutils literal notranslate"><span class="pre">Terminal</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.CodeBlock</span></code>, reopened files</p></td>
-<td><p><a class="reference internal" href="../guides/components.html#components-from-packages"><span class="std std-ref">Components from packages</span></a>, <a class="reference internal" href="../guides/mockups.html#saving-and-your-own-mockups"><span class="std std-ref">Mockups of your own</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code></p></td>
 <td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Pattern</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.patterns.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/presets.html#your-own-pattern"><span class="std std-ref">Your own pattern</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code></p></td>
 <td><p>a function returning a gradient</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.gradients.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/presets.html#your-own-gradient"><span class="std std-ref">Your own gradient</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.marker</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.marker</span></code></p></td>
 <td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Marker</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.markers.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">marker_end=</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/presets.html#your-own-marker"><span class="std std-ref">Your own marker</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.filter</span></code></p></td>
-<td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Filter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.filters.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter=</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/filters.html#your-own-filter"><span class="std std-ref">Your own filter</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code>: colors at stops, blended in a color space (<code class="docutils literal notranslate"><span class="pre">svg.registry.colormap(colormap,</span> <span class="pre">name=)</span></code>); the built-in colormaps (<code class="docutils literal notranslate"><span class="pre">viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>, …)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(name,</span> <span class="pre">values)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts.Scatter(colormap=)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend(colormap)</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/colors-and-images.html#colormaps"><span class="std std-ref">Colormaps</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/presets.html#your-own-effect"><span class="std std-ref">Your own effect</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
+<td><p>a page size (<code class="docutils literal notranslate"><span class="pre">svg.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(size=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/export.html#page-sizes"><span class="std std-ref">Page sizes</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code></p></td>
-<td><p>a function drawing on the 24-unit grid, returning its parts by name (<code class="docutils literal notranslate"><span class="pre">filled=</span></code> for a solid variant)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.icons</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/icons.html#your-own-icon"><span class="std std-ref">Your own icon</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(theme=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/themes.html#your-own-theme"><span class="std std-ref">Your own theme</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code>; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/paths.html#path-effects"><span class="std std-ref">Path effects</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><strong>3D</strong>: meshes and how their faces shade.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Registry</p></th>
-<th class="head"><p>An entry is</p></th>
-<th class="head"><p>Shows up in</p></th>
-<th class="head"><p>Guide</p></th>
-</tr>
-</thead>
-<tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code></p></td>
 <td><p>a function returning a 3D mesh (<code class="docutils literal notranslate"><span class="pre">box</span></code>, <code class="docutils literal notranslate"><span class="pre">sphere</span></code>, <code class="docutils literal notranslate"><span class="pre">plane</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">prism</span></code>, <code class="docutils literal notranslate"><span class="pre">extrude</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.scene3d.&lt;name&gt;()</span></code>, saved views, <code class="docutils literal notranslate"><span class="pre">svg.shapes3d</span></code></p></td>
@@ -629,10 +630,15 @@ walk through writing entries of each kind; this page is the map.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">material=&quot;name&quot;</span></code> on meshes, saved views, <code class="docutils literal notranslate"><span class="pre">svg.scene3d.materials</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/3d.html#materials"><span class="std std-ref">Materials</span></a></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Project.Preset</span></code> starter folder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Project.presets</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/projects.html#presets"><span class="std std-ref">Presets</span></a></p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p><strong>Motion</strong>: what moves, what starts it, and how values blend.</p>
+<p><strong>Effects</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;effects&quot;</span></code>): what changes, moves and blends them.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -643,22 +649,37 @@ walk through writing entries of each kind; this page is the map.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.filter</span></code></p></td>
+<td><p>a function returning an <code class="docutils literal notranslate"><span class="pre">svg.Filter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.filters.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter=</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/filters.html#your-own-filter"><span class="std std-ref">Your own filter</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> styling any element</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/presets.html#your-own-effect"><span class="std std-ref">Your own effect</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(data,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">PathData</span></code>; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> for outlines to fill</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.path_effect(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/paths.html#path-effects"><span class="std std-ref">Path effects</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
 <td><p>a keyframe animation <code class="docutils literal notranslate"><span class="pre">f(motion,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>, or with <code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code> a per-frame one <code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.animations</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/animation.html#presets-of-your-own"><span class="std std-ref">Presets of your own</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">svg.types.Event</span></code>: a name and the SVG 1.1 event it starts on (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg_event=&quot;mousedown&quot;)</span></code>)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.events</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/animation.html#started-by-a-click-or-hover"><span class="std std-ref">Started by a click or hover</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code> making an element respond to the pointer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.interactions</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/animation.html#started-by-a-click-or-hover"><span class="std std-ref">Started by a click or hover</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> (a class) or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code> (names)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.ops.interpolate</span></code>, <code class="docutils literal notranslate"><span class="pre">el.animate.tween</span></code>, morphs, <code class="docutils literal notranslate"><span class="pre">svg.interpolators</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/animation.html#tweening-and-morphing"><span class="std std-ref">Tweening and morphing</span></a></p></td>
@@ -666,36 +687,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </tbody>
 </table>
 </div>
-<p><strong>Style</strong>: the look of a whole document.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Registry</p></th>
-<th class="head"><p>An entry is</p></th>
-<th class="head"><p>Shows up in</p></th>
-<th class="head"><p>Guide</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Document(theme=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/themes.html#your-own-theme"><span class="std std-ref">Your own theme</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
-<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>); <code class="docutils literal notranslate"><span class="pre">DejaVu</span> <span class="pre">Sans</span></code> is built in</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">font_family=</span></code>; measuring, outlines and PNG, PDF and EPS text; <code class="docutils literal notranslate"><span class="pre">svg.fonts</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/text.html#registering-fonts-by-name"><span class="std std-ref">Registering fonts by name</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
-<td><p>a page size (<code class="docutils literal notranslate"><span class="pre">svg.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Document(size=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/export.html#page-sizes"><span class="std std-ref">Page sizes</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><strong>Input and output</strong>: files, Python objects and frames.</p>
+<p><strong>Platform</strong> (<code class="docutils literal notranslate"><span class="pre">&quot;platform&quot;</span></code>): files, objects, fonts, color and rendering.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -726,53 +718,20 @@ walk through writing entries of each kind; this page is the map.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code>, <code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/clipboard.html#formats-of-your-own"><span class="std std-ref">Formats of your own</span></a></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-<p><strong>Color</strong>: spaces, ICC profiles and colormaps, browsed as <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps</span></code>.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Registry</p></th>
-<th class="head"><p>An entry is</p></th>
-<th class="head"><p>Shows up in</p></th>
-<th class="head"><p>Guide</p></th>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
+<td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path,</span> <span class="pre">name=None)</span></code>); <code class="docutils literal notranslate"><span class="pre">DejaVu</span> <span class="pre">Sans</span></code> is built in</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">font_family=</span></code>; measuring, outlines and PNG, PDF and EPS text; <code class="docutils literal notranslate"><span class="pre">svg.fonts</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/text.html#registering-fonts-by-name"><span class="std std-ref">Registering fonts by name</span></a></p></td>
 </tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">svg.types.ColorSpaceDefinition</span></code>: conversions to and from CIE XYZ (D65) and channel names (<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), or a 3-channel ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>)</p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">space=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">convert_array</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/colors-and-images.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code></p></td>
 <td><p>an ICC profile: a path, bytes or <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, read on first use (<code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">profile)</span></code>)</p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save(...,</span> <span class="pre">icc=)</span></code>, PDF/X output intents; <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/colors-and-images.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code>: colors at stops, blended in a color space (<code class="docutils literal notranslate"><span class="pre">svg.registry.colormap(colormap,</span> <span class="pre">name=)</span></code>); the built-in colormaps (<code class="docutils literal notranslate"><span class="pre">viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>, …)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(name,</span> <span class="pre">values)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts.Scatter(colormap=)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend(colormap)</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/colors-and-images.html#colormaps"><span class="std std-ref">Colormaps</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><strong>Tools</strong></p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Registry</p></th>
-<th class="head"><p>An entry is</p></th>
-<th class="head"><p>Shows up in</p></th>
-<th class="head"><p>Guide</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Project.Preset</span></code> starter folder</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Project.presets</span></code></p></td>
-<td><p><a class="reference internal" href="../guides/projects.html#presets"><span class="std std-ref">Presets</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -802,119 +761,147 @@ new built-in wants a name an example uses, rename the example.</p>
 <div class="table-wrapper docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<tr class="row-odd"><th class="head"><p>Tag</p></th>
+<th class="head"><p>Registry</p></th>
 <th class="head"><p>Built in</p></th>
 <th class="head"><p>Defined in</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
-<td><p>36</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_change.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_change.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_reveal.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_reveal.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_transform.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_transform.py</span></code></a> (18), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/motion/video/per_frame.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/motion/video/per_frame.py</span></code></a> (3)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.callout</span></code></p></td>
-<td><p>5</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_callouts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_callouts.py</span></code></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code></p></td>
-<td><p>14</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/tools/clipboard/_builtin.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/tools/clipboard/_builtin.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
-<td><p>14</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/_registry.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/_registry.py</span></code></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code></p></td>
-<td><p>7</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/colormap.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/colormap.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
+<tr class="row-even"><td><p>components</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
 <td><p>45</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_office/_pptx_text.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_office/_pptx_text.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_charts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_charts.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_layered.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_layered.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_notes.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_notes.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_parts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_parts.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_pie.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_pie.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/charts/_scatter.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/charts/_scatter.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/code/_block.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/code/_block.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/fonts/_emoji.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/fonts/_emoji.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_icon.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_icon.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_browser.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_browser.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_devices.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_devices.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_editor.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_editor.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_phone.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_phone.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_terminal.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_terminal.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/mockups/_window.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/mockups/_window.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_classes.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_classes.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_parametric.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_parametric.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/scene3d/view.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/scene3d/view.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_callout.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_callout.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_cascade.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_cascade.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_grid.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_grid.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_overlay.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_overlay.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_spacer.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_spacer.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_stack.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_stack.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/layout/_text.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/layout/_text.py</span></code></a> (1)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
-<td><p>7</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_document/converters.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_document/converters.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
-<td><p>57</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_elements.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_elements.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_looks.py</span></code></a> (5), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_materials.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_materials.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_css.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_css.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_distortions.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_distortions.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_edges.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_edges.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_lights.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_lights.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_looks.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_photo.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_photo.py</span></code></a> (9), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_shadows.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_shadows.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_surface.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_surface.py</span></code></a> (4)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
-<td><p>21</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_internal/_presets/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_internal/_presets/__init__.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.filter</span></code></p></td>
-<td><p>46</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_css.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_css.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_distortions.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_distortions.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_edges.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_edges.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_lights.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_lights.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_looks.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_photo.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_photo.py</span></code></a> (10), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_shadows.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_shadows.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_surface.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_surface.py</span></code></a> (4)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
-<td><p>1</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_internal/_typography/_fonts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_internal/_typography/_fonts.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
-<td><p>37</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_diagram/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_diagram/__init__.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_drawio/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_drawio/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_geo/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_geo/__init__.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_html.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_html.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_metafile/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_metafile/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_office/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_office/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_plotter/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_plotter/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_raster/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_raster/__init__.py</span></code></a> (11), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_raster/_tiff.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_raster/_tiff.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_scene/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_scene/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_svg.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_svg.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_text.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_text.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_vector/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_vector/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_video.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_video.py</span></code></a> (1)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code></p></td>
-<td><p>7</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/gradients/_library.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/gradients/_library.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code></p></td>
+<tr class="row-odd"><td><p>components</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.icon</span></code></p></td>
 <td><p>83</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_arrows.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_arrows.py</span></code></a> (12), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_files.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_files.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_shapes.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_shapes.py</span></code></a> (11), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_ui.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_ui.py</span></code></a> (32), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/icons/_weather.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/icons/_weather.py</span></code></a> (21)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
-<td><p>3</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/interactions/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/interactions/__init__.py</span></code></a></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.callout</span></code></p></td>
+<td><p>5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_callouts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_callouts.py</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
-<td><p>8</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/interpolators/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/interpolators/__init__.py</span></code></a></p></td>
+<tr class="row-odd"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code></p></td>
+<td><p>7</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/colormap.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/colormap.py</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.marker</span></code></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.gradient</span></code></p></td>
+<td><p>7</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/gradients/_library.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/gradients/_library.py</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.marker</span></code></p></td>
 <td><p>6</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/markers/_library.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/markers/_library.py</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.material</span></code></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.material</span></code></p></td>
 <td><p>2</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/scene3d/materials/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/scene3d/materials/__init__.py</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
-<td><p>5</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/ops/_path_effects.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/ops/_path_effects.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/ops/smooth.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/ops/smooth.py</span></code></a> (1)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code></p></td>
+<tr class="row-odd"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.pattern</span></code></p></td>
 <td><p>9</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/patterns/_geometric.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/patterns/_geometric.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/patterns/_organic.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/patterns/_organic.py</span></code></a> (3)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code></p></td>
-<td><p>3</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/_registry.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/_registry.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.project_preset</span></code></p></td>
 <td><p>9</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/tools/project/_presets.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/tools/project/_presets.py</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
-<td><p>1</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/motion/video/_animation.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/motion/video/_animation.py</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape</span></code></p></td>
+<tr class="row-odd"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape</span></code></p></td>
 <td><p>12</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_lines.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_lines.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_shapes.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_shapes.py</span></code></a> (5), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/paths/_symbols.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/paths/_symbols.py</span></code></a> (4)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code></p></td>
 <td><p>7</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/scene3d/mesh/primitives.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/scene3d/mesh/primitives.py</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
+<tr class="row-odd"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.size</span></code></p></td>
 <td><p>27</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/units/sizes.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/units/sizes.py</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
+<tr class="row-even"><td><p>presets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code></p></td>
 <td><p>12</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/theme/_builtin.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/theme/_builtin.py</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
+<td><p>36</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_change.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_change.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_reveal.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_reveal.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/elements/_motion_transform.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/elements/_motion_transform.py</span></code></a> (18), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/motion/video/per_frame.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/motion/video/per_frame.py</span></code></a> (3)</p></td>
+</tr>
+<tr class="row-even"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code></p></td>
+<td><p>57</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_elements.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_elements.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_looks.py</span></code></a> (5), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/effects/_materials.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/effects/_materials.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_css.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_css.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_distortions.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_distortions.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_edges.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_edges.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_lights.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_lights.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_looks.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_photo.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_photo.py</span></code></a> (9), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_shadows.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_shadows.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_surface.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_surface.py</span></code></a> (4)</p></td>
+</tr>
+<tr class="row-odd"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
+<td><p>21</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_internal/_presets/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_internal/_presets/__init__.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.filter</span></code></p></td>
+<td><p>46</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_css.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_css.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_distortions.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_distortions.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_edges.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_edges.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_lights.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_lights.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_looks.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_looks.py</span></code></a> (7), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_photo.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_photo.py</span></code></a> (10), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_shadows.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_shadows.py</span></code></a> (6), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/filters/_surface.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/filters/_surface.py</span></code></a> (4)</p></td>
+</tr>
+<tr class="row-odd"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
+<td><p>3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/interactions/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/interactions/__init__.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
+<td><p>8</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/library/interpolators/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/library/interpolators/__init__.py</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>effects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.path_effect</span></code></p></td>
+<td><p>5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/ops/_path_effects.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/ops/_path_effects.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/ops/smooth.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/ops/smooth.py</span></code></a> (1)</p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code></p></td>
+<td><p>14</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/tools/clipboard/_builtin.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/tools/clipboard/_builtin.py</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
+<td><p>14</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/_registry.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/_registry.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
+<td><p>7</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_document/converters.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_document/converters.py</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code></p></td>
+<td><p>1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/_internal/_typography/_fonts.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/_internal/_typography/_fonts.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code></p></td>
+<td><p>37</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_diagram/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_diagram/__init__.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_drawio/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_drawio/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_geo/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_geo/__init__.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_html.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_html.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_metafile/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_metafile/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_office/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_office/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_plotter/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_plotter/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_raster/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_raster/__init__.py</span></code></a> (11), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_raster/_tiff.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_raster/_tiff.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_scene/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_scene/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_svg.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_svg.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_text.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_text.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_vector/__init__.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_vector/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/formats/export/_video.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/formats/export/_video.py</span></code></a> (1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code></p></td>
+<td><p>3</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/model/color/_registry.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/model/color/_registry.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
+<td><p>1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/svgwriter/motion/video/_animation.py"><code class="docutils literal notranslate"><span class="pre">svgwriter/motion/video/_animation.py</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
