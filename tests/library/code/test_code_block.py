@@ -64,7 +64,7 @@ def test_setting_a_parameter_draws_the_block_again() -> None:
 
 
 def test_the_font_size_on_the_block_sets_the_lines() -> None:
-    small, large = svg.CodeBlock("x = 1", language=None), svg.CodeBlock("x = 1", language=None, font_size=28)
+    small, large = svg.CodeBlock("x = 1", language=None), svg.CodeBlock("x = 1", language=None, font_size=28)  # pyright: ignore[reportCallIssue]  # element attributes on class components are not typed yet (TODO)
     assert small.bbox is not None and large.bbox is not None
     assert large.bbox.height > small.bbox.height and large.bbox.width > small.bbox.width
     assert "font-size:28" in large.to_string()
@@ -116,7 +116,7 @@ def test_every_code_role_is_in_every_theme() -> None:
 
 def test_a_dark_code_block_takes_its_roles_from_the_dark_theme() -> None:
     doc = svg.Document(400, 200)
-    block = doc.add(svg.CodeBlock("x = 'a'", color_scheme="dark"))
+    block = doc.add(svg.CodeBlock("x = 'a'", color_scheme="dark"))  # pyright: ignore[reportCallIssue]  # element attributes on class components are not typed yet (TODO)
     assert block.color_scheme == "dark"
     out = doc.to_string()
     dark = svg.themes.get("dark")
@@ -128,7 +128,7 @@ def test_a_dark_code_block_takes_its_roles_from_the_dark_theme() -> None:
 
 def test_dark_is_the_color_scheme_of_a_code_block() -> None:
     with pytest.raises(TypeError, match="dark"):
-        svg.CodeBlock("x", dark=True)
+        svg.CodeBlock("x", dark=True)  # pyright: ignore[reportCallIssue]  # the wrong keyword is the point
 
 
 def test_a_code_block_reopens_from_a_file() -> None:

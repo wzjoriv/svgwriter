@@ -144,7 +144,8 @@ def test_a_terminal_without_a_prompt_is_all_output() -> None:
 def test_the_terminal_font_size_scales_the_session() -> None:
     small = svg.frames.terminal("$ " + "x" * 80)
     large = svg.frames.terminal("$ " + "x" * 80, font_size=20)
-    assert large.screen.width > small.screen.width
+    wide, narrow = large.screen.width, small.screen.width
+    assert wide is not None and narrow is not None and float(wide) > float(narrow)
 
 
 def test_every_window_role_is_in_every_theme() -> None:
