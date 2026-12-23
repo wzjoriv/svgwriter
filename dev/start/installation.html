@@ -515,7 +515,7 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </pre></div>
 </div>
 <p>svgwriter needs Python 3.10 or newer; everything else it needs installs with it. (The core
-dependencies are skia-python for drawing and text, numpy, uharfbuzz for text shaping, tomlkit, click and
+dependencies are skia-python for drawing and text (everywhere but the browser, see <a class="reference internal" href="#pyodide-in-the-browser">Pyodide</a>), numpy, uharfbuzz for text shaping, tomlkit, click and
 python-lcms2 for color profiles.)
 Nothing else is needed at runtime.</p>
 <p>Optional extras add libraries for one area each (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code>); <a class="reference internal" href="extras.html"><span class="doc">Optional extras</span></a> has
@@ -528,34 +528,43 @@ the install commands and what works in the browser:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">3d</span></code></p></td>
+<td><p>3D worlds drawn as vector SVG</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code></p></td>
 <td><p>arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fonts</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clipboard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code> on macOS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code</span></code></p></td>
+<td><p>syntax highlighting in code blocks</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fonts</span></code></p></td>
 <td><p>making and subsetting fonts, WOFF2, web fonts in <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geo</span></code></p></td>
 <td><p>shapely geometries in and out</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">graph</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">graph</span></code></p></td>
 <td><p>networkx, igraph and rustworkx graphs</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> without TeX</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notebook</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notebook</span></code></p></td>
 <td><p>notebook projects</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">office</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">office</span></code></p></td>
 <td><p>PowerPoint, Word and Excel files</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
-<td><p>matplotlib figures and mathtext</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
+<td><p>matplotlib figures and mathtext, ziaplot plots</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">video</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">video</span></code></p></td>
 <td><p>MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">widget</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">widget</span></code></p></td>
 <td><p>notebook panels (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>)</p></td>
 </tr>
 </tbody>
@@ -681,10 +690,68 @@ Arial and Times faces.</p>
 <p>Unsupported: skia-python ships no musllinux wheels, so svgwriter cannot be installed there until it
 does. Use a glibc-based image (<code class="docutils literal notranslate"><span class="pre">debian:stable-slim</span></code>, <code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code>).</p>
 </section>
-<section id="pyodide">
-<h3>Pyodide<a class="headerlink" href="#pyodide" title="Link to this heading">¶</a></h3>
-<p>skia-python has no Pyodide build yet, so svgwriter does not run in the browser; external programs are
-never available there. <a class="reference internal" href="extras.html"><span class="doc">Optional extras</span></a> marks the extras that need more than a browser offers.</p>
+<section id="pyodide-in-the-browser">
+<h3>Pyodide (in the browser)<a class="headerlink" href="#pyodide-in-the-browser" title="Link to this heading">¶</a></h3>
+<p>svgwriter runs in <a class="reference external" href="https://pyodide.org/">Pyodide</a> 314 or newer, on a web page. Install it with micropip,
+which brings its dependencies along (numpy from Pyodide, uharfbuzz and python-lcms2 as browser wheels):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">micropip</span>
+<span class="k">await</span> <span class="n">micropip</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="s2">"pysvgwriter"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+</pre></div>
+</div>
+<p>skia-python has no browser build, so there svgwriter draws through
+<a class="reference external" href="https://skia.org/docs/user/modules/canvaskit/">CanvasKit</a>, Skia compiled for the web. It is fetched from
+jsDelivr (a few megabytes) the first time something is drawn into pixels, not on import; building and saving
+SVG never needs it.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>In the browser</p></th>
+<th class="head"><p>Works</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Building documents, themes, layout and colors, saving SVG</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rasterize()</span></code>, saving PNG, JPEG and WebP, filters, path operations</p></td>
+<td><p>yes, through CanvasKit</p></td>
+</tr>
+<tr class="row-even"><td><p>Text: measuring, layout, drawing into pixels</p></td>
+<td><p>yes, with the bundled font and fonts loaded with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.fonts.fetch(url)</span></code> (<a class="reference internal" href="../guides/text.html"><span class="doc">Text</span></a>); there are no installed fonts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Video: MP4 and WebM</p></td>
+<td><p>yes, with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(&quot;clip.webm&quot;)</span></code>, through the browser’s WebCodecs encoder</p></td>
+</tr>
+<tr class="row-even"><td><p>Video: GIF, APNG, numbered PNG frames, animated SVG</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code></p></td>
+<td><p>yes, from a click or key press (PNG, HTML, text, and SVG where the browser takes it)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste</span></code></p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>; the browser may ask the user to allow it first (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>PDF export</p></td>
+<td><p>no: save SVG, PNG or JPEG instead</p></td>
+</tr>
+<tr class="row-even"><td><p>External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A few steps wait for the page: fetching CanvasKit, encoding MP4 or WebM, and pasting. The asynchronous calls
+(<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>) work in every browser; after the first
+<code class="docutils literal notranslate"><span class="pre">save_async</span></code> of a picture, <code class="docutils literal notranslate"><span class="pre">rasterize()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code> draw synchronously too. Code run with
+<code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration (current Chrome and Edge) can also
+use the synchronous calls for all of these, and CanvasKit is then fetched on the first drawing by itself.
+Where neither holds, the error names the asynchronous call to use.</p>
+<p>The clipboard needs a page served over HTTPS (or from <code class="docutils literal notranslate"><span class="pre">localhost</span></code>), and a Web Worker has none. To serve
+CanvasKit yourself, load <code class="docutils literal notranslate"><span class="pre">canvaskit-wasm</span></code> 0.42.0 on the page and set <code class="docutils literal notranslate"><span class="pre">globalThis.CanvasKit</span></code> to what
+<code class="docutils literal notranslate"><span class="pre">CanvasKitInit()</span></code> resolves to before drawing. <a class="reference internal" href="extras.html"><span class="doc">Optional extras</span></a> marks the extras that need more than a browser
+offers.</p>
 <p>For a development install, see <a class="reference internal" href="../contributing.html"><span class="doc">Contributing</span></a>.</p>
 </section>
 </section>
@@ -750,7 +817,7 @@ never available there. <a class="reference internal" href="extras.html"><span cl
 <li><a class="reference internal" href="#check-a-machine">Check a machine</a></li>
 <li><a class="reference internal" href="#per-operating-system">Per operating system</a><ul>
 <li><a class="reference internal" href="#alpine-and-other-musl-distributions">Alpine and other musl distributions</a></li>
-<li><a class="reference internal" href="#pyodide">Pyodide</a></li>
+<li><a class="reference internal" href="#pyodide-in-the-browser">Pyodide (in the browser)</a></li>
 </ul>
 </li>
 </ul>

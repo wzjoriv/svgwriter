@@ -498,7 +498,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Copyable</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"clear"</span><span class="p">,</span> <span class="s2">"copy"</span><span class="p">,</span> <span class="s2">"paste"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"clear"</span><span class="p">,</span> <span class="s2">"copy"</span><span class="p">,</span> <span class="s2">"paste"</span><span class="p">,</span> <span class="s2">"paste_async"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_source</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -635,6 +635,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">paste</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Clip</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The clipboard now: every format on offer, raw, read when first used.</span>
 
+<span class="sd">    In the browser the page hands the clipboard out only asynchronously, so there this works only where Pyodide can</span>
+<span class="sd">    wait on the page (code run with ``pyodide.runPythonAsync`` in a browser with JavaScript Promise Integration);</span>
+<span class="sd">    elsewhere use :func:`paste_async`.</span>
+
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Clip</span>
@@ -644,11 +648,13 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ClipboardError</span>
-<span class="sd">        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program).</span>
+<span class="sd">        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program), the browser</span>
+<span class="sd">        refuses, or this is a browser where synchronous Python cannot wait (the message names :func:`paste_async`).</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    copy : Put a drawing on the clipboard.</span>
+<span class="sd">    paste_async : The same, awaited, for the browser.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -659,23 +665,56 @@
 <span class="sd">    ...     svg.clipboard.paste().to(str)</span>
 <span class="sd">    'hello'</span>
 <span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">_backends</span><span class="o">.</span><span class="n">current</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="paste_async">
+<a class="viewcode-back" href="../../../../reference/clipboard.html#svgwriter.tools.clipboard.paste_async">[docs]</a>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">paste_async</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Clip</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`paste`, awaited: the way to paste in the browser, where the page answers asynchronously.</span>
+
+<span class="sd">    In the browser it awaits ``navigator.clipboard.read()`` and reads every format on offer before returning,</span>
+<span class="sd">    so the :class:`Clip` it gives reads and converts without waiting again. The browser may ask the user to allow</span>
+<span class="sd">    pasting first (Chromium shows a permission prompt, Firefox and Safari a "Paste" button); the call waits for</span>
+<span class="sd">    the answer. On Windows, macOS and Linux it returns what :func:`paste` does.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Clip</span>
+<span class="sd">        The formats (empty when the clipboard is), as :func:`paste` returns them.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ClipboardError</span>
+<span class="sd">        If there is no clipboard (no display, a Web Worker, a page not served over HTTPS), or the user or the</span>
+<span class="sd">        browser refuses pasting.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    paste : The synchronous version.</span>
+<span class="sd">    copy : Put a drawing on the clipboard.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import asyncio</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.tools.clipboard._backends import MemoryBackend, using</span>
+<span class="sd">    &gt;&gt;&gt; with using(MemoryBackend()):</span>
+<span class="sd">    ...     _ = svg.clipboard.copy("hello")</span>
+<span class="sd">    ...     clip = asyncio.run(svg.clipboard.paste_async())</span>
+<span class="sd">    ...     clip.to(str)</span>
+<span class="sd">    'hello'</span>
+
+<span class="sd">    In a Pyodide page, from a click handler or any coroutine:</span>
+
+<span class="sd">    &gt;&gt;&gt; async def on_paste():</span>
+<span class="sd">    ...     clip = await svg.clipboard.paste_async()</span>
+<span class="sd">    ...     return clip.to(svg.Document)</span>
+<span class="sd">    """</span>
     <span class="n">backend</span> <span class="o">=</span> <span class="n">_backends</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
-    <span class="n">known</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">opt_in</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">preference</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)):</span>
-            <span class="n">known</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">preference</span><span class="p">,</span> <span class="n">entry</span><span class="p">))</span>
-    <span class="n">best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="n">unknown</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_unique</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">names</span><span class="p">()):</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known</span><span class="p">:</span>
-            <span class="n">preference</span><span class="p">,</span> <span class="n">entry</span> <span class="o">=</span> <span class="n">known</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">best</span> <span class="ow">or</span> <span class="n">preference</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">][</span><span class="mi">0</span><span class="p">]:</span>
-                <span class="n">best</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">preference</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">unknown</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">()]</span>
-    <span class="n">entries</span> <span class="o">=</span> <span class="p">[(</span><span class="n">mime</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span> <span class="k">for</span> <span class="n">mime</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="n">ranked</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">kv</span><span class="p">[</span><span class="mi">0</span><span class="p">]))]</span>
-    <span class="k">return</span> <span class="n">Clip</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">entries</span><span class="p">,</span> <span class="o">*</span><span class="n">unknown</span><span class="p">])</span></div>
+    <span class="k">await</span> <span class="n">backend</span><span class="o">.</span><span class="n">read_ahead</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span></div>
 
 
 
@@ -705,6 +744,26 @@
 <span class="sd">    """</span>
     <span class="n">_backends</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_clip</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">_backends</span><span class="o">.</span><span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clip</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The clipboard *backend* holds now, each name under the richest format it belongs to."""</span>
+    <span class="n">known</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">opt_in</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">preference</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)):</span>
+            <span class="n">known</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">preference</span><span class="p">,</span> <span class="n">entry</span><span class="p">))</span>
+    <span class="n">best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">unknown</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_unique</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">names</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known</span><span class="p">:</span>
+            <span class="n">preference</span><span class="p">,</span> <span class="n">entry</span> <span class="o">=</span> <span class="n">known</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">best</span> <span class="ow">or</span> <span class="n">preference</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">][</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">best</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">preference</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">unknown</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">()]</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[(</span><span class="n">mime</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span> <span class="k">for</span> <span class="n">mime</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="n">ranked</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">kv</span><span class="p">[</span><span class="mi">0</span><span class="p">]))]</span>
+    <span class="k">return</span> <span class="n">Clip</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">entries</span><span class="p">,</span> <span class="o">*</span><span class="n">unknown</span><span class="p">])</span>
 </pre></div>
         </article>
       </div>

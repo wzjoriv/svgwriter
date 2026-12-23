@@ -641,11 +641,30 @@ again. <code class="docutils literal notranslate"><span class="pre">svg.clipboar
 <tr class="row-even"><td><p>Linux</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> (Wayland) or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> (X11), found at runtime</p></td>
 </tr>
+<tr class="row-odd"><td><p>Browser (Pyodide)</p></td>
+<td><p>a page served over HTTPS or from <code class="docutils literal notranslate"><span class="pre">localhost</span></code>; paste with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>Without a display (a server, a container, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set) every call raises
 <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> at once rather than waiting.</p>
+<section id="in-the-browser">
+<h3>In the browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">¶</a></h3>
+<p>In a Pyodide page the clipboard is the page’s own (<code class="docutils literal notranslate"><span class="pre">navigator.clipboard</span></code>). Browsers let a page copy only
+while it handles a click or key press, so call <code class="docutils literal notranslate"><span class="pre">copy</span></code> from one; it writes PNG, HTML and text, and SVG where
+the browser takes it. Pasting waits for the page, so await it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
+<span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a “Paste”
+button in Firefox and Safari); <code class="docutils literal notranslate"><span class="pre">paste_async</span></code> waits for the answer and raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> if
+pasting is refused. It reads every format at once, so the <code class="docutils literal notranslate"><span class="pre">Clip</span></code> it returns reads and converts without
+waiting again. The plain <code class="docutils literal notranslate"><span class="pre">paste()</span></code> works only where Pyodide can wait synchronously (code run with
+<code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration) and otherwise raises, naming
+<code class="docutils literal notranslate"><span class="pre">paste_async</span></code>. A Web Worker has no clipboard, nor does a page served over plain HTTP from another host.</p>
+</section>
 </section>
 <section id="formats-of-your-own">
 <h2>Formats of your own<a class="headerlink" href="#formats-of-your-own" title="Link to this heading">¶</a></h2>
@@ -730,7 +749,10 @@ group, whose object is a <code class="docutils literal notranslate"><span class=
 <li><a class="reference internal" href="#">Copy and paste through the clipboard</a><ul>
 <li><a class="reference internal" href="#copying">Copying</a></li>
 <li><a class="reference internal" href="#pasting">Pasting</a></li>
-<li><a class="reference internal" href="#platforms">Platforms</a></li>
+<li><a class="reference internal" href="#platforms">Platforms</a><ul>
+<li><a class="reference internal" href="#in-the-browser">In the browser</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#formats-of-your-own">Formats of your own</a></li>
 </ul>
 </li>

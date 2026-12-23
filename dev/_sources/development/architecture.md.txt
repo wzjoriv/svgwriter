@@ -80,7 +80,9 @@ restylable. Preset shapes carry a role, with attributes the caller passed explic
 
 ## Rendering
 
-Rendering uses skia (a required dependency, as is numpy). `svg.ops.rasterize` and `el.rasterize()` return
+Rendering goes through a drawing backend (`_internal/_backend`): skia, a required dependency everywhere but
+Pyodide, or CanvasKit in the browser, where skia-python has no build; both speak skia-python's names, so the
+drawing code is one. `svg.ops.rasterize` and `el.rasterize()` return
 float32 straight-alpha RGBA arrays in 0 to 1, and `svg.ops.encode` writes PNG, JPEG or WebP. skia's SVG
 loader draws no text or images and ignores `<style>`, so the render copy bakes CSS into attributes,
 replaces each `<text>` with outline paths and paints embedded images itself in paint order.

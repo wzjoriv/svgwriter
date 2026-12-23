@@ -921,8 +921,8 @@ category. Shapes and sizes you register, or that an installed extension adds, ar
 </section>
 <section id="svgwriter-doctor">
 <h2><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code><a class="headerlink" href="#svgwriter-doctor" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> checks the optional libraries (skia, harfbuzz, lcms2, fontTools, ipywidgets,
-matplotlib, …) and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
+<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> checks the libraries svgwriter uses, the core ones (skia, harfbuzz, lcms2) and the
+optional ones (fontTools, ipywidgets, matplotlib, …), and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
 D2, Inkscape, and the Linux clipboard programs <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> and <code class="docutils literal notranslate"><span class="pre">xclip</span></code>), and prints one line for each:
 its version when present, otherwise what it is for and the command that installs it on this OS and Linux
 distribution (<code class="docutils literal notranslate"><span class="pre">apt</span></code>, <code class="docutils literal notranslate"><span class="pre">dnf</span></code>, <code class="docutils literal notranslate"><span class="pre">pacman</span></code>, <code class="docutils literal notranslate"><span class="pre">zypper</span></code>, <code class="docutils literal notranslate"><span class="pre">apk</span></code>, <code class="docutils literal notranslate"><span class="pre">nix</span></code>, <code class="docutils literal notranslate"><span class="pre">brew</span></code> or <code class="docutils literal notranslate"><span class="pre">winget</span></code>; derivatives such as Linux

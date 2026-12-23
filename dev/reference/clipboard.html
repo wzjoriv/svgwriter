@@ -494,7 +494,7 @@
           <section id="clipboard">
 <h1>Clipboard<a class="headerlink" href="#clipboard" title="Link to this heading">¶</a></h1>
 <p>Copy drawings to the system clipboard and paste what other applications copied: <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear</span></code>. The guide is <a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>; new formats
+<code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste_async</span></code> in the browser) and <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear</span></code>. The guide is <a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>; new formats
 register in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> (<a class="reference internal" href="registry.html"><span class="doc">Registries</span></a>).</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -505,13 +505,16 @@ register in <code class="docutils literal notranslate"><span class="pre">svg.reg
 <tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.paste</span></code></a>()</p></td>
 <td><p>The clipboard now: every format on offer, raw, read when first used.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.clear" title="svgwriter.tools.clipboard.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.clear</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.paste_async" title="svgwriter.tools.clipboard.paste_async"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.paste_async</span></code></a>()</p></td>
+<td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code>, awaited: the way to paste in the browser, where the page answers asynchronously.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.clear" title="svgwriter.tools.clipboard.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.clear</span></code></a>()</p></td>
 <td><p>Empty the system clipboard.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard.Clip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.Clip</span></code></a>(backend, entries)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard.Clip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.Clip</span></code></a>(backend, entries)</p></td>
 <td><p>The clipboard as <a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a> found it: every format on offer, raw.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.ClipboardFormat</span></code></a>(...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.clipboard.ClipboardFormat</span></code></a>(...)</p></td>
 <td><p>One clipboard format: its MIME type, its name on each system, its writer and what it converts to.</p></td>
 </tr>
 </tbody>
@@ -577,19 +580,25 @@ Defaults to None: every registered format with a writer for this system.</p></li
 <dt class="sig sig-object py" id="svgwriter.tools.clipboard.paste">
 <span class="sig-name descname"><span class="pre">paste</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard._clip.Clip"><span class="pre">Clip</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_api.html#paste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.paste" title="Link to this definition">¶</a></dt>
 <dd><p>The clipboard now: every format on offer, raw, read when first used.</p>
+<p>In the browser the page hands the clipboard out only asynchronously, so there this works only where Pyodide can
+wait on the page (code run with <code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration);
+elsewhere use <a class="reference internal" href="#svgwriter.tools.clipboard.paste_async" title="svgwriter.tools.clipboard.paste_async"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste_async()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Clip</em> – The formats (empty when the clipboard is); <code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> reads one and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
 converts the richest that can.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set, no clipboard program).</p>
+<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set, no clipboard program), the browser
+    refuses, or this is a browser where synchronous Python cannot wait (the message names <a class="reference internal" href="#svgwriter.tools.clipboard.paste_async" title="svgwriter.tools.clipboard.paste_async"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste_async()</span></code></a>).</p>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></a></dt><dd><p>Put a drawing on the clipboard.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.tools.clipboard.paste_async" title="svgwriter.tools.clipboard.paste_async"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paste_async</span></code></a></dt><dd><p>The same, awaited, for the browser.</p>
 </dd>
 </dl>
 </div>
@@ -600,6 +609,51 @@ converts the richest that can.</p>
 <span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 <span class="go">'hello'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.tools.clipboard.paste_async">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">paste_async</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard._clip.Clip"><span class="pre">Clip</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_api.html#paste_async"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.paste_async" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a>, awaited: the way to paste in the browser, where the page answers asynchronously.</p>
+<p>In the browser it awaits <code class="docutils literal notranslate"><span class="pre">navigator.clipboard.read()</span></code> and reads every format on offer before returning,
+so the <a class="reference internal" href="#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard.Clip"><code class="xref py py-class docutils literal notranslate"><span class="pre">Clip</span></code></a> it gives reads and converts without waiting again. The browser may ask the user to allow
+pasting first (Chromium shows a permission prompt, Firefox and Safari a “Paste” button); the call waits for
+the answer. On Windows, macOS and Linux it returns what <a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a> does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Clip</em> – The formats (empty when the clipboard is), as <a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-func docutils literal notranslate"><span class="pre">paste()</span></code></a> returns them.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.ClipboardError" title="svgwriter.errors.ClipboardError"><strong>ClipboardError</strong></a> – If there is no clipboard (no display, a Web Worker, a page not served over HTTPS), or the user or the
+    browser refuses pasting.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.tools.clipboard.paste" title="svgwriter.tools.clipboard.paste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paste</span></code></a></dt><dd><p>The synchronous version.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></a></dt><dd><p>Put a drawing on the clipboard.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.clipboard._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">MemoryBackend</span><span class="p">,</span> <span class="n">using</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">using</span><span class="p">(</span><span class="n">MemoryBackend</span><span class="p">()):</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">clip</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">())</span>
+<span class="gp">... </span>    <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="go">'hello'</span>
+</pre></div>
+</div>
+<p>In a Pyodide page, from a click handler or any coroutine:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_paste</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -984,6 +1038,7 @@ cells (<code class="docutils literal notranslate"><span class="pre">application/
 <li><a class="reference internal" href="#">Clipboard</a><ul>
 <li><a class="reference internal" href="#svgwriter.tools.clipboard.copy"><code class="docutils literal notranslate"><span class="pre">copy()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.clipboard.paste"><code class="docutils literal notranslate"><span class="pre">paste()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.clipboard.paste_async"><code class="docutils literal notranslate"><span class="pre">paste_async()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.clipboard.clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip"><code class="docutils literal notranslate"><span class="pre">Clip</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.tools.clipboard.Clip.formats"><code class="docutils literal notranslate"><span class="pre">Clip.formats</span></code></a></li>

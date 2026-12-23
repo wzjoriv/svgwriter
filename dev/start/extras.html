@@ -496,8 +496,8 @@
 <p>The core of svgwriter installs with everything it needs. Extras add the libraries for one area each;
 install several at once with a comma, <code class="docutils literal notranslate"><span class="pre">&quot;pysvgwriter[office,plot]&quot;</span></code>. A feature whose extra is missing raises an
 error naming the command that adds it, and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> lists what is installed (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
-<p>svgwriter itself does not run in Pyodide (in the browser) yet, as skia-python has no Pyodide build. Extras
-marked <strong>Not in Pyodide</strong> need something the browser cannot provide, so they will not work there even then.</p>
+<p>svgwriter runs in Pyodide, in the browser (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> says what works there and how to install it
+with micropip). Extras marked <strong>Not in Pyodide</strong> need something the browser cannot provide.</p>
 <ul>
 <li><p><strong>3d</strong>: 3D worlds drawn as vector SVG (<a class="reference internal" href="../guides/3d.html"><span class="doc">3D scenes</span></a>), with numpy and pillow.</p>
 <div class="sd-tab-set docutils">
@@ -518,7 +518,8 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </div>
 </li>
 <li><p><strong>clipboard</strong>: <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code> on macOS, through pyobjc’s Cocoa bindings (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>). Windows needs nothing extra, and Linux uses the <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> program; on those systems the extra installs nothing.
-<strong>Not in Pyodide</strong>: no system clipboard yet.</p>
+In Pyodide the page’s clipboard needs nothing extra: copy from a click or key press, and paste with
+<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>, which the browser may ask the user to allow.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
@@ -683,7 +684,7 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
 </div>
 </div>
 </li>
-<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>) and matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>.</p>
+<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>), matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>, and <a class="reference external" href="https://ziaplot.readthedocs.io/">ziaplot</a> plots as editable elements (<code class="docutils literal notranslate"><span class="pre">doc.add(plot)</span></code>).</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-20" name="sd-tab-set-10" type="radio">
 <label aria-controls="sd-tab-item-20-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-20">

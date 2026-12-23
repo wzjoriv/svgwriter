@@ -594,7 +594,9 @@ restylable. Preset shapes carry a role, with attributes the caller passed explic
 </section>
 <section id="rendering">
 <h2>Rendering<a class="headerlink" href="#rendering" title="Link to this heading">¶</a></h2>
-<p>Rendering uses skia (a required dependency, as is numpy). <code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize</span></code> and <code class="docutils literal notranslate"><span class="pre">el.rasterize()</span></code> return
+<p>Rendering goes through a drawing backend (<code class="docutils literal notranslate"><span class="pre">_internal/_backend</span></code>): skia, a required dependency everywhere but
+Pyodide, or CanvasKit in the browser, where skia-python has no build; both speak skia-python’s names, so the
+drawing code is one. <code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize</span></code> and <code class="docutils literal notranslate"><span class="pre">el.rasterize()</span></code> return
 float32 straight-alpha RGBA arrays in 0 to 1, and <code class="docutils literal notranslate"><span class="pre">svg.ops.encode</span></code> writes PNG, JPEG or WebP. skia’s SVG
 loader draws no text or images and ignores <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, so the render copy bakes CSS into attributes,
 replaces each <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with outline paths and paints embedded images itself in paint order.</p>
