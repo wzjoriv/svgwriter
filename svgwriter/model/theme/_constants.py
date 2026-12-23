@@ -29,6 +29,7 @@ __all__ = [
     "DARK_MEDIA",
     "DEFAULT_THEME",
     "DEGREES",
+    "DOCUMENT_SCHEME_KEY",
     "DOCUMENT_THEME_KEY",
     "EFFECT_KEY",
     "EFFECT_LIBRARY",
@@ -108,6 +109,8 @@ ROLE_ATTRIBUTES: Final = frozenset({"rx", "ry", "r"})
 """Role properties written as attributes, not CSS: geometry SVG 1.1 does not style (corner radii, radius)."""
 STYLE_ID: Final = "svgwriter-theme"
 DOCUMENT_THEME_KEY: Final = "_document_theme"
+DOCUMENT_SCHEME_KEY: Final = "_document_scheme"
+"""Where a document's root keeps the document's ``color_scheme``, for elements asking which side they show."""
 SHEET_THEME_NAME: Final = "document"
 """Name of the theme rebuilt from a parsed theme sheet that no registered theme writes."""
 ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")

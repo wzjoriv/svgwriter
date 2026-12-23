@@ -610,6 +610,9 @@ print(night.color_scheme, doc.theme.side("dark").label)
   `theme="paper"` inside a `color_scheme="dark"` group shows the dark side of `paper`, which is Noir.
 - **Sides:** `color_scheme="dark"` shows [`theme.side("dark")`](#light-and-dark) of the theme in effect; `"auto"`
   (the default) follows what is around.
+- **Asking:** `el.theme` and `el.color_scheme` are what an element sets itself; `el.shown_theme` is the side it is
+  drawn in after every scope around it and the document (`night[1].shown_theme.label` is `'Default Dark'`), so
+  your own drawing code can pick colors and fonts from the theme that will show them.
 - **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
   too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
 

@@ -18,6 +18,7 @@ from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import (
     DEFAULT_THEME,
+    DOCUMENT_SCHEME_KEY,
     DOCUMENT_THEME_KEY,
     EFFECT_KEY,
     PATH_EFFECT_KEY,
@@ -47,7 +48,7 @@ if TYPE_CHECKING:
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
-           "note_theme_read", "remember_effect", "remember_redraw", "role_font", "role_state", "set_document_theme", "theme_probe"]
+           "note_theme_read", "remember_effect", "remember_redraw", "role_font", "role_state", "set_document_scheme", "set_document_theme", "theme_probe"]
 
 
 def _builtin_themes() -> None:
@@ -1156,6 +1157,11 @@ def set_document_theme(root: Element, theme: Theme | None) -> None:
     """
     object.__setattr__(root, DOCUMENT_THEME_KEY, theme)
     bump()
+
+
+def set_document_scheme(root: Element, scheme: str | None) -> None:
+    """Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`."""
+    root.__dict__[DOCUMENT_SCHEME_KEY] = scheme
 
 
 def _scoped_role(element: Element, role: str) -> bool:
