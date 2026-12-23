@@ -425,7 +425,7 @@ VideoBackendName: TypeAlias = Literal["ffmpeg", "pyav", "webcodecs", "builtin"] 
 VideoBackendLike: TypeAlias = "VideoBackend | VideoBackendName"
 """What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""
 FormatName: TypeAlias = Literal[
-    "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
+    "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "fcm", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
     "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",
     "svgz", "text", "tiff", "tikz", "video", "webp", "wkt", "xlsx"] | str
 """A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format

@@ -24,6 +24,7 @@
     <option value="dxf">DXF (.dxf)</option>
     <option value="hpgl">HPGL plotter (.hpgl)</option>
     <option value="gcode">G-code (.gcode)</option>
+    <option value="fcm">Brother ScanNCut cut file (.fcm)</option>
     <option value="ico">Windows icon (.ico)</option>
     <option value="icns">macOS icon (.icns)</option>
     <option value="sprite">SVG icon sprite (.sprite.svg)</option>

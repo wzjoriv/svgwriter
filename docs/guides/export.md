@@ -41,6 +41,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, circles, arcs, ellipses and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
+| FCM | `.fcm` | ✓ | ✓ | Brother ScanNCut cut files: the lines of cut and draw layers (every outline without a cut layer), each element a piece, curves kept; `mat="12x12"` or `"12x24"`; import puts the pieces on `Cut` and `Draw` layers (`unit_mm=1` for millimeters) ([Cutting machines](#cutting-machines)) |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
 | draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
@@ -304,6 +305,14 @@ What the cutter file holds:
 
 Registration marks are the cutter app's job: it adds them when it prints the page. The same options go to
 `doc.to_string(cutter=...)` and `svg.io.SerializeOptions(cutter=...)`.
+
+**Brother ScanNCut.** `doc.save("badge.fcm")` writes the machine's own FCM file: the lines of the cut layers
+cut (and of draw layers drawn with the pen), each element one piece the machine moves as a unit, its curves
+kept as curves, the page's top-left corner on the mat's. Without a cut layer every outline is written and the
+machine is told it may cut or draw it. The mat is the 12 x 12 in one when the page fits it, else the
+12 x 24 in one (`mat=` picks one); a page larger than the mat raises `ValueError`. Opening an FCM file gives
+its pieces back as paths on `Cut` and `Draw` layers, the size of the file's cut area, in CSS pixels like the
+other plotter files; `svg.Document.open("badge.fcm", unit_mm=1)` gives a document in millimeters.
 
 ## Text stays text
 
