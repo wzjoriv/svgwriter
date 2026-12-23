@@ -710,10 +710,13 @@ one by one at the same width; <code class="docutils literal notranslate"><span c
 </section>
 <section id="fonts-and-scripts">
 <h2>Fonts and scripts<a class="headerlink" href="#fonts-and-scripts" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">font_family</span></code> names are looked up among the installed system fonts. When the chosen font has no glyph
-for a character, layout falls back per character to a system font that has one, as browsers do, so
-Hindi, Bengali, Urdu, Chinese, Japanese and other scripts render with any family; <code class="docutils literal notranslate"><span class="pre">xml:lang</span></code> (for
-example <code class="docutils literal notranslate"><span class="pre">&quot;zh&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ja&quot;</span></code>) steers that choice for shared CJK characters.</p>
+<p><code class="docutils literal notranslate"><span class="pre">font_family</span></code> names are looked up among the registered and installed fonts; it takes one name, a CSS
+list (<code class="docutils literal notranslate"><span class="pre">&quot;Inter,</span> <span class="pre">'Segoe</span> <span class="pre">UI',</span> <span class="pre">sans-serif&quot;</span></code>) or a Python list of names and typefaces
+(<code class="docutils literal notranslate"><span class="pre">[&quot;Inter&quot;,</span> <span class="pre">stickers,</span> <span class="pre">&quot;sans-serif&quot;]</span></code>). When the chosen font has no glyph for a character, layout falls
+back per character, as browsers do: first to the later families of the list, so an emoji or symbol font
+listed after a text font draws its own characters, then to a system font that has one, so Hindi,
+Bengali, Urdu, Chinese, Japanese and other scripts render with any family; <code class="docutils literal notranslate"><span class="pre">xml:lang</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">&quot;zh&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ja&quot;</span></code>) steers that choice for shared CJK characters.</p>
 <section id="the-bundled-font">
 <h3>The bundled font<a class="headerlink" href="#the-bundled-font" title="Link to this heading">¶</a></h3>
 <p>svgwriter ships one font family, DejaVu Sans in regular and bold, cut down to Latin, Greek, punctuation,

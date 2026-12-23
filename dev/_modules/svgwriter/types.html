@@ -554,6 +554,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span><span class="p">,</span> <span class="n">Theme</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">RGBAArray</span><span class="p">,</span> <span class="n">VideoBackend</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">Corner</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typeface</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"AlphaLike"</span><span class="p">,</span>
@@ -587,6 +588,7 @@
     <span class="s2">"Fillet"</span><span class="p">,</span>
     <span class="s2">"FilterInput"</span><span class="p">,</span>
     <span class="s2">"FilterLike"</span><span class="p">,</span>
+    <span class="s2">"FontFamilyLike"</span><span class="p">,</span>
     <span class="s2">"FontKerning"</span><span class="p">,</span>
     <span class="s2">"FontStyle"</span><span class="p">,</span>
     <span class="s2">"FontSource"</span><span class="p">,</span>
@@ -678,8 +680,8 @@
 <span class="sd">"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""</span>
 <span class="n">Pivot</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="sd">"""A point or an anchor name (``"center"``, ``"top-left"``)."""</span>
-<span class="n">PathDataLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_PathData</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">_PathCommand</span><span class="p">]</span>
-<span class="sd">"""A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""</span>
+<span class="n">PathDataLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"_PathData | str | Iterable[_PathCommand] | PathOperand"</span>
+<span class="sd">"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""</span>
 <span class="n">TransformLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Transform</span> <span class="o">|</span> <span class="n">_TransformOp</span> <span class="o">|</span> <span class="n">_Matrix</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="sd">"""A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""</span>
 <span class="n">ViewBoxLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_ViewBox</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
@@ -855,6 +857,9 @@
 <span class="n">FontVariantLigatures</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LigatureKeyword</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LigatureKeyword</span><span class="p">]</span>
 <span class="sd">"""``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),</span>
 <span class="sd">``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""</span>
+<span class="n">FontFamilyLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | Typeface | Sequence[str | Typeface]"</span>
+<span class="sd">"""A ``font_family``: a family name or CSS list (``"Inter, sans-serif"``), a :class:`~svgwriter.Typeface`, or a list of</span>
+<span class="sd">them; text falls back through the list for characters a family lacks."""</span>
 <span class="n">FontSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">BinaryIO</span>
 <span class="sd">"""A font file: a path, its bytes, or an open binary file."""</span>
 <span class="n">FontVariations</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>

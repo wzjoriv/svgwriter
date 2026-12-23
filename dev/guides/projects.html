@@ -673,7 +673,11 @@ current for a block, as a build does.</p>
 <td><p>none</p></td>
 <td><p>Losses that format is known to have, left out of its <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> (see below)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.webmanifest</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.pages.&lt;pattern&gt;</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Formats and options of some pages only (see <a class="reference internal" href="#outputs-per-page">Outputs per page</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outputs.webmanifest</span></code></p></td>
 <td><p>none</p></td>
 <td><p>Any <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest">web app manifest</a> keys, over the defaults (see below)</p></td>
 </tr>
@@ -758,7 +762,10 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <tr class="row-even"><td><p>A dict of such functions</p></td>
 <td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
 </tr>
-<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">svg.FontBuilder</span></code> in a dict</p></td>
+<td><p>The font in each font format listed (<code class="docutils literal notranslate"><span class="pre">otf</span></code>, <code class="docutils literal notranslate"><span class="pre">ttf</span></code>, <code class="docutils literal notranslate"><span class="pre">woff</span></code>, <code class="docutils literal notranslate"><span class="pre">woff2</span></code>): <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.otf</span></code>; other formats write its cheatsheet as a page</p></td>
+</tr>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
 <td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">step</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through a video backend (the output option <code class="docutils literal notranslate"><span class="pre">encoder</span></code> picks one)</p></td>
 </tr>
 </tbody>
@@ -771,7 +778,38 @@ ended; <code class="docutils literal notranslate"><span class="pre">png</span> <
 <code class="docutils literal notranslate"><span class="pre">webmanifest</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.webmanifest</span></code>, listing the build’s PNG and SVG files as web app icons, with
 <code class="docutils literal notranslate"><span class="pre">theme_color</span></code> and <code class="docutils literal notranslate"><span class="pre">background_color</span></code> from the theme’s <code class="docutils literal notranslate"><span class="pre">primary</span></code> and <code class="docutils literal notranslate"><span class="pre">background</span></code>; keys in
 <code class="docutils literal notranslate"><span class="pre">[outputs]</span> <span class="pre">webmanifest</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> replace any default.</p>
+<section id="outputs-per-page">
+<h3>Outputs per page<a class="headerlink" href="#outputs-per-page" title="Link to this heading">¶</a></h3>
+<p>Pages of one project often go to different places: a sheet to the printer, small pictures to an app, a
+font to a web page. An <code class="docutils literal notranslate"><span class="pre">[outputs.pages.&lt;pattern&gt;]</span></code> table gives the pages whose names match <code class="docutils literal notranslate"><span class="pre">&lt;pattern&gt;</span></code> (their
+keys in the entry’s dict, or their numbers from 1 in a list; <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code> are wildcards) formats and options of
+their own. <code class="docutils literal notranslate"><span class="pre">formats</span></code> replaces <code class="docutils literal notranslate"><span class="pre">[outputs]</span> <span class="pre">formats</span></code> for those pages, and each format table is laid over the one
+in <code class="docutils literal notranslate"><span class="pre">[outputs]</span></code> key by key. Every matching table applies, in the order of the file; a page no table names is
+written in every format, as before.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project]</span>
+<span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main:outputs"</span><span class="w">          </span><span class="c1"># {"showcase": ..., "print": ..., "sticker-tiger": ..., "font": FontBuilder}</span>
+
+<span class="k">[outputs]</span>
+<span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"svg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"png"</span><span class="p">]</span>
+<span class="n">png</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[outputs.pages.</span><span class="s2">"sticker-*"</span><span class="k">]</span>
+<span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"png"</span><span class="p">]</span>
+<span class="n">png</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pixels</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1"># with scale = 2 left in place: pixels wins</span>
+
+<span class="k">[outputs.pages.print]</span>
+<span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pdf"</span><span class="p">]</span>
+<span class="n">pdf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">icc</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"coated-cmyk"</span><span class="p">,</span><span class="w"> </span><span class="n">standard</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pdf/x-4"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[outputs.pages.font]</span>
+<span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"otf"</span><span class="p">,</span><span class="w"> </span><span class="s2">"woff2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"png"</span><span class="p">]</span><span class="w">   </span><span class="c1"># the font, and its cheatsheet as a picture</span>
+</pre></div>
+</div>
+<p>A format that holds several pages (PDF, PowerPoint) writes the pages that take it into one <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.pdf</span></code>, so
+they must share their options; when a rule gives it to a single page, that page keeps its own name
+(<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-print.pdf</span></code>).</p>
 <p>A logo kept as a function that writes every size and variant of its assets is a good first entry; see <a class="reference internal" href="export.html#logos-and-app-icons"><span class="std std-ref">Logos and app icons</span></a>.</p>
+</section>
 </section>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
@@ -1021,7 +1059,10 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
 <li><a class="reference internal" href="#expected-losses">Expected losses</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#entries-and-outputs">Entries and outputs</a></li>
+<li><a class="reference internal" href="#entries-and-outputs">Entries and outputs</a><ul>
+<li><a class="reference internal" href="#outputs-per-page">Outputs per page</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#presets">Presets</a></li>
 <li><a class="reference internal" href="#notebook-projects">Notebook projects</a></li>
 <li><a class="reference internal" href="#animations-and-components-of-your-own">Animations and components of your own</a></li>

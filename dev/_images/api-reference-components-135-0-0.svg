@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="sans-serif">
-  <g svgwriter:component="__docs__.Tag" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" svgwriter:hash="b27edebc06927f81">
-    <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
-    <text fill="white" transform="translate(3.9805 13.7188)">Sale</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-12 -12 24 24" version="1.1">
+  <g svgwriter:component="__docs__.Dot" svgwriter:params="{&quot;r&quot;:4}" svgwriter:hash="72278b41dcddba47">
+    <circle cx="0" cy="0" r="4"/>
   </g>
 </svg>

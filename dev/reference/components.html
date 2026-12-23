@@ -2103,7 +2103,7 @@ top left corner at the origin, ready to move, place or put in a layout.</p>
 <li><p>meters: <a class="reference internal" href="#svgwriter.library.ui.ProgressBar" title="svgwriter.library.ui.ProgressBar"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProgressBar</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.ProgressRing" title="svgwriter.library.ui.ProgressRing"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProgressRing</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Rating" title="svgwriter.library.ui.Rating"><code class="xref py py-class docutils literal notranslate"><span class="pre">Rating</span></code></a>;</p></li>
 <li><p>data: <a class="reference internal" href="#svgwriter.library.ui.Table" title="svgwriter.library.ui.Table"><code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.KeyValueList" title="svgwriter.library.ui.KeyValueList"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyValueList</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Stat" title="svgwriter.library.ui.Stat"><code class="xref py py-class docutils literal notranslate"><span class="pre">Stat</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Timeline" title="svgwriter.library.ui.Timeline"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timeline</span></code></a>;</p></li>
 <li><p>navigation: <a class="reference internal" href="#svgwriter.library.ui.Tabs" title="svgwriter.library.ui.Tabs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tabs</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Breadcrumbs" title="svgwriter.library.ui.Breadcrumbs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Breadcrumbs</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Steps" title="svgwriter.library.ui.Steps"><code class="xref py py-class docutils literal notranslate"><span class="pre">Steps</span></code></a>;</p></li>
-<li><p>messages and containers: <a class="reference internal" href="#svgwriter.library.ui.Alert" title="svgwriter.library.ui.Alert"><code class="xref py py-class docutils literal notranslate"><span class="pre">Alert</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Divider" title="svgwriter.library.ui.Divider"><code class="xref py py-class docutils literal notranslate"><span class="pre">Divider</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Card" title="svgwriter.library.ui.Card"><code class="xref py py-class docutils literal notranslate"><span class="pre">Card</span></code></a>.</p></li>
+<li><p>messages and containers: <a class="reference internal" href="#svgwriter.library.ui.Alert" title="svgwriter.library.ui.Alert"><code class="xref py py-class docutils literal notranslate"><span class="pre">Alert</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.ChatBubble" title="svgwriter.library.ui.ChatBubble"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChatBubble</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Divider" title="svgwriter.library.ui.Divider"><code class="xref py py-class docutils literal notranslate"><span class="pre">Divider</span></code></a>, <a class="reference internal" href="#svgwriter.library.ui.Card" title="svgwriter.library.ui.Card"><code class="xref py py-class docutils literal notranslate"><span class="pre">Card</span></code></a>.</p></li>
 </ul>
 <p>Every color is a theme role (<code class="docutils literal notranslate"><span class="pre">ui.text</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.track</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.success.soft</span></code>, …), so a theme restyles them and
 <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> draws one in the dark side. A <cite>tone</cite> picks the palette color (<code class="docutils literal notranslate"><span class="pre">&quot;neutral&quot;</span></code>,
@@ -3163,6 +3163,225 @@ title takes the <code class="docutils literal notranslate"><span class="pre">ui.
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ChatBubble</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">content</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'start'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tone</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'neutral'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'primary'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'info'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'success'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'warning'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'error'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'solid'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'soft'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'outline'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'ghost'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">320.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/ui/_messages.html#ChatBubble"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.ui.ChatBubble" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
+<p>One message of a chat thread: words or a picture in a rounded bubble with a tail, at one side of the thread.</p>
+<p>The message is a row <cite>width</cite> wide with its top left corner at the origin, so a <code class="xref py py-class docutils literal notranslate"><span class="pre">VStack</span></code> of
+messages is a thread: a message received sits at the start of its row, one sent at the end. Words wrap to
+the share of the row a bubble and its tail may take (78%); <code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code> starts a line. Any element works as content too,
+such as a sticker or a photo, drawn at its own size; the <code class="docutils literal notranslate"><span class="pre">&quot;ghost&quot;</span></code> variant draws it with no bubble, as
+chat apps show stickers. <code class="docutils literal notranslate"><span class="pre">font_size=</span></code> sets the size (the theme’s text size by default).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>content</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The message: words, or an element drawn inside the bubble.</p></li>
+<li><p><strong>side</strong> (<em>{&quot;start&quot;</em><em>, </em><em>&quot;end&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code> for a message received, at the left of a left-to-right thread; <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code> for one sent.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>.</p></li>
+<li><p><strong>tone</strong> (<em>{&quot;neutral&quot;</em><em>, </em><em>&quot;primary&quot;</em><em>, </em><em>&quot;info&quot;</em><em>, </em><em>&quot;success&quot;</em><em>, </em><em>&quot;warning&quot;</em><em>, </em><em>&quot;error&quot;}</em><em>, </em><em>optional</em>) – The bubble’s color. Defaults to None: <code class="docutils literal notranslate"><span class="pre">&quot;neutral&quot;</span></code> at the start, <code class="docutils literal notranslate"><span class="pre">&quot;primary&quot;</span></code> at the end.</p></li>
+<li><p><strong>variant</strong> (<em>{&quot;soft&quot;</em><em>, </em><em>&quot;solid&quot;</em><em>, </em><em>&quot;outline&quot;</em><em>, </em><em>&quot;ghost&quot;}</em><em>, </em><em>optional</em>) – A tinted bubble with text in the tone, a full one with text on it, an outline, or no bubble. Defaults to
+None: <code class="docutils literal notranslate"><span class="pre">&quot;soft&quot;</span></code> at the start, <code class="docutils literal notranslate"><span class="pre">&quot;solid&quot;</span></code> at the end.</p></li>
+<li><p><strong>time</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A muted line under the bubble, such as the time it was sent. Defaults to None.</p></li>
+<li><p><strong>tail</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Draw the bubble’s tail at its lower corner on its side. Defaults to True.</p></li>
+<li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – The row’s width, the thread’s. Defaults to 320.</p></li>
+<li><p><strong>**attributes</strong> – Attributes of the message’s group (<code class="docutils literal notranslate"><span class="pre">font_size=</span></code>, <code class="docutils literal notranslate"><span class="pre">id=</span></code>, <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code>, …).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>side</cite>, <cite>tone</cite> or <cite>variant</cite> is unknown, or <cite>width</cite> leaves no room for the words.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Callout</span></code></dt><dd><p>A speech bubble pointing at something.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.library.ui.Avatar" title="svgwriter.library.ui.Avatar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Avatar</span></code></a></dt><dd><p>A picture or initials beside a message.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The message is a component (<code class="docutils literal notranslate"><span class="pre">ui.chat_bubble</span></code>) whose parts are <code class="docutils literal notranslate"><span class="pre">row</span></code> (an unpainted rectangle as wide as
+the thread), <code class="docutils literal notranslate"><span class="pre">bubble</span></code>, <code class="docutils literal notranslate"><span class="pre">content</span></code> (a group of lines, or the element) and <code class="docutils literal notranslate"><span class="pre">time</span></code>. The bubble takes
+<code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&gt;.soft</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&gt;.edge</span></code> and the words <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&gt;.ink</span></code> or <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&gt;.on</span></code>, as
+a <a class="reference internal" href="#svgwriter.library.ui.Badge" title="svgwriter.library.ui.Badge"><code class="xref py py-class docutils literal notranslate"><span class="pre">Badge</span></code></a> does; the time takes <code class="docutils literal notranslate"><span class="pre">ui.muted</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">thread</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Are you coming tonight?"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"18:01"</span><span class="p">),</span>
+<span class="gp">... </span>                    <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"On my way!"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"end"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asked</span><span class="p">,</span> <span class="n">answered</span> <span class="o">=</span> <span class="n">thread</span><span class="o">.</span><span class="n">children</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">answered</span><span class="o">.</span><span class="n">parts</span><span class="p">),</span> <span class="n">answered</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">classes</span>
+<span class="go">(['row', 'bubble', 'content'], ['role-ui-primary'])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asked</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">answered</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">answered</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">(320.0, 320.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sticker</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">side</span><span class="o">=</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">"ghost"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"bubble"</span> <span class="ow">in</span> <span class="n">sticker</span><span class="o">.</span><span class="n">parts</span><span class="p">,</span> <span class="n">sticker</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">content</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">(False, 80.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-63-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-63-0-1.svg" />
+</figcaption>
+</figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.content">
+<span class="sig-name descname"><span class="pre">content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.content" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.side">
+<span class="sig-name descname"><span class="pre">side</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.side" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.tone">
+<span class="sig-name descname"><span class="pre">tone</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tone</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.tone" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.variant">
+<span class="sig-name descname"><span class="pre">variant</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ButtonVariant</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.variant" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.defaults">
+<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.defaults" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.parameters">
+<span class="sig-name descname"><span class="pre">parameters</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('content',</span> <span class="pre">'side',</span> <span class="pre">'tone',</span> <span class="pre">'variant',</span> <span class="pre">'time',</span> <span class="pre">'tail',</span> <span class="pre">'width')</span></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.parameters" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.parts">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Parts</span></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.parts" title="Link to this definition">¶</a></dt>
+<dd><p>edits to them survive redraws.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"doc.tag"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">class</span><span class="w"> </span><span class="nc">Tag</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"New"</span>
+<span class="gp">...</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="n">plate</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">center</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="p">{</span><span class="s2">"plate"</span><span class="p">:</span> <span class="n">plate</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tag</span> <span class="o">=</span> <span class="n">Tag</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tag</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">plate</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"tomato"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tag</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"Sale"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">plate</span><span class="o">.</span><span class="n">fill</span><span class="p">)</span>
+<span class="go">'tomato'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"doc.tag"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-64-0-0.svg" />
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The named parts <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returned (a layout’s <code class="docutils literal notranslate"><span class="pre">box</span></code> too)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.redraw">
+<span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.redraw" title="Link to this definition">¶</a></dt>
+<dd><p>Put what <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns now in place of the content.</p>
+<p>A container’s children are replaced (a layout keeps its box); on other elements <code class="docutils literal notranslate"><span class="pre">draw()</span></code> sets the
+element’s own attributes and returns None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">draw()</span></code> of an element that holds no children returns elements.</p>
+</dd>
+<dt class="field-even">Warns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ComponentWarning</strong> – If the drawn children were edited since the last draw other than through <code class="docutils literal notranslate"><span class="pre">parts</span></code>: those edits are
+replaced.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"doc.dot"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">class</span><span class="w"> </span><span class="nc">Dot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="gp">...</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">Dot</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"doc.dot"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-65-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.to_params">
+<span class="sig-name descname"><span class="pre">to_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.to_params" title="Link to this definition">¶</a></dt>
+<dd><p>The current parameters (saved in files), after a layout’s own options that differ from their defaults.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em> – Parameter names and values.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"doc.dot"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">class</span><span class="w"> </span><span class="nc">Dot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="gp">...</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Dot</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="o">.</span><span class="n">to_params</span><span class="p">()</span>
+<span class="go">{'r': 9}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"doc.dot"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.time">
+<span class="sig-name descname"><span class="pre">time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.time" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.tail">
+<span class="sig-name descname"><span class="pre">tail</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.tail" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.width">
+<span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.width" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.ui.ChatBubble.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/ui/_messages.html#ChatBubble.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.ui.ChatBubble.draw" title="Link to this definition">¶</a></dt>
+<dd><p>The row, the bubble, the words or the element in it, and the time under it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict of str to Element</em> – The parts by name.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"9:41"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="go">['row', 'bubble', 'content', 'time']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Checkbox">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Checkbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">checked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tone</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'neutral'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'primary'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'info'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'success'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'warning'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'error'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'primary'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/ui/_controls.html#Checkbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.ui.Checkbox" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
@@ -3207,7 +3426,7 @@ text size by default): the box is 1.15 times the font size across.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-63-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-68-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Checkbox.checked">
@@ -3270,7 +3489,7 @@ text size by default): the box is 1.15 times the font size across.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-65-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-70-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -3311,7 +3530,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-66-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-71-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3406,7 +3625,7 @@ is at the origin. <code class="docutils literal notranslate"><span class="pre">f
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-69-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-74-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -3447,7 +3666,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-70-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-75-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3537,7 +3756,7 @@ signs). The caps take the <code class="docutils literal notranslate"><span class
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-73-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-78-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Kbd.keys">
@@ -3595,7 +3814,7 @@ signs). The caps take the <code class="docutils literal notranslate"><span class
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-75-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-80-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -3636,7 +3855,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-76-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-81-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3706,7 +3925,7 @@ The top left corner is at the origin. <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-78-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-83-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.KeyValueList.items">
@@ -3774,7 +3993,7 @@ The top left corner is at the origin. <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-80-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-85-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -3815,7 +4034,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-81-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-86-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3894,7 +4113,7 @@ as is. Defaults to None, no label.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-83-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-88-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.ProgressBar.value">
@@ -3967,7 +4186,7 @@ as is. Defaults to None, no label.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-85-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-90-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4008,7 +4227,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-86-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-91-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4077,7 +4296,7 @@ empty. Defaults to <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-88-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-93-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.ProgressRing.value">
@@ -4133,7 +4352,7 @@ empty. Defaults to <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-89-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-94-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4174,7 +4393,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-90-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-95-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4252,7 +4471,7 @@ takes <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&g
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-93-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-98-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Radio.defaults">
@@ -4288,7 +4507,7 @@ takes <code class="docutils literal notranslate"><span class="pre">ui.&lt;tone&g
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-94-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-99-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4329,7 +4548,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-95-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-100-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4422,7 +4641,7 @@ filled ones over them), in the <code class="docutils literal notranslate"><span 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-98-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-103-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Rating.defaults">
@@ -4458,7 +4677,7 @@ filled ones over them), in the <code class="docutils literal notranslate"><span 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-99-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-104-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4499,7 +4718,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-100-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-105-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4604,7 +4823,7 @@ left corner is at the origin. Setting <a class="reference internal" href="#svgwr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-103-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-108-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Slider.defaults">
@@ -4640,7 +4859,7 @@ left corner is at the origin. Setting <a class="reference internal" href="#svgwr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-104-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-109-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4681,7 +4900,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-105-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-110-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4780,7 +4999,7 @@ change) and <code class="docutils literal notranslate"><span class="pre">note</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-108-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-113-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Stat.defaults">
@@ -4816,7 +5035,7 @@ change) and <code class="docutils literal notranslate"><span class="pre">note</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-109-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-114-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4857,7 +5076,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-110-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-115-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4976,7 +5195,7 @@ circles’ radii.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-113-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-118-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Steps.defaults">
@@ -5012,7 +5231,7 @@ circles’ radii.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-114-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-119-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5053,7 +5272,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-115-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-120-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5171,7 +5390,7 @@ as Python writes them.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-118-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-123-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Table.rows">
@@ -5254,7 +5473,7 @@ as Python writes them.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-120-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-125-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5295,7 +5514,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-121-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-126-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5362,7 +5581,7 @@ The rule takes <code class="docutils literal notranslate"><span class="pre">ui.l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-123-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-128-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Tabs.tabs">
@@ -5435,7 +5654,7 @@ The rule takes <code class="docutils literal notranslate"><span class="pre">ui.l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-125-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-130-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5476,7 +5695,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-126-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-131-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5556,8 +5775,8 @@ texts take <code class="docutils literal notranslate"><span class="pre">ui.muted
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-128-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-components-128-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-133-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-133-0-1.svg" />
 </figcaption>
 </figure>
 <dl class="py attribute">
@@ -5594,7 +5813,7 @@ texts take <code class="docutils literal notranslate"><span class="pre">ui.muted
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-129-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-134-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5635,7 +5854,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-130-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-135-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5749,7 +5968,7 @@ text size by default): the track is 1.45 times the font size tall and 2.6 times 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-133-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-138-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Toggle.checked">
@@ -5812,7 +6031,7 @@ text size by default): the track is 1.45 times the font size tall and 2.6 times 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-135-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-140-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5853,7 +6072,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-components-136-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-components-141-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6144,6 +6363,22 @@ replaced.</p>
 <li><a class="reference internal" href="#svgwriter.library.ui.Card.title"><code class="docutils literal notranslate"><span class="pre">Card.title</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.ui.Card.subtitle"><code class="docutils literal notranslate"><span class="pre">Card.subtitle</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.ui.Card.to_params"><code class="docutils literal notranslate"><span class="pre">Card.to_params()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble"><code class="docutils literal notranslate"><span class="pre">ChatBubble</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.content"><code class="docutils literal notranslate"><span class="pre">ChatBubble.content</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.side"><code class="docutils literal notranslate"><span class="pre">ChatBubble.side</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.tone"><code class="docutils literal notranslate"><span class="pre">ChatBubble.tone</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.variant"><code class="docutils literal notranslate"><span class="pre">ChatBubble.variant</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.defaults"><code class="docutils literal notranslate"><span class="pre">ChatBubble.defaults</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.parameters"><code class="docutils literal notranslate"><span class="pre">ChatBubble.parameters</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.parts"><code class="docutils literal notranslate"><span class="pre">ChatBubble.parts</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.redraw"><code class="docutils literal notranslate"><span class="pre">ChatBubble.redraw()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.to_params"><code class="docutils literal notranslate"><span class="pre">ChatBubble.to_params()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.time"><code class="docutils literal notranslate"><span class="pre">ChatBubble.time</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.tail"><code class="docutils literal notranslate"><span class="pre">ChatBubble.tail</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.width"><code class="docutils literal notranslate"><span class="pre">ChatBubble.width</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.ui.ChatBubble.draw"><code class="docutils literal notranslate"><span class="pre">ChatBubble.draw()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.ui.Checkbox"><code class="docutils literal notranslate"><span class="pre">Checkbox</span></code></a><ul>

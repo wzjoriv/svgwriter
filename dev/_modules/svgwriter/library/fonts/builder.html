@@ -509,7 +509,6 @@
     <span class="n">PRIVATE_USE_START</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._glyphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">base_records</span><span class="p">,</span> <span class="n">char_name</span><span class="p">,</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">icon_name</span><span class="p">,</span> <span class="n">place</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._outline</span><span class="w"> </span><span class="kn">import</span> <span class="n">painted_outline</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">cheatsheet</span><span class="p">,</span> <span class="n">icon_css</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -622,7 +621,7 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If *char* is not one character, or an empty glyph has no *advance*.</span>
+<span class="sd">            If *char* is not one character, an icon already draws it, or an empty glyph has no *advance*.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -634,17 +633,22 @@
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"glyph() takes one character, got </span><span class="si">{</span><span class="n">char</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">char_name</span><span class="p">(</span><span class="n">char</span><span class="p">),</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">),</span> <span class="n">shape</span><span class="p">,</span> <span class="n">advance</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">char_name</span><span class="p">(</span><span class="n">char</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_claimed</span><span class="p">(</span><span class="n">char_name</span><span class="p">(</span><span class="n">char</span><span class="p">),</span> <span class="n">char</span><span class="p">),</span> <span class="n">shape</span><span class="p">,</span> <span class="n">advance</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span>
+                  <span class="n">color</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FontBuilder.icon">
 <a class="viewcode-back" href="../../../../reference/fonts.html#svgwriter.library.fonts.FontBuilder.icon">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">icon</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Add an icon on the next free private-use code point (U+E000 upward, in call order).</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">icon</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">char</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="n">color</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add an icon: a drawing fitted to the em, on *char* or the next free private-use code point.</span>
 
 <span class="sd">        The drawing is scaled to fit the em (ascent plus descent, or *size*)</span>
-<span class="sd">        and centered in a square advance. Adding a name again replaces its</span>
-<span class="sd">        drawing and keeps its code point.</span>
+<span class="sd">        and centered in a square advance. Without *char* it takes the next free</span>
+<span class="sd">        private-use code point (U+E000 upward, in call order); with it, that</span>
+<span class="sd">        character, so an emoji such as ``"\\U0001f42f"`` shows the drawing. Adding a</span>
+<span class="sd">        name again replaces its drawing and keeps its code point unless *char*</span>
+<span class="sd">        names another.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -652,6 +656,8 @@
 <span class="sd">            The icon's name: its glyph name and CSS class suffix.</span>
 <span class="sd">        shape : Element</span>
 <span class="sd">            The drawing, in any coordinates.</span>
+<span class="sd">        char : str, optional</span>
+<span class="sd">            The character the icon draws. Defaults to None, a private-use code point.</span>
 <span class="sd">        size : float, optional</span>
 <span class="sd">            The icon's box in font units. Defaults to None, ascent plus descent.</span>
 <span class="sd">        color : bool, optional</span>
@@ -663,17 +669,26 @@
 <span class="sd">        str</span>
 <span class="sd">            The character that shows the icon.</span>
 
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *char* is not one character, or another glyph or icon already draws it.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; fb = svg.FontBuilder()</span>
 <span class="sd">        &gt;&gt;&gt; hex(ord(fb.icon("home", svg.rect(0, 0, 24, 24))))</span>
 <span class="sd">        '0xe000'</span>
+<span class="sd">        &gt;&gt;&gt; fb.icon("tiger", svg.circle(0, 0, 12, fill="orange"), char="\\U0001f42f") == "\\U0001f42f"</span>
+<span class="sd">        True</span>
 <span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.silhouette</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette</span>
+
         <span class="n">glyph_name</span> <span class="o">=</span> <span class="n">icon_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">codepoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_codepoint</span><span class="p">(</span><span class="n">glyph_name</span><span class="p">)</span>
+        <span class="n">codepoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_codepoint</span><span class="p">(</span><span class="n">glyph_name</span><span class="p">)</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_claimed</span><span class="p">(</span><span class="n">glyph_name</span><span class="p">,</span> <span class="n">char</span><span class="p">)</span>
         <span class="n">box</span> <span class="o">=</span> <span class="n">size</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">ascent</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">descent</span>
-        <span class="n">bounds</span> <span class="o">=</span> <span class="n">painted_outline</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+        <span class="n">bounds</span> <span class="o">=</span> <span class="n">silhouette</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
         <span class="n">extent</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">bounds</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">bounds</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">bounds</span> <span class="k">else</span> <span class="mi">0</span>
         <span class="n">fit</span> <span class="o">=</span> <span class="n">box</span> <span class="o">/</span> <span class="n">extent</span> <span class="k">if</span> <span class="n">extent</span> <span class="k">else</span> <span class="mf">1.0</span>
         <span class="n">middle</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">ascent</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">descent</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
@@ -767,7 +782,8 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        bytes</span>
-<span class="sd">            The font file's content.</span>
+<span class="sd">            The font file's content. It is dated with ``SOURCE_DATE_EPOCH`` when set, else 1980-01-01, so the</span>
+<span class="sd">            same glyphs always give the same bytes.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -890,7 +906,7 @@
 <div class="viewcode-block" id="FontBuilder.cheatsheet">
 <a class="viewcode-back" href="../../../../reference/fonts.html#svgwriter.library.fonts.FontBuilder.cheatsheet">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">cheatsheet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A document showing every glyph with its name and code point.</span>
+<span class="w">        </span><span class="sd">"""A document showing every glyph with its name and code point, color glyphs in their colors.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -920,8 +936,20 @@
         <span class="n">taken</span> <span class="o">=</span> <span class="p">{</span><span class="n">record</span><span class="o">.</span><span class="n">codepoint</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphs</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
         <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">code</span> <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">PRIVATE_USE_START</span><span class="p">,</span> <span class="n">PRIVATE_USE_END</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">taken</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_claimed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">glyph_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">char</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"an icon draws one character, got char=</span><span class="si">{</span><span class="n">char</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">holder</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">codepoint</span> <span class="o">==</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)),</span> <span class="n">glyph_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">holder</span> <span class="o">!=</span> <span class="n">glyph_name</span><span class="p">:</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">icon</span> <span class="k">for</span> <span class="n">icon</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_icons</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">holder</span><span class="p">),</span> <span class="n">char</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">char</span><span class="si">!r}</span><span class="s2"> is already drawn by the icon </span><span class="si">{</span><span class="n">owner</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">owner</span> <span class="o">!=</span> <span class="n">char</span>
+                             <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">char</span><span class="si">!r}</span><span class="s2"> is already drawn by another glyph"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">glyph</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_icons</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">char_name</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">glyph</span><span class="p">)</span>
+        <span class="n">drawn</span> <span class="o">=</span> <span class="p">(</span><span class="nb">next</span><span class="p">((</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">codepoint</span> <span class="o">==</span> <span class="nb">ord</span><span class="p">(</span><span class="n">glyph</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_icons</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="ow">or</span> <span class="n">drawn</span> <span class="ow">or</span> <span class="p">(</span><span class="n">char_name</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">glyph</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">glyph</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphs</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no glyph </span><span class="si">{</span><span class="n">glyph</span><span class="si">!r}</span><span class="s2">; add it with glyph() or icon() first"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">name</span>

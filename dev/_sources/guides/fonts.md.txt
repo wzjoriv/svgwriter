@@ -98,7 +98,10 @@ sheet.save("icons.svg")
 Each icon gets the next private-use code point from U+E000 in the order it is added, and adding a name
 again keeps its code point, so pages that use the font stay valid. The drawing may use any coordinates: it
 is scaled to fit the em (ascent plus descent, or `size=`) and centered in a square advance. `icon()` returns
-the character, and `icons.icons` maps every name to its character.
+the character, and `icons.icons` maps every name to its character. `char=` puts an icon on a character of
+your own instead, such as an emoji, so text that types it shows the drawing:
+`icons.icon("tiger", tiger_face, char="\U0001f42f")`. A character is drawn by one glyph, so a second icon or
+glyph for it raises a `ValueError`.
 
 `save_css` writes an `@font-face` rule and one class per icon:
 
@@ -107,7 +110,8 @@ the character, and `icons.icons` maps every name to its character.
 ```
 
 so `<i class="icon-rocket"></i>` shows the rocket; `prefix=` changes `icon`. `to_css()` returns the same text.
-`cheatsheet(columns=)` returns a document with every glyph drawn with its name and code point.
+`cheatsheet(columns=)` returns a document with every glyph drawn with its name and code point, color glyphs
+in their colors.
 
 `tutorial/05_text/04_making_fonts/fonts.py` in the repository builds a small handwritten alphabet and a four-icon font with its
 stylesheet and cheatsheet.

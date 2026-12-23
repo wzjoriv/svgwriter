@@ -913,6 +913,18 @@ the export’s loss warning, while a format of your own can still read the name 
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.FontFamilyLike">
+<span class="sig-name descname"><span class="pre">FontFamilyLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">Typeface</span> <span class="pre">|</span> <span class="pre">Sequence[str</span> <span class="pre">|</span> <span class="pre">Typeface]'</span></span><a class="headerlink" href="#svgwriter.types.FontFamilyLike" title="Link to this definition">¶</a></dt>
+<dd><p>a family name or CSS list (<code class="docutils literal notranslate"><span class="pre">&quot;Inter,</span> <span class="pre">sans-serif&quot;</span></code>), a <a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><code class="xref py py-class docutils literal notranslate"><span class="pre">Typeface</span></code></a>, or a list of
+them; text falls back through the list for characters a family lacks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">font_family</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.FontKerning">
 <span class="sig-name descname"><span class="pre">FontKerning</span></span><a class="headerlink" href="#svgwriter.types.FontKerning" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> apply the font’s pair kerning, as browsers do; <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> turns it off.</p>
@@ -1210,8 +1222,8 @@ for outlined text); the parts left out follow in their usual order.</p>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.PathDataLike">
-<span class="sig-name descname"><span class="pre">PathDataLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.pathdata.data.PathData</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">collections.abc.Iterable[svgwriter.model.pathdata._command_forms.PathCommand]</span></span><a class="headerlink" href="#svgwriter.types.PathDataLike" title="Link to this definition">¶</a></dt>
-<dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">PathData</span></code>, a <code class="docutils literal notranslate"><span class="pre">d</span></code> string, or path commands.</p>
+<span class="sig-name descname"><span class="pre">PathDataLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_PathData</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">Iterable[_PathCommand]</span> <span class="pre">|</span> <span class="pre">PathOperand'</span></span><a class="headerlink" href="#svgwriter.types.PathDataLike" title="Link to this definition">¶</a></dt>
+<dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">PathData</span></code>, a <code class="docutils literal notranslate"><span class="pre">d</span></code> string, path commands, or a shape (its outline).</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1482,7 +1494,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.types.StyleKeywords.font_family">
-<span class="sig-name descname"><span class="pre">font_family</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_family" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">font_family</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.types.FontFamilyLike" title="svgwriter.types.FontFamilyLike"><span class="pre">FontFamilyLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.types.StyleKeywords.font_family" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -2157,6 +2169,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.Fillet"><code class="docutils literal notranslate"><span class="pre">Fillet</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FilterInput"><code class="docutils literal notranslate"><span class="pre">FilterInput</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FilterLike"><code class="docutils literal notranslate"><span class="pre">FilterLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.FontFamilyLike"><code class="docutils literal notranslate"><span class="pre">FontFamilyLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontKerning"><code class="docutils literal notranslate"><span class="pre">FontKerning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontStyle"><code class="docutils literal notranslate"><span class="pre">FontStyle</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontSource"><code class="docutils literal notranslate"><span class="pre">FontSource</span></code></a></li>

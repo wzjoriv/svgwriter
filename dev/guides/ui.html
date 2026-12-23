@@ -493,8 +493,8 @@
         <article role="main" id="furo-main-content">
           <section id="interface-components">
 <h1>Interface components<a class="headerlink" href="#interface-components" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.ui</span></code> draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps and
-alerts, for app mockups, dashboards, slides, docs figures and infographics. Each is real SVG text and shapes
+<p><code class="docutils literal notranslate"><span class="pre">svg.ui</span></code> draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps,
+alerts and chat messages, for app mockups, dashboards, slides, docs figures and infographics. Each is real SVG text and shapes
 with its top left corner at the origin, so you move it, place it next to another or put it in a layout like any
 group:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -535,7 +535,7 @@ group:</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">Tabs</span></code>, <code class="docutils literal notranslate"><span class="pre">Breadcrumbs</span></code>, <code class="docutils literal notranslate"><span class="pre">Steps</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>messages and containers</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Alert</span></code>, <code class="docutils literal notranslate"><span class="pre">Divider</span></code>, <code class="docutils literal notranslate"><span class="pre">Card</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Alert</span></code>, <code class="docutils literal notranslate"><span class="pre">ChatBubble</span></code>, <code class="docutils literal notranslate"><span class="pre">Divider</span></code>, <code class="docutils literal notranslate"><span class="pre">Card</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -696,6 +696,29 @@ what it holds:</p>
 <img alt="What the code above draws" src="../_images/guides-ui-9-0.svg" />
 </figure>
 </section>
+<section id="chat-messages">
+<h2>Chat messages<a class="headerlink" href="#chat-messages" title="Link to this heading">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">ChatBubble</span></code> is one message of a chat thread: words or any element in a rounded bubble with a tail. It is a row
+as wide as the thread (<code class="docutils literal notranslate"><span class="pre">width=</span></code>, 320 by default), so a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> of them is the thread: <code class="docutils literal notranslate"><span class="pre">side=&quot;start&quot;</span></code> puts a
+message received at the start of its row in a soft neutral bubble, <code class="docutils literal notranslate"><span class="pre">side=&quot;end&quot;</span></code> puts one sent at the end in a
+solid primary one. Words wrap to the share of the row a bubble may take; <code class="docutils literal notranslate"><span class="pre">time=</span></code> adds a muted line under the
+bubble. An element is drawn at its own size inside the bubble, and <code class="docutils literal notranslate"><span class="pre">variant=&quot;ghost&quot;</span></code> shows it with no bubble at
+all, as chat apps show stickers:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">352</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="n">thread</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Are we still on for the picnic?"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"11:58"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Yes! I'm bringing the lemonade"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"end"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">side</span><span class="o">=</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">"ghost"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"12:01"</span><span class="p">),</span>
+    <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-ui-10-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">tone=</span></code> and <code class="docutils literal notranslate"><span class="pre">variant=</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;soft&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;solid&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;outline&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ghost&quot;</span></code>) restyle a bubble as they do a button, and
+<code class="docutils literal notranslate"><span class="pre">tail=False</span></code> drops the tail, for the second of several messages in a row.</p>
+</section>
 <section id="colors-and-dark-components">
 <h2>Colors and dark components<a class="headerlink" href="#colors-and-dark-components" title="Link to this heading">¶</a></h2>
 <p>Each part takes a theme role, so every built-in theme draws the components in its palette, and a theme can
@@ -755,7 +778,7 @@ restyle any of them (<a class="reference internal" href="themes.html"><span clas
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-ui-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-ui-11-0.svg" />
 </figure>
 </section>
 <section id="editing-and-saving">
@@ -773,7 +796,7 @@ part survive the redraw and the saved file:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-ui-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-ui-12-0.svg" />
 </figure>
 <p>Building one of your own on the same roles keeps it in step with the theme: give its parts
 <code class="docutils literal notranslate"><span class="pre">as_role(&quot;ui.track&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">as_role(&quot;ui.success.soft&quot;)</span></code> and the rest, and its text <code class="docutils literal notranslate"><span class="pre">ui.text</span></code> or <code class="docutils literal notranslate"><span class="pre">ui.muted</span></code>.</p>
@@ -842,6 +865,7 @@ part survive the redraw and the saved file:</p>
 <li><a class="reference internal" href="#data">Data</a></li>
 <li><a class="reference internal" href="#navigation">Navigation</a></li>
 <li><a class="reference internal" href="#alerts-dividers-and-cards">Alerts, dividers and cards</a></li>
+<li><a class="reference internal" href="#chat-messages">Chat messages</a></li>
 <li><a class="reference internal" href="#colors-and-dark-components">Colors and dark components</a></li>
 <li><a class="reference internal" href="#editing-and-saving">Editing and saving</a></li>
 </ul>

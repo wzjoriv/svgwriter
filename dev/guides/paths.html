@@ -796,6 +796,32 @@ and turns it to face along. Placing it again moves and turns it there; the turns
 <p>To turn an element yourself, <code class="docutils literal notranslate"><span class="pre">rotate(frame.angle,</span> <span class="pre">about=frame.point)</span></code> turns it about the point on the path;
 <code class="docutils literal notranslate"><span class="pre">rotate</span></code> turns about the element’s anchor unless <code class="docutils literal notranslate"><span class="pre">about=</span></code> names another point, so SVG’s <code class="docutils literal notranslate"><span class="pre">rotate(a</span> <span class="pre">cx</span> <span class="pre">cy)</span></code> is
 <code class="docutils literal notranslate"><span class="pre">rotate(a,</span> <span class="pre">about=(cx,</span> <span class="pre">cy))</span></code>.</p>
+<section id="around-a-whole-drawing">
+<h3>Around a whole drawing<a class="headerlink" href="#around-a-whole-drawing" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">silhouette()</span></code> is the area an element paints: for a group, every fill and every stroke in it (each stroke as
+the area it covers, with its caps and joins) merged into one outline, hidden shapes left out. Its outer edges
+run clockwise and the edges of its holes counter-clockwise, whatever way the shapes were drawn, so <code class="docutils literal notranslate"><span class="pre">offset</span></code>
+grows the whole drawing with a positive distance. <code class="docutils literal notranslate"><span class="pre">holes=False</span></code> keeps only the outer edges. Together they
+draw the white border and the cut line of a die-cut sticker:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">face</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">),</span>
+                 <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M-16 10 Q0 26 16 10"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#422006"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                          <span class="n">stroke_linecap</span><span class="o">=</span><span class="s2">"round"</span><span class="p">),</span>
+                 <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="o">-</span><span class="mi">14</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#422006"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#422006"</span><span class="p">))</span>
+<span class="n">outline</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">silhouette</span><span class="p">(</span><span class="n">holes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">border</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>          <span class="c1"># the white edge around the art</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"magenta"</span><span class="p">)</span>   <span class="c1"># where the blade runs</span>
+<span class="n">sticker</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">cut</span><span class="p">,</span> <span class="n">border</span><span class="p">,</span> <span class="n">face</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-paths-12-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-paths-12-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-12-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">svg.ops.silhouette(item,</span> <span class="pre">holes=)</span></code> is the same outline as path data.</p>
+</section>
 </section>
 <section id="corners">
 <h2>Corners<a class="headerlink" href="#corners" title="Link to this heading">¶</a></h2>
@@ -815,7 +841,7 @@ quadratics with <code class="docutils literal notranslate"><span class="pre">fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-13-0.svg" />
 </figure>
 </section>
 <section id="smooth-curves-through-points">
@@ -840,7 +866,7 @@ and a polygon a rounded blob: each vertex is left heading from the vertex before
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-14-0.svg" />
 </figure>
 <p>The land keeps its four outer corners square (vertices 0, 1 and 2, and the last) while the shore between
 them curves. <code class="docutils literal notranslate"><span class="pre">svg.charts.Line(data,</span> <span class="pre">curve=&quot;smooth&quot;)</span></code> draws chart lines the same way.</p>
@@ -872,8 +898,8 @@ whole number of waves, scallops or dots, so the pattern meets itself:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-14-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-14-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-15-1.svg" />
 </figcaption>
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
@@ -885,7 +911,7 @@ whole number of waves, scallops or dots, so the pattern meets itself:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-16-0.svg" />
 </figure>
 <p>Each effect has one name and one set of parameters in three places: the element method (<code class="docutils literal notranslate"><span class="pre">el.dash(6,</span> <span class="pre">4)</span></code>),
 the registered preset (<code class="docutils literal notranslate"><span class="pre">el.path_effect.dash(6,</span> <span class="pre">4)</span></code>, or <code class="docutils literal notranslate"><span class="pre">el.path_effect(&quot;dash&quot;,</span> <span class="pre">6,</span> <span class="pre">4)</span></code> with the name held in
@@ -909,8 +935,8 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-16-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-17-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -925,9 +951,9 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-17-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-17-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-17-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-18-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-18-2.svg" />
 </figcaption>
 </figure>
 <p>The clip shapes are in the element’s local coordinates, so the clip moves with the element.</p>
@@ -1030,7 +1056,10 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
 <li><a class="reference internal" href="#boolean-operations">Boolean operations</a></li>
 <li><a class="reference internal" href="#measurement">Measurement</a></li>
 <li><a class="reference internal" href="#walking-along-a-path">Walking along a path</a></li>
-<li><a class="reference internal" href="#following-a-path">Following a path</a></li>
+<li><a class="reference internal" href="#following-a-path">Following a path</a><ul>
+<li><a class="reference internal" href="#around-a-whole-drawing">Around a whole drawing</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#corners">Corners</a></li>
 <li><a class="reference internal" href="#smooth-curves-through-points">Smooth curves through points</a></li>
 <li><a class="reference internal" href="#path-effects">Path effects</a></li>

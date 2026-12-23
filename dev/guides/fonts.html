@@ -616,13 +616,17 @@ ship it through the <code class="docutils literal notranslate"><span class="pre"
 <p>Each icon gets the next private-use code point from U+E000 in the order it is added, and adding a name
 again keeps its code point, so pages that use the font stay valid. The drawing may use any coordinates: it
 is scaled to fit the em (ascent plus descent, or <code class="docutils literal notranslate"><span class="pre">size=</span></code>) and centered in a square advance. <code class="docutils literal notranslate"><span class="pre">icon()</span></code> returns
-the character, and <code class="docutils literal notranslate"><span class="pre">icons.icons</span></code> maps every name to its character.</p>
+the character, and <code class="docutils literal notranslate"><span class="pre">icons.icons</span></code> maps every name to its character. <code class="docutils literal notranslate"><span class="pre">char=</span></code> puts an icon on a character of
+your own instead, such as an emoji, so text that types it shows the drawing:
+<code class="docutils literal notranslate"><span class="pre">icons.icon(&quot;tiger&quot;,</span> <span class="pre">tiger_face,</span> <span class="pre">char=&quot;\U0001f42f&quot;)</span></code>. A character is drawn by one glyph, so a second icon or
+glyph for it raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">save_css</span></code> writes an <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rule and one class per icon:</p>
 <div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="nc">icon-rocket</span><span class="p">::</span><span class="nd">before</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="s2">"\e000"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
 </div>
 <p>so <code class="docutils literal notranslate"><span class="pre">&lt;i</span> <span class="pre">class=&quot;icon-rocket&quot;&gt;&lt;/i&gt;</span></code> shows the rocket; <code class="docutils literal notranslate"><span class="pre">prefix=</span></code> changes <code class="docutils literal notranslate"><span class="pre">icon</span></code>. <code class="docutils literal notranslate"><span class="pre">to_css()</span></code> returns the same text.
-<code class="docutils literal notranslate"><span class="pre">cheatsheet(columns=)</span></code> returns a document with every glyph drawn with its name and code point.</p>
+<code class="docutils literal notranslate"><span class="pre">cheatsheet(columns=)</span></code> returns a document with every glyph drawn with its name and code point, color glyphs
+in their colors.</p>
 <p><code class="docutils literal notranslate"><span class="pre">tutorial/05_text/04_making_fonts/fonts.py</span></code> in the repository builds a small handwritten alphabet and a four-icon font with its
 stylesheet and cheatsheet.</p>
 </section>
