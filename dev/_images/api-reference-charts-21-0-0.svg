@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="235.8972" height="40.9558" viewBox="-19.196 -8 235.8972 40.9558" version="1.1">
-  <style id="s73a866_svgwriter-theme" type="text/css">.s73a866_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <style id="sb2ca0f_svgwriter-theme" type="text/css">.sb2ca0f_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
   <defs>
-    <linearGradient id="s73a866_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
+    <linearGradient id="sb2ca0f_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
       <stop offset="0" stop-color="#3b4cc0"/>
       <stop offset="0.1" stop-color="#007fcb"/>
       <stop offset="0.2" stop-color="#00a9b8"/>
@@ -15,14 +15,14 @@
       <stop offset="1" stop-color="#d9483b"/>
     </linearGradient>
   </defs>
-  <g svgwriter:component="charts.colorbar" svgwriter:params="{&quot;ramp&quot;:{&quot;$ramp&quot;:[{&quot;$color&quot;:[0.23137254901960785,0.2980392156862745,0.7529411764705882,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.9647058823529412,0.8862745098039215,0.47843137254901963,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.8509803921568627,0.2823529411764706,0.23137254901960785,1.0],&quot;name&quot;:null}],&quot;stops&quot;:[-10.0,10.0,30.0],&quot;space&quot;:&quot;oklch&quot;,&quot;name&quot;:null},&quot;domain&quot;:null,&quot;size&quot;:200.0,&quot;thickness&quot;:10.0,&quot;direction&quot;:&quot;horizontal&quot;,&quot;ticks&quot;:5,&quot;format&quot;:&quot;{:.0f}&#176;&quot;,&quot;label&quot;:null}" svgwriter:hash="722f925a628a8c1c">
-    <rect x="0" y="0" width="200" height="10" rx="2" fill="url(#s73a866_linearGradient1) #97a172"/>
+  <g svgwriter:component="charts.colorbar" svgwriter:params="{&quot;colormap&quot;:{&quot;$colormap&quot;:[{&quot;$color&quot;:[0.23137254901960785,0.2980392156862745,0.7529411764705882,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.9647058823529412,0.8862745098039215,0.47843137254901963,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.8509803921568627,0.2823529411764706,0.23137254901960785,1.0],&quot;name&quot;:null}],&quot;stops&quot;:[-10.0,10.0,30.0],&quot;space&quot;:&quot;oklch&quot;,&quot;name&quot;:null},&quot;domain&quot;:null,&quot;size&quot;:200.0,&quot;thickness&quot;:10.0,&quot;direction&quot;:&quot;horizontal&quot;,&quot;ticks&quot;:5,&quot;format&quot;:&quot;{:.0f}&#176;&quot;,&quot;label&quot;:null}" svgwriter:hash="722f925a628a8c1c">
+    <rect x="0" y="0" width="200" height="10" rx="2" fill="url(#sb2ca0f_linearGradient1) #97a172"/>
     <g transform="translate(0 10)">
-      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s73a866_role-chart-tick">-10&#176;</text>
-      <text x="50" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s73a866_role-chart-tick">0&#176;</text>
-      <text x="100" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s73a866_role-chart-tick">10&#176;</text>
-      <text x="150" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s73a866_role-chart-tick">20&#176;</text>
-      <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s73a866_role-chart-tick">30&#176;</text>
+      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sb2ca0f_role-chart-tick">-10&#176;</text>
+      <text x="50" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sb2ca0f_role-chart-tick">0&#176;</text>
+      <text x="100" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sb2ca0f_role-chart-tick">10&#176;</text>
+      <text x="150" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sb2ca0f_role-chart-tick">20&#176;</text>
+      <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sb2ca0f_role-chart-tick">30&#176;</text>
     </g>
   </g>
 </svg>

@@ -442,7 +442,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.model.batch._paint</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Color columns: color lists and RGB(A) arrays as hex text per item, and colors for data from a ramp.</span>
+<span class="sd">Color columns: color lists and RGB(A) arrays as hex text per item, and colors for data from a colormap.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -453,7 +453,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">as_color</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..color.ramp</span><span class="w"> </span><span class="kn">import</span> <span class="n">RampLike</span><span class="p">,</span> <span class="n">as_ramp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..color.colormap</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColormapLike</span><span class="p">,</span> <span class="n">as_colormap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHANNEL_MAX</span><span class="p">,</span> <span class="n">RGB</span><span class="p">,</span> <span class="n">RGBA</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -467,21 +467,21 @@
 
 <div class="viewcode-block" id="colormap">
 <a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.colormap">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">colormap</span><span class="p">(</span><span class="n">ramp</span><span class="p">:</span> <span class="n">RampLike</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Colors for *values* from a ramp, as an ``(..., 3)`` RGB array in ``0..1``.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">:</span> <span class="n">ColormapLike</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Colors for *values* from a colormap, as an ``(..., 3)`` RGB array in ``0..1``.</span>
 
 <span class="sd">    Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    ramp : Ramp or str or sequence of color</span>
-<span class="sd">        A :class:`~svgwriter.colors.Ramp`, a registered one by name (``"viridis"``, ``"plasma"``, ``"inferno"``,</span>
-<span class="sd">        ``"magma"``, ``"cividis"``, ``"turbo"``, ``"grays"`` or your own; ``svg.colors.ramps.list()`` lists</span>
-<span class="sd">        them), or two or more colors blended in OKLCH (a brand ramp, a temperature scale).</span>
+<span class="sd">    colormap : Colormap or str or sequence of color</span>
+<span class="sd">        A :class:`~svgwriter.colors.Colormap`, a registered one by name (``"viridis"``, ``"plasma"``, ``"inferno"``,</span>
+<span class="sd">        ``"magma"``, ``"cividis"``, ``"turbo"``, ``"grays"`` or your own; ``svg.colors.colormaps.list()`` lists</span>
+<span class="sd">        them), or two or more colors blended in OKLCH (a brand colormap, a temperature scale).</span>
 <span class="sd">    values : array_like</span>
 <span class="sd">        The data to color, any shape.</span>
 <span class="sd">    vmin, vmax : float, optional</span>
-<span class="sd">        Values mapped to the ends of the ramp; values outside are clipped. Default to the smallest</span>
+<span class="sd">        Values mapped to the ends of the colormap; values outside are clipped. Default to the smallest</span>
 <span class="sd">        and largest of *values*.</span>
 
 <span class="sd">    Returns</span>
@@ -492,12 +492,12 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If *ramp* names no registered ramp, or has fewer than two colors.</span>
+<span class="sd">        If *colormap* names no registered colormap, or has fewer than two colors.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.colors.Ramp : Colors at values of your own units; ``ramp.at(values)`` reads it unscaled.</span>
-<span class="sd">    svgwriter.colors.ramps : The registered ramps.</span>
+<span class="sd">    svgwriter.colors.Colormap : Colors at values of your own units; ``colormap.at(values)`` reads it unscaled.</span>
+<span class="sd">    svgwriter.colors.colormaps : The registered colormaps.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -513,7 +513,7 @@
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">low</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">if</span> <span class="n">vmin</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">vmin</span><span class="p">)</span>
     <span class="n">high</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">if</span> <span class="n">vmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">vmax</span><span class="p">)</span>
-    <span class="n">source</span> <span class="o">=</span> <span class="n">as_ramp</span><span class="p">(</span><span class="n">ramp</span><span class="p">)</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">as_colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">high</span> <span class="o">&lt;=</span> <span class="n">low</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">domain</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">rgb</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">RGB</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">rescale</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">rgb</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">RGB</span><span class="p">)</span></div>
