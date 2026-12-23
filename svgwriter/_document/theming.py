@@ -84,8 +84,10 @@ class Theming:
     @color_scheme.setter
     def color_scheme(self, value: str | None) -> None:
         from ..model.theme.sheet import check_color_scheme
+        from ..model.theme.theme import set_document_scheme
 
         self.__dict__["_color_scheme"] = check_color_scheme(value)
+        set_document_scheme(self.root, self.__dict__["_color_scheme"])  # type: ignore[attr-defined]
 
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:

@@ -251,3 +251,20 @@ def test_an_alert_grows_with_its_text_and_keeps_its_width() -> None:
     short, long = svg.ui.Alert("Short"), svg.ui.Alert("A long message " * 12)
     assert box(long).height > box(short).height and box(long).width == box(short).width == 360
     assert [line.text_content for line in svg.ui.Alert("one\ntwo", icon=False).parts.text] == ["one", "two"]
+
+
+@pytest.mark.parametrize(("name", "scheme"), THEMES)
+def test_every_component_saves_and_reopens_as_itself_in_every_theme(name: str, scheme: str) -> None:
+    with svg.themes.get(name).side(scheme), warnings.catch_warnings():
+        warnings.simplefilter("error")
+        elements = made()
+        again = reopened(*elements)
+    assert [type(item) for item in again] == [type(item) for item in elements]
+
+
+def test_a_card_under_sketch_keeps_its_box_out_of_its_content() -> None:
+    with svg.themes.get("sketch"), warnings.catch_warnings():
+        warnings.simplefilter("error")
+        card = svg.ui.Card(svg.ui.Stat("1,284", title="Signups"), title="This week", width=200)
+        (again,) = reopened(card)
+    assert isinstance(again, svg.ui.Card) and len(again.slots) == len(card.slots)

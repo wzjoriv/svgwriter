@@ -18,6 +18,7 @@ from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import (
     DEFAULT_THEME,
+    DOCUMENT_SCHEME_KEY,
     DOCUMENT_THEME_KEY,
     EFFECT_KEY,
     PATH_EFFECT_KEY,
@@ -34,19 +35,20 @@ from ._motion import motion_defaults, motion_of
 from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
+from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
-from ._validate import suggest
+from ._validate import renamed_role, role_hint, suggest
 from .fonts import Fonts
 from .palette import Palette
 
 if TYPE_CHECKING:
-    from ...types import PaletteSource, RoleSource, StyleLike
+    from ...types import FontStyle, FontWeight, PaletteSource, RoleSource, StyleLike
     from ..elements.core import Element
     from ._schema import KeySpec
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
-           "note_theme_read", "remember_effect", "remember_redraw", "role_state", "set_document_theme", "theme_probe"]
+           "note_theme_read", "remember_effect", "remember_redraw", "role_font", "role_state", "set_document_scheme", "set_document_theme", "theme_probe"]
 
 
 def _builtin_themes() -> None:
@@ -309,7 +311,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
     __slots__ = ("_class_rules", "_dark", "_dark_source", "_dimension_sources", "_dimensions", "_document", "_effects",
                  "_extends", "_extends_scheme", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
-                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_roles", "_styles")
+                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_role_fonts", "_roles",
+                 "_styles")
 
     def __svgwriter__(self) -> Any:
         """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
@@ -337,38 +340,21 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_motion", MappingProxyType(resolve_typed(self, "motion")))
         merged = {check_role_name(k): v for k, v in {**base.roles, **flatten_roles(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
-        styles: dict[str, Style] = {}
-        effects: dict[str, RoleEffect] = {}
-        path_effects: dict[str, RolePathEffect] = {}
-        paints: dict[str, dict[str, RolePaint]] = {}
-        origins: dict[str, dict[str, str]] = {}
-        for role, source in merged.items():
-            specials: dict[str, Any] = {}
-            chain = role_chain(role, merged)
-            if len(chain) > 1:
-                flat: dict[str, object] = {}
-                found: dict[str, str] = {}
-                for link in chain:
-                    for prop, raw in role_source(self, f"roles.{link}", merged[link]).items():
-                        flat[prop] = raw
-                        found[prop] = link
-                source = flat
-                origins[role] = found
-            styles[role] = resolve_role(self, role, source, specials=specials)
-            _check_state(role, merged, specials)
-            if specials.get(EFFECT_KEY) is not None:
-                if "filter" in styles[role]:
-                    raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
-                effects[role] = specials[EFFECT_KEY]
-            if specials.get(PATH_EFFECT_KEY) is not None:
-                path_effects[role] = specials[PATH_EFFECT_KEY]
-            if PAINTS in specials:
-                paints[role] = specials[PAINTS]
-        object.__setattr__(self, "_styles", styles)
+        for role in merged:
+            _check_state(role, merged, {})
+        tables = RoleTables(merged, self._resolve_role)
+        object.__setattr__(self, "_styles", LazyRoles(tables))
+        effects: LazySpecials[RoleEffect] = LazySpecials(tables, "effects")
+        path_effects: LazySpecials[RolePathEffect] = LazySpecials(tables, "path_effects")
+        paints: LazySpecials[dict[str, RolePaint]] = LazySpecials(tables, "paints")
         object.__setattr__(self, "_effects", effects)
         object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
-        object.__setattr__(self, "_origins", origins)
+        object.__setattr__(self, "_origins", tables.origins)
+        for role, source in merged.items():
+            if source is not base.roles.get(role) and source != base.roles.get(role):
+                tables.ensure(role)
+        object.__setattr__(self, "_role_fonts", {})
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_extends_scheme", None)
         object.__setattr__(self, "_extends_theme", None)
@@ -378,6 +364,33 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_light_source", _side_source("light", light))
         object.__setattr__(self, "_dark", _UNSET if self._dark_source is not None else None)
         object.__setattr__(self, "_light", _UNSET if self._light_source is not None else None)
+
+    def _resolve_role(self, role: str, tables: RoleTables) -> None:
+        """Work out *role*'s style, its inherited values and origins, and its effect, path effect and paints."""
+        merged = self._roles
+        source: RoleSource = merged[role]
+        specials: dict[str, Any] = {}
+        chain = role_chain(role, merged)
+        if len(chain) > 1:
+            flat: dict[str, object] = {}
+            found: dict[str, str] = {}
+            for link in chain:
+                for prop, raw in role_source(self, f"roles.{link}", merged[link]).items():
+                    flat[prop] = raw
+                    found[prop] = link
+            source = flat
+            tables.origins[role] = found
+        style = resolve_role(self, role, source, specials=specials)
+        _check_state(role, merged, specials)
+        if specials.get(EFFECT_KEY) is not None:
+            if "filter" in style:
+                raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
+            tables.effects[role] = specials[EFFECT_KEY]
+        if specials.get(PATH_EFFECT_KEY) is not None:
+            tables.path_effects[role] = specials[PATH_EFFECT_KEY]
+        if PAINTS in specials:
+            tables.paints[role] = specials[PAINTS]
+        tables.styles[role] = style
 
     def _built_side(self, scheme: str) -> Theme:
         """The *scheme* side its source describes: a linked theme's side, or changes over this theme."""
@@ -748,7 +761,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
         if role not in self._styles:
-            raise ThemeError(f"theme {self._name!r} has no role {role!r}{suggest(role, self._styles)}")
+            raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
         return Style(self._styles[role])
 
     def resolve(self, role: str) -> ResolvedRole:
@@ -871,10 +884,10 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         wanted = set(self._styles) if roles is None else set(roles)
         missing = sorted(wanted - set(self._styles))
         if missing:
-            hint = suggest(missing[0], self._styles) if len(missing) == 1 else ""
+            hint = role_hint(missing[0], self._styles) if len(missing) == 1 else ""
             raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}{hint}")
-        return StyleSheet((self.selector(k), {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
-                          for k, v in self._styles.items() if k in wanted)
+        return StyleSheet((self.selector(k), {p: x for p, x in self._styles[k].items() if p not in ROLE_ATTRIBUTES})
+                          for k in self._styles if k in wanted)
 
     def attributes(self, role: str) -> dict[str, object]:
         """The geometry a role sets as attributes (``rx``, ``ry``, ``r``); SVG 1.1 CSS cannot style them.
@@ -1091,6 +1104,52 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return f"Theme({self._name!r})"
 
 
+def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyle]:
+    """The font *role* sets text in under *theme*: family, size, weight and style, cached per theme and role.
+
+    What the role leaves unset is the theme's body text: ``fonts.family``, ``fonts.sizes.text``, normal weight
+    and style.
+
+    Parameters
+    ----------
+    theme : Theme
+        The theme to resolve *role* in.
+    role : str
+        The role name, such as ``"chart.title"``.
+
+    Returns
+    -------
+    (str, float, int or str, str)
+        The font family list, the size in user units, the weight and the style.
+
+    Raises
+    ------
+    ThemeError
+        If the theme has no such role.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import role_font
+    >>> family, size, weight, style = role_font(svg.themes.get("default"), "chart.title")
+    >>> size, weight, style
+    (18.0, 700, 'normal')
+    """
+    found = theme._role_fonts.get(role)
+    if found is None:
+        from ..._internal._typography._fonts import font_size
+
+        style = theme.style(role)
+        fonts = theme.fonts
+        weight = str(style.get("font-weight", "normal"))
+        found = (str(style.get("font-family", fonts.family)),
+                 font_size(style["font-size"]) if "font-size" in style else float(fonts.sizes["text"]),
+                 int(weight) if weight.isdigit() else weight,  # type: ignore[assignment]
+                 str(style.get("font-style", "normal")))
+        theme._role_fonts[role] = found
+    return found  # type: ignore[return-value]
+
+
 def set_document_theme(root: Element, theme: Theme | None) -> None:
     """Record *theme* as the chosen theme of the document whose root is *root*, so ``as_role`` can check early.
 
@@ -1098,6 +1157,11 @@ def set_document_theme(root: Element, theme: Theme | None) -> None:
     """
     object.__setattr__(root, DOCUMENT_THEME_KEY, theme)
     bump()
+
+
+def set_document_scheme(root: Element, scheme: str | None) -> None:
+    """Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`."""
+    root.__dict__[DOCUMENT_SCHEME_KEY] = scheme
 
 
 def _scoped_role(element: Element, role: str) -> bool:
@@ -1121,13 +1185,17 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
 
     With neither known the check waits for output, where the document theme is.
     """
+    for role in roles:
+        now = renamed_role(role)
+        if now is not None:
+            raise ThemeError(f"as_role({role!r}): role {role!r} is now {now!r}")
     theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
     if theme is None:
         return
     for role in roles:
         if role not in theme.roles and not _scoped_role(element, role):
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
-                             f"{suggest(role, theme.roles)}")
+                             f"{role_hint(role, theme.roles)}")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

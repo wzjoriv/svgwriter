@@ -239,3 +239,19 @@ class TestFiles:
         group = next(node for node in opened.root.iter() if node.tag == "g")
         assert group.theme is not None and group.theme.name == "brand-night"
         assert ".role-box { fill:#203040" in opened.to_string()
+
+
+def test_shown_theme_follows_scopes_then_the_document_then_the_theme_in_effect():
+    loose = svg.text("alone")
+    assert loose.shown_theme is svg.themes.default
+    with svg.themes.get("one"):
+        assert loose.shown_theme is svg.themes.get("one")
+    doc = svg.Document(100, 100, theme="paper", color_scheme="dark")
+    outer = doc.group(theme="dracula")
+    inner = outer.group(color_scheme="light")
+    leaf = inner.add(svg.rect(0, 0, 1, 1))
+    assert doc.root.shown_theme.label == "Noir" and outer.shown_theme.label == "Dracula"
+    assert leaf.shown_theme is svg.themes.get("dracula").side("light")
+    doc.color_scheme = "auto"
+    assert doc.root.shown_theme is svg.themes.get("paper").side("light")
+    assert leaf.theme is None and leaf.color_scheme == "auto"

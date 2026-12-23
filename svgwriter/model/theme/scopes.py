@@ -20,7 +20,14 @@ from typing import TYPE_CHECKING
 
 from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
 from ...errors import ThemeError
-from ._constants import COLOR_SCHEMES, SCOPE_CLASS_PREFIX, SCOPE_ROLE, SCOPE_SPECIFICITY
+from ._constants import (
+    COLOR_SCHEMES,
+    DOCUMENT_SCHEME_KEY,
+    DOCUMENT_THEME_KEY,
+    SCOPE_CLASS_PREFIX,
+    SCOPE_ROLE,
+    SCOPE_SPECIFICITY,
+)
 from ._validate import suggest
 from .theme import Theme, role_state, themes
 
@@ -135,6 +142,32 @@ def shown_theme(theme: Theme, scheme: str | None) -> tuple[Theme, bool]:
         light = theme.side("light")
         return light, light.side("dark") is not light
     return theme.side(scheme), False
+
+
+def drawn_side(element: Element) -> Theme:
+    """The theme side *element* is drawn in: the nearest scope's theme and side, else the document's, else the
+    theme in effect; ``"auto"`` gives the light side.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.scopes import drawn_side
+    >>> drawn_side(svg.group(svg.rect(0, 0, 1, 1), color_scheme="dark")[0]).label
+    'Default Dark'
+    """
+    theme: Theme | None = None
+    side: str | None = None
+    node: Element | None = element
+    while node is not None and (theme is None or side is None):
+        attributes = node.attributes
+        if theme is None and SCOPE_THEME_KEY in attributes:
+            theme = element_theme(node)
+        if side is None and attributes.get(SCOPE_SCHEME_KEY):
+            side = str(attributes[SCOPE_SCHEME_KEY])
+        node = node.parent
+    root = element.root.__dict__
+    document: Theme = root.get(DOCUMENT_THEME_KEY) or Theme.current() if theme is None else theme
+    return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
 
 
 def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:

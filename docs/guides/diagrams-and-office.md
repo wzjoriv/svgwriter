@@ -29,6 +29,9 @@ with `pysvgwriter[graph]` (all three), or install just the one you use.
 Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
 with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,
 `stroke`, `width`) style single items; `edge_labels=True` writes each edge's `label` or `weight`.
+The colors and the label font come from the theme's `graph.node`, `graph.edge`, `graph.arrow`,
+`graph.label` and `graph.edge.label` roles, so a theme and its dark side restyle the graph;
+`node_fill=`, `edge_stroke=` and `edge_width=` set them for one drawing.
 
 ```python
 import igraph as ig

@@ -9,16 +9,16 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
 from ._constants import (
-    AREA_FILL,
+    AREA_ROLE,
     COLLECTION_TYPES,
     DATA_PREFIX,
     DEFAULT_RADIUS,
     GEOMETRY_TYPES,
     ID_PROPERTY,
     LABEL_PROPERTY,
-    LINE_STROKE,
-    LINE_WIDTH,
+    LINE_ROLE,
     POINT_MARK,
+    POINT_ROLE,
     POINT_VALUE,
 )
 
@@ -94,16 +94,15 @@ class _Drawer:
             return Group()
         if kind == "Point":
             x, y = self.xy(coordinates)
-            circle = Circle(x, y, self.radius, fill=LINE_STROKE)
+            circle = Circle(x, y, self.radius).as_role(POINT_ROLE)
             circle.attributes[POINT_MARK] = POINT_VALUE
             return circle
         if kind in ("LineString", "LinearRing"):
-            return Polyline([self.xy(position) for position in coordinates], fill="none", stroke=LINE_STROKE,
-                            stroke_width=LINE_WIDTH)
+            return Polyline([self.xy(position) for position in coordinates], fill="none").as_role(LINE_ROLE)
         if kind == "Polygon":
             d = " ".join("M" + " L".join(f"{x!r} {y!r}" for x, y in map(self.xy, ring)) + " Z"
                          for ring in coordinates if ring)
-            return Path(d, fill=AREA_FILL, fill_rule="evenodd", stroke=LINE_STROKE, stroke_width=LINE_WIDTH)
+            return Path(d, fill_rule="evenodd").as_role(AREA_ROLE)
         single = kind.removeprefix("Multi")
         return Group(*(self.element({"type": single, "coordinates": part}) for part in coordinates))
 
@@ -133,7 +132,8 @@ def draw(geometry: object, *, flip: bool = True, scale: float = 1.0, radius: flo
 
     Points become circles, line strings polylines, polygons one path per polygon (holes included, filled
     even-odd), the ``Multi`` types and collections groups. A GeoJSON Feature keeps its id as the element id
-    and its properties as ``data-*`` attributes (its ``name`` also as the label).
+    and its properties as ``data-*`` attributes (its ``name`` also as the label). The colors are the theme's
+    ``geo.area`` (polygons), ``geo.line`` (line strings) and ``geo.point`` roles, so a theme restyles the map.
 
     Parameters
     ----------
@@ -174,8 +174,8 @@ def draw(geometry: object, *, flip: bool = True, scale: float = 1.0, radius: flo
     >>> import svgwriter as svg
     >>> square = {"type": "Polygon", "coordinates": [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]]}
     >>> path = svg.geo.draw(square)
-    >>> path.tag, path.attributes["fill-rule"]
-    ('path', 'evenodd')
+    >>> path.tag, path.style["fill-rule"], path.classes
+    ('path', 'evenodd', ['role-geo-area'])
     >>> svg.geo.draw({"type": "Point", "coordinates": [1, 2]}, radius=5).tag
     'circle'
     """

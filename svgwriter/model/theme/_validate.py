@@ -17,11 +17,12 @@ from ._constants import (
     EXTRA_ROLE_PROPERTIES,
     MOTION_PROPERTIES,
     PAINT_PROPERTIES,
+    RENAMED_ROLES,
     ROLE_ATTRIBUTES,
     UNSAFE_VALUE_RE,
 )
 
-__all__ = ["check_property", "check_value", "suggest"]
+__all__ = ["check_property", "check_value", "renamed_role", "role_hint", "suggest"]
 
 ROLE_PROPERTIES = PRESENTATION_ATTRIBUTES | ROLE_ATTRIBUTES | EXTRA_ROLE_PROPERTIES
 _FILTER_ITEM_RE = re.compile(r"\s*(?:url\([^()]*\)|([a-z-]+)\([^()]*\))\s*")
@@ -31,6 +32,27 @@ def suggest(name: str, choices: Iterable[str]) -> str:
     """``"; did you mean 'x'?"`` for the names in *choices* closest to *name*, or ``""``."""
     close = difflib.get_close_matches(name, list(choices), n=SUGGESTIONS)
     return f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
+
+
+def renamed_role(name: str) -> str | None:
+    """The current name of a former role (``"frame.bezel"`` -> ``"mockup.bezel"``), roles below it too, else None.
+
+    Examples
+    --------
+    >>> from svgwriter.model.theme._validate import renamed_role
+    >>> renamed_role("frame.bezel"), renamed_role("frame.icon.hover"), renamed_role("frame.photo")
+    ('mockup.bezel', 'mockup.icon.hover', None)
+    """
+    head, _, rest = name.partition(".")
+    middle, _, tail = rest.partition(".")
+    now = RENAMED_ROLES.get(f"{head}.{middle}")
+    return None if now is None else f"{now}.{tail}" if tail else now
+
+
+def role_hint(name: str, roles: Iterable[str]) -> str:
+    """``"; it is now 'x'"`` for a former role name, else the closest *roles* (:func:`suggest`)."""
+    now = renamed_role(name)
+    return f"; it is now {now!r}" if now is not None else suggest(name, roles)
 
 
 def check_property(where: str, prop: str) -> None:

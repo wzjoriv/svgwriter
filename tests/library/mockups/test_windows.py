@@ -101,8 +101,8 @@ def test_the_editor_side_parts_move_the_code_area_right() -> None:
     frame = svg.mockups.Editor("x = 1", tabs=["app.py"], files=["src/", "  app.py", "README.md"], activity=True)
     assert frame.screen.x == EDITOR_ACTIVITY["width"] + EDITOR_FILES["width"]
     assert {"files.folder", "files.file", "ui.search", "ui.settings"} <= icons(frame)
-    assert {"frame.sidebar", "frame.selection", "frame.accent"} <= roles(frame)
-    selected = [rect for rect in frame.find_all("rect") if "role-frame-selection" in rect.classes]
+    assert {"mockup.sidebar", "mockup.selection", "mockup.accent"} <= roles(frame)
+    selected = [rect for rect in frame.find_all("rect") if "role-mockup-selection" in rect.classes]
     assert len(selected) == 1 and selected[0].y == WINDOW_TITLE + EDITOR_FILES["header"] + EDITOR_FILES["row"]
 
 
@@ -121,7 +121,7 @@ def test_the_editor_shows_any_drawing_as_it_is() -> None:
 
 def test_the_terminal_draws_a_session_with_a_cursor() -> None:
     frame = svg.mockups.Terminal("$ echo hi\nhi\n$ ", title="shell")
-    assert {"code.prompt", "code.output", "code", "frame.chrome"} <= roles(frame)
+    assert {"code.prompt", "code.output", "code", "mockup.chrome"} <= roles(frame)
     assert frame.screen.width == TERMINAL_MINIMUM[0]
     cursors = [rect for rect in frame.find_all("rect") if "role-code" in rect.classes]
     assert len(cursors) == 1

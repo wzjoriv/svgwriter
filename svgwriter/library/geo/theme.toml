@@ -1,0 +1,16 @@
+# Roles of drawn geometries (svg.geo.draw): polygons, line strings and points.
+# Built in: the default theme includes this file. Theme files override any key.
+
+[roles."geo.area"]
+fill = "=mix({palette.primary}, {palette.background}, 0.7)"
+stroke = "{palette.primary}"
+stroke-width = 1.0
+
+[roles."geo.line"]
+fill = "none"
+stroke = "{palette.primary}"
+stroke-width = 1.0
+
+[roles."geo.point"]
+fill = "{palette.primary}"
+stroke = "none"

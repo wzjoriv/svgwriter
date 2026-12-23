@@ -95,9 +95,11 @@ Roles with an effect, a path effect or properties that do not inherit (`opacity`
 | `link` | underlined text in the `link` palette color (`secondary` unless a theme sets it) |
 | `footnote` | `muted` text one scale step below `base` |
 | `success`, `warning`, `error` | filled with the status colors |
-| `frame.*` | the parts of the [mockups](mockups.md#colors-and-dark-mockups); a dark mockup takes them from the dark side |
+| `mockup.*` | the parts of the [mockups](mockups.md#colors-and-dark-mockups); a dark mockup takes them from the dark side |
 | `code.keyword`, `code.string`, ... | the tokens of [code blocks](mockups.md#code-blocks), from the palette |
 | `ui.*` | the parts of the [interface components](ui.md#colors-and-dark-components): `ui.text`, `ui.track`, and per tone `ui.success`, `ui.success.soft`, `ui.success.ink`, ... |
+| `graph.node`, `graph.edge`, `graph.arrow`, `graph.label`, `graph.edge.label` | the nodes, edges, arrowheads and labels of [drawn graphs](diagrams-and-office.md#graphs) |
+| `geo.area`, `geo.line`, `geo.point` | the polygons, line strings and points of [drawn geometries](documents.md#maps-and-geometry) |
 
 ## Type scale
 
@@ -608,6 +610,9 @@ print(night.color_scheme, doc.theme.side("dark").label)
   `theme="paper"` inside a `color_scheme="dark"` group shows the dark side of `paper`, which is Noir.
 - **Sides:** `color_scheme="dark"` shows [`theme.side("dark")`](#light-and-dark) of the theme in effect; `"auto"`
   (the default) follows what is around.
+- **Asking:** `el.theme` and `el.color_scheme` are what an element sets itself; `el.shown_theme` is the side it is
+  drawn in after every scope around it and the document (`night[1].shown_theme.label` is `'Default Dark'`), so
+  your own drawing code can pick colors and fonts from the theme that will show them.
 - **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
   too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
 

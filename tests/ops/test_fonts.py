@@ -70,3 +70,24 @@ def test_text_length_stretches_to_the_given_advance(adjust, second_x, scale):
     assert second.x == pytest.approx(second_x, abs=0.05)
     assert first.outline.bbox is not None and first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
     assert third.x == pytest.approx(200, abs=0.05)
+
+
+def test_text_width_reads_a_role_font_and_given_arguments_win():
+    [name] = svg.registry.font(box_font("SvgwRoleBoxes"), replace=True)
+    theme = svg.themes.get("default").replace(name="role-fonts", roles={"label": {"font-family": name, "font-size": 50}})
+    assert svg.ops.text_width("AA", role="label", theme=theme) == pytest.approx(70, abs=0.5)
+    assert svg.ops.text_width("AA", role="label", theme=theme, font_size=100) == pytest.approx(140, abs=0.5)
+    with theme:
+        assert svg.ops.text_width("AA", role="label") == pytest.approx(70, abs=0.5)
+        box = svg.ops.text_outline("AA", role="label").bbox
+        assert box is not None and box.height == pytest.approx(35, abs=0.5)
+    with pytest.raises(ValueError, match="role="):
+        svg.ops.text_width("AA", theme=theme)
+    with pytest.raises(svg.errors.ThemeError, match="no role"):
+        svg.ops.text_width("AA", role="no.such.role")
+
+
+def test_text_width_of_a_role_without_font_size_takes_the_theme_text_size():
+    theme = svg.themes.get("default")
+    plain = svg.ops.text_width("Hello", font_family=str(theme.fonts.family), font_size=theme.fonts.sizes["text"])
+    assert svg.ops.text_width("Hello", role="ui.text", theme=theme) == plain

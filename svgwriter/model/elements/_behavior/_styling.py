@@ -283,6 +283,36 @@ class StyleMethods(_Host):
         set_scheme(self, value)
 
     @property
+    def shown_theme(self) -> Theme:
+        """The theme side this element is drawn in, after every scope around it and the document.
+
+        The theme comes from the nearest element (this one included) that sets :attr:`theme`, else the
+        document's :attr:`~svgwriter.Document.theme`, else the theme in effect (:meth:`Theme.current
+        <svgwriter.Theme.current>`); the side from the nearest :attr:`color_scheme`, else the document's. A
+        side that follows the viewer (``"auto"``) gives the light side, as images and PDF show it.
+
+        See Also
+        --------
+        theme : The theme this element sets for its subtree, or None.
+        color_scheme : The side this element sets for its subtree.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 60, theme="paper")
+        >>> panel = doc.group(color_scheme="dark")
+        >>> label = panel.add(svg.text("Night", x=10, y=36))
+        >>> label.theme is None, label.shown_theme.label, doc.root.shown_theme.label
+        (True, 'Noir', 'Paper')
+        >>> panel.theme = "dracula"
+        >>> label.shown_theme.label
+        'Dracula'
+        """
+        from ...theme.scopes import drawn_side
+
+        return drawn_side(self)
+
+    @property
     def style(self) -> Style:
         """A copy of the ``style`` attribute; assign to change it.
 

@@ -181,8 +181,8 @@ class Phone(Mockup):
     The phone is a component (``mockups.phone``). Its parts are ``buttons``, ``hinge`` (a flip phone's),
     ``shadow`` (with a token shadow), ``bezel`` (the body), ``glass``, ``view`` (the clipped screen),
     ``screen``, the camera (``island``, ``notch`` or ``punch_hole``), ``crease`` (a fold), ``status_bar`` and
-    ``home_indicator``. Its colors are the theme's ``frame.bezel``, ``frame.camera``, ``frame.screen``,
-    ``frame.status`` and ``frame.control`` roles.
+    ``home_indicator``. Its colors are the theme's ``mockup.bezel``, ``mockup.camera``, ``mockup.screen``,
+    ``mockup.status`` and ``mockup.control`` roles.
 
     Examples
     --------

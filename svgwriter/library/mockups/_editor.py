@@ -42,7 +42,7 @@ LINE_STROKE = 1.5
 
 
 def _icon(name: str, size: float, x: float, y: float, part: str) -> Group:
-    """Icon *name* at *size* with its top left at ``(x, y)``, colored by the frame role *part*."""
+    """Icon *name* at *size* with its top left at ``(x, y)``, colored by the mockup role *part*."""
     return Group(icon(name, size, stroke_width=LINE_STROKE * ICON_GRID / size).translate(x, y)).as_role(role(part))
 
 
@@ -117,7 +117,7 @@ def _status(items: Sequence[str], width: float, top: float) -> Group:
     x = width - inset
     for item in reversed(items):
         bar.add(_label(item, x, top + tall / 2, "icon", size, "end"))
-        x -= gap + text_width(item, font_size=size)
+        x -= gap + text_width(item, role=role("icon"), font_size=size)
     return bar
 
 
@@ -219,8 +219,8 @@ class Editor(Windowed):
     Notes
     -----
     The editor is a component (``mockups.editor``). Besides the parts of a :class:`Window` it has
-    ``activity``, ``files``, ``tabs`` and ``status_bar``; its colors add ``frame.sidebar`` (the file list),
-    ``frame.selection`` (the selected file) and ``frame.accent`` (the active tab's line and the activity
+    ``activity``, ``files``, ``tabs`` and ``status_bar``; its colors add ``mockup.sidebar`` (the file list),
+    ``mockup.selection`` (the selected file) and ``mockup.accent`` (the active tab's line and the activity
     marker), and the code takes the ``code.*`` roles. The layout is an original mockup of an editor, not any
     product's.
 
