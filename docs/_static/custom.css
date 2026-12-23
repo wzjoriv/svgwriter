@@ -54,7 +54,9 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .demo-card > p { margin: 0.5rem 0; }
 .demo-card > p:first-child { margin-top: 0; }
 .demo-card p.gallery-figure { height: 14rem; display: flex; align-items: center; justify-content: center; }
-.demo-card .gallery-svg { width: auto !important; height: auto; max-width: 100% !important; max-height: 100%; }
+.demo-card .gallery-svg { width: auto !important; height: auto; max-width: 100% !important; max-height: 100%; border-radius: 0;
+  box-shadow: none; }
+.demo-card p.gallery-figure > .replay-host { display: inline-flex; height: 100%; max-height: 100%; align-items: center; }
 .demo-card > p:nth-last-child(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
   line-clamp: 4; overflow: hidden; }
 .demo-card > p:last-child { margin-top: auto; padding-top: 0.25rem; margin-bottom: 0;
@@ -64,17 +66,12 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .sidebar-logo { max-width: 75%; }
 
 /* Replay button on animated figures (replay.js). */
-.replay-host { position: relative; }
+.replay-host { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.replay-host > img, .replay-host > svg, .replay-host > object, .replay-host > a { max-width: 100%; }
+.replay-host:has(> .align-center), .replay-host:has(> a > .align-center) { display: table; margin: 0 auto; }
 .replay-button { position: absolute; top: 0.35rem; right: 0.35rem; width: 1.9rem; height: 1.9rem; padding: 0;
   border: 1px solid var(--color-background-border); border-radius: 50%; background: var(--color-background-primary);
   color: var(--color-foreground-secondary); font-size: 1.05rem; line-height: 1; cursor: pointer; opacity: 0.75;
   display: flex; align-items: center; justify-content: center; z-index: 1; }
 .replay-button:hover, .replay-button:focus-visible { opacity: 1; color: var(--color-brand-primary); }
 
-/* Page changes: the sidebar, header and table of contents stay still while the article cross-fades. */
-@view-transition { navigation: auto; }
-.sidebar-drawer { view-transition-name: sidebar; }
-.mobile-header { view-transition-name: header; }
-.toc-drawer { view-transition-name: toc; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 120ms; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

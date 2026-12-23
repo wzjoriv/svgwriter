@@ -122,3 +122,25 @@ Each registry's entry-point group is `svgwriter.<kind>`, singular like `svg.regi
 Component names from a package start with the package's import name (`avatar.face`); fonts take a path,
 paths, or a function returning them. The {doc}`API reference <../reference/registry>` documents `Registry`
 and every decorator.
+
+## Adding a built-in
+
+A built-in entry is registered like yours, in a module of svgwriter: everything an svgwriter module
+registers while it is imported counts as built in. Each registry remembers the module that registered each
+built-in (`registry.origins`), and a taken name's error names it.
+
+1. Write the entry beside the others of its kind (the table below), with the house docstring and an example.
+2. Put its default numbers in the package's `_constants.py`.
+3. For kinds reached as attributes (`el.effect.<name>`, `el.animate.<name>`, `el.interact.<name>`), add its
+   typed stand-in in `svgwriter/model/elements/_accessors.py`, so editors complete it.
+4. The registry's tests run over every entry; add a test of its own when it does something new.
+5. Galleries and `swatches()` list it by themselves; name it in its guide when it needs words.
+6. Renaming a built-in adds the old name to `registry.renamed`, so the unknown-name error names the new one.
+
+Examples in these docs and the tests register names a built-in is unlikely to take (`ember` above); when a
+new built-in wants a name an example uses, rename the example.
+
+Where the built-ins of each registry are written, read from the registries when these docs were built:
+
+```{registry-sources}
+```
