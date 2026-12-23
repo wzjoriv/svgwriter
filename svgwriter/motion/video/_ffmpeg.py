@@ -228,12 +228,19 @@ class FFmpegVideo(VideoBackend):
         The ffmpeg program, a name or a path. Defaults to None (``SVGWRITER_FFMPEG``, else ``ffmpeg`` on
         ``PATH``).
 
+    Notes
+    -----
+    Its ``repr`` is the expression that makes it, as errors about the ``ffmpeg=`` keyword of earlier
+    versions spell it.
+
     Examples
     --------
     >>> import svgwriter as svg
     >>> custom = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg")
     >>> custom.usable(), custom.supports("write .mp4"), custom.supports("read .mkv")
     (False, True, True)
+    >>> custom
+    svg.video.backends.ffmpeg.configure(executable='no-such-ffmpeg')
     """
 
     executable: str | None = None
@@ -241,6 +248,10 @@ class FFmpegVideo(VideoBackend):
     title = FFMPEG_TITLE
     writes = FFMPEG_SUFFIXES | {ANY_SUFFIX}
     reads = FFMPEG_SUFFIXES | {ANY_SUFFIX}
+
+    def __repr__(self) -> str:
+        made = "svg.video.backends.ffmpeg"
+        return made if self.executable is None else f"{made}.configure(executable={self.executable!r})"
 
     def usable(self, need: str | None = None) -> bool:
         return find_executable(self.executable or FFMPEG) is not None

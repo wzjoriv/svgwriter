@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 
 from .._internal._constants import SUGGESTIONS
+from .._internal._keywords import Rename, renamed_keyword
 from .._internal._losses import reported
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
@@ -167,8 +168,8 @@ class Format:
     Every call of :meth:`write` and :meth:`read` checks its options first (:meth:`check_options`): an
     unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
     value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of
-    earlier versions to a function giving their current spelling from the value passed; using one raises a
-    ``TypeError`` with that spelling.
+    earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a
+    ``TypeError`` naming the current one.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -207,7 +208,7 @@ class Format:
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
     priority: ClassVar[int] = DEFAULT_PRIORITY
     limits: ClassVar[dict[str, OptionLimit]] = {}
-    renamed_options: ClassVar[Mapping[str, Callable[[Any], str]]] = {}
+    renamed_options: ClassVar[Mapping[str, Rename]] = {}
     _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
     _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
@@ -337,9 +338,8 @@ class Format:
         ...     print(error)
         jpeg: quality must be from 0 to 100, not 500
         """
-        renamed = next((name for name in options if name in self.renamed_options), None)
-        if renamed is not None:
-            raise TypeError(f"{self.name}: {renamed}= is now {self.renamed_options[renamed](options[renamed])}")
+        if not self.renamed_options.keys().isdisjoint(options):
+            raise renamed_keyword(self.name, self.renamed_options, options)
         names = self.option_names(way)
         if names is not None:
             for name in options:

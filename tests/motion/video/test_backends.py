@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,7 +22,7 @@ from svgwriter.tools.cli._doctor import doctor_report
 
 FPS = 4
 MISSING = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz")
-NEW_SPELLING = "is now encoder=svg.video.backends.ffmpeg.configure(executable='x')"
+NEW_SPELLING = "(ffmpeg='x') is now encoder=svg.video.backends.ffmpeg.configure(executable='x')"
 
 
 @pytest.fixture
@@ -186,15 +187,15 @@ class TestOldKeywords:
     ], ids=["Document.to_video", "Scene.to_video", "Scene.save", "Scene.save_async", "Footage.save",
             "Sweep.save", "write_frames"])
     def test_ffmpeg_names_the_encoder_spelling(self, call) -> None:
-        with pytest.raises(TypeError, match=NEW_SPELLING.replace("(", r"\(").replace(")", r"\)")):
+        with pytest.raises(TypeError, match=re.escape(NEW_SPELLING) + "$"):
             call()
 
     def test_footage_names_the_decoder_spelling(self) -> None:
-        with pytest.raises(TypeError, match=r"^Footage\(ffmpeg=\) is now decoder="):
+        with pytest.raises(TypeError, match=r"^Footage\(ffmpeg='x'\) is now decoder=svg\.video\.backends\.ffmpeg\.configure"):
             svg.video.Footage("clip.mp4", ffmpeg="x")  # pyright: ignore[reportCallIssue]
 
     def test_saving_a_video_file(self, tmp_path: Path) -> None:
-        with pytest.raises(TypeError, match=r"^video: ffmpeg= is now encoder="):
+        with pytest.raises(TypeError, match=r"^video\(ffmpeg='x'\) is now encoder="):
             _doc().save(tmp_path / "a.mp4", ffmpeg="x")
 
 

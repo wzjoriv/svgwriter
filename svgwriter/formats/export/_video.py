@@ -7,12 +7,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from ..._internal._keywords import FFMPEG_ENCODER
+from ..._internal._keywords import FFMPEG_ENCODER, Rename
 from .._format import Format
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
-    from typing import Any
+    from collections.abc import Mapping
 
     from ...document import Document
     from ...types import Renderer, VideoBackendLike
@@ -25,7 +24,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
                                      ".mov": {"container": "mov"}, ".m4v": {"container": "m4v"}}):
     """Video (MP4, WebM, MOV): the SMIL animation, rendered frame by frame through a video backend."""
 
-    renamed_options: ClassVar[Mapping[str, Callable[[Any], str]]] = FFMPEG_ENCODER
+    renamed_options: ClassVar[Mapping[str, Rename]] = FFMPEG_ENCODER
 
     def write(self, document: Document, *, container: str = "mp4", fps: float | None = None,
               duration: float | None = None, renderer: Renderer | str = "raster",
@@ -67,7 +66,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
         ...     doc.export("mp4", ffmpeg="/opt/ffmpeg")
         ... except TypeError as error:
         ...     print(error)
-        video: ffmpeg= is now encoder=svg.video.backends.ffmpeg.configure(executable='/opt/ffmpeg')
+        video(ffmpeg='/opt/ffmpeg') is now encoder=svg.video.backends.ffmpeg.configure(executable='/opt/ffmpeg')
         """
         from ...motion.video import DEFAULT_FPS
 
