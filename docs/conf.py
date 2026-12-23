@@ -32,6 +32,7 @@ extensions = [
     "snippet_images",
     "gallery_svgs",
     "tutorial_pages",
+    "registry_sources",
 ]
 
 autodoc_default_options = {
