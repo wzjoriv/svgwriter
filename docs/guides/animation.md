@@ -39,8 +39,10 @@ stage.snapshot(0.8)       # faded in and part-way through the first spin
 |---|---|
 | Appear / disappear | `appear(at=)`, `disappear(at=)` (at once), `fade_in`, `fade_out` (from 0 to the element's own opacity and back), `draw` (stroke draws on), `wipe_in(side, soft=)` and `wipe_out` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
 | Create | `create` (outline draws on, then the fill fades in), `erase` (the reverse), `write` (text character by character, a group child by child) |
+| Enter and exit | `zoom_in(scale=)` and `zoom_out` (fade while scaling from or to a size), `pop_in(overshoot=)` and `pop_out` (spring past full size), `drift_in(side, distance=)` and `drift_out` (fade while gliding a short way), `slide_out(side)` (the reverse of `slide_in`), `flip_in(axis=)` and `flip_out` (turn from or to edge-on, like a card) |
 | Motion | `translate(dx, dy)`, `place(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
 | Turn, scale and skew | `rotate(degrees)`, `scale(factor)` (or `(sx, sy)`), `skew(x_degrees=, y_degrees=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
+| Emphasis | `heartbeat` (two beats and a rest, forever), `wobble(angle=)` (rocks to rest), `swing(angle=)` (hung from its top), `jello` (skews to rest), `rubber_band(amount=)` (stretches and snaps back), `levitate(height=)` (floats up and down, forever), `nod` (`shake` upright) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
