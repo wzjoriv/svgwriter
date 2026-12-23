@@ -122,11 +122,17 @@ def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
     check_xref(data)
 
 
-def test_screen_pdf_keeps_reflecting_gradients_as_drawn():
+def test_screen_pdf_unrolls_reflecting_gradients_into_shadings_that_read_back():
     doc = svg.Document(60, 60)
     doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
                                                    spread_method="reflect"))
-    assert b"/FunctionType 4" in doc.export("pdf")
+    data = doc.export("pdf")
+    assert b"/FunctionType 4" not in data and b"/ShadingType 2" in data
+    back = svg.formats.reader("pdf").read(data)
+    assert isinstance(back, svg.Document)
+    assert any(element.tag == "linearGradient" for element in back.root.iter())
+    original, again = (page.rasterize(pixels=(60, 60), background="white")[..., :3] for page in (doc, back))
+    assert np.abs(original - again).mean() < 0.01
 
 
 def test_images_become_four_channel_cmyk(cmyk_press):
