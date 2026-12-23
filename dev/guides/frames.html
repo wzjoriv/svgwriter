@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Device frames - svgwriter</title>
+        <title>Frames - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -329,7 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Device frames</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -451,11 +451,43 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="device-frames">
-<h1>Device frames<a class="headerlink" href="#device-frames" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.frames.phone(content)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.frames.browser(content)</span></code> draw a device around a drawing: a phone with a
-camera pill, a status bar and a home indicator, or a browser window with tabs and an address. Use them for
-app mockups, screenshots in a landing page and slides that show a product.</p>
+          <section id="frames">
+<h1>Frames<a class="headerlink" href="#frames" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">svg.frames</span></code> draws a device or a window around a drawing, for app mockups, screenshots in a landing page,
+slides that show a product and code in a talk:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Frame</p></th>
+<th class="head"><p>Draws</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.phone</span></code></p></td>
+<td><p>a phone with a camera pill, a status bar and a home indicator</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.tablet</span></code></p></td>
+<td><p>a tablet with an even bezel, a camera and a status bar</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.laptop</span></code></p></td>
+<td><p>a laptop’s open lid over its base</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.browser</span></code></p></td>
+<td><p>a browser window with tabs and an address</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.window</span></code></p></td>
+<td><p>a desktop app window with a title bar</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.editor</span></code></p></td>
+<td><p>a code editor with file tabs, a file list and a status bar</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.terminal</span></code></p></td>
+<td><p>a terminal with commands and their output</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">svg.CodeBlock</span></code> is the highlighted code the editor shows, and works on its own too (<a class="reference internal" href="#code-blocks">Code blocks</a>).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">screen</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
@@ -472,7 +504,8 @@ app mockups, screenshots in a landing page and slides that show a product.</p>
 </figure>
 <p>Each factory returns a <code class="docutils literal notranslate"><span class="pre">DeviceFrame</span></code>, a group like any other: move it, scale it, put it in a layout. A frame
 wraps one piece of content in fixed decoration, where a layout arranges several children
-(<a class="reference internal" href="components.html#shapes-icons-frames-and-components"><span class="std std-ref">Shapes, icons, frames and components</span></a>).</p>
+(<a class="reference internal" href="components.html#shapes-icons-frames-and-components"><span class="std std-ref">Shapes, icons, frames and components</span></a>).
+Every frame takes <code class="docutils literal notranslate"><span class="pre">shadow=</span></code>, an elevation level (1 for a card, 3 for an overlay) that lifts it off the page.</p>
 <section id="fitting-the-content">
 <h2>Fitting the content<a class="headerlink" href="#fitting-the-content" title="Link to this heading">¶</a></h2>
 <p>The content is drawn at any size and fitted to the screen the way <code class="docutils literal notranslate"><span class="pre">element.fit</span></code> does it: by default whole,
@@ -495,12 +528,32 @@ the status bar shows:</p>
 360 x 760 like <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;phone&quot;)</span></code>; <code class="docutils literal notranslate"><span class="pre">&quot;phone-landscape&quot;</span></code> turns it), and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> is its corner radius
 (13% of the shorter side by default).</p>
 </section>
+<section id="tablets-and-laptops">
+<h2>Tablets and laptops<a class="headerlink" href="#tablets-and-laptops" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.frames.tablet</span></code> is a tablet with an even bezel and a camera in it, the status bar of the phone (without the
+pill) and a home indicator; its screen defaults to <code class="docutils literal notranslate"><span class="pre">&quot;tablet&quot;</span></code>, 820 x 1180, and <code class="docutils literal notranslate"><span class="pre">&quot;tablet-landscape&quot;</span></code> turns it.
+<code class="docutils literal notranslate"><span class="pre">svg.frames.laptop</span></code> puts the screen in a laptop’s lid, over a base that reaches a little past the lid on both
+sides; its screen defaults to <code class="docutils literal notranslate"><span class="pre">&quot;laptop&quot;</span></code>, 1440 x 900. A frame is content like any other, so a browser goes on
+the laptop’s screen:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Dashboard"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">1440</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">806</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">browser</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="p">(</span><span class="mi">1440</span><span class="p">,</span> <span class="mi">806</span><span class="p">),</span> <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.org/dashboard"</span><span class="p">)</span>
+<span class="n">pad</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">tablet</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">820</span><span class="p">,</span> <span class="mi">1180</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e0f2fe"</span><span class="p">),</span> <span class="n">shadow</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">laptop</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="s2">"fill"</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">pad</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"end"</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-frames-2-0.svg" />
+</figure>
+</section>
 <section id="browser-windows">
 <h2>Browser windows<a class="headerlink" href="#browser-windows" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">size=</span></code> is the page area, under the tabs and the toolbar: a pair, a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> or a size name (<code class="docutils literal notranslate"><span class="pre">&quot;desktop&quot;</span></code>, the
 default, is 1280 x 800). <code class="docutils literal notranslate"><span class="pre">url=</span></code> fills the address field: an <code class="docutils literal notranslate"><span class="pre">https://</span></code>
 address shows a lock and drops the scheme, and the host is drawn darker than the path. <code class="docutils literal notranslate"><span class="pre">tabs=</span></code> lists the
-open tabs, the first one active; without it the window buttons move into the toolbar.</p>
+open tabs, the first one active; without it the window buttons move into the toolbar. <code class="docutils literal notranslate"><span class="pre">radius=</span></code> rounds the
+window’s corners (12 by default) and <code class="docutils literal notranslate"><span class="pre">shadow=</span></code> lifts it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
     <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ship faster"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">),</span>
     <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Everything your team needs, in one place."</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">),</span>
@@ -512,7 +565,149 @@ open tabs, the first one active; without it the window buttons move into the too
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-frames-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-frames-3-0.svg" />
+</figure>
+</section>
+<section id="app-windows">
+<h2>App windows<a class="headerlink" href="#app-windows" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.frames.window</span></code> is a desktop window: a title bar with the window buttons and an optional <code class="docutils literal notranslate"><span class="pre">title=</span></code> over the
+content. Without a <code class="docutils literal notranslate"><span class="pre">size=</span></code> the content area is the content’s own size, so a layout shows as it is; with one
+the content is fitted to it (<code class="docutils literal notranslate"><span class="pre">fit=None</span></code> keeps its size at the top left). <code class="docutils literal notranslate"><span class="pre">chrome=</span></code> picks the buttons: <code class="docutils literal notranslate"><span class="pre">&quot;mac&quot;</span></code>
+draws three round ones at the left with the title centered, <code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code> minimize, maximize and close glyphs at
+the right with the title at the left, and <code class="docutils literal notranslate"><span class="pre">&quot;plain&quot;</span></code> none. The buttons are generic mockup shapes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">15</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Spacer</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">),</span>
+                       <span class="n">width</span><span class="o">=</span><span class="mi">380</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"Theme"</span><span class="p">,</span> <span class="n">theme</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Font size"</span><span class="p">,</span> <span class="s2">"14"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Autosave"</span><span class="p">,</span> <span class="s2">"On"</span><span class="p">))]</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="o">*</span><span class="n">rows</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">428</span><span class="p">)</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">window</span><span class="p">(</span><span class="n">settings</span><span class="p">(</span><span class="s2">"Light"</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+                   <span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">window</span><span class="p">(</span><span class="n">settings</span><span class="p">(</span><span class="s2">"Dark"</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">chrome</span><span class="o">=</span><span class="s2">"windows"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">,</span>
+                                     <span class="n">shadow</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+                   <span class="n">gap</span><span class="o">=</span><span class="mi">40</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-frames-4-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">radius=</span></code> rounds the corners (10 by default), and <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> draws the window and its content in
+the dark side of the theme (<a class="reference internal" href="#colors-and-dark-frames">Colors and dark frames</a>).</p>
+</section>
+<section id="code-blocks">
+<h2>Code blocks<a class="headerlink" href="#code-blocks" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.CodeBlock(code)</span></code> draws source code as real text: each line is a <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with its spaces kept and a
+<code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code> per highlighted run, in the theme’s monospace font. <code class="docutils literal notranslate"><span class="pre">language=</span></code> is a Pygments name or alias
+(<code class="docutils literal notranslate"><span class="pre">&quot;python&quot;</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">&quot;js&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rust&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bash&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;diff&quot;</span></code>, …; <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code> for plain code),
+<code class="docutils literal notranslate"><span class="pre">line_numbers=True</span></code> numbers the lines from <code class="docutils literal notranslate"><span class="pre">start=</span></code>, and <code class="docutils literal notranslate"><span class="pre">highlight=</span></code> marks lines with a band:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">=</span> <span class="s1">'''from dataclasses import dataclass</span>
+
+<span class="s1">@dataclass</span>
+<span class="s1">class Point:</span>
+<span class="s1">    x: float = 0.0  # across</span>
+<span class="s1">    y: float = 0.0</span>
+
+<span class="s1">    def moved(self, dx: float) -&gt; "Point":</span>
+<span class="s1">        return Point(self.x + dx, self.y)'''</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">line_numbers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">highlight</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]),</span>
+                   <span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"$ pip install pysvgwriter</span><span class="se">\n</span><span class="s2">Installed pysvgwriter"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="s2">"$ "</span><span class="p">,</span>
+                                 <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">),</span>
+                   <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-frames-5-0.svg" />
+</figure>
+<p>Highlighting needs Pygments, the <code class="docutils literal notranslate"><span class="pre">code</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[code]&quot;</span></code>). Without it the code is drawn
+plain in the text color, and naming a language warns once. <code class="docutils literal notranslate"><span class="pre">prompt=</span></code> makes the code a terminal session: lines
+starting with the prompt are commands and the others output. <code class="docutils literal notranslate"><span class="pre">font_size=</span></code> and <code class="docutils literal notranslate"><span class="pre">font_family=</span></code> set the font,
+<code class="docutils literal notranslate"><span class="pre">padding=</span></code>, <code class="docutils literal notranslate"><span class="pre">line_height=</span></code>, <code class="docutils literal notranslate"><span class="pre">tab_size=</span></code> and <code class="docutils literal notranslate"><span class="pre">corner_radius=</span></code> the spacing, <code class="docutils literal notranslate"><span class="pre">background=False</span></code> drops the box
+and <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> draws the block in the dark side of the theme whatever is around it. The block is a
+component (<code class="docutils literal notranslate"><span class="pre">code_block</span></code>): setting a parameter (<code class="docutils literal notranslate"><span class="pre">block.code</span> <span class="pre">=</span> <span class="pre">new</span></code>) draws it again, and a saved file reopens
+it.</p>
+<p>The colors are theme roles, so <code class="docutils literal notranslate"><span class="pre">doc.theme</span> <span class="pre">=</span> <span class="pre">svg.themes.get(&quot;dracula&quot;)</span></code> restyles the code too:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Paints</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code</span></code></p></td>
+<td><p>the text and its font (the theme’s <code class="docutils literal notranslate"><span class="pre">monospace</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code.keyword</span></code>, <code class="docutils literal notranslate"><span class="pre">code.type</span></code>, <code class="docutils literal notranslate"><span class="pre">code.function</span></code>, <code class="docutils literal notranslate"><span class="pre">code.decorator</span></code></p></td>
+<td><p>keywords, classes and types, function and built-in names, decorators</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code.string</span></code>, <code class="docutils literal notranslate"><span class="pre">code.number</span></code>, <code class="docutils literal notranslate"><span class="pre">code.constant</span></code></p></td>
+<td><p>strings, numbers, <code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">None</span></code> and other constants</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code.comment</span></code>, <code class="docutils literal notranslate"><span class="pre">code.operator</span></code>, <code class="docutils literal notranslate"><span class="pre">code.punctuation</span></code></p></td>
+<td><p>comments (italic), operators, brackets and commas</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code.inserted</span></code>, <code class="docutils literal notranslate"><span class="pre">code.deleted</span></code>, <code class="docutils literal notranslate"><span class="pre">code.error</span></code></p></td>
+<td><p>the lines of a diff, and errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code.prompt</span></code>, <code class="docutils literal notranslate"><span class="pre">code.output</span></code></p></td>
+<td><p>a session’s prompts and output</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code.gutter</span></code>, <code class="docutils literal notranslate"><span class="pre">code.highlight</span></code>, <code class="docutils literal notranslate"><span class="pre">code.background</span></code></p></td>
+<td><p>the line numbers, the highlighted lines’ band and the box</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A block with <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code>, or inside a dark frame, takes these roles from the dark side of the theme.
+The token colors start from the palette (<code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, …) and lean toward the
+foreground, so they read on the background and the surface.</p>
+</section>
+<section id="code-editors">
+<h2>Code editors<a class="headerlink" href="#code-editors" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.frames.editor(code)</span></code> shows code in a code editor window: the title bar, a strip of file tabs (<code class="docutils literal notranslate"><span class="pre">tabs=</span></code>, the
+first one active), the code with line numbers, and a status bar with the language and the encoding. The
+language comes from <code class="docutils literal notranslate"><span class="pre">language=</span></code>, else from the first tab’s file name. <code class="docutils literal notranslate"><span class="pre">files=</span></code> adds a file list at the left
+(two leading spaces indent an entry, a trailing <code class="docutils literal notranslate"><span class="pre">/</span></code> makes a folder; the active tab’s file is selected) and
+<code class="docutils literal notranslate"><span class="pre">activity=True</span></code> a column of icons beside it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">code</span> <span class="o">=</span> <span class="s1">'''def fibonacci(n: int) -&gt; list[int]:</span>
+<span class="s1">    """The first n Fibonacci numbers."""</span>
+<span class="s1">    numbers = [0, 1]</span>
+<span class="s1">    while len(numbers) &lt; n:</span>
+<span class="s1">        numbers.append(numbers[-1] + numbers[-2])</span>
+<span class="s1">    return numbers[:n]'''</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">editor</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">tabs</span><span class="o">=</span><span class="p">[</span><span class="s2">"fibonacci.py"</span><span class="p">,</span> <span class="s2">"README.md"</span><span class="p">],</span> <span class="n">files</span><span class="o">=</span><span class="p">[</span><span class="s2">"src/"</span><span class="p">,</span> <span class="s2">"  fibonacci.py"</span><span class="p">,</span> <span class="s2">"tests/"</span><span class="p">,</span>
+                                                                      <span class="s2">"  test_fibonacci.py"</span><span class="p">,</span> <span class="s2">"README.md"</span><span class="p">],</span>
+                          <span class="n">activity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">highlight</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"numbers"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">,</span>
+                          <span class="n">shadow</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-frames-6-0.svg" />
+</figure>
+<p>Without a <code class="docutils literal notranslate"><span class="pre">size=</span></code> the code area fits the code (at least 480 x 200); with one, longer code is clipped.
+<code class="docutils literal notranslate"><span class="pre">line_numbers=</span></code>, <code class="docutils literal notranslate"><span class="pre">highlight=</span></code> and <code class="docutils literal notranslate"><span class="pre">status=</span></code> (a list of items, or <code class="docutils literal notranslate"><span class="pre">False</span></code> for no bar) set the rest. Any drawing
+works as the content too, shown at its own size; pass a <code class="docutils literal notranslate"><span class="pre">CodeBlock</span></code> for full control of the code.</p>
+</section>
+<section id="terminals">
+<h2>Terminals<a class="headerlink" href="#terminals" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.frames.terminal(session)</span></code> is a terminal window. Lines starting with <code class="docutils literal notranslate"><span class="pre">prompt=</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;$</span> <span class="pre">&quot;</span></code> by default) are
+commands, the prompt in the <code class="docutils literal notranslate"><span class="pre">code.prompt</span></code> role, and the rest is output; a block cursor follows the last line
+(<code class="docutils literal notranslate"><span class="pre">cursor=False</span></code> drops it). A terminal is dark by default (<code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code>); <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;auto&quot;</span></code> follows the theme
+around it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">session</span> <span class="o">=</span> <span class="s2">"$ python greet.py --name frames</span><span class="se">\n</span><span class="s2">Hi frames!</span><span class="se">\n</span><span class="s2">$ ls</span><span class="se">\n</span><span class="s2">greet.py  notes.md</span><span class="se">\n</span><span class="s2">$ "</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">terminal</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"shell"</span><span class="p">),</span>
+                   <span class="n">svg</span><span class="o">.</span><span class="n">frames</span><span class="o">.</span><span class="n">terminal</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"shell"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">chrome</span><span class="o">=</span><span class="s2">"plain"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">),</span>
+                   <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-frames-7-0.svg" />
 </figure>
 </section>
 <section id="pointing-into-the-screen">
@@ -528,7 +723,7 @@ wherever the frame goes, and callouts can point at it:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-frames-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-frames-8-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">frame.display</span></code> is the content as it was given; its fitting is on the group around it.</p>
 </section>
@@ -544,10 +739,10 @@ wherever the frame goes, and callouts can point at it:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.bezel</span></code></p></td>
-<td><p>the phone’s body (the theme’s <code class="docutils literal notranslate"><span class="pre">surface</span></code>)</p></td>
+<td><p>the phone’s, tablet’s and laptop’s body (the theme’s <code class="docutils literal notranslate"><span class="pre">surface</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.camera</span></code></p></td>
-<td><p>the phone’s front glass and camera pill</p></td>
+<td><p>the devices’ front glass and the phone’s camera pill</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.screen</span></code></p></td>
 <td><p>the screen behind the content</p></td>
@@ -556,7 +751,7 @@ wherever the frame goes, and callouts can point at it:</p>
 <td><p>the phone’s status bar and home indicator (text and icons)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.chrome</span></code></p></td>
-<td><p>the browser’s strip of tabs</p></td>
+<td><p>the browser’s strip of tabs, the windows’ title bars and the editor’s bars</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.toolbar</span></code></p></td>
 <td><p>the active tab and the toolbar</p></td>
@@ -569,6 +764,12 @@ wherever the frame goes, and callouts can point at it:</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.control</span></code>, <code class="docutils literal notranslate"><span class="pre">frame.edge</span></code></p></td>
 <td><p>the window buttons and dividers, and the window’s outline</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.sidebar</span></code>, <code class="docutils literal notranslate"><span class="pre">frame.selection</span></code></p></td>
+<td><p>the editor’s file list and its selected file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.accent</span></code></p></td>
+<td><p>the editor’s active tab line and activity marker</p></td>
 </tr>
 </tbody>
 </table>
@@ -587,7 +788,7 @@ status text, and on the screen the content’s roles take the dark theme and uns
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-frames-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-frames-9-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;light&quot;</span></code> keeps a frame light on a dark page.</p>
 <p>The status bar draws its signal, network and battery from the icon catalog (<code class="docutils literal notranslate"><span class="pre">ui.signal</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.wifi</span></code>,
@@ -595,8 +796,8 @@ status text, and on the screen the content’s roles take the dark theme and uns
 </section>
 <section id="saving-and-your-own-frames">
 <h2>Saving and your own frames<a class="headerlink" href="#saving-and-your-own-frames" title="Link to this heading">¶</a></h2>
-<p>Both frames are components (<code class="docutils literal notranslate"><span class="pre">frames.phone</span></code>, <code class="docutils literal notranslate"><span class="pre">frames.browser</span></code>): a saved file keeps the arguments, with the
-content as part of the drawing, and opening it gives the frame back. <code class="docutils literal notranslate"><span class="pre">svg.components.list(&quot;frames&quot;)</span></code> lists
+<p>Every frame is a component (<code class="docutils literal notranslate"><span class="pre">frames.phone</span></code>, <code class="docutils literal notranslate"><span class="pre">frames.editor</span></code>, …): a saved file keeps the arguments, with
+the content as part of the drawing, and opening it gives the frame back. <code class="docutils literal notranslate"><span class="pre">svg.components.list(&quot;frames&quot;)</span></code> lists
 them. A frame of your own is a function or class registered with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> (<a class="reference internal" href="components.html"><span class="doc">Components</span></a>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"studio.watch"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"frames"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">180</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
@@ -612,7 +813,7 @@ them. A frame of your own is a function or class registered with <code class="do
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-frames-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-frames-10-0.svg" />
 </figure>
 </section>
 </section>
@@ -672,9 +873,14 @@ them. A frame of your own is a function or class registered with <code class="do
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Device frames</a><ul>
+<li><a class="reference internal" href="#">Frames</a><ul>
 <li><a class="reference internal" href="#fitting-the-content">Fitting the content</a></li>
+<li><a class="reference internal" href="#tablets-and-laptops">Tablets and laptops</a></li>
 <li><a class="reference internal" href="#browser-windows">Browser windows</a></li>
+<li><a class="reference internal" href="#app-windows">App windows</a></li>
+<li><a class="reference internal" href="#code-blocks">Code blocks</a></li>
+<li><a class="reference internal" href="#code-editors">Code editors</a></li>
+<li><a class="reference internal" href="#terminals">Terminals</a></li>
 <li><a class="reference internal" href="#pointing-into-the-screen">Pointing into the screen</a></li>
 <li><a class="reference internal" href="#colors-and-dark-frames">Colors and dark frames</a></li>
 <li><a class="reference internal" href="#saving-and-your-own-frames">Saving and your own frames</a></li>

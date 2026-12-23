@@ -328,7 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
@@ -474,6 +474,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.charts</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.code</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.components</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.paths</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.scene3d.view</span>
@@ -527,7 +528,12 @@
 <span class="w">        </span><span class="sd">"""The built-in components under ``frames.``."""</span>
 
         <span class="n">browser</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">editor</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">laptop</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
         <span class="n">phone</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">tablet</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">terminal</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">window</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
 
@@ -546,6 +552,8 @@
     <span class="n">Callout</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Callout</span><span class="p">]</span>
     <span class="n">cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
     <span class="n">Cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
+    <span class="n">code_block</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">]</span>
+    <span class="n">CodeBlock</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">]</span>
     <span class="n">cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
     <span class="n">Cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
     <span class="n">emoji</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>

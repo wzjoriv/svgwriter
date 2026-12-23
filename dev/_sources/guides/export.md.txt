@@ -324,7 +324,7 @@ through the `svgwriter.size` entry-point group (see [Write an extension](extendi
 | Paper (in) | `letter`, `legal`, `tabloid`, `business-card` |
 | Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-720p`, `video-1080p`, `youtube-thumbnail` |
 | Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image` |
-| Devices (px) | `phone` (360 x 760), `desktop` (1280 x 800), the default screens of `svg.frames.phone` and `svg.frames.browser` |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.frames.phone`, `tablet`, `laptop` and `browser` |
 | Icons (px) | `favicon`, `apple-touch-icon`, `icon` |
 
 `svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names

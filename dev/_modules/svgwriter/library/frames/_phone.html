@@ -328,7 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -466,7 +466,7 @@
     <span class="n">PHONE_TIME</span><span class="p">,</span>
     <span class="n">SCREEN</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">device_size</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">frame_group</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">device_size</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">frame_group</span><span class="p">,</span> <span class="n">lifted</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
@@ -478,7 +478,7 @@
 <div class="viewcode-block" id="phone">
 <a class="viewcode-back" href="../../../../reference/components.html#svgwriter.library.frames.phone">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">phone</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">screen</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"phone"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-          <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+          <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
           <span class="n">fit</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.</span>
 
@@ -503,6 +503,9 @@
 <span class="sd">    radius : float, optional</span>
 <span class="sd">        Corner radius of the screen; the body's is this plus the bezel. Defaults to None, 13% of the screen's</span>
 <span class="sd">        shorter side.</span>
+<span class="sd">    shadow : float, optional</span>
+<span class="sd">        How high the phone floats over the page: an elevation level (1 for a card, 3 for an overlay), 0 for</span>
+<span class="sd">        no shadow. Defaults to 0.</span>
 <span class="sd">    color_scheme : {"auto", "light", "dark"}, optional</span>
 <span class="sd">        The side of the theme the phone and its screen show (see :attr:`svgwriter.Element.color_scheme`):</span>
 <span class="sd">        ``"dark"`` draws a dark body and light status bar text, and the content's roles and unstyled text take</span>
@@ -521,7 +524,8 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the screen has no area, or `radius` is negative or more than half its shorter side.</span>
+<span class="sd">        If the screen has no area, `radius` is negative or more than half its shorter side, or `shadow` is</span>
+<span class="sd">        negative.</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        For ``dark=``: ``color_scheme="dark"`` replaced it.</span>
 
@@ -550,6 +554,8 @@
 <span class="sd">    760.0</span>
 <span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, (300, 600), status="12:30", notch=False, color_scheme="dark").screen.rx</span>
 <span class="sd">    39.0</span>
+<span class="sd">    &gt;&gt;&gt; sum(rect.get("filter") is not None for rect in svg.frames.phone(None, shadow=2).find_all("rect"))</span>
+<span class="sd">    1</span>
 <span class="sd">    """</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">device_size</span><span class="p">(</span><span class="n">screen</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
@@ -564,7 +570,7 @@
         <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="n">PHONE_RIM</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"left"</span> <span class="k">else</span> <span class="n">outer_width</span> <span class="o">-</span> <span class="n">PHONE_RIM</span>
         <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bezel</span> <span class="o">+</span> <span class="n">start</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">length</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">PHONE_RIM</span> <span class="o">*</span> <span class="mf">0.6</span><span class="p">)</span>
                   <span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">)))</span>
-    <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">outer_width</span><span class="p">,</span> <span class="n">outer_height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">)))</span>
+    <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">lifted</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">outer_width</span><span class="p">,</span> <span class="n">outer_height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">)),</span> <span class="n">shadow</span><span class="p">))</span>
     <span class="n">glass</span> <span class="o">=</span> <span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span> <span class="o">-</span> <span class="n">PHONE_RIM</span>
     <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">outer_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">outer_height</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">glass</span><span class="p">)</span>
               <span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"frame.camera"</span><span class="p">))</span>
