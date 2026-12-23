@@ -1,72 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="504.9375" height="114.4614" viewBox="0 0 504.9375 114.4614" version="1.1">
-  <style id="s2d23e9-svgwriter-theme" type="text/css">.s2d23e9-role-arrow-head { fill:#1f2933;stroke:none }</style>
-  <g transform="translate(6.9375 19.5938)">
-    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">marker (6)</text>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 19.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker1)" marker-mid="url(#s2d23e9-marker1)" marker-start="url(#s2d23e9-marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="42" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">arrow</text>
-    </g>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 103.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker2" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker2)" marker-mid="url(#s2d23e9-marker2)" marker-start="url(#s2d23e9-marker2)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">open_arrow</text>
-    </g>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 187.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <circle cx="5" cy="5" r="5" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker3)" marker-mid="url(#s2d23e9-marker3)" marker-start="url(#s2d23e9-marker3)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="210" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">dot</text>
-    </g>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 271.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <rect x="4" y="0" width="2" height="10" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker4)" marker-mid="url(#s2d23e9-marker4)" marker-start="url(#s2d23e9-marker4)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">bar</text>
-    </g>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 355.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker5)" marker-mid="url(#s2d23e9-marker5)" marker-start="url(#s2d23e9-marker5)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="378" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">diamond</text>
-    </g>
-    <g>
-      <g transform="matrix(0.56 0 0 0.56 439.6 21.6)">
-        <g>
-          <marker id="s2d23e9-marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <rect x="0" y="0" width="10" height="10" fill="#1f2933" class="s2d23e9-role-arrow-head" stroke="none"/>
-          </marker>
-          <polyline points="0,56 40,24 80,56" marker-end="url(#s2d23e9-marker6)" marker-mid="url(#s2d23e9-marker6)" marker-start="url(#s2d23e9-marker6)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
-        </g>
-      </g>
-      <text x="462" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">square</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.sdfa81c_filtered-1{filter:url(#sdfa81c_filter1)}.sdfa81c_filtered-2{filter:url(#sdfa81c_filter1)}</style>
+  <g>
+    <filter id="sdfa81c_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood id="sdfa81c_feFlood1" width="2" height="2" flood-color="black" result="feFlood1-out"/>
+      <feComposite id="sdfa81c_feComposite1" width="8" height="8" in="feFlood1-out" in2="feFlood1-out" operator="over" result="feComposite1-out"/>
+      <feTile id="sdfa81c_feTile1" in="feComposite1-out" result="feTile1-out"/>
+      <feOffset id="sdfa81c_feOffset1" in="feTile1-out" dx="3" dy="3" result="feOffset1-out"/>
+      <feGaussianBlur id="sdfa81c_feGaussianBlur1" in="feOffset1-out" stdDeviation="2.8" result="feGaussianBlur1-out"/>
+      <feComponentTransfer id="sdfa81c_feComponentTransfer1" in="feGaussianBlur1-out" result="feComponentTransfer1-out">
+        <feFuncA type="linear" slope="24.9314" intercept="-1.0986"/>
+      </feComponentTransfer>
+      <feColorMatrix id="sdfa81c_feColorMatrix1" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.2126 -0.7152 -0.0722 0 1" result="feColorMatrix1-out"/>
+      <feComposite id="sdfa81c_feComposite2" in="feComponentTransfer1-out" in2="feColorMatrix1-out" operator="arithmetic" k2="0.5" k3="0.5" result="feComposite2-out"/>
+      <feComponentTransfer id="sdfa81c_feComponentTransfer2" in="feComposite2-out" result="feComponentTransfer2-out">
+        <feFuncA type="linear" slope="40" intercept="-19.5"/>
+      </feComponentTransfer>
+      <feFlood id="sdfa81c_feFlood2" flood-color="navy" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="sdfa81c_feComposite3" in="feFlood2-out" in2="feComponentTransfer2-out" operator="in" result="feComposite3-out"/>
+      <feComposite in="feComposite3-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="sdfa81c_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="sdfa81c_filtered-2">Aa</text>
   </g>
 </svg>

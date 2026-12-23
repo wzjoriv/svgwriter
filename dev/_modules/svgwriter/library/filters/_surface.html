@@ -465,11 +465,12 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.filters._surface</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Surface filters: grain, duotone and lighting (bevel, relief).</span>
+<span class="sd">Surface filters: grain, paper, duotone and lighting (bevel, relief).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_color</span>
@@ -494,6 +495,9 @@
     <span class="n">GRAIN_FREQUENCY</span><span class="p">,</span>
     <span class="n">LIGHT_AZIMUTH</span><span class="p">,</span>
     <span class="n">LIGHT_ELEVATION</span><span class="p">,</span>
+    <span class="n">PAPER_ELEVATION</span><span class="p">,</span>
+    <span class="n">PAPER_FREQUENCY</span><span class="p">,</span>
+    <span class="n">PAPER_ROUGHNESS</span><span class="p">,</span>
     <span class="n">REC709_LUMA</span><span class="p">,</span>
     <span class="n">SPECULAR_CONSTANT</span><span class="p">,</span>
     <span class="n">SPECULAR_EXPONENT</span><span class="p">,</span>
@@ -504,7 +508,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bevel"</span><span class="p">,</span> <span class="s2">"duotone"</span><span class="p">,</span> <span class="s2">"grain"</span><span class="p">,</span> <span class="s2">"relief"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bevel"</span><span class="p">,</span> <span class="s2">"duotone"</span><span class="p">,</span> <span class="s2">"grain"</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">,</span> <span class="s2">"relief"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="grain">
@@ -546,6 +550,51 @@
                         <span class="n">k4</span><span class="o">=-</span><span class="n">amount</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">inside</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">mixed</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">gray</span><span class="p">,</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">inside</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="paper">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.paper">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">paper</span><span class="p">(</span><span class="n">roughness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">PAPER_ROUGHNESS</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frequency</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">PAPER_FREQUENCY</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LIGHT_AZIMUTH</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Printed on rough paper: the fibers of the sheet catch a raking light across the element's colors.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    roughness : float, optional</span>
+<span class="sd">        Height of the fibers; 0 is smooth paper. Defaults to 0.8.</span>
+<span class="sd">    frequency : float, optional</span>
+<span class="sd">        Noise frequency of the fibers; higher is finer. Defaults to 0.9.</span>
+<span class="sd">    seed : int, optional</span>
+<span class="sd">        Noise seed. Defaults to 0.</span>
+<span class="sd">    azimuth : float, optional</span>
+<span class="sd">        Direction the light comes from, in degrees. Defaults to 225 (top left).</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The paper filter.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    grain : Flat film grain instead of lit fibers.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.paper()]</span>
+<span class="sd">    ['feTurbulence', 'feDiffuseLighting', 'feComposite', 'feComposite']</span>
+<span class="sd">    """</span>
+    <span class="n">fibers</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
+    <span class="n">light</span> <span class="o">=</span> <span class="n">FeDiffuseLighting</span><span class="p">(</span><span class="n">FeDistantLight</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="n">PAPER_ELEVATION</span><span class="p">),</span> <span class="n">in_</span><span class="o">=</span><span class="n">fibers</span><span class="p">,</span>
+                              <span class="n">surface_scale</span><span class="o">=</span><span class="n">roughness</span><span class="p">,</span> <span class="n">diffuse_constant</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lighting_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">sheet</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">light</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+    <span class="n">lit</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">sheet</span><span class="p">,</span>
+                      <span class="n">k1</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">PAPER_ELEVATION</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">fibers</span><span class="p">,</span> <span class="n">light</span><span class="p">,</span> <span class="n">sheet</span><span class="p">,</span> <span class="n">lit</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 

@@ -465,7 +465,8 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.model.elements._motion</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Animation presets: the element.animate entry point, tweens, show/hide and fades; the reveal, change and transform presets mix in.</span>
+<span class="sd">Animation presets: the element.animate entry point, tweens, show/hide and fades; the reveal, change, transform and</span>
+<span class="sd">accent (entrance, exit and emphasis) presets mix in.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -482,6 +483,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="n">is_per_frame</span><span class="p">,</span> <span class="n">takes_progress</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">motion_defaults</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion_accents</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccentPresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_change</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChangePresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triggered</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">parameter_preset</span><span class="p">,</span> <span class="n">parameters_of</span><span class="p">,</span> <span class="n">tween_parameter</span>
@@ -525,7 +527,7 @@
 
 <div class="viewcode-block" id="Motion">
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Motion</span><span class="p">(</span><span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Motion</span><span class="p">(</span><span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">AccentPresets</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.</span>
 
 <span class="sd">    Reach it as ``element.animate``. The SMIL plays in browsers, and</span>
@@ -821,7 +823,7 @@
 
 
 
-<span class="k">for</span> <span class="n">_presets</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Motion</span><span class="p">,</span> <span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">_presets</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Motion</span><span class="p">,</span> <span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">,</span> <span class="n">AccentPresets</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_member</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">_presets</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MOTION_HELPERS</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_member</span><span class="p">):</span>
             <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>

@@ -39,8 +39,10 @@ stage.snapshot(0.8)       # faded in and part-way through the first spin
 |---|---|
 | Appear / disappear | `appear(at=)`, `disappear(at=)` (at once), `fade_in`, `fade_out` (from 0 to the element's own opacity and back), `draw` (stroke draws on), `wipe_in(side, soft=)` and `wipe_out` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
 | Create | `create` (outline draws on, then the fill fades in), `erase` (the reverse), `write` (text character by character, a group child by child) |
+| Enter and exit | `zoom_in(scale=)` and `zoom_out` (fade while scaling from or to a size), `pop_in(overshoot=)` and `pop_out` (spring past full size), `drift_in(side, distance=)` and `drift_out` (fade while gliding a short way), `slide_out(side)` (the reverse of `slide_in`), `flip_in(axis=)` and `flip_out` (turn from or to edge-on, like a card) |
 | Motion | `translate(dx, dy)`, `place(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
 | Turn, scale and skew | `rotate(degrees)`, `scale(factor)` (or `(sx, sy)`), `skew(x_degrees=, y_degrees=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
+| Emphasis | `heartbeat` (two beats and a rest, forever), `wobble(angle=)` (rocks to rest), `swing(angle=)` (hung from its top), `jello` (skews to rest), `rubber_band(amount=)` (stretches and snaps back), `levitate(height=)` (floats up and down, forever), `nod` (`shake` upright) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
@@ -145,8 +147,9 @@ A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in
 
 `element.animate.on(event)` gives the same presets, started by an event instead of the clock;
 `begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"enter"`, `"leave"`, `"press"`,
-`"release"`, `"focus"` and `"blur"`, any SVG 1.1 event name, or one you register; a second argument names
-another element to watch:
+`"release"`, `"focus"`, `"blur"` and `"double_click"`, any SVG 1.1 event name, the DOM events `"dblclick"`,
+`"mouseenter"` and `"mouseleave"` (which, unlike `"mouseover"` and `"mouseout"`, ignore the pointer moving
+between a group's children), or one you register; a second argument names another element to watch:
 
 ```python
 doc = svg.Document(width=200, height=60)
@@ -199,9 +202,18 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 ```
 
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
-flashes it when pressed, and `el.interact.highlight(stroke=...)` outlines it on hover (`el.interact("button")`
-takes the name as data). Register your own
-with `@svg.registry.interaction`:
+flashes it when pressed, `el.interact.highlight(stroke=...)` outlines it on hover, `elevate(level=)` floats it
+on a deeper shadow, `lift(height=)` also raises it, `zoom(factor=)` grows it and `tilt(angle=)` turns it
+slightly (each holds while the pointer stays and settles back when it leaves), `halo(color=)` makes it glow,
+`brighten(amount=)` lightens a photo or tile, `underline()` styles a text like a link, and `trigger.interact.reveal(tooltip)` fades another element in while the pointer
+is over the trigger (`el.interact("button")` takes the name as data):
+
+```python
+tip = doc.text("Saves the drawing", x=10, y=58, font_size=8)
+save = doc.rect(10, 10, 40, 30, rx=6, fill="teal").interact.elevate().interact.reveal(tip)
+```
+
+Register your own with `@svg.registry.interaction`:
 
 ```python
 @svg.registry.interaction

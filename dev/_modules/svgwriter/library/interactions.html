@@ -465,8 +465,8 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.interactions</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Ready-made interactions: ``el.interact.button()``, ``el.interact.highlight()``; add your own with</span>
-<span class="sd">``@svg.registry.interaction``.</span>
+<span class="sd">Ready-made interactions: ``el.interact.button()``, ``el.interact.elevate()``, ``trigger.interact.reveal(tooltip)``;</span>
+<span class="sd">add your own with ``@svg.registry.interaction``.</span>
 
 <span class="sd">Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1; still images, PDF and video</span>
 <span class="sd">show the resting state.</span>
@@ -477,12 +477,23 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._hover</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_hover_style</span> <span class="k">as</span> <span class="n">_add_hover_style</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">unit_fraction</span> <span class="k">as</span> <span class="n">_unit_fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FILTERS</span> <span class="k">as</span> <span class="n">_FILTERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">INTERACTIONS</span> <span class="k">as</span> <span class="n">_INTERACTIONS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span> <span class="k">as</span> <span class="n">_browsing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRIGHTEN_AMOUNT</span> <span class="k">as</span> <span class="n">_BRIGHTEN_AMOUNT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ELEVATE_LEVEL</span> <span class="k">as</span> <span class="n">_ELEVATE_LEVEL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HALO_RADIUS</span> <span class="k">as</span> <span class="n">_HALO_RADIUS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HOVER_OPACITY</span> <span class="k">as</span> <span class="n">_HOVER_OPACITY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HOVER_SECONDS</span> <span class="k">as</span> <span class="n">_HOVER_SECONDS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HOVER_STROKE_WIDTH</span> <span class="k">as</span> <span class="n">_HOVER_STROKE_WIDTH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">LIFT_HEIGHT</span> <span class="k">as</span> <span class="n">_LIFT_HEIGHT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">LIFT_LEVEL</span> <span class="k">as</span> <span class="n">_LIFT_LEVEL</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRESS_OPACITY</span> <span class="k">as</span> <span class="n">_PRESS_OPACITY</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRESS_SECONDS</span> <span class="k">as</span> <span class="n">_PRESS_SECONDS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">REVEAL_SECONDS</span> <span class="k">as</span> <span class="n">_REVEAL_SECONDS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TILT_ANGLE</span> <span class="k">as</span> <span class="n">_TILT_ANGLE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZOOM_FACTOR</span> <span class="k">as</span> <span class="n">_ZOOM_FACTOR</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
@@ -490,7 +501,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"button"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">,</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"brighten"</span><span class="p">,</span> <span class="s2">"button"</span><span class="p">,</span> <span class="s2">"elevate"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"halo"</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">,</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"lift"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"reveal"</span><span class="p">,</span> <span class="s2">"tilt"</span><span class="p">,</span> <span class="s2">"underline"</span><span class="p">,</span>
+           <span class="s2">"zoom"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="hover">
@@ -596,6 +608,248 @@
 <span class="sd">    """</span>
     <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">stroke</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">stroke_width</span><span class="p">)</span></div>
 
+
+
+<div class="viewcode-block" id="elevate">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.elevate">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">elevate</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_ELEVATE_LEVEL</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Float higher under the pointer: a deeper, softer shadow appears beneath the element, like a card raised.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The card, tile or button.</span>
+<span class="sd">    level : float, optional</span>
+<span class="sd">        How high it seems to float under the pointer, as for :func:`svgwriter.library.filters.elevation`</span>
+<span class="sd">        (1 suits cards, 2 raised controls, 3 overlays). Defaults to 2.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The shadow is the element's filter while the pointer is over it, so it replaces a filter the element</span>
+<span class="sd">    already has for that time.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=80, height=50)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.rect(10, 10, 60, 30, rx=6, id="card", fill="white").interact.elevate()</span>
+<span class="sd">    &gt;&gt;&gt; "#card:hover { filter:url(#" in doc.to_string()</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">_FILTERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"elevation"</span><span class="p">)(</span><span class="n">level</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="brighten">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.brighten">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">brighten</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_BRIGHTEN_AMOUNT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lighten the element's colors under the pointer, the usual hover of a photo or a tile.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The element.</span>
+<span class="sd">    amount : float, optional</span>
+<span class="sd">        Brightness factor under the pointer, as CSS ``brightness()``; below 1 darkens instead. Defaults to 1.15.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The look is the element's filter while the pointer is over it, so it replaces a filter the element</span>
+<span class="sd">    already has for that time.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=60, height=60)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.rect(10, 10, 40, 40, id="photo", fill="steelblue").interact.brighten(amount=1.3)</span>
+<span class="sd">    &gt;&gt;&gt; "#photo:hover { filter:url(#" in doc.to_string()</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">_FILTERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"brightness"</span><span class="p">)(</span><span class="n">amount</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="underline">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.underline">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">underline</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Underline a text under the pointer, like a link, optionally turning it *color*.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        A text (or a group of texts).</span>
+<span class="sd">    color : Color or str, optional</span>
+<span class="sd">        Text color under the pointer. Defaults to None, which keeps the color.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=80, height=30)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.text("Read more", x=5, y=20, id="more").interact.underline(color="royalblue")</span>
+<span class="sd">    &gt;&gt;&gt; "#more:hover { text-decoration:underline !important;fill:royalblue !important }" in doc.to_string()</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">text_decoration</span><span class="o">=</span><span class="s2">"underline"</span><span class="p">,</span> <span class="o">**</span><span class="p">({}</span> <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">color</span><span class="p">}))</span></div>
+
+
+
+<div class="viewcode-block" id="halo">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.halo">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">halo</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_HALO_RADIUS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Glow under the pointer: a soft halo round the element, in its own colors or in *color*.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The element.</span>
+<span class="sd">    color : Color or str, optional</span>
+<span class="sd">        Halo color. Defaults to None, the element's own colors.</span>
+<span class="sd">    radius : float, optional</span>
+<span class="sd">        Blur radius of the halo. Defaults to 4.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The halo is the element's filter while the pointer is over it, so it replaces a filter the element</span>
+<span class="sd">    already has for that time.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=60, height=60)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.circle(30, 30, 12, id="dot", fill="gold").interact.halo(color="orange")</span>
+<span class="sd">    &gt;&gt;&gt; "#dot:hover { filter:url(#" in doc.to_string()</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">_FILTERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"glow"</span><span class="p">)(</span><span class="n">radius</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="reveal">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.reveal">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">reveal</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_REVEAL_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Show *target* while the pointer is over the element: a tooltip, a label or a detail that fades in and out.</span>
+
+<span class="sd">    *target* rests hidden (opacity 0) and lets the pointer through, so it never covers what is under it.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        What the pointer goes over.</span>
+<span class="sd">    target : Element</span>
+<span class="sd">        What appears, anywhere in the same document.</span>
+<span class="sd">    duration : float, optional</span>
+<span class="sd">        Seconds the fade in takes, and the fade out. Defaults to 0.15.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=120, height=60)</span>
+<span class="sd">    &gt;&gt;&gt; tip = doc.text("Saves the file", x=10, y=55, font_size=10)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.rect(10, 10, 40, 20, id="save").interact.reveal(tip)</span>
+<span class="sd">    &gt;&gt;&gt; tip.get("opacity"), tip.get("pointer-events"), str(tip.children[-2].get("begin"))</span>
+<span class="sd">    (0, 'none', 'save.mouseover')</span>
+<span class="sd">    """</span>
+    <span class="n">resting</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">)</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">resting</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_unit_fraction</span><span class="p">(</span><span class="n">resting</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">1.0</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"pointer-events"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">)</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">shown</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="lift">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.lift">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">lift</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_LIFT_HEIGHT</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_LIFT_LEVEL</span><span class="p">,</span>
+         <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_HOVER_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rise under the pointer onto a deeper shadow, like a card picked up, and settle back when it leaves.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The card, tile or button.</span>
+<span class="sd">    height : float, optional</span>
+<span class="sd">        How far it rises, in user units. Defaults to 3.</span>
+<span class="sd">    level : float, optional</span>
+<span class="sd">        How high its shadow makes it seem, as for :func:`svgwriter.library.filters.elevation`. Defaults to 2.</span>
+<span class="sd">    duration : float, optional</span>
+<span class="sd">        Seconds the rise takes, and the settling back. Defaults to 0.15.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The shadow is the element's filter while the pointer is over it, so it replaces a filter the element</span>
+<span class="sd">    already has for that time.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=80, height=50)</span>
+<span class="sd">    &gt;&gt;&gt; card = doc.rect(10, 10, 60, 30, rx=6, id="card", fill="white").interact.lift()</span>
+<span class="sd">    &gt;&gt;&gt; str(card.children[0].get("begin")), str(card.children[1].get("begin"))</span>
+<span class="sd">    ('card.mouseover', 'card.mouseout')</span>
+<span class="sd">    """</span>
+    <span class="n">_add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">_FILTERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"elevation"</span><span class="p">)(</span><span class="n">level</span><span class="p">))</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="zoom">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.zoom">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">zoom</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_ZOOM_FACTOR</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_HOVER_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Grow a little about the center under the pointer, and shrink back when it leaves.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The tile, thumbnail or button.</span>
+<span class="sd">    factor : float, optional</span>
+<span class="sd">        How much it grows (1.08 is 8 % larger). Defaults to 1.08.</span>
+<span class="sd">    duration : float, optional</span>
+<span class="sd">        Seconds the growth takes, and the shrinking back. Defaults to 0.15.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=80, height=80)</span>
+<span class="sd">    &gt;&gt;&gt; tile = doc.rect(20, 20, 40, 40, id="tile").interact.zoom(factor=1.2)</span>
+<span class="sd">    &gt;&gt;&gt; [node.get("type") for node in tile.children if "mouseover" in str(node.get("begin"))]</span>
+<span class="sd">    ['translate', 'scale', 'translate']</span>
+<span class="sd">    """</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">factor</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="tilt">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.tilt">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tilt</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_TILT_ANGLE</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_HOVER_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Turn slightly about the center under the pointer, and straighten when it leaves.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The card, sticker or icon.</span>
+<span class="sd">    angle : float, optional</span>
+<span class="sd">        Degrees it turns, clockwise; negative turns the other way. Defaults to 4.</span>
+<span class="sd">    duration : float, optional</span>
+<span class="sd">        Seconds the turn takes, and the straightening. Defaults to 0.15.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=80, height=80)</span>
+<span class="sd">    &gt;&gt;&gt; card = doc.rect(20, 20, 40, 40, id="card").interact.tilt(angle=-6)</span>
+<span class="sd">    &gt;&gt;&gt; card.children[0].get("type"), card.children[0].get("values").split(";")[1]</span>
+<span class="sd">    ('rotate', '-6 40 40')</span>
+<span class="sd">    """</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span></div>
 
 
 <span class="n">get</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>

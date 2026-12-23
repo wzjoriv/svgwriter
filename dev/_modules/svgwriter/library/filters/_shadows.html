@@ -465,7 +465,8 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.filters._shadows</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Blurs, glows and shadows.</span>
+<span class="sd">Blurs, glows and shadows: blur, glow, inner_glow, bloom, soft_focus, drop_shadow, elevation, inner_shadow and</span>
+<span class="sd">long_shadow.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -475,28 +476,42 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Opacity</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BlendMode</span><span class="p">,</span>
     <span class="n">ColorMatrixType</span><span class="p">,</span>
     <span class="n">CompositeOperator</span><span class="p">,</span>
+    <span class="n">FeBlend</span><span class="p">,</span>
     <span class="n">FeColorMatrix</span><span class="p">,</span>
+    <span class="n">FeComponentTransfer</span><span class="p">,</span>
     <span class="n">FeComposite</span><span class="p">,</span>
+    <span class="n">FeFuncB</span><span class="p">,</span>
+    <span class="n">FeFuncG</span><span class="p">,</span>
+    <span class="n">FeFuncR</span><span class="p">,</span>
     <span class="n">FeGaussianBlur</span><span class="p">,</span>
     <span class="n">FeMerge</span><span class="p">,</span>
     <span class="n">FeOffset</span><span class="p">,</span>
     <span class="n">Filter</span><span class="p">,</span>
     <span class="n">StandardInput</span><span class="p">,</span>
+    <span class="n">TransferType</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="nb">filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BLOOM_RADIUS</span><span class="p">,</span>
+    <span class="n">BLOOM_STRENGTH</span><span class="p">,</span>
+    <span class="n">BLOOM_THRESHOLD</span><span class="p">,</span>
     <span class="n">DEFAULT_BLUR</span><span class="p">,</span>
     <span class="n">DEFAULT_OFFSET</span><span class="p">,</span>
     <span class="n">ELEVATION_AMBIENT</span><span class="p">,</span>
     <span class="n">ELEVATION_KEY</span><span class="p">,</span>
     <span class="n">ELEVATION_REGION</span><span class="p">,</span>
+    <span class="n">FALLBACK_GLOW</span><span class="p">,</span>
     <span class="n">FALLBACK_SHADOW</span><span class="p">,</span>
+    <span class="n">INNER_GLOW_RADIUS</span><span class="p">,</span>
     <span class="n">LONG_SHADOW_EXTENT</span><span class="p">,</span>
     <span class="n">LONG_SHADOW_LENGTH</span><span class="p">,</span>
     <span class="n">SHADOW_ROLE</span><span class="p">,</span>
+    <span class="n">SOFT_FOCUS_AMOUNT</span><span class="p">,</span>
+    <span class="n">SOFT_FOCUS_RADIUS</span><span class="p">,</span>
     <span class="n">WIDE_EXTENT</span><span class="p">,</span>
     <span class="n">WIDE_MARGIN</span><span class="p">,</span>
 <span class="p">)</span>
@@ -505,7 +520,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"blur"</span><span class="p">,</span> <span class="s2">"drop_shadow"</span><span class="p">,</span> <span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">,</span> <span class="s2">"inner_shadow"</span><span class="p">,</span> <span class="s2">"long_shadow"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bloom"</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="s2">"drop_shadow"</span><span class="p">,</span> <span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">,</span> <span class="s2">"inner_glow"</span><span class="p">,</span> <span class="s2">"inner_shadow"</span><span class="p">,</span> <span class="s2">"long_shadow"</span><span class="p">,</span> <span class="s2">"soft_focus"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="blur">
@@ -580,6 +595,129 @@
     <span class="n">tint</span> <span class="o">=</span> <span class="n">flood</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">color</span><span class="p">))</span>
     <span class="n">halo</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">tint</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">blurred</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">blurred</span><span class="p">,</span> <span class="n">tint</span><span class="p">,</span> <span class="n">halo</span><span class="p">,</span> <span class="n">FeMerge</span><span class="p">(</span><span class="n">halo</span><span class="p">,</span> <span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="inner_glow">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.inner_glow">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inner_glow</span><span class="p">(</span><span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">INNER_GLOW_RADIUS</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="n">Opacity</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+               <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A soft light along the inside of the edge, fading toward the middle, as if the shape were lit from within.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    radius : float, optional</span>
+<span class="sd">        How far the glow reaches in from the edge (its blur). Defaults to 4.</span>
+<span class="sd">    color : Color or str, optional</span>
+<span class="sd">        Glow color. Defaults to None, white.</span>
+<span class="sd">    opacity : float, optional</span>
+<span class="sd">        Glow opacity, on top of the color's own alpha. Defaults to 1.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The inner-glow filter.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    glow : A halo outside the shape.</span>
+<span class="sd">    inner_shadow : A dark, offset shade inside the shape.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.inner_glow(color="gold")]</span>
+<span class="sd">    ['feGaussianBlur', 'feComposite', 'feFlood', 'feComposite', 'feMerge']</span>
+<span class="sd">    """</span>
+    <span class="n">blurred</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+    <span class="n">rim</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">OUT</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">blurred</span><span class="p">)</span>
+    <span class="n">tint</span> <span class="o">=</span> <span class="n">flood</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">FALLBACK_GLOW</span><span class="p">)</span>
+    <span class="n">light</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">tint</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">rim</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">blurred</span><span class="p">,</span> <span class="n">rim</span><span class="p">,</span> <span class="n">tint</span><span class="p">,</span> <span class="n">light</span><span class="p">,</span> <span class="n">FeMerge</span><span class="p">(</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">light</span><span class="p">),</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span>
+                  <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="bloom">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.bloom">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bloom</span><span class="p">(</span><span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">BLOOM_RADIUS</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">BLOOM_THRESHOLD</span><span class="p">,</span> <span class="n">strength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">BLOOM_STRENGTH</span><span class="p">,</span>
+          <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Light bleeding out of the bright parts: highlights glow and spill softly over their surroundings.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    radius : float, optional</span>
+<span class="sd">        How far the light spreads (its blur). Defaults to 6.</span>
+<span class="sd">    threshold : float, optional</span>
+<span class="sd">        Brightness of a channel above which it glows, ``0..1``. Defaults to 0.5.</span>
+<span class="sd">    strength : float, optional</span>
+<span class="sd">        How much of the glow is added back. Defaults to 1.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The bloom filter.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    glow : A halo of every color, not only the bright ones.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.bloom()]</span>
+<span class="sd">    ['feComponentTransfer', 'feColorMatrix', 'feGaussianBlur', 'feComposite']</span>
+<span class="sd">    """</span>
+    <span class="n">slope</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">threshold</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>
+    <span class="n">cut</span><span class="p">,</span> <span class="n">lift</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="o">-</span><span class="n">threshold</span> <span class="o">*</span> <span class="n">slope</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="n">bright</span> <span class="o">=</span> <span class="n">FeComponentTransfer</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">kind</span><span class="p">(</span><span class="n">TransferType</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="n">cut</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="n">lift</span><span class="p">)</span> <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="n">FeFuncR</span><span class="p">,</span> <span class="n">FeFuncG</span><span class="p">,</span> <span class="n">FeFuncB</span><span class="p">)),</span>
+                                 <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">)</span>
+    <span class="n">shining</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                            <span class="n">in_</span><span class="o">=</span><span class="n">bright</span><span class="p">)</span>
+    <span class="n">spread</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">shining</span><span class="p">)</span>
+    <span class="n">lit</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">spread</span><span class="p">,</span> <span class="n">k2</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">k3</span><span class="o">=</span><span class="n">strength</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"margin"</span><span class="p">,</span> <span class="n">WIDE_MARGIN</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"extent"</span><span class="p">,</span> <span class="n">WIDE_EXTENT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">bright</span><span class="p">,</span> <span class="n">shining</span><span class="p">,</span> <span class="n">spread</span><span class="p">,</span> <span class="n">lit</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="soft_focus">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.soft_focus">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">soft_focus</span><span class="p">(</span><span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SOFT_FOCUS_RADIUS</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SOFT_FOCUS_AMOUNT</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A dreamy soft focus: a blurred copy mixed in, keeping the bright parts glowing and the detail underneath.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    radius : float, optional</span>
+<span class="sd">        Blur of the soft copy. Defaults to 3.</span>
+<span class="sd">    amount : float, optional</span>
+<span class="sd">        How much of the soft copy is mixed in, ``0..1``; 0 leaves the element. Defaults to 0.5.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The soft-focus filter.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.filters.soft_focus().children[-1].get("mode"))</span>
+<span class="sd">    'lighten'</span>
+<span class="sd">    """</span>
+    <span class="n">soft</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">)</span>
+    <span class="n">mixed</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">soft</span><span class="p">,</span>
+                        <span class="n">k2</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">k3</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">FeBlend</span><span class="p">(</span><span class="n">BlendMode</span><span class="o">.</span><span class="n">LIGHTEN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">mixed</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 

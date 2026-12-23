@@ -534,11 +534,17 @@ are in <a class="reference internal" href="extending/motion.html"><span class="s
 <tr class="row-odd"><td><p>Create</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">create</span></code> (outline draws on, then the fill fades in), <code class="docutils literal notranslate"><span class="pre">erase</span></code> (the reverse), <code class="docutils literal notranslate"><span class="pre">write</span></code> (text character by character, a group child by child)</p></td>
 </tr>
-<tr class="row-even"><td><p>Motion</p></td>
+<tr class="row-even"><td><p>Enter and exit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zoom_in(scale=)</span></code> and <code class="docutils literal notranslate"><span class="pre">zoom_out</span></code> (fade while scaling from or to a size), <code class="docutils literal notranslate"><span class="pre">pop_in(overshoot=)</span></code> and <code class="docutils literal notranslate"><span class="pre">pop_out</span></code> (spring past full size), <code class="docutils literal notranslate"><span class="pre">drift_in(side,</span> <span class="pre">distance=)</span></code> and <code class="docutils literal notranslate"><span class="pre">drift_out</span></code> (fade while gliding a short way), <code class="docutils literal notranslate"><span class="pre">slide_out(side)</span></code> (the reverse of <code class="docutils literal notranslate"><span class="pre">slide_in</span></code>), <code class="docutils literal notranslate"><span class="pre">flip_in(axis=)</span></code> and <code class="docutils literal notranslate"><span class="pre">flip_out</span></code> (turn from or to edge-on, like a card)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Motion</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">translate(dx,</span> <span class="pre">dy)</span></code>, <code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y)</span></code>, <code class="docutils literal notranslate"><span class="pre">slide_in(side)</span></code>, <code class="docutils literal notranslate"><span class="pre">follow(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">press(depth=)</span></code> (dip and spring back, like a key)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Turn, scale and skew</p></td>
+<tr class="row-even"><td><p>Turn, scale and skew</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rotate(degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale(factor)</span></code> (or <code class="docutils literal notranslate"><span class="pre">(sx,</span> <span class="pre">sy)</span></code>), <code class="docutils literal notranslate"><span class="pre">skew(x_degrees=,</span> <span class="pre">y_degrees=)</span></code>, <code class="docutils literal notranslate"><span class="pre">spin(turns=)</span></code>, <code class="docutils literal notranslate"><span class="pre">grow</span></code>, <code class="docutils literal notranslate"><span class="pre">shrink</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code> (about the elementâ€™s anchor, or <code class="docutils literal notranslate"><span class="pre">about=(x,</span> <span class="pre">y)</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Emphasis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">heartbeat</span></code> (two beats and a rest, forever), <code class="docutils literal notranslate"><span class="pre">wobble(angle=)</span></code> (rocks to rest), <code class="docutils literal notranslate"><span class="pre">swing(angle=)</span></code> (hung from its top), <code class="docutils literal notranslate"><span class="pre">jello</span></code> (skews to rest), <code class="docutils literal notranslate"><span class="pre">rubber_band(amount=)</span></code> (stretches and snaps back), <code class="docutils literal notranslate"><span class="pre">levitate(height=)</span></code> (floats up and down, forever), <code class="docutils literal notranslate"><span class="pre">nod</span></code> (<code class="docutils literal notranslate"><span class="pre">shake</span></code> upright)</p></td>
 </tr>
 <tr class="row-even"><td><p>Color and any attribute</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">blink</span></code>, <code class="docutils literal notranslate"><span class="pre">color_cycle(colors)</span></code>, <code class="docutils literal notranslate"><span class="pre">tween(attribute,</span> <span class="pre">start,</span> <span class="pre">end)</span></code></p></td>
@@ -671,8 +677,9 @@ and keeps styled ranges and range effects made before it:</p>
 <h2>Started by a click or hover<a class="headerlink" href="#started-by-a-click-or-hover" title="Link to this heading">Â¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">element.animate.on(event)</span></code> gives the same presets, started by an event instead of the clock;
 <code class="docutils literal notranslate"><span class="pre">begin</span></code> becomes a delay after the event. Events are <code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;enter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;leave&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;press&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;release&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;focus&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;blur&quot;</span></code>, any SVG 1.1 event name, or one you register; a second argument names
-another element to watch:</p>
+<code class="docutils literal notranslate"><span class="pre">&quot;release&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;focus&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;blur&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;double_click&quot;</span></code>, any SVG 1.1 event name, the DOM events <code class="docutils literal notranslate"><span class="pre">&quot;dblclick&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;mouseenter&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;mouseleave&quot;</span></code> (which, unlike <code class="docutils literal notranslate"><span class="pre">&quot;mouseover&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;mouseout&quot;</span></code>, ignore the pointer moving
+between a groupâ€™s children), or one you register; a second argument names another element to watch:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">key</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">key</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">)</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>            <span class="c1"># the key bounces when clicked</span>
@@ -758,9 +765,49 @@ properties; it is written as a CSS <code class="docutils literal notranslate"><s
 </svg>
 </div></figure>
 <p>Interactions bundle these under a name: <code class="docutils literal notranslate"><span class="pre">el.interact.button()</span></code> dims an element under the pointer and
-flashes it when pressed, and <code class="docutils literal notranslate"><span class="pre">el.interact.highlight(stroke=...)</span></code> outlines it on hover (<code class="docutils literal notranslate"><span class="pre">el.interact(&quot;button&quot;)</span></code>
-takes the name as data). Register your own
-with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>:</p>
+flashes it when pressed, <code class="docutils literal notranslate"><span class="pre">el.interact.highlight(stroke=...)</span></code> outlines it on hover, <code class="docutils literal notranslate"><span class="pre">elevate(level=)</span></code> floats it
+on a deeper shadow, <code class="docutils literal notranslate"><span class="pre">lift(height=)</span></code> also raises it, <code class="docutils literal notranslate"><span class="pre">zoom(factor=)</span></code> grows it and <code class="docutils literal notranslate"><span class="pre">tilt(angle=)</span></code> turns it
+slightly (each holds while the pointer stays and settles back when it leaves), <code class="docutils literal notranslate"><span class="pre">halo(color=)</span></code> makes it glow,
+<code class="docutils literal notranslate"><span class="pre">brighten(amount=)</span></code> lightens a photo or tile, <code class="docutils literal notranslate"><span class="pre">underline()</span></code> styles a text like a link, and <code class="docutils literal notranslate"><span class="pre">trigger.interact.reveal(tooltip)</span></code> fades another element in while the pointer
+is over the trigger (<code class="docutils literal notranslate"><span class="pre">el.interact(&quot;button&quot;)</span></code> takes the name as data):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tip</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Saves the drawing"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">58</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">save</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">elevate</span><span class="p">()</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">reveal</span><span class="p">(</span><span class="n">tip</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
+  <style id="scd351e_svgwriter-hover" type="text/css">#scd351e_rect1:hover { filter:url(#scd351e_filter1) !important }</style>
+  <style id="scd351e_svgwriter-theme" type="text/css">.scd351e_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="scd351e_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="scd351e_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="scd351e_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="scd351e_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="scd351e_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="scd351e_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="scd351e_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="scd351e_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="scd351e_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="scd351e_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="scd351e_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="scd351e_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect id="scd351e_card" x="10" y="10" width="100" height="40" rx="6" fill="teal" opacity="0.6">
+    <animate attributeName="opacity" begin="scd351e_card.mouseover" dur="0.2s" fill="freeze" values="0.6;1"/>
+    <animate attributeName="opacity" to="0.6" begin="scd351e_card.mouseout" dur="0.2s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="60 30;60 30" additive="sum" begin="scd351e_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="scd351e_card.mouseover" dur="0.3s" repeatCount="1" type="scale"/>
+    <animateTransform attributeName="transform" values="-60 -30;-60 -30" additive="sum" begin="scd351e_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+  </rect>
+  <text x="10" y="58" font-size="8" opacity="0" pointer-events="none">Saves the drawing<animate attributeName="opacity" begin="scd351e_rect1.mouseover" dur="0.15s" fill="freeze" values="0;1"/><animate attributeName="opacity" to="0" begin="scd351e_rect1.mouseout" dur="0.15s" fill="freeze"/></text>
+  <rect id="scd351e_rect1" x="10" y="10" width="40" height="30" rx="6" fill="teal"/>
+</svg>
+</div></figure>
+<p>Register your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nudge</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">element</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
@@ -772,17 +819,38 @@ with <code class="docutils literal notranslate"><span class="pre">&#64;svg.regis
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
-  <style id="s354232_svgwriter-hover" type="text/css">#s354232_rect1:hover { opacity:0.9 !important }</style>
-  <rect id="s354232_card" x="10" y="10" width="100" height="40" rx="6" fill="teal" opacity="0.6">
-    <animate attributeName="opacity" begin="s354232_card.mouseover" dur="0.2s" fill="freeze" values="0.6;1"/>
-    <animate attributeName="opacity" to="0.6" begin="s354232_card.mouseout" dur="0.2s" fill="freeze"/>
-    <animateTransform attributeName="transform" values="60 30;60 30" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
-    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="scale"/>
-    <animateTransform attributeName="transform" values="-60 -30;-60 -30" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
+  <style id="sf345a0_svgwriter-hover" type="text/css">#sf345a0_rect1:hover { filter:url(#sf345a0_filter1) !important } #sf345a0_rect2:hover { opacity:0.9 !important }</style>
+  <style id="sf345a0_svgwriter-theme" type="text/css">.sf345a0_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="sf345a0_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sf345a0_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="sf345a0_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="sf345a0_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="sf345a0_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sf345a0_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sf345a0_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sf345a0_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="sf345a0_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="sf345a0_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sf345a0_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="sf345a0_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect id="sf345a0_card" x="10" y="10" width="100" height="40" rx="6" fill="teal" opacity="0.6">
+    <animate attributeName="opacity" begin="sf345a0_card.mouseover" dur="0.2s" fill="freeze" values="0.6;1"/>
+    <animate attributeName="opacity" to="0.6" begin="sf345a0_card.mouseout" dur="0.2s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="60 30;60 30" additive="sum" begin="sf345a0_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="sf345a0_card.mouseover" dur="0.3s" repeatCount="1" type="scale"/>
+    <animateTransform attributeName="transform" values="-60 -30;-60 -30" additive="sum" begin="sf345a0_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
   </rect>
-  <rect id="s354232_rect1" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
-    <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="s354232_rect1.click" dur="0.15s" fill="freeze" type="translate"/>
+  <text x="10" y="58" font-size="8" opacity="0" pointer-events="none">Saves the drawing<animate attributeName="opacity" begin="sf345a0_rect1.mouseover" dur="0.15s" fill="freeze" values="0;1"/><animate attributeName="opacity" to="0" begin="sf345a0_rect1.mouseout" dur="0.15s" fill="freeze"/></text>
+  <rect id="sf345a0_rect1" x="10" y="10" width="40" height="30" rx="6" fill="teal"/>
+  <rect id="sf345a0_rect2" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
+    <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="sf345a0_rect2.click" dur="0.15s" fill="freeze" type="translate"/>
   </rect>
 </svg>
 </div></figure>
@@ -800,7 +868,7 @@ work as for the presets above; see <a class="reference internal" href="component
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
 </figure>
 </section>
 <section id="presets-of-your-own">
@@ -830,9 +898,9 @@ returns the motion so calls chain:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-13-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-14-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-13-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-14-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-14-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -911,7 +979,7 @@ timing curve for the whole animation. The named curves are the standard cubic bÃ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -924,8 +992,8 @@ timing curve for the whole animation. The named curves are the standard cubic bÃ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-16-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -941,7 +1009,7 @@ bends more) played linearly; <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-17-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-18-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -956,7 +1024,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
 </figure>
 <p>Animations started by events play in <code class="docutils literal notranslate"><span class="pre">doc.snapshot</span></code> too once you say what the viewer did: <code class="docutils literal notranslate"><span class="pre">events=</span></code> lists
 <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">event,</span> <span class="pre">seconds)</span></code>, where <em>where</em> is an element, its id or a page point. A point goes to the topmost
@@ -978,7 +1046,7 @@ so the element it leaves gets <code class="docutils literal notranslate"><span c
     <animate attributeName="opacity" begin="s5d5064_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
   </circle>
 </svg>
-</div><img alt="What the code above draws" src="../_images/guides-animation-19-1.svg" />
+</div><img alt="What the code above draws" src="../_images/guides-animation-20-1.svg" />
 </figcaption>
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
@@ -1004,7 +1072,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-21-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">step</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.ops.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -1044,9 +1112,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-21-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-21-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-21-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-22-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-22-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see

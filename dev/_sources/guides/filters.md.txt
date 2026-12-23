@@ -170,11 +170,11 @@ text on it ([4.6 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutoria
 | Group | Filters |
 |---|---|
 | Color, as in CSS `filter` | `grayscale`, `sepia`, `saturate`, `hue_rotate`, `brightness`, `contrast`, `invert`, `opacity` |
-| Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `vignette`, `noise`, `grain`, `duotone` |
-| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor`, `vintage` |
+| Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `halftone`, `scanlines`, `vignette`, `noise`, `grain`, `paper`, `duotone`, `tint` |
+| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `cartoon`, `frosted`, `neon`, `watercolor`, `vintage`, `night_vision`, `thermal` (any `colors=` ramp makes a gradient map), `xray` |
 | Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
-| Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
-| Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
+| Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss`, `engrave` (pressed in), `bloom`, `soft_focus` |
+| Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `inner_glow`, `outline`, `goo` |
 | Motion | `glitch` (animated, `animate=False` keeps it still) |
 
 The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
@@ -194,11 +194,12 @@ They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain
 `svg.filters.noir().strength(0.5)` keeps half the color. A few have limits worth knowing:
 
 - `mosaic` samples one point per cell (SVG has no averaging primitive), so details between samples can
-  drop out; cells start at the element's top left corner.
+  drop out; cells start at the element's top left corner, as do the dots of `halftone` and the lines of
+  `scanlines`.
 - `point_light`, `spot_light`, `vignette` and `vintage` place their light and shading in fractions of the element's
-  box, so they fit any element; the noise-based filters (`noise`, `grain`, `wave`, `ripple`, `displace`,
-  `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
-- `sharpen` and `sketch` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
+  box, so they fit any element; the noise-based filters (`noise`, `grain`, `paper`, `night_vision`, `wave`,
+  `ripple`, `displace`, `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
+- `sharpen`, `sketch` and `cartoon` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
   little with zoom.
 
 ## Your own filter
