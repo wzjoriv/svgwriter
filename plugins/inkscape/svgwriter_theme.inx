@@ -14,8 +14,8 @@
     <option value="dracula">Dracula</option>
     <option value="alucard">Alucard</option>
     <option value="one-dark">One Dark</option>
-    <option value="one-light">One Light</option>
     <option value="sketch">Sketch</option>
+    <option value="one-light">One Light</option>
   </param>
   <param name="theme-file" type="path" mode="file" filetypes="toml" gui-text="Or a theme.toml:"></param>
   <param name="role" type="optiongroup" appearance="combo" gui-text="Give the selection the role:">

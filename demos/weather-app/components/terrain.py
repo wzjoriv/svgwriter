@@ -55,13 +55,13 @@ def temperatures(x: np.ndarray, z: np.ndarray, towns: list[dict[str, str]], *, p
     return blend - lapse * (heights(x, z, place=place, shore=shore) - base) / top
 
 
-def terrain(info: dict[str, str], towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color,
+def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: svg.colors.Colormap, sea: svg.Color,
             width: float, height: float) -> tuple[scene3d.View3D, list[svg.Element]]:
     """The view and the town markers and labels placed on it with :meth:`~svgwriter.scene3d.View3D.project`.
 
     *info* is the place's row of ``places.csv``: its hills, how far the coast runs and how much colder the top is.
 
-    Land cells take the *ramp* color of their temperature at the cell (its stops are degrees), as
+    Land cells take the *colormap* color of their temperature at the cell (its stops are degrees), as
     :func:`temperatures` gives it from the towns' temperatures and the height; a flat *sea* covers the low ground,
     so the coast follows the height field.
     """
@@ -70,7 +70,7 @@ def terrain(info: dict[str, str], towns: list[dict[str, str]], *, ramp: svg.colo
     ground = heights(across, deep, place=place, shore=shore) * RELIEF
     middle = ((across[:-1, :-1] + across[1:, 1:]) / 2, (deep[:-1, :-1] + deep[1:, 1:]) / 2)
     warmth = temperatures(*middle, towns, place=place, shore=shore, lapse=lapse)
-    colors = ramp.at(warmth).rgb
+    colors = colormap.at(warmth).rgb
     world = scene3d.World()
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),
                               face_colors=colors.reshape(-1, 3)))

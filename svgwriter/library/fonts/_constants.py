@@ -15,6 +15,8 @@ __all__ = [
     "CHEAT_LABEL_SIZE",
     "CHEAT_MUTED",
     "CHEAT_STROKE",
+    "COLOR_GRADIENT_SCALE",
+    "COLR_LAYER_NAME",
     "CSS_FORMATS",
     "CUBIC_TO_QUADRATIC_ERROR",
     "DEFAULT_ASCENT",
@@ -36,6 +38,12 @@ __all__ = [
     "NOTDEF_INSET",
     "NOTDEF_WIDTH",
     "OS2_VERSION",
+    "PAINT_COLR_LAYERS",
+    "PAINT_GLYPH",
+    "PAINT_LINEAR",
+    "PAINT_RADIAL",
+    "PAINT_SOLID",
+    "PAINT_TRANSFORM",
     "PRIVATE_USE_END",
     "PRIVATE_USE_START",
     "SPACE",
@@ -72,6 +80,17 @@ FS_ITALIC: Final = 1
 FS_REGULAR: Final = 1 << 6
 MAC_ITALIC: Final = 1 << 1
 CUBIC_TO_QUADRATIC_ERROR: Final = 1.0
+
+COLR_LAYER_NAME: Final = "{}.layer{}"
+"""The glyph name of a color layer: its base glyph's name and the layer's index."""
+COLOR_GRADIENT_SCALE: Final = 1024
+"""Gradient-space coordinates are multiplied by this before rounding to COLR's integers (the transform divides)."""
+PAINT_COLR_LAYERS: Final = 1
+PAINT_SOLID: Final = 2
+PAINT_LINEAR: Final = 4
+PAINT_RADIAL: Final = 6
+PAINT_GLYPH: Final = 10
+PAINT_TRANSFORM: Final = 12
 
 FONT_FORMATS: Final = ("otf", "ttf", "woff", "woff2")
 TRUETYPE_FORMATS: Final = frozenset({"ttf"})

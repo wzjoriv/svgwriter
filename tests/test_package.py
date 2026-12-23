@@ -223,7 +223,7 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 
 
 TOP_LEVEL = """
-    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath Color
+    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
     Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Overlay PageSize Path PathData Pattern
     Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
@@ -253,3 +253,12 @@ def test_top_level_names_are_the_snapshot():
 def test_former_top_level_names_name_their_new_home(old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
         getattr(svg, old)
+
+
+@pytest.mark.parametrize(("module", "old", "new"), [
+    ("colors", "Ramp", "svg.colors.Colormap"), ("colors", "ramps", "svg.colors.colormaps"),
+    ("registry", "ramp", "svg.registry.colormap"),
+])
+def test_former_ramp_names_name_the_colormap(module, old, new):
+    with pytest.raises(AttributeError, match=re.escape(new)):
+        getattr(getattr(svg, module), old)

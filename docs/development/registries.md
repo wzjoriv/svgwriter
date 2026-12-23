@@ -62,7 +62,7 @@ The Guide column links to the section that shows each registry in use.
 | --- | --- | --- | --- |
 | `svg.registry.shape` | a function returning an element | `svg.registry.shape.get(name)`, `svgwriter shapes`, `svgwriter draw` | [Shapes](../guides/paths.md#several-shapes-in-one-path) |
 | `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)`, `svg.callouts` | [Callouts](../guides/layout.md#callouts) |
-| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, `svg.frames`, reopened files | [Components from packages](../guides/components.md#components-from-packages) |
+| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, the frames (`svg.frames.phone`, `tablet`, `laptop`, `browser`, `window`, `editor`, `terminal`), `svg.CodeBlock`, reopened files | [Components from packages](../guides/components.md#components-from-packages), [Frames of your own](../guides/frames.md#saving-and-your-own-frames) |
 | `svg.registry.pattern` | a function returning an `svg.Pattern` | `svg.patterns.<name>()`, `fill=` | [Your own pattern](../guides/presets.md#your-own-pattern) |
 | `svg.registry.gradient` | a function returning a gradient | `svg.gradients.<name>()`, `fill=` | [Your own gradient](../guides/presets.md#your-own-gradient) |
 | `svg.registry.marker` | a function returning an `svg.Marker` | `svg.markers.<name>()`, `marker_end=` | [Your own marker](../guides/presets.md#your-own-marker) |
@@ -102,15 +102,15 @@ The Guide column links to the section that shows each registry in use.
 | `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | [Your own formats](../guides/export.md#your-own-formats) |
 | `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | [Your own classes](../guides/documents.md#your-own-classes) |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | [Renderers](../guides/extending/formats.md#renderers) |
-| `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | [Formats of your own](../guides/clipboard.md#formats-of-your-own) |
+| `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`); `opt_in=True` for formats written only when named, such as the Excalidraw and draw.io data that share the plain-text slot | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | [Formats of your own](../guides/clipboard.md#formats-of-your-own) |
 
-**Color**: spaces, ICC profiles and ramps, browsed as `svg.colors.spaces`, `svg.colors.profiles` and `svg.colors.ramps`.
+**Color**: spaces, ICC profiles and colormaps, browsed as `svg.colors.spaces`, `svg.colors.profiles` and `svg.colors.colormaps`.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
 | `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
-| `svg.registry.ramp` | an `svg.colors.Ramp`: colors at stops, blended in a color space (`svg.registry.ramp(ramp, name=)`); the built-in colormaps (`viridis`, `turbo`, ...) are ramps | `svg.batch.colormap(name, values)`, `svg.charts.ColorBar`, `svg.charts.Scatter(colormap=)`, `svg.gradients.blend(ramp)`; `svg.colors.ramps` | [Ramps](../guides/colors-and-images.md#ramps) |
+| `svg.registry.colormap` | an `svg.colors.Colormap`: colors at stops, blended in a color space (`svg.registry.colormap(colormap, name=)`); the built-in colormaps (`viridis`, `turbo`, ...) | `svg.batch.colormap(name, values)`, `svg.charts.ColorBar`, `svg.charts.Scatter(colormap=)`, `svg.gradients.blend(colormap)`; `svg.colors.colormaps` | [Colormaps](../guides/colors-and-images.md#colormaps) |
 
 **Tools**
 

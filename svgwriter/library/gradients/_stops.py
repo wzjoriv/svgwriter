@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ...model.color.color import Color, as_color
-from ...model.color.ramp import direction
+from ...model.color.colormap import direction
 from ...model.elements import LinearGradient, Stop
 
 if TYPE_CHECKING:

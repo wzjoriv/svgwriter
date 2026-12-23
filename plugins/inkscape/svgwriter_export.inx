@@ -28,6 +28,8 @@
     <option value="icns">macOS icon (.icns)</option>
     <option value="sprite">SVG icon sprite (.sprite.svg)</option>
     <option value="excalidraw">Excalidraw (.excalidraw)</option>
+    <option value="drawio">draw.io (.drawio, .drawio.svg, .drawio.png)</option>
+    <option value="emf">Windows metafile (.emf)</option>
     <option value="geojson">GeoJSON (.geojson)</option>
     <option value="wkt">WKT geometry (.wkt)</option>
   </param>

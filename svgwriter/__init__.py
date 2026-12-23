@@ -140,6 +140,7 @@ if TYPE_CHECKING:
     from ._internal._platform import capabilities
     from .library import charts, frames, geo, graphs, icons, math, path_effects, scene3d
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
+    from .library.code import CodeBlock
     from .library.icons import icon
     from .library.math import latex
     from .model import batch as batch
@@ -167,6 +168,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "ops": ("ops", None),
     "types": ("types", None),
     "charts": ("library.charts", None),
+    "CodeBlock": ("library.code", "CodeBlock"),
     "frames": ("library.frames", None),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
@@ -321,6 +323,7 @@ __all__ = [
     "Element",
     "Callout",
     "Cascade",
+    "CodeBlock",
     "Connector",
     "Grid",
     "HStack",

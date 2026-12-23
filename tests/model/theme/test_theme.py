@@ -10,6 +10,9 @@ from svgwriter.model.theme import Fonts, Palette
 
 pytestmark = pytest.mark.pure
 
+CODE_SHAPES = ("code.background", "code.highlight")
+"""Code roles drawn as shapes, not text, though they inherit the ``code`` role's font."""
+
 BUILTINS = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
             "one-light", "sketch")
 AA_TEXT = 4.5
@@ -79,7 +82,7 @@ class TestTheme:
 
         for role in theme.roles:
             style = theme.style(role)
-            if "font-family" not in style:
+            if "font-family" not in style or role in CODE_SHAPES:
                 continue
             if role in ("label", "chart.inside"):
                 grounds = (p.primary,)

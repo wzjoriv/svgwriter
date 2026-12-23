@@ -1,5 +1,5 @@
 """
-Text outlines and measurement from installed fonts.
+Text outlines and measurement from installed fonts, and color glyphs (emoji) drawn as shapes.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from .._internal._typography._variations import Axes, font_axes
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Matrix
 from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
-from ._text import GlyphBox, layout_glyphs
+from ._text import GlyphBox, color_glyph_items, color_group, emoji_layers, layout_glyphs
 
 if TYPE_CHECKING:
     from ..types import (
@@ -32,7 +32,8 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
-    "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
+    "GlyphBox", "color_glyph_items", "color_group", "emoji_layers", "glyph_shape", "layout_glyphs", "text_outline",
+    "text_width",
 ]
 
 
@@ -239,5 +240,5 @@ def text_outline(
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x
     shift = Matrix.translate(x - ANCHOR_SHIFT[text_anchor] * width, y)
-    return sum((box.placed() for box in boxes), PathData()).transformed(shift)
+    return sum((box.placed(color_glyphs=True) for box in boxes), PathData()).transformed(shift)
 

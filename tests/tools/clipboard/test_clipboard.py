@@ -1,6 +1,7 @@
 """svg.clipboard against an in-memory clipboard: copying, pasting, conversion and the format registry."""
 
 import io
+import json
 import os
 import subprocess
 import sys
@@ -435,3 +436,49 @@ def test_real_windows_round_trip(monkeypatch):
         assert len(svg.clipboard.paste()) == 0
     finally:
         _restore_windows_clipboard(backend, saved)
+
+
+EXCALIDRAW = "application/vnd.excalidraw.clipboard+json"
+DRAWIO = "application/vnd.jgraph.mxfile"
+
+
+def test_app_formats_are_opt_in(board):
+    pytest.importorskip("pptx")
+    written = svg.clipboard.copy(_drawing())
+    assert EXCALIDRAW not in written and DRAWIO not in written and "image/x-inkscape-svg" not in written
+    assert board.data["CF_UNICODETEXT"].startswith(b"<?xml")
+
+
+def test_excalidraw_copy_is_its_clipboard_json_in_the_text_slot(board):
+    assert svg.clipboard.copy(_drawing(), formats=[EXCALIDRAW]) == [EXCALIDRAW]
+    payload = json.loads(board.data["CF_UNICODETEXT"])
+    assert payload["type"] == "excalidraw/clipboard" and payload["elements"][0]["backgroundColor"] == "#ffd700"
+    clip = svg.clipboard.paste()
+    assert list(clip) == ["text/plain"] and clip.to(svg.Document)[0].tag == "path"
+
+
+def test_drawio_copy_is_its_url_encoded_model_in_the_text_slot(board):
+    assert svg.clipboard.copy(_drawing(), formats=[DRAWIO]) == [DRAWIO]
+    assert board.data["CF_UNICODETEXT"].startswith(b"%3CmxGraphModel%3E%3Croot%3E")
+    assert svg.clipboard.paste().to(svg.Document)[0].tag == "rect"
+
+
+def test_formats_sharing_a_slot_cannot_be_copied_together(board):
+    with pytest.raises(ClipboardError, match="both travel as 'CF_UNICODETEXT'"):
+        svg.clipboard.copy(_drawing(), formats=[EXCALIDRAW, "text/plain"])
+
+
+def test_pasted_text_stays_text_even_when_app_formats_share_its_slot(board):
+    svg.clipboard.copy("hello")
+    clip = svg.clipboard.paste()
+    assert list(clip) == ["text/plain"] and clip.to(str) == "hello"
+
+
+def test_inkscape_svg_pastes_and_copies_on_request():
+    with using(MemoryBackend("linux")) as backend:
+        backend.write([("image/x-inkscape-svg", _drawing().to_string().encode())])
+        clip = svg.clipboard.paste()
+        assert "image/x-inkscape-svg" in clip and clip.to(svg.Document)[0].tag == "rect"
+    with using(MemoryBackend("macos")) as backend:
+        svg.clipboard.copy(_drawing(), formats=["image/x-inkscape-svg"])
+        assert list(backend.data) == ["org.inkscape.svg"]

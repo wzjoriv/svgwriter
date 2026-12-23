@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import io
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal import _platform
 from ...model.pathdata import PathData
@@ -23,12 +23,17 @@ from ._constants import (
 )
 from ._outline import draw_contours
 
+if TYPE_CHECKING:
+    from ._color import ColorLayer
+
 __all__ = ["FontInfo", "GlyphRecord", "compile_font"]
 
 
 @dataclass(frozen=True)
 class GlyphRecord:
-    """One glyph ready to compile: name, code point, outline in font units (y up) and advance.
+    """One glyph ready to compile: name, code point, outline in font units (y up), advance and color layers.
+
+    A glyph with ``layers`` is a color glyph; its outline is the one-color fallback.
 
     Examples
     --------
@@ -41,6 +46,7 @@ class GlyphRecord:
     codepoint: int | None
     outline: PathData
     advance: int
+    layers: tuple[ColorLayer, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -79,7 +85,8 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
     info : FontInfo
         Names and metrics.
     glyphs : list of GlyphRecord
-        Every glyph, ``.notdef`` first.
+        Every glyph, ``.notdef`` first. Glyphs with color layers become COLR glyphs (version 0 when every
+        layer is one color, version 1 with gradients), their layers extra glyphs after the others.
     kerning : dict of (str, str) to int
         Pair adjustments by glyph name.
     file_format : str
@@ -106,6 +113,10 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
         from fontTools.fontBuilder import FontBuilder
     except ImportError as error:
         raise _platform.missing("fonttools", "building fonts") from error
+    from ._color import color_tables
+
+    layers, colors, palette, _ = color_tables(glyphs)
+    glyphs = [*glyphs, *layers]
     truetype = file_format in TRUETYPE_FORMATS
     builder = FontBuilder(info.units_per_em, isTTF=truetype)
     builder.setupGlyphOrder([glyph.name for glyph in glyphs])
@@ -131,6 +142,9 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
     )
     builder.updateHead(macStyle=MAC_ITALIC if italic else 0)
     builder.setupPost(isFixedPitch=0)
+    if colors:
+        builder.setupCOLR(colors)
+        builder.setupCPAL([palette])
     if kerning:
         _setup_kerning(builder, kerning)
     return _serialize(builder.font, file_format)

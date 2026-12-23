@@ -219,6 +219,7 @@ def layout_font(typeface: Any, size: float) -> Any:
     """
     font = sk.Font(typeface, size)
     font.setLinearMetrics(True)
+    font.setHinting(sk.FontHinting.kNone)
     return font
 
 

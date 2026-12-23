@@ -151,8 +151,8 @@ class Color(ColorConstructors, ColorMath, ColorText, ColorBlending, ColorAdjustm
     >>> Color("device-cmyk(0% 80% 100% 0%)")["m"]
     0.8
     >>> import numpy as np
-    >>> ramp = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")
-    >>> ramp.shape, ramp.hex.tolist(), ramp[1].hex
+    >>> colormap = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")
+    >>> colormap.shape, colormap.hex.tolist(), colormap[1].hex
     ((3,), ['#ff0000', '#ba00c2', '#0000ff'], '#ba00c2')
     >>> Color(np.zeros((2, 4, 3)), "oklab", alpha=0.5).lighten(0.25).alpha
     0.5

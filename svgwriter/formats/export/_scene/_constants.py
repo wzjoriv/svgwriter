@@ -10,12 +10,15 @@ if TYPE_CHECKING:
     from ....types import TextAnchor
 
 __all__ = [
-    "ANCHORS", "ARROW_LENGTH", "ARROW_SPREAD", "ASCENT", "EXPORT_FAMILIES", "EXPORT_TOLERANCE", "FONTS",
+    "ANCHORS", "ARROW_LENGTH", "CLIPBOARD_TYPE", "SCENE_TYPE", "ARROW_SPREAD", "ASCENT", "EXPORT_FAMILIES", "EXPORT_TOLERANCE", "FONTS",
     "LINE_HEIGHT",
     "OPACITY_SCALE", "PAGE_KEY", "ROUND_FRACTION", "ROUND_RADIUS", "SOURCE", "TRANSPARENT"
 ]
 
 TRANSPARENT: Final = "transparent"
+SCENE_TYPE: Final = "excalidraw"
+CLIPBOARD_TYPE: Final = "excalidraw/clipboard"
+"""The ``type`` of the JSON Excalidraw copies to the clipboard: elements and files, no app state."""
 FONTS: Final = {1: "Virgil, Segoe Print, cursive", 2: "Helvetica, Arial, sans-serif",
                 3: "Cascadia Code, Consolas, monospace", 5: "Excalifont, Segoe Print, cursive",
                 6: "Nunito, Arial, sans-serif", 7: "Lilita One, Arial, sans-serif",

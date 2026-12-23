@@ -5,7 +5,7 @@ Document content access: ``+=``, iteration, ``len``, indexing by position or id,
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, overload
+from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from .._internal._constants import NON_CONTENT
 from .._internal._editor import by_label
@@ -13,6 +13,8 @@ from .._internal._tree import element_list
 from .._internal._typing import Self
 from ..model.elements.core import Element
 from .ingest import SupportsSVG, to_element
+
+E = TypeVar("E", bound=Element)
 
 if TYPE_CHECKING:
     from ..model.elements.structure import Svg
@@ -172,3 +174,65 @@ class Access:
         ('rect', None)
         """
         return self.root.get_element_by_id(element_id)
+
+    @overload
+    def find(self, match: type[E]) -> E | None: ...
+    @overload
+    def find(self, match: str) -> Element | None: ...
+    def find(self, match: type[Element] | str) -> Element | None:
+        """The first element of the drawing matching a tag or class.
+
+        Parameters
+        ----------
+        match : str or type
+            A tag name or an element class.
+
+        Returns
+        -------
+        Element or None
+            The first match in document order, or None.
+
+        See Also
+        --------
+        find_all : Every match.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(10, 10)
+        >>> _ = doc.circle(5, 5, 2)
+        >>> doc.find("circle").tag, doc.find(svg.Rect)
+        ('circle', None)
+        """
+        return self.root.find(match)
+
+    @overload
+    def find_all(self, match: type[E]) -> list[E]: ...
+    @overload
+    def find_all(self, match: str) -> list[Element]: ...
+    def find_all(self, match: type[Element] | str) -> list[Any]:
+        """Every element of the drawing matching a tag or class, in document order.
+
+        Parameters
+        ----------
+        match : str or type
+            A tag name or an element class.
+
+        Returns
+        -------
+        list of Element
+            The matches; empty when there are none.
+
+        See Also
+        --------
+        find : The first match.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(10, 10)
+        >>> _ = doc.circle(2, 5, 1), doc.circle(8, 5, 1)
+        >>> [c.cx for c in doc.find_all(svg.Circle)]
+        [2.0, 8.0]
+        """
+        return self.root.find_all(match)

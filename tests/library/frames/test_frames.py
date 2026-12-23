@@ -1,4 +1,4 @@
-"""Device frames: the phone and the browser fit their content, are placement targets and reopen from files."""
+"""Frames: the phone and the browser fit their content, every frame takes a color scheme, and they reopen."""
 
 from __future__ import annotations
 
@@ -8,6 +8,9 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.library.frames._constants import BROWSER_TABS, BROWSER_TOOLBAR, PHONE_BEZEL
+
+ALL_FRAMES = [svg.frames.phone, svg.frames.browser, svg.frames.tablet, svg.frames.laptop, svg.frames.window,
+              svg.frames.editor, svg.frames.terminal]
 
 
 def fitted_box(frame: svg.frames.DeviceFrame) -> svg.BBox:
@@ -67,7 +70,7 @@ def test_the_phone_options_change_what_is_drawn() -> None:
                                                                                           "ui.battery"}
 
 
-@pytest.mark.parametrize("make", [svg.frames.phone, svg.frames.browser])
+@pytest.mark.parametrize("make", ALL_FRAMES)
 def test_a_dark_frame_shows_itself_and_its_content_in_the_dark_theme(make: object) -> None:
     content = svg.group(svg.text("Hi", x=10, y=30), svg.text("note", x=10, y=60).as_role("caption"))
     frame = make(content, color_scheme="dark")  # type: ignore[operator]
@@ -81,7 +84,7 @@ def test_a_dark_frame_shows_itself_and_its_content_in_the_dark_theme(make: objec
     assert f".theme-dark.theme-dark.role-caption {{ fill:{dark.palette.muted.hex}" in out
 
 
-@pytest.mark.parametrize("make", [svg.frames.phone, svg.frames.browser])
+@pytest.mark.parametrize("make", ALL_FRAMES)
 def test_dark_is_now_the_color_scheme(make: object) -> None:
     with pytest.raises(TypeError, match=r'color_scheme="dark".*formerly dark=True'):
         make(None, dark=True)  # type: ignore[operator]
@@ -144,7 +147,8 @@ def test_the_screen_is_a_placement_target_wherever_the_frame_moves() -> None:
 
 
 def test_frames_are_components_that_reopen_from_a_file(tmp_path: Path) -> None:
-    assert svg.components.list("frames") == ["frames.browser", "frames.phone"]
+    assert svg.components.list("frames") == ["frames.browser", "frames.editor", "frames.laptop", "frames.phone",
+                                             "frames.tablet", "frames.terminal", "frames.window"]
     doc = svg.Document(1200, 900)
     doc.add(svg.frames.phone(svg.VStack(svg.text("Hi", font_size=20), width=360, height=760), color_scheme="dark",
                              status="10:10"))
@@ -196,4 +200,4 @@ def test_sizes_turn_and_convert_for_frames() -> None:
     assert svg.frames.browser(None, svg.PageSize.of("10in", "5in")).screen.width == 960.0
     assert svg.frames.browser(None, "slide-16:9").screen.height == 720.0
     with pytest.raises(svg.errors.UnknownNameError):
-        svg.frames.phone(None, "tablet")
+        svg.frames.phone(None, "watch")

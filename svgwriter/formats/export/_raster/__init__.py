@@ -43,8 +43,6 @@ def _frames(document: Document, fps: float, duration: float | None, **options: A
     length = duration if duration is not None else animation_duration(document)
     if not length:
         return []
-    if isinstance(options.get("pixels"), int):
-        options["pixels"] = (options["pixels"], options["pixels"])
     if processes == 1:
         return [to_uint8(document.snapshot(seconds).rasterize(**options)) for seconds in frame_times(fps, length)]
     snapshots = [document.snapshot(seconds) for seconds in frame_times(fps, length)]
@@ -92,8 +90,6 @@ def _raster(format: str) -> Callable[..., bytes]:
             raise ValueError(f"{format} cannot embed an ICC profile; use one of {', '.join(ICC_FORMATS)} or tiff")
         if format == "jpeg" and background is None:
             background = "white"
-        if isinstance(pixels, int):
-            pixels = (pixels, pixels)
         if dpi is None and scale is None and pixels is None:
             dpi = export_hints(document).dpi
         scale = dpi_scale(document, dpi, units_per_inch) if dpi is not None else 1.0 if scale is None else scale
@@ -177,8 +173,6 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
     del quality
     if dpi is not None:
         scale = dpi_scale(document, dpi, units_per_inch)
-    if isinstance(pixels, int):
-        pixels = (pixels, pixels)
     options = {"scale": scale, "pixels": pixels, "padding": padding, "background": background}
     length = duration if duration is not None else animation_duration(document)
     moving = animate if animate is not None else document.root.find(AnimationElement) is not None

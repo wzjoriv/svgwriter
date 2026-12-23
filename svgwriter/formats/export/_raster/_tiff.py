@@ -71,8 +71,6 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
 
     if dpi is not None:
         scale = dpi_scale(document, dpi, units_per_inch)
-    if isinstance(pixels, int):
-        pixels = (pixels, pixels)
     from ...._internal._color._icc_output import print_intent
 
     print_intent(intent)

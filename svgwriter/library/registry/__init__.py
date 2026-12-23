@@ -6,7 +6,7 @@ materials register by decorator (bare, or with ``name=`` and ``replace=``), them
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
-(``svg.registry.profile(name, path)``), color ramps by a call (``svg.registry.ramp(ramp, name="heat")``), icons by decorator
+(``svg.registry.profile(name, path)``), colormaps by a call (``svg.registry.colormap(colormap, name="heat")``), icons by decorator
 (``@svg.registry.icon(name="brand.logo")``), events by a call
 (``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
@@ -14,7 +14,7 @@ taken name raises an error naming its owner, built-in presets included; ``replac
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
-``svg.formats``; registered ramps join ``svg.colors.ramps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
+``svg.formats``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
 :class:`~svgwriter.registry.Registry`).
 
 Example
@@ -38,7 +38,7 @@ from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._registry import Registry
 from ...model.color import PROFILES as _PROFILES
 from ...model.color import SPACES as _SPACES
-from ...model.color.ramp import RAMP_REGISTRY as _RAMPS
+from ...model.color.colormap import COLORMAP_REGISTRY as _COLORMAPS
 
 animation: Final = _presets.ANIMATIONS
 shape: Final = _presets.SHAPES
@@ -57,7 +57,7 @@ converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
 color_space: Final = _SPACES
 profile: Final = _PROFILES
-ramp: Final = _RAMPS
+colormap: Final = _COLORMAPS
 shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
@@ -106,7 +106,7 @@ __all__ = [
     "pattern",
     "profile",
     "project_preset",
-    "ramp",
+    "colormap",
     "renderer",
     "shape",
     "shape3d",
@@ -130,6 +130,8 @@ def __getattr__(name: str) -> Any:
         return getattr(importlib.import_module(module_name), attribute)
     import difflib
 
+    if name == "ramp":
+        raise AttributeError("svg.registry.ramp is gone; use svg.registry.colormap", name=name)
     close = difflib.get_close_matches(name, __all__, n=1)
     hint = f"; it is svg.types.{_MOVED[name]}" if name in _MOVED else f"; did you mean {close[0]!r}?" if close else ""
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")
