@@ -355,7 +355,7 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
     </filter>
   </defs>
   <rect x="0" y="0" width="1340" height="1469.7996" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d9b6e5c6fdd540a6">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f626919a0f4a68ad">
     <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a55c3c42407cb1b4">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="537a5fa7b1c7ec8d">
         <a xlink:href="https://example.org" target="_top" transform="translate(-2.7227 25.168)">
@@ -366,12 +366,14 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
       <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 35.8423)">Today  ·  7 days  ·  Radar</text>
     </g>
-    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="65397c88d3bc7f0a">
-      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;color_scheme&quot;:&quot;dark&quot;}" svgwriter:hash="e670d27fe6a1e075">
-        <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="8783f2eab4a00273">
+      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="718b1e1b60085241">
+        <g>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+        </g>
         <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app"/>
         <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app"/>
         <g clip-path="url(#clipPath1)">
@@ -414,7 +416,7 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
                   </line>
                 </g>
                 <text style="font-size:14px" class="role-screen-muted theme-weather-app-2" transform="translate(55.4937 408.2634)">Rain easing by 5 PM, clear skies tonight</text>
-                <g transform="translate(20 425.7302)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="8762ffc0b799e265">
+                <g transform="translate(20 425.7302)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="8762ffc0b799e265">
                   <rect x="0" y="0" width="320" height="111.5156" rx="22" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                   <g transform="translate(16 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cfd0b907346abed4">
                     <text style="font-size:13px" class="role-screen-muted theme-weather-app-2" transform="translate(3.9968 11.7686)">Now</text>
@@ -472,25 +474,25 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
                   </g>
                 </g>
                 <g transform="translate(19 551.7459)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;columns&quot;:2,&quot;gap&quot;:12}" svgwriter:hash="3e89a39333c0b27e">
-                  <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="c3dc045a76a174ca">
+                  <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="c3dc045a76a174ca">
                     <rect x="0" y="0" width="154" height="84.5078" rx="18" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                     <text style="letter-spacing:1.2px;font-size:11px" class="role-screen-muted theme-weather-app-2" transform="translate(14 21.958)">WIND</text>
                     <text style="font-size:24px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(14 50.0156)">12 mph</text>
                     <text style="font-size:12px" class="role-screen-muted theme-weather-app-2" transform="translate(14 69.9648)">Gusts to 20</text>
                   </g>
-                  <g transform="translate(167.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="e3d16dcd929f1d60">
+                  <g transform="translate(167.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="e3d16dcd929f1d60">
                     <rect x="0" y="0" width="154" height="84.5078" rx="18" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                     <text style="letter-spacing:1.2px;font-size:11px" class="role-screen-muted theme-weather-app-2" transform="translate(14 21.958)">HUMIDITY</text>
                     <text style="font-size:24px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(14 50.0156)">86%</text>
                     <text style="font-size:12px" class="role-screen-muted theme-weather-app-2" transform="translate(14 69.9648)">Dew point 57°</text>
                   </g>
-                  <g transform="translate(0.5 98.0078)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="885b2bec06d29661">
+                  <g transform="translate(0.5 98.0078)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="885b2bec06d29661">
                     <rect x="0" y="0" width="154" height="84.5078" rx="18" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                     <text style="letter-spacing:1.2px;font-size:11px" class="role-screen-muted theme-weather-app-2" transform="translate(14 21.958)">UV INDEX</text>
                     <text style="font-size:24px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(14 50.0156)">2</text>
                     <text style="font-size:12px" class="role-screen-muted theme-weather-app-2" transform="translate(14 69.9648)">Low</text>
                   </g>
-                  <g transform="translate(167.5 98.0078)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="27fe444919e907e3">
+                  <g transform="translate(167.5 98.0078)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="27fe444919e907e3">
                     <rect x="0" y="0" width="154" height="84.5078" rx="18" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                     <text style="letter-spacing:1.2px;font-size:11px" class="role-screen-muted theme-weather-app-2" transform="translate(14 21.958)">SUNSET</text>
                     <text style="font-size:24px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(14 50.0156)">7:48</text>
@@ -520,11 +522,13 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status theme-weather-app"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(444 0.5)" class="role-scope theme-weather-app" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;color_scheme&quot;:&quot;dark&quot;}" svgwriter:hash="67cb4b6f46638b1c">
-        <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+      <g svgwriter:color-scheme="dark" transform="translate(444 0.5)" class="role-scope theme-weather-app" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="13f55182d59c6ab6">
+        <g>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+        </g>
         <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app"/>
         <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app"/>
         <g clip-path="url(#clipPath2)">
@@ -537,7 +541,7 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
                   <text style="font-size:26px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(24.4426 23.5371)">Lawrence</text>
                   <text style="font-size:15px" class="role-screen-muted theme-weather-app-2" transform="translate(0 46.626)">Warming to 74° by Friday</text>
                 </g>
-                <g transform="translate(20 128.3047)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="baf8e98c22bf766e">
+                <g transform="translate(20 128.3047)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="baf8e98c22bf766e">
                   <rect x="0" y="0" width="320" height="476.4062" rx="22" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                   <text style="letter-spacing:2px;font-size:12px" class="role-screen-muted theme-weather-app-2" transform="translate(16 26.8633)">7-DAY FORECAST</text>
                   <g transform="translate(16 38.4062)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;width&quot;:288,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="52907ac4ef42ab68">
@@ -730,7 +734,7 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
                     </g>
                   </g>
                 </g>
-                <g transform="translate(20 619.7109)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:6,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-card theme-weather-app-2&quot;,&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="713bba6cda2e1c8d">
+                <g transform="translate(20 619.7109)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:16,&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:6,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="713bba6cda2e1c8d">
                   <rect x="0" y="0" width="320" height="88.6875" rx="22" class="role-card theme-weather-app-2" filter="url(#filter2)"/>
                   <text style="letter-spacing:2px;font-size:12px" class="role-screen-alert theme-weather-app-2" transform="translate(16 26.8633)">WEEKEND STORMS</text>
                   <text style="font-size:14px" class="role-screen-text theme-weather-app-2" transform="translate(16 48.0801)">Thunderstorms likely Sunday afternoon,</text>
@@ -759,11 +763,13 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status theme-weather-app"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;screen&quot;:{&quot;$tuple&quot;:[360,760]},&quot;color_scheme&quot;:&quot;dark&quot;}" svgwriter:hash="784bc4fed5279bb7">
-        <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
-        <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="da4f2573161dff79">
+        <g>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app"/>
+        </g>
         <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app"/>
         <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app"/>
         <g clip-path="url(#clipPath3)">
@@ -806,48 +812,48 @@ body.vscode-light .role-terrain-label, body[data-jp-theme-light="true"] .role-te
                   </g>
                 </g>
                 <circle cx="172.08" cy="370.88" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(139.707 344.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="9026b61fdd459ff4">
+                <g transform="translate(139.707 344.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="9026b61fdd459ff4">
                   <rect x="0" y="0" width="64.7461" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Lawrence</text>
                 </g>
                 <circle cx="100.8" cy="302.48" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(71.1904 276.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="a061e9b9d504d874">
+                <g transform="translate(71.1904 276.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="a061e9b9d504d874">
                   <rect x="0" y="0" width="59.2192" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Methuen</text>
                 </g>
                 <circle cx="199.008" cy="494" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(169.6992 467.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="c3e0655ce4c29aa7">
+                <g transform="translate(169.6992 467.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="c3e0655ce4c29aa7">
                   <rect x="0" y="0" width="58.6177" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Andover</text>
                 </g>
                 <circle cx="259.2" cy="324.368" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(213.9041 298.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="e0cf2fd80e7b06b6">
+                <g transform="translate(213.9041 298.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="e0cf2fd80e7b06b6">
                   <rect x="0" y="0" width="90.5918" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">North Andover</text>
                 </g>
                 <circle cx="294.048" cy="206.72" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(263.8153 180.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="7b8512084dd3ae8d">
+                <g transform="translate(263.8153 180.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="7b8512084dd3ae8d">
                   <rect x="0" y="0" width="60.4653" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Haverhill</text>
                 </g>
                 <circle cx="53.28" cy="480.32" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(29.1677 454.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="bab6956cda248baa">
+                <g transform="translate(29.1677 454.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="bab6956cda248baa">
                   <rect x="0" y="0" width="48.2246" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Lowell</text>
                 </g>
                 <circle cx="172.08" cy="152" r="4.5" class="role-map-town theme-weather-app-2"/>
-                <g transform="translate(139.4035 125.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-map-tag theme-weather-app-2&quot;}}}" svgwriter:hash="8718fe999a16a599">
+                <g transform="translate(139.4035 125.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="8718fe999a16a599">
                   <rect x="0" y="0" width="65.353" height="18.2891" rx="7" class="role-map-tag theme-weather-app-2"/>
                   <text style="font-size:11px;font-weight:bold" class="role-map-label theme-weather-app-2" transform="translate(7 12.958)">Salem NH</text>
                 </g>
                 <rect x="0" y="0" width="360" height="48" class="role-glass theme-weather-app-2"/>
-                <g transform="translate(20 60)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,18]},&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:20,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-glass theme-weather-app-2&quot;}}}" svgwriter:hash="894d7c0bf7ee4779">
+                <g transform="translate(20 60)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,18]},&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:20,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="894d7c0bf7ee4779">
                   <rect x="0" y="0" width="320" height="44.7578" rx="20" class="role-glass theme-weather-app-2"/>
                   <text style="font-size:15px;font-weight:bold" class="role-screen-text theme-weather-app-2" transform="translate(18 27.5791)">Lawrence &amp; region</text>
                   <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
                   <text style="font-size:13px" class="role-screen-muted theme-weather-app-2" transform="translate(241.3037 26.8857)">Rain radar</text>
                 </g>
-                <g transform="translate(20 590)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;class&quot;:&quot;role-glass theme-weather-app-2&quot;}}}" svgwriter:hash="683a3e61659c99b5">
+                <g transform="translate(20 590)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="683a3e61659c99b5">
                   <rect x="0" y="0" width="320" height="102.8125" rx="22" class="role-glass theme-weather-app-2"/>
                   <g transform="translate(15.5 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:18,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="134630905b728fb5">
                     <g transform="translate(0 0.7031)">

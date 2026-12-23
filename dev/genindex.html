@@ -327,7 +327,7 @@
 <li class="toctree-l2"><a class="reference internal" href="guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guides/frames.html">Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/mockups.html">Mockups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/components.html">Components</a></li>
@@ -514,6 +514,8 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Accumulate">Accumulate (class in svgwriter.model.elements.animation)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.activity">activity (Editor attribute)</a>
+</li>
         <li><a href="reference/document.html#svgwriter.Document.add">add() (Document method)</a>
 
         <ul>
@@ -537,6 +539,8 @@
         <li><a href="reference/document.html#svgwriter.Document.add_style">add_style() (Document method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Additive">Additive (class in svgwriter.model.elements.animation)</a>
+</li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Browser.address">address (Browser attribute)</a>
 </li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Interactive.adopt">adopt() (Interactive method)</a>
 </li>
@@ -674,10 +678,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.types.Motion.appear">appear() (Motion method)</a>
 </li>
-        <li><a href="reference/theme.html#svgwriter.model.theme.sheet.applied">applied() (in module svgwriter.model.theme.sheet)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/theme.html#svgwriter.model.theme.sheet.applied">applied() (in module svgwriter.model.theme.sheet)</a>
+</li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.apply">apply() (Layout method)</a>
 
         <ul>
@@ -756,6 +760,8 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.arrange">(Layout method)</a>
 </li>
           <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Layout3D.arrange">(Layout3D method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.arrange">(Mockup method)</a>
 </li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Overlay.arrange">(Overlay method)</a>
 </li>
@@ -1030,7 +1036,7 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.bring_forward">(Layout method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/components.html#svgwriter.library.frames.browser">browser() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Browser">Browser (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/show.html#svgwriter.tools.show.BrowserBackend">BrowserBackend (class in svgwriter.tools.show)</a>
 </li>
@@ -1386,12 +1392,12 @@
         </ul></li>
         <li><a href="reference/components.html#svgwriter.library.code.CodeBlock">CodeBlock (class in svgwriter.library.code)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.Filter.collect">collect() (Filter method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.COLOR">COLOR (BlendMode attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/color.html#svgwriter.Color">Color (class in svgwriter)</a>
 </li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Ground.color">color (Ground attribute)</a>
@@ -1526,46 +1532,50 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.contains">(Layout method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.text.AltGlyph.content">content (AltGlyph attribute)</a>
-
-        <ul>
-          <li><a href="reference/elements.html#svgwriter.model.elements.animation.AnimateMotion.content">(AnimateMotion attribute)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.content">content (Mockup property)</a>
 </li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.ColorProfile.content">(ColorProfile attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.Element.content">(Element attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeFunc.content">(FeFunc attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeMergeNode.content">(FeMergeNode attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.FontFaceFormat.content">(FontFaceFormat attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.FontFaceName.content">(FontFaceName attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.GlyphRef.content">(GlyphRef attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.content">(Image attribute)</a>
-</li>
-          <li><a href="reference/layout.html#svgwriter.model.layout.Layout.content">(Layout attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.filters.LightSource.content">(LightSource attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Metadata.content">(Metadata attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.StyleTag.content">(StyleTag attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.Text.content">(Text attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.TextPath.content">(TextPath attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.text.TSpan.content">(TSpan attribute)</a>
-</li>
-          <li><a href="reference/elements.html#svgwriter.model.elements.structure.View.content">(View attribute)</a>
-</li>
-        </ul></li>
         <li><a href="reference/document.html#svgwriter.Document.content_bbox">content_bbox() (Document method)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.content_fit">content_fit (Mockup attribute)</a>
+</li>
+        <li><a href="reference/elements.html#svgwriter.model.elements.text.AltGlyph.content_model">content_model (AltGlyph attribute)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.animation.AnimateMotion.content_model">(AnimateMotion attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.structure.ColorProfile.content_model">(ColorProfile attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Element.content_model">(Element attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeFunc.content_model">(FeFunc attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeMergeNode.content_model">(FeMergeNode attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.FontFaceFormat.content_model">(FontFaceFormat attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.FontFaceName.content_model">(FontFaceName attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.GlyphRef.content_model">(GlyphRef attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.content_model">(Image attribute)</a>
+</li>
+          <li><a href="reference/layout.html#svgwriter.model.layout.Layout.content_model">(Layout attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.filters.LightSource.content_model">(LightSource attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.structure.Metadata.content_model">(Metadata attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.structure.StyleTag.content_model">(StyleTag attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.Text.content_model">(Text attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.TextPath.content_model">(TextPath attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.text.TSpan.content_model">(TSpan attribute)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.structure.View.content_model">(View attribute)</a>
+</li>
+        </ul></li>
         <li><a href="reference/color.html#svgwriter.Color.contrast">contrast() (Color method)</a>
 
         <ul>
@@ -1641,6 +1651,8 @@
         <ul>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.corner_radius">(Layout property)</a>
 </li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.corner_radius">(Mockup attribute)</a>
+</li>
           <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.corner_radius">(RegularPolygon property)</a>
 </li>
           <li><a href="reference/paths.html#svgwriter.library.paths.RoundedRect.corner_radius">(RoundedRect property)</a>
@@ -1689,7 +1701,11 @@
         <li><a href="reference/types.html#svgwriter.types.Cursor">Cursor (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.StyleKeywords.cursor">cursor (StyleKeywords attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.cursor">(Terminal attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Line.curve">curve (Line attribute)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.CurveTo">CurveTo (class in svgwriter.model.pathdata)</a>
@@ -1790,10 +1806,28 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Decomposition">Decomposition (class in svgwriter.model.transform)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Browser.decorate">decorate() (Browser method)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Laptop.decorate">(Laptop method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.decorate">(Mockup method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Phone.decorate">(Phone method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Tablet.decorate">(Tablet method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Attr.default">default (Attr attribute)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.default">default() (in module svgwriter.model.units)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.default_color_scheme">default_color_scheme (Mockup attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.default_color_scheme">(Terminal attribute)</a>
+</li>
+        </ul></li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Area.defaults">defaults (Area attribute)</a>
 
         <ul>
@@ -1870,10 +1904,10 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.determinant">determinant (Matrix property)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.DeviceFrame">DeviceFrame (class in svgwriter.library.frames)</a>
-</li>
         <li><a href="reference/errors.html#svgwriter.errors.DiagramToolError">DiagramToolError</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.markers.diamond">diamond() (in module svgwriter.library.markers)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.DIFFERENCE">DIFFERENCE (BlendMode attribute)</a>
@@ -1882,8 +1916,6 @@
           <li><a href="reference/ops.html#svgwriter.ops.BooleanOperation.DIFFERENCE">(BooleanOperation attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.difference">difference() (Angle method)</a>
 
         <ul>
@@ -1939,8 +1971,6 @@
 </li>
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.filters.displace">displace() (in module svgwriter.library.filters)</a>
-</li>
-        <li><a href="reference/components.html#svgwriter.library.frames.DeviceFrame.display">display (DeviceFrame property)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.Display">Display (in module svgwriter.types)</a>
 </li>
@@ -2016,6 +2046,8 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Title.draw">(Title method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.draw_inside">draw_inside() (Editor method)</a>
+</li>
         <li><a href="reference/document.html#svgwriter.Document.draw_on">draw_on() (Document method)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.Drawable">Drawable (in module svgwriter.types)</a>
@@ -2052,7 +2084,7 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.EdgeMode">EdgeMode (class in svgwriter.model.elements.filters)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.editor">editor() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor">Editor (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.effect">effect (CharacterSelection property)</a>
 
@@ -2324,6 +2356,8 @@
 </li>
         <li><a href="reference/export.html#svgwriter.formats.inkscape.ExportHints.filename">filename (ExportHints attribute)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.files">files (Editor attribute)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.fill">fill (CharacterSelection attribute)</a>
 
         <ul>
@@ -2468,6 +2502,8 @@
 
         <ul>
           <li><a href="reference/types.html#svgwriter.types.StyleKeywords.font_size">(StyleKeywords attribute)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.font_size">(Terminal attribute)</a>
 </li>
         </ul></li>
         <li><a href="reference/types.html#svgwriter.types.StyleKeywords.font_size_adjust">font_size_adjust (StyleKeywords attribute)</a>
@@ -2957,6 +2993,8 @@
         <ul>
           <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.highlight">(CodeBlock attribute)</a>
 </li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Editor.highlight">(Editor attribute)</a>
+</li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Legend.highlight">(Legend attribute)</a>
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Line.highlight">(Line attribute)</a>
@@ -3104,8 +3142,28 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.insert">(Layout method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Browser.insets">insets() (Browser method)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Editor.insets">(Editor method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Laptop.insets">(Laptop method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.insets">(Mockup method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Phone.insets">(Phone method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Tablet.insets">(Tablet method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.insets">(Terminal method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Window.insets">(Window method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/ops.html#svgwriter.Typeface.installed">installed (Typeface property)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/batch.html#svgwriter.model.batch.instances">instances() (in module svgwriter.model.batch)</a>
 </li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.RangeSlider.integer">integer (RangeSlider attribute)</a>
@@ -3122,8 +3180,6 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.interact">(Layout property)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Interactive">Interactive (class in svgwriter.tools.widgets)</a>
 </li>
         <li><a href="reference/formats.html#svgwriter.formats.Format.interactive">interactive (Format attribute)</a>
@@ -3339,10 +3395,14 @@
         <li><a href="reference/document.html#svgwriter.PageSize.landscape">landscape (PageSize property)</a>
 </li>
         <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.language">language (CodeBlock attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Editor.language">(Editor attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/components.html#svgwriter.library.code.language_for">language_for() (in module svgwriter.library.code)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.laptop">laptop() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Laptop">Laptop (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.large_arc">large_arc (ArcTo attribute)</a>
 </li>
@@ -3432,6 +3492,8 @@
           <li><a href="reference/types.html#svgwriter.types.StyleKeywords.letter_spacing">(StyleKeywords attribute)</a>
 </li>
         </ul></li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.lift">lift() (Mockup method)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.LigatureKeyword">LigatureKeyword (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeDistantLight.light_vector">light_vector() (FeDistantLight method)</a>
@@ -3469,7 +3531,11 @@
 </li>
         </ul></li>
         <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.line_numbers">line_numbers (CodeBlock attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Editor.line_numbers">(Editor attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.LINE_THROUGH">LINE_THROUGH (TextDecoration attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.CalcMode.LINEAR">LINEAR (CalcMode attribute)</a>
@@ -3526,6 +3592,8 @@
           <li><a href="reference/presets.html#svgwriter.library.interactions.list">(in module svgwriter.library.interactions)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.library.markers.list">(in module svgwriter.library.markers)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.list">(in module svgwriter.library.mockups)</a>
 </li>
           <li><a href="reference/presets.html#svgwriter.library.path_effects.list">(in module svgwriter.library.path_effects)</a>
 </li>
@@ -3766,6 +3834,8 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.MM">MM (Unit attribute)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup">Mockup (class in svgwriter.library.mockups)</a>
+</li>
         <li>
     module
 
@@ -3792,8 +3862,6 @@
 </li>
           <li><a href="reference/fonts.html#module-svgwriter.library.fonts">svgwriter.library.fonts</a>
 </li>
-          <li><a href="reference/components.html#module-svgwriter.library.frames">svgwriter.library.frames</a>
-</li>
           <li><a href="reference/geo.html#module-svgwriter.library.geo">svgwriter.library.geo</a>
 </li>
           <li><a href="reference/presets.html#module-svgwriter.library.gradients">svgwriter.library.gradients</a>
@@ -3809,6 +3877,8 @@
           <li><a href="reference/presets.html#module-svgwriter.library.markers">svgwriter.library.markers</a>
 </li>
           <li><a href="reference/math.html#module-svgwriter.library.math">svgwriter.library.math</a>
+</li>
+          <li><a href="reference/components.html#module-svgwriter.library.mockups">svgwriter.library.mockups</a>
 </li>
           <li><a href="reference/presets.html#module-svgwriter.library.path_effects">svgwriter.library.path_effects</a>
 </li>
@@ -4377,12 +4447,12 @@
         </ul></li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.PerspectiveCamera">PerspectiveCamera (class in svgwriter.library.scene3d)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.phone">phone() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Phone">Phone (class in svgwriter.library.mockups)</a>
+</li>
+        <li><a href="reference/charts.html#svgwriter.library.charts.Pie">Pie (class in svgwriter.library.charts)</a>
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference/charts.html#svgwriter.library.charts.Pie">Pie (class in svgwriter.library.charts)</a>
-</li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.pin">pin() (Layout method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.types.Motion.pipe">pipe() (Motion method)</a>
@@ -4576,7 +4646,11 @@
         <li><a href="reference/errors.html#svgwriter.errors.ProjectError">ProjectError</a>
 </li>
         <li><a href="reference/components.html#svgwriter.library.code.CodeBlock.prompt">prompt (CodeBlock attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.prompt">(Terminal attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/document.html#svgwriter.Document.proof">proof() (Document method)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.PT">PT (Unit attribute)</a>
@@ -4631,6 +4705,8 @@
           <li><a href="reference/paths.html#svgwriter.library.paths.RegularPolygon.radius">(RegularPolygon property)</a>
 </li>
         </ul></li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.radius_or">radius_or() (Mockup method)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.RadiusLike">RadiusLike (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.ranges">ranges (CharacterSelection attribute)</a>
@@ -4695,6 +4771,8 @@
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Interactive.redraw">(Interactive method)</a>
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Legend.redraw">(Legend method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.redraw">(Mockup method)</a>
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.PlotLayer.redraw">(PlotLayer method)</a>
 </li>
@@ -4807,10 +4885,10 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.reset">(Transformable method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/color.html#svgwriter.Color.reshape">reshape() (Color method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/color.html#svgwriter.Color.reshape">reshape() (Color method)</a>
+</li>
         <li><a href="reference/theme.html#svgwriter.model.theme.Theme.resolve">resolve() (Theme method)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.cascade.resolve_styles">resolve_styles() (in module svgwriter.model.attributes.cascade)</a>
@@ -5129,8 +5207,20 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode.SCREEN">SCREEN (BlendMode attribute)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.DeviceFrame.screen">screen (DeviceFrame property)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.screen">screen (Mockup property)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.screen_size">screen_size() (Editor method)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.screen_size">(Mockup method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Phone.screen_size">(Phone method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.screen_size">(Terminal method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Window.screen_size">(Window method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/registry.html#svgwriter.registry.Registry.seal">seal() (Registry method)</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.Frame.seconds">seconds (Frame attribute)</a>
@@ -5234,6 +5324,8 @@
         <ul>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.shadow">(Layout property)</a>
 </li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.shadow">(Mockup attribute)</a>
+</li>
           <li><a href="reference/scene3d.html#svgwriter.library.scene3d.View3D.shadow">(View3D property)</a>
 </li>
         </ul></li>
@@ -5249,6 +5341,8 @@
 
         <ul>
           <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.shape">(Image property)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Phone.shape">(Phone attribute)</a>
 </li>
           <li><a href="reference/elements.html#svgwriter.model.elements.structure.Pixels.shape">(Pixels property)</a>
 </li>
@@ -5299,6 +5393,14 @@
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.show">(Transform method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.shown">shown() (Editor method)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.shown">(Mockup method)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Terminal.shown">(Terminal method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/theme.html#svgwriter.model.theme.scopes.shown_theme">shown_theme() (in module svgwriter.model.theme.scopes)</a>
 </li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Axis.side">side (Axis attribute)</a>
@@ -5337,6 +5439,8 @@
           <li><a href="reference/paths.html#svgwriter.library.paths.Heart.size">(Heart property)</a>
 </li>
           <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Label3D.size">(Label3D property)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.size">(Mockup attribute)</a>
 </li>
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.size">(ProjectConfig attribute)</a>
 </li>
@@ -5505,6 +5609,8 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.stamp">(Layout method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/types.html#svgwriter.types.StampOrient">StampOrient (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.StandardInput">StandardInput (class in svgwriter.model.elements.filters)</a>
@@ -5513,8 +5619,6 @@
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.star">star() (in module svgwriter.library.paths)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/paths.html#svgwriter.library.paths.Arc.start">start (Arc property)</a>
 
         <ul>
@@ -5535,6 +5639,14 @@
 </li>
         <li><a href="reference/registry.html#svgwriter.registry.Registry.state">state() (Registry method)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Editor.status">status (Editor attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Phone.status">(Phone attribute)</a>
+</li>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Tablet.status">(Tablet attribute)</a>
+</li>
+        </ul></li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.NumberInput.step">step (NumberInput attribute)</a>
 
         <ul>
@@ -5773,13 +5885,6 @@
 </li>
         </ul></li>
         <li>
-    svgwriter.library.frames
-
-        <ul>
-          <li><a href="reference/components.html#module-svgwriter.library.frames">module</a>
-</li>
-        </ul></li>
-        <li>
     svgwriter.library.geo
 
         <ul>
@@ -5833,6 +5938,13 @@
 
         <ul>
           <li><a href="reference/math.html#module-svgwriter.library.math">module</a>
+</li>
+        </ul></li>
+        <li>
+    svgwriter.library.mockups
+
+        <ul>
+          <li><a href="reference/components.html#module-svgwriter.library.mockups">module</a>
 </li>
         </ul></li>
         <li>
@@ -6134,8 +6246,14 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.FeFunc.table">table() (FeFunc class method)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.tablet">tablet() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Tablet">Tablet (class in svgwriter.library.mockups)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Browser.tabs">tabs (Browser attribute)</a>
+
+        <ul>
+          <li><a href="reference/components.html#svgwriter.library.mockups.Editor.tabs">(Editor attribute)</a>
+</li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.A.tag">tag (A attribute)</a>
 
         <ul>
@@ -6334,7 +6452,7 @@
         </ul></li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Gear.teeth">teeth (Gear property)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.terminal">terminal() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Terminal">Terminal (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.Text">Text (class in svgwriter.model.elements.text)</a>
 </li>
@@ -6456,6 +6574,8 @@
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.filters.threshold">threshold() (in module svgwriter.library.filters)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/charts.html#svgwriter.library.charts.Axis.ticks">ticks (Axis attribute)</a>
 
         <ul>
@@ -6472,8 +6592,6 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Scatter.ticks">(Scatter attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/video.html#svgwriter.motion.video.Scene.time">time (Scene property)</a>
 
         <ul>
@@ -7032,6 +7150,8 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.View">View (class in svgwriter.model.elements.structure)</a>
 </li>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Mockup.view">view() (Mockup method)</a>
+</li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.View3D">View3D (class in svgwriter.library.scene3d)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.ViewBox">ViewBox (class in svgwriter.model.attributes)</a>
@@ -7150,7 +7270,7 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.effects.wind">wind() (in module svgwriter.library.effects)</a>
 </li>
-        <li><a href="reference/components.html#svgwriter.library.frames.window">window() (in module svgwriter.library.frames)</a>
+        <li><a href="reference/components.html#svgwriter.library.mockups.Window">Window (class in svgwriter.library.mockups)</a>
 </li>
         <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.windows">windows (ClipboardFormat attribute)</a>
 </li>

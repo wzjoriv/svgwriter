@@ -328,7 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../guides/frames.html">Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../guides/mockups.html">Mockups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/components.html">Components</a></li>
@@ -493,7 +493,7 @@
 
 <div class="viewcode-block" id="StyleTag">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.StyleTag">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">StyleTag</span><span class="p">(</span><span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"style"</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">TEXT</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StyleTag</span><span class="p">(</span><span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"style"</span><span class="p">,</span> <span class="n">content_model</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">TEXT</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""``&lt;style&gt;``: an embedded style sheet.</span>
 
 <span class="sd">    Parameters</span>
@@ -574,7 +574,7 @@
 
 <div class="viewcode-block" id="View">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.View">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">View</span><span class="p">(</span><span class="n">FitToViewBox</span><span class="p">,</span> <span class="n">ExternalResourcesAttribute</span><span class="p">,</span> <span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"view"</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">EMPTY</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">View</span><span class="p">(</span><span class="n">FitToViewBox</span><span class="p">,</span> <span class="n">ExternalResourcesAttribute</span><span class="p">,</span> <span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"view"</span><span class="p">,</span> <span class="n">content_model</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">EMPTY</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""``&lt;view&gt;``: a named view into the document.</span>
 
 <span class="sd">    Parameters</span>
@@ -637,7 +637,7 @@
 
 <div class="viewcode-block" id="ColorProfile">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.ColorProfile">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ColorProfile</span><span class="p">(</span><span class="n">XLinkAttributes</span><span class="p">,</span> <span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"color-profile"</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">ELEMENTS</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ColorProfile</span><span class="p">(</span><span class="n">XLinkAttributes</span><span class="p">,</span> <span class="n">CoreAttributes</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"color-profile"</span><span class="p">,</span> <span class="n">content_model</span><span class="o">=</span><span class="n">ContentModel</span><span class="o">.</span><span class="n">ELEMENTS</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""``&lt;color-profile&gt;``: an ICC profile referenced by ``icc-color``.</span>
 
 <span class="sd">    Parameters</span>

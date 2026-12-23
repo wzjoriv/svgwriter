@@ -328,7 +328,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/mockups.html">Mockups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -473,11 +473,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CODE_PADDING</span><span class="p">,</span> <span class="n">CODE_RADIUS</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">,</span> <span class="n">TAB_SIZE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._highlight</span><span class="w"> </span><span class="kn">import</span> <span class="n">Token</span><span class="p">,</span> <span class="n">split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">CodeLook</span><span class="p">,</span> <span class="n">draw_lines</span><span class="p">,</span> <span class="n">role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">CodeLook</span><span class="p">,</span> <span class="n">draw_lines</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CodeBlock"</span><span class="p">,</span> <span class="s2">"highlighted_lines"</span><span class="p">]</span>
 
@@ -546,7 +547,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.frames.editor : A code editor window around a block.</span>
+<span class="sd">    svgwriter.mockups.Editor : A code editor window around a block.</span>
 <span class="sd">    svgwriter.TextBlock : Wrapped prose.</span>
 
 <span class="sd">    Notes</span>
@@ -629,7 +630,7 @@
                         <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">),</span> <span class="n">highlighted_lines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">highlight</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">background</span><span class="p">),</span>
                         <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">corner_radius</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">min_width</span><span class="p">))</span>
         <span class="n">drawn</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">draw_lines</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tokens</span><span class="p">(),</span> <span class="n">look</span><span class="p">)</span>
-        <span class="n">body</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">drawn</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"text"</span><span class="p">))</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">drawn</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role_name</span><span class="p">(</span><span class="s2">"code"</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">given_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">body</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"font-size"</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">given_family</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

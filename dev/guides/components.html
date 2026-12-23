@@ -329,7 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Mockups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Components</a></li>
@@ -509,8 +509,8 @@ import path (<code class="docutils literal notranslate"><span class="pre">&quot;
 have a short saved name and a category, and a class draws itself from typed parameters
 (<a class="reference internal" href="#draw-from-typed-parameters">below</a>). Functions that return an element become components the same way.</p></li>
 </ul>
-<section id="shapes-icons-frames-and-components">
-<h2>Shapes, icons, frames and components<a class="headerlink" href="#shapes-icons-frames-and-components" title="Link to this heading">¶</a></h2>
+<section id="shapes-icons-mockups-and-components">
+<h2>Shapes, icons, mockups and components<a class="headerlink" href="#shapes-icons-mockups-and-components" title="Link to this heading">¶</a></h2>
 <p>Four kinds of ready-made drawing sound alike; each answers a different question.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -532,9 +532,9 @@ have a short saved name and a category, and a class draws itself from typed para
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;heart&quot;)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">size=</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>frame</p></td>
-<td><p>a device drawn around <em>one</em> piece of content</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.phone(content)</span></code></p></td>
+<tr class="row-even"><td><p>mockup</p></td>
+<td><p>a device or window drawn around <em>one</em> piece of content</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.mockups.Phone(content)</span></code></p></td>
 <td><p>the screen</p></td>
 </tr>
 <tr class="row-odd"><td><p>layout</p></td>
@@ -552,14 +552,14 @@ boolean operations, measurement and path effects (<a class="reference internal" 
 one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code>; every placement is a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> of it, colored by <code class="docutils literal notranslate"><span class="pre">color=</span></code> through <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>
 (<a class="reference internal" href="icons.html"><span class="std std-doc">icons</span></a>). The shapes are icons too, in the <code class="docutils literal notranslate"><span class="pre">shapes.</span></code> set, drawn from the same geometry:
 <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;shapes.heart&quot;)</span></code> is the symbol, <code class="docutils literal notranslate"><span class="pre">svg.paths.heart(12,</span> <span class="pre">12,</span> <span class="pre">18)</span></code> the path it is drawn from.</p></li>
-<li><p><strong>Frames</strong> wrap one piece of content in fixed decoration (a bezel, a status bar, tabs) and fit it to the
-screen, with the same rule as <code class="docutils literal notranslate"><span class="pre">element.fit</span></code> (<a class="reference internal" href="frames.html"><span class="std std-doc">frames</span></a>).</p></li>
+<li><p><strong>Mockups</strong> wrap one piece of content in fixed decoration (a bezel, a status bar, tabs) and fit it to the
+screen, with the same rule as <code class="docutils literal notranslate"><span class="pre">element.fit</span></code> (<a class="reference internal" href="mockups.html"><span class="std std-doc">mockups</span></a>).</p></li>
 <li><p><strong>Layouts</strong> arrange several children (stacks, grids, boxes) and re-flow them when one changes
-(<a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>). A frame and a layout are both groups; the frame decorates one child, the layout
-places many.</p></li>
+(<a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>). A mockup is a layout too, with one slot; the mockup decorates one child, the
+other layouts place many.</p></li>
 </ul>
 <p>Everything above with a name and parameters is also a <strong>component</strong>: <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code>, the layouts,
-<code class="docutils literal notranslate"><span class="pre">frames.phone</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> reopen from a saved file as themselves, as the classes and functions on this page do.</p>
+<code class="docutils literal notranslate"><span class="pre">mockups.phone</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> reopen from a saved file as themselves, as the classes and functions on this page do.</p>
 <p><code class="docutils literal notranslate"><span class="pre">arrow</span></code> shows the difference in one word. <code class="docutils literal notranslate"><span class="pre">svg.paths.arrow(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code> is a line with a head, sized by
 its ends; <code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">svg.markers.arrow()</span></code>) puts a head on the end of any line and grows with
 its stroke; <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;arrows.right&quot;)</span></code> is the interface arrow, the same at every placement. Any element can be
@@ -986,7 +986,9 @@ preview for the sheet:</p>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
 component with no arguments. svgwriter’s own shape classes are listed under <code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code> and the layouts
-under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>; components that declare no category are under <code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>.
+under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>; components that declare no category are under <code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">tags=</span></code> sorts components
+finer within a category: the mockups are tagged <code class="docutils literal notranslate"><span class="pre">&quot;device&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;window&quot;</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">svg.components.list(&quot;mockups&quot;,</span> <span class="pre">tag=&quot;device&quot;)</span></code> names the devices.
 <code class="docutils literal notranslate"><span class="pre">svg.registry.component.describe(name)</span></code> says what one takes.</p>
 <p>Every component is also an attribute, under its name or its class name: <code class="docutils literal notranslate"><span class="pre">svg.components.vstack</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svg.components.VStack</span></code> are <code class="docutils literal notranslate"><span class="pre">svg.VStack</span></code>, and dotted names nest, so <code class="docutils literal notranslate"><span class="pre">svg.components.charts.Bar</span></code> is the bar
@@ -1101,7 +1103,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Components</a><ul>
-<li><a class="reference internal" href="#shapes-icons-frames-and-components">Shapes, icons, frames and components</a></li>
+<li><a class="reference internal" href="#shapes-icons-mockups-and-components">Shapes, icons, mockups and components</a></li>
 <li><a class="reference internal" href="#a-shape-with-a-property">A shape with a property</a></li>
 <li><a class="reference internal" href="#function-components">Function components</a></li>
 <li><a class="reference internal" href="#what-gets-saved">What gets saved</a></li>
