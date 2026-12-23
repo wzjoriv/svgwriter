@@ -4,9 +4,12 @@ Icon-font companions: the CSS that names each icon and a cheatsheet of every gly
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any
 
+from ...model.elements import LinearGradient, RadialGradient, Stop
 from ...model.transform import Matrix
+from ._color import ColorLayer
 from ._compile import FontInfo, GlyphRecord
 from ._constants import (
     CHEAT_CELL,
@@ -74,7 +77,7 @@ def icon_css(family: str, font: str, css_format: str, prefix: str, icons: dict[s
 
 
 def cheatsheet(info: FontInfo, glyphs: list[GlyphRecord], columns: int | None) -> Document:
-    """A grid of glyph outlines labeled with name and code point.
+    """A grid of glyphs labeled with name and code point: color glyphs in their colors, the others in black.
 
     Parameters
     ----------
@@ -111,10 +114,35 @@ def cheatsheet(info: FontInfo, glyphs: list[GlyphRecord], columns: int | None) -
         doc.rect(x, y, CHEAT_CELL, CHEAT_CELL + CHEAT_LABEL, rx=CHEAT_GAP / 2, fill="none", stroke=CHEAT_STROKE)
         baseline = y + CHEAT_CELL / 2 + (info.ascent - info.descent) * scale / 2
         origin = x + (CHEAT_CELL - glyph.advance * scale) / 2
-        doc.path(str(glyph.outline @ Matrix(scale, 0, 0, -scale, origin, baseline)), fill="black")
+        place = Matrix(scale, 0, 0, -scale, origin, baseline)
+        if glyph.layers:
+            for layer in glyph.layers:
+                doc.path(str(layer.outline @ place), **_paint(layer, place))
+        else:
+            doc.path(str(glyph.outline @ place), fill="black")
         label = f"U+{glyph.codepoint:04X}" if glyph.codepoint is not None else ""
         middle = x + CHEAT_CELL / 2
         doc.text(glyph.name, x=middle, y=y + CHEAT_CELL, font_size=CHEAT_LABEL_SIZE, text_anchor="middle")
         doc.text(label, x=middle, y=y + CHEAT_CELL + CHEAT_LABEL / 2, font_size=CHEAT_LABEL_SIZE,
                  text_anchor="middle", fill=CHEAT_MUTED)
     return doc
+
+
+def _paint(layer: ColorLayer, place: Matrix) -> dict[str, Any]:
+    """The fill attributes that paint a color glyph's *layer*, drawn through *place*."""
+    if layer.kind == "solid":
+        *rgb, alpha = layer.color
+        return {"fill": _hex(rgb), "fill_opacity": alpha if alpha < 1 else None}
+    stops = [Stop(offset, _hex(rgba[:3]), stop_opacity=rgba[3] if rgba[3] < 1 else None)
+             for offset, rgba in layer.stops]
+    common = {"gradient_units": "userSpaceOnUse", "spread_method": layer.spread,
+              "gradient_transform": place @ layer.matrix}
+    if layer.kind == "linear":
+        x1, y1, x2, y2 = layer.coords
+        return {"fill": LinearGradient(*stops, x1=x1, y1=y1, x2=x2, y2=y2, **common)}
+    fx, fy, cx, cy, r = layer.coords
+    return {"fill": RadialGradient(*stops, fx=fx, fy=fy, cx=cx, cy=cy, r=r, **common)}
+
+
+def _hex(rgb: Sequence[float]) -> str:
+    return "#" + "".join(f"{round(min(max(channel, 0.0), 1.0) * 255):02x}" for channel in rgb)

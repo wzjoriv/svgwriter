@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Sequence
 from functools import cached_property
-from typing import TYPE_CHECKING, Any, NamedTuple, overload
+from typing import TYPE_CHECKING, Any, NamedTuple, cast, overload
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
@@ -21,6 +21,7 @@ from .parser import parse_path
 
 if TYPE_CHECKING:
     from ...types import TransformLike
+    from ..elements import PathOperand
 
 __all__ = ["BBox", "PathData", "point_name"]
 
@@ -254,8 +255,9 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
 
     Parameters
     ----------
-    commands : str or iterable of PathCommand, optional
-        Path data text, or commands. Defaults to an empty path.
+    commands : str, iterable of PathCommand or shape, optional
+        Path data text, commands, or a shape, text or group, whose outline it holds (so
+        ``svg.path(a | b, fill="gold")`` draws a boolean result). Defaults to an empty path.
 
     Raises
     ------
@@ -281,11 +283,13 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
     2
     """
 
-    def __init__(self, commands: str | Iterable[PathCommand] = ()) -> None:
+    def __init__(self, commands: str | Iterable[PathCommand] | PathOperand = ()) -> None:
         if isinstance(commands, str):
             self._commands: tuple[PathCommand, ...] = tuple(parse_path(commands))
+        elif callable(getattr(commands, "outline", None)):
+            self._commands = cast("PathOperand", commands).outline()._commands
         else:
-            self._commands = tuple(commands)
+            self._commands = tuple(cast("Iterable[PathCommand]", commands))
 
     @overload
     def __getitem__(self, index: int) -> PathCommand: ...

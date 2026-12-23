@@ -71,6 +71,7 @@ if TYPE_CHECKING:
     from .model.theme import Palette, Theme
     from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
+    from .ops.typeface import Typeface
 
 __all__ = [
     "AlphaLike",
@@ -104,6 +105,7 @@ __all__ = [
     "Fillet",
     "FilterInput",
     "FilterLike",
+    "FontFamilyLike",
     "FontKerning",
     "FontStyle",
     "FontSource",
@@ -195,8 +197,8 @@ GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
-PathDataLike: TypeAlias = _PathData | str | Iterable[_PathCommand]
-"""A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""
+PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
+"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""
 TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str
 """A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
 ViewBoxLike: TypeAlias = _ViewBox | tuple[float, float, float, float] | str
@@ -366,6 +368,9 @@ Cursor: TypeAlias = Literal[
 FontVariantLigatures: TypeAlias = LigatureKeyword | Sequence[LigatureKeyword]
 """``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),
 ``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""
+FontFamilyLike: TypeAlias = "str | Typeface | Sequence[str | Typeface]"
+"""A ``font_family``: a family name or CSS list (``"Inter, sans-serif"``), a :class:`~svgwriter.Typeface`, or a list of
+them; text falls back through the list for characters a family lacks."""
 FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
 FontVariations: TypeAlias = Mapping[str, float] | str

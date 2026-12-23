@@ -1,4 +1,5 @@
 import re
+import warnings
 
 import numpy as np
 
@@ -132,3 +133,11 @@ def test_event_timing_ids_have_no_hyphen():
     markup = doc._repr_svg_()
     begins = re.findall(r'begin="([^"]*)"', markup)
     assert begins and all("-" not in value.split(".")[0] for value in begins)
+
+
+def test_components_with_styles_show_without_warnings() -> None:
+    doc = svg.Document(400, 100)
+    doc.add(svg.ui.ChatBubble("Hello there", time="9:41"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert "Hello there" in doc._repr_svg_()

@@ -36,13 +36,14 @@ from ._constants import (
     BAKED_FORMATS,
     DEFAULT_GIF_FPS,
     EXPECTED_LOSSES,
+    FONT_FORMATS,
     KEEPS_ANIMATION,
     PROJECT_FORMATS,
     RASTER_SIZES_FORMATS,
     VIDEO_FORMATS,
     WEB_MANIFEST,
 )
-from ._entry import Item, NamedPage
+from ._entry import FontPage, Item, NamedPage
 
 __all__ = ["View", "blank_page", "control_arguments", "draw_page", "page_views", "scene_names", "scene_views", "view_items", "write_outputs"]
 
@@ -333,9 +334,7 @@ def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | 
         for format in formats:
             if format in PROJECT_FORMATS:
                 continue
-            options = dict(config.options.get(format, {}))
-            with expecting(options.pop(EXPECTED_LOSSES, ())):
-                staged += _write_format(config, items, format, stage, pages, options, values)
+            staged += _write_format(config, items, format, stage, pages, values)
         written = [_publish(path, stage, folder) for path in staged]
         if "webmanifest" in formats:
             written.append(_write_manifest(config, theme, written))
@@ -353,23 +352,68 @@ def _publish(path: Path, stage: Path, folder: Path) -> Path:
 
 
 def _write_format(config: ProjectConfig, items: Sequence[Item], format: str, folder: Path, pages: list[Document],
-                  options: Mapping[str, Any], values: Mapping[str, Any] | None = None) -> list[Path]:
-    """Write one format's files: the pages, then each scene (or one deck of them)."""
-    written: list[Path] = []
+                  values: Mapping[str, Any] | None = None) -> list[Path]:
+    """Write one format's files: the pages written in it, then each scene (or one deck of them)."""
+    written = _write_page_files(config, items, format, folder, pages)
+    if format in FONT_FORMATS:
+        return written
+    options = dict(config.options.get(format, {}))
     scenes = _scenes(items, values)
     extension = _extension(format)
-    if pages:
-        exporter = find_format(format)
-        one_file = exporter is not None and exporter.multipage and format not in VIDEO_FORMATS
-        names = [f"{config.name}{extension}"] if one_file else _page_names(config.name, items, extension)
-        written += _write_pages(pages, [folder / name for name in names], format, options)
-    if scenes and options.get("deck") and _multipage(format):
-        written.append(_write_deck(scenes, folder / f"{config.name}{extension}", format, options))
-        return written
-    options = {key: value for key, value in options.items() if key != "deck"}
-    for scene in scenes:
-        stem = _scene_stem(config, scene, len(scenes), len(pages))
-        written.append(_write_scene(scene, folder / f"{stem}{extension}", format, options))
+    with expecting(options.pop(EXPECTED_LOSSES, ())):
+        if scenes and options.get("deck") and _multipage(format):
+            written.append(_write_deck(scenes, folder / f"{config.name}{extension}", format, options))
+            return written
+        options = {key: value for key, value in options.items() if key != "deck"}
+        for scene in scenes:
+            stem = _scene_stem(config, scene, len(scenes), len(pages))
+            written.append(_write_scene(scene, folder / f"{stem}{extension}", format, options))
+    return written
+
+
+def _page_keys(items: Sequence[Item]) -> list[str]:
+    """The name each page goes by in ``[outputs.pages]``: its key in the entry's dict, else its number from 1."""
+    pages = [item for item in items if not isinstance(item, (Scene, type))]
+    return [page.page_name if isinstance(page, NamedPage) else str(index) for index, page in enumerate(pages, 1)]
+
+
+def _write_page_files(config: ProjectConfig, items: Sequence[Item], format: str, folder: Path,
+                      pages: list[Document]) -> list[Path]:
+    """Write the pages that are written in *format*, each with its own options; a font format writes the fonts.
+
+    A format that holds several pages (PDF, PowerPoint) writes them into one ``<project>`` file, so they must
+    share their options; when only one page takes it, that page keeps its own file name.
+    """
+    if not pages:
+        return []
+    extension = _extension(format)
+    entries = [item for item in items if not isinstance(item, (Scene, type))]
+    chosen = []
+    for key, item, page, name in zip(_page_keys(items), entries, pages, _page_names(config.name, items, extension),
+                                     strict=True):
+        formats, options = config.page_outputs(key)
+        if (formats is None or format in formats) and (format not in FONT_FORMATS or isinstance(item, FontPage)):
+            chosen.append((item, page, folder / name, options.get(format, {})))
+    if format in FONT_FORMATS:
+        if not any(isinstance(item, FontPage) for item in entries):
+            raise ProjectError(f"{config.source}: the {format} output writes a font, and the entry holds none; "
+                               "add a svg.FontBuilder to the entry's dict")
+        return [item.font.save(target) for item, _, target, _ in chosen]   # type: ignore[union-attr]
+    if not chosen:
+        return []
+    if _multipage(format) and len(chosen) > 1:
+        shared = chosen[0][3]
+        if any(options != shared for *_, options in chosen):
+            raise ProjectError(f"{config.source}: the pages in {config.name}{extension} take different {format} "
+                               "options; one file holds them all, so give them the same options")
+        groups = [(chosen, folder / f"{config.name}{extension}")]
+    else:
+        groups = [([entry], entry[2]) for entry in chosen]
+    written = []
+    for group, target in groups:
+        options = dict(group[0][3])
+        with expecting(options.pop(EXPECTED_LOSSES, ())):
+            written += _write_pages([page for _, page, _, _ in group], [target] * len(group), format, options)
     return written
 
 

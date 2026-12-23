@@ -1,7 +1,7 @@
 # Interface components
 
-`svg.ui` draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps and
-alerts, for app mockups, dashboards, slides, docs figures and infographics. Each is real SVG text and shapes
+`svg.ui` draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps,
+alerts and chat messages, for app mockups, dashboards, slides, docs figures and infographics. Each is real SVG text and shapes
 with its top left corner at the origin, so you move it, place it next to another or put it in a layout like any
 group:
 
@@ -24,7 +24,7 @@ form = doc.add(svg.VStack(
 | meters | `ProgressBar`, `ProgressRing`, `Rating` |
 | data | `Table`, `KeyValueList`, `Stat`, `Timeline` |
 | navigation | `Tabs`, `Breadcrumbs`, `Steps` |
-| messages and containers | `Alert`, `Divider`, `Card` |
+| messages and containers | `Alert`, `ChatBubble`, `Divider`, `Card` |
 
 Every component takes the same few choices: `tone=` picks a palette color (`"neutral"`, `"primary"`, `"info"`,
 `"success"`, `"warning"`, `"error"`), `font_size=` the size (each measure follows it), and the colors come from
@@ -167,6 +167,28 @@ tiles = doc.add(svg.HStack(
     gap=12,
 )).below(rule, gap=18)
 ```
+
+## Chat messages
+
+A `ChatBubble` is one message of a chat thread: words or any element in a rounded bubble with a tail. It is a row
+as wide as the thread (`width=`, 320 by default), so a `VStack` of them is the thread: `side="start"` puts a
+message received at the start of its row in a soft neutral bubble, `side="end"` puts one sent at the end in a
+solid primary one. Words wrap to the share of the row a bubble may take; `time=` adds a muted line under the
+bubble. An element is drawn at its own size inside the bubble, and `variant="ghost"` shows it with no bubble at
+all, as chat apps show stickers:
+
+```python
+doc = svg.Document(352, 250)
+thread = doc.add(svg.VStack(
+    svg.ui.ChatBubble("Are we still on for the picnic?", time="11:58"),
+    svg.ui.ChatBubble("Yes! I'm bringing the lemonade", side="end"),
+    svg.ui.ChatBubble(svg.paths.star(0, 0, 40, 18, fill="gold"), side="end", variant="ghost", time="12:01"),
+    gap=10, padding=16,
+))
+```
+
+`tone=` and `variant=` (`"soft"`, `"solid"`, `"outline"`, `"ghost"`) restyle a bubble as they do a button, and
+`tail=False` drops the tail, for the second of several messages in a row.
 
 ## Colors and dark components
 

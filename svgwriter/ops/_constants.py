@@ -41,7 +41,6 @@ __all__ = [
     "ENABLE_BACKGROUND",
     "ENGINE_PRIMITIVES",
     "EVENODD",
-    "FAMILY_IDENTIFIER",
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
@@ -63,16 +62,19 @@ __all__ = [
     "NEW_BACKGROUND",
     "OFFSET_AREA_SAMPLES",
     "OFFSET_END_TOLERANCE",
+    "OFFSET_INSIDE_STEP",
     "OFFSET_RESOLUTION",
     "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
     "OPEN_BOOLEAN_WARNING",
+    "UNION_TOLERANCE",
     "PAINT_INPUTS",
     "PICTURE_BOUNDS",
     "PIXEL_EPSILON",
     "POSITION_TOLERANCE",
     "ROUGHEN_DEVIATION",
     "SCALLOP_SIZE",
+    "SILHOUETTE_HIDDEN",
     "SKETCH_DEVIATION",
     "SKETCH_PASSES",
     "SKETCH_SEGMENT",
@@ -177,6 +179,8 @@ OFFSET_AREA_SAMPLES: Final = 9
 """Points taken on each segment to find which way a closed contour turns."""
 OFFSET_END_TOLERANCE: Final = 1e-9
 """Share of an open line's length within which a piece of stroke outline counts as nearest to an end (its cap)."""
+OFFSET_INSIDE_STEP: Final = 1e-3
+"""How far inside a contour, as a share of its size, the point that tells which contours it lies in sits."""
 OFFSET_RESOLUTION: Final = 16.0
 """Stroker resolution scale for offsets: curves are fitted this many times closer than for drawing."""
 OFFSET_STEPS_PER_DISTANCE: Final = 16
@@ -188,8 +192,12 @@ OPEN_BOOLEAN_WARNING: Final = (
     "the {name} is empty: boolean operations combine filled areas, and an open path (no Z) "
     "such as a line encloses none; close it with Z, or call .stroked() to turn the line into an area"
 )
+UNION_TOLERANCE: Final = 1e-4
+"""How far, as a share of the operands' size, a union may fall short of their bounds before it is redone."""
 CAPS: Final = {"butt": "kButt_Cap", "round": "kRound_Cap", "square": "kSquare_Cap"}
 JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel_Join"}
+SILHOUETTE_HIDDEN: Final = frozenset({"hidden", "collapse"})
+"""``visibility`` values that leave a shape out of a silhouette."""
 
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0
@@ -215,7 +223,6 @@ SVGDOM_FEATURE: Final = "svgdom"
 
 DEFAULT_FAMILY: Final = "sans-serif"
 GLYPH_CACHE: Final = 8192
-FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
 
 WIREFRAME_COLOR: Final = "#0ea5e9"
 """Outline color of a wireframe."""

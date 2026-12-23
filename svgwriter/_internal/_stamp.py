@@ -7,22 +7,22 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 
-from ._constants import ZIP_EPOCH
+from ._constants import BUILD_EPOCH
 
 __all__ = ["build_time"]
 
 
 def build_time() -> datetime:
-    """The time stamped on every Office file and print-standard PDF: ``SOURCE_DATE_EPOCH`` (seconds) when set and valid, else 1980-01-01 UTC.
+    """The time stamped on every Office file, print-standard PDF and built font: ``SOURCE_DATE_EPOCH`` (seconds) when set and valid, else 1980-01-01 UTC.
 
     Examples
     --------
-    >>> from svgwriter.formats.export._stamp import build_time
+    >>> from svgwriter._internal._stamp import build_time
     >>> build_time().year >= 1980
     True
     """
     try:
         stamp = datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), timezone.utc)
     except (KeyError, ValueError, OverflowError, OSError):
-        return ZIP_EPOCH
-    return max(stamp, ZIP_EPOCH)
+        return BUILD_EPOCH
+    return max(stamp, BUILD_EPOCH)

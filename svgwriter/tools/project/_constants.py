@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Final
 
 __all__ = [
+    "FONT_FORMATS",
+    "PAGE_KEYS",
     "ANIMATED_FORMATS",
     "ASSET_FOLDER",
     "BACKGROUNDS",
@@ -69,7 +71,9 @@ PYPROJECT_TABLE: Final = ("tool", "svgwriter")
 
 TOP_KEYS: Final = frozenset({"project", "outputs", "preview", "themes", "tool"})   # [tool.*]: other tools' settings
 PROJECT_KEYS: Final = frozenset({"name", "entry", "size", "theme", "fonts", "assets"})
-OUTPUT_KEYS: Final = frozenset({"formats", "directory"})
+OUTPUT_KEYS: Final = frozenset({"formats", "directory", "pages"})
+PAGE_KEYS: Final = frozenset({"formats"})
+"""Keys of an ``[outputs.pages.<pattern>]`` table besides the format option tables."""
 PREVIEW_KEYS: Final = frozenset({"pages", "background", "layout", "fit", "port", "open", "debounce_ms", "build_on_save",
                                  "formats_on_build"})
 
@@ -102,6 +106,9 @@ BAKED_FORMATS: Final = KEEPS_ANIMATION - ANIMATED_FORMATS
 VIDEO_FORMATS: Final = frozenset({"mp4", "webm", "mov", "apng"})
 DEFAULT_GIF_FPS: Final = 15.0
 PROJECT_FORMATS: Final = frozenset({"webmanifest"})
+FONT_FORMATS: Final = ("otf", "ttf", "woff", "woff2")
+"""The formats a font page (a ``svg.FontBuilder`` in the entry) writes its font in; its other formats show its
+cheatsheet."""
 RASTER_SIZES_FORMATS: Final = frozenset({"png", "jpeg", "webp"})
 WEB_MANIFEST: Final = {"display": "standalone", "start_url": "/"}
 

@@ -372,6 +372,10 @@ class AttributeAccess(_Host):
             return
         if key == "font" and _is_typeface(value):
             key = "font-family"
+        if key == "font-family" and isinstance(value, (list, tuple)):
+            from ...._internal._typography._font_names import family_css
+
+            value = family_css(value)
         if key == "font-variation-settings":
             from ...._internal._typography._variations import variation_css
 

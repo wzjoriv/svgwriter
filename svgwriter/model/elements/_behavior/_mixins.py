@@ -23,8 +23,16 @@ from ._styling import PresentationMethods, StyleMethods
 from ._transformable import Transformable
 
 if TYPE_CHECKING:
-    from ....ops.typeface import Typeface
-    from ....types import Child, Display, LengthLike, PaintLike, StyleLike, TextAnchor, Visibility
+    from ....types import (
+        Child,
+        Display,
+        FontFamilyLike,
+        LengthLike,
+        PaintLike,
+        StyleLike,
+        TextAnchor,
+        Visibility,
+    )
     from ...theme.theme import Theme
 
 __all__ = [
@@ -52,12 +60,6 @@ class XmlSpace(Keyword):
 
     DEFAULT = "default"
     PRESERVE = "preserve"
-
-
-def _words(value: str | Sequence[str] | None) -> str | None:
-    if value is None or isinstance(value, str):
-        return value
-    return " ".join(value)
 
 
 class CoreAttributes(Element):
@@ -220,8 +222,9 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         The ``currentColor`` value. Defaults to None.
     clip_path, mask, filter : str or Element, optional
         Reference to a clip path, mask or filter. Defaults to None.
-    font_family : str or Typeface, optional
-        CSS font-family list, or a typeface whose family name is written. Defaults to None.
+    font_family : str, Typeface or list of them, optional
+        CSS font-family list, a typeface whose family name is written, or a Python list of either (written as one
+        list; text falls back through it). Defaults to None.
     font_weight : str or int, optional
         Weight keyword or number. Defaults to None.
     text_anchor : {"start", "middle", "end", "inherit"}, optional
@@ -265,7 +268,7 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,
@@ -424,3 +427,9 @@ class GraphicsElement(
     >>> issubclass(svg.Rect, svg.elements.GraphicsElement)
     True
     """
+
+
+def _words(value: str | Sequence[str] | None) -> str | None:
+    if value is None or isinstance(value, str):
+        return value
+    return " ".join(value)

@@ -127,3 +127,40 @@ def test_strokes_and_opacity_become_layers() -> None:
     layers = svg.fonts.emoji("o", size=100, font=fb.typeface())
     assert [layer.get("fill") for layer in layers] == ["#ffff00", "#000000"]
     assert float(str(layers[0].get("fill-opacity"))) == pytest.approx(0.5, abs=0.01)
+
+
+TIGER = "\U0001f42f"
+
+
+@pytest.mark.parametrize("families", [["sans-serif", "Test Colors"], "sans-serif, 'Test Colors'",
+                                      "Arial, 'Test Colors', serif"])
+def test_a_later_family_of_the_list_draws_the_characters_the_first_lacks(families: str | list[str]) -> None:
+    fb = _builder()
+    fb.glyph(TIGER, _flag())
+    face = fb.typeface()
+    doc = svg.Document(220, 100)
+    text = doc.text(f"x{TIGER}", x=0, y=80, font_size=100, font_family=families)
+    assert "Test Colors" in str(text.get("font-family"))
+    text_box, x_box = text.bbox, svg.text("x", font_size=100, font_family="sans-serif").bbox
+    assert text_box is not None and x_box is not None
+    left = text_box.x + 0.5 * x_box.width
+    reds = (doc.rasterize()[..., :3] == RED).all(axis=-1)
+    assert reds[:, int(left) + 5:].any(), face.name
+
+
+def test_a_list_of_families_and_typefaces_is_one_css_value() -> None:
+    face = _builder().typeface()
+    text = svg.text("a", font_family=["Segoe UI", face, "Noto Sans 3", "sans-serif"])
+    assert text.get("font-family") == "Segoe UI, Test Colors, 'Noto Sans 3', sans-serif"
+    assert text.bbox is not None
+
+
+def test_the_cheatsheet_shows_color_glyphs_in_their_colors() -> None:
+    sheet = _builder().cheatsheet(columns=3)
+    pixels = sheet.rasterize()[..., :3]
+    width = pixels.shape[1] // 3
+    flag, gradient, plain = (pixels[:, index * width:(index + 1) * width] for index in range(3))
+    assert (flag == RED).all(axis=-1).any() and (flag == BLUE).all(axis=-1).any()
+    greenish = (gradient[..., 1] > 0.4) & (gradient[..., 0] < 0.3) & (gradient[..., 2] < 0.3)
+    assert greenish.any()
+    assert not (plain == RED).all(axis=-1).any() and (plain == (0.0, 0.0, 0.0)).all(axis=-1).any()

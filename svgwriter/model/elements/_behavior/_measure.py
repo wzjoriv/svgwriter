@@ -1,5 +1,5 @@
 """
-Exact measurement for path operands: simplification, stroking, offsets, exact boxes, hit tests, arc length and frames.
+Exact measurement for path operands: simplification, stroking, offsets, silhouettes, exact boxes, hit tests, arc length and frames.
 """
 
 from __future__ import annotations
@@ -157,6 +157,42 @@ class Measurement(_Host):
 
         return self._result(offset(cast("PathOperand", self), to_page(distance, cast("PathOperand", self)),
                                    join=join, miter_limit=miter_limit))
+
+    def silhouette(self, *, holes: bool = True) -> Path:
+        """The area this element paints, its fills and strokes merged, as a new ``<path>``.
+
+        A group gives the union of what its shapes paint, each stroke as the area it covers. Outer edges run
+        clockwise and the edges of holes counter-clockwise, so ``silhouette().offset(d)`` grows the whole
+        drawing by *d*, as a sticker's cut line does. See :func:`svgwriter.ops.silhouette`.
+
+        Parameters
+        ----------
+        holes : bool, optional
+            Keep the holes. Defaults to True; False keeps only the outer edges.
+
+        Returns
+        -------
+        Path
+            The silhouette, filled with this element's fill and without its stroke.
+
+        See Also
+        --------
+        svgwriter.ops.silhouette : The same outline as path data.
+        offset : Grow or shrink it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> badge = svg.group(svg.circle(0, 0, 10, fill="gold"), svg.rect(-4, -4, 8, 8, fill="white"))
+        >>> cut = badge.silhouette().offset(3, join="round")
+        >>> cut.bbox
+        BBox(x=-13.0, y=-13.0, width=26.0, height=26.0)
+        """
+        path = self._result(provider("silhouette").silhouette(cast("PathOperand", self), holes=holes))
+        for name in ("stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
+                     "stroke-dasharray", "stroke-dashoffset", "stroke-opacity"):
+            path.discard(name)
+        return path
 
     @property
     def exact_bbox(self) -> BBox:

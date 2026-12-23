@@ -5,6 +5,7 @@ Family and style names read from a font's ``name`` table, typographic names firs
 from __future__ import annotations
 
 import struct
+from collections.abc import Sequence
 from typing import Any
 
 from ._font_constants import (
@@ -12,6 +13,7 @@ from ._font_constants import (
     COLLECTION_COUNT_AT,
     COLLECTION_TAG,
     ENGLISH_US,
+    FAMILY_IDENTIFIER,
     NAME_HEADER,
     NAME_PAIRS,
     NAME_PLATFORMS,
@@ -21,7 +23,61 @@ from ._font_constants import (
 )
 from ._font_match import axis_tag
 
-__all__ = ["face_count", "family_names"]
+__all__ = ["css_family", "face_count", "family_css", "family_names"]
+
+
+def css_family(name: str) -> str:
+    """A family name as CSS writes it: bare when it is a plain identifier, single-quoted otherwise.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._font_names import css_family
+    >>> css_family("Inter"), css_family("Segoe UI"), css_family("Noto Sans 3")
+    ('Inter', 'Segoe UI', "'Noto Sans 3'")
+    """
+    if FAMILY_IDENTIFIER.fullmatch(name):
+        return name
+    escaped = name.replace("\\", "\\\\").replace("'", "\\'")
+    return f"'{escaped}'"
+
+
+def family_css(families: Sequence[object]) -> str:
+    """A list of family names and typefaces as one CSS ``font-family`` value, in order.
+
+    Parameters
+    ----------
+    families : sequence
+        Family names (``str``) and objects with an ``svg_value()`` such as :class:`~svgwriter.Typeface`.
+
+    Returns
+    -------
+    str
+        The names separated by commas, each quoted when CSS needs it.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._font_names import family_css
+    >>> family_css(["Inter", "Noto Sans 3", "sans-serif"])
+    "Inter, 'Noto Sans 3', sans-serif"
+    """
+    return ", ".join(_family_css(family) for family in families)
+
+
+def family_names(typeface: Any) -> tuple[str, str]:
+    """The family and subfamily of a face: typographic (IDs 16/17), then WWS (21/22), then legacy (1/2)."""
+    data = typeface.getTableData(axis_tag(NAME_TABLE))
+    names = _names(bytes(data)) if data else {}
+    for family_id, subfamily_id in NAME_PAIRS:
+        if names.get(family_id):
+            return names[family_id], names.get(subfamily_id) or REGULAR_SUBFAMILY
+    return typeface.getFamilyName(), REGULAR_SUBFAMILY
+
+
+def face_count(blob: bytes) -> int:
+    """How many faces a font file holds: the collection count of a ``.ttc``/``.otc``, else one."""
+    if blob[:len(COLLECTION_TAG)] != COLLECTION_TAG:
+        return 1
+    return struct.unpack_from(COLLECTION_COUNT, blob, COLLECTION_COUNT_AT)[0]
 
 
 def _decode(platform: int, raw: bytes) -> str:
@@ -43,18 +99,7 @@ def _names(table: bytes) -> dict[int, str]:
     return {name_id: text for name_id, (_, text) in found.items()}
 
 
-def family_names(typeface: Any) -> tuple[str, str]:
-    """The family and subfamily of a face: typographic (IDs 16/17), then WWS (21/22), then legacy (1/2)."""
-    data = typeface.getTableData(axis_tag(NAME_TABLE))
-    names = _names(bytes(data)) if data else {}
-    for family_id, subfamily_id in NAME_PAIRS:
-        if names.get(family_id):
-            return names[family_id], names.get(subfamily_id) or REGULAR_SUBFAMILY
-    return typeface.getFamilyName(), REGULAR_SUBFAMILY
-
-
-def face_count(blob: bytes) -> int:
-    """How many faces a font file holds: the collection count of a ``.ttc``/``.otc``, else one."""
-    if blob[:len(COLLECTION_TAG)] != COLLECTION_TAG:
-        return 1
-    return struct.unpack_from(COLLECTION_COUNT, blob, COLLECTION_COUNT_AT)[0]
+def _family_css(family: object) -> str:
+    """One family in CSS: a font object's own ``svg_value()``, else the name, quoted when CSS needs it."""
+    svg_value = getattr(family, "svg_value", None)
+    return str(svg_value()) if callable(svg_value) else css_family(str(family))

@@ -5,11 +5,13 @@ Namespaces, defaults, unit conversion factors and shared tables.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 from types import MappingProxyType
 from typing import Final
 
 __all__ = [
     "ACCENT",
+    "BUILD_EPOCH",
     "SCRUB_AXIS",
     "SCRUB_BEGIN",
     "SCRUB_DURATION",
@@ -845,7 +847,7 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset",
+OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
@@ -1073,3 +1075,5 @@ CALLOUT_SHAPE: Final = "speech"
 SHOUT_SPIKES: Final = 16
 BOX_BLUR_SIGMA: Final = 4.0
 GAUSSIAN_REACH: Final = 3
+BUILD_EPOCH: Final = datetime(1980, 1, 1, tzinfo=timezone.utc)
+"""The time stamped on reproducible files when ``SOURCE_DATE_EPOCH`` is not set: the earliest a zip entry can hold."""

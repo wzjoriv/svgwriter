@@ -8,6 +8,8 @@ import re
 from typing import Final
 
 __all__ = [
+    "FACES_KEPT",
+    "FAMILY_IDENTIFIER",
     "AXIS_OPTICAL",
     "AXIS_SLANT",
     "AXIS_WEIGHT",
@@ -75,6 +77,8 @@ MATCH_WEIGHT_HIGH: Final = 500
 NORMAL_STRETCH: Final = 100.0
 WIDTH_PERCENT: Final = {1: 50.0, 2: 62.5, 3: 75.0, 4: 87.5, 5: 100.0, 6: 112.5, 7: 125.0, 8: 150.0, 9: 200.0}
 STYLES: Final = ("normal", "italic", "oblique")
+FACES_KEPT: Final = "_document_faces"
+"""The root attribute holding its read ``@font-face`` faces with the tree generation they were read at."""
 STYLE_ORDER: Final = {
     "normal": ("normal", "oblique", "italic"),
     "italic": ("italic", "oblique", "normal"),
@@ -156,3 +160,5 @@ BIDI_EUROPEAN_NUMBER: Final = "EN"
 BIDI_ARABIC_NUMBER: Final = "AN"
 BIDI_SPACING_MARK: Final = "NSM"
 """Unicode bidirectional classes (``unicodedata.bidirectional``) the bidi resolution tells apart."""
+FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
+"""A family name CSS reads without quotes: identifiers separated by single spaces."""

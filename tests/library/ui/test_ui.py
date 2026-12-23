@@ -43,6 +43,8 @@ def made() -> list[svg.Element]:
         svg.ui.Breadcrumbs(["Home", "Docs"], separator="/"),
         svg.ui.Steps(["Cart", "Pay", "Done"], current=1, spacing=80),
         svg.ui.Alert("All good.", title="Saved", tone="success", icon="ui.heart", width=260),
+        svg.ui.ChatBubble("On my way!", side="end", tone="info", variant="outline", time="9:41", width=240),
+        svg.ui.ChatBubble(svg.circle(0, 0, 30, fill="gold"), variant="ghost", tail=False),
         svg.ui.Divider("or", width=200, text_align="end"),
         svg.ui.Card("Body text", svg.ui.Badge("New"), title="Inbox", subtitle="Today", width=220, padding=12),
     ]
@@ -60,7 +62,7 @@ def reopened(*elements: svg.Element) -> list[svg.Element]:
 
 def test_every_component_is_listed_in_the_ui_category_with_a_tag() -> None:
     names = svg.ui.list()
-    assert len(names) == 21 and all(name.startswith("ui.") for name in names)
+    assert len(names) == 22 and all(name.startswith("ui.") for name in names)
     assert svg.ui.list("control") == ["ui.button", "ui.checkbox", "ui.radio", "ui.slider", "ui.toggle"]
     assert svg.components.get("ui.table") is svg.ui.Table and svg.components.ui.Card is svg.ui.Card
     assert all(svg.registry.component.tags_of(name) for name in names)
@@ -73,6 +75,9 @@ def test_every_component_reopens_as_itself_with_its_parameters() -> None:
     for before, after in zip(elements, again, strict=True):
         params, wanted = after.to_params(), before.to_params()
         assert [type(child) for child in params.pop("children", [])] == [type(child) for child in wanted.pop("children", [])]
+        if isinstance(wanted.get("content"), svg.Element):
+            shown, given = params.pop("content"), wanted.pop("content")
+            assert (type(shown), shown.bbox, shown.get("fill")) == (type(given), given.bbox, given.get("fill"))
         assert params == wanted, type(before).__name__
         assert [t.text_content for t in after.find_all("text")] == [t.text_content for t in before.find_all("text")]
 
@@ -169,6 +174,8 @@ def test_a_dark_component_on_a_light_page_takes_the_dark_side() -> None:
     (lambda: svg.ui.Timeline([("a",)]), "a timeline event"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Divider("x", text_align="left"), "unknown divider text_align"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Alert("x", width=20), "no room"),
+    (lambda: svg.ui.ChatBubble("x", side="left"), "unknown chat_bubble side 'left'"),  # pyright: ignore[reportArgumentType]
+    (lambda: svg.ui.ChatBubble("x", width=20), "no room"),
     (lambda: svg.ui.ProgressRing(0.5, thickness=40), "thickness"),
 ])
 def test_bad_choices_name_the_good_ones(make, message: str) -> None:
@@ -251,6 +258,28 @@ def test_an_alert_grows_with_its_text_and_keeps_its_width() -> None:
     short, long = svg.ui.Alert("Short"), svg.ui.Alert("A long message " * 12)
     assert box(long).height > box(short).height and box(long).width == box(short).width == 360
     assert [line.text_content for line in svg.ui.Alert("one\ntwo", icon=False).parts.text] == ["one", "two"]
+
+
+def test_a_chat_thread_puts_received_messages_at_the_start_and_sent_ones_at_the_end() -> None:
+    asked = svg.ui.ChatBubble("Are you coming tonight? It starts at eight and there will be cake", time="18:01")
+    answered = svg.ui.ChatBubble("On my way!", side="end", time="18:02")
+    sticker = svg.ui.ChatBubble(svg.rect(5, 5, 90, 60, fill="gold"), side="end", variant="ghost")
+    thread = svg.VStack(asked, answered, sticker, gap=8)
+    thread.settle()
+    messages = [message for message in thread.children if isinstance(message, svg.Element)]
+    assert len(messages) == len(thread.children) == 3
+    assert [box(message).width for message in messages] == [320, 320, 320]
+    assert box(asked.parts.bubble).x == 0 and box(answered.parts.bubble).right == pytest.approx(320)
+    assert box(asked.parts.bubble).width <= 320 * 0.78 + 0.01
+    assert len(asked.parts.content) >= 2
+    assert all(box(line).width < box(asked.parts.bubble).width for line in asked.parts.content)
+    assert asked.parts.content[0].classes == ["role-ui-neutral-ink"]
+    assert answered.parts.content[0].classes == ["role-ui-primary-on"]
+    tail = box(asked.parts.time).x - box(asked.parts.bubble).x
+    assert tail > 0 and box(answered.parts.bubble).right - box(answered.parts.time).right == pytest.approx(tail, abs=1)
+    assert box(answered.parts.time).right > box(answered.parts.content).right
+    assert "bubble" not in sticker.parts and box(sticker.parts.content).right == pytest.approx(320)
+    assert (box(sticker.parts.content).width, box(sticker.parts.content).height) == (90, 60)
 
 
 @pytest.mark.parametrize(("name", "scheme"), THEMES)
