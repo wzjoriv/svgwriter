@@ -16,7 +16,7 @@ from svgwriter._internal._previews import _registry_sample
 from svgwriter._internal._registry import Registry
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
-KINDS = sorted(svg.registry.__all__)
+KINDS = svg.registry.list()
 
 CATALOGS: dict[str, Callable[[], Any]] = {
     "animation": lambda: svg.animations,
