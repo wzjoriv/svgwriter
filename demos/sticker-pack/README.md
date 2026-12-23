@@ -13,8 +13,13 @@ What it shows:
   caption, `art.silhouette(holes=False).offset(border, join="round")`. The silhouette merges every fill and
   stroke, fills the holes, and turns its edges so that growing it gives one edge around the whole sticker.
 - A print sheet (`components/sheet.py`): A5 in millimeters, the art on an `svg.Layer` named `Art` and the cut
-  lines in pure magenta CMYK ink (`svg.Color([0, 1, 0, 0], space="cmyk")`) on a `CutContour` layer, saved as a
-  PDF/X-4 in the press's CMYK, so a print-and-cut shop gets the art and the cut path apart.
+  lines in pure magenta CMYK ink (`svg.Color([0, 1, 0, 0], space="cmyk")`) on a `CutContour` layer marked
+  `operation="cut"`, saved as a PDF/X-4 in the press's CMYK, so a print-and-cut shop gets the art and the cut
+  path apart.
+- Home cutters, from the same sheet: `svg = { cutter = "print-then-cut" }` writes an SVG sized in millimeters
+  whose stickers are each a group of a white cut path and the art on it (text outlined, strokes as shapes), so
+  Cricut Design Space (select a sticker, Flatten) and Silhouette Studio print it and cut around it; the
+  `fcm` format writes the cut lines as a Brother ScanNCut FCM file.
 - Chat stickers: each sticker on its own 512-pixel square with a clear background, as messaging apps take them.
 - A color emoji font (`components/font.py`): `svg.FontBuilder.icon(name, drawing, char=emoji)` puts each
   character on its emoji as a color (COLR) glyph. The font is registered by name and named last in the theme's
@@ -23,8 +28,9 @@ What it shows:
   `svg.ui.Avatar`, messages as `svg.ui.ChatBubble`s (words whose emoji the font draws, emoji alone shown large,
   and stickers sent with no bubble), and a message field.
 - Outputs per page: `svgwriter.toml` gives each page of the entry's dict its own formats under
-  `[outputs.pages]`: the showcase as SVG and PNG, the sheet as a CMYK PDF, the stickers as PNGs, and the
-  `svg.FontBuilder` in the dict as OTF and WOFF2 files (with its cheatsheet as a PNG).
+  `[outputs.pages]`: the showcase as SVG and PNG, the sheet as a CMYK PDF, a print-then-cut SVG and an FCM file,
+  the stickers as PNGs, and the `svg.FontBuilder` in the dict as OTF and WOFF2 files (with its cheatsheet as a
+  PNG).
 - The data in `assets/data/`: `stickers.csv` (each sticker's character, emoji and caption) and `chat.csv` (the
   conversation).
 
@@ -36,5 +42,5 @@ it to get a panel for the controls.
 
 ```
 svgwriter preview    # the showcase with its controls
-svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet.pdf, a .png per sticker, the font (.otf, .woff2)
+svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet .pdf, .svg (print then cut) and .fcm, a .png per sticker, the font (.otf, .woff2)
 ```

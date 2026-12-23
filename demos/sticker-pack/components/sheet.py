@@ -1,5 +1,5 @@
-"""Sheets of stickers: the grid on the showcase, and the print sheet whose cut lines sit on a layer of their own
-for the cutter."""
+"""Sheets of stickers: the grid on the showcase, and the print sheet whose cut lines sit on a cut layer of their
+own for the cutter."""
 
 from collections.abc import Sequence
 
@@ -24,7 +24,8 @@ def grid(stickers: Sequence[Sticker], *, columns: int, size: float, gap: float, 
 def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, note: str, margin: float,
                 gap: float) -> svg.Document:
     """*doc*, a page in millimeters, filled with *stickers* under *title* and *note*: the art on an ``Art``
-    layer and each sticker's cut line, in magenta ink, on a ``CutContour`` layer above it.
+    layer and each sticker's cut line, in magenta ink, on a ``CutContour`` layer above it, marked as the layer a
+    cutting machine cuts along (``operation="cut"``).
 
     The stickers fill the page's content box as tightly as they can, in justified rows: the stickers of a row
     share one height so the row spans the page. Of every way to split them into rows, in order, the one whose
@@ -32,7 +33,9 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
     """
     heading = svg.VStack(svg.text(title, font_size=7, font_weight="bold").as_role("sheet.title"),
                          svg.text(note, font_size=3.2).as_role("sheet.note"), gap=1.5)
-    box = doc.root.get("viewBox")
+    box = doc.root.view_box
+    if box is None:
+        raise ValueError("the sheet needs a page with a size: svg.Document(width, height)")
     room = (box.width - 2 * margin, box.height - 2 * margin - heading.bbox.height - gap)
     drawings = [sticker.drawing(shadow=False) for sticker in stickers]
     aspects = [drawing.bbox.width / drawing.bbox.height for drawing in drawings]
@@ -47,7 +50,7 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
     sheet = svg.VStack(*rows, gap=gap, align="center", width=room[0])
     page = svg.VStack(heading, sheet, gap=gap, padding=margin)
     doc.add(svg.Layer(page, label="Art"))
-    cuts = doc.add(svg.Layer(label="CutContour"))
+    cuts = doc.add(svg.Layer(label="CutContour", operation="cut"))
     for sticker, drawing in zip(stickers, drawings, strict=True):
         cuts.add(svg.path(sticker.cut.transformed(drawing.page_matrix), fill="none", stroke=CUT_INK,
                           stroke_width=CUT_WIDTH, stroke_linejoin="round"))
