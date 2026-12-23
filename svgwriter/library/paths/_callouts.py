@@ -22,10 +22,12 @@ from ...model.pathdata.data import BBox
 from ._constants import (
     CALLOUT_TAIL_RATIO,
     CLOUD_BUMP,
+    POINTER_TAIL_RATIO,
     ROUND_RADIUS,
     SAME_POINT,
     THOUGHT_CLEARANCE,
     THOUGHT_DOTS,
+    WAVY_SWING,
 )
 from ._rounded import rounded_outline
 
@@ -37,7 +39,7 @@ Outline = Callable[..., Any]
 
 def _load() -> None:
     for name, outline in (("speech", speech), ("rect", rect), ("round", round_), ("thought", thought),
-                          ("shout", shout)):
+                          ("shout", shout), ("oval", oval), ("pointer", pointer), ("tag", tag), ("wavy", wavy)):
         OUTLINES.register(outline, name=name)
 
 
@@ -55,12 +57,29 @@ def speech(box: BBox, tail: tuple[float, float], radius: float) -> Path:
     >>> speech(BBox(0, 0, 60, 30), (10, 45), 8).bbox.height
     45.0
     """
+    return _tailed(box, tail, radius, min(box.width, box.height) * CALLOUT_TAIL_RATIO)
+
+
+def _side(box: BBox, tail: tuple[float, float]) -> str:
+    """The side of *box* the tail point is farthest beyond."""
+    reach = {"top": box.y - tail[1], "bottom": tail[1] - (box.y + box.height), "left": box.x - tail[0],
+             "right": tail[0] - (box.x + box.width)}
+    return max(reach, key=lambda name: reach[name])
+
+
+def _tailed(box: BBox, tail: tuple[float, float], radius: float, base: float) -> Path:
+    """A rounded box with a tail *base* wide at its foot, leaving the side the tail point lies beyond."""
+    points, radii = _tail_corners(box, tail, radius, base)
+    return rounded_outline(points, radii)
+
+
+def _tail_corners(box: BBox, tail: tuple[float, float], radius: float,
+                  base: float) -> tuple[list[tuple[float, float]], list[float]]:
+    """The corners of a box with a tail clockwise, and the radius each is rounded by (0 at the tail)."""
     x, y, width, height = box.x, box.y, box.width, box.height
     tx, ty = tail
     radius = min(radius, width / 2, height / 2)
-    reach = {"top": y - ty, "bottom": ty - (y + height), "left": x - tx, "right": tx - (x + width)}
-    side = max(reach, key=lambda name: reach[name])
-    base = min(width, height) * CALLOUT_TAIL_RATIO
+    side = _side(box, tail)
     corners = [(x, y), (x + width, y), (x + width, y + height), (x, y + height)]
     if side in ("top", "bottom"):
         span = min(base, width - 2 * radius)
@@ -79,7 +98,7 @@ def speech(box: BBox, tail: tuple[float, float], radius: float) -> Path:
     radii = [radius] * slot + [0] * len(wings) + [radius] * (len(corners) - slot)
     kept = [index for index, point in enumerate(points)
             if math.dist(point, points[index - 1]) > SAME_POINT]
-    return rounded_outline([points[i] for i in kept], [radii[i] for i in kept])
+    return [points[i] for i in kept], [radii[i] for i in kept]
 
 
 def rect(box: BBox, tail: tuple[float, float], radius: float) -> Path:
@@ -192,6 +211,93 @@ def shout(box: BBox, tail: tuple[float, float], radius: float) -> Path:
         scale = 1.0 if index % 2 else 1.2
         points.append((cx + rx * scale * math.cos(angle), cy + ry * scale * math.sin(angle)))
     return Path("M" + " L".join(f"{x:g} {y:g}" for x, y in points) + " Z")
+
+
+def pointer(box: BBox, tail: tuple[float, float], radius: float) -> Path:
+    """A rounded box with a thin needle of a tail, for labels that point at a spot.
+
+    Examples
+    --------
+    >>> from svgwriter.model.pathdata.data import BBox
+    >>> from svgwriter.library.paths._callouts import *
+    >>> pointer(BBox(0, 0, 60, 30), (10, 60), 4).bbox.height
+    60.0
+    """
+    return _tailed(box, tail, radius, max(min(box.width, box.height) * POINTER_TAIL_RATIO, SAME_POINT * 2))
+
+
+def oval(box: BBox, tail: tuple[float, float], radius: float) -> Path:
+    """An ellipse around the box with a pointed tail, the classic comic balloon.
+
+    Examples
+    --------
+    >>> from svgwriter.model.pathdata.data import BBox
+    >>> from svgwriter.library.paths._callouts import *
+    >>> balloon = oval(BBox(0, 0, 80, 40), (40, 80), 8)
+    >>> round(balloon.bbox.width), round(balloon.bbox.y + balloon.bbox.height)
+    (113, 80)
+    """
+    cx, cy = box.x + box.width / 2, box.y + box.height / 2
+    rx, ry = box.width / math.sqrt(2) or 1.0, box.height / math.sqrt(2) or 1.0
+    dx, dy = (tail[0] - cx) / rx, (tail[1] - cy) / ry
+    if math.hypot(dx, dy) <= 1:
+        return Path(f"M{cx + rx:g} {cy:g} A{rx:g} {ry:g} 0 1 1 {cx - rx:g} {cy:g} A{rx:g} {ry:g} 0 1 1 {cx + rx:g} {cy:g} Z")
+    toward = math.atan2(dy, dx)
+    spread = min(box.width, box.height) * CALLOUT_TAIL_RATIO / (rx + ry)
+    (ax, ay), (bx, by) = ((cx + rx * math.cos(toward + turn), cy + ry * math.sin(toward + turn))
+                          for turn in (-spread, spread))
+    return Path(f"M{ax:g} {ay:g} L{tail[0]:g} {tail[1]:g} L{bx:g} {by:g} A{rx:g} {ry:g} 0 1 1 {ax:g} {ay:g} Z")
+
+
+def tag(box: BBox, tail: tuple[float, float], radius: float) -> Path:
+    """A box whose side toward the tail point narrows to a point there, like a luggage tag or a signpost.
+
+    Examples
+    --------
+    >>> from svgwriter.model.pathdata.data import BBox
+    >>> from svgwriter.library.paths._callouts import *
+    >>> label = tag(BBox(0, 0, 60, 30), (80, 15), 4)
+    >>> label.bbox.width, label.bbox.height
+    (80.0, 30.0)
+    """
+    x, y, width, height = box.x, box.y, box.width, box.height
+    corners = [(x, y), (x + width, y), (x + width, y + height), (x, y + height)]
+    slot = {"top": 1, "right": 2, "bottom": 3, "left": 4}[_side(box, tail)]
+    points = [*corners[:slot], tuple(tail), *corners[slot:]]
+    radius = min(radius, width / 2, height / 2)
+    radii = [radius] * slot + [0.0] + [radius] * (len(corners) - slot)
+    return rounded_outline(points, radii)
+
+
+def wavy(box: BBox, tail: tuple[float, float], radius: float) -> Path:
+    """A speech bubble whose body has a gently wavy edge, for a wobbly, unsure or underwater voice.
+
+    Examples
+    --------
+    >>> from svgwriter.model.pathdata.data import BBox
+    >>> from svgwriter.library.paths._callouts import *
+    >>> bubble = wavy(BBox(0, 0, 80, 40), (10, 60), 8)
+    >>> 60 <= bubble.bbox.height < 62
+    True
+    """
+    wavelength, amplitude = WAVY_SWING
+    points, _ = _tail_corners(box, tail, 0.0, min(box.width, box.height) * CALLOUT_TAIL_RATIO)
+    tip = points.index(tuple(tail))
+    parts = [f"M{points[0][0]:g} {points[0][1]:g}"]
+    for index, (ax, ay) in enumerate(points):
+        bx, by = points[(index + 1) % len(points)]
+        if tip in (index, (index + 1) % len(points)):
+            parts.append(f"L{bx:g} {by:g}")
+            continue
+        length = math.hypot(bx - ax, by - ay)
+        count = max(2, round(length / wavelength))
+        nx, ny = (by - ay) / length, (ax - bx) / length
+        for step in range(count):
+            swing = amplitude if step % 2 == 0 else -amplitude
+            mx, my = ax + (bx - ax) * (step + 0.5) / count, ay + (by - ay) * (step + 0.5) / count
+            ex, ey = ax + (bx - ax) * (step + 1) / count, ay + (by - ay) * (step + 1) / count
+            parts.append(f"Q{mx + nx * swing:g} {my + ny * swing:g} {ex:g} {ey:g}")
+    return Path(" ".join([*parts, "Z"]))
 
 
 def outline_data(shape: str | Outline, box: BBox, tail: tuple[float, float], radius: float) -> str:

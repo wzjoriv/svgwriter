@@ -70,7 +70,20 @@ def test_plain_is_one_path_and_text() -> None:
     assert type(flat) is svg.Group and flat[0].tag == "path" and "Flat" in flat.to_string()
 
 
-SHAPES = ["speech", "rect", "round", "thought", "shout"]
+SHAPES = ["speech", "rect", "round", "thought", "shout", "oval", "pointer", "tag", "wavy"]
+
+
+def test_every_preset_is_listed() -> None:
+    assert svg.registry.callout.list()[:len(SHAPES)] == SHAPES
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+@pytest.mark.parametrize("tail", [(-20, 70), (150, 15), (40, -30), (-40, 10)])
+def test_every_preset_reaches_its_tail(shape: str, tail: tuple[float, float]) -> None:
+    bubble = svg.paths.callout(0, 0, 110, 45, tail=tail, shape=shape)
+    box = bubble.bbox
+    assert box.x <= tail[0] + 1 and box.y <= tail[1] + 1
+    assert box.x + box.width >= tail[0] - 1 and box.y + box.height >= tail[1] - 1
 
 
 @pytest.mark.parametrize("shape", SHAPES)

@@ -30,6 +30,8 @@ __all__ = [
     "THOUGHT_DOTS",
     "THOUGHT_CLEARANCE",
     "CALLOUT_TAIL_RATIO",
+    "POINTER_TAIL_RATIO",
+    "WAVY_SWING",
     "CROSS_THICKNESS_RATIO",
     "DASH_PATTERN",
     "DEFAULT_HEAD_SIZE",
@@ -141,6 +143,10 @@ THOUGHT_CLEARANCE: Final = 0.15
 """The gap between a ``"thought"`` cloud and its trail's first circle, as a fraction of the cloud bump."""
 ROUND_RADIUS: Final = 0.4
 """A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
+POINTER_TAIL_RATIO: Final = 0.08
+"""Base of a ``"pointer"`` callout's needle tail, as a fraction of its box's shorter side."""
+WAVY_SWING: Final = (16.0, 1.5)
+"""Wave length and swing of a ``"wavy"`` callout's edge, in user units."""
 SAME_POINT: Final = 1e-9
 """Outline points closer than this are one point (a tail wing on a square corner)."""
 CLOUD_BUMPS: Final = 5

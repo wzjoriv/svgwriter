@@ -142,7 +142,9 @@ def callout(
     shape : str or callable, optional
         The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),
         ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),
-        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function
+        ``"shout"`` (a jagged burst), ``"oval"`` (an ellipse), ``"pointer"`` (a needle of a tail),
+        ``"tag"`` (the side toward the tail narrows to a point), ``"wavy"`` (a wavy edge), another name in
+        ``svg.registry.callout``, or a function
         ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.
         Defaults to ``"speech"``.
     corner_radius : float, optional

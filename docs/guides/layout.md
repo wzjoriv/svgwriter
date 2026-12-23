@@ -260,7 +260,9 @@ doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 ```
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
-`"thought"` (a cloud and a trail of circles) and `"shout"` (a jagged burst). The bubble is always one path
+`"thought"` (a cloud and a trail of circles), `"shout"` (a jagged burst), `"oval"` (an ellipse),
+`"pointer"` (a needle of a tail, for labels), `"tag"` (the side toward the tail narrows to a point) and
+`"wavy"` (a wavy edge). The bubble is always one path
 and the `bubble` part. `svg.paths.callout(x, y, width, height, tail=..., shape=...)` draws the same outline
 at a fixed size, from the same geometry.
 
