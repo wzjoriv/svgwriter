@@ -1,4 +1,4 @@
-"""Every built-in pattern and gradient builds, is listed, survives saving and reopening, and paints pixels."""
+"""Every built-in pattern, gradient and marker builds, is listed, survives saving and reopening, and paints pixels."""
 
 from __future__ import annotations
 
@@ -8,10 +8,12 @@ import pytest
 import svgwriter as svg
 
 GRADIENTS = svg.gradients.list()
+MARKERS = svg.markers.list()
 
 NEW_PATTERNS = ("herringbone", "honeycomb", "triangles", "bricks", "plaid", "scales", "argyle", "crosses", "turbulence",
                 "paper", "clouds", "marble", "wood", "grain")
 NEW_GRADIENTS = ("sunrise", "sky", "aurora", "fire", "forest", "neon", "pastel", "glass", "radial")
+NEW_MARKERS = ("swept_arrow", "hollow_arrow", "harpoon", "ring", "hollow_diamond", "cross", "crow_foot")
 
 
 def _painted(paint: svg.Element) -> tuple[svg.Document, np.ndarray]:
@@ -20,7 +22,8 @@ def _painted(paint: svg.Element) -> tuple[svg.Document, np.ndarray]:
     return doc, doc.rasterize(background="gray")
 
 
-@pytest.mark.parametrize(("catalog", "names"), [(svg.patterns, NEW_PATTERNS), (svg.gradients, NEW_GRADIENTS)])
+@pytest.mark.parametrize(("catalog", "names"), [(svg.patterns, NEW_PATTERNS), (svg.gradients, NEW_GRADIENTS),
+                                                (svg.markers, NEW_MARKERS)])
 def test_the_new_presets_are_listed_and_reachable(catalog: object, names: tuple[str, ...]) -> None:
     listed = catalog.list()  # type: ignore[attr-defined]
     for name in names:
@@ -47,6 +50,19 @@ def test_every_gradient_paints_and_reopens(name: str) -> None:
     reopened = svg.Document.from_string(doc.to_string())
     assert reopened.root.defs[0].tag == paint.tag
     assert np.abs(reopened.rasterize(background="gray") - pixels).max() < 0.02
+
+
+@pytest.mark.parametrize("name", MARKERS)
+def test_every_marker_draws_on_a_line_and_reopens(name: str) -> None:
+    doc = svg.Document(80, 40)
+    doc.polyline([(10, 30), (40, 10), (70, 30)], fill="none", stroke="black", stroke_width=2,
+                 marker_start=svg.markers.get(name)(), marker_end=svg.markers.get(name)())
+    bare = svg.Document(80, 40)
+    bare.polyline([(10, 30), (40, 10), (70, 30)], fill="none", stroke="black", stroke_width=2)
+    pixels = doc.rasterize(background="white")
+    assert (pixels[..., 0] < 0.5).sum() > (bare.rasterize(background="white")[..., 0] < 0.5).sum()
+    reopened = svg.Document.from_string(doc.to_string())
+    assert np.abs(reopened.rasterize(background="white") - pixels).max() < 0.02
 
 
 @pytest.mark.parametrize("name", ["pastel", "radial"])

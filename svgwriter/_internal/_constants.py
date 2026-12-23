@@ -769,7 +769,7 @@ LAZY_PATTERNS: Final = ("svgwriter.library.patterns._tiling", "svgwriter.library
 """The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
 LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
 """The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
-LAZY_MARKERS: Final = ()
+LAZY_MARKERS: Final = ("svgwriter.library.markers._diagram",)
 """The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"

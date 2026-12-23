@@ -259,15 +259,15 @@ svg.registry.gradient.unregister("dusk")
 
 ```python
 @svg.registry.marker
-def ring(*, color: str = "black") -> svg.Marker:
+def target(*, color: str = "black") -> svg.Marker:
     return svg.Marker(svg.circle(3, 3, 2, fill="white", stroke=color), ref_x=3, ref_y=3,
                       marker_width=6, marker_height=6, marker_units="strokeWidth")
 
 
 link = svg.Document(120, 40)
-link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.ring(color="crimson"))
-print("ring" in svg.markers.list())
-svg.registry.marker.unregister("ring")
+link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.target(color="crimson"))
+print("target" in svg.markers.list())
+svg.registry.marker.unregister("target")
 ```
 
 Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).

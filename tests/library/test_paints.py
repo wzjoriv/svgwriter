@@ -66,9 +66,9 @@ class TestMarkers:
     @pytest.mark.parametrize("name", [n for n in svg.markers.__all__ if n not in BROWSING])
     def test_sized_by_stroke_and_oriented(self, name: str) -> None:
         marker = getattr(svg.markers, name)(3)
-        heads = ("arrow", "open_arrow")
+        heads = ("arrow", "open_arrow", "swept_arrow", "harpoon", "hollow_arrow", "hollow_diamond", "crow_foot")
         assert marker.get("orient") == ("auto-start-reverse" if name in heads else "auto")
-        assert marker.get("markerWidth") == 3
+        assert marker.get("markerHeight") == 3 and marker.get("markerWidth") == (4.8 if name == "crow_foot" else 3)
         assert marker.get("markerUnits") is None
 
     def test_head_follows_the_theme(self) -> None:
