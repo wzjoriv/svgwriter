@@ -10,6 +10,9 @@ name: Tests
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
 # Pyodide: uharfbuzz and python-lcms2 publish Pyodide 314 wheels and skia-python is left out there, so the
 # core job also runs the tests marked pure with skia and uharfbuzz import-blocked, as in the browser.
+# The pyodide job installs the wheel built from the checkout in real Pyodide in headless Chromium (drawing,
+# CanvasKit rasterizing, WebCodecs video, the clipboard), weekly, by hand, or when a maintainer adds the
+# `pyodide-tests` label to a pull request; it needs the network for Pyodide and CanvasKit from jsDelivr.
 # ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a
 # maintainer adds the `ffmpeg-tests` label to a pull request; no other job installs ffmpeg, so they skip there.
 
@@ -244,3 +247,30 @@ jobs:
         run: uv pip install -e ".[test]" pytest-xdist
       - name: ffmpeg tests
         run: pytest -q -p no:cacheprovider -n auto --dist loadgroup -m ffmpeg
+
+  pyodide:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'pyodide-tests'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: System libraries for skia
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
+      - name: Install
+        run: uv pip install -e ".[test]" playwright
+      - name: Chromium
+        run: playwright install chromium --with-deps
+      - name: svgwriter in Pyodide in Chromium
+        env:
+          SVGWRITER_PYODIDE_TESTS: "1"
+        run: pytest -q -p no:cacheprovider -rs tests/integration/test_pyodide_browser.py
