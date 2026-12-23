@@ -569,6 +569,54 @@ configured in the <code class="docutils literal notranslate"><span class="pre">[
 </div>
 <p>Pass more pytest arguments after <code class="docutils literal notranslate"><span class="pre">--</span></code>, for example <code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">test</span> <span class="pre">fast</span> <span class="pre">--</span> <span class="pre">tests/model</span> <span class="pre">-k</span> <span class="pre">transform</span></code>.
 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> prints the commands without running them.</p>
+<p>Tests that run an external program for real carry a marker and skip, with the install command, where the
+program is missing: <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.ffmpeg</span></code> for video encoding and <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.tool(&quot;dot&quot;)</span></code> (any of
+<code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">d2</span></code>, <code class="docutils literal notranslate"><span class="pre">mmdc</span></code>, <code class="docutils literal notranslate"><span class="pre">plantuml</span></code>, <code class="docutils literal notranslate"><span class="pre">inkscape</span></code>, <code class="docutils literal notranslate"><span class="pre">latex</span></code>, <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>) for the diagram tools, TeX and Inkscape.
+Select them with <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">ffmpeg</span></code> or <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">tool</span></code>. Tests of the calling contract use stand-in programs instead
+and run everywhere.</p>
+</section>
+<section id="continuous-integration">
+<h4>Continuous integration<a class="headerlink" href="#continuous-integration" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> runs these jobs:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Job</p></th>
+<th class="head"><p>Runs</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quick</span></code></p></td>
+<td><p>Lint, stubs, type checks, notebook checks and the suite on one Python (pull requests skip <code class="docutils literal notranslate"><span class="pre">slow</span></code>)</p></td>
+<td><p>Every pull request and push</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">core</span></code></p></td>
+<td><p>An install without extras, and the <code class="docutils literal notranslate"><span class="pre">pure</span></code> tests with skia and uharfbuzz blocked, as in Pyodide</p></td>
+<td><p>Every pull request and push</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">full</span></code></p></td>
+<td><p>The suite on every supported Python on Linux, the oldest and newest on Windows and macOS</p></td>
+<td><p>Pushes to main (unless the merged pull request already passed it), by hand, and the <code class="docutils literal notranslate"><span class="pre">full-tests</span></code> label</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coverage</span></code></p></td>
+<td><p>The suite with a coverage report</p></td>
+<td><p>Pushes to main and by hand</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> tests, with ffmpeg installed</p></td>
+<td><p>Weekly, by hand, and the <code class="docutils literal notranslate"><span class="pre">ffmpeg-tests</span></code> label</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tools</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">tool</span></code> tests, with Graphviz, D2, the Mermaid CLI, PlantUML, Inkscape (under a virtual display) and TeX installed</p></td>
+<td><p>Weekly, by hand, and the <code class="docutils literal notranslate"><span class="pre">tools-tests</span></code> label</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">test</span></code> extra includes every optional library, <code class="docutils literal notranslate"><span class="pre">fonts</span></code> (brotli) and <code class="docutils literal notranslate"><span class="pre">video</span></code> (PyAV) among them, so their
+tests run in every job. A label runs its job on a pull request without the rest of the matrix; add it when
+a change touches what that job covers (the diagram importers, the Inkscape extensions, TeX math).</p>
 </section>
 </section>
 <section id="generated-content">
@@ -970,6 +1018,7 @@ skipped with the reason in the report.</p></li>
 <li><a class="reference internal" href="#developer-tools">Developer tools</a><ul>
 <li><a class="reference internal" href="#checking-a-change">Checking a change</a><ul>
 <li><a class="reference internal" href="#test-tiers">Test tiers</a></li>
+<li><a class="reference internal" href="#continuous-integration">Continuous integration</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#generated-content">Generated content</a></li>

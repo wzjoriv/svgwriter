@@ -40,6 +40,29 @@ $ python scripts/dev.py --help
 Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/model -k transform`.
 `--dry-run` prints the commands without running them.
 
+Tests that run an external program for real carry a marker and skip, with the install command, where the
+program is missing: `@pytest.mark.ffmpeg` for video encoding and `@pytest.mark.tool("dot")` (any of
+`dot`, `d2`, `mmdc`, `plantuml`, `inkscape`, `latex`, `dvisvgm`) for the diagram tools, TeX and Inkscape.
+Select them with `-m ffmpeg` or `-m tool`. Tests of the calling contract use stand-in programs instead
+and run everywhere.
+
+#### Continuous integration
+
+`.github/workflows/ci.yml` runs these jobs:
+
+| Job | Runs | When |
+|---|---|---|
+| `quick` | Lint, stubs, type checks, notebook checks and the suite on one Python (pull requests skip `slow`) | Every pull request and push |
+| `core` | An install without extras, and the `pure` tests with skia and uharfbuzz blocked, as in Pyodide | Every pull request and push |
+| `full` | The suite on every supported Python on Linux, the oldest and newest on Windows and macOS | Pushes to main (unless the merged pull request already passed it), by hand, and the `full-tests` label |
+| `coverage` | The suite with a coverage report | Pushes to main and by hand |
+| `ffmpeg` | The `ffmpeg` tests, with ffmpeg installed | Weekly, by hand, and the `ffmpeg-tests` label |
+| `tools` | The `tool` tests, with Graphviz, D2, the Mermaid CLI, PlantUML, Inkscape (under a virtual display) and TeX installed | Weekly, by hand, and the `tools-tests` label |
+
+The `test` extra includes every optional library, `fonts` (brotli) and `video` (PyAV) among them, so their
+tests run in every job. A label runs its job on a pull request without the rest of the matrix; add it when
+a change touches what that job covers (the diagram importers, the Inkscape extensions, TeX math).
+
 ### Generated content
 
 | Command | What it does |

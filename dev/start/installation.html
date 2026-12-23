@@ -532,7 +532,7 @@ the install commands and what works in the browser:</p>
 <td><p>arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fonts</span></code></p></td>
-<td><p>making and subsetting fonts, WOFF2</p></td>
+<td><p>making and subsetting fonts, WOFF2, web fonts in <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo</span></code></p></td>
 <td><p>shapely geometries in and out</p></td>
@@ -552,7 +552,10 @@ the install commands and what works in the browser:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
 <td><p>matplotlib figures and mathtext</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">widget</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">video</span></code></p></td>
+<td><p>MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">widget</span></code></p></td>
 <td><p>notebook panels (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>)</p></td>
 </tr>
 </tbody>
@@ -568,7 +571,7 @@ and PNG frames have built-in encoders.</p></li>
 <li><p><strong>LaTeX</strong> with <strong>dvisvgm</strong> for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> with real TeX (otherwise Ziamath or matplotlib’s mathtext).</p></li>
 <li><p><strong>Graphviz</strong> (<code class="docutils literal notranslate"><span class="pre">dot</span></code>), the <strong>Mermaid CLI</strong> (<code class="docutils literal notranslate"><span class="pre">mmdc</span></code>), <strong>PlantUML</strong> and <strong>D2</strong> for diagram files.</p></li>
 </ul>
-<p>Without the ffmpeg program, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">av</span></code> (PyAV) writes and reads MP4, WebM, MOV and MKV video in
+<p>Without the ffmpeg program, the <code class="docutils literal notranslate"><span class="pre">video</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[video]&quot;</span></code>, PyAV) writes and reads MP4, WebM, MOV and MKV video in
 Python; svgwriter uses it when ffmpeg is missing (<a class="reference internal" href="../guides/scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>).</p>
 <section id="the-command-line-on-its-own">
 <h2>The command line on its own<a class="headerlink" href="#the-command-line-on-its-own" title="Link to this heading">¶</a></h2>
