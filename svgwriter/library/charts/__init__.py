@@ -58,7 +58,7 @@ for _cls, _preview in (
                             height=140)),
         (Axis, {"domain": (0, 100), "size": 200}),
         (Legend, {"names": ["North", "South", "East"]}),
-        (ColorBar, {"ramp": "viridis", "domain": (0, 100), "size": 180}),
+        (ColorBar, {"colormap": "viridis", "domain": (0, 100), "size": 180}),
         (Title, {"title": "Revenue", "subtitle": "2026, by quarter"})):
     _describe_component(_cls, category="charts", preview=_preview)
 _COMPONENTS.seal()

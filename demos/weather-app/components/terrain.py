@@ -34,11 +34,11 @@ def heights(x: np.ndarray, z: np.ndarray) -> np.ndarray:
     return np.maximum(ground * np.clip(shore, 0, 1) + 0.06 * shore, 0.0)
 
 
-def terrain(towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color, coast_temperature: float,
+def terrain(towns: list[dict[str, str]], *, colormap: svg.colors.Colormap, sea: svg.Color, coast_temperature: float,
             width: float, height: float) -> tuple[scene3d.View3D, list[svg.Element]]:
     """The view and the town markers and labels placed on it with :meth:`~svgwriter.scene3d.View3D.project`.
 
-    Land cells take the *ramp* color of their temperature (its stops are degrees), *coast_temperature* at sea
+    Land cells take the *colormap* color of their temperature (its stops are degrees), *coast_temperature* at sea
     level and colder uphill; a flat *sea* covers the low ground, so the coast follows the height field.
     """
     across, deep = np.meshgrid(np.linspace(-1, 1, GRID), np.linspace(-1, 1, GRID))
@@ -46,7 +46,7 @@ def terrain(towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Colo
     cells = (ground[:-1, :-1] + ground[1:, 1:] + ground[:-1, 1:] + ground[1:, :-1]) / 4
     top = float(ground.max())
     warmth = coast_temperature - LAPSE * cells / top
-    colors = ramp.at(warmth).rgb
+    colors = colormap.at(warmth).rgb
     world = scene3d.World()
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),
                               face_colors=colors.reshape(-1, 3)))

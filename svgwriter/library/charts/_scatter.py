@@ -47,9 +47,9 @@ class Scatter(Chart):
         theme's first series color).
     width, height : float, optional
         Size of the whole chart. Defaults to 360 by 220.
-    colormap : Ramp or str or sequence of color, optional
-        The ramp for `color` values: a :class:`~svgwriter.colors.Ramp`, a registered one by name
-        (``svg.colors.ramps.list()`` lists them) or two or more colors. Defaults to "viridis".
+    colormap : Colormap or str or sequence of color, optional
+        The colormap for `color` values: a :class:`~svgwriter.colors.Colormap`, a registered one by name
+        (``svg.colors.colormaps.list()`` lists them) or two or more colors. Defaults to "viridis".
     x_scale, y_scale : {"linear", "log"}, optional
         Axis scales. Defaults to ``"linear"``.
     x_label, y_label : str, optional
