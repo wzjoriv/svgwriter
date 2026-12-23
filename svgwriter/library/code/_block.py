@@ -80,7 +80,7 @@ class CodeBlock(Group):
 
     See Also
     --------
-    svgwriter.frames.editor : A code editor window around a block.
+    svgwriter.mockups.Editor : A code editor window around a block.
     svgwriter.TextBlock : Wrapped prose.
 
     Notes

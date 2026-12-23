@@ -9,7 +9,7 @@ rain cells drift, on a seamless loop.
 
 What it shows:
 
-- The screens as layouts inside the built-in dark phone frame, `svg.frames.phone` (`components/phone.py`): a big
+- The screens as layouts inside the built-in dark phone mockup, `svg.mockups.Phone` (`components/phone.py`): a big
   temperature, an icon and an hourly strip in an `HStack`, with detail tiles in a `Grid` (`components/today.py`);
   the week as rows with range bars whose colors come from a `svg.colors.Colormap` of your own colors
   (`components/forecast.py`); and a rain radar with blurred rain cells, towns, a time line and a legend over a

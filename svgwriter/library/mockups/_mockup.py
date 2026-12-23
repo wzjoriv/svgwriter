@@ -175,14 +175,16 @@ class Mockup(Layout):
     **kwargs
         Attributes of the mockup's group (``id=``, ``opacity=``, ``transform=``); ``color_scheme="dark"`` shows
         the mockup and its content in the dark side of the theme (see :attr:`svgwriter.Element.color_scheme`).
+        ``fill=``, ``stroke=`` and ``stroke_width=`` paint a layout box (:attr:`~svgwriter.Layout.box`) the
+        size of the mockup behind it, kept through every redraw.
 
     Raises
     ------
     ValueError
         If `fit` or `shadow` is out of range, or the subclass finds the screen or the radius wrong.
     TypeError
-        For layout keywords that do not apply to a mockup (``padding=``, ``width=``, ``fill=``, ...), and for
-        former keywords (``screen=``, ``radius=``, ``dark=``), naming the current one.
+        For layout keywords that do not apply to a mockup (``padding=``, ``width=``, ``aspect_ratio=``, ...),
+        and for former keywords (``screen=``, ``radius=``, ``dark=``), naming the current one.
 
     See Also
     --------
