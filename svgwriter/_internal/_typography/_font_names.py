@@ -5,6 +5,7 @@ Family and style names read from a font's ``name`` table, typographic names firs
 from __future__ import annotations
 
 import struct
+from collections.abc import Sequence
 from typing import Any
 
 from ._font_constants import (
@@ -12,6 +13,7 @@ from ._font_constants import (
     COLLECTION_COUNT_AT,
     COLLECTION_TAG,
     ENGLISH_US,
+    FAMILY_IDENTIFIER,
     NAME_HEADER,
     NAME_PAIRS,
     NAME_PLATFORMS,
@@ -21,7 +23,45 @@ from ._font_constants import (
 )
 from ._font_match import axis_tag
 
-__all__ = ["face_count", "family_names"]
+__all__ = ["css_family", "face_count", "family_css", "family_names"]
+
+
+def css_family(name: str) -> str:
+    """A family name as CSS writes it: bare when it is a plain identifier, single-quoted otherwise.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._font_names import css_family
+    >>> css_family("Inter"), css_family("Segoe UI"), css_family("Noto Sans 3")
+    ('Inter', 'Segoe UI', "'Noto Sans 3'")
+    """
+    if FAMILY_IDENTIFIER.fullmatch(name):
+        return name
+    escaped = name.replace("\\", "\\\\").replace("'", "\\'")
+    return f"'{escaped}'"
+
+
+def family_css(families: Sequence[object]) -> str:
+    """A list of family names and typefaces as one CSS ``font-family`` value, in order.
+
+    Parameters
+    ----------
+    families : sequence
+        Family names (``str``) and objects with an ``svg_value()`` such as :class:`~svgwriter.Typeface`.
+
+    Returns
+    -------
+    str
+        The names separated by commas, each quoted when CSS needs it.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._font_names import family_css
+    >>> family_css(["Inter", "Noto Sans 3", "sans-serif"])
+    "Inter, 'Noto Sans 3', sans-serif"
+    """
+    return ", ".join(family.svg_value() if hasattr(family, "svg_value") else css_family(str(family))
+                     for family in families)
 
 
 def _decode(platform: int, raw: bytes) -> str:

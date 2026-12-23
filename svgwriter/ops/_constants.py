@@ -4,7 +4,6 @@ Constants for ``svgwriter.ops``: defaults, tables and patterns.
 
 from __future__ import annotations
 
-import re
 from typing import Final
 
 __all__ = [
@@ -37,7 +36,6 @@ __all__ = [
     "ENABLE_BACKGROUND",
     "ENGINE_PRIMITIVES",
     "EVENODD",
-    "FAMILY_IDENTIFIER",
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
@@ -211,7 +209,6 @@ SVGDOM_FEATURE: Final = "svgdom"
 
 DEFAULT_FAMILY: Final = "sans-serif"
 GLYPH_CACHE: Final = 8192
-FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
 
 WIREFRAME_COLOR: Final = "#0ea5e9"
 """Outline color of a wireframe."""

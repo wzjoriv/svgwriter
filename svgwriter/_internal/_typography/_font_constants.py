@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "FAMILY_IDENTIFIER",
     "AXIS_OPTICAL",
     "AXIS_SLANT",
     "AXIS_WEIGHT",
@@ -153,3 +154,5 @@ BIDI_EUROPEAN_NUMBER: Final = "EN"
 BIDI_ARABIC_NUMBER: Final = "AN"
 BIDI_SPACING_MARK: Final = "NSM"
 """Unicode bidirectional classes (``unicodedata.bidirectional``) the bidi resolution tells apart."""
+FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
+"""A family name CSS reads without quotes: identifiers separated by single spaces."""

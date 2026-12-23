@@ -149,10 +149,13 @@ joined = svg.text("office affine fluffy", x=0, y=80, font_family="Calibri", font
 
 ## Fonts and scripts
 
-`font_family` names are looked up among the installed system fonts. When the chosen font has no glyph
-for a character, layout falls back per character to a system font that has one, as browsers do, so
-Hindi, Bengali, Urdu, Chinese, Japanese and other scripts render with any family; `xml:lang` (for
-example `"zh"` or `"ja"`) steers that choice for shared CJK characters.
+`font_family` names are looked up among the registered and installed fonts; it takes one name, a CSS
+list (`"Inter, 'Segoe UI', sans-serif"`) or a Python list of names and typefaces
+(`["Inter", stickers, "sans-serif"]`). When the chosen font has no glyph for a character, layout falls
+back per character, as browsers do: first to the later families of the list, so an emoji or symbol font
+listed after a text font draws its own characters, then to a system font that has one, so Hindi,
+Bengali, Urdu, Chinese, Japanese and other scripts render with any family; `xml:lang` (for example
+`"zh"` or `"ja"`) steers that choice for shared CJK characters.
 
 ### The bundled font
 

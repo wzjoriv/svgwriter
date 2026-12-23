@@ -127,3 +127,27 @@ def test_strokes_and_opacity_become_layers() -> None:
     layers = svg.fonts.emoji("o", size=100, font=fb.typeface())
     assert [layer.get("fill") for layer in layers] == ["#ffff00", "#000000"]
     assert float(str(layers[0].get("fill-opacity"))) == pytest.approx(0.5, abs=0.01)
+
+
+TIGER = "\U0001f42f"
+
+
+@pytest.mark.parametrize("families", [["sans-serif", "Test Colors"], "sans-serif, 'Test Colors'",
+                                      "Arial, 'Test Colors', serif"])
+def test_a_later_family_of_the_list_draws_the_characters_the_first_lacks(families: object) -> None:
+    fb = _builder()
+    fb.glyph(TIGER, _flag())
+    face = fb.typeface()
+    doc = svg.Document(220, 100)
+    text = doc.text(f"x{TIGER}", x=0, y=80, font_size=100, font_family=families)
+    assert "Test Colors" in str(text.get("font-family"))
+    left = text.bbox.x + 0.5 * svg.text("x", font_size=100, font_family="sans-serif").bbox.width
+    reds = (doc.rasterize()[..., :3] == RED).all(axis=-1)
+    assert reds[:, int(left) + 5:].any(), face.name
+
+
+def test_a_list_of_families_and_typefaces_is_one_css_value() -> None:
+    face = _builder().typeface()
+    text = svg.text("a", font_family=["Segoe UI", face, "Noto Sans 3", "sans-serif"])
+    assert text.get("font-family") == "Segoe UI, Test Colors, 'Noto Sans 3', sans-serif"
+    assert text.bbox is not None
