@@ -778,6 +778,44 @@
 
         <span class="k">return</span> <span class="n">spaced_box</span><span class="p">(</span><span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"visual"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_visual_bbox</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layout_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The box a parent layout measures this element by, in parent coordinates.</span>
+
+<span class="sd">        Stacks, grids and the other layouts place and space each child by this box. It is</span>
+<span class="sd">        :attr:`visual_bbox` unless the element says otherwise: a layout with a set size or a :attr:`box`</span>
+<span class="sd">        is held to that box on those axes, so its children's shadows paint outside it without moving its</span>
+<span class="sd">        neighbors, and a chart part takes the room its marks and labels need. An element class sets its</span>
+<span class="sd">        own by overriding ``_layout_bbox()``, which returns the box in parent coordinates or None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BBox or None</span>
+<span class="sd">            The box, or None when nothing is measured.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        visual_bbox : The box of what is painted.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.rect(0, 0, 40, 20)</span>
+<span class="sd">        &gt;&gt;&gt; card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)</span>
+<span class="sd">        &gt;&gt;&gt; card.layout_bbox == card.visual_bbox</span>
+<span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; held = svg.VStack(card, width=40, height=20)</span>
+<span class="sd">        &gt;&gt;&gt; held.layout_bbox, held.visual_bbox</span>
+<span class="sd">        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=25.0))</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_box</span>
+
+        <span class="k">return</span> <span class="n">spaced_box</span><span class="p">(</span><span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"layout"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_bbox</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_layout_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compute :attr:`layout_bbox`: :attr:`visual_bbox`, unless a class overrides this."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">visual_bbox</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_visual_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Compute :attr:`visual_bbox`; layout frames override this."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">settle_parent</span>
