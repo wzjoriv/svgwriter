@@ -447,6 +447,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     images: list[tuple[int, Any, Any]] = []
     texts: list[Any] = []
     text_at: list[int] = []
+    kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
@@ -456,13 +457,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
             continue
         if keep_text is not None and isinstance(leaf, Text):
-            from ._text_runs import runs_of
-
-            placement, opacity = ancestry(leaf, root)
-            with document._prepared():
-                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
-            texts += runs
-            text_at += [len(items)] * len(runs)
+            kept.append((leaf, len(items)))
             continue
         if not isinstance(leaf, PathOperand):
             skipped.append(f"<{leaf.tag}>")
@@ -499,6 +494,15 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             source=leaf,
             layer=_layer_of(leaf, refs),
         ))
+    if kept:
+        from ._text_runs import runs_of
+
+        with document._prepared():
+            for leaf, at in kept:
+                placement, opacity = ancestry(leaf, root)
+                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+                texts += runs
+                text_at += [at] * len(runs)
     if layers:
         _report_unshaped(document)
     skipped += sorted(effect_owners)
