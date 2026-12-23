@@ -508,6 +508,45 @@ a <code class="docutils literal notranslate"><span class="pre">str</span></code>
 </tbody>
 </table>
 </div>
+<p>Some applications paste their own shapes only from their own data. Those formats are opt-in: <code class="docutils literal notranslate"><span class="pre">copy</span></code>
+writes them only when you name them, since they travel in the same system slot as plain text (or as
+SVG) and copying them by default would replace it:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>Written as</p></th>
+<th class="head"><p>Pastes as</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">application/vnd.excalidraw.clipboard+json</span></code></p></td>
+<td><p>Excalidraw’s clipboard JSON (<code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;excalidraw/clipboard&quot;</span></code>), from the Excalidraw export, in the text slot</p></td>
+<td><p>Excalidraw shapes, text and images</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">application/vnd.jgraph.mxfile</span></code></p></td>
+<td><p>draw.io’s clipboard text (a URL-encoded <code class="docutils literal notranslate"><span class="pre">&lt;mxGraphModel&gt;</span></code>), from the draw.io export, in the text slot</p></td>
+<td><p>draw.io cells: shapes, connectors glued to them, labels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image/x-inkscape-svg</span></code></p></td>
+<td><p>the SVG markup, under Inkscape’s own name (<code class="docutils literal notranslate"><span class="pre">org.inkscape.svg</span></code> on macOS)</p></td>
+<td><p>Inkscape objects (Inkscape also pastes plain <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image/emf</span></code></p></td>
+<td><p>the EMF export, as a Windows metafile (<code class="docutils literal notranslate"><span class="pre">CF_ENHMETAFILE</span></code>; <code class="docutils literal notranslate"><span class="pre">image/x-emf</span></code> on Linux)</p></td>
+<td><p>a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.excalidraw.clipboard+json"</span><span class="p">])</span>  <span class="c1"># then paste in Excalidraw</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.jgraph.mxfile"</span><span class="p">])</span>              <span class="c1"># then paste in draw.io</span>
+</pre></div>
+</div>
+<p>Copy them on their own: Excalidraw and draw.io paste a picture first whenever the clipboard has one, and
+two formats that share a slot can’t go together (<code class="docutils literal notranslate"><span class="pre">copy</span></code> raises <code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code> naming both). Pasting goes
+the other way without asking: what Excalidraw or draw.io copied arrives as text, and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
+recognizes it and reads their shapes.</p>
 <p>Pick formats with <code class="docutils literal notranslate"><span class="pre">formats=</span></code>, a list of MIME types; the order does not matter, since they are always
 written richest first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>          <span class="c1"># a picture only</span>
@@ -531,9 +570,9 @@ and nothing read until you ask. Formats svgwriter does not know are there too, u
 <span class="n">clip</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>               <span class="c1"># {'image/svg+xml': 694, 'image/png': 3645, ...}</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> converts the richest format that can become <code class="docutils literal notranslate"><span class="pre">T</span></code>, so a drawing copied from Inkscape or
-PowerPoint comes back as a document and a screenshot as an image:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ... whichever is there</span>
+<p><code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> converts the richest format that can become <code class="docutils literal notranslate"><span class="pre">T</span></code>, so a drawing copied from Inkscape,
+Excalidraw, draw.io or PowerPoint comes back as a document and a screenshot as an image:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ..., then text it recognizes</span>
 <span class="n">photo</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>                              <span class="c1"># PNG, JPEG, TIFF, GIF, a Windows bitmap</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>                                    <span class="c1"># text</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>       <span class="c1"># this format only</span>
@@ -586,7 +625,9 @@ converters from the raw bytes, and a rank.</p>
 </div>
 <p>Names default to the MIME type on Windows (a registered clipboard format) and Linux; give <code class="docutils literal notranslate"><span class="pre">macos=</span></code> the
 uniform type identifiers for macOS, and <code class="docutils literal notranslate"><span class="pre">platforms=</span></code> to limit where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it (formats are read
-wherever their names appear). Packages register formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code> entry-point
+wherever their names appear). <code class="docutils literal notranslate"><span class="pre">opt_in=True</span></code> makes <code class="docutils literal notranslate"><span class="pre">copy</span></code> write it only when named in <code class="docutils literal notranslate"><span class="pre">formats=</span></code>; a format
+that shares system names with another should be opt-in, and on paste the shared name is listed under the
+format that is not. Packages register formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code> entry-point
 group, whose object is a <code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code>.</p>
 </section>
 </section>

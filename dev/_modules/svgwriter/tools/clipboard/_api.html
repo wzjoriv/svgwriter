@@ -488,6 +488,11 @@
 <span class="sd">    page's clipboard takes the types it supports, PNG, HTML and text everywhere; call it from a click or key</span>
 <span class="sd">    press, as browsers allow copying only then.</span>
 
+<span class="sd">    Opt-in formats go on only when named: ``formats=["application/vnd.excalidraw.clipboard+json"]`` copies</span>
+<span class="sd">    elements Excalidraw pastes as its own shapes, ``formats=["application/vnd.jgraph.mxfile"]`` cells draw.io</span>
+<span class="sd">    pastes as its own; both travel as plain text, and those apps take a picture first when one is there,</span>
+<span class="sd">    so copy them alone.</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    obj : Document, Element, Image, str or list</span>
@@ -507,7 +512,7 @@
 <span class="sd">    ------</span>
 <span class="sd">    ClipboardError</span>
 <span class="sd">        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program), a named format</span>
-<span class="sd">        does not fit *obj*, or none does.</span>
+<span class="sd">        does not fit *obj*, none does, or two named formats travel under the same system name.</span>
 <span class="sd">    UnknownNameError</span>
 <span class="sd">        If a name in *formats* is not a registered clipboard format.</span>
 
@@ -522,15 +527,21 @@
 <span class="sd">    &gt;&gt;&gt; with using(MemoryBackend()):</span>
 <span class="sd">    ...     svg.clipboard.copy(svg.rect(0, 0, 20, 10), formats=["text/plain", "image/svg+xml"])</span>
 <span class="sd">    ['image/svg+xml', 'text/plain']</span>
+<span class="sd">    &gt;&gt;&gt; with using(MemoryBackend()):</span>
+<span class="sd">    ...     svg.clipboard.copy(svg.rect(0, 0, 20, 10), formats=["application/vnd.excalidraw.clipboard+json"])</span>
+<span class="sd">    ...     svg.clipboard.paste()["text/plain"][:32]</span>
+<span class="sd">    ['application/vnd.excalidraw.clipboard+json']</span>
+<span class="sd">    b'{"type": "excalidraw/clipboard",'</span>
 <span class="sd">    """</span>
     <span class="n">backend</span> <span class="o">=</span> <span class="n">_backends</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
     <span class="n">chosen</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">formats</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="p">)</span> <span class="k">for</span> <span class="n">mime</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">]</span>
-    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">()</span> <span class="k">if</span> <span class="n">_writable</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">backend</span><span class="p">)]</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">()</span> <span class="k">if</span> <span class="n">_writable</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">opt_in</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">chosen</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">_writable</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">backend</span><span class="p">)]</span>
         <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ClipboardError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2"> can't be written on </span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">entries</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="o">-</span><span class="n">entry</span><span class="o">.</span><span class="n">rank</span><span class="p">)</span>
+        <span class="n">_check_slots</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)</span>
     <span class="n">source</span> <span class="o">=</span> <span class="n">_source</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
     <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">written</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -552,6 +563,17 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_writable</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span><span class="p">,</span> <span class="n">backend</span><span class="p">:</span> <span class="n">_backends</span><span class="o">.</span><span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether copying writes *entry* through *backend*: offered on its system, under a name it takes."""</span>
     <span class="k">return</span> <span class="n">entry</span><span class="o">.</span><span class="n">offered_on</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">accepts</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_slots</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ClipboardFormat</span><span class="p">],</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise when two formats asked for would land under one system name, the second replacing the first."""</span>
+    <span class="n">taken</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">platform</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">taken</span> <span class="ow">and</span> <span class="n">taken</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">!=</span> <span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ClipboardError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">taken</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="si">}</span><span class="s2"> both travel as </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> on </span><span class="si">{</span><span class="n">platform</span><span class="si">}</span><span class="s2">; "</span>
+                                     <span class="sa">f</span><span class="s2">"copy one of them"</span><span class="p">)</span>
+            <span class="n">taken</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">mime</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_written</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">strict</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -599,7 +621,7 @@
 <span class="sd">    """</span>
     <span class="n">backend</span> <span class="o">=</span> <span class="n">_backends</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
     <span class="n">known</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">opt_in</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">preference</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)):</span>
             <span class="n">known</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">preference</span><span class="p">,</span> <span class="n">entry</span><span class="p">))</span>
     <span class="n">best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ClipboardFormat</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>

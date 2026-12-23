@@ -576,41 +576,53 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-color.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>EPS / PostScript</p></td>
+<tr class="row-odd"><td><p>EMF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.emf</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>—</p></td>
+<td><p>Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); <code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter</p></td>
 </tr>
-<tr class="row-even"><td><p>TikZ</p></td>
+<tr class="row-odd"><td><p>TikZ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> <code class="docutils literal notranslate"><span class="pre">.tex</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> is a <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> to <code class="docutils literal notranslate"><span class="pre">\input</span></code>; <code class="docutils literal notranslate"><span class="pre">.tex</span></code> (or <code class="docutils literal notranslate"><span class="pre">standalone=True</span></code>) a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>DXF</p></td>
+<tr class="row-even"><td><p>DXF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>CAD polylines in mm, one DXF layer per <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (else per color); import reads lines, polylines, circles, arcs, ellipses and layers</p></td>
 </tr>
-<tr class="row-even"><td><p>HPGL</p></td>
+<tr class="row-odd"><td><p>HPGL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.hpgl</span></code> <code class="docutils literal notranslate"><span class="pre">.plt</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>pen plotters and cutters, one pen per layer (else per color), <code class="docutils literal notranslate"><span class="pre">pens</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>G-code</p></td>
+<tr class="row-even"><td><p>G-code</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.gcode</span></code> <code class="docutils literal notranslate"><span class="pre">.nc</span></code> <code class="docutils literal notranslate"><span class="pre">.ngc</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mode=&quot;mill&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;laser&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">feed</span></code>, <code class="docutils literal notranslate"><span class="pre">cut_z</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>; one pass per layer, <code class="docutils literal notranslate"><span class="pre">feeds</span></code>, <code class="docutils literal notranslate"><span class="pre">powers</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Excalidraw</p></td>
+<tr class="row-odd"><td><p>Excalidraw</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.excalidraw</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
 <td><p>writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>draw.io</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.drawio</span></code> <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape’s label; groups, layers, links, one page per document (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code> are pictures that carry the diagram; <code class="docutils literal notranslate"><span class="pre">compressed=True</span></code>; import reads draw.io’s shapes, stencils, edges with waypoints, labels, groups and compressed pages (also <code class="docutils literal notranslate"><span class="pre">.dio</span></code>) (<a class="reference internal" href="diagrams-and-office.html#draw-io"><span class="std std-ref">draw.io</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>GeoJSON</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.geojson</span></code></p></td>
@@ -699,7 +711,7 @@
 </tbody>
 </table>
 </div>
-<p>Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats, which
+<p>Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
 work from a flattened copy of the drawing; <a class="reference internal" href="diagrams-and-office.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Diagrams and Office files</span></a>
 says what each does with them (<code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>). Word, PowerPoint and Excel need the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra.</p>
 <p>Options are checked before anything is written or read. A misspelled name raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> with the
@@ -712,7 +724,7 @@ groups and counts it:</p>
 </div>
 <p>Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
 SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated GIF, APNG and WebP;
-links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw the document as written
+links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other formats draw the document as written
 (<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped. A format class
 declares what it keeps with <code class="docutils literal notranslate"><span class="pre">interactive=</span></code>, <code class="docutils literal notranslate"><span class="pre">animated=</span></code> and <code class="docutils literal notranslate"><span class="pre">links=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone.</p>
@@ -741,7 +753,7 @@ remain ordinary groups, so the drawing looks the same.</p>
 <h2>Opening files: how the format is chosen<a class="headerlink" href="#opening-files-how-the-format-is-chosen" title="Link to this heading">¶</a></h2>
 <p>Every readable format recognizes its own data from the first bytes: magic numbers for binary files (PNG,
 JPEG, GIF, WebP, BMP, TIFF, PNM, ICO, ICNS, PDF, PostScript, the ZIP parts of PowerPoint and Word) and
-the header for text (an <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> root, gzipped too; an HTML page; Excalidraw JSON; DXF sections; HPGL and
+the header for text (an <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> root, gzipped too; an HTML page; Excalidraw JSON; a draw.io <code class="docutils literal notranslate"><span class="pre">&lt;mxfile&gt;</span></code> or its clipboard text; DXF sections; HPGL and
 G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
 requirement:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
@@ -771,7 +783,7 @@ a <code class="docutils literal notranslate"><span class="pre">UserWarning</span
 so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect(data)</span></code> returns the
 format, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when nothing recognizes the content.</p>
 <p>Formats are asked by <code class="docutils literal notranslate"><span class="pre">priority</span></code>, highest first: binary signatures (100); markup and structured text
-(SVG, HTML, Excalidraw, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
+(SVG, HTML, Excalidraw, draw.io, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
 heuristic: only shape and <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> connection lines); Markdown (-100, a <code class="docutils literal notranslate"><span class="pre">#</span></code> heading first, the fallback when
 nothing else matches). Plain text is never detected; read it with <code class="docutils literal notranslate"><span class="pre">format=&quot;text&quot;</span></code>. One overlap is by
 design: a D2 file that opens with a <code class="docutils literal notranslate"><span class="pre">#</span></code> comment also looks like Markdown, and D2 wins.</p>
@@ -795,6 +807,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <th class="head"><p>Word</p></th>
 <th class="head"><p>Excel</p></th>
 <th class="head"><p>Excalidraw</p></th>
+<th class="head"><p>draw.io</p></th>
 <th class="head"><p>DXF, HPGL, G-code</p></th>
 </tr>
 </thead>
@@ -809,6 +822,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>picture</p></td>
 <td><p>yes</p></td>
+<td><p>yes</p></td>
 <td><p>outline only</p></td>
 </tr>
 <tr class="row-odd"><td><p>linear, radial gradient</p></td>
@@ -821,6 +835,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes (radial approximate)</p></td>
 <td><p>picture</p></td>
 <td><p>average color (reported)</p></td>
+<td><p>two colors along a side, or radial (more stops and slanted ones reported)</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-even"><td><p>pattern</p></td>
@@ -832,6 +847,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>shapes</p></td>
 <td><p>shapes</p></td>
 <td><p>picture</p></td>
+<td><p>shapes</p></td>
 <td><p>shapes</p></td>
 <td><p>outlines</p></td>
 </tr>
@@ -845,6 +861,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>picture</p></td>
 <td><p>yes</p></td>
+<td><p>yes</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-even"><td><p>dashes</p></td>
@@ -857,6 +874,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>picture</p></td>
 <td><p>dashed style</p></td>
+<td><p>yes</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-odd"><td><p>caps, joins</p></td>
@@ -869,6 +887,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>picture</p></td>
 <td><p>round</p></td>
+<td><p>draw.io’s own</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-even"><td><p>fill, stroke opacity</p></td>
@@ -881,6 +900,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>picture</p></td>
 <td><p>one per element</p></td>
+<td><p>yes</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-odd"><td><p>group opacity</p></td>
@@ -893,6 +913,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>per shape</p></td>
 <td><p>picture</p></td>
 <td><p>per element</p></td>
+<td><p>per shape</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-even"><td><p>clipping</p></td>
@@ -906,6 +927,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>picture</p></td>
 <td><p>shapes</p></td>
 <td><p>shapes</p></td>
+<td><p>shapes</p></td>
 </tr>
 <tr class="row-odd"><td><p>masks</p></td>
 <td><p>yes</p></td>
@@ -913,6 +935,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes (pixels), read back as masks</p></td>
 <td><p>picture (one-bit mask, edges blended onto white)</p></td>
 <td><p>skipped (reported)</p></td>
+<td><p>picture</p></td>
 <td><p>picture</p></td>
 <td><p>picture</p></td>
 <td><p>picture</p></td>
@@ -929,6 +952,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>picture</p></td>
 <td><p>picture</p></td>
 <td><p>picture</p></td>
+<td><p>picture</p></td>
 <td><p>skipped (reported)</p></td>
 </tr>
 <tr class="row-odd"><td><p>text</p></td>
@@ -941,6 +965,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>text boxes</p></td>
 <td><p>picture</p></td>
 <td><p>text</p></td>
+<td><p>text and shape labels</p></td>
 <td><p>outlines</p></td>
 </tr>
 <tr class="row-even"><td><p>images</p></td>
@@ -952,6 +977,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>pictures</p></td>
 <td><p>pictures</p></td>
 <td><p>picture</p></td>
+<td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>skipped (reported)</p></td>
 </tr>
@@ -966,6 +992,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>picture</p></td>
 <td><p>applied</p></td>
 <td><p>applied</p></td>
+<td><p>applied</p></td>
 </tr>
 <tr class="row-even"><td><p>markers</p></td>
 <td><p>yes</p></td>
@@ -977,6 +1004,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>shapes</p></td>
 <td><p>picture</p></td>
 <td><p>shapes</p></td>
+<td><p>arrowheads on connectors, shapes elsewhere</p></td>
 <td><p>outlines</p></td>
 </tr>
 <tr class="row-odd"><td><p>LaTeX formulas</p></td>
@@ -990,6 +1018,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>picture</p></td>
 <td><p>outlines</p></td>
 <td><p>outlines</p></td>
+<td><p>outlines</p></td>
 </tr>
 <tr class="row-even"><td><p>SMIL animation</p></td>
 <td><p>yes</p></td>
@@ -998,6 +1027,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
 <td><p>slide effects, both ways</p></td>
+<td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
@@ -1013,6 +1043,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>drawn flat</p></td>
 <td><p>picture</p></td>
 <td><p>drawn flat</p></td>
+<td><p>draw.io layers, both ways</p></td>
 <td><p>DXF, HPGL and G-code layers, both ways</p></td>
 </tr>
 <tr class="row-even"><td><p>links</p></td>
@@ -1024,6 +1055,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>on shapes, both ways</p></td>
 <td><p>no (reported)</p></td>
 <td><p>no (reported)</p></td>
+<td><p>yes, both ways</p></td>
 <td><p>yes, both ways</p></td>
 <td><p>no (reported)</p></td>
 </tr>
@@ -1038,6 +1070,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>picture</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
+<td><p>yes</p></td>
 </tr>
 </tbody>
 </table>
@@ -1048,7 +1081,8 @@ that time instead, and <code class="docutils literal notranslate"><span class="p
 PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> outlines with their paints, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>,
 gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimeters comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
-record; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> (the first frame of an animation). Reading a file and writing it
+record; draw.io gives rectangles, ellipses and paths, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> and connectors glued to their
+shapes; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.</p>
 <p>PowerPoint keeps SMIL as slide effects; the table of what carries over is under
 <a class="reference internal" href="diagrams-and-office.html#slide-effects"><span class="std std-ref">Slide effects</span></a>.</p>
@@ -1132,6 +1166,10 @@ same but are shapes. Only raster formats turn text into pixels.</p>
 </tr>
 <tr class="row-odd"><td><p>Excalidraw</p></td>
 <td><p>everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil)</p></td>
+<td><p>nothing</p></td>
+</tr>
+<tr class="row-even"><td><p>draw.io</p></td>
+<td><p>everything, as text cells with font, size, weight, style, color, opacity and rotation; a text centered on a shape as its label</p></td>
 <td><p>nothing</p></td>
 </tr>
 </tbody>

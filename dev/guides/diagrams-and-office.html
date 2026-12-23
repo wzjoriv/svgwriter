@@ -454,7 +454,7 @@
           <section id="diagrams-and-office-files">
 <h1>Diagrams and Office files<a class="headerlink" href="#diagrams-and-office-files" title="Link to this heading">¶</a></h1>
 <p>Diagram languages come in through their own tools, graph libraries draw straight into a document, and
-PowerPoint, Word and Excel files go both ways.
+draw.io diagrams and PowerPoint, Word and Excel files go both ways.
 Saving and the other formats are in <a class="reference internal" href="export.html"><span class="std std-doc">Export and import</span></a>.</p>
 <section id="diagrams">
 <h2>Diagrams<a class="headerlink" href="#diagrams" title="Link to this heading">¶</a></h2>
@@ -502,6 +502,58 @@ attributes and any other node payload is the label (any other edge payload the w
 <code class="docutils literal notranslate"><span class="pre">&quot;sugiyama&quot;</span></code> or rustworkx <code class="docutils literal notranslate"><span class="pre">&quot;spiral&quot;</span></code>; an unknown name lists the choices), ready positions
 (<code class="docutils literal notranslate"><span class="pre">{node:</span> <span class="pre">(x,</span> <span class="pre">y)}</span></code>, an igraph <code class="docutils literal notranslate"><span class="pre">Layout</span></code>, a rustworkx <code class="docutils literal notranslate"><span class="pre">Pos2DMapping</span></code>), or a function of the graph
 returning them. <code class="docutils literal notranslate"><span class="pre">seed=</span></code> makes random layouts reproducible.</p>
+</section>
+<section id="draw-io">
+<span id="drawio"></span><h2>draw.io<a class="headerlink" href="#draw-io" title="Link to this heading">¶</a></h2>
+<p>draw.io (diagrams.net) files go both ways, and every part stays editable in draw.io:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dae8fc"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#6c8ebf"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">ask</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">ask</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span> <span class="o">+</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#d5e8d4"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#82b366"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">)</span>
+
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>          <span class="c1"># open it in draw.io and move the boxes: the arrow follows</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio.svg"</span><span class="p">)</span>      <span class="c1"># an SVG picture that draw.io also opens as the diagram</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-1.svg" />
+</figcaption>
+</figure>
+<p>What the writer makes of each part:</p>
+<ul class="simple">
+<li><p>Rectangles (rounded ones too) and ellipses stay draw.io rectangles and ellipses. Any other outline
+becomes a shape of its own (an inline stencil) that keeps its curves and still takes draw.io’s fill,
+line color, line width and resizing. An open path of straight segments becomes a line.</p></li>
+<li><p>A connector (<code class="docutils literal notranslate"><span class="pre">doc.line(a,</span> <span class="pre">b)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.path(a,</span> <span class="pre">b,</span> <span class="pre">kind=&quot;elbow&quot;)</span></code>) whose two ends are drawn becomes an edge
+glued to them, with its markers as draw.io arrowheads; an elbow keeps where it leaves and meets each
+shape and its bends.</p></li>
+<li><p>A text centered on the shape drawn just before it (a node and its name, in the same group) becomes that
+shape’s label; other text becomes text cells with its font, size, weight, style, color and rotation,
+set so the baseline stays where it was.</p></li>
+<li><p>A group of two or more shapes becomes a draw.io group, each <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> a draw.io layer (hidden and
+locked kept), each link a link, each picture a picture, and each document of a list a page named by
+its <code class="docutils literal notranslate"><span class="pre">accessible_title</span></code> (else <code class="docutils literal notranslate"><span class="pre">Page-1</span></code>, <code class="docutils literal notranslate"><span class="pre">Page-2</span></code>, …).</p></li>
+<li><p>Gradients become draw.io’s two-color gradients along a side or radial ones, filters and masks pictures
+(<code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>), and markers off connectors, patterns and clipping plain shapes. The export’s
+report says what changed.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">compressed=True</span></code> compresses each page as older draw.io versions do. <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> writes the SVG of the
+first page with the whole diagram in its <code class="docutils literal notranslate"><span class="pre">content</span></code> attribute, and <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code> the PNG with the diagram
+in a text chunk: pictures everywhere, diagrams in draw.io. Other programs read the SVG as the SVG it is.</p>
+<p>Reading takes <code class="docutils literal notranslate"><span class="pre">.drawio</span></code> (and <code class="docutils literal notranslate"><span class="pre">.dio</span></code>) files with plain or compressed pages, <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code>
+and draw.io’s clipboard text, <code class="docutils literal notranslate"><span class="pre">page=</span></code> choosing the page (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads them all). Rectangles,
+ellipses, rhombuses, triangles, hexagons, parallelograms, cylinders, documents, notes, clouds, actors and
+the other common shapes are drawn from their outlines, inline stencils from their paths, labels as text by
+their alignment and spacing, edges between two shapes as connectors glued to them, other edges as paths
+through their waypoints, with arrowheads as markers. Groups and containers become groups, layers
+<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s, links links. Shapes from draw.io’s online libraries (AWS, Azure, …) come in as their boxes
+with their labels, and rich-text labels as plain text; the report lists them. A file svgwriter wrote
+keeps its page; any other diagram is fitted to its drawing.</p>
 </section>
 <section id="office-files">
 <h2>Office files<a class="headerlink" href="#office-files" title="Link to this heading">¶</a></h2>
@@ -552,7 +604,7 @@ rightmost shape (Word records no width for it). Links are dropped, and reported.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
 </figure>
 <p>Formulas made with <code class="docutils literal notranslate"><span class="pre">svg.math</span></code> (LaTeX, MathML or AsciiMath) remember their source, so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
@@ -571,7 +623,7 @@ comes back as its characters.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-3-0.svg" />
 </figure>
 <p>Without the extra these formats raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command.</p>
 </section>
@@ -618,15 +670,16 @@ dropped, and listed in the export’s one report (see below).</p>
 </section>
 <section id="pictures-where-an-effect-has-no-shape">
 <h2>Pictures where an effect has no shape<a class="headerlink" href="#pictures-where-an-effect-has-no-shape" title="Link to this heading">¶</a></h2>
-<p>TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
+<p>TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+filters cannot be. PowerPoint, Word, Excalidraw, draw.io and EPS draw an element with a filter or mask as a
 picture of how it looks, placed over the element’s painted area (a drop shadow’s picture is larger than
 its shape); everything else stays editable. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">fallback=&quot;drop&quot;)</span></code> keeps those elements as shapes
 without the effect instead, exactly as before, and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the pictures’ resolution (192 by default).
 Text stays editable text, so a filter on text (a neon glow) is dropped.</p>
 <ul class="simple">
 <li><p><strong>Excalidraw</strong> embeds each picture as an image element with its file.</p></li>
+<li><p><strong>draw.io</strong> embeds each picture as an image cell.</p></li>
 <li><p><strong>EPS</strong> writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
 under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.</p></li>
 <li><p><strong>TikZ</strong>, <strong>DXF</strong>, <strong>HPGL</strong> and <strong>G-code</strong> cannot hold pictures, so they keep the shapes without the
@@ -644,7 +697,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-and-office-4-0.svg" />
 </figure>
 </section>
 </section>
@@ -707,6 +760,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
 <li><a class="reference internal" href="#">Diagrams and Office files</a><ul>
 <li><a class="reference internal" href="#diagrams">Diagrams</a></li>
 <li><a class="reference internal" href="#graphs">Graphs</a></li>
+<li><a class="reference internal" href="#draw-io">draw.io</a></li>
 <li><a class="reference internal" href="#office-files">Office files</a></li>
 <li><a class="reference internal" href="#slide-effects">Slide effects</a></li>
 <li><a class="reference internal" href="#pictures-where-an-effect-has-no-shape">Pictures where an effect has no shape</a></li>
