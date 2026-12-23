@@ -128,7 +128,7 @@ def test_top_level_typos_suggest() -> None:
 
 def _kinds() -> dict[str, Registry[object]]:
     """Every registry under ``svg.registry`` by kind."""
-    return {name: getattr(svg.registry, name) for name in svg.registry.__all__ if name.islower()}
+    return {name: getattr(svg.registry, name) for name in svg.registry.list()}
 
 
 def _registries() -> list[Registry[object]]:
