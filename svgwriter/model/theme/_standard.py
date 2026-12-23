@@ -5,7 +5,6 @@ fragments it includes) and the other families, read from the package on first us
 
 from __future__ import annotations
 
-import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cache
@@ -61,13 +60,28 @@ def builtin_text(name: str) -> str:
     return _resource(f"{BUILTIN_DIR}/{name}{THEME_FILE_SUFFIX}")
 
 
+def _loads(text: str, path: str) -> dict[str, Any]:
+    """Parse a package TOML file: with the standard library's ``tomllib`` where it has one (Python 3.11 on)."""
+    try:
+        import tomllib
+    except ImportError:
+        import tomlkit
+        from tomlkit.exceptions import TOMLKitError
+
+        try:
+            return tomlkit.parse(text).unwrap()
+        except TOMLKitError as error:
+            raise ThemeError(f"svgwriter/{path}: {error}") from None
+    try:
+        return tomllib.loads(text)
+    except tomllib.TOMLDecodeError as error:
+        raise ThemeError(f"svgwriter/{path}: {error}") from None
+
+
 @cache
 def builtin_data(name: str) -> Mapping[str, Any]:
-    """Built-in theme *name*'s file, parsed (stdlib ``tomllib``) once."""
-    try:
-        return MappingProxyType(tomllib.loads(builtin_text(name)))
-    except tomllib.TOMLDecodeError as error:
-        raise ThemeError(f"svgwriter/{BUILTIN_DIR}/{name}.toml: {error}") from None
+    """Built-in theme *name*'s file, parsed once."""
+    return MappingProxyType(_loads(builtin_text(name), f"{BUILTIN_DIR}/{name}{THEME_FILE_SUFFIX}"))
 
 
 def flat_table(table: Mapping[str, Any], where: str, prefix: str = "") -> dict[str, Any]:
@@ -121,10 +135,7 @@ def standard() -> Standard:
     owners: dict[str, str] = {}
     _layer(data, DEFAULT_THEME, roles, dimensions, schema, owners)
     for path in data.get("include", ()):
-        try:
-            fragment = tomllib.loads(_resource(path))
-        except tomllib.TOMLDecodeError as error:
-            raise ThemeError(f"svgwriter/{path}: {error}") from None
+        fragment = _loads(_resource(path), path)
         unknown = sorted(set(fragment) - FRAGMENT_KEYS)
         if unknown:
             raise ThemeError(f"svgwriter/{path}: a fragment holds only {sorted(FRAGMENT_KEYS)}, not {unknown}")
