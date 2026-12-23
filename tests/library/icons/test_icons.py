@@ -244,3 +244,28 @@ def test_carved_solid_variants_show_the_mark_as_a_gap(name: str) -> None:
     doc = svg.Document(48, 48)
     doc.add(svg.icon(name, 48, color="black"))
     assert covered > svg.ops.rasterize(doc)[..., 3].mean()
+
+
+MOVED = sorted(svg.registry.icon.renamed.items())
+
+
+def test_every_moved_icon_is_listed_under_its_old_name() -> None:
+    assert len(MOVED) == 17 and all(new in NAMES and old not in NAMES for old, new in MOVED)
+
+
+@pytest.mark.parametrize(("old", "new"), MOVED)
+def test_an_old_full_name_names_the_new_one(old: str, new: str) -> None:
+    with pytest.raises(UnknownNameError, match=f"'{old}'; it is now '{new}'"):
+        svg.icon(old)
+    assert svg.icon(new.rsplit(".", 1)[1]).name == new
+
+
+@pytest.mark.parametrize(("old", "new"), MOVED)
+def test_a_file_saved_with_an_old_name_reopens_with_the_hint(old: str, new: str) -> None:
+    from svgwriter.errors import ComponentWarning
+
+    doc = svg.Document(24, 24)
+    doc.add(svg.icon(new))
+    text = doc.to_string().replace(new, old).replace(new.replace(".", "-"), old.replace(".", "-"))
+    with pytest.warns(ComponentWarning, match=f"it is now '{new}'"):
+        svg.Document.from_string(text)
