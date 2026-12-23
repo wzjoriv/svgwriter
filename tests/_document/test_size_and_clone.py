@@ -13,20 +13,20 @@ def test_width_height_follow_matching_viewbox():
     doc = svg.Document(100, 50)
     assert (doc.width, doc.height) == (100.0, 50.0)
     doc.width, doc.height = 200, 80
-    assert tuple(doc.root.view_box) == (0, 0, 200, 80)
+    assert tuple(doc.view_box) == (0, 0, 200, 80)
     assert doc.width == 200
 
 
 def test_other_viewbox_is_kept():
     doc = svg.Document(100, 50, view_box=(0, 0, 10, 5))
     doc.width = 300
-    assert tuple(doc.root.view_box) == (0, 0, 10, 5) and doc.width == 300
+    assert tuple(doc.view_box) == (0, 0, 10, 5) and doc.width == 300
 
 
 def test_units_and_auto_size():
     page = svg.Document(size="a4")
     page.width = "10cm"
-    assert page.root.view_box.width == 100.0
+    assert page.view_box.width == 100.0
     auto = svg.Document()
     assert auto.width is None
     auto.width = 40
@@ -79,6 +79,6 @@ def test_an_auto_sized_view_box_is_the_content_the_output_will_use():
 def test_setting_the_view_box_sets_the_roots():
     doc = svg.Document(100, 50)
     doc.view_box = (0, 0, 10, 5)
-    assert tuple(doc.root.view_box) == (0, 0, 10, 5)
+    assert doc.root.view_box == svg.ViewBox(0, 0, 10, 5)
     doc.view_box = None
     assert doc.root.view_box is None and tuple(doc.view_box) == (0, 0, 100, 50)
