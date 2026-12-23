@@ -348,9 +348,14 @@ class Interactions(PresetAccessor[R_co]):
     registry = INTERACTIONS
 
     if TYPE_CHECKING:
+        brighten = _preset(_interactions.brighten)
         button = _preset(_interactions.button)
+        elevate = _preset(_interactions.elevate)
+        halo = _preset(_interactions.halo)
         highlight = _preset(_interactions.highlight)
         hover = _preset(_interactions.hover)
+        reveal = _preset(_interactions.reveal)
+        underline = _preset(_interactions.underline)
 
 
 class SelectionInteractions(Interactions["CharacterSelection"]):

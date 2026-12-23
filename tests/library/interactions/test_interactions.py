@@ -1,4 +1,6 @@
 import re
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -84,3 +86,56 @@ def test_hover_hit_testing_follows_nested_groups_and_view_boxes():
     view = doc.add(svg.Svg(x=0, y=50, width=100, height=50, view_box="0 0 10 5"))
     view.rect(0, 0, 1, 1, id="v", fill="teal").translate(2, 2).interact.hover(fill="tomato")
     assert _hovered(doc, (25, 75), "v") and not _hovered(doc, (5, 55), "v")
+
+
+
+OPTIONS = {"hover": {"fill": "tomato"}, "halo": {"color": "gold"}, "underline": {"color": "navy"}}
+
+
+def _options(name, doc):
+    return {"target": doc.text("tip", x=10, y=55)} if name == "reveal" else OPTIONS.get(name, {})
+
+
+@pytest.mark.parametrize("name", sorted(svg.registry.interaction.list()))
+def test_every_interaction_is_typed_and_reacts_to_the_pointer(name):
+    from svgwriter.model.elements._accessors import Interactions
+
+    assert name in Interactions.__dict__ or f"{name} = _preset(_interactions.{name})" in Path(
+        sys.modules[Interactions.__module__].__file__).read_text(encoding="utf-8")
+    doc = svg.Document(width=80, height=60)
+    card = doc.rect(10, 10, 40, 30, id="card", fill="teal")
+    assert getattr(card.interact, name)(**_options(name, doc)) is card
+    text = doc.to_string()
+    assert "#card:hover" in text or 'begin="card.mouseover"' in text or 'begin="card.mousedown"' in text
+
+
+@pytest.mark.parametrize("name", ["elevate", "brighten", "halo"])
+def test_filtered_hovers_show_their_filter_only_under_the_pointer(name):
+    doc = svg.Document(width=60, height=60)
+    getattr(doc.circle(30, 30, 12, id="dot", fill="teal").interact, name)()
+    text = doc.to_string()
+    filter_id = re.search(r"#dot:hover \{ filter:url\(#([\w-]+)\) !important", text)[1]
+    assert f'<filter id="{filter_id}"' in text
+    assert doc.snapshot(1).root.get_element_by_id("dot").get("filter") is None
+    hovered = doc.snapshot(1, events=[("dot", "mouseover", 0.5)]).root.find(svg.Circle)
+    assert str(hovered.get("filter")) == f"url(#{filter_id})"
+
+
+def test_underline_is_a_link_style():
+    doc = svg.Document(width=80, height=30)
+    doc.text("Read more", x=5, y=20, id="more").interact.underline()
+    assert "#more:hover { text-decoration:underline !important }" in doc.to_string()
+
+
+def test_reveal_shows_the_target_only_while_the_pointer_is_over_the_trigger():
+    doc = svg.Document(120, 60)
+    tip = doc.text("Saves the file", x=10, y=55, id="tip", opacity=0.8)
+    doc.rect(10, 10, 40, 20, id="save").interact.reveal(tip)
+
+    def opacity(events):
+        return float(doc.snapshot(1, events=events).root.get_element_by_id("tip").get("opacity"))
+
+    assert opacity([]) == 0
+    assert opacity([("save", "mouseover", 0.2)]) == pytest.approx(0.8)
+    assert opacity([("save", "mouseover", 0.2), ("save", "mouseout", 0.5)]) == 0
+    assert tip.get("pointer-events") == "none"
