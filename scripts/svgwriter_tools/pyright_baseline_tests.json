@@ -300,8 +300,7 @@
   "reportOptionalMemberAccess": 1
  },
  "tests/library/fonts/test_builder.py": {
-  "reportInvalidTypeForm": 1,
-  "reportMissingImports": 1
+  "reportInvalidTypeForm": 1
  },
  "tests/library/fonts/test_variable_axes.py": {
   "reportArgumentType": 1,
