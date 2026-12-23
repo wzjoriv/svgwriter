@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ...model.elements import Element
+    from ._figures import cloud, cylinder, decision, page, parallelogram, ribbon, seal
 
 from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._component import describe_component as _describe_component
@@ -43,17 +44,24 @@ __all__ = [
     "Wave",
     "arrow",
     "callout",
+    "cloud",
     "cross",
+    "cylinder",
     "dashed_line",
+    "decision",
+    "page",
     "dot",
     "gear",
     "get",
     "grid",
     "heart",
     "list",
+    "parallelogram",
     "parametric",
     "regular_polygon",
+    "ribbon",
     "rounded_rect",
+    "seal",
     "spiral",
     "star",
     "swatches",

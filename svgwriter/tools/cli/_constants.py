@@ -82,4 +82,6 @@ DRAW_LAYOUTS: Final[dict[str, Callable[[float, float], tuple[tuple[float, ...], 
     "grid": lambda c, r: ((c - r, c - r, 2 * r, 2 * r), {"rows": 4, "columns": 4, "line": True}),
     "spiral": lambda c, r: ((c, c), {"turns": 3, "start_radius": 0, "end_radius": r, "line": True}),
     "wave": lambda c, r: ((c - r, c, 2 * r), {"amplitude": r / 3, "wavelength": r, "line": True}),
+    **{name: (lambda c, r: ((c - r, c - r * 0.6, 2 * r, 1.2 * r), {}))
+       for name in ("rounded_rect", "ribbon", "page", "cylinder", "decision", "parallelogram")},
 }

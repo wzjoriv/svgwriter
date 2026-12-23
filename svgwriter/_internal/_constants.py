@@ -41,6 +41,7 @@ __all__ = [
     "LAZY_GRADIENTS",
     "LAZY_MARKERS",
     "LAZY_PATTERNS",
+    "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -771,6 +772,8 @@ LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
 """The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
 LAZY_MARKERS: Final = ("svgwriter.library.markers._diagram",)
 """The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
+LAZY_SHAPES: Final = ("svgwriter.library.paths._figures",)
+"""The modules registering the built-in shapes that load on the first lookup, not with ``svg.paths``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
 """The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,

@@ -20,6 +20,7 @@ SAMPLES: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {
     "rounded_rect": ((0, 0, 80, 40), {"radius": (8, 8, 0, 0)}),
     "spiral": ((0, 0), {"turns": 3, "start_radius": 1, "end_radius": 20}),
     "wave": ((0, 0, 60), {"amplitude": 6, "wavelength": 20}),
+    **{name: ((0, 0, 80, 40), {}) for name in ("ribbon", "page", "cylinder", "decision", "parallelogram")},
 }
 """Arguments for the shapes that are not drawn from a center and a size."""
 

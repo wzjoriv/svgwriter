@@ -8,6 +8,14 @@ import math
 from typing import Final
 
 __all__ = [
+    "CLOUD_BUMPS",
+    "CLOUD_HEIGHT",
+    "CYLINDER_CAP",
+    "PAGE_WAVE",
+    "PARALLELOGRAM_SLANT",
+    "RIBBON_NOTCH",
+    "SEAL_BUMPS",
+    "SEAL_DEPTH",
     "ARC_ATTRIBUTES",
     "ARC_KINDS",
     "DEGREE_PRECISION",
@@ -135,3 +143,17 @@ ROUND_RADIUS: Final = 0.4
 """A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
 SAME_POINT: Final = 1e-9
 """Outline points closer than this are one point (a tail wing on a square corner)."""
+CLOUD_BUMPS: Final = 5
+CLOUD_HEIGHT: Final = 0.6
+"""Height of a cloud as a share of its width."""
+SEAL_BUMPS: Final = 16
+SEAL_DEPTH: Final = 0.12
+"""Share of a seal's radius its scallops take."""
+RIBBON_NOTCH: Final = 0.4
+"""Depth of a ribbon's end notches as a share of its height."""
+PAGE_WAVE: Final = 0.1
+"""Swing of the wavy bottom of a flowchart page as a share of its height."""
+CYLINDER_CAP: Final = 0.3
+"""Height of a cylinder's elliptical ends as a share of its height."""
+PARALLELOGRAM_SLANT: Final = 0.4
+"""Lean of a parallelogram's top edge as a share of its height."""

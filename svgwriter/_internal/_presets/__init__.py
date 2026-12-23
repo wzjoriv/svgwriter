@@ -15,10 +15,11 @@ from .._constants import (
     BUILTIN_EVENTS,
     CONVERTER_LIBRARY,
     INTERPOLATOR_LIBRARY,
-    MATERIAL_LIBRARY,
     LAZY_GRADIENTS,
     LAZY_MARKERS,
     LAZY_PATTERNS,
+    LAZY_SHAPES,
+    MATERIAL_LIBRARY,
     PATH_EFFECT_LIBRARY,
     SHAPE_3D_LIBRARY,
 )
@@ -79,7 +80,7 @@ __all__ = [
 
 ANIMATIONS: Final = AnimationPresets("animation", lambda: [importlib.import_module(f"svgwriter.{name}")
                                                            for name in ("model.elements._motion", "motion.video.per_frame")])
-SHAPES: Final = ShapePresets("shape")
+SHAPES: Final = ShapePresets("shape", lambda: [importlib.import_module(name) for name in LAZY_SHAPES])
 SIZES: Final = SizePresets("size")
 PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets(
     "pattern", _types("Pattern"), lambda: [importlib.import_module(name) for name in LAZY_PATTERNS])

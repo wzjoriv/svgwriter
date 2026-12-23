@@ -512,7 +512,10 @@ def _registry_sample(registry: Any, name: str) -> Any:
         group.add(disc)
         return group
     if kind == "shape":
-        return entry(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.4, fill="steelblue")
+        try:
+            return entry(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.4, fill="steelblue")
+        except TypeError:
+            return entry(0, 0, SAMPLE_SIZE, SAMPLE_SIZE * 0.6, fill="steelblue")
     if kind == "animation":
         square = Rect(0, 0, SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, fill="steelblue")
         square.animate.pipe(entry)
