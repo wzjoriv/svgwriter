@@ -131,6 +131,10 @@ async def write_frames_async(frames: Frames, path: PathLike, fps: float, *,
 
     target = Path(path)
     backend = encoder_for(target, encoder)
+    if in_browser():
+        from ..._internal._backend._canvaskit import load_if_needed
+
+        await load_if_needed()
     if backend.waits:
         return await backend.write_async(frames(), target, fps)
     if in_browser():

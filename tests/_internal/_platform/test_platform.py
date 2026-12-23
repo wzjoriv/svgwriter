@@ -68,7 +68,7 @@ def test_pyodide_has_no_programs_and_python_hints_use_pip() -> None:
     pyodide = System("pyodide", None, "Pyodide", None, None)
     assert install_hint("graphviz", pyodide).startswith("not available in Pyodide")
     assert install_hint("ipywidgets", pyodide) == "pip install 'pysvgwriter[widget]'"
-    assert install_hint("skia", pyodide).startswith("not available in Pyodide yet")
+    assert install_hint("skia", pyodide) == "not available in Pyodide; drawing goes through CanvasKit there, fetched on first use"
     assert install_hint("lcms2", pyodide) == "pip install python-lcms2"
 
 

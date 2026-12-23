@@ -182,7 +182,7 @@ class SceneOutput:
         """:meth:`save`, without blocking the event loop: the same files and options.
 
         Outside the browser the scene is saved on a worker thread. In the browser, where Python has no threads,
-        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
+        drawing runs in place (CanvasKit is fetched first when nothing draws yet), and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
         encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
 
         Parameters
@@ -216,6 +216,10 @@ class SceneOutput:
         from ._write import write_frames_async
 
         target = Path(path) if path is not None else Path(f"{self.name}.{SCENE_FORMAT}")
+        if in_browser():
+            from ..._internal._backend._canvaskit import load_if_needed
+
+            await load_if_needed()
         if target.suffix.lower() not in BAKE_DOCUMENTS and encoder_waits(target.suffix, encoder):
             return await write_frames_async(lambda: self.frames(fps=fps, duration=duration, renderer=renderer),
                                             target, fps or self.fps, encoder=encoder)
