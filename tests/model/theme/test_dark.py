@@ -23,18 +23,22 @@ def test_every_builtin_family_has_both_sides() -> None:
     assert DARK.palette.background.hex == DARK_BG and LIGHT.side("dark") is DARK and DARK.side("dark") is DARK
     assert svg.themes.get("paper").side("dark").label == "Noir"
     assert svg.themes.get("dracula").is_dark and svg.themes.get("dracula").side("light").label == "Alucard"
-    assert svg.themes.get("dracula").dark is None and svg.themes.get("dracula").light.label == "Alucard"
+    assert svg.themes.get("dracula").dark is svg.themes.get("dracula") and svg.themes.get("dracula").light.label == "Alucard"
+    assert DARK.dark is DARK and LIGHT.light is LIGHT
     assert (svg.themes.get("one").label, svg.themes.get("one").dark.label) == ("One Light", "One Dark")
     assert svg.themes.get("mono").side("dark").label == "Default Dark"
 
 
 def test_pairing_forms() -> None:
-    assert PAIRED.dark is not None and PAIRED.dark.label == "Noir"
+    assert PAIRED.dark.label == "Noir"
     assert PAIRED.dark.dimensions == PAIRED.dimensions
-    soft = svg.themes.get("paper").replace(dark={"palette": {"background": "#2b2620"}})
-    assert soft.dark.palette.background.hex == "#2b2620" and soft.dark.dark is None
+    soft = svg.Theme("soft", dark={"palette": {"background": "#2b2620"}})
+    assert soft.dark.palette.background.hex == "#2b2620" and soft.dark.dark is soft.dark
     assert soft.replace(palette={"primary": "red"}).dark.palette.primary.hex == "#ff0000"
-    assert PAIRED.replace(dark="none").dark is None and PAIRED.replace(name="x").dark is PAIRED.dark
+    noir = svg.themes.get("paper").replace(dark={"palette": {"background": "#2b2620"}})
+    assert noir.dark.palette.background.hex == "#2b2620" and noir.dark.label == "Noir"
+    assert noir.replace(palette={"primary": "red"}).dark.palette.primary.hex == noir.dark.palette.primary.hex
+    assert PAIRED.replace(dark="none").dark is DARK and PAIRED.replace(name="x").dark is PAIRED.dark
     assert PAIRED != svg.themes.get("print") and PAIRED == svg.themes.get("print").replace(name="duo", dark="paper")
 
 

@@ -123,8 +123,6 @@ class TestKinds:
     def test_bad_schema(self, table: dict, message: str) -> None:
         with pytest.raises(ThemeError, match=message):
             read_schema(table, "test")
->>>
-
 
 
 class TestKeys:

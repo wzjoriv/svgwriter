@@ -69,7 +69,7 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
 
     pixels = doc.rasterize()
     background = pixels[0, 0]
-    success = svg.themes.get(theme).palette.success
+    success = theme.palette.success
     assert tuple(pixels[40, 45, :3]) == pytest.approx(success.rgb, abs=1 / 255)
     assert tuple(pixels[25, 10]) == pytest.approx(tuple(background), abs=1e-6)
 

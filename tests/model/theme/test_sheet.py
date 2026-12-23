@@ -109,8 +109,8 @@ class TestUnknownRoles:
             doc.to_string()
 
     def test_as_role_fails_early_in_a_document(self) -> None:
-        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'default' has no role 'boxx'; did you mean"):
-            svg.Document(10, 10, color_scheme="dark").rect(0, 0, 1, 1).as_role("boxx")
+        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'paper' has no role 'boxx'; did you mean"):
+            svg.Document(10, 10, theme="paper", color_scheme="dark").rect(0, 0, 1, 1).as_role("boxx")
 
     def test_as_role_fails_early_under_an_active_theme(self) -> None:
         with svg.themes.get("mono"), pytest.raises(ThemeError, match="did you mean 'box'"):

@@ -18,8 +18,9 @@ class TestCodeBlock:
             plain = svg.CodeBlock("x = 1\ny = 2")
         with SOFT:
             soft = svg.CodeBlock("x = 1\ny = 2")
-        assert soft.bbox.width - plain.bbox.width == 16
-        assert soft.bbox.height - plain.bbox.height == 16
+        small, large = plain.bbox, soft.bbox
+        assert small is not None and large is not None
+        assert large.width - small.width == 16 and large.height - small.height == 16
         assert radii(plain) == {6.0} and radii(soft) == {12.0}
 
     def test_given_values_win(self) -> None:
@@ -39,21 +40,31 @@ class TestLayout:
     def test_callout_padding_follows_the_theme(self) -> None:
         tight = DEFAULT.replace(dimensions={"callout.padding": 2})
         with DEFAULT:
-            plain = svg.Callout(svg.Text("hi"))
-            given = svg.Callout(svg.Text("hi"), padding=2)
+            plain = svg.Callout(svg.Text("hi")).bbox
+            given = svg.Callout(svg.Text("hi"), padding=2).bbox
         with tight:
-            themed = svg.Callout(svg.Text("hi"))
-        assert themed.bbox == given.bbox
-        assert plain.bbox.width - themed.bbox.width == 12
+            themed = svg.Callout(svg.Text("hi")).bbox
+        assert plain is not None and given is not None and themed is not None
+        assert themed == given
+        assert plain.width - themed.width == 12
 
     def test_text_block_line_height_follows_the_theme(self) -> None:
         with DEFAULT:
-            plain = svg.TextBlock("a b c d e f", width=20)
-            given = svg.TextBlock("a b c d e f", width=20, line_height=2)
+            plain = svg.TextBlock("a b c d e f", width=20).bbox
+            given = svg.TextBlock("a b c d e f", width=20, line_height=2).bbox
         with SOFT:
-            soft = svg.TextBlock("a b c d e f", width=20)
-        assert soft.bbox == given.bbox
-        assert soft.bbox.height > plain.bbox.height
+            soft = svg.TextBlock("a b c d e f", width=20).bbox
+        assert plain is not None and given is not None and soft is not None
+        assert soft == given
+        assert soft.height > plain.height
+
+    def test_a_layout_measures_in_the_theme_in_effect(self) -> None:
+        block = svg.TextBlock("a b c d e f", width=20)
+        with DEFAULT:
+            plain = block.bbox
+        with SOFT:
+            soft = block.bbox
+        assert plain is not None and soft is not None and soft.height > plain.height
 
 
 class TestCharts:

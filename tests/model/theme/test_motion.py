@@ -63,7 +63,7 @@ def test_replace_merges_motion() -> None:
     ({"stagger": -1}, "0 or more"),
     ({"duration": "fast"}, "expected a number of seconds"),
     ({"easing": "ease-ot"}, "did you mean 'ease-out'"),
-    ({"easing": 3}, "expected an easing name"),
+    ({"easing": 3}, "motion.easing: expected a name, one of 'linear'"),
     ({"durations": 1}, "did you mean 'duration'"),
 ])
 def test_bad_motion_is_reported(motion: dict, message: str) -> None:

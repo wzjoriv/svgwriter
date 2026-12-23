@@ -96,7 +96,10 @@ class TestSides:
         assert duo.side("dark").label == "Dracula" and duo.side("light") is duo
 
     def test_variants_find_counterparts_through_what_they_extend(self) -> None:
-        assert svg.themes.get("dracula").replace(name="vamp").side("light").label == "Alucard"
+        vamp, alucard = svg.themes.get("dracula").replace(name="vamp").side("light"), svg.themes.get("dracula").light
+        assert vamp.label == "Vamp Light" and alucard.label == "Alucard"
+        assert vamp.palette.background.hex == alucard.palette.background.hex
+        assert vamp.palette.primary.hex == alucard.palette.primary.hex
 
     def test_only_light_and_dark(self) -> None:
         with pytest.raises(ValueError, match="'light' or 'dark'"):
