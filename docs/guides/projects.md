@@ -265,7 +265,8 @@ formats = ["otf", "woff2", "png"]   # the font, and its cheatsheet as a picture
 ```
 
 A format that holds several pages (PDF, PowerPoint) writes the pages that take it into one `<name>.pdf`, so
-they must share their options.
+they must share their options; when a rule gives it to a single page, that page keeps its own name
+(`<name>-print.pdf`).
 
 A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and app icons](export.md#logos-and-app-icons).
 

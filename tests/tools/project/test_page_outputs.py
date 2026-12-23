@@ -63,10 +63,10 @@ def test_each_page_is_written_in_its_own_formats_with_its_own_options(tmp_path: 
     project = _project(tmp_path)
     assert project.config.output_formats == ("svg", "png", "pdf", "otf", "woff")
     written = sorted(path.name for path in project.build())
-    assert written == ["pack-font.otf", "pack-font.svg", "pack-font.woff", "pack-sheet.svg", "pack-sticker-a.png",
-                       "pack-sticker-b.png", "pack.pdf"]
+    assert written == ["pack-font.otf", "pack-font.svg", "pack-font.woff", "pack-sheet.pdf", "pack-sheet.svg",
+                       "pack-sticker-a.png", "pack-sticker-b.png"]
     assert _png_size(tmp_path / "output" / "pack-sticker-a.png") == (64, 32)
-    assert len(svg.Document.open_all(tmp_path / "output" / "pack.pdf")) == 1
+    assert len(svg.Document.open_all(tmp_path / "output" / "pack-sheet.pdf")) == 1
 
 
 def test_the_font_is_the_builder_and_its_page_is_the_cheatsheet(tmp_path: Path) -> None:
@@ -89,6 +89,8 @@ def test_pages_of_one_file_share_their_options(tmp_path: Path) -> None:
     manifest = MANIFEST + '\n[outputs.pages."sticker-a"]\nformats = ["pdf"]\npdf = { title = "A" }\n'
     with pytest.raises(ProjectError, match="pack.pdf take different pdf options"):
         _project(tmp_path, manifest).build(["pdf"])
+    shared = MANIFEST + '\n[outputs.pages."sticker-a"]\nformats = ["pdf"]\n'
+    assert [path.name for path in _project(tmp_path, shared).build(["pdf"])] == ["pack.pdf"]
 
 
 def test_a_font_format_needs_a_font(tmp_path: Path) -> None:

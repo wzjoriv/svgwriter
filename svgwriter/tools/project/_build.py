@@ -382,7 +382,7 @@ def _write_page_files(config: ProjectConfig, items: Sequence[Item], format: str,
     """Write the pages that are written in *format*, each with its own options; a font format writes the fonts.
 
     A format that holds several pages (PDF, PowerPoint) writes them into one ``<project>`` file, so they must
-    share their options.
+    share their options; when only one page takes it, that page keeps its own file name.
     """
     if not pages:
         return []
@@ -401,7 +401,7 @@ def _write_page_files(config: ProjectConfig, items: Sequence[Item], format: str,
         return [item.font.save(target) for item, _, target, _ in chosen]   # type: ignore[union-attr]
     if not chosen:
         return []
-    if _multipage(format):
+    if _multipage(format) and len(chosen) > 1:
         shared = chosen[0][3]
         if any(options != shared for *_, options in chosen):
             raise ProjectError(f"{config.source}: the pages in {config.name}{extension} take different {format} "
