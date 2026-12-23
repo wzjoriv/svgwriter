@@ -20,6 +20,7 @@ from ._constants import PICTURE_SCALE
 
 if TYPE_CHECKING:
     from ....document import Document
+    from ....types import View3DExport
 
 __all__: list[str] = []
 
@@ -32,7 +33,8 @@ def require(module: str) -> Any:
         raise missing("office", f"{module.split('.')[0]} for this format", OfficeExtraError) from error
 
 
-def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+         view3d: View3DExport = "picture") -> bytes:
     """A PowerPoint deck with one slide per drawing, as editable shapes.
 
     Every painted outline becomes a freeform shape with its curves, solid
@@ -50,7 +52,11 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
         What happens to filters and masks, which PowerPoint cannot draw: ``"image"`` places a picture of the
         element as it looks, ``"drop"`` keeps it as a shape without the effect. Defaults to "image".
     dpi : float, optional
-        Resolution of those pictures. Defaults to 192.
+        Resolution of those pictures and of the pictures of 3D models. Defaults to 192.
+    view3d : {"picture", "model"}, optional
+        How each :class:`~svgwriter.scene3d.View3D` is written: ``"picture"`` keeps it as its shapes, ``"model"``
+        writes a 3D model the reader turns in PowerPoint, with the drawing as its picture. A
+        :class:`~svgwriter.Model3D` is a 3D model either way. Defaults to ``"picture"``.
 
     Returns
     -------
@@ -61,6 +67,8 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     ------
     OfficeExtraError
         If ``python-pptx`` is not installed.
+    ValueError
+        If `view3d` is not ``"picture"`` or ``"model"``.
 
     Warns
     -----
@@ -92,7 +100,7 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     from ._pptx import write_pptx
 
     return write_pptx(list(document) if isinstance(document, Sequence) else [document],
-                      effect_scale=effect_scale(fallback, dpi))
+                      effect_scale=effect_scale(fallback, dpi), view3d=view3d)
 
 
 def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document]:
@@ -148,7 +156,8 @@ def _picture(document: Document) -> tuple[bytes, float, float]:
     return png, width / PX_PER_INCH, height / PX_PER_INCH
 
 
-def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+         view3d: View3DExport = "picture") -> bytes:
     """A Word document holding the drawing as native, editable Word shapes at its natural size.
 
     Every painted outline becomes a floating freeform shape with its curves,
@@ -167,7 +176,11 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
         What happens to filters and masks, which Word cannot draw: ``"image"`` places a picture of the element
         as it looks, ``"drop"`` keeps it as a shape without the effect. Defaults to "image".
     dpi : float, optional
-        Resolution of those pictures. Defaults to 192.
+        Resolution of those pictures and of the pictures of 3D models. Defaults to 192.
+    view3d : {"picture", "model"}, optional
+        How each :class:`~svgwriter.scene3d.View3D` is written: ``"picture"`` keeps it as its shapes, ``"model"``
+        writes a 3D model the reader turns in Word, with the drawing as its picture. A
+        :class:`~svgwriter.Model3D` is a 3D model either way. Defaults to ``"picture"``.
 
     Returns
     -------
@@ -178,6 +191,8 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     ------
     OfficeExtraError
         If ``python-docx`` is not installed.
+    ValueError
+        If `view3d` is not ``"picture"`` or ``"model"``.
 
     Notes
     -----
@@ -199,7 +214,7 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     """
     from ._docx import write_docx
 
-    return write_docx(document, effect_scale=effect_scale(fallback, dpi))
+    return write_docx(document, effect_scale=effect_scale(fallback, dpi), view3d=view3d)
 
 
 def xlsx(document: Document) -> bytes:
@@ -291,9 +306,10 @@ def read_docx(data: bytes) -> Document:
 
 class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
                  animated=True, links=True, priority=PRIORITY_BINARY):
-    def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+    def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+              view3d: View3DExport = "picture") -> bytes:
         """A PowerPoint deck with one slide per drawing, as editable shapes."""
-        return pptx(document, fallback=fallback, dpi=dpi)
+        return pptx(document, fallback=fallback, dpi=dpi, view3d=view3d)
 
     def read(self, data: bytes, *, slide: int | None = 0) -> Document | list[Document]:
         """The slides of a PowerPoint deck as native SVG elements."""
@@ -305,9 +321,10 @@ class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, pag
 
 
 class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
-    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
+              view3d: View3DExport = "picture") -> bytes:
         """A Word document holding the drawing as native, editable Word shapes at its natural size."""
-        return docx(document, fallback=fallback, dpi=dpi)
+        return docx(document, fallback=fallback, dpi=dpi, view3d=view3d)
 
     def read(self, data: bytes) -> Document:
         """A Word document as live text laid out top to bottom, with its pictures and drawn shapes."""

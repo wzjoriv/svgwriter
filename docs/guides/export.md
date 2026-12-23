@@ -45,9 +45,9 @@ print(svg.formats.writers(), svg.formats.readers())
 | draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
-| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
-| PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations |
-| Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations |
+| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `svg.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` |
+| PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways (`view3d="model"` makes every `View3D` one) |
+| Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways |
 | Excel | `.xlsx` | ✓ | — | needs `pysvgwriter[office]`; the drawing as a picture |
 | Markdown | `.md` `.markdown` | — | ✓ | headings, lists, code and bold become `<text>` |
 | Plain text | `.txt` `.text` | — | ✓ | one `<text>` per line |
@@ -159,6 +159,7 @@ in its `ExportLossWarning`.
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied | applied |
 | markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | arrowheads on connectors, shapes elsewhere | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines | outlines |
+| 3D models (`svg.Model3D`) | faces; HTML turns it (WebGL) | pixels | faces | faces | faces | 3D model, both ways | 3D model, both ways | picture | faces | faces | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
 | layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | yes, both ways | no (reported) |
@@ -403,6 +404,10 @@ interaction is attached by the page, by element id:
 # doc.save("page.html", title="Demo", css="#logo:hover { opacity: 0.7 }",
 #          handlers={"logo": {"click": "this.style.fill = 'red'"}})
 ```
+
+Each [`svg.Model3D`](3d.md#models-on-the-page) on the page turns when the reader drags it and zooms with
+the wheel, drawn with WebGL by a script in the page (no download); the drawing shows where WebGL is missing.
+`view3d="model"` does the same for every `scene3d.View3D`.
 
 Opening an HTML file reads its first inline `<svg>`.
 

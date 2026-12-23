@@ -5,7 +5,7 @@ Word documents out: the drawing as native Word shapes, pictures, text boxes and 
 from __future__ import annotations
 
 import io
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Final
 
 from ...._internal._escape import escape_quoted, escape_text, quote_attribute
 from . import require
@@ -41,24 +41,28 @@ if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
     from ....document import Document
     from ....model.color.color import Color
+    from ....types import View3DExport
     from ._layout import Equation
 
-__all__ = ["write_docx"]
+__all__ = ["NAMESPACES", "anchored_drawing", "picture_graphic", "write_docx"]
 
-_NAMESPACES = (f'xmlns:w="{W_NS}" xmlns:wp="{WP}" xmlns:a="{A_NS}" xmlns:wps="{WPS}" xmlns:pic="{PIC}" '
-               f'xmlns:r="{REL}" xmlns:mc="{MC_NS}"')
+NAMESPACES: Final = (f'xmlns:w="{W_NS}" xmlns:wp="{WP}" xmlns:a="{A_NS}" xmlns:wps="{WPS}" xmlns:pic="{PIC}" '
+                      f'xmlns:r="{REL}" xmlns:mc="{MC_NS}"')
 
 
-def write_docx(document: Document, *, effect_scale: float | None = None) -> bytes:
+def write_docx(document: Document, *, effect_scale: float | None = None, view3d: View3DExport = "picture") -> bytes:
     """Write the Word file; see :func:`svgwriter.formats.export._office.docx`."""
     word = require("docx")
     from docx.oxml import parse_xml
 
     from ...._internal._flat._flatten import flatten
     from ...._internal._render._layers import pixel_box
+    from .._constants import MODEL_ATTRIBUTE
     from ._layout import split_equations
+    from ._model3d import docx_model_run, pictured_models
 
-    rest, equations = split_equations(document)
+    pictured, models = pictured_models(document, view3d, effect_scale)
+    rest, equations = split_equations(pictured)
     scene = flatten(rest, handled=frozenset({"image"}), text=True, effect_scale=effect_scale)
     out = word.Document()
     drawn = list(scene.painted())
@@ -75,7 +79,12 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
             if isinstance(item, tuple):
                 image, matrix = item
                 identifier, _ = out.part.get_or_add_image(io.BytesIO(image.encode("png")))
-                runs.append(_picture_run(len(runs) + 1, identifier, pixel_box(image, matrix)))
+                marked = image.get(MODEL_ATTRIBUTE)
+                if marked is None:
+                    runs.append(_picture_run(len(runs) + 1, identifier, pixel_box(image, matrix)))
+                else:
+                    runs.append(docx_model_run(out.part, len(runs) + 1, identifier, pixel_box(image, matrix),
+                                               models[int(marked)]))
             else:
                 runs.extend(_shape_run(len(runs) + 1, item, parse_xml))
         start = len(runs) + 1
@@ -90,35 +99,61 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
     return stable_zip(buffer.getvalue())
 
 
-def _anchor(number: int, name: str, x: float, y: float, width: float, height: float, angle: float, shape: str,
-            alt_text: str = "") -> str:
-    """A run holding a floating, unwrapped drawing at *x*, *y* (from the paragraph's top left), with optional alt text."""
+def anchored_drawing(number: int, name: str, x: float, y: float, width: float, height: float, graphic: str,
+                     uri: str | None, *, angle: float = 0.0, alt_text: str = "") -> str:
+    """A floating, unwrapped ``<w:drawing>`` of *graphic* at *x*, *y* (from the paragraph's top left).
+
+    *graphic* is the graphic data's content, where ``{xfrm}`` stands for the frame's transform; *uri* names its
+    kind (None for a picture or a Word shape, told apart by the markup).
+
+    Examples
+    --------
+    >>> drawing = anchored_drawing(1, "Picture", 0, 0, 10, 5, picture_graphic(1, "rId4"), None)
+    >>> drawing.startswith("<w:drawing><wp:anchor"), 'cx="95250"' in drawing
+    (True, True)
+    """
     left, top = round(x * EMU_PER_UNIT), round(y * EMU_PER_UNIT)
     cx, cy = max(round(width * EMU_PER_UNIT), 1), max(round(height * EMU_PER_UNIT), 1)
     rotation = f' rot="{round(angle * ANGLE_UNIT)}"' if angle else ""
-    graphic = shape.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
-    uri = PIC if graphic.startswith("<pic:") else WPS
+    content = graphic.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
+    kind = uri if uri is not None else PIC if content.startswith("<pic:") else WPS
     description = f" descr={quote_attribute(alt_text)}" if alt_text else ""
-    drawing = (
+    return (
         f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
         f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
         f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
         f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
         f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
         f'<wp:docPr id="{number}" name="{name} {number}"{description}/><wp:cNvGraphicFramePr/>'
-        f'<a:graphic><a:graphicData uri="{uri}">{graphic}</a:graphicData></a:graphic></wp:anchor></w:drawing>')
-    if uri == WPS:
+        f'<a:graphic><a:graphicData uri="{kind}">{content}</a:graphicData></a:graphic></wp:anchor></w:drawing>')
+
+
+def picture_graphic(number: int, identifier: str) -> str:
+    """The ``<pic:pic>`` showing the package image *identifier*, its frame left as ``{xfrm}``.
+
+    Examples
+    --------
+    >>> picture_graphic(3, "rId9").startswith('<pic:pic><pic:nvPicPr><pic:cNvPr id="3"')
+    True
+    """
+    return (f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{number}" name="Picture {number}"/><pic:cNvPicPr/>'
+            f'</pic:nvPicPr><pic:blipFill><a:blip r:embed="{identifier}"/><a:stretch><a:fillRect/></a:stretch>'
+            f'</pic:blipFill><pic:spPr>{{xfrm}}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            f"</pic:pic>")
+
+
+def _anchor(number: int, name: str, x: float, y: float, width: float, height: float, angle: float, shape: str,
+            alt_text: str = "") -> str:
+    """A run holding a floating, unwrapped drawing at *x*, *y* (from the paragraph's top left), with optional alt text."""
+    drawing = anchored_drawing(number, name, x, y, width, height, shape, None, angle=angle, alt_text=alt_text)
+    if not shape.startswith("<pic:"):
         drawing = f'<mc:AlternateContent><mc:Choice Requires="wps">{drawing}</mc:Choice></mc:AlternateContent>'
-    return f"<w:r {_NAMESPACES}>{drawing}</w:r>"
+    return f"<w:r {NAMESPACES}>{drawing}</w:r>"
 
 
 def _picture_run(number: int, identifier: str, box: Any) -> str:
     """An anchored picture showing the package image *identifier* over *box*."""
-    picture = (f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{number}" name="Picture {number}"/><pic:cNvPicPr/>'
-               f'</pic:nvPicPr><pic:blipFill><a:blip r:embed="{identifier}"/><a:stretch><a:fillRect/></a:stretch>'
-               f'</pic:blipFill><pic:spPr>{{xfrm}}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
-               f"</pic:pic>")
-    return _anchor(number, "Picture", box.x, box.y, box.width, box.height, 0.0, picture)
+    return _anchor(number, "Picture", box.x, box.y, box.width, box.height, 0.0, picture_graphic(number, identifier))
 
 
 def _shape_run(number: int, item: Item, parse_xml: Any) -> list[str]:

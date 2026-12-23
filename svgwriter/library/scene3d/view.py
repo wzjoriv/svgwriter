@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
     from ...model.elements.core import Element
     from ...model.transform import Point
-    from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
+    from ...types import ColorLike, HiddenFaces, Point3DLike, View3DExport, Visibility3D
     from .camera import Camera
     from .materials import Material
     from .world import Ground, Node
@@ -340,6 +340,32 @@ class View3D(Group):
         eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
+
+    def __svgwriter_model3d__(self, view3d: View3DExport) -> dict[str, Any] | None:
+        """The 3D model Office and HTML exports write in place of the drawing, or None to keep the drawing.
+
+        A view is a model when the export's ``view3d`` is ``"model"`` (a :class:`~svgwriter.Model3D` always is).
+
+        Parameters
+        ----------
+        view3d : {"picture", "model"}
+            The export's ``view3d`` option.
+
+        Returns
+        -------
+        dict or None
+            ``"glb"``: the model's GLB file, and ``"viewer"``: the camera, light and model for a page's viewer.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())
+        >>> view.__svgwriter_model3d__("picture") is None, view.__svgwriter_model3d__("model")["glb"][:4]
+        (True, b'glTF')
+        """
+        from ._web import model_data
+
+        return model_data(self) if view3d == "model" else None
 
 
 def _repaint(view: Element) -> None:

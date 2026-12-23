@@ -27,6 +27,7 @@ from ._constants import (
     TITLE_PLACEHOLDERS,
 )
 from ._drawingml import _a
+from ._model3d_read import slide_items
 from ._pptx_guides import read_slide_guides
 from ._pptx_outline_read import _custom_path, outline
 from ._pptx_text_read import read_text_body
@@ -59,8 +60,11 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
         if page is not None:
             doc.root.view_box = (inset[0], inset[1], size[0] - 2 * inset[0], size[1] - 2 * inset[1])
         drawn: dict[int, list[Any]] = {}
-        for shape in slide.shapes:
-            _read_shape(doc, shape, drawn)
+        for shape, model in slide_items(slide):
+            if model is None:
+                _read_shape(doc, shape, drawn)
+            else:
+                drawn.setdefault(shape, []).append(doc.add(model))
         for spid, effect in read_timing(slide._element, size):
             for element in drawn.get(spid, []):
                 apply_effect(element, effect)

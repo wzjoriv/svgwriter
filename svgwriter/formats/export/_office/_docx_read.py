@@ -11,6 +11,7 @@ from .._constants import BODY_SIZE, BULLET, HEADING_SIZES, INDENT_PER_LEVEL, LIN
 from .._text import Figure, Line, stack
 from . import require
 from ._constants import (
+    AM3D_NS,
     ASCENT,
     EMU_PER_UNIT,
     HALF_POINTS_PER_UNIT,
@@ -34,6 +35,7 @@ from ._constants import (
     WPS,
 )
 from ._drawingml import _a
+from ._model3d_read import read_model
 from ._pptx_outline_read import outline
 from ._pptx_read import read_scheme
 
@@ -306,8 +308,9 @@ def _offset(anchor: Any, axis: str) -> float:
 
 def _items(holder: Any, reader: _Reader, x: float, y: float, width: float, height: float) -> list[Element]:
     """The picture, shape and text-box text of one drawing at the given box."""
-    found = [_picture(holder, reader.parts, x, y, width, height)
-             or _shape(holder, reader.scheme, x, y, width, height)]
+    parts = reader.parts
+    found = [read_model(holder, lambda target: parts[target].blob if target in parts else None, x, y, width, height)
+             or _picture(holder, parts, x, y, width, height) or _shape(holder, reader.scheme, x, y, width, height)]
     content = next(holder.iter(_w("txbxContent")), None)
     if content is not None:
         reader = _Reader(reader.parts, reader.scheme)
@@ -323,7 +326,7 @@ def _picture(holder: Any, parts: Any, x: float, y: float, width: float, height: 
     """An ``<image>`` for a picture whose bytes are in the package, or None."""
     from ....model.elements.structure import Image, Pixels
 
-    blip = next(holder.iter(_a("blip")), None)
+    blip = next(holder.iter(_a("blip"), f"{{{AM3D_NS}}}blip"), None)
     target = blip.get(f"{{{REL}}}embed") if blip is not None else None
     if target is None or target not in parts:
         return None

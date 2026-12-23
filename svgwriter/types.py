@@ -162,6 +162,7 @@ __all__ = [
     "VideoBackendLike",
     "VideoBackendName",
     "ViewBoxLike",
+    "View3DExport",
     "Visibility3D",
     "TextAnchor",
     "DominantBaseline",
@@ -194,6 +195,8 @@ Visibility3D: TypeAlias = Literal["exact", "sort"]
 """How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
 HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
+View3DExport: TypeAlias = Literal["picture", "model"]
+"""How Office and HTML exports write a 3D view (``view3d=``): as its drawing, or as a model the reader can turn."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 MeshShading: TypeAlias = Literal["flat", "smooth"]

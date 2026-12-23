@@ -49,6 +49,8 @@ is imported until first used.
    :members:
 .. autoclass:: svgwriter.library.scene3d.View3D
    :members:
+.. autoclass:: svgwriter.Model3D
+   :members: save
 .. autofunction:: svgwriter.library.scene3d.load
 .. autoclass:: svgwriter.library.scene3d.MeshFormat
    :members:

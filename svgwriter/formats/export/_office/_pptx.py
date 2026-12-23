@@ -29,6 +29,7 @@ from ._stable import stable_zip, stamp_properties
 if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
     from ....document import Document
+    from ....types import View3DExport
 
 
 def _emu_scale(width: float, height: float) -> float:
@@ -49,18 +50,21 @@ def _slide_size(width: float, height: float, scale: float) -> tuple[int, int]:
     return side(width), side(height)
 
 
-def write_pptx(documents: list[Document], *, effect_scale: float | None = None) -> bytes:
+def write_pptx(documents: list[Document], *, effect_scale: float | None = None, view3d: View3DExport = "picture") -> bytes:
     """Write the deck, one slide per document; see :func:`svgwriter.formats.export._office.pptx`."""
     presentation_module = require("pptx")
     from ...._internal._flat._flatten import flatten
+    from .._constants import MODEL_ATTRIBUTE
     from ._layout import split_equations, take_text_blocks
+    from ._model3d import pictured_models, pptx_model
     from ._pptx_anim import slide_animations
 
     slide_of = {str(element.get("id")): index for index, document in reversed(list(enumerate(documents)))
                 for element in document.root.iter() if element.get("id")}
     links = SlideLinks(slide_of)
     guides = [page_guides(document) for document in documents]
-    animations = [slide_animations(document) for document in documents]
+    pictured = [pictured_models(document, view3d, effect_scale) for document in documents]
+    animations = [slide_animations(document) for document, _ in pictured]
     parts = [split_equations(animated.document) for animated in animations]
     documents = [rest for rest, _ in parts]
     blocks = [take_text_blocks(document) for document in documents]
@@ -72,7 +76,8 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     pad_x, pad_y = (deck.slide_width / scale - width) / 2, (deck.slide_height / scale - height) / 2
     _record_page_size(deck, width, height, (pad_x * scale / EMU_PER_UNIT, pad_y * scale / EMU_PER_UNIT))
     dropped: list[str] = []
-    for scene, (_, equations), animated, boxes, lines in zip(scenes, parts, animations, blocks, guides, strict=True):
+    for scene, (_, equations), animated, boxes, lines, (_, models) in zip(scenes, parts, animations, blocks, guides,
+                                                                         pictured, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
         slide.shapes.turbo_add_enabled = True
         place = Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
@@ -84,6 +89,9 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
             if isinstance(item, tuple):
                 image, matrix = item
                 shape = picture(slide, image, matrix, place)
+                marked = image.get(MODEL_ATTRIBUTE)
+                if marked is not None:
+                    pptx_model(slide, shape, models[int(marked)])
                 animated.attach(shape, image)
                 links.shape(shape, link_of(image), slide)
                 glue_targets(glued, shape, image)
