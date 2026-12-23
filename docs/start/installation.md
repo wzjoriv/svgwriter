@@ -50,6 +50,26 @@ the install commands and what works in the browser:
 | `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
 | `widget` | notebook panels (`svg.explore`) |
 
+To have every optional feature, install the `full` extra, which holds all of the above:
+
+::::{tab-set}
+:sync-group: installer
+:::{tab-item} pip
+:sync: pip
+
+```console
+$ pip install "pysvgwriter[full]"
+```
+:::
+:::{tab-item} uv
+:sync: uv
+
+```console
+$ uv add "pysvgwriter[full]"
+```
+:::
+::::
+
 Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
 `SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
 (Program Files, `/Applications`, flatpak or snap) and Graphviz in Program Files when they are not on `PATH`:

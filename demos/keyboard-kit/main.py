@@ -89,7 +89,7 @@ def keyboard_kit(doc: svg.Document, *, theme: svg.Theme | None = None, layout: s
     def make_key(key: dict[str, str]) -> svg.Element:
         top, side, ink = paint(key)
         return keycap(key["label"], key["shift"], top=top, side=side, ink=ink, style=style,
-                      width=float(key["width"]))
+                      width=float(key["width"]), gap=gap)
 
     keys, found = keyboard(layout, make_key, unit=unit, gap=gap, iso=iso)
     strip = badge(brand, size=max(unit * 0.24, 10), font=FONTS[font],

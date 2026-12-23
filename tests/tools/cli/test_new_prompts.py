@@ -164,3 +164,17 @@ def test_parse_size() -> None:
     assert parse_size("800, 50cm") == [800.0, "50cm"]
     with pytest.raises(ValueError):
         parse_size("wide,tall")
+
+
+def test_new_and_build_print_paths_as_typed_from_the_working_folder(runner: CliRunner, tmp_path: Path,
+                                                                    monkeypatch: pytest.MonkeyPatch) -> None:
+    made = runner.invoke(app, ["new", "club", "--preset", "social"])
+    assert made.exit_code == 0 and made.output.splitlines()[0] == "created club"
+    built = runner.invoke(app, ["build", "--format", "svg", "--path", "club"])
+    assert built.exit_code == 0
+    assert built.output.split() == [str(Path("club", "output", name)) for name in ("club-link.svg", "club-square.svg")]
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+    again = runner.invoke(app, ["build", "--format", "svg", "--path", str(tmp_path / "club")])
+    assert again.output.split()[0] == str((tmp_path / "club" / "output" / "club-link.svg").resolve())

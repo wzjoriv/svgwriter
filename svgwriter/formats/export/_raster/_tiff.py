@@ -115,7 +115,7 @@ def read_tiff(data: bytes) -> Document:
     --------
     >>> import svgwriter as svg
     >>> doc = svg.formats.reader(".tiff").read(svg.Document(4, 2).export("tiff"))
-    >>> doc.root.view_box.width, len(doc)
+    >>> doc.view_box.width, len(doc)
     (4, 1)
     """
     from ....model.elements.structure import Pixels

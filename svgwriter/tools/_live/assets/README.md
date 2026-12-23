@@ -18,6 +18,11 @@ Every tab (view) in the page state may carry its own controls (`form`, `readouts
 group of controls per tab, shows the selected tab's group and posts a group's values to `/values?view=<tab name>`,
 which redraws that tab alone.
 
+`svgwriter preview` serves the page before the project is first drawn: its state then says `loading` and lists no
+tab, and `page.js` fetches `/state` once `/version` moves. The canvas carries `aria-busy="true"` while what it shows is
+not the latest drawing (loading, or a control moved and its drawing has not come back), so assistive technology and
+browser tests can wait for the drawing itself instead of a fixed time.
+
 Two more style sheets live next to other tools and follow the same rules:
 
 | File | Where it is used |

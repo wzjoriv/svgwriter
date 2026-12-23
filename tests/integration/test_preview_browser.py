@@ -1,6 +1,10 @@
 """``svgwriter preview`` in a real browser: every control redraws the picture and a source edit reloads it.
 
 Skipped unless ``playwright`` and a Chromium-family browser (Chromium, then Edge) are available.
+
+Every wait is for the page's own signal that its drawing is current (``aria-busy`` on the canvas) or for the
+answer to a request, never for a guessed time: a demo's drawing takes from a fraction of a second to over half a
+minute, and more under load. :data:`DRAWING_TIMEOUT_MS` only catches a server that stopped answering.
 """
 
 from __future__ import annotations
@@ -28,6 +32,16 @@ EXEMPT: dict[str, set[str]] = {
     "hero-banner": {"range"},  # speed / duration sliders change playback, not the still frame
 }
 
+#: How long a drawing may take before the server counts as hung; far beyond the slowest demo under a loaded machine.
+DRAWING_TIMEOUT_MS = 300_000
+
+#: True once the canvas shows the latest drawing and its image has loaded.
+DRAWN = """() => {
+    const c = document.querySelector('.canvas');
+    const i = c && c.querySelector('img');
+    return c !== null && c.getAttribute('aria-busy') === 'false' && (!i || i.complete);
+}"""
+
 
 def _free_port() -> int:
     with socket.socket() as s:
@@ -36,21 +50,12 @@ def _free_port() -> int:
 
 
 def _drawing(page) -> str:
+    """A hash of the drawing shown, once it is the latest one; empty when there is none."""
+    page.wait_for_function(DRAWN, timeout=DRAWING_TIMEOUT_MS)
     canvas = page.locator(".canvas img")
     if not canvas.count():
         return ""
-    page.wait_for_function("() => { const i = document.querySelector('.canvas img'); return i && i.complete; }")
     return hashlib.sha1(canvas.first.screenshot()).hexdigest()
-
-
-def _settle(page, before: str, timeout: float = 8.0) -> str:
-    end = time.time() + timeout
-    while time.time() < end:
-        now = _drawing(page)
-        if now and now != before:
-            return now
-        time.sleep(0.15)
-    return _drawing(page)
 
 
 def _launch(playwright):
@@ -64,8 +69,8 @@ def _launch(playwright):
 
 
 def _wait_for_server(port: int, server: subprocess.Popen, timeout: float = 60.0) -> None:
-    end = time.time() + timeout
-    while time.time() < end:
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
         if server.poll() is not None:
             raise RuntimeError("preview server exited early:\n" + (server.stdout.read() if server.stdout else ""))
         try:
@@ -95,7 +100,7 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
             browser = _launch(p)
             try:
                 page = browser.new_page(viewport={"width": 1400, "height": 1000})
-                page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
+                page.goto(f"http://127.0.0.1:{port}/")
                 assert _drawing(page), "no drawing shown"
 
                 selects = page.locator("select")
@@ -105,7 +110,7 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
                         continue
                     before = _drawing(page)
                     selects.nth(i).select_option(index=options.count() - 1)
-                    changed["select"].append(_settle(page, before) != before)
+                    changed["select"].append(_drawing(page) != before)
 
                 groups = page.locator(".segmented")
                 for g in range(groups.count()):
@@ -113,7 +118,7 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
                     for k in range(min(radios.count(), 4)):
                         before = _drawing(page)
                         radios.nth(k).check(force=True)
-                        after = _settle(page, before)
+                        after = _drawing(page)
                         assert groups.nth(g).locator("input[type=radio]:checked").count() == 1, \
                             f"group {g} must keep exactly one radio checked after picking {k}"
                         if k:
@@ -125,22 +130,24 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
                     ranges.nth(i).evaluate(
                         "el => { el.value = el.min; el.dispatchEvent(new Event('input', {bubbles: true}));"
                         " el.dispatchEvent(new Event('change', {bubbles: true})); }")
-                    changed["range"].append(_settle(page, before) != before)
+                    changed["range"].append(_drawing(page) != before)
 
                 texts = page.locator("input[type=text]")
                 for i in range(texts.count()):
                     before = _drawing(page)
                     texts.nth(i).fill("Edited")
                     texts.nth(i).press("Enter")
-                    changed["text"].append(_settle(page, before) != before)
+                    changed["text"].append(_drawing(page) != before)
 
                 for kind, results in changed.items():
                     if results and kind not in exempt:
                         assert any(results), f"no {kind} control changed the picture: {results}"
 
                 main = project / "main.py"
-                main.write_text(main.read_text(encoding="utf-8") + "\n# touched\n", encoding="utf-8")
-                _settle(page, _drawing(page), timeout=10)
+                version = page.evaluate("fetch('/version').then(r => r.text()).then(Number)")
+                with page.expect_response(lambda r: r.url.endswith("/state"), timeout=DRAWING_TIMEOUT_MS) as reloaded:
+                    main.write_text(main.read_text(encoding="utf-8") + "\n# touched\n", encoding="utf-8")
+                assert reloaded.value.json()["version"] > version, "the source edit did not reload the project"
                 assert _drawing(page), "drawing lost after the source was edited"
             finally:
                 browser.close()

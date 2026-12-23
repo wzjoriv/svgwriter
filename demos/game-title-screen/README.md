@@ -30,9 +30,9 @@ Controls (`svgwriter preview` shows them as a form): the `title` text, dropdowns
 
 Open the notebook, [game-title-screen.ipynb](game-title-screen.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
-```
-svgwriter preview    # the animated SVG and the GIF
-svgwriter build      # output/game-title-screen.svg and output/game-title-screen.gif
+```console
+$ svgwriter preview    # the animated SVG and the GIF
+$ svgwriter build      # output/game-title-screen.svg and output/game-title-screen.gif
 ```
 
 The GIF records one six-second loop at 8 frames a second, so a build takes about a minute.
