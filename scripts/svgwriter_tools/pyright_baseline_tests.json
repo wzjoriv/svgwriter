@@ -422,8 +422,7 @@
  },
  "tests/model/elements/_behavior/test_transformable.py": {
   "reportArgumentType": 8,
-  "reportOperatorIssue": 3,
-  "reportOptionalMemberAccess": 1
+  "reportOperatorIssue": 3
  },
  "tests/model/elements/_behavior/test_visual_bbox.py": {
   "reportAttributeAccessIssue": 1,
