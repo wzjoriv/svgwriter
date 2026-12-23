@@ -117,7 +117,7 @@ def _status(items: Sequence[str], width: float, top: float) -> Group:
     x = width - inset
     for item in reversed(items):
         bar.add(_label(item, x, top + tall / 2, "icon", size, "end"))
-        x -= gap + text_width(item, font_size=size)
+        x -= gap + text_width(item, role=role("icon"), font_size=size)
     return bar
 
 

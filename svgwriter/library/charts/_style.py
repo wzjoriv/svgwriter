@@ -11,7 +11,7 @@ from ..._internal._roles import themed_role
 from ...model.elements.core import Element
 from ...model.elements.text import Text
 from ...model.pathdata import BBox
-from ...model.theme.theme import Theme
+from ...model.theme.theme import Theme, role_font
 from ._constants import SERIES, TEXT_MIDDLE
 
 if TYPE_CHECKING:
@@ -20,10 +20,6 @@ if TYPE_CHECKING:
 __all__ = ["box", "dimension", "font_size", "highlighted", "series_role", "text", "text_width"]
 
 E = TypeVar("E", bound=Element)
-
-SIZES = {"chart.title": "subtitle"}
-"""Theme font size of each text role; the others use ``caption``."""
-
 
 def series_role(index: int, kind: str = "series", highlight: set[int] | None = None) -> str:
     """The role of series *index* (from 0): ``chart.series.N`` or ``chart.line.N``, or the highlight roles."""
@@ -65,16 +61,14 @@ def dimension(key: str) -> float:
 
 def font_size(role_name: str) -> float:
     """The current theme's font size for a chart text role."""
-    return float(Theme.current().fonts.sizes[SIZES.get(role_name, "caption")])
+    return role_font(Theme.current(), role_name)[1]
 
 
 def text_width(content: str, role_name: str) -> float:
     """Width of *content* in the current theme's font for *role_name*."""
     from ...ops._text_ops import text_width as measure
 
-    fonts = Theme.current().fonts
-    weight = "bold" if role_name == "chart.title" else "normal"
-    return measure(content, font_family=str(fonts.family), font_size=font_size(role_name), font_weight=weight)
+    return measure(content, role=role_name)
 
 
 def text(content: str, x: float, y: float, role_name: str, anchor: TextAnchor = "start", *, middle: bool = False,

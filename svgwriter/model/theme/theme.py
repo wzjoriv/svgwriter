@@ -40,13 +40,13 @@ from .fonts import Fonts
 from .palette import Palette
 
 if TYPE_CHECKING:
-    from ...types import PaletteSource, RoleSource, StyleLike
+    from ...types import FontStyle, FontWeight, PaletteSource, RoleSource, StyleLike
     from ..elements.core import Element
     from ._schema import KeySpec
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
-           "note_theme_read", "remember_effect", "remember_redraw", "role_state", "set_document_theme", "theme_probe"]
+           "note_theme_read", "remember_effect", "remember_redraw", "role_font", "role_state", "set_document_theme", "theme_probe"]
 
 
 def _builtin_themes() -> None:
@@ -309,7 +309,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
     __slots__ = ("_class_rules", "_dark", "_dark_source", "_dimension_sources", "_dimensions", "_document", "_effects",
                  "_extends", "_extends_scheme", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
-                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_roles", "_styles")
+                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_role_fonts", "_roles",
+                 "_styles")
 
     def __svgwriter__(self) -> Any:
         """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
@@ -369,6 +370,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
         object.__setattr__(self, "_origins", origins)
+        object.__setattr__(self, "_role_fonts", {})
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_extends_scheme", None)
         object.__setattr__(self, "_extends_theme", None)
@@ -1089,6 +1091,52 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
     def __repr__(self) -> str:
         return f"Theme({self._name!r})"
+
+
+def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyle]:
+    """The font *role* sets text in under *theme*: family, size, weight and style, cached per theme and role.
+
+    What the role leaves unset is the theme's body text: ``fonts.family``, ``fonts.sizes.text``, normal weight
+    and style.
+
+    Parameters
+    ----------
+    theme : Theme
+        The theme to resolve *role* in.
+    role : str
+        The role name, such as ``"chart.title"``.
+
+    Returns
+    -------
+    (str, float, int or str, str)
+        The font family list, the size in user units, the weight and the style.
+
+    Raises
+    ------
+    ThemeError
+        If the theme has no such role.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import role_font
+    >>> family, size, weight, style = role_font(svg.themes.get("default"), "chart.title")
+    >>> size, weight, style
+    (18.0, 700, 'normal')
+    """
+    found = theme._role_fonts.get(role)
+    if found is None:
+        from ..._internal._typography._fonts import font_size
+
+        style = theme.style(role)
+        fonts = theme.fonts
+        weight = str(style.get("font-weight", "normal"))
+        found = (str(style.get("font-family", fonts.family)),
+                 font_size(style["font-size"]) if "font-size" in style else float(fonts.sizes["text"]),
+                 int(weight) if weight.isdigit() else weight,  # type: ignore[assignment]
+                 str(style.get("font-style", "normal")))
+        theme._role_fonts[role] = found
+    return found  # type: ignore[return-value]
 
 
 def set_document_theme(root: Element, theme: Theme | None) -> None:

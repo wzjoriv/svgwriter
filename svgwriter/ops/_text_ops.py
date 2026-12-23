@@ -21,6 +21,7 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._text import GlyphBox, color_glyph_items, color_group, emoji_layers, layout_glyphs
 
 if TYPE_CHECKING:
+    from ..model.theme.theme import Theme
     from ..types import (
         Anchor,
         FontKerning,
@@ -90,10 +91,12 @@ on_switch(glyph_shape.cache_clear)
 def text_width(
     text: str,
     *,
-    font_family: str = DEFAULT_FAMILY,
-    font_size: float = DEFAULT_FONT_SIZE,
-    font_weight: FontWeight = "normal",
-    font_style: FontStyle = "normal",
+    role: str | None = None,
+    theme: Theme | str | None = None,
+    font_family: str | None = None,
+    font_size: float | None = None,
+    font_weight: FontWeight | None = None,
+    font_style: FontStyle | None = None,
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
@@ -105,14 +108,20 @@ def text_width(
     ----------
     text : str
         The characters to measure.
+    role : str, optional
+        A theme role whose font sets the text (``"chart.tick"``): its family, size, weight and style, and the
+        theme's body text font for what the role leaves unset. Defaults to None (no role).
+    theme : Theme or str, optional
+        The theme *role* resolves in. Defaults to None, the theme in effect (:meth:`Theme.current`).
     font_family : str, optional
-        Family name or comma-separated fallback list. Defaults to "sans-serif".
+        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".
     font_size : float, optional
-        Font size in user units. Defaults to 16.0.
+        Font size in user units. Defaults to None: the role's, else 16.0.
     font_weight : int or {"normal", "bold"}, optional
-        Font weight. Defaults to "normal".
+        Font weight. Defaults to None: the role's, else "normal".
     font_style : {"normal", "italic", "oblique"}, optional
-        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to "normal".
+        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to None: the role's, else
+        "normal".
     font_variation_settings : mapping of str to float or str, optional
         Variable font axis values, as the CSS property: ``{"wght": 650, "GRAD": 50}``. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
@@ -128,12 +137,25 @@ def text_width(
     float
         Width in user units.
 
+    Raises
+    ------
+    ValueError
+        If *theme* is given without *role*.
+    ThemeError
+        If the theme has no such role.
+
     See Also
     --------
     text_outline : The glyph outlines themselves.
 
+    Notes
+    -----
+    The font arguments given win over the role's, so ``role="chart.tick", font_weight="bold"`` measures the
+    tick font in bold.
+
     Examples
     --------
+    >>> import svgwriter as svg
     >>> from svgwriter.ops import text_width
     >>> text_width("Hello") > text_width("Hi") > 0
     True
@@ -141,7 +163,14 @@ def text_width(
     True
     >>> text_width("office", font_variant_ligatures="normal") <= text_width("office")
     True
+    >>> text_width("Sales", role="chart.title") > text_width("Sales", role="chart.tick")
+    True
+    >>> text_width("Sales", role="text", theme="paper") == text_width(
+    ...     "Sales", font_family=svg.themes.get("paper").fonts.family, font_size=14)
+    True
     """
+    font_family, font_size, font_weight, font_style = _font(role, theme, font_family, font_size, font_weight,
+                                                            font_style)
     italic = font_style != "normal"
     if text.isascii() and font_variant_ligatures is None:
         axes = font_axes(font_variation_settings, font_optical_sizing, font_size)
@@ -152,6 +181,21 @@ def text_width(
     boxes = _laid_out(text, font_family, font_size, font_weight, italic, font_variation_settings,
                       font_optical_sizing, font_kerning, font_variant_ligatures)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
+
+
+def _font(role: str | None, theme: Theme | str | None, family: str | None, size: float | None,
+          weight: FontWeight | None, style: FontStyle | None) -> tuple[str, float, FontWeight, FontStyle]:
+    """The font to set text in: the arguments given, then *role*'s font in *theme*, then the defaults."""
+    if role is None:
+        if theme is not None:
+            raise ValueError("theme= picks the theme a role resolves in; give role= too")
+        return (DEFAULT_FAMILY if family is None else family, DEFAULT_FONT_SIZE if size is None else size,
+                "normal" if weight is None else weight, "normal" if style is None else style)
+    from ..model.theme.theme import Theme, role_font
+
+    found = role_font(Theme.of(theme), role)
+    return (found[0] if family is None else family, found[1] if size is None else size,
+            found[2] if weight is None else weight, found[3] if style is None else style)  # type: ignore[return-value]
 
 
 def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool,
@@ -173,13 +217,15 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
 def text_outline(
     text: str,
     *,
-    font_family: str = DEFAULT_FAMILY,
-    font_size: float = DEFAULT_FONT_SIZE,
+    role: str | None = None,
+    theme: Theme | str | None = None,
+    font_family: str | None = None,
+    font_size: float | None = None,
     x: float = 0.0,
     y: float = 0.0,
     text_anchor: Anchor = "start",
-    font_weight: FontWeight = "normal",
-    font_style: FontStyle = "normal",
+    font_weight: FontWeight | None = None,
+    font_style: FontStyle | None = None,
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
@@ -194,18 +240,23 @@ def text_outline(
     ----------
     text : str
         The characters to outline.
+    role : str, optional
+        A theme role whose font sets the text, as :func:`text_width` reads it. Defaults to None (no role).
+    theme : Theme or str, optional
+        The theme *role* resolves in. Defaults to None, the theme in effect.
     font_family : str, optional
-        Family name or comma-separated fallback list. Defaults to "sans-serif".
+        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".
     font_size : float, optional
-        Font size in user units. Defaults to 16.0.
+        Font size in user units. Defaults to None: the role's, else 16.0.
     x, y : float, optional
         Baseline position of the anchor point. Defaults to 0.0.
     text_anchor : {"start", "middle", "end"}, optional
         Horizontal alignment, as ``text-anchor``. Defaults to "start".
     font_weight : int or {"normal", "bold"}, optional
-        Font weight. Defaults to "normal".
+        Font weight. Defaults to None: the role's, else "normal".
     font_style : {"normal", "italic", "oblique"}, optional
-        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to "normal".
+        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to None: the role's, else
+        "normal".
     font_variation_settings : mapping of str to float or str, optional
         Variable font axis values, as the CSS property. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
@@ -221,6 +272,13 @@ def text_outline(
     PathData
         The combined outline of all glyphs.
 
+    Raises
+    ------
+    ValueError
+        If *theme* is given without *role*.
+    ThemeError
+        If the theme has no such role.
+
     See Also
     --------
     svgwriter.Text.to_path : A text element as a ``<path>``; ``svg.Path(text_outline(...))`` wraps this data.
@@ -233,7 +291,11 @@ def text_outline(
     >>> import svgwriter as svg
     >>> svg.Path(text_outline("Hi", font_size=24), fill="navy").tag
     'path'
+    >>> text_outline("Hi", role="title").bbox.height > text_outline("Hi", role="chart.tick").bbox.height
+    True
     """
+    font_family, font_size, font_weight, font_style = _font(role, theme, font_family, font_size, font_weight,
+                                                            font_style)
     boxes = _laid_out(text, font_family, font_size, font_weight, font_style != "normal", font_variation_settings,
                       font_optical_sizing, font_kerning, font_variant_ligatures)
     if not boxes:

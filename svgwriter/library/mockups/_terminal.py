@@ -31,12 +31,11 @@ def _screen(text: str, prompt: str, cursor: bool, size: float | None) -> Group:
     shown = Group(block)
     lines = block.lines
     if cursor and lines:
-        fonts = Theme.current().fonts
-        font, family = float(fonts.sizes["text"]) if size is None else float(size), str(fonts.monospace)
+        font = float(Theme.current().fonts.sizes["text"]) if size is None else float(size)
         last = "".join(words for _, words in lines[-1])
         step, tall = font * spacing, font * TERMINAL["cursor_height"]
         top = pad + (len(lines) - 1) * step + (step - tall) / 2
-        left = pad + (text_width(last, font_family=family, font_size=font) if last else 0.0)
+        left = pad + (text_width(last, role="code", font_size=font) if last else 0.0)
         shown.add(Rect(left, top, font * TERMINAL["cursor_width"], tall).as_role("code"))
     return shown
 

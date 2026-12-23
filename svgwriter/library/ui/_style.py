@@ -60,13 +60,11 @@ def font_of(element: Element, kind: str) -> float:
     return float(Theme.current().fonts.sizes[SIZES[kind]])
 
 
-def measure(content: str, size: float, *, bold: bool = False, monospace: bool = False) -> float:
-    """Advance width of *content* in the current theme's font at *size*."""
+def measure(content: str, size: float, *, bold: bool = False) -> float:
+    """Advance width of *content* in the current theme's ``ui.text`` font at *size*."""
     from ...ops._text_ops import text_width
 
-    fonts = Theme.current().fonts
-    family = str(fonts.monospace if monospace else fonts.family)
-    return text_width(content, font_family=family, font_size=size, font_weight="bold" if bold else "normal")
+    return text_width(content, role=ui_role("text"), font_size=size, font_weight="bold" if bold else None)
 
 
 def wrap(content: str, size: float, width: float, *, bold: bool = False) -> list[str]:
