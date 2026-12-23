@@ -19,6 +19,8 @@ size = 6
 
 [dimensions.chart.pie]
 label_gap = 10
+
+[dimensions.chart.donut]
 hole = 0.6
 
 [dimensions.chart.legend]
@@ -55,7 +57,9 @@ size = {kind = "length", min = 0, note = "Dot diameter of scatter points without
 
 [schema.dimensions.chart.pie]
 label_gap = {kind = "length", min = 0, note = "Space between a pie and its outside labels"}
-hole = {kind = "ratio", min = 0, max = 0.95, note = "Donut hole, as a share of the radius"}
+
+[schema.dimensions.chart.donut]
+hole = {kind = "ratio", min = 0, max = 0.95, note = "Size of a donut's hole, as a share of its radius"}
 
 [schema.dimensions.chart.legend]
 swatch = {kind = "length", min = 0, note = "Side of a legend swatch"}

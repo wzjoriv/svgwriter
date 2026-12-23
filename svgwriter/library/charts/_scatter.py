@@ -17,7 +17,6 @@ from ._constants import (
     CHART_HEIGHT,
     CHART_WIDTH,
     SCATTER_OPACITY,
-    SCATTER_SIZE,
     SCATTER_SIZES,
     TICKS,
     VALUE_ROOM,
@@ -27,7 +26,7 @@ from ._frame import Axes, Frame, locate
 from ._parts import ColorBar, label_step
 from ._plot import Chart, nan_range, value_text
 from ._scale import seconds
-from ._style import font_size, role, series_role, text
+from ._style import dimension, font_size, role, series_role, text
 
 __all__ = ["Histogram", "Scatter"]
 
@@ -169,7 +168,7 @@ class Scatter(Chart):
             else frame.x.map(xs[shown])
         px = frame.left + across
         py = frame.top + frame.y.map(ys[shown])
-        diameters: Any = SCATTER_SIZE if self.size is None else self.size
+        diameters: Any = dimension("scatter.size") if self.size is None else self.size
         if not np.isscalar(diameters):
             amounts = values_of(diameters, "Scatter", "size")
             if len(amounts) != len(xs):

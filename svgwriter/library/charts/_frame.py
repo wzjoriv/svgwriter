@@ -13,10 +13,10 @@ import numpy as np
 
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
-from ._constants import AXIS_GAP, MIN_PLOT, TICKS
+from ._constants import MIN_PLOT, TICKS
 from ._parts import axis_space, draw_axis, rotated_reach
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import font_size, text_width
+from ._style import dimension, font_size, text_width
 
 __all__ = ["Axes", "Frame", "locate", "merge_axes"]
 
@@ -126,7 +126,7 @@ class Frame:
         size = font_size("chart.tick")
         left = axis_space(y.build(1.0, 0.0), "left", y.label)
         top = max(top, size * 0.7)
-        room = max(room, AXIS_GAP + 4)
+        room = max(room, dimension("axis.gap") + 4)
         if right is not None:
             room = max(room, axis_space(right.build(1.0, 0.0), "right", right.label))
         plot_width = max(width - left - room, MIN_PLOT)

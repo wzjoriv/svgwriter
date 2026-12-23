@@ -13,12 +13,12 @@ from ..._internal._component import component
 from ...model.elements.core import Element
 from ...model.elements.shapes import Line as LineShape
 from ...model.elements.shapes import Path, Rect
-from ._constants import AXIS_GAP, NOTE_ARROW, NOTE_CLEAR, NOTE_HEAD, NOTE_HEAD_ANGLE, NOTE_OFFSET
+from ._constants import NOTE_CLEAR, NOTE_HEAD_ANGLE, NOTE_OFFSET
 from ._data import times_of
 from ._frame import Axes, Frame, locate
 from ._plot import PlotLayer
 from ._scale import seconds
-from ._style import font_size, role, text
+from ._style import dimension, font_size, role, text
 
 __all__ = ["Annotation", "Band", "Note", "Rule"]
 
@@ -119,13 +119,14 @@ class Rule(Annotation):
             at = frame.top + float(locate(frame.y, [self.y])[0])
             marks: list[Element] = [role(LineShape(frame.left, at, frame.left + frame.width, at), "chart.rule")]
             if self.label:
-                marks.append(text(self.label, frame.left + frame.width - AXIS_GAP / 2, at - AXIS_GAP / 2,
+                marks.append(text(self.label, frame.left + frame.width - dimension("axis.gap") / 2,
+                                  at - dimension("axis.gap") / 2,
                                   "chart.note", "end"))
             return marks
         at = frame.left + float(locate(frame.x, [self.x])[0])
         marks = [role(LineShape(at, frame.top, at, frame.top + frame.height), "chart.rule")]
         if self.label:
-            marks.append(text(self.label, at + AXIS_GAP / 2, frame.top + size, "chart.note"))
+            marks.append(text(self.label, at + dimension("axis.gap") / 2, frame.top + size, "chart.note"))
         return marks
 
 
@@ -177,7 +178,7 @@ class Band(Annotation):
             box = Rect(left, top, abs(b - a) + 2 * half, frame.height)
         marks: list[Element] = [role(box, "chart.band")]
         if self.label:
-            marks.append(text(self.label, left + AXIS_GAP / 2, top + font_size("chart.note"),
+            marks.append(text(self.label, left + dimension("axis.gap") / 2, top + font_size("chart.note"),
                               "chart.note"))
         return marks
 
@@ -223,13 +224,14 @@ class Note(Annotation):
         anchor = "middle" if abs(dx) < abs(dy) else "start" if dx > 0 else "end"
         marks: list[Element] = [text(str(self.text), tx, ty, "chart.note", anchor, middle=True)]
         length = math.hypot(dx, dy)
-        if self.arrow and length > 2 * NOTE_ARROW + size:
+        gap, head_length = dimension("note.gap"), dimension("note.head")
+        if self.arrow and length > 2 * gap + size:
             ux, uy = -dx / length, -dy / length
-            sx, sy = tx + ux * (size * NOTE_CLEAR + NOTE_ARROW), ty + uy * (size * NOTE_CLEAR + NOTE_ARROW)
-            ex, ey = px - ux * NOTE_ARROW, py - uy * NOTE_ARROW
+            sx, sy = tx + ux * (size * NOTE_CLEAR + gap), ty + uy * (size * NOTE_CLEAR + gap)
+            ex, ey = px - ux * gap, py - uy * gap
             turn = math.radians(NOTE_HEAD_ANGLE)
-            head = [(ex - NOTE_HEAD * (ux * math.cos(a) - uy * math.sin(a)),
-                     ey - NOTE_HEAD * (uy * math.cos(a) + ux * math.sin(a))) for a in (turn, -turn)]
+            head = [(ex - head_length * (ux * math.cos(a) - uy * math.sin(a)),
+                     ey - head_length * (uy * math.cos(a) + ux * math.sin(a))) for a in (turn, -turn)]
             data = (f"M{sx:.2f} {sy:.2f} L{ex:.2f} {ey:.2f} M{head[0][0]:.2f} {head[0][1]:.2f} "
                     f"L{ex:.2f} {ey:.2f} L{head[1][0]:.2f} {head[1][1]:.2f}")
             marks.insert(0, role(Path(data), "chart.arrow"))

@@ -13,7 +13,8 @@ from ..._internal._typography._variations import run_axes
 from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
 from ..transform.matrix import Point
-from ._constants import CENTER, ELLIPSIS, END, LINE_HEIGHT, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
+from ..theme.theme import Theme
+from ._constants import CENTER, ELLIPSIS, END, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
 from ._layout import Layout
 from ._lengths import edges, user_scale
 from ._measure import _text_box
@@ -72,7 +73,8 @@ class TextBlock(Layout, BaselinePoints):
     ellipsis : str, optional
         Mark ending text cut short by `max_lines`; ``""`` cuts without one. Defaults to ``"…"``.
     line_height : float, optional
-        Distance between baselines as a multiple of the font size. Defaults to 1.2.
+        Distance between baselines as a multiple of the font size. Defaults to None, the theme's
+        ``text.line_height`` dimension (1.2 in ``default``).
     align : {"start", "center", "end"}, optional
         Placement of each line across the block. Defaults to ``"start"``.
     text_fill, text_stroke : str, Color or paint, optional
@@ -106,7 +108,7 @@ class TextBlock(Layout, BaselinePoints):
     _takes_children: ClassVar[bool] = False
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
         "text": ("text_content", None), "max_lines": ("max_lines", None), "ellipsis": ("ellipsis", ELLIPSIS),
-        "line_height": ("line_height", LINE_HEIGHT), "align": ("text_align", TEXT_ALIGN),
+        "line_height": ("_line_height", None), "align": ("text_align", TEXT_ALIGN),
         "text_fill": ("text_fill", None), "text_stroke": ("text_stroke", None)}
     """Layouts may narrow a text block to fit; it wraps its lines."""
     _drawn: tuple[object, ...] | None = None
@@ -120,7 +122,7 @@ class TextBlock(Layout, BaselinePoints):
         *,
         max_lines: int | None = None,
         ellipsis: str = ELLIPSIS,
-        line_height: float = LINE_HEIGHT,
+        line_height: float | None = None,
         align: Literal["start", "center", "end"] = TEXT_ALIGN,
         text_fill: PaintLike = None,
         text_stroke: PaintLike = None,
@@ -237,7 +239,8 @@ class TextBlock(Layout, BaselinePoints):
 
     @property
     def line_height(self) -> float:
-        """Distance between baselines as a multiple of the font size.
+        """Distance between baselines as a multiple of the font size; set to None for the theme's
+        ``text.line_height``.
 
         Examples
         --------
@@ -245,14 +248,19 @@ class TextBlock(Layout, BaselinePoints):
         >>> note = svg.TextBlock("a\\nb", font_size=10, line_height=2)
         >>> note.bbox.height
         40.0
+        >>> note.line_height = None
+        >>> note.line_height
+        1.2
         """
+        if self._line_height is None:
+            return float(Theme.current().dimensions["text.line_height"])
         return self._line_height
 
     @line_height.setter
-    def line_height(self, value: float) -> None:
-        if not value > 0:
+    def line_height(self, value: float | None) -> None:
+        if value is not None and not value > 0:
             raise ValueError(f"line_height must be positive, got {value}")
-        self._line_height = float(value)
+        self._line_height = None if value is None else float(value)
 
     @property
     def text_align(self) -> str:
@@ -354,7 +362,7 @@ class TextBlock(Layout, BaselinePoints):
                             str(text.computed("font-style", "")) in ("italic", "oblique"), run_axes(text, size))
         metrics = font.getMetrics()
         ascent, descent = -metrics.fAscent, metrics.fDescent
-        step = self._line_height * size
+        step = self.line_height * size
         across = width if width is not None else max((_width(style, line) for line in lines), default=0.0)
         x = round(pad.left + across * SHARES[self._text_align], DIGITS)
         first = pad.top + (step - (ascent + descent)) / 2 + ascent
