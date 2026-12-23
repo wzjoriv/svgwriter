@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import contextlib
 from collections.abc import Iterator
+from typing import TypeVar
 
 from ...._internal._errors import ClipboardError
 from ...._internal._platform import has_display, system
@@ -14,6 +15,7 @@ from ._memory import MemoryBackend
 
 __all__ = ["Backend", "MemoryBackend", "current", "using"]
 
+_B = TypeVar("_B", bound=Backend)
 _override: list[Backend] = []
 
 
@@ -52,7 +54,7 @@ def current() -> Backend:
 
 
 @contextlib.contextmanager
-def using(backend: Backend) -> Iterator[Backend]:
+def using(backend: _B) -> Iterator[_B]:
     """Use *backend* instead of the system clipboard inside the block (for tests and other hosts)."""
     _override.append(backend)
     try:

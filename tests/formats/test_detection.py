@@ -14,7 +14,7 @@ from svgwriter.errors import UnknownNameError
 READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "image", "jpeg": "image",
              "webp": "image", "bmp": "image", "gif": "image", "ppm": "pnm", "ico": "icon", "icns": "icon",
-             "excalidraw": "excalidraw", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
+             "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
 # Hand-written samples of the read-only formats.
 SOURCES = {
     "dot": b"/* graph */\n// note\ndigraph G {\n  a -> b;\n}\n",
@@ -59,8 +59,8 @@ def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tupl
     assert svg.registry.format._identify(data).name == reader
 
 
-@pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "dxf", "hpgl",
-                                    "gcode", "html", "pptx", "tiff", "ico", "ppm"])
+@pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
+                                    "hpgl", "gcode", "html", "pptx", "tiff", "ico", "ppm"])
 def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, bytes]], writer: str) -> None:
     _, data = samples[writer]
     with warnings.catch_warnings():

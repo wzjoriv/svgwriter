@@ -113,7 +113,8 @@ PNM_RE: Final = re.compile(rb"\AP[1-6]\s+(?:#[^\n]*\n\s*)*\d+\s+\d+")
 SVG_ROOT_RE: Final = re.compile(r"\A(?:\s|<\?xml[^>]*\?>|<!--.*?-->|<!DOCTYPE[^>\[]*(?:\[.*?\])?\s*>)*<(?:\w+:)?svg[\s>/]",
                                 re.DOTALL)
 HTML_RE: Final = re.compile(r"\A(?:\s|<!--.*?-->)*<(?:!doctype\s+html|html[\s>])", re.DOTALL | re.IGNORECASE)
-EXCALIDRAW_RE: Final = re.compile(r'\A\s*\{.*?"type"\s*:\s*"excalidraw"', re.DOTALL)
+EXCALIDRAW_RE: Final = re.compile(r'\A\s*\{.*?"type"\s*:\s*"excalidraw(?:/clipboard)?"', re.DOTALL)
+"""An Excalidraw scene, or the elements Excalidraw copies (``"type": "excalidraw/clipboard"``)."""
 GEOJSON_RE: Final = re.compile(
     r'\A\s*\{.*?"type"\s*:\s*"(?:FeatureCollection|Feature|GeometryCollection|(?:Multi)?(?:Point|LineString|Polygon))"',
     re.DOTALL)

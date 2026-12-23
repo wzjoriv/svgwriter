@@ -131,7 +131,7 @@ class Format:
         Whether the format holds only time-based media (video), so a still document cannot be written
         unless the export is given a ``duration``. Defaults to False.
     links : bool, optional
-        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:
+        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw, draw.io). Defaults to False:
         an export of a document with links reports them dropped.
     extension_options : dict of str to dict, optional
         Write options an extension implies, under any given explicitly: ``{".tex": {"standalone": True}}``
@@ -253,6 +253,8 @@ class Format:
     def options_for(self, key: str | os.PathLike[str]) -> dict[str, Any]:
         """The write options the extension of *key* (a path, ``".tex"`` or ``"tex"``) implies; empty for a name.
 
+        A path's longest matching extension counts, so ``"a.drawio.svg"`` gives what ``.drawio.svg`` implies.
+
         Parameters
         ----------
         key : str or os.PathLike
@@ -270,8 +272,12 @@ class Format:
         ({'standalone': True}, {})
         """
         lowered = os.fspath(key).lower()
-        suffix = Path(lowered).suffix or (lowered if lowered.startswith(EXTENSION_DOT) else EXTENSION_DOT + lowered)
-        return dict(self.extension_options.get(suffix, {}))
+        if Path(lowered).suffix:
+            endings = _endings(lowered)
+        else:
+            endings = [lowered if lowered.startswith(EXTENSION_DOT) else EXTENSION_DOT + lowered]
+        found = next((ending for ending in endings if ending in self.extension_options), None)
+        return dict(self.extension_options.get(found, {})) if found else {}
 
     def option_names(self, way: str = "write") -> tuple[str, ...] | None:
         """The options :meth:`write` (or :meth:`read`) takes, or None when it passes any on unchecked.

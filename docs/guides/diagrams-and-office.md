@@ -1,7 +1,7 @@
 # Diagrams and Office files
 
 Diagram languages come in through their own tools, graph libraries draw straight into a document, and
-PowerPoint, Word and Excel files go both ways.
+draw.io diagrams and PowerPoint, Word and Excel files go both ways.
 Saving and the other formats are in [Export and import](export.md).
 
 ## Diagrams
@@ -51,6 +51,56 @@ attributes and any other node payload is the label (any other edge payload the w
 `"sugiyama"` or rustworkx `"spiral"`; an unknown name lists the choices), ready positions
 (`{node: (x, y)}`, an igraph `Layout`, a rustworkx `Pos2DMapping`), or a function of the graph
 returning them. `seed=` makes random layouts reproducible.
+
+## draw.io
+
+draw.io (diagrams.net) files go both ways, and every part stays editable in draw.io:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(260, 90)
+ask = doc.rect(10, 25, 80, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
+doc.text("Ask", x=ask.bbox.center[0], y=50, font_size=14, text_anchor="middle")
+done = doc.ellipse(ask.bbox.right + 120, 45, 40, 22, fill="#d5e8d4", stroke="#82b366")
+doc.line(ask, done, stroke="black", marker_end="arrow")
+
+doc.save("flow.drawio")          # open it in draw.io and move the boxes: the arrow follows
+doc.save("flow.drawio.svg")      # an SVG picture that draw.io also opens as the diagram
+again = svg.Document.open("flow.drawio")
+```
+
+What the writer makes of each part:
+
+- Rectangles (rounded ones too) and ellipses stay draw.io rectangles and ellipses. Any other outline
+  becomes a shape of its own (an inline stencil) that keeps its curves and still takes draw.io's fill,
+  line color, line width and resizing. An open path of straight segments becomes a line.
+- A connector (`doc.line(a, b)`, `doc.path(a, b, kind="elbow")`) whose two ends are drawn becomes an edge
+  glued to them, with its markers as draw.io arrowheads; an elbow keeps where it leaves and meets each
+  shape and its bends.
+- A text centered on the shape drawn just before it (a node and its name, in the same group) becomes that
+  shape's label; other text becomes text cells with its font, size, weight, style, color and rotation,
+  set so the baseline stays where it was.
+- A group of two or more shapes becomes a draw.io group, each `svg.Layer` a draw.io layer (hidden and
+  locked kept), each link a link, each picture a picture, and each document of a list a page named by
+  its `accessible_title` (else `Page-1`, `Page-2`, ...).
+- Gradients become draw.io's two-color gradients along a side or radial ones, filters and masks pictures
+  (`fallback=`, `dpi=`), and markers off connectors, patterns and clipping plain shapes. The export's
+  report says what changed.
+
+`compressed=True` compresses each page as older draw.io versions do. `.drawio.svg` writes the SVG of the
+first page with the whole diagram in its `content` attribute, and `.drawio.png` the PNG with the diagram
+in a text chunk: pictures everywhere, diagrams in draw.io. Other programs read the SVG as the SVG it is.
+
+Reading takes `.drawio` (and `.dio`) files with plain or compressed pages, `.drawio.svg`, `.drawio.png`
+and draw.io's clipboard text, `page=` choosing the page (`page=None` reads them all). Rectangles,
+ellipses, rhombuses, triangles, hexagons, parallelograms, cylinders, documents, notes, clouds, actors and
+the other common shapes are drawn from their outlines, inline stencils from their paths, labels as text by
+their alignment and spacing, edges between two shapes as connectors glued to them, other edges as paths
+through their waypoints, with arrowheads as markers. Groups and containers become groups, layers
+`svg.Layer`s, links links. Shapes from draw.io's online libraries (AWS, Azure, ...) come in as their boxes
+with their labels, and rich-text labels as plain text; the report lists them. A file svgwriter wrote
+keeps its page; any other diagram is fitted to its drawing.
 
 ## Office files
 
@@ -147,15 +197,16 @@ dropped, and listed in the export's one report (see below).
 
 ## Pictures where an effect has no shape
 
-TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats work from a flattened copy of the
+TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats work from a flattened copy of the
 drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
-filters cannot be. PowerPoint, Word, Excalidraw and EPS draw an element with a filter or mask as a
+filters cannot be. PowerPoint, Word, Excalidraw, draw.io and EPS draw an element with a filter or mask as a
 picture of how it looks, placed over the element's painted area (a drop shadow's picture is larger than
 its shape); everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes
 without the effect instead, exactly as before, and `dpi=` sets the pictures' resolution (192 by default).
 Text stays editable text, so a filter on text (a neon glow) is dropped.
 
 - **Excalidraw** embeds each picture as an image element with its file.
+- **draw.io** embeds each picture as an image cell.
 - **EPS** writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
   under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.
 - **TikZ**, **DXF**, **HPGL** and **G-code** cannot hold pictures, so they keep the shapes without the

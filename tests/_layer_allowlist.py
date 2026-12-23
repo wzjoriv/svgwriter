@@ -207,6 +207,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter.formats.export._plotter._cnc_read", "svgwriter.document"): 1,
     ("svgwriter.formats.export._raster", "svgwriter.document"): 1,
     ("svgwriter.formats.export._scene._excalidraw", "svgwriter.document"): 1,
+    ("svgwriter.formats.export._drawio._read", "svgwriter.document"): 1,
     ("svgwriter.formats.export._svg", "svgwriter.document"): 2,
     ("svgwriter.formats.export._text", "svgwriter.document"): 1,
     ("svgwriter.formats.export._vector._reading", "svgwriter.document"): 1,

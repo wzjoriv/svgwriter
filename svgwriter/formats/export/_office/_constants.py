@@ -26,7 +26,7 @@ __all__ = [
     "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "WORD_LIGATURES", "W14_NS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
     "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL", "GRADIENT_PIXELS", "GRADIENT_SCALE", "BLOCK_PIXELS", "BLOCK_SCALE",
-    "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_ENDS", "HEAD_OUTLINES", "HEAD_SIZES", "HEAD_TOLERANCE", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
+    "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_SIZES", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
 
 PICTURE_SCALE: Final = 2.0
@@ -54,18 +54,8 @@ SITE_TOP, SITE_LEFT, SITE_BOTTOM, SITE_RIGHT = 0, 1, 2, 3
 MARKER_PROPERTIES: Final = ("marker-start", "marker-mid", "marker-end", "marker")
 LINE_END_TAGS: Final = {"marker-start": "headEnd", "marker-end": "tailEnd"}
 """The DrawingML line end written for the marker at each end of a connector."""
-HEAD_OUTLINES: Final = {
-    "triangle": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0)),
-    "arrow": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0), (0.0, 0.75), (0.5, 0.5), (0.0, 0.25)),
-    "diamond": ((0.5, 0.0), (1.0, 0.5), (0.5, 1.0), (0.0, 0.5)),
-}
-"""Polygon markers, as corners in their ``viewBox`` scaled to a unit square, and the DrawingML line end each one is."""
-HEAD_ENDS: Final = frozenset({"triangle", "arrow"})
-"""Line ends that point along the line, so a marker must turn with it (backwards at the start) to be one."""
 HEAD_SIZES: Final = {2.0: "sm", 3.0: "med", 5.0: "lg"}
 """DrawingML line end sizes by their extent in line widths; a marker takes the nearest."""
-HEAD_TOLERANCE: Final = 1e-3
-"""Largest difference, as a share of the ``viewBox``, between a marker's corner and a line end's."""
 P15_NS: Final = "http://schemas.microsoft.com/office/powerpoint/2012/main"
 SLIDE_GUIDES_URI: Final = "{DCECCB84-F9BA-43D5-87BE-67443E8EF086}"
 """Extension URI of a slide's own drawing guides."""
