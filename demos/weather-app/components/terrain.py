@@ -36,21 +36,40 @@ def heights(x: np.ndarray, z: np.ndarray, *, place: str, shore: float) -> np.nda
     return np.maximum(ground * np.clip(shore, 0, 1) + 0.06 * shore, 0.0)
 
 
-def terrain(info: dict[str, str], towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color, coast_temperature: float,
+def temperatures(x: np.ndarray, z: np.ndarray, towns: list[dict[str, str]], *, place: str,
+                 shore: float, lapse: float) -> np.ndarray:
+    """The ground temperature at map positions, which reads each town's own temperature at the town.
+
+    The towns' temperatures are blended by nearness (the nearest town dominates), and the ground is colder where
+    it is higher than that blend of the towns' own ground, by up to *lapse* degrees at the top of the highest hill.
+    """
+    across, deep = np.meshgrid(np.linspace(-1, 1, GRID), np.linspace(-1, 1, GRID))
+    top = float(heights(across, deep, place=place, shore=shore).max())
+    spots = np.array([[float(row["x"]), float(row["z"])] for row in towns])
+    values = np.array([float(row["temperature"]) for row in towns])
+    feet = heights(spots[:, 0], spots[:, 1], place=place, shore=shore)
+    x, z = np.asarray(x, dtype=float), np.asarray(z, dtype=float)
+    near = 1 / ((x[..., None] - spots[:, 0]) ** 2 + (z[..., None] - spots[:, 1]) ** 2 + 1e-9) ** 2
+    near = near / near.sum(axis=-1, keepdims=True)
+    blend, base = near @ values, near @ feet
+    return blend - lapse * (heights(x, z, place=place, shore=shore) - base) / top
+
+
+def terrain(info: dict[str, str], towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color,
             width: float, height: float) -> tuple[scene3d.View3D, list[svg.Element]]:
     """The view and the town markers and labels placed on it with :meth:`~svgwriter.scene3d.View3D.project`.
 
     *info* is the place's row of ``places.csv``: its hills, how far the coast runs and how much colder the top is.
 
-    Land cells take the *ramp* color of their temperature (its stops are degrees), *coast_temperature* at sea
-    level and colder uphill; a flat *sea* covers the low ground, so the coast follows the height field.
+    Land cells take the *ramp* color of their temperature at the cell (its stops are degrees), as
+    :func:`temperatures` gives it from the towns' temperatures and the height; a flat *sea* covers the low ground,
+    so the coast follows the height field.
     """
     across, deep = np.meshgrid(np.linspace(-1, 1, GRID), np.linspace(-1, 1, GRID))
     place, shore, lapse = info["slug"], float(info["shore"]), float(info["lapse"])
     ground = heights(across, deep, place=place, shore=shore) * RELIEF
-    cells = (ground[:-1, :-1] + ground[1:, 1:] + ground[:-1, 1:] + ground[1:, :-1]) / 4
-    top = float(ground.max())
-    warmth = coast_temperature - lapse * cells / top
+    middle = ((across[:-1, :-1] + across[1:, 1:]) / 2, (deep[:-1, :-1] + deep[1:, 1:]) / 2)
+    warmth = temperatures(*middle, towns, place=place, shore=shore, lapse=lapse)
     colors = ramp.at(warmth).rgb
     world = scene3d.World()
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),

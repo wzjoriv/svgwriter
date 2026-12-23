@@ -6,6 +6,8 @@ import svgwriter as svg
 
 from .phone import SCREEN
 
+MARGIN = 14
+"""Room kept between the town labels and the edges of the screen."""
 BANDS = (("radar.light", 1.0), ("radar.moderate", 0.62), ("radar.heavy", 0.34))
 """The rings of a cell, outside in: role and share of its radius (the heavier rings need a stronger cell)."""
 
@@ -73,7 +75,8 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
         labels.append(svg.circle(x, y, 4.5).as_role("map.town"))
         tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("map.label"), padding=(3, 7),
                           corner_radius=7, fill="map.tag")
-        tag.translate(x - tag.bbox.width / 2, y - tag.bbox.height - 8)
+        left = min(max(x - tag.bbox.width / 2, MARGIN), width - MARGIN - tag.bbox.width)
+        tag.translate(left, y - tag.bbox.height - 8)
         labels.append(tag)
     search = svg.HStack(svg.text(f"{info['city']} & region", font_size=15, font_weight="bold").as_role("screen.text"),
                         svg.Spacer(), svg.text("Rain radar", font_size=13).as_role("screen.muted"),

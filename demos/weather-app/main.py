@@ -92,7 +92,7 @@ class WeatherApp(svg.video.Scene):
         coast = max(float(row["temperature"]) for row in towns)
         lapse = float(info["lapse"])
         heat = RAMP.rescale(coast - lapse, coast + lapse * 0.18)
-        view, marks = terrain(info, towns, ramp=heat, sea=palette["sea"], coast_temperature=coast, width=half - 48,
+        view, marks = terrain(info, towns, ramp=heat, sea=palette["sea"], width=half - 48,
                               height=330)
         charts = panel("Next 24 hours", "Temperature and rain each hour", svg.VStack(chart, chart.legend(direction="horizontal"), gap=10,
                        align="center", width=half - 48), width=half)
