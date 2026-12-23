@@ -61,6 +61,7 @@ __all__ = [
     "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
     "OPEN_BOOLEAN_WARNING",
+    "UNION_TOLERANCE",
     "PAINT_INPUTS",
     "PICTURE_BOUNDS",
     "PIXEL_EPSILON",
@@ -183,6 +184,8 @@ OPEN_BOOLEAN_WARNING: Final = (
     "the {name} is empty: boolean operations combine filled areas, and an open path (no Z) "
     "such as a line encloses none; close it with Z, or call .stroked() to turn the line into an area"
 )
+UNION_TOLERANCE: Final = 1e-4
+"""How far, as a share of the operands' size, a union may fall short of their bounds before it is redone."""
 CAPS: Final = {"butt": "kButt_Cap", "round": "kRound_Cap", "square": "kSquare_Cap"}
 JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel_Join"}
 SILHOUETTE_HIDDEN: Final = frozenset({"hidden", "collapse"})

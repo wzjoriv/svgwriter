@@ -50,3 +50,21 @@ class TestJoinVersusUnion:
             merged = (a | b).update(fill_rule=rule)
             assert len(merged.d.subpaths()) == 1
             assert merged.contains(7, 5) and merged.contains(2, 5) and merged.contains(13, 5)
+
+
+class TestTouchingCurves:
+    @pytest.fixture
+    def wisp_and_rim(self):
+        wisp = svg.ops.stroked("M0 -30 q-6 -8 0 -14 q6 -6 0 -14", 4, cap="round")
+        return wisp, svg.ellipse(0, -22, 34, 6)
+
+    @pytest.mark.parametrize("order", [1, -1])
+    def test_a_union_of_curves_that_only_touch_keeps_both(self, wisp_and_rim, order):
+        merged = union(*wisp_and_rim[::order])
+        assert merged.bbox.width == pytest.approx(68) and merged.bbox.height == pytest.approx(44, abs=0.01)
+        assert svg.path(merged).contains(30, -22) and svg.path(merged).contains(0, -44)
+
+    def test_the_operator_and_combine_keep_both_too(self, wisp_and_rim):
+        wisp, rim = wisp_and_rim
+        assert (rim | svg.path(wisp)).d.bbox.width == pytest.approx(68)
+        assert svg.ops.combine(wisp, rim, svg.ops.BooleanOperation.UNION).bbox.width == pytest.approx(68)
