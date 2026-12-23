@@ -70,6 +70,17 @@ def test_a_point_moves_the_pointer_so_the_last_element_sees_it_leave():
     assert (shown[0].get("fill"), shown[1].get("fill")) == ("blue", "red")
 
 
+def test_a_mouseout_at_a_point_leaves_the_element_there_and_the_one_under_the_pointer():
+    doc, left, right = _doc()
+    left.add(_set("mouseover", "mouseout"))
+    right.add(_set("mouseover", "mouseout"))
+    over = [((10, 10), "mouseover", 1)]
+    assert doc.snapshot(3, events=over)[0].get("fill") == "red"
+    assert doc.snapshot(3, events=[*over, ((10, 10), "mouseout", 2)])[0].get("fill") == "blue"
+    moved = doc.snapshot(3, events=[*over, ((60, 10), "mouseout", 2)])
+    assert (moved[0].get("fill"), moved[1].get("fill")) == ("blue", "blue")
+
+
 def test_pointer_events_and_visibility_decide_what_a_point_hits():
     doc = svg.Document(100, 40)
     below = doc.rect(0, 0, 50, 40, fill="blue")

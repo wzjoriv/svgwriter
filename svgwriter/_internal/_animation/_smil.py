@@ -276,6 +276,12 @@ def _fired(events: Iterable[tuple[EventPlace, EventLike, float]], original: Elem
         else:
             x, y = where
             path = hit(root, float(x), float(y))
+            if token == MOUSE_OUT:
+                if pointer and pointer[0] is not path[0]:
+                    found.append(Fired(pointer, MOUSE_OUT, float(moment)))
+                found.append(Fired(path, MOUSE_OUT, float(moment)))
+                pointer = ()
+                continue
             if path[0] is not (pointer[0] if pointer else None):
                 # The pointer moved onto another element: the old one sees it leave, the new one enter.
                 if pointer:
@@ -315,7 +321,7 @@ def snapshot(document: Document, time: float,
     and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases
     (``other.end + 1s``) and event bases (``button.click``), which start at the matching *events*: each is
     ``(element, id or page point, event, seconds)``; a point goes to the topmost element there that takes
-    pointer events. An event reaches its element, the ancestors and what a ``<use>`` shows. An
+    pointer events, and a ``mouseout`` at a point is the pointer leaving the page there. An event reaches its element, the ancestors and what a ``<use>`` shows. An
     element under the pointer (a ``mouseover`` not yet followed by a ``mouseout``) takes its hover style.
     ``indefinite`` and events that do not happen never occur, so animations waiting only on them stay idle.
 
