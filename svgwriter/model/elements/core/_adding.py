@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
     import svgwriter
+    import svgwriter.library.code
     import svgwriter.library.components
     import svgwriter.library.paths
     import svgwriter.model.layout
