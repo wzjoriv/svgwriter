@@ -80,10 +80,14 @@ def test_a_path_effect_redraws_a_layout_background_at_its_final_size() -> None:
     stack = svg.VStack(svg.text("one"), svg.text("two"), svg.text("three"), padding=10, shadow='card')
     doc = svg.Document(theme="sketch")
     doc += stack
-    root = svg.io.parse(doc.to_string())
+    root = svg.io.parse(doc.to_string(), plain=True)
     group = next(element for element in root.iter() if element.tag == "g" and len(element) == 4)
     background = group[0]
     assert background.tag == "path" and "role-card" in str(background.get("class"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        again = svg.Document.from_string(doc.to_string())
+    assert type(again.root[-1]) is svg.VStack and len(again.root[-1]) == 3
     with svg.ops.settled(stack):
         width, height = stack.bbox.width, stack.bbox.height
     box = background.bbox

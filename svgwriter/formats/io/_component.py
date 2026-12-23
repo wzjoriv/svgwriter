@@ -48,6 +48,7 @@ from ..._internal._constants import (
     DEFAULT_PRECISION,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
+    RESHAPED_KEY,
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
     SCOPE_ATTRIBUTES,
@@ -212,10 +213,14 @@ def _styled(node: ET.Element, classes: list[str]) -> set[str]:
     return {part.partition(":")[0].strip() for part in declared.split(";") if ":" in part}
 
 
-def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None) -> None:
+def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None,
+               reshaped: frozenset[str] = frozenset()) -> None:
+    classes, filtered = _classes(node)
+    if reshaped and not root and reshaped.intersection(classes):
+        out.append("<reshaped class=" + " ".join(classes) + ">")
+        return
     out.append("<" + split_name(node.tag)[1])
     attributes = []
-    classes, filtered = _classes(node)
     styled = set() if root else _styled(node, classes)
     for key, value in node.attrib.items():
         namespace, local = split_name(key)
@@ -242,7 +247,7 @@ def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numb
     if _text(node.text):
         out.append('"' + _text(node.text))
     for child in node:
-        _canonical(child, out, False, corners, numbers)
+        _canonical(child, out, False, corners, numbers, reshaped)
         if _text(child.tail):
             out.append('"' + _text(child.tail))
     out.append(">")
@@ -259,20 +264,22 @@ def canonical(node: ET.Element, *, corners: bool = True) -> str:
     return "\x1f".join(out)
 
 
-def _shape(node: ET.Element) -> tuple[str, list[float]]:
+def _shape(node: ET.Element, reshaped: frozenset[str] = frozenset()) -> tuple[str, list[float]]:
     out: list[str] = []
     numbers: list[float] = []
-    _canonical(node, out, True, False, numbers)
+    _canonical(node, out, True, False, numbers, reshaped)
     return "\x1f".join(out), numbers
 
 
-def _matches(drawn: ET.Element, saved: ET.Element) -> bool:
+def _matches(drawn: ET.Element, saved: ET.Element, reshaped: frozenset[str] = frozenset()) -> bool:
     """Whether a rebuilt component draws *saved*, corner radii aside, with every number within the tolerance.
 
     Rounding both sides to fixed decimals would split two values that straddle a rounding boundary (one saved
-    at four decimals, the redraw at full precision), so numbers are compared by distance instead.
+    at four decimals, the redraw at full precision), so numbers are compared by distance instead. Shapes with a
+    class in *reshaped* (roles a theme path effect redraws as it writes) are compared by their classes alone:
+    the saved one is the theme's redrawing of the shape the component draws.
     """
-    (form, numbers), (expected, wanted) = _shape(drawn), _shape(saved)
+    (form, numbers), (expected, wanted) = _shape(drawn, reshaped), _shape(saved, reshaped)
     return form == expected and all(abs(a - b) <= COMPONENT_TOLERANCE for a, b in zip(numbers, wanted, strict=True))
 
 
@@ -626,7 +633,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             else:
                 rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
                 _adopt(rebuilt, element)
-                verified = _matches(_drawn(rebuilt, precision, element.parent), written)
+                reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
+                verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
@@ -750,7 +758,8 @@ class _Reopened:
         self.rebuilt, self.verified, self.note = rebuilt, verified, note
 
 
-def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str]) -> _Reopened:
+def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str],
+             reshaped: frozenset[str] = frozenset()) -> _Reopened:
     plain = f"a plain {type(element).__name__}"
     if version is None or version > COMPONENT_VERSION:
         return _Reopened(None, False, "This file was saved by a newer svgwriter; its components open as plain "
@@ -780,7 +789,7 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
         try:
             rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
-            same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node)
+            same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node, reshaped)
         except UnknownNameError as error:
             gone = gone or str(error)
             continue
@@ -882,12 +891,17 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
     component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
     references = _References(root)
+    reshaped: frozenset[str] | None = None
     for element, node in reversed(found):
         _strip(element, prefixes)
         if plain:
             continue
+        if reshaped is None:
+            from ...model.theme.sheet import reshaped_classes, sheet_theme
+
+            reshaped = reshaped_classes(sheet_theme(root))
         version, data = _read(node)
-        outcome = _rebuild(element, node, version, data)
+        outcome = _rebuild(element, node, version, data, reshaped)
         inner = pending.pop(id(element), [])
         outer = next((id(parent) for parent in _parents(element) if id(parent) in component_ids), None)
         if outcome.rebuilt is not None and outcome.verified:

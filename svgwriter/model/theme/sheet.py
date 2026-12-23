@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from .scopes import Scope
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
@@ -464,8 +464,9 @@ def sheet_theme(root: Element) -> Theme | None:
     from ..attributes.rules import parse_css
     from ..elements.structure import StyleTag
 
-    sheet = root.get_element_by_id(STYLE_ID)
-    if not isinstance(sheet, StyleTag):
+    sheet = next((element for element in root.iter() if isinstance(element, StyleTag)
+                  and element.attributes.get("id") == STYLE_ID), None)
+    if sheet is None:
         return None
     css = sheet.css
     for name in themes.list():
@@ -479,6 +480,32 @@ def sheet_theme(root: Element) -> Theme | None:
              {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
     return Theme.current().replace(name=SHEET_THEME_NAME, roles=roles)
+
+
+def reshaped_classes(theme: Theme | None) -> frozenset[str]:
+    """The role classes whose shapes *theme* redraws with a path effect as it writes, on either side.
+
+    Parameters
+    ----------
+    theme : Theme or None
+        The theme, or None for none.
+
+    Returns
+    -------
+    frozenset of str
+        The classes, such as ``"role-card"``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import reshaped_classes
+    >>> "role-card" in reshaped_classes(svg.themes.get("sketch")), reshaped_classes(svg.themes.get("default"))
+    (True, frozenset())
+    """
+    if theme is None:
+        return frozenset()
+    sides = {id(side): side for side in (theme, theme.side("light"), theme.side("dark"))}.values()
+    return frozenset(Theme.class_name(role) for side in sides for role in side._path_effects)
 
 
 def release_role_filters(root: Element) -> None:

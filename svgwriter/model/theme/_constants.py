@@ -52,6 +52,7 @@ __all__ = [
     "LIGHT_HOSTS",
     "LOGIC_WORDS",
     "MAX_ARGUMENTS",
+    "LAYOUT_FRAME_PARTS",
     "MAX_EXPRESSION_DEPTH",
     "MAX_EXPRESSION_LENGTH",
     "MAX_MAGNITUDE",
@@ -133,6 +134,8 @@ REMOVED_THEMES: Final = {
     "one-light": "theme='one'", "one-dark": "theme='one', color_scheme='dark'",
 }
 """Former built-in themes, now one side of a family: the error for the old name names the new spelling."""
+LAYOUT_FRAME_PARTS: Final = ("_box_child", "_border_child")
+"""The fields where a layout keeps its box and border: a role path effect redrawing one puts its path there."""
 RENAMED_ROLES: Final = {f"frame.{part}": f"mockup.{part}" for part in (
     "accent", "bezel", "camera", "chrome", "control", "edge", "field", "icon", "screen", "selection", "sidebar",
     "status", "text", "toolbar")}
