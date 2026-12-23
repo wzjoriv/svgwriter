@@ -36,7 +36,7 @@ def open3d_nearest(grid: SampleGrid, rows: np.ndarray) -> tuple[np.ndarray, np.n
 
     Returns the same as :func:`~svgwriter.library.scene3d.renderers._raster._shade.nearest`.
     """
-    import open3d
+    import open3d  # pyright: ignore[reportMissingImports]
 
     count = grid.count
     depth = np.full(count, -np.inf)
