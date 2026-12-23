@@ -70,7 +70,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **code**: syntax highlighting for `svg.CodeBlock` and the editor frame ({doc}`../guides/frames`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
+- **code**: syntax highlighting for `svg.CodeBlock` and the editor mockup ({doc}`../guides/mockups`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
 
   ::::{tab-set}
   :sync-group: installer

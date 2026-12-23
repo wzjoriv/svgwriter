@@ -8,7 +8,7 @@ import warnings
 from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._animation._parameters import PLAYERS, Timeline, same
-from ..._internal._parts import _BASE, PARTS, capture, remember
+from ..._internal._parts import BASE, PARTS, capture, remember
 from ...model.elements.animation import AnimationElement
 from ._bake import _Baker
 from ._bake_record import Tape
@@ -67,7 +67,7 @@ def _install(component: Element, tape: Tape, kept: list[Element], drawn: dict[st
     top = next(iter(tape.elements))
     component.__dict__[PARTS] = {name: tape.baked.get((top, name), part)
                                  for name, part in component.__dict__.get(PARTS, {}).items()}
-    component.__dict__[_BASE] = drawn
+    component.__dict__[BASE] = drawn
     remember(component)
 
 
@@ -90,7 +90,7 @@ def bake_parameters(component: Element, timeline: Timeline) -> list[Element]:
     drawn: dict[str, dict[str, Any]] = {}
     for seconds in times:
         _draw(component, timeline.values(seconds))
-        drawn = drawn or {name: dict(base) for name, base in component.__dict__.get(_BASE, {}).items()}
+        drawn = drawn or {name: dict(base) for name, base in component.__dict__.get(BASE, {}).items()}
         tape.capture()
     tape.place()
     baker = _Baker(tape, times, BAKE_TOLERANCE)

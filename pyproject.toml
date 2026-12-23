@@ -141,7 +141,6 @@ svgwriter = [
     "tools/**/assets/*",
     "_internal/_typography/fonts/*",
     "model/theme/builtin/*.toml",
-    "model/theme/fragments/*.toml",
     "library/*/theme.toml",
     "model/layout/theme.toml",
 ]

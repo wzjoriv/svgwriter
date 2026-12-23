@@ -92,7 +92,7 @@ class MPath(XLinkAttributes, ExternalResourcesAttribute, CoreAttributes, tag="mp
         super().__init__(href=href, **kwargs)
 
 
-class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", content=ContentModel.ELEMENTS):
+class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", content_model=ContentModel.ELEMENTS):
     """``<animateMotion>``: move an element along a path.
 
     Parameters

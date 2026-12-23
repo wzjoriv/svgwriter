@@ -73,7 +73,7 @@ def _complain(message: str, strictness: Strictness) -> None:
 
 
 def _keeps_whitespace(element: Element) -> bool:
-    return element.category is Category.TEXT_CONTENT or element.content is ContentModel.TEXT
+    return element.category is Category.TEXT_CONTENT or element.content_model is ContentModel.TEXT
 
 
 def _add_text(element: Element, text: str | None) -> None:

@@ -226,7 +226,7 @@ class AddedComponents(_Adding):
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
         formats: svgwriter.library.components._FormatsComponents
-        frames: svgwriter.library.components._FramesComponents
+        mockups: svgwriter.library.components._MockupsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
     # -- end of built-in component names
 

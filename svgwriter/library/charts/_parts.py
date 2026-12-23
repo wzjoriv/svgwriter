@@ -8,6 +8,7 @@ import math
 from typing import Any, Literal
 
 from ..._internal._component import component
+from ..._internal._roles import themed_role
 from ...model.color.colormap import as_colormap
 from ...model.elements import Group
 from ...model.elements.core import Element
@@ -20,7 +21,7 @@ from ._constants import (
     TICKS,
 )
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import box, dimension, font_size, highlighted, role, series_role, text, text_width
+from ._style import box, dimension, font_size, highlighted, series_role, text, text_width
 
 __all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "label_step",
            "rotated_reach"]
@@ -119,9 +120,9 @@ def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, labe
         reach = -outward * grid
         for p in positions:
             mark = Line(p, 0, p, reach) if horizontal else Line(0, p, reach, p)
-            marks.append(role(mark, "chart.grid"))
+            marks.append(themed_role(mark, "chart.grid"))
     if line:
-        marks.append(role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
+        marks.append(themed_role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
     size, gap, rotation = font_size("chart.tick"), dimension("axis.gap"), dimension("axis.tick_rotation")
     rotated = _rotated(scale, side)
     every = _every(scale, side, rotated, every)
@@ -246,12 +247,12 @@ def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> 
     swatch = dimension("legend.swatch")
     half = swatch / 2
     if shape == "line":
-        return role(Line(x, y, x + swatch * LEGEND_LINE, y), series_role(index, "line", highlight))
+        return themed_role(Line(x, y, x + swatch * LEGEND_LINE, y), series_role(index, "line", highlight))
     if shape == "dot":
-        return role(Circle(x + half, y, half), series_role(index, "series", highlight))
+        return themed_role(Circle(x + half, y, half), series_role(index, "series", highlight))
     if shape != "square":
         raise ValueError(f"unknown legend swatch {shape!r}: use 'square', 'line' or 'dot'")
-    return role(Rect(x, y - half, swatch, swatch, rx=dimension("legend.swatch_radius")), series_role(index, "series", highlight))
+    return themed_role(Rect(x, y - half, swatch, swatch, rx=dimension("legend.swatch_radius")), series_role(index, "series", highlight))
 
 
 @component("charts.legend")

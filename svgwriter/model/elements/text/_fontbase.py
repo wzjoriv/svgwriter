@@ -37,7 +37,7 @@ class _GlyphBase(PresentationAttributes, CoreAttributes, Container[Element], cat
         self._assign(d=d, horiz_adv_x=horiz_adv_x, vert_origin_x=vert_origin_x, vert_origin_y=vert_origin_y, vert_adv_y=vert_adv_y)
 
 
-class _Kern(CoreAttributes, category=Category.FONT, content=ContentModel.EMPTY):
+class _Kern(CoreAttributes, category=Category.FONT, content_model=ContentModel.EMPTY):
     def __init__(
         self,
         k: float,

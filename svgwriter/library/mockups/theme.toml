@@ -1,4 +1,4 @@
-# Roles of the device and window frames (svg.frames); a dark frame takes them from the dark side of its theme.
+# Roles of the device and window mockups (svg.mockups); a dark mockup takes them from the dark side of its theme.
 # Built in: the default theme includes this file.
 
 [roles."frame.bezel"]

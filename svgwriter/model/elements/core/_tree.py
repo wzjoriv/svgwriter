@@ -446,10 +446,10 @@ class TreeEditing(_Host):
 
             child = to_element(child)
         if isinstance(child, str):
-            if ContentModel.TEXT not in self.content:
+            if ContentModel.TEXT not in self.content_model:
                 raise TypeError(f"<{self.tag}> cannot contain text")
         elif isinstance(child, Element):
-            if ContentModel.ELEMENTS not in self.content:
+            if ContentModel.ELEMENTS not in self.content_model:
                 raise TypeError(f"<{self.tag}> cannot contain elements")
             wrapper = child.parent
             if wrapper is not None and wrapper.parent is None and LINK_WRAPPER in wrapper.__dict__:

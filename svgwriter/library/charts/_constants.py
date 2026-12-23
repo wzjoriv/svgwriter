@@ -86,6 +86,6 @@ TIME_FORMATS: Final = {"second": "%H:%M:%S", "minute": "%H:%M", "hour": "%H:%M",
 PLOT: Final = "_chart_plot"
 """Instance field of a layer: a weak reference to the plot holding it, which redraws when the layer changes."""
 PLACED: Final = "_chart_placed"
-"""Instance field of a layer while its plot draws it: the shared frame and its first color slot."""
+"""Instance field of a layer while its plot draws it: the shared plot area and its first color slot."""
 HELD: Final = "_chart_held"
 """Instance field of a plot: the layers it drew last, released to stand alone when they leave it."""

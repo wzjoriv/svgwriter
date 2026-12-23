@@ -8,12 +8,13 @@ from collections.abc import Collection
 from typing import Any
 
 from ..._internal._component import component
+from ..._internal._roles import role_name
 from ..._internal._typography._fonts import font_size
 from ...model.elements import Element, Group
 from ...model.theme.theme import Theme
 from ._constants import TAB_SIZE
 from ._highlight import Token, split
-from ._lines import CodeLook, draw_lines, role
+from ._lines import CodeLook, draw_lines
 
 __all__ = ["CodeBlock", "highlighted_lines"]
 
@@ -86,7 +87,7 @@ class CodeBlock(Group):
 
     See Also
     --------
-    svgwriter.frames.editor : A code editor window around a block.
+    svgwriter.mockups.Editor : A code editor window around a block.
     svgwriter.TextBlock : Wrapped prose.
 
     Notes
@@ -172,7 +173,7 @@ class CodeBlock(Group):
                         _given(self.corner_radius, sizes["code.radius"]), float(self.min_width),
                         float(sizes["code.gutter_gap"]))
         drawn, _, _ = draw_lines(self._tokens(), look)
-        body = Group(*drawn).as_role(role("text"))
+        body = Group(*drawn).as_role(role_name("code"))
         if given_size is not None:
             body.set("font-size", size)
         if given_family is not None:

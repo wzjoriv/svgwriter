@@ -1,5 +1,5 @@
 """
-Constants for ``svgwriter.library.frames``: the measures of the device and window frames.
+Constants for ``svgwriter.library.mockups``: the measures of the device and window mockups.
 """
 
 from __future__ import annotations
@@ -37,43 +37,67 @@ __all__ = [
     "BROWSER_TOOLBAR",
     "CHARACTER_WIDTH",
     "CONTENT",
+    "CREASE",
     "ELLIPSIS",
+    "FITS",
     "ICON_GRID",
     "LENS",
     "PART",
     "PHONE_BEZEL",
     "PHONE_BUTTONS",
+    "PHONE_HINGE",
     "PHONE_HOME",
     "PHONE_ISLAND",
+    "PHONE_NOTCH",
+    "PHONE_PUNCH_HOLE",
     "PHONE_RADIUS",
     "PHONE_RIM",
+    "PHONE_SCREENS",
+    "PHONE_SHAPES",
     "PHONE_STATUS",
     "PHONE_TIME",
     "SECURE",
     "SCREEN",
 ]
 
-PART: Final = "_frame_part"
-"""Instance field naming the part of a frame an element is (:data:`SCREEN` or :data:`CONTENT`)."""
+PART: Final = "_mockup_part"
+"""Instance field naming the part of a mockup an element is (``"bezel"``, :data:`SCREEN`, :data:`CONTENT`, ...)."""
 SCREEN: Final = "screen"
-"""The part name of a frame's screen."""
-CONTENT: Final = "content"
-"""The part name of the group holding a frame's fitted content."""
+"""The part name of a mockup's screen."""
+CONTENT: Final = "_content"
+"""The mark of the group holding a mockup's fitted content (not a part: the content is :attr:`Mockup.content`)."""
+FITS: Final = ("contain", "cover", "fill", "none")
+"""How content is scaled to a screen: whole inside it, covering it, stretched, or kept at its size at the top left."""
 
 PHONE_BEZEL: Final = 14.0
 """Width of the band around a phone's screen: the metal rim and the black front glass."""
 PHONE_RIM: Final = 3.5
 """Width of the metal rim at the outside of the bezel."""
-PHONE_RADIUS: Final = 0.13
-"""A phone screen's corner radius as a fraction of its shorter side, when ``radius`` is not given."""
+PHONE_RADIUS: Final = {"island": 0.13, "notch": 0.13, "punch_hole": 0.11, "foldable": 0.05, "flip": 0.11, None: 0.13}
+"""A phone screen's corner radius as a fraction of its shorter side by shape, when ``corner_radius`` is not given."""
+PHONE_SHAPES: Final = ("island", "notch", "punch_hole", "foldable", "flip")
+"""The phone shapes: a camera pill, a notch cut into the top, a camera hole, an unfolded foldable, an open flip phone."""
+PHONE_SCREENS: Final = {"foldable": (680.0, 760.0), "flip": (360.0, 860.0)}
+"""The screen of the phone shapes not sized like ``svg.sizes.phone`` (360 by 760), when ``size`` is not given."""
 PHONE_BUTTONS: Final = (("left", 0.16, 0.035), ("left", 0.23, 0.075), ("left", 0.325, 0.075), ("right", 0.27, 0.11))
 """The side buttons: the side, where each starts and how long it is, as fractions of the screen height."""
 PHONE_ISLAND: Final = {"width": 0.28, "height": 30.0, "top": 10.0, "lens": 5.5}
 """The camera pill at the top of the screen: its width as a fraction of the screen's, height, distance from the
 top and lens radius."""
-PHONE_STATUS: Final = {"height": 52.0, "flat": 34.0, "font_size": 15.0, "icon": 18.0, "battery": 26.0, "gap": 4.0,
+PHONE_NOTCH: Final = {"width": 0.46, "height": 30.0, "radius": 16.0, "flare": 6.0, "lens": 5.0, "speaker": 0.22,
+                       "middle": 16.0}
+"""The notch cut into the top of the screen: its width as a fraction of the screen's, height, bottom corner radius,
+the curve where it meets the top edge, the lens radius, the speaker's width as a fraction of the notch's and the
+status bar's middle below the top."""
+PHONE_PUNCH_HOLE: Final = {"radius": 6.5, "top": 10.5, "lens": 0.45}
+"""The camera hole: its radius, its distance from the top of the screen and the inner lens as a fraction of it."""
+PHONE_HINGE: Final = {"length": 0.06}
+"""The hinge marks on a flip phone's sides at mid height, as a fraction of the screen height."""
+CREASE: Final = {"width": 1.5, "opacity": 0.55}
+"""The fold line across a foldable or flip phone's screen: its width and opacity."""
+PHONE_STATUS: Final = {"height": 52.0, "notch": 44.0, "flat": 34.0, "font_size": 15.0, "icon": 18.0, "battery": 26.0, "gap": 4.0,
                        "inset": 24.0, "stroke": 1.6}
-"""The status bar: its height with and without the camera pill, the clock's font size, the size of the signal
+"""The status bar: its height beside a camera pill, beside a notch and flat, the clock's font size, the size of the signal
 and network icons and of the battery, the room between them, the inset from the screen's sides and the icons' line width."""
 PHONE_TIME: Final = "9:41"
 """The time a status bar shows unless given another."""
@@ -109,7 +133,7 @@ SECURE: Final = "https://"
 """The scheme an address shows a lock for."""
 
 WINDOW_RADIUS: Final = 10.0
-"""Corner radius of a window, an editor and a terminal, when ``radius`` is not given."""
+"""Corner radius of a window, an editor and a terminal, when ``corner_radius`` is not given."""
 WINDOW_TITLE: Final = 38.0
 """Height of a window's title bar."""
 WINDOW_TEXT: Final = 13.0
@@ -147,7 +171,7 @@ TABLET_HOME: Final = 0.2
 TABLET_LENS: Final = 3.5
 """Radius of the camera lens in a tablet's bezel."""
 TABLET_RADIUS: Final = 0.03
-"""A tablet screen's corner radius as a fraction of its shorter side, when ``radius`` is not given."""
+"""A tablet screen's corner radius as a fraction of its shorter side, when ``corner_radius`` is not given."""
 LAPTOP_BEZEL: Final = {"side": 16.0, "top": 22.0, "bottom": 22.0, "rim": 3.0, "radius": 16.0, "lens": 3.0}
 """A laptop's lid: the bezel at the sides, top and bottom, the outer rim, the lid's corner radius and the
 camera lens's radius."""

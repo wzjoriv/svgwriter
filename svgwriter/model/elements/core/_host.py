@@ -37,7 +37,7 @@ class ElementHost:
 
     tag: ClassVar[str]
     category: ClassVar[Category]
-    content: ClassVar[ContentModel]
+    content_model: ClassVar[ContentModel]
     _registry: ClassVar[dict[str, type[Element]]]
     attributes: dict[str, Any]
     children: list[Child]

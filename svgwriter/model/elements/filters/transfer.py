@@ -33,7 +33,7 @@ class TransferType(Keyword):
     GAMMA = "gamma"
 
 
-class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
+class FeFunc(CoreAttributes, content_model=ContentModel.ELEMENTS):
     """Shared base of the four channel transfer functions.
 
     Parameters

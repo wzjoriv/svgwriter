@@ -26,7 +26,7 @@ model
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
-    Ready-made content: ``paths``, ``charts``, ``frames``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
+    Ready-made content: ``paths``, ``charts``, ``mockups``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
     ``markers``, ``colors``, ``math``, ``space``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
@@ -138,7 +138,7 @@ if TYPE_CHECKING:
     from . import formats, ops, types
     from ._aliases import *  # noqa: F403
     from ._internal._platform import capabilities
-    from .library import charts, frames, geo, graphs, icons, math, path_effects, scene3d
+    from .library import charts, geo, graphs, icons, math, mockups, path_effects, scene3d
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.code import CodeBlock
     from .library.icons import icon
@@ -169,12 +169,12 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "types": ("types", None),
     "charts": ("library.charts", None),
     "CodeBlock": ("library.code", "CodeBlock"),
-    "frames": ("library.frames", None),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
     "icons": ("library.icons", None),
     "icon": ("library.icons", "icon"),
     "math": ("library.math", None),
+    "mockups": ("library.mockups", None),
     "path_effects": ("library.path_effects", None),
     "scene3d": ("library.scene3d", None),
     "video": ("motion.video", None),
@@ -256,6 +256,8 @@ _INSTEAD = {
     "attributes": "use svg.Style, svg.ViewBox or svg.PreserveAspectRatio",
     "project": "use svg.Project (svg.Project.presets for the starter folders)",
     "aliases": "the snake_case factories are top-level names (svg.circle)",
+    "frames": "use svg.mockups (svg.frames.DeviceFrame is svg.mockups.Mockup; svg.frames.phone(...) is "
+              "svg.mockups.Phone(...), and so on)",
 }
 """Natural guesses and former top-level names that are not top-level names, with what to write instead."""
 
@@ -387,7 +389,6 @@ __all__ = [
     "filters",
     "fonts",
     "formats",
-    "frames",
     "geo",
     "gradients",
     "graphs",
@@ -397,6 +398,7 @@ __all__ = [
     "io",
     "markers",
     "math",
+    "mockups",
     "ops",
     "path_effects",
     "paths",
