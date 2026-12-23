@@ -39,7 +39,6 @@ The kinds come in four groups, listed by tag: ``"components"`` (things that reop
 from __future__ import annotations
 
 import builtins
-
 from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
