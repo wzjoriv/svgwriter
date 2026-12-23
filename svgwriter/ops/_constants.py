@@ -67,6 +67,7 @@ __all__ = [
     "POSITION_TOLERANCE",
     "ROUGHEN_DEVIATION",
     "SCALLOP_SIZE",
+    "SILHOUETTE_HIDDEN",
     "SKETCH_DEVIATION",
     "SKETCH_PASSES",
     "SKETCH_SEGMENT",
@@ -184,6 +185,8 @@ OPEN_BOOLEAN_WARNING: Final = (
 )
 CAPS: Final = {"butt": "kButt_Cap", "round": "kRound_Cap", "square": "kSquare_Cap"}
 JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel_Join"}
+SILHOUETTE_HIDDEN: Final = frozenset({"hidden", "collapse"})
+"""``visibility`` values that leave a shape out of a silhouette."""
 
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0

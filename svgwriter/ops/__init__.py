@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     )
     from .offset import offset
     from .parallel import rasterize_many
+    from .silhouette import silhouette
     from .smooth import smooth
     from .typeface import Face, FaceMetrics
     from .wireframe import wireframe
@@ -96,6 +97,7 @@ __all__ = [
     "taper",
     "settle",
     "settled",
+    "silhouette",
     "text_outline",
     "text_width",
     "to_skia",
@@ -154,6 +156,7 @@ _LAZY = {
     "tangent_at": "measure",
     "tangent_at_length": "measure",
     "offset": "offset",
+    "silhouette": "silhouette",
     "rasterize_many": "parallel",
     "smooth": "smooth",
     "Face": "typeface",

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._pictured import Pictured
 from ...model.elements import Element
+from ...ops.silhouette import silhouette
 from ._compile import FontInfo, GlyphRecord, compile_font
 from ._constants import (
     CSS_FORMATS,
@@ -26,7 +27,6 @@ from ._constants import (
     PRIVATE_USE_START,
 )
 from ._glyphs import base_records, char_name, font_format, icon_name, place
-from ._outline import painted_outline
 from ._sheet import cheatsheet, icon_css
 
 if TYPE_CHECKING:
@@ -197,7 +197,7 @@ class FontBuilder:
         glyph_name = icon_name(name)
         codepoint = self._codepoint(glyph_name) if char is None else self._claimed(glyph_name, char)
         box = size if size is not None else self.info.ascent + self.info.descent
-        bounds = painted_outline(shape).bbox
+        bounds = silhouette(shape).bbox
         extent = max(bounds.width, bounds.height) if bounds else 0
         fit = box / extent if extent else 1.0
         middle = (self.info.ascent - self.info.descent) / 2

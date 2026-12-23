@@ -1,72 +1,14 @@
 """
-Turning drawings into glyph outlines: painted area, overlap removal and contour direction.
+Glyph outlines in font files: contour direction by nesting, drawn into a fontTools pen.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from ...model.elements import Element, GraphicsContainer, PathOperand
 from ...model.pathdata import ClosePath, CurveTo, LineTo, MoveTo, PathData, QuadTo
-from ...model.units.lengths import Length
 
-__all__ = ["draw_contours", "painted_outline"]
-
-_NONE = "none"
-
-
-def _painted(element: Element, name: str, default: str | None) -> bool:
-    value = element.computed(name)
-    value = default if value is None else str(value)
-    return value is not None and value != _NONE
-
-
-def painted_outline(shape: Element) -> PathData:
-    """The area a drawing paints: filled outlines plus stroke outlines, overlaps merged.
-
-    Parameters
-    ----------
-    shape : Element
-        A shape, text, group or any element with an outline.
-
-    Returns
-    -------
-    PathData
-        Absolute ``M``/``L``/``Q``/``C``/``Z`` data in the drawing's coordinates.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.library.fonts._outline import painted_outline
-    >>> painted_outline(svg.path("M0 0 H10", fill="none", stroke="black", stroke_width=2)).bbox
-    BBox(x=0.0, y=-1.0, width=10.0, height=2.0)
-    """
-    from ...ops import simplify, union
-
-    parts = _parts(shape)
-    return simplify(PathData(union(*parts) if len(parts) > 1 else parts[0]) if parts else PathData())
-
-
-def _parts(element: Element) -> list[PathData]:
-    if isinstance(element, GraphicsContainer):
-        parts = [part for child in element if isinstance(child, Element) for part in _parts(child)]
-        transform = getattr(element, "transform", None)
-        return [part @ transform for part in parts] if transform is not None else parts
-    if not isinstance(element, PathOperand):
-        return []
-    parts = []
-    outline = element.outline()
-    if _painted(element, "fill", "black"):
-        parts.append(outline)
-    if _painted(element, "stroke", None):
-        width = Length.from_string(element.computed("stroke-width") or 1).to_user_units()
-        cap = str(element.computed("stroke-linecap") or "butt")
-        join = str(element.computed("stroke-linejoin") or "miter")
-        from ...ops import stroked
-
-        parts.append(stroked(outline, width, cap=cap if cap in ("butt", "round", "square") else "butt",
-                             join=join if join in ("miter", "round", "bevel") else "miter"))
-    return parts
+__all__ = ["draw_contours"]
 
 
 def _contours(data: PathData) -> list[list[Any]]:
