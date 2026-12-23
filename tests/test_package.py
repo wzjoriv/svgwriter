@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import tomlkit
 
 import svgwriter as svg
 from svgwriter.__main__ import main
@@ -128,6 +129,17 @@ def test_id_factory() -> None:
     assert [ids("a"), ids("a"), ids("b")] == ["a1", "a2", "b1"]
     ids.reset()
     assert ids("a") == "a1"
+
+
+DEVELOPER_EXTRAS = frozenset({"full", "test", "docs", "dev"})
+"""Extras for working on svgwriter, or bundles of the others; full leaves these out."""
+
+
+def test_full_installs_every_user_extra() -> None:
+    extras = tomlkit.parse((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["optional-dependencies"]
+    bundled = re.fullmatch(r"pysvgwriter\[(.+)\]", str(extras["full"][0]))
+    assert bundled is not None and len(extras["full"]) == 1
+    assert sorted(bundled.group(1).split(",")) == sorted(set(extras) - DEVELOPER_EXTRAS)
 
 
 def test_py_typed_marker_ships() -> None:
