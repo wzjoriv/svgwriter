@@ -10,8 +10,12 @@ from typing import Final
 from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE
 
 __all__ = [
+    "CODE_HIGHLIGHT_ALPHA",
+    "CODE_TOKENS",
     "FRAME_CAMERA",
     "FRAME_FIELD_MIX",
+    "FRAME_SELECTION_ALPHA",
+    "FRAME_SIDEBAR_MIX",
     "FRAME_CHROME_MIX",
     "ROLE_ATTRIBUTES",
     "ABSOLUTE_UNITS",
@@ -249,6 +253,25 @@ FRAME_FIELD_MIX: Final = 0.94
 """How far a browser frame's address field (``frame.field``) blends the foreground into the background."""
 FRAME_CAMERA: Final = "#0b0c0f"
 """The black of a phone's front glass and camera (``frame.camera``), the same in every theme."""
+FRAME_SIDEBAR_MIX: Final = 0.96
+"""How far an editor frame's side bar (``frame.sidebar``) blends the foreground into the background."""
+FRAME_SELECTION_ALPHA: Final = 0.14
+"""Opacity of the primary color behind an editor frame's selected file (``frame.selection``)."""
+
+CODE_TOKENS: Final = {
+    "keyword": ("primary", 0.2, "regular"), "string": ("success", 0.35, "regular"),
+    "comment": ("muted", 0.0, "italic"), "number": ("warning", 0.4, "regular"),
+    "constant": ("warning", 0.4, "regular"), "function": ("secondary", 0.3, "regular"),
+    "type": ("accent", 0.6, "regular"), "decorator": ("accent", 0.6, "regular"),
+    "operator": ("foreground", 0.0, "regular"), "punctuation": ("muted", 0.0, "regular"),
+    "inserted": ("success", 0.35, "regular"), "deleted": ("error", 0.45, "regular"),
+    "error": ("error", 0.45, "regular"), "prompt": ("success", 0.35, "bold"), "output": ("muted", 0.0, "regular"),
+}
+"""The code token roles (``code.keyword``, ...): the palette color each starts from, how far it is blended
+toward the foreground so it reads at WCAG AA on the background and the surface of every built-in theme,
+and its style (``"italic"`` or a weight)."""
+CODE_HIGHLIGHT_ALPHA: Final = 0.12
+"""Opacity of the primary color behind a highlighted line of code (``code.highlight``)."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

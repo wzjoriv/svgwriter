@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
     import svgwriter
+    import svgwriter.library.code
     import svgwriter.library.components
     import svgwriter.library.paths
     import svgwriter.model.layout
@@ -191,6 +192,8 @@ class AddedComponents(_Adding):
         Callout: type[svgwriter.model.layout.Callout]
         cascade: type[svgwriter.model.layout.Cascade]
         Cascade: type[svgwriter.model.layout.Cascade]
+        code_block: type[svgwriter.library.code.CodeBlock]
+        CodeBlock: type[svgwriter.library.code.CodeBlock]
         cross: type[svgwriter.library.paths.Cross]
         Cross: type[svgwriter.library.paths.Cross]
         emoji: svgwriter.library.components.FunctionComponent[..., Any]

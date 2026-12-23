@@ -122,4 +122,6 @@ BUILTIN_SIZES: Final = {
     "icon": (512, 512),
     "phone": (360, 760),
     "desktop": (1280, 800),
+    "tablet": (820, 1180),
+    "laptop": (1440, 900),
 }

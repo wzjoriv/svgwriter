@@ -68,7 +68,8 @@ class TestChoices:
     def test_icon_lists_every_icon(self) -> None:
         import svgwriter as svg
 
-        assert choices("svgwriter_icon.inx", "name") == [name for name in svg.icons.list() if "." in name]
+        assert choices("svgwriter_icon.inx", "name") == [name for name in svg.icons.list() if "." in name], \
+            "run: python scripts/dev.py svgwriter inkscape-menus write"
 
 
 class TestScript:

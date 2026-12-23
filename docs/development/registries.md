@@ -62,7 +62,7 @@ The Guide column links to the section that shows each registry in use.
 | --- | --- | --- | --- |
 | `svg.registry.shape` | a function returning an element | `svg.registry.shape.get(name)`, `svgwriter shapes`, `svgwriter draw` | [Shapes](../guides/paths.md#several-shapes-in-one-path) |
 | `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)`, `svg.callouts` | [Callouts](../guides/layout.md#callouts) |
-| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, `svg.frames`, reopened files | [Components from packages](../guides/components.md#components-from-packages) |
+| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, the frames (`svg.frames.phone`, `tablet`, `laptop`, `browser`, `window`, `editor`, `terminal`), `svg.CodeBlock`, reopened files | [Components from packages](../guides/components.md#components-from-packages), [Frames of your own](../guides/frames.md#saving-and-your-own-frames) |
 | `svg.registry.pattern` | a function returning an `svg.Pattern` | `svg.patterns.<name>()`, `fill=` | [Your own pattern](../guides/presets.md#your-own-pattern) |
 | `svg.registry.gradient` | a function returning a gradient | `svg.gradients.<name>()`, `fill=` | [Your own gradient](../guides/presets.md#your-own-gradient) |
 | `svg.registry.marker` | a function returning an `svg.Marker` | `svg.markers.<name>()`, `marker_end=` | [Your own marker](../guides/presets.md#your-own-marker) |
