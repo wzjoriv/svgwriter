@@ -45,18 +45,6 @@ else:
 E = TypeVar("E", bound=Element)
 
 
-def _plain_svg(target: str | os.PathLike[str]) -> bool:
-    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
-    path = FilePath(target)
-    if path.suffix.lower() != SVG_SUFFIX:
-        return False
-    if len(path.suffixes) == 1:
-        return True
-    from ..formats import writer
-
-    return writer(path).name == "svg"
-
-
 class Output:
     """Serialization, rendering, saving and loading; mixed into :class:`~svgwriter.Document`."""
 
@@ -1037,3 +1025,15 @@ class Output:
 
         return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
                             encoder=encoder, cache=cache)
+
+
+def _plain_svg(target: str | os.PathLike[str]) -> bool:
+    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
+    path = FilePath(target)
+    if path.suffix.lower() != SVG_SUFFIX:
+        return False
+    if len(path.suffixes) == 1:
+        return True
+    from ..formats import writer
+
+    return writer(path).name == "svg"

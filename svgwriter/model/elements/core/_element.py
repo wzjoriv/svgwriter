@@ -61,15 +61,11 @@ Examples
 _ABSENT: Any = object()
 
 
-@functools.cache
-def _shortcut(cls: type, name: str) -> bool:
-    """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
-    return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
-
 _RENAMED: Final = {"append": ".add(child)", "extend": ".add_all(children)", "z": ".z_index for the drawing order",
                    "definitions": ".defs", "rgba": ".to_array(alpha=True)",
                    "connector": ".line(a, b) or .path(a, b, kind=) to join two elements"}
 """Former element methods and properties, with what to write instead."""
+
 
 class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable, Linking):
     """Base class for every SVG element.
@@ -553,6 +549,12 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     def __deepcopy__(self: E, memo: dict[int, object]) -> E:
         return self.clone()
+
+
+@functools.cache
+def _shortcut(cls: type, name: str) -> bool:
+    """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
+    return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
 
 
 def _follow_copy(value: Any, placed: dict[int, Element]) -> Any:
