@@ -83,7 +83,7 @@ def test_attributes_a_parameter_writes_over_raise() -> None:
 
 def test_two_spellings_of_one_attribute_raise() -> None:
     with pytest.raises(TypeError, match=r"use stroke_width=2"):
-        svg.rect(0, 0, 1, 1, stroke_width=1, **{"stroke-width": 2})
+        svg.rect(0, 0, 1, 1, stroke_width=1, **{"stroke-width": 2})  # pyright: ignore[reportArgumentType]
     with pytest.raises(TypeError, match=r"^Rect\(\) got path_length= and pathLength=, which both set pathLength; give one$"):
         svg.rect(0, 0, 1, 1, path_length=10, pathLength=20)
 
