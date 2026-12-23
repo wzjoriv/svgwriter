@@ -71,10 +71,9 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
     >>> draw_text(surface.getCanvas(), text, text, svg.Matrix())
     """
     from ..._internal._render._layers import ancestry
-    from ..._internal._tree import clip_outline
     from ...model.elements import Transformable
     from .._skia import to_skia
-    from ._layers import _chain, skia_matrix
+    from ._layers import _chain, clip_region, skia_matrix
 
     _, opacity = ancestry(text, root)
     canvas.save()
@@ -82,9 +81,9 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
     for node in _chain(text, root):
         if isinstance(node, Transformable):
             canvas.concat(skia_matrix(node.matrix))
-        clip = clip_outline(node)
+        clip = clip_region(node)
         if clip is not None:
-            canvas.clipPath(to_skia(clip), doAntiAlias=True)
+            canvas.clipPath(clip, doAntiAlias=True)
     pending: list[tuple[Any, Any, skia.RSXform]] = []
     joined = 0
     for box in text.glyph_boxes():

@@ -14,9 +14,8 @@ import numpy as np
 from ..._internal._backend import lazy_backend, refuse
 from ..._internal._constants import DEFAULT_MITER, NONE
 from ..._internal._render._layers import viewport_extent
-from ..._internal._tree import clip_outline
 from ...model.transform.matrix import IDENTITY
-from ._layers import _chain, local_box, referenced, skia_matrix
+from ._layers import _chain, clip_region, local_box, referenced, skia_matrix
 
 if TYPE_CHECKING:
     import skia
@@ -106,11 +105,9 @@ def _open(canvas: skia.Canvas, node: Element, *, opacity: bool = True) -> tuple[
     count = canvas.save()
     if isinstance(node, Transformable) and not node.matrix.is_identity:
         canvas.concat(skia_matrix(node.matrix))
-    clip = clip_outline(node)
+    clip = clip_region(node)
     if clip is not None:
-        from .._skia import to_skia
-
-        canvas.clipPath(to_skia(clip), doAntiAlias=True)
+        canvas.clipPath(clip, doAntiAlias=True)
     alpha = float(node.get("opacity", 1.0))
     if opacity and alpha < OPAQUE:
         layer = sk.Paint()

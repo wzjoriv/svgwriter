@@ -6,21 +6,55 @@ from __future__ import annotations
 
 from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ...formats.io.writer import Writer
 from ...model.attributes.rules import frozen_rules
-from .._constants import LAYER_TEXT
+from ...model.transform import Matrix, as_transform
+from .._constants import LAYER_TEXT, MATRIX_ATTRIBUTES
 from ._layers import concealed
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["LayerText", "layer_markup", "layer_pass", "lifted"]
+__all__ = ["LayerText", "exact_matrix", "layer_markup", "layer_pass", "lifted"]
+
+
+def exact_matrix(value: Any) -> str:
+    """A transform as ``matrix(a b c d e f)`` with every digit of its numbers, for skia's SVG renderer.
+
+    Written ``rotate(a cx cy)``, a transform is composed by the renderer itself in single precision, which
+    rounds differently from the exact matrix that the shape painter and text drawing use and differs between
+    platforms; the exact numbers give every renderer the same matrix.
+
+    Parameters
+    ----------
+    value : Matrix or Transform or str
+        The transform.
+
+    Returns
+    -------
+    str
+        The ``matrix(...)`` text.
+
+    Examples
+    --------
+    >>> from svgwriter import Matrix
+    >>> from svgwriter.ops._raster._markup import exact_matrix
+    >>> exact_matrix(Matrix.translate(0.5, 2))
+    'matrix(1.0 0.0 0.0 1.0 0.5 2.0)'
+    """
+    matrix = value if isinstance(value, Matrix) else as_transform(value).to_matrix()
+    return "matrix({})".format(" ".join(repr(float(number)) for number in
+                                        (matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)))
 
 
 class _SpanWriter(Writer):
-    """A plain, compact writer that records where each element's text starts, ends and closes its open tag."""
+    """A plain, compact writer that records where each element's text starts, ends and closes its open tag.
+
+    Transforms are written as :func:`exact_matrix` values, so skia's SVG renderer draws with the same matrix
+    as every other renderer; files people read keep their readable ``rotate(...)``.
+    """
 
     def __init__(self) -> None:
         super().__init__(xml_declaration=False, pretty=False, plain=True)
@@ -35,6 +69,12 @@ class _SpanWriter(Writer):
         start = len(self.chunks)
         yield from super()._element(element, depth, extra, inline, names)
         self.spans[id(element)] = (start, len(self.chunks), start + 1)
+
+    def _value(self, name: str, value: Any) -> str:
+        return exact_matrix(value) if name in MATRIX_ATTRIBUTES else super()._value(name, value)
+
+    def _transform(self, element: Element, value: Any) -> str:
+        return exact_matrix(value)
 
     def write(self, element: Element, like: Element | None = None) -> str:
         """*element* as it is now, written where *like* was (a child of the top element by default)."""

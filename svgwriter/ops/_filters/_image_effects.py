@@ -207,13 +207,11 @@ def paint_mask(canvas: skia.Canvas, mask: Element, box: BBox | None, viewport: t
     from .._raster import paint_tree
     from ._filter_frame import filter_region
 
-    layer = sk.Paint(BlendMode=sk.BlendMode.kDstIn, ColorFilter=sk.LumaColorFilter.Make())
-    canvas.saveLayer(None, layer)
     region = filter_region(mask, box, viewport, "maskUnits")
+    _keep_inside(canvas, region)
     if region is None:
-        canvas.restore()
         return
-    canvas.clipRect(region, doAntiAlias=True)
+    canvas.saveLayer(None, sk.Paint(BlendMode=sk.BlendMode.kDstIn, ColorFilter=sk.LumaColorFilter.Make()))
     content = Group(*(child.clone() for child in mask))
     if str(mask.get("maskContentUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX:
         if box is None:
@@ -225,4 +223,17 @@ def paint_mask(canvas: skia.Canvas, mask: Element, box: BBox | None, viewport: t
     sheet.add(Defs(*(child.clone() for child in source)) if source is not mask else Defs())
     sheet.add(content)
     paint_tree(canvas, sheet, lambda text: text, MASK_CANVAS, MASK_CANVAS, viewport=True)
+    canvas.restore()
+
+
+def _keep_inside(canvas: skia.Canvas, region: skia.Rect | None) -> None:
+    """Keep only the part of what is under the canvas's layer inside *region*, its edge anti-aliased; None keeps nothing.
+
+    The mask content itself is drawn unclipped, as skia's SVG renderer draws it: an anti-aliased clip that is not
+    pixel-aligned (any rotation) changes how every shape under it is rasterized, not just the shapes at its edge.
+    """
+    canvas.saveLayer(None, sk.Paint(BlendMode=sk.BlendMode.kDstIn))
+    if region is not None:
+        canvas.clipRect(region, doAntiAlias=True)
+        canvas.drawPaint(sk.Paint())
     canvas.restore()

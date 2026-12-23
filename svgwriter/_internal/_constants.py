@@ -31,6 +31,8 @@ __all__ = [
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
     "UI_TONES",
+    "UNSHAPED_EMOJI_BITMAP",
+    "UNSHAPED_EMOJI_NO_FONTTOOLS",
     "ROLE_FILTER_KEY",
     "RESHAPED_KEY",
     "MULTI_ROWS",
@@ -566,6 +568,11 @@ EMOJI_PROBE: Final = "\U0001f600"
 EMOJI_PIXELS_PER_EM: Final = 72
 EMOJI_CELL_LEVELS: Final = 16
 COLOR_GLYPH_TABLES: Final = ("COLR", "sbix", "CBDT", "SVG ")
+UNSHAPED_EMOJI_BITMAP: Final = ("their font draws them as bitmaps; a vector emoji font such as "
+                                "svg.fonts.emoji_font() draws them as shapes")
+"""Why outlines leave out emoji of a bitmap font (``sbix``, ``CBDT``); the loss lists the fonts."""
+UNSHAPED_EMOJI_NO_FONTTOOLS: Final = "drawing them as shapes needs fontTools: pip install 'pysvgwriter[fonts]'"
+"""Why outlines leave out emoji when fontTools is not installed."""
 LATIN_EXTENDED_ADDITIONAL: Final = 0x1E00
 DEFAULT_MITER_LIMIT: Final = 4.0
 ANCHOR_SHIFT: Final = {"start": 0.0, "middle": 0.5, "end": 1.0}

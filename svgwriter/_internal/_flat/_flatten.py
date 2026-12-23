@@ -8,7 +8,16 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._constants import DEFAULT_MITER, DROPPED_EFFECTS, EFFECT_FREE, LAYER_SEPARATOR, MAX_SEGMENTS, NONE
+from .._constants import (
+    DEFAULT_MITER,
+    DROPPED_EFFECTS,
+    EFFECT_FREE,
+    LAYER_SEPARATOR,
+    MAX_SEGMENTS,
+    NONE,
+    UNSHAPED_EMOJI_BITMAP,
+    UNSHAPED_EMOJI_NO_FONTTOOLS,
+)
 from .._losses import lost
 from .._tree import ancestors
 from ._paints import _paint, _shading
@@ -357,9 +366,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         pictures), left out of the warning. Defaults to an empty set.
     color_glyphs : bool, optional
         Draw emoji: outlined text is followed by its color glyphs' layers as shapes (paths with solid and
-        gradient fills, images of bitmap glyphs), and text runs keep them. False leaves them out when the
-        caller places them itself, see :func:`~svgwriter.ops._text._emoji_layers.color_glyph_items`.
-        Without fontTools, outlines lose emoji with a warning. Defaults to True.
+        gradient fills), and text runs keep them. False leaves them out when the caller places them itself,
+        see :func:`~svgwriter.ops._text._emoji_layers.color_glyph_items`. Emoji that cannot be drawn as
+        shapes (bitmap fonts such as Apple Color Emoji, or any emoji without fontTools) are left out of
+        the outlines with a loss warning that says why. Defaults to True.
     effect_scale : float, optional
         Draw each element with a filter or mask as a picture of how it looks, at this many pixels per user unit,
         instead of dropping the effect (for callers that embed images). Defaults to None (effects dropped).
@@ -412,7 +422,6 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     from .._render._layers import ancestry, drawable_order, image_matrix
     from .._render._perspective import drawn_flat
     from .._render._rendering import expand_batches, renderable_copy, view_matrix
-    from .._typography._color_tables import has_layers
 
     with document._prepared():
         width, height = page_size(document)
@@ -426,7 +435,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
                 if element.parent is not None:
                     element.parent.remove(element)
-        layers = color_glyphs and not text and keep_text is None and _has_emoji(document) and has_layers()
+        layers = color_glyphs and not text and keep_text is None and _has_emoji(document)
         root = renderable_copy(source, keep_text=keep_text, pad_spreads=True, color_layers=layers)
         fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
         if patterns:
@@ -490,8 +499,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             source=leaf,
             layer=_layer_of(leaf, refs),
         ))
-    if color_glyphs and not text and not layers and _has_emoji(document):
-        skipped.append("color emoji")
+    if layers:
+        _report_unshaped(document)
     skipped += sorted(effect_owners)
     _report(skipped, effect_owners, handled)
     if text and keep_text is None:
@@ -517,6 +526,23 @@ def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: fro
             lost(f"{entry} element skipped", f"{entry} elements skipped", count)
         else:
             lost(f"{entry} dropped", f"{entry} dropped", count)
+
+
+def _report_unshaped(document: Document) -> None:
+    """Note the emoji left out of the outlines because they cannot be drawn as shapes, with why."""
+    from .._typography._color_tables import drawn_as_shapes, has_layers
+    from .._typography._emoji import color_glyph_boxes
+
+    families: list[str] = []
+    for box, _, _ in color_glyph_boxes(document):
+        assert box.color is not None
+        typeface = box.color.font.getTypeface()
+        if not drawn_as_shapes(typeface, box.color.glyphs):
+            families.append(str(typeface.getFamilyName()))
+    if not has_layers(warn=False):
+        lost(f"color emoji dropped ({UNSHAPED_EMOJI_NO_FONTTOOLS})", count=len(families))
+    else:
+        lost(f"color emoji dropped ({UNSHAPED_EMOJI_BITMAP})", count=len(families), details=families)
 
 
 def _has_emoji(document: Document) -> bool:

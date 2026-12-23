@@ -6,13 +6,14 @@ from __future__ import annotations
 
 import warnings
 from collections import OrderedDict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 from .._platform import missing
 from ._color_constants import BITMAP_TABLES, COLOR_TABLE_CACHE, GLYPH_ID_PREFIX
 
-__all__ = ["ColorTables", "color_tables", "glyph_kind", "has_layers"]
+__all__ = ["ColorTables", "color_tables", "drawn_as_shapes", "glyph_kind", "has_layers"]
 
 
 def _tag(name: str) -> int:
@@ -100,8 +101,14 @@ def fonttools() -> Any:
     return ttLib
 
 
-def has_layers() -> bool:
+def has_layers(*, warn: bool = True) -> bool:
     """Whether color glyphs can become shapes here (fontTools is installed); warns once when not.
+
+    Parameters
+    ----------
+    warn : bool, optional
+        Warn, the first time fontTools is missing, that emoji are left out of outlines. False for callers
+        that draw emoji another way or report the loss themselves. Defaults to True.
 
     Returns
     -------
@@ -111,19 +118,19 @@ def has_layers() -> bool:
     Warns
     -----
     UserWarning
-        The first time fontTools is missing: emoji are left out of outlines.
+        The first time fontTools is missing, with *warn*: emoji are left out of outlines.
 
     Examples
     --------
     >>> from svgwriter._internal._typography._color_tables import has_layers
     >>> import importlib.util
-    >>> has_layers() == (importlib.util.find_spec("fontTools") is not None)
+    >>> has_layers(warn=False) == (importlib.util.find_spec("fontTools") is not None)
     True
     """
     try:
         import fontTools  # noqa: F401
     except ImportError:
-        if "fonttools" not in _WARNED:
+        if warn and "fonttools" not in _WARNED:
             _WARNED.add("fonttools")
             warnings.warn("emoji are left out of outlines: drawing color glyphs as shapes needs fontTools "
                           "(pip install 'pysvgwriter[fonts]')", stacklevel=3)
@@ -248,3 +255,33 @@ def glyph_kind(typeface: Any, glyph: int) -> str | None:
     if glyph in tables.svg:
         return "svg"
     return "bitmap" if tables.bitmaps else None
+
+
+def drawn_as_shapes(typeface: Any, glyphs: Sequence[int]) -> bool:
+    """Whether a cluster of color glyphs can be drawn as vector shapes: its layers are readable and none is a bitmap.
+
+    Every output without color fonts branches on this: COLR and SVG glyphs become paths and gradients, while
+    bitmap glyphs (``sbix`` as in Apple Color Emoji, ``CBDT``) only have pictures, and without fontTools no
+    glyph's layers can be read.
+
+    Parameters
+    ----------
+    typeface : skia.Typeface
+        The face of the glyphs.
+    glyphs : sequence of int
+        The glyph ids of the cluster.
+
+    Returns
+    -------
+    bool
+        True when fontTools is installed and every glyph is a vector color glyph or a plain outline.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._color_tables import drawn_as_shapes, has_layers
+    >>> from svgwriter._internal._typography._fonts import font_for
+    >>> font = font_for("a", "DejaVu Sans", 16)
+    >>> drawn_as_shapes(font.getTypeface(), font.textToGlyphs("a")) == has_layers(warn=False)
+    True
+    """
+    return has_layers(warn=False) and all(glyph_kind(typeface, glyph) != "bitmap" for glyph in glyphs)
