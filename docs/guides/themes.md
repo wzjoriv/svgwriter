@@ -496,10 +496,9 @@ A theme holds both sides of a look. `color_scheme` on a document picks which one
   drawing follows the notebook's own theme in VS Code and JupyterLab. Formats with one look (PNG, PDF,
   PowerPoint, Word, ...) show the light side.
 
-`theme.side("dark")` is a side as a theme of its own; a theme with no dark side of its own borrows `default`'s.
-`theme.dark` and `theme.light` give the side a theme names itself (None when it names none, or already is that
-side). `dark=` gives
-your theme one: a theme, a registered name (its dark side), or the changes (`label`, `palette`, `fonts`, `roles`,
+`theme.dark` and `theme.light` (or `theme.side("dark")`) are the sides as themes of their own: a theme that
+already is that side is its own, and one with no dark side of its own borrows `default`'s. `dark=` gives your
+theme one: a theme, a registered name (its dark side), or the changes (`label`, `palette`, `fonts`, `roles`,
 `motion`) over the light side, which then follow the light side's own changes. Both sides share the theme's
 [dimensions](#dimensions).
 

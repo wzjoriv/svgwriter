@@ -283,12 +283,22 @@ def theme_to_toml(theme: Theme) -> str:
 
 def _write_side(theme: Theme, base: Theme | None, root: _Table, scheme: str) -> None:
     """``dark = "name"`` for a side linked to a registered theme, else a ``[dark]`` table of what differs from
-    this theme (``light`` the same way)."""
+    this theme (``light`` the same way); ``dark = "none"`` when the theme drops the side the one it extends has."""
     from .theme import THEMES
 
     source = theme._dark_source if scheme == "dark" else theme._light_source
     base_source = None if base is None else base._dark_source if scheme == "dark" else base._light_source
-    if source is None or (source == base_source and root.get(scheme) is None):
+    if source is None:
+        over = base
+        if over is None and theme.extends is None:
+            from .theme import themes
+
+            over = themes.get(DEFAULT_THEME)
+        over_source = None if over is None else over._dark_source if scheme == "dark" else over._light_source
+        if over_source is not None and root.get(scheme) is None:
+            root.put(scheme, "none", "none")
+        return
+    if source == base_source and root.get(scheme) is None:
         return
     link = source.get("link")
     changes = {key: value for key, value in source.items() if key != "link"}

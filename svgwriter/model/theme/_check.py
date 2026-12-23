@@ -193,7 +193,9 @@ def check_file(path: PathLike) -> list[Problem]:
     for scheme in ("dark", "light"):
         if scheme in data:
             try:
-                built = theme.replace(**{scheme: side_changes(data[scheme], scheme, file.parent)}).side(scheme)  # type: ignore[arg-type]
+                changes = side_changes(data[scheme], scheme, file.parent)
+                paired = theme.replace(dark=changes) if scheme == "dark" else theme.replace(light=changes)
+                built = paired.side(scheme)
                 for key in built.palette:
                     built.palette[key]
             except ThemeError as error:

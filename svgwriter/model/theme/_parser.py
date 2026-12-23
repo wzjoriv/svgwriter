@@ -27,6 +27,7 @@ from ..color.color import parse_color
 from ._constants import (
     BOOLEAN_WORDS,
     COMPARISONS,
+    COMPUTED_COLORS,
     EXPONENT_RE,
     EXPRESSION_CACHE_SIZE,
     EXPRESSION_UNITS,
@@ -229,6 +230,9 @@ class _Parser:
             arguments.append(self.expression())
             while self._accept(","):
                 arguments.append(self.expression())
+            if self._token.kind == "end":
+                what = "color function" if name.text in COMPUTED_COLORS else f"call of {name.text}()"
+                raise ExpressionError(f"unclosed {what} at column {name.column}")
             self._expect(")")
         low, high = limits
         if not low <= len(arguments) <= high:

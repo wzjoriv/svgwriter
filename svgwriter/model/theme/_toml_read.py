@@ -308,7 +308,7 @@ def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> 
         raise ThemeError(f"{prefix}{error}") from None
 
 
-def side_changes(value: object, scheme: str, folder: Path | None) -> object:
+def side_changes(value: object, scheme: str, folder: Path | None) -> str | dict[str, Any]:
     """A ``dark`` or ``light`` entry: a registered theme name (whose side it takes), or a table of changes."""
     if isinstance(value, str):
         return value

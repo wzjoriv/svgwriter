@@ -142,10 +142,8 @@ def _hsl(args: Sequence[Value]) -> Color:
 
 
 def _oklch(args: Sequence[Value]) -> Color:
-    from ..color._space import css_space
-
     lightness, chroma = _fraction(args, 0), _channel(args, 1, 0, None)
-    made = Color._single((lightness, chroma, _number(args, 2) % DEGREES), _alpha_of(args), css_space("oklch"))
+    made = Color((lightness, chroma, _number(args, 2) % DEGREES), "oklch", alpha=_alpha_of(args))
     return made.to_gamut("srgb").to("srgb")  # type: ignore[no-any-return]
 
 

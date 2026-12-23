@@ -158,6 +158,10 @@ def _side_source(scheme: str, value: Theme | str | Mapping[str, Any] | None) -> 
     """A side given to a theme, as a source: ``{"link": theme or name}`` or the changes over the theme."""
     if value is None or isinstance(value, str) and value == _NONE:
         return None
+    if isinstance(value, str) and value not in themes.list():
+        if value in THEMES.renamed:
+            raise ThemeError(f"{scheme}: theme {value!r} is now {THEMES.renamed[value]}")
+        raise ThemeError(f"{scheme}: unknown theme {value!r}{suggest(value, themes.list())}")
     if isinstance(value, (str, Theme)):
         return {_LINK: value}
     if isinstance(value, Mapping):
@@ -544,30 +548,28 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return self._motion  # type: ignore[return-value]
 
     @property
-    def dark(self) -> Theme | None:
-        """The dark side of this theme, or None when it is dark itself or has none of its own (see :meth:`side`).
+    def dark(self) -> Theme:
+        """The dark side of this theme: its own, the theme itself when it is dark, else Default Dark (see :meth:`side`).
 
-        A theme file sets it with a ``[dark]`` table of changes or ``dark = "<theme>"``, which takes that theme's
-        dark side. A variant keeps its parent's ``[dark]`` changes, applied over itself. The dark side keeps this
-        theme's dimensions. SVG and HTML follow the viewer's light or dark setting when the document's
-        :attr:`~svgwriter.Document.color_scheme` is ``"auto"``.
+        A theme file sets its own with a ``[dark]`` table of changes or ``dark = "<theme>"``, which takes that
+        theme's dark side. A variant keeps its parent's ``[dark]`` changes, applied over itself. The dark side
+        keeps this theme's dimensions. SVG and HTML follow the viewer's light or dark setting when the
+        document's :attr:`~svgwriter.Document.color_scheme` is ``"auto"``.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("default").dark.label, svg.themes.get("dracula").dark is None
-        ('Default Dark', True)
+        >>> svg.themes.get("default").dark.label, svg.themes.get("dracula").dark.label
+        ('Default Dark', 'Dracula')
         >>> night = {"palette": {"background": "#2b2620", "foreground": "#f3ecdf"}}
         >>> svg.themes.get("paper").replace(dark=night).dark.palette.background.hex
         '#2b2620'
         """
-        if self._dark is _UNSET:
-            object.__setattr__(self, "_dark", None if self.is_dark else self._built_side("dark"))
-        return self._dark  # type: ignore[return-value]
+        return self.side("dark")
 
     @property
-    def light(self) -> Theme | None:
-        """The light side of a dark theme (``dracula``'s Alucard), or None when it has none of its own.
+    def light(self) -> Theme:
+        """The light side of this theme: its own (``dracula``'s Alucard), the theme itself when it is light, else Default.
 
         Examples
         --------
@@ -575,9 +577,16 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> svg.themes.get("dracula").light.label, svg.themes.get("default").dark.light.name
         ('Alucard', 'default')
         """
-        if self._light is _UNSET:
-            object.__setattr__(self, "_light", None if not self.is_dark else self._built_side("light"))
-        return self._light  # type: ignore[return-value]
+        return self.side("light")
+
+    def _own_side(self, scheme: str) -> Theme | None:
+        """The *scheme* side this theme describes itself, built on first use, or None when it has none."""
+        slot = "_dark" if scheme == "dark" else "_light"
+        found = getattr(self, slot)
+        if found is _UNSET:
+            found = None if self.is_dark == (scheme == "dark") else self._built_side(scheme)
+            object.__setattr__(self, slot, found)
+        return found
 
     def side(self, scheme: str) -> Theme:
         """The theme that shows this one in the light or dark *scheme*.
@@ -620,7 +629,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
             raise ValueError(f"a theme's side is 'light' or 'dark', got {scheme!r}{suggest(str(scheme), SCHEMES)}")
         if self.is_dark == (scheme == "dark"):
             return self
-        found = self.dark if scheme == "dark" else self.light
+        found = self._own_side(scheme)
         if found is not None:
             return found
         default = themes.get(DEFAULT_THEME)
@@ -953,7 +962,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
             if isinstance(source, Mapping) and any(value is None for value in source.values()):
                 inherited = parent.roles.get(role) if parent is not None else standard().roles.get(role)
                 inherited_style = Style(inherited) if isinstance(inherited, Mapping) else Style()
-                kept = {key: value for key, value in Style(base).items()} if isinstance(base, Mapping) else {}
+                kept = dict(Style(base).items()) if isinstance(base, Mapping) else {}
                 for key, value in source.items():
                     if value is None:
                         kept.pop(key, None)
@@ -1070,7 +1079,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
                 dict(self.dimensions), self._effects, self._path_effects, self._paints) == (
             other._name, other.label, other._palette, other._fonts.to_dict(), other._style_texts(), dict(other.motion),
             dict(other.dimensions), other._effects, other._path_effects, other._paints) and (
-            self._dark_source is None) == (other._dark_source is None) and (self._dark_source is None or self.dark == other.dark)
+            self._dark_source is None) == (other._dark_source is None) and (
+            self._dark_source is None or self._own_side("dark") == other._own_side("dark"))
 
     def _style_texts(self) -> dict[str, dict[str, str]]:
         return {role: {k: str(v) for k, v in style.items()} for role, style in self._styles.items()}
@@ -1100,7 +1110,7 @@ def _scoped_role(element: Element, role: str) -> bool:
         if value is not None or SCOPE_SCHEME_KEY in node.attributes:
             found = value if isinstance(value, Theme) else THEMES.find(str(value)) if value is not None else None
             sides = [found] if found is not None else [themes.get(name) for name in THEMES.list()]
-            if any(role in side.roles or side._dark is not None and role in side._dark.roles for side in sides):
+            if any(role in side.roles or role in side.dark.roles for side in sides):
                 return True
         node = node.parent
     return False

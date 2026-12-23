@@ -84,7 +84,7 @@ class Registry(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> "dark" in svg.registry.theme.list(), svg.registry.theme.group
+    >>> "paper" in svg.registry.theme.list(), svg.registry.theme.group
     (True, 'svgwriter.theme')
     """
 
@@ -373,9 +373,9 @@ class Catalog(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.themes.get("default").dark is svg.themes.default.dark is svg.registry.theme.get("dark")
+    >>> svg.themes.get("paper") is svg.themes.paper is svg.registry.theme.get("paper")
     True
-    >>> "dark" in svg.themes, hasattr(svg.themes, "register")
+    >>> "paper" in svg.themes, hasattr(svg.themes, "register")
     (True, False)
     """
 
@@ -448,7 +448,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> "dark" in svg.themes.list()
+        >>> "paper" in svg.themes.list()
         True
         """
         return self._registry.list()
