@@ -404,6 +404,15 @@ class TestNamedPoints:
         g.align((10, 10), "center")
         assert g.bbox is not None and g.bbox.center == pytest.approx((10, 10))
 
+    def test_align_on_a_documents_page_or_a_view_box(self):
+        page = svg.Document(size="a5")
+        card = page.add(svg.rect(0, 0, 40, 20)).align(page, "bottom_right")
+        assert card.bbox == pytest.approx((108, 190, 40, 20))
+        assert svg.rect(0, 0, 4, 4).align(svg.ViewBox(10, 10, 20, 20), "center").bbox == pytest.approx((18, 18, 4, 4))
+        assert svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox.top_center == (50, 25)
+        with pytest.raises(TypeError, match="needs a document with a size"):
+            svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
+
     def test_align_rejects_unknown_targets(self):
         with pytest.raises(TypeError, match="align"):
             svg.rect(0, 0, 1, 1).align("x")
