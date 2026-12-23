@@ -41,7 +41,8 @@ class SlideGroups:
     """The groups around each shape of a slide, gathered while drawing and written as group shapes at the end.
 
     Every ``<g>`` that two or more shapes were drawn from, and every :class:`~svgwriter.Layer`, becomes a
-    PowerPoint group named like the element (:func:`~._xfrm.name_of`), with its title and alt text. A
+    PowerPoint group, except a group around every shape of the slide that has no label or title: it would
+    only make each click select the whole slide. Each group is named like the element (:func:`~._xfrm.name_of`), with its title and alt text. A
     hidden layer's group is hidden, as PowerPoint's selection pane shows it. Shapes keep their paint
     order: a group whose shapes are not next to each other becomes one group per run of them.
 
@@ -53,9 +54,10 @@ class SlideGroups:
     >>> house = doc.add(svg.Group(id="house"))
     >>> _ = house.rect(0, 10, 20, 20, fill="tan")
     >>> _ = house.polygon([(0, 10), (10, 0), (20, 10)], fill="brown")
+    >>> _ = doc.circle(50, 10, 5, fill="gold")
     >>> shapes = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0].shapes
-    >>> [(shape.name, len(shape.shapes)) for shape in shapes]
-    [('house', 2)]
+    >>> [(shape.name, len(getattr(shape, "shapes", ()))) for shape in shapes]
+    [('house', 2), ('Rectangle 3', 0)]
     """
 
     chains: dict[int, tuple[Element, ...]] = field(default_factory=dict)
@@ -81,7 +83,10 @@ class SlideGroups:
             for node in chain:
                 key = str(node.attributes[GROUP_KEY])
                 counts[key] = counts.get(key, 0) + 1
-        kept = {key for key, count in counts.items() if count > 1}
+        everything = len(self.chains)
+        named = {str(node.attributes[GROUP_KEY]) for chain in self.chains.values() for node in chain
+                 if node.label or any(getattr(child, "tag", None) == "title" for child in node.children)}
+        kept = {key for key, count in counts.items() if count > 1 and (count < everything or key in named)}
         tree = slide.shapes._spTree  # noqa: SLF001 - python-pptx builds no group around existing shapes
         next_id = max((int(node.get("id", 0)) for node in tree.iter(f"{{{P_NS}}}cNvPr")), default=0) + 1
         open_groups: list[tuple[str, Any]] = []
