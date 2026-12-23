@@ -101,6 +101,7 @@ __all__ = [
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
+    "CONNECTOR_LABEL",
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
     "CONTAINERS",
@@ -448,6 +449,8 @@ CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_S
 CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
 """Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
 CONNECTOR_CURVED: Final = 1
+CONNECTOR_LABEL: Final = "_connector_label"
+"""The instance field holding a connector's label, an element of the same parent."""
 FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"
