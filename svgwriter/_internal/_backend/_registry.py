@@ -23,7 +23,7 @@ SKIA_NAME: Final = "skia"
 AUTOMATIC_ORDER: Final = (SKIA_NAME, "canvaskit")
 """The backends tried, in order, when none is selected."""
 FEATURE_TITLES: Final = {"pdf": "a PDF writer", "svgdom": "an SVG renderer", "svgcanvas": "an SVG canvas",
-                         "jpeg": "a JPEG encoder", "webp": "a WebP encoder"}
+                         "jpeg": "a JPEG encoder", "webp": "a WebP encoder", "freetype": "a FreeType font manager"}
 """How errors name each optional feature."""
 
 

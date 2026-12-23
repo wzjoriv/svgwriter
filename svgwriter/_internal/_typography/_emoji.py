@@ -5,13 +5,15 @@ Color glyphs (emoji): drawing them on a skia canvas and rendering them as images
 from __future__ import annotations
 
 import math
+from collections import OrderedDict
 from collections.abc import Iterator, Sequence
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from .._backend import lazy_backend
+from .._backend import lazy_backend, supports
 from .._constants import CHANNEL_MAX, EMOJI_CELL_LEVELS, EMOJI_PIXELS_PER_EM
+from ._color_constants import COLR_TABLE, DRAWING_FACE_CACHE, FREETYPE_FEATURE
 
 if TYPE_CHECKING:
     import skia
@@ -26,8 +28,10 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "measuring text")
 
-__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "may_draw_color",
-           "pixel_cells", "render_color_glyphs"]
+__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "drawing_font",
+           "may_draw_color", "pixel_cells", "render_color_glyphs"]
+
+_DRAWING_FACES: OrderedDict[int, Any] = OrderedDict()
 
 
 def may_draw_color(text: Any) -> bool:
@@ -63,6 +67,67 @@ def may_draw_color(text: Any) -> bool:
     return False
 
 
+def drawing_font(font: Any) -> Any:
+    """*font*, reopened through the FreeType font manager when its face has COLR color glyphs.
+
+    How a COLR face draws depends on the platform's font manager: macOS's CoreText draws COLRv1 glyphs
+    without their colors. Skia's FreeType manager paints COLRv0 and COLRv1 itself, so color glyphs look the
+    same on every platform. Faces without COLR, and backends without a FreeType manager (CanvasKit, whose
+    fonts already are FreeType's), keep their own face.
+
+    Parameters
+    ----------
+    font : skia.Font
+        The font of the glyphs to draw.
+
+    Returns
+    -------
+    skia.Font
+        *font* itself, or a copy at the same size and settings over the FreeType face.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._emoji import drawing_font
+    >>> from svgwriter._internal._typography._fonts import font_for
+    >>> font = font_for("A", "DejaVu Sans", 16)
+    >>> drawing_font(font) is font
+    True
+    """
+    if not supports(FREETYPE_FEATURE, "drawing color glyphs"):
+        return font
+    typeface = font.getTypeface()
+    if not typeface.getTableSize(int.from_bytes(COLR_TABLE.encode("latin-1"), "big")):
+        return font
+    key = typeface.uniqueID()
+    face = _DRAWING_FACES.get(key)
+    if face is None:
+        face = _freetype_face(typeface)
+        if len(_DRAWING_FACES) >= DRAWING_FACE_CACHE:
+            _DRAWING_FACES.popitem(last=False)
+        _DRAWING_FACES[key] = face
+    else:
+        _DRAWING_FACES.move_to_end(key)
+    if face is None:
+        return font
+    drawn = font.makeWithSize(font.getSize())
+    drawn.setTypeface(face)
+    return drawn
+
+
+def _freetype_face(typeface: Any) -> Any:
+    """*typeface*'s tables opened by the FreeType font manager at its variation position; None if it refuses them."""
+    from ._font_match import variation_axes
+    from ._sfnt import sfnt_bytes
+
+    face = sk.FontMgr.New_Custom_Empty().makeFromData(sk.Data.MakeWithCopy(sfnt_bytes(typeface)))
+    if face is not None and variation_axes(typeface):
+        arguments = sk.FontArguments()
+        arguments.setVariationDesignPosition(
+            sk.FontArguments.VariationPosition(typeface.getVariationDesignPosition()))
+        face = face.makeClone(arguments)
+    return face
+
+
 def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: Sequence[tuple[float, float]],
                 place: Matrix, paint: skia.Paint) -> None:
     """Draw *glyphs* with their origins at *offsets* mapped by *place*.
@@ -84,6 +149,10 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     paint : skia.Paint
         The paint; color glyphs only take its opacity.
 
+    Notes
+    -----
+    COLR faces are drawn through :func:`drawing_font`, so their color glyphs look the same on every platform.
+
     Examples
     --------
     >>> import skia
@@ -94,6 +163,7 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     >>> draw_glyphs(skia.Surface(20, 20).getCanvas(), font, font.textToGlyphs("A"), [(2.0, 16.0)], Matrix(),
     ...             skia.Paint())
     """
+    font = drawing_font(font)
     builder = sk.TextBlobBuilder()
     if place.b == 0 and place.c == 0 and place.a == place.d == 1:
         builder.allocRunPos(font, list(glyphs), [sk.Point(*place.map(dx, dy)) for dx, dy in offsets])
@@ -132,7 +202,7 @@ def render_color_glyphs(color: ShapedGlyphs, alpha: float = 1.0,
     from ...model.elements.structure import Pixels
     from ...model.transform.matrix import Matrix
 
-    bounds = color.font.getBounds(list(color.glyphs))
+    bounds = drawing_font(color.font).getBounds(list(color.glyphs))
     left = min(rect.left() + dx for rect, (dx, _) in zip(bounds, color.offsets, strict=True))
     top = min(rect.top() + dy for rect, (_, dy) in zip(bounds, color.offsets, strict=True))
     right = max(rect.right() + dx for rect, (dx, _) in zip(bounds, color.offsets, strict=True))
