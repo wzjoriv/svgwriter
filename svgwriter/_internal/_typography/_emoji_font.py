@@ -202,7 +202,7 @@ def fallback_emoji(char: str, size: float) -> Any:
 @lru_cache(maxsize=1)
 def _cached_typeface() -> Any:
     path = cached_emoji_font()
-    return None if path is None else sk.Typeface.MakeFromFile(str(path))
+    return None if path is None else sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(path.read_bytes()))
 
 
 def forget() -> None:
