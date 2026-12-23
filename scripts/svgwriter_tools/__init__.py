@@ -11,6 +11,7 @@ python scripts/dev.py svgwriter component-names write|check
 python scripts/dev.py svgwriter demo-notebooks build|check
 python scripts/dev.py svgwriter typing sources [--update] | stubs
 python scripts/dev.py svgwriter inkscape-install [--dry-run] [--target DIR]
+python scripts/dev.py svgwriter inkscape-menus write|check
 python scripts/dev.py svgwriter bundled-font [--source DIR]
 """
 
@@ -180,6 +181,22 @@ def component_names(action: str = typer.Argument(..., help="write: regenerate; c
         stale = check()
         if stale:
             typer.echo("stale component names; run: python scripts/dev.py svgwriter component-names write", err=True)
+            raise typer.Exit(1)
+    else:
+        raise typer.BadParameter("write or check")
+
+
+@app.command("inkscape-menus")
+def inkscape_menus(action: str = typer.Argument(..., help="write: regenerate; check: fail when stale.")) -> None:
+    """Regenerate the icon and theme menus of the Inkscape extensions from svg.icons and svg.themes."""
+    from ._inkscape_menus import check, write
+
+    if action == "write":
+        for path in write():
+            typer.echo(f"wrote {path}")
+    elif action == "check":
+        if check():
+            typer.echo("stale Inkscape menus; run: python scripts/dev.py svgwriter inkscape-menus write", err=True)
             raise typer.Exit(1)
     else:
         raise typer.BadParameter("write or check")
