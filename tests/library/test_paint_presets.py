@@ -67,9 +67,9 @@ def test_every_marker_draws_on_a_line_and_reopens(name: str) -> None:
 
 @pytest.mark.parametrize("name", ["pastel", "radial"])
 def test_theme_gradients_follow_the_current_theme(name: str) -> None:
-    with svg.themes.get("light"):
+    with svg.themes.get("default").light:
         light = svg.gradients.get(name)()
-    with svg.themes.get("dark"):
+    with svg.themes.get("default").dark:
         dark = svg.gradients.get(name)()
     assert str(light) != str(dark)
 

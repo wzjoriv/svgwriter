@@ -25,7 +25,7 @@ def test_one_symbol_per_document_with_its_view_box() -> None:
 
 
 def test_one_theme_sheet_for_every_symbol() -> None:
-    with svg.themes.get("dark"):
+    with svg.themes.get("default").dark:
         icons = [_icon("a", "shape"), _icon("b", "accent")]
     text = svg.Document.export_all(icons, "sprite")
     assert text.count("<style") == 1 and ".role-shape" in text and ".role-accent" in text

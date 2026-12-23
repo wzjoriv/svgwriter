@@ -83,7 +83,7 @@ class TestArrowKeyPrompts:
                                       monkeypatch: pytest.MonkeyPatch) -> None:
         fake = FakeQuestionary({})
         terminal(monkeypatch, questionary=fake)
-        result = runner.invoke(app, ["new", "poster", "--preset", "poster", "--script", "--theme", "noir",
+        result = runner.invoke(app, ["new", "poster", "--preset", "poster", "--script", "--theme", "dracula",
                                      "--size", "a3"])
         assert result.exit_code == 0 and fake.asked == []
         assert svg.Project.load(tmp_path / "poster").config.size == "a3"

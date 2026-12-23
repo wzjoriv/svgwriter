@@ -7,8 +7,13 @@ import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme.sheet import STYLE_ID
 
+DARK = svg.themes.get("default").dark
+SIDES = {"default": svg.themes.get("default"), "default-dark": DARK, "paper": svg.themes.get("paper"),
+         "noir": svg.themes.get("paper").dark, "print": svg.themes.get("print"), "mono": svg.themes.get("mono"),
+         "alucard": svg.themes.get("dracula").light}
 
-def _themed(theme: str = "dark") -> svg.Document:
+
+def _themed(theme: str | svg.Theme = DARK) -> svg.Document:
     doc = svg.Document(60, 40, theme=theme)
     doc.rect(0, 0, 60, 40).as_role("background")
     doc.rect(10, 10, 40, 20).as_role("box")
@@ -16,8 +21,8 @@ def _themed(theme: str = "dark") -> svg.Document:
     return doc
 
 
-def _inline(theme: str = "dark") -> svg.Document:
-    styles = svg.themes.get(theme)
+def _inline(theme: str | svg.Theme = DARK) -> svg.Document:
+    styles = svg.Theme.of(theme)
     doc = svg.Document(60, 40)
     doc.rect(0, 0, 60, 40, style=styles.style("background"))
     doc.rect(10, 10, 40, 20, style=styles.style("box"))
@@ -33,7 +38,7 @@ class TestSheet:
         assert [e.tag for e in doc.root] == ["rect", "rect", "circle"]
 
     def test_nothing_written_without_roles(self) -> None:
-        doc = svg.Document(10, 10, theme="dark")
+        doc = svg.Document(10, 10, color_scheme="dark")
         doc.circle(5, 5, 2)
         assert "<style" not in doc.to_string()
 
@@ -43,10 +48,10 @@ class TestSheet:
         assert [e.tag for e in svg.io.parse(doc.to_string())][:2] == ["title", "style"]
 
     def test_restyle_parsed_document(self) -> None:
-        parsed = svg.Document.from_string(_themed("dark").to_string(), theme="light")
+        parsed = svg.Document.from_string(_themed(DARK).to_string(), theme="default")
         text = parsed.to_string()
-        assert text.count("<style") == 1 and svg.themes.get("light").palette.surface.hex in text
-        assert svg.themes.get("dark").palette.surface.hex in str(parsed.root[0])
+        assert text.count("<style") == 1 and svg.themes.get("default").palette.surface.hex in text
+        assert svg.themes.get("default").dark.palette.surface.hex in str(parsed.root[0])
 
     def test_unknown_role_class(self) -> None:
         doc = svg.Document(10, 10)
@@ -55,7 +60,7 @@ class TestSheet:
             doc.to_string()
 
     def test_explicit_attributes_win(self) -> None:
-        doc = svg.Document(20, 20, theme="dark")
+        doc = svg.Document(20, 20, color_scheme="dark")
         doc.rect(0, 0, 20, 20, fill="#ff0000").as_role("box")
         pixel = doc.rasterize()[10, 10]
         assert tuple(pixel[:3]) == (1.0, 0.0, 0.0)
@@ -69,9 +74,14 @@ class TestSheet:
 
 
 class TestRenderers:
-    @pytest.mark.parametrize("theme", ["light", "dark", "paper", "print", "mono"])
-    def test_png_matches_inline_styles(self, theme: str) -> None:
-        assert np.array_equal(_themed(theme).rasterize(), _inline(theme).rasterize())
+    @pytest.mark.parametrize("name", SIDES)
+    def test_png_matches_inline_styles(self, name: str) -> None:
+        assert np.array_equal(_themed(SIDES[name]).rasterize(), _inline(SIDES[name]).rasterize())
+
+    def test_a_color_scheme_rasterizes_as_its_side(self) -> None:
+        doc = _themed("paper")
+        doc.color_scheme = "dark"
+        assert np.array_equal(doc.rasterize(), _inline(SIDES["noir"]).rasterize())
 
     def test_pdf_matches_inline_styles(self) -> None:
         pytest.importorskip("skia")
@@ -98,8 +108,8 @@ class TestUnknownRoles:
             doc.to_string()
 
     def test_as_role_fails_early_in_a_document(self) -> None:
-        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'dark' has no role 'boxx'; did you mean"):
-            svg.Document(10, 10, theme="dark").rect(0, 0, 1, 1).as_role("boxx")
+        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'paper' has no role 'boxx'; did you mean"):
+            svg.Document(10, 10, theme="paper", color_scheme="dark").rect(0, 0, 1, 1).as_role("boxx")
 
     def test_as_role_fails_early_under_an_active_theme(self) -> None:
         with svg.themes.get("mono"), pytest.raises(ThemeError, match="did you mean 'box'"):
@@ -108,11 +118,11 @@ class TestUnknownRoles:
     def test_a_default_theme_waits_for_output(self) -> None:
         doc = svg.Document(10, 10)
         doc.rect(0, 0, 1, 1).as_role("badge")
-        doc.theme = svg.themes.get("light").replace(roles={"badge": {"fill": "red"}})
+        doc.theme = svg.themes.get("default").replace(roles={"badge": {"fill": "red"}})
         assert ".role-badge { fill:red }" in doc.to_string()
 
     def test_custom_roles_of_the_document_theme_pass(self) -> None:
-        theme = svg.themes.get("light").replace(roles={"badge": {"fill": "red"}})
+        theme = svg.themes.get("default").replace(roles={"badge": {"fill": "red"}})
         doc = svg.Document(10, 10, theme=theme)
         doc.rect(0, 0, 1, 1).as_role("badge")
         assert ".role-badge { fill:red }" in doc.to_string()
@@ -165,7 +175,7 @@ def test_text_outside_a_document_measures_at_its_role_size() -> None:
 
 
 def test_an_active_theme_styles_text_measured_outside_a_document() -> None:
-    big = svg.themes.get("light").replace(fonts={"sizes": {"caption": 40}})
+    big = svg.themes.get("default").replace(fonts={"sizes": {"caption": 40}})
     with big:
         caption = svg.text("Hi").as_role("caption")
         loose, height = caption.bbox, _height(caption)

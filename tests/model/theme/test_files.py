@@ -10,9 +10,11 @@ from svgwriter.errors import ThemeError
 pytestmark = pytest.mark.pure
 
 
-@pytest.mark.parametrize("name", ["light", "dark", "paper", "print", "mono"])
-def test_round_trip(name: str, tmp_path: Path) -> None:
-    theme = svg.themes.get(name).replace(roles={"badge": {"fill": "{palette.accent}"}})
+@pytest.mark.parametrize(("name", "scheme"), [("default", None), ("default", "dark"), ("paper", None), ("paper", "dark"),
+                                              ("print", None), ("mono", None), ("dracula", "light"), ("one", "dark")])
+def test_round_trip(name: str, scheme: str | None, tmp_path: Path) -> None:
+    family = svg.themes.get(name)
+    theme = (family if scheme is None else family.side(scheme)).replace(roles={"badge": {"fill": "{palette.accent}"}})
     path = tmp_path / "theme.toml"
     theme.save(path)
     assert svg.Theme.open(path) == theme
@@ -49,8 +51,8 @@ font-size = "{fonts.sizes.title}"
 
 
 def test_quoted_keys_written() -> None:
-    text = svg.themes.get("light").replace(roles={"arrow.tip": {"fill": "red"}}).to_toml()
-    assert text == 'name = "light"\nextends = "light"\n\n[roles."arrow.tip"]\nfill = "red"\n'
+    text = svg.themes.get("default").replace(roles={"arrow.tip": {"fill": "red"}}).to_toml()
+    assert text == 'name = "default"\nextends = "default"\n\n[roles."arrow.tip"]\nfill = "red"\n'
 
 
 @pytest.mark.parametrize(("text", "message"), [
@@ -81,7 +83,7 @@ def test_errors(text: str, message: str) -> None:
 
 NIGHT = """# Night: a darker brand theme
 name = "night"  # shown in menus
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 # brand colors
@@ -101,7 +103,7 @@ def test_unchanged_file_saves_verbatim(tmp_path: Path) -> None:
     path = tmp_path / "night.toml"
     path.write_text(NIGHT, encoding="utf-8")
     theme = svg.Theme.open(path)
-    assert theme.extends == "dark" and theme.palette.secondary.hex == "#ff8000"
+    assert theme.extends == "default" and theme.is_dark and theme.palette.secondary.hex == "#ff8000"
     theme.save(path)
     assert path.read_text(encoding="utf-8") == NIGHT
 
@@ -124,20 +126,20 @@ def test_name_and_extends_kept() -> None:
 
 
 def test_references_kept_and_functions_resolved() -> None:
-    theme = svg.themes.get("dark").replace(
+    theme = svg.themes.get("default").dark.replace(
         name="night", palette={"accent": "{palette.primary}", "glow": lambda p: p.primary.with_alpha(0.5)},
         roles={"badge": {"fill": "{palette.glow}", "stroke-width": lambda t: t.fonts.sizes["caption"] / 5}})
     text = theme.to_toml()
-    assert 'extends = "dark"' in text and 'accent = "{palette.primary}"' in text
+    assert 'extends = {theme = "default", color_scheme = "dark"}' in text and 'accent = "{palette.primary}"' in text
     assert 'glow = [0.6, 0.9647058823529412, 0.8941176470588236, 0.5]' in text and "stroke-width = 2.2" in text
     assert svg.Theme.from_toml(text) == theme
 
 
 def test_variant_of_registered_variant_extends_it() -> None:
-    svg.registry.theme.register(svg.themes.get("light").replace(name="brand-test", palette={"primary": "navy"}))
+    svg.registry.theme.register(svg.themes.get("default").replace(name="brand-test", palette={"primary": "navy"}))
     try:
         variant = svg.themes.get("brand-test").replace(name="brand-2")
-        assert svg.themes.get("brand-test").extends == "light" and variant.extends == "brand-test"
+        assert svg.themes.get("brand-test").extends == "default" and variant.extends == "brand-test"
         assert variant.to_toml() == 'name = "brand-2"\nextends = "brand-test"\n'
     finally:
         svg.registry.theme.unregister("brand-test")
@@ -151,7 +153,7 @@ def test_unregistered_theme_written_in_full() -> None:
 
 
 def test_missing_base_and_file_errors(tmp_path: Path) -> None:
-    svg.registry.theme.register(svg.themes.get("light").replace(name="gone-test"))
+    svg.registry.theme.register(svg.themes.get("default").replace(name="gone-test"))
     variant = svg.themes.get("gone-test").replace(name="child")
     svg.registry.theme.unregister("gone-test")
     with pytest.raises(ThemeError, match="extends: unknown theme 'gone-test'"):
@@ -173,8 +175,8 @@ def test_expressions_saved_as_written() -> None:
 
 
 def test_unknown_extends_suggests_a_theme():
-    with pytest.raises(ThemeError, match="extends: unknown theme 'drak'; did you mean 'dark'"):
-        svg.Theme.from_toml('extends = "drak"\n')
+    with pytest.raises(ThemeError, match="extends: unknown theme 'papr'; did you mean 'paper'"):
+        svg.Theme.from_toml('extends = "papr"\n')
 
 
 def test_type_scale_round_trip_keeps_comments():
@@ -233,11 +235,11 @@ def test_extends_file_cycle_and_missing_file(tmp_path: Path) -> None:
 def test_extends_list_applies_in_order_later_wins(tmp_path: Path) -> None:
     (tmp_path / "roles.toml").write_text('[roles.badge]\nfill = "{palette.primary}"\n[palette]\nprimary = "#123456"\n',
                                          encoding="utf-8")
-    (tmp_path / "top.toml").write_text('name = "mix"\nextends = ["dark", "roles.toml"]\n[palette]\naccent = "#00ff00"\n',
+    (tmp_path / "top.toml").write_text('name = "mix"\nextends = [{theme = "default", color_scheme = "dark"}, "roles.toml"]\n[palette]\naccent = "#00ff00"\n',
                                        encoding="utf-8")
     theme = svg.Theme.open(tmp_path / "top.toml")
-    dark = svg.themes.get("dark")
-    assert theme.extends == ("dark", "roles.toml")
+    dark = svg.themes.get("default").dark
+    assert theme.extends == (("default", "dark"), "roles.toml")
     assert theme.palette["background"] == dark.palette["background"]
     assert theme.palette["primary"].hex == "#123456" and theme.palette["accent"].hex == "#00ff00"
     assert theme.style("badge")["fill"].hex == "#123456"
@@ -245,15 +247,84 @@ def test_extends_list_applies_in_order_later_wins(tmp_path: Path) -> None:
     assert svg.Theme.open(tmp_path / "rev.toml").palette["primary"] == svg.themes.get("paper").palette["primary"]
     edited = theme.replace(palette={"accent": "#ff0000"})
     text = edited.to_toml()
-    assert 'extends = ["dark", "roles.toml"]' in text and "#ff0000" in text and "badge" not in text
+    assert 'extends = [{theme = "default", color_scheme = "dark"}, "roles.toml"]' in text and "#ff0000" in text
+    assert "badge" not in text
     edited.save(tmp_path / "top.toml")
     assert svg.Theme.open(tmp_path / "top.toml") == edited
 
 
 def test_extends_list_cycle_and_empty(tmp_path: Path) -> None:
-    (tmp_path / "a.toml").write_text('extends = ["dark", "b.toml"]\n', encoding="utf-8")
+    (tmp_path / "a.toml").write_text('extends = ["paper", "b.toml"]\n', encoding="utf-8")
     (tmp_path / "b.toml").write_text('extends = ["a.toml"]\n', encoding="utf-8")
     with pytest.raises(ThemeError, match=r"extends: cycle .*a\.toml -> .*b\.toml -> .*a\.toml"):
         svg.Theme.open(tmp_path / "a.toml")
     with pytest.raises(ThemeError, match="non-empty list"):
         svg.Theme.from_toml("extends = []\n")
+
+
+@pytest.mark.parametrize(("name", "replacement"), [
+    ("light", 'extends = "default"'), ("dark", 'extends = {theme = "default", color_scheme = "dark"}'),
+    ("noir", 'extends = {theme = "paper", color_scheme = "dark"}'),
+    ("alucard", 'extends = {theme = "dracula", color_scheme = "light"}'), ("one-light", 'extends = "one"'),
+    ("one-dark", 'extends = {theme = "one", color_scheme = "dark"}'),
+])
+def test_removed_names_say_what_to_write(name: str, replacement: str) -> None:
+    with pytest.raises(ThemeError, match=f"extends: theme '{name}' is now .*; write {replacement}"):
+        svg.Theme.from_toml(f'extends = "{name}"\n')
+
+
+def test_extends_a_side(tmp_path: Path) -> None:
+    noir = svg.Theme.from_toml('name = "ink"\nextends = {theme = "paper", color_scheme = "dark"}\n'
+                               '[palette]\naccent = "#ff00ff"\n')
+    assert noir.is_dark and noir.palette.background == svg.themes.get("paper").dark.palette.background
+    assert noir.extends == "paper" and noir.palette.accent.hex == "#ff00ff"
+    assert noir.to_toml() == ('name = "ink"\nextends = {theme = "paper", color_scheme = "dark"}\n'
+                              '[palette]\naccent = "#ff00ff"\n')
+    saved = svg.themes.get("paper").dark.replace(palette={"primary": "#123456"})
+    path = tmp_path / "noir.toml"
+    saved.save(path)
+    assert 'extends = {theme = "paper", color_scheme = "dark"}' in path.read_text(encoding="utf-8")
+    assert svg.Theme.open(path) == saved and svg.Theme.open(path).is_dark
+
+
+@pytest.mark.parametrize(("text", "message"), [
+    ('extends = {theme = "paper", scheme = "dark"}', "a table names a theme and the side to take"),
+    ('extends = {theme = "paper", color_scheme = "dusk"}', "extends.color_scheme: expected 'light' or 'dark'"),
+    ('include = ["x.toml"]', "include: only the built-in theme files use it"),
+    ("[schema.palette]\nprimary = {kind = 'color'}", "schema: only the built-in theme files use it"),
+])
+def test_extends_table_and_package_key_errors(text: str, message: str) -> None:
+    with pytest.raises(ThemeError, match=message):
+        svg.Theme.from_toml(text)
+
+
+def test_resetting_a_key_to_its_inherited_value_removes_it(tmp_path: Path) -> None:
+    path = tmp_path / "brand.toml"
+    path.write_text('extends = "paper"\n[palette]\nprimary = "#123456"\naccent = "#ff0000"\n'
+                    '[dimensions]\nradius = 4\n', encoding="utf-8")
+    theme = svg.Theme.open(path)
+    paper = svg.themes.get("paper")
+    back = theme.replace(palette={"primary": paper.palette.sources["primary"]}, dimensions={"radius": 8})
+    assert back.to_toml() == 'extends = "paper"\n[palette]\naccent = "#ff0000"\n'
+    unset = theme.replace(palette={"primary": None, "accent": None}, dimensions={"radius": None})
+    assert unset.palette.primary == paper.palette.primary and unset.dimension("radius") == paper.dimension("radius")
+    assert unset.to_toml() == 'extends = "paper"\n'
+    unset.save(path)
+    assert path.read_text(encoding="utf-8") == 'extends = "paper"\n'
+    assert [entry.name for entry in tmp_path.iterdir()] == ["brand.toml"]
+
+
+def test_a_failed_save_keeps_the_old_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import os
+
+    path = tmp_path / "brand.toml"
+    path.write_text('extends = "paper"\n', encoding="utf-8")
+
+    def broken(source: object, target: object) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(os, "replace", broken)
+    with pytest.raises(OSError, match="disk full"):
+        svg.themes.get("paper").replace(palette={"primary": "red"}).save(path)
+    assert path.read_text(encoding="utf-8") == 'extends = "paper"\n'
+    assert [entry.name for entry in tmp_path.iterdir()] == ["brand.toml"]

@@ -1,0 +1,45 @@
+name = "dracula"
+label = "Dracula"
+extends = "default"
+
+[palette]
+background = "#282a36"
+foreground = "#f8f8f2"
+surface = "#44475a"
+primary = "#bd93f9"
+secondary = "#ff79c6"
+accent = "#8be9fd"
+success = "#50fa7b"
+warning = "#ffb86c"
+error = "#ff5555"
+link = "#8be9fd"
+shadow = "#0000008c"
+
+[roles.accent]
+effect = {name = "glow", radius = 4, color = "{palette.accent}", opacity = 0.6}
+
+[roles.title]
+effect = {name = "glow", radius = 5, color = "{palette.primary}", opacity = 0.35}
+
+[light]
+label = "Alucard"
+
+[light.palette]
+background = "#fffbeb"
+foreground = "#1f1f1f"
+surface = "#f5efd5"
+primary = "#036a96"
+secondary = "#a3144d"
+accent = "#644ac9"
+success = "#14710a"
+warning = "#846e15"
+error = "#cb3a2a"
+muted = "#6c664b"
+link = "{palette.secondary}"
+shadow = "=alpha({palette.foreground}, 0.2)"
+
+[light.roles.accent]
+effect = "none"
+
+[light.roles.title]
+effect = "none"

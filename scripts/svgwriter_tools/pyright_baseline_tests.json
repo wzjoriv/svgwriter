@@ -571,8 +571,7 @@
   "reportOptionalMemberAccess": 73
  },
  "tests/model/theme/test_dark.py": {
-  "reportArgumentType": 1,
-  "reportOptionalMemberAccess": 3
+  "reportArgumentType": 1
  },
  "tests/model/theme/test_elevation.py": {
   "reportArgumentType": 1,

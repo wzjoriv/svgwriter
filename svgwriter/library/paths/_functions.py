@@ -103,7 +103,7 @@ def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> doc = svg.Document(10, 10, theme="dark")
+    >>> doc = svg.Document(10, 10, color_scheme="dark")
     >>> doc += svg.paths.dot(5, 5)
     >>> ".role-dot { fill:#b45309" in doc.to_string()
     True

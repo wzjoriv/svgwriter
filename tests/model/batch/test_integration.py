@@ -62,7 +62,7 @@ def test_theme_roles_style_the_batch():
     batch.set(fill=None)
     batch.as_role("dot")
     doc = page(batch)
-    doc.theme = "dark"
+    doc.theme = svg.themes.get("default").dark
     text = doc.to_string()
     assert ".role-dot" in text and 'class="role-dot"' in text
 

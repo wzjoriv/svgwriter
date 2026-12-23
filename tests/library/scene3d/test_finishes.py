@@ -39,7 +39,7 @@ def test_finish_options_replace_its_own() -> None:
 def test_themed_finishes_follow_the_theme() -> None:
     for name in ("plastic", "ghost", "silhouette"):
         material = svg.registry.material.get(name)()
-        with svg.themes.dark:
+        with svg.themes.get("default").dark:
             dark = material.rgb
         assert dark != material.rgb
 

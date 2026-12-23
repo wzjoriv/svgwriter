@@ -19,13 +19,16 @@ def main(argv: list[str] | None = None) -> None:
     from svgwriter.tools import host
 
     arguments = parser("Apply an svgwriter theme to an Inkscape drawing.")
-    arguments.add_argument("--theme", default="light", help="a built-in theme name")
+    arguments.add_argument("--theme", default="default", help="a built-in theme name")
+    arguments.add_argument("--color-scheme", default="", dest="color_scheme",
+                           help="light, dark or auto (follow the viewer); empty for the theme as it is")
     arguments.add_argument("--theme-file", default="", dest="theme_file", help="a theme.toml, used instead of --theme")
     arguments.add_argument("--role", default="", help="give the selected objects this role first")
     options, _ = arguments.parse_known_args(argv)
     doc = host.load(options.input_file)
     theme = Path(options.theme_file) if options.theme_file else options.theme
-    host.apply_theme(doc, theme, role=options.role.strip() or None, selection=host.selected(doc, options.ids))
+    host.apply_theme(doc, theme, role=options.role.strip() or None, selection=host.selected(doc, options.ids),
+                     color_scheme=options.color_scheme.strip() or None)
     host.write(doc)
 
 

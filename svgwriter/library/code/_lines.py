@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from ..._internal._roles import role_name
 from ...model.elements import Element, Rect, Text, TSpan
 from ...model.theme.theme import Theme
-from ._constants import BASELINE, GUTTER_GAP
+from ._constants import BASELINE
 from ._highlight import Token
 
 __all__ = ["CodeLook", "draw_lines", "text_width"]
@@ -38,6 +38,7 @@ class CodeLook:
     background: bool = True
     radius: float = 0.0
     min_width: float = 0.0
+    gutter_gap: float = 1.5
 
     @staticmethod
     def font(size: float | None, family: str | None) -> tuple[float, str]:
@@ -64,7 +65,7 @@ def draw_lines(lines: Sequence[Sequence[Token]], look: CodeLook) -> tuple[list[E
     size, step, pad = look.size, look.size * look.line_height, look.padding
     advance = text_width("0" * 10, look.family, size) / 10
     last = look.start + max(len(lines), 1) - 1
-    gutter = (len(str(last)) + GUTTER_GAP) * advance if look.numbers else 0.0
+    gutter = (len(str(last)) + look.gutter_gap) * advance if look.numbers else 0.0
     widest = max((text_width("".join(words for _, words in tokens), look.family, size) for tokens in lines),
                  default=0.0)
     width = max(look.min_width, pad + gutter + widest + pad)
@@ -80,7 +81,7 @@ def draw_lines(lines: Sequence[Sequence[Token]], look: CodeLook) -> tuple[list[E
     for index, tokens in enumerate(lines):
         baseline = pad + (index + 0.5) * step + BASELINE * size
         if look.numbers:
-            drawn.append(Text(str(look.start + index), x=pad + gutter - GUTTER_GAP * advance, y=baseline,
+            drawn.append(Text(str(look.start + index), x=pad + gutter - look.gutter_gap * advance, y=baseline,
                               text_anchor="end").as_role(role_name("code", "gutter")))
         if tokens:
             drawn.append(_line(tokens, pad + gutter, baseline))

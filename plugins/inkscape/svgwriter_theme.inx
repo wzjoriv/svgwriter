@@ -4,18 +4,20 @@
   <id>org.svgwriter.theme</id>
   <dependency type="file" location="inx">svgwriter_extension.py</dependency>
   <param name="theme" type="optiongroup" appearance="combo" gui-text="Theme:">
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
+    <option value="default">Default</option>
     <option value="paper">Paper</option>
     <option value="print">Print</option>
     <option value="mono">Mono</option>
-    <option value="noir">Noir</option>
     <option value="brutalist">Brutalist</option>
     <option value="dracula">Dracula</option>
-    <option value="alucard">Alucard</option>
-    <option value="one-dark">One Dark</option>
+    <option value="one">One</option>
     <option value="sketch">Sketch</option>
-    <option value="one-light">One Light</option>
+  </param>
+  <param name="color-scheme" type="optiongroup" appearance="combo" gui-text="Side:">
+    <option value="">As the theme is</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+    <option value="auto">Follow the viewer</option>
   </param>
   <param name="theme-file" type="path" mode="file" filetypes="toml" gui-text="Or a theme.toml:"></param>
   <param name="role" type="optiongroup" appearance="combo" gui-text="Give the selection the role:">

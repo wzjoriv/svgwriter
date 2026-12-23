@@ -105,9 +105,9 @@ class Scene(SceneMotion, SceneOutput):
     >>> Story.width, Story.height
     (1080.0, 1920.0)
     >>> class Night(svg.video.Scene):
-    ...     theme = "dark"
-    >>> Night().document.theme.name
-    'dark'
+    ...     theme = svg.themes.default.dark
+    >>> Night().document.theme.label
+    'Default Dark'
     """
 
     width: ClassVar[float] = SCENE_WIDTH

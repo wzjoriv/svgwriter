@@ -3,7 +3,7 @@
 name = "{{ project_name }}"
 entry = "main:build"      # module:function that draws into a document of this size and theme
 size = [800, 600]         # a name such as "a4" or "instagram-post" (`svgwriter sizes`), or [width, height]
-theme = "theme.toml"      # a theme file, or a built-in theme name such as "dark"
+theme = "theme.toml"      # a theme file, or a built-in theme name such as "paper"
 
 [outputs]
 formats = ["svg", "png"]

@@ -67,7 +67,7 @@ print(len(svg.Element.registered(svg.elements.Category.SHAPE)))
 A theme registers as an object, under its own name; {doc}`../themes` covers building one.
 
 ```python
-brand = svg.themes.get("light").replace(name="brand", palette={"primary": "#ff6600"})
+brand = svg.themes.get("default").replace(name="brand", palette={"primary": "#ff6600"})
 svg.registry.theme(brand)
 doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")          # the brand's primary color, by role

@@ -17,7 +17,7 @@ from ._constants import SERIES, TEXT_MIDDLE
 if TYPE_CHECKING:
     from ...types import TextAnchor
 
-__all__ = ["box", "font_size", "highlighted", "series_role", "text", "text_width"]
+__all__ = ["box", "dimension", "font_size", "highlighted", "series_role", "text", "text_width"]
 
 E = TypeVar("E", bound=Element)
 
@@ -56,6 +56,11 @@ def box(element: Element, width: float, height: float) -> BBox:
     matrix = element.matrix  # type: ignore[attr-defined]
     corners = ((0.0, 0.0), (width, 0.0), (0.0, height), (width, height))
     return BBox.from_points(matrix.map(x, y) for x, y in corners)
+
+
+def dimension(key: str) -> float:
+    """The current theme's chart dimension ``chart.<key>``, such as ``"axis.gap"``."""
+    return float(Theme.current().dimensions[f"chart.{key}"])
 
 
 def font_size(role_name: str) -> float:

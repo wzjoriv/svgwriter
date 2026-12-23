@@ -11,11 +11,16 @@ from ..._internal._component import component
 from ..._internal._roles import role_name
 from ..._internal._typography._fonts import font_size
 from ...model.elements import Element, Group
-from ._constants import CODE_PADDING, CODE_RADIUS, LINE_HEIGHT, TAB_SIZE
+from ...model.theme.theme import Theme
+from ._constants import TAB_SIZE
 from ._highlight import Token, split
 from ._lines import CodeLook, draw_lines
 
 __all__ = ["CodeBlock", "highlighted_lines"]
+
+
+def _given(value: float | None, theme_value: float) -> float:
+    return float(theme_value if value is None else value)
 
 
 def highlighted_lines(highlight: int | Collection[int] | None) -> frozenset[int]:
@@ -57,15 +62,17 @@ class CodeBlock(Group):
     highlight : int or collection of int, optional
         Numbers of lines to mark with a band across the block (counted from `start`). Defaults to ().
     padding : float, optional
-        Space around the code, in user units. Defaults to 12.
+        Space around the code, in user units. Defaults to None, the theme's ``code.padding`` dimension (12 in
+        ``default``).
     line_height : float, optional
-        Distance between baselines as a multiple of the font size. Defaults to 1.5.
+        Distance between baselines as a multiple of the font size. Defaults to None, the theme's
+        ``code.line_height`` (1.5 in ``default``).
     tab_size : int, optional
         Columns between tab stops. Defaults to 4.
     background : bool, optional
         Draw the rounded background (the ``code.background`` role). Defaults to True.
     corner_radius : float, optional
-        Corner radius of the background. Defaults to 6.
+        Corner radius of the background. Defaults to None, the theme's ``code.radius`` (6 in ``default``).
     min_width : float, optional
         Least width of the block, so a band or background can span a wider box. Defaults to 0.
     **attributes
@@ -90,7 +97,9 @@ class CodeBlock(Group):
     ``code.keyword``, ``code.string``, ``code.comment``, ``code.number``, ``code.constant``,
     ``code.function``, ``code.type``, ``code.decorator``, ``code.operator``, ``code.punctuation``,
     ``code.inserted``, ``code.deleted``, ``code.prompt``, ``code.output`` and ``code.error``; the line
-    numbers are ``code.gutter``, the bands ``code.highlight``. A theme sets any of them.
+    numbers are ``code.gutter``, the bands ``code.highlight``. A theme sets any of them, and its
+    ``[dimensions.code]`` table sets the sizes left at None (``padding``, ``radius``, ``line_height``,
+    ``gutter_gap``).
 
     Examples
     --------
@@ -115,11 +124,11 @@ class CodeBlock(Group):
     start: int = 1
     prompt: str | None = None
     highlight: Any = ()
-    padding: float = CODE_PADDING
-    line_height: float = LINE_HEIGHT
+    padding: float | None = None
+    line_height: float | None = None
     tab_size: int = TAB_SIZE
     background: bool = True
-    corner_radius: float = CODE_RADIUS
+    corner_radius: float | None = None
     min_width: float = 0.0
 
     @property
@@ -157,9 +166,12 @@ class CodeBlock(Group):
         given_size, given_family = self.get("font-size"), self.get("font-family")
         size, family = CodeLook.font(None if given_size is None else font_size(given_size),
                                      None if given_family is None else str(given_family))
-        look = CodeLook(size, family, float(self.line_height), float(self.padding), bool(self.line_numbers),
-                        int(self.start), highlighted_lines(self.highlight), bool(self.background),
-                        float(self.corner_radius), float(self.min_width))
+        sizes = Theme.current().dimensions
+        look = CodeLook(size, family, _given(self.line_height, sizes["code.line_height"]),
+                        _given(self.padding, sizes["code.padding"]), bool(self.line_numbers), int(self.start),
+                        highlighted_lines(self.highlight), bool(self.background),
+                        _given(self.corner_radius, sizes["code.radius"]), float(self.min_width),
+                        float(sizes["code.gutter_gap"]))
         drawn, _, _ = draw_lines(self._tokens(), look)
         body = Group(*drawn).as_role(role_name("code"))
         if given_size is not None:

@@ -1,6 +1,6 @@
 # Deep space: a near-black sky, warm sunlight, a red supergiant and cool orbit lines.
 name = "solar-system-lesson"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 background = "#05060f"

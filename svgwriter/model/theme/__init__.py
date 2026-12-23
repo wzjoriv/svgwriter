@@ -2,8 +2,9 @@
 
 A :class:`Theme` is immutable. Elements opt in with ``element.as_role("box")``; a document writes one
 ``<style>`` rule per role it uses, so the SVG stays portable and can be restyled by swapping the sheet.
-Built-in themes are ``light`` (the default), ``dark``, ``paper``, ``print``, ``mono``, ``noir``, ``brutalist``,
-``dracula``, ``alucard``, ``one-dark``, ``one-light`` and ``sketch``.
+Built-in themes are families with a light and a dark side, picked with ``color_scheme``: ``default``, ``paper``
+(dark: Noir), ``print``, ``mono``, ``brutalist``, ``dracula`` (light: Alucard), ``one`` (One Light and One Dark)
+and ``sketch``. They ship as TOML files in ``svgwriter/model/theme/builtin``.
 """
 
 from __future__ import annotations

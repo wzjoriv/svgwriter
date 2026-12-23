@@ -4,7 +4,7 @@ import svgwriter as svg
 
 
 def _gap(keep: bool) -> float:
-    big = svg.themes.get("light").replace(roles={"text": {"font-size": "40px"}})
+    big = svg.themes.get("default").replace(roles={"text": {"font-size": "40px"}})
     doc = svg.Document(width=300, height=200, theme=big)
     anchor = svg.rect(100, 0, 10, 10)
     label = svg.text("Hello").as_role("text")

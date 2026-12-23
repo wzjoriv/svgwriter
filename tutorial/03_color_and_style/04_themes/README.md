@@ -16,12 +16,13 @@ Roles bring effects too: `card` floats on the theme's elevation shadow, so no sh
 WIDTH, HEIGHT = 320, 220
 
 
-def card(theme: svg.Theme | str = "light") -> svg.Document:
-    """A small diagram drawn only with roles."""
-    doc = svg.Document(WIDTH, HEIGHT, theme=theme)
+def card(theme: svg.Theme | str = "default", color_scheme: str | None = None) -> svg.Document:
+    """A small diagram drawn only with roles, in one side of a theme."""
+    doc = svg.Document(WIDTH, HEIGHT, theme=theme, color_scheme=color_scheme)
+    shown = doc.theme if color_scheme is None else doc.theme.side(color_scheme)
     frame = doc.rect(0, 0, WIDTH, HEIGHT, rx=12).as_role("background")
     title = doc.text("Pipeline", x=20, y=38).as_role("title")
-    caption = doc.text(f"theme: {doc.theme.name}").as_role("caption").below(title, gap=6, align="left")
+    caption = doc.text(f"theme: {shown.label}").as_role("caption").below(title, gap=6, align="left")
     previous = None
     for label in ("read", "draw", "save"):
         box = doc.rect(width=76, height=50).as_role("card")
@@ -50,34 +51,44 @@ card()
 
 <p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Themes" width="320"></p>
 
-The same drawing in other built-in themes: `dark`, `print`, `mono` and `brutalist`.
+Every built-in theme is a family with a light and a dark side. `color_scheme="dark"` shows the dark one
+(`"auto"` follows the viewer's own setting), so the drawing needs no second version.
 
 ```python
-card("dark")
+card(color_scheme="dark")
 ```
 
 <p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Themes" width="320"></p>
+
+The same drawing in other built-in themes: `paper` and its dark side Noir, `print`, `mono` and
+`brutalist`.
+
+```python
+card("paper", "dark")
+```
+
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Themes" width="320"></p>
 
 ```python
 card("print")
 ```
 
-<p align="center"><img src="outputs/06-1.svg" alt="Figure 3 of Themes" width="320"></p>
+<p align="center"><img src="outputs/08-1.svg" alt="Figure 4 of Themes" width="320"></p>
 
 ```python
 card("mono")
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Figure 4 of Themes" width="320"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 5 of Themes" width="320"></p>
 
 ```python
 card("brutalist")
 ```
 
-<p align="center"><img src="outputs/08-1.png" alt="Figure 5 of Themes" width="320"></p>
+<p align="center"><img src="outputs/10-1.png" alt="Figure 6 of Themes" width="320"></p>
 
-Each theme gives its roles a signature effect, subtle by default: `noir` and `dracula` let the title glow,
-the dark themes put a soft halo on `accent`, `sketch` draws outlines with a wobble. Layouts take part
+Each theme gives its roles a signature effect, subtle by default: Noir and `dracula` let the title glow,
+the dark sides put a soft halo on `accent`, `sketch` draws outlines with a wobble. Layouts take part
 through their box: `shadow="card"`, `"raised"` or `"overlay"` floats the whole stack.
 
 ```python
@@ -96,32 +107,43 @@ def panel(theme: str) -> svg.Document:
 panel("dracula")
 ```
 
-<p align="center"><img src="outputs/10-1.png" alt="Figure 6 of Themes" width="241"></p>
+<p align="center"><img src="outputs/12-1.png" alt="Figure 7 of Themes" width="241"></p>
 
-Every theme side by side. `svg.themes.list()` names them all, and a `Grid` (module 6) lays the cards out,
-four to a row. Each card is a whole document, and keeps its own theme on the sheet.
+Every theme side by side. `svg.themes.list()` names the families, `theme.side("dark")` gives a family's
+dark side and its `label` the name to show (`Noir`, `One Dark`); themes with no dark side of their own
+borrow `default`'s, so each look appears once. A `Grid` (module 6) lays the cards out, four to a row.
+Each card is a whole document, and keeps its own theme on the sheet.
 
 ```python
 COLUMNS, GAP = 4, 12
 
 
+def looks(names: list[str] | None = None) -> dict[str, tuple[str, str]]:
+    """Each distinct look, by label: its theme and side, in registration order."""
+    found: dict[str, tuple[str, str]] = {}
+    for name in names or svg.themes.list():
+        for side in ("light", "dark"):
+            found.setdefault(svg.themes.get(name).side(side).label, (name, side))
+    return found
+
+
 def sheet(names: list[str] | None = None) -> svg.Document:
-    """One card per theme in a grid, in registration order."""
+    """One card per look in a grid."""
     doc = svg.Document()
-    doc += svg.Grid(*(card(name) for name in names or svg.themes.list()), columns=COLUMNS, gap=GAP)
+    doc += svg.Grid(*(card(*look) for look in looks(names).values()), columns=COLUMNS, gap=GAP)
     return doc
 
 
 sheet()
 ```
 
-<p align="center"><img src="outputs/12-1.svg" alt="Figure 7 of Themes" width="480"></p>
+<p align="center"><img src="outputs/14-1.svg" alt="Figure 8 of Themes" width="480"></p>
 
 Save the sheet and one file per theme. Next: [3.5 Custom themes](../05_custom_themes/) makes a theme
 of your own.
 
 ```python
 sheet().save("04_themes.svg")
-for name in svg.themes.list():
-    card(name).save(f"04_theme_{name}.svg")
+for label, look in looks().items():
+    card(*look).save(f"04_theme_{label.lower().replace(' ', '-')}.svg")
 ```

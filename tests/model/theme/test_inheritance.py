@@ -12,7 +12,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 MAN = {"man": {"stroke": "#000000", "stroke-width": 2,
                "head": {"fill": "#d2b48c", "smile": {"stroke": "#ff0000"}}}}
 
