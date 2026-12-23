@@ -173,7 +173,9 @@ sketch.fit_to_content(padding=10)
 
 `content_bbox()` is the painted bounds: strokes, markers and effects included, as the canvas needs.
 `sketch.root.bbox` is the geometric box of the content, like a group's `bbox` (a nested `<svg>`'s `bbox` is
-its viewport, as its parent sees it). The canvas itself is `root.width`, `root.height` and `root.view_box`.
+its viewport, as its parent sees it). The canvas itself is `doc.width`, `doc.height` and `doc.view_box`.
+`doc.view_box` is always a `ViewBox`, the page's area in user units, so `doc.view_box.width` is the number
+to lay things out against.
 
 ```python
 print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke

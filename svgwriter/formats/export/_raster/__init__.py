@@ -181,7 +181,7 @@ def read_icon(data: bytes) -> Document:
     --------
     >>> import svgwriter as svg
     >>> data = svg.Document(8, 8).export("ico", sizes=(16,))
-    >>> svg.formats.reader(".ico").read(data).root.view_box.width
+    >>> svg.formats.reader(".ico").read(data).view_box.width
     16
     """
     from ._icons import read_icon as read
@@ -211,7 +211,7 @@ def read_image(data: bytes) -> Document:
     >>> import svgwriter as svg
     >>> png = svg.Document(4, 2).export("png")
     >>> doc = svg.formats.reader(".png").read(png)
-    >>> doc.root.view_box.width, len(doc)
+    >>> doc.view_box.width, len(doc)
     (4, 1)
     """
     from ....model.elements.structure import Pixels
@@ -245,7 +245,7 @@ def read_pnm(data: bytes) -> Document:
     --------
     >>> import svgwriter as svg
     >>> doc = svg.formats.reader(".pgm").read(b"P2\\n2 1\\n255\\n0 255\\n")
-    >>> doc.root.view_box.width, len(doc)
+    >>> doc.view_box.width, len(doc)
     (2, 1)
     """
     from ...._internal._codecs._pnm import decode_pnm

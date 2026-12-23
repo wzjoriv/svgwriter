@@ -58,7 +58,7 @@ for town in places:
     name = world.text(town.label, font_size=12, fill="#1f2937", font_family=FONT)
     name.center_left = town.center_right + (4, 0)
 world.fit_to_content(padding=30)
-box = world.root.view_box
+box = world.view_box
 world.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe").to_back()
 world
 ```
