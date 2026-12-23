@@ -8,6 +8,8 @@ from typing import NamedTuple
 
 from ._constants import (
     COLOR_FUNCTION_RE,
+    COMPUTED_COLORS,
+    CSS_COLOR_WORDS,
     HEX_RE,
     NAME_RE,
     NUMBER_RE,
@@ -41,6 +43,20 @@ def _color_function(text: str, start: int, open_at: int) -> int:
     return close + 1
 
 
+def _computed(text: str, open_at: int) -> bool:
+    """Whether the color function opening at *open_at* computes its channels (``rgb(255, 0, {palette.x})``).
+
+    It does when, up to its closing parenthesis, it holds a reference, a nested call, a name that CSS color text
+    does not use, or commas without percentages; else it is CSS color text (``rgb(255 0 0)``,
+    ``hsl(200, 40%, 50%)``), read whole.
+    """
+    close = text.find(")", open_at)
+    inner = text[open_at:close if close >= 0 else len(text)]
+    if "{" in inner or "(" in inner or ("," in inner and "%" not in inner):
+        return True
+    return any(word.lower() not in CSS_COLOR_WORDS for word in NAME_RE.findall(inner))
+
+
 def _string(text: str, start: int) -> int:
     end = text.find(text[start], start + 1)
     if end < 0:
@@ -64,7 +80,8 @@ def _token(text: str, pos: int) -> tuple[Token, int]:
         return Token("reference", match.group(1), pos + 1), match.end()
     if (match := NUMBER_RE.match(text, pos)) is not None:
         return Token("number", match.group(1), pos + 1, match.group(2) or ""), match.end()
-    if (match := COLOR_FUNCTION_RE.match(text, pos)) is not None:
+    if (match := COLOR_FUNCTION_RE.match(text, pos)) is not None and not (
+            match.group().rstrip("( \t").lower() in COMPUTED_COLORS and _computed(text, match.end())):
         end = _color_function(text, pos, match.end())
         return Token("color", text[pos:end], pos + 1), end
     if (match := HEX_RE.match(text, pos)) is not None:

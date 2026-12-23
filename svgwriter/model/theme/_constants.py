@@ -188,7 +188,7 @@ LOGIC_WORDS: Final = frozenset({"and", "or", "not"})
 BOOLEAN_WORDS: Final = {"true": True, "false": False}
 COMPARISONS: Final = frozenset({"<", "<=", ">", ">=", "==", "!="})
 OPERATORS: Final = ("**", "<=", ">=", "==", "!=", "<", ">", "+", "-", "*", "/", "%")
-UNSUPPORTED_OPERATORS: Final = {"**": "the power operator ** is not supported",
+UNSUPPORTED_OPERATORS: Final = {"**": "the power operator ** is not supported; use pow(a, b)",
                                 "%": "the % operator is not supported"}
 QUOTES: Final = frozenset("'\"")
 PUNCTUATION: Final = frozenset("(),")
@@ -197,6 +197,15 @@ EXPONENT_RE: Final = re.compile(r"[eE]\d*")
 NAME_RE: Final = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:-[A-Za-z][A-Za-z0-9_]*)*")
 HEX_RE: Final = re.compile(r"#[0-9A-Za-z]+")
 COLOR_FUNCTION_RE: Final = re.compile(r"(?:device-cmyk|rgba?|hsla?|hsva?|hwb|lab|lch|oklab|oklch|color)\s*\(", re.I)
+CSS_COLOR_WORDS: Final = frozenset({"none", "from", "r", "g", "b", "h", "s", "l", "c", "alpha", "w", "deg", "rad",
+                                    "grad", "turn"})
+"""Words a CSS color function literal may hold (``rgb(255 0 0 / none)``); any other name makes the call computed."""
+PLAIN_FUNCTIONS: Final = frozenset({"pow", "rgb", "hsl", "oklch"})
+"""Functions whose arguments are plain numbers: a unit on one is an error."""
+COMPUTED_COLORS: Final = frozenset({"rgb", "hsl", "oklch"})
+"""Color functions an expression may also call with computed channels."""
+CHANNEL_MAX: Final = 255
+DEGREES: Final = 360.0
 
 FONT_FAMILY: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 MONOSPACE_FAMILY: Final = "Consolas, Menlo, 'DejaVu Sans Mono', monospace"

@@ -609,6 +609,9 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | `tint(c, amount)`, `shade(c, amount)` | `c` mixed with white or black in OKLab, keeping its hue; `amount` from 0 to 1 |
 | `mix(a, b, weight?, space?, hue?)` | `a` blended toward `b` by `weight` (default 0.5) in a CSS `color-mix()` space: `'srgb'` (default), `'srgb-linear'`, `'display-p3'`, `'a98-rgb'`, `'rec2020'`, `'lab'`, `'oklab'`, `'xyz'`, `'xyz-d50'`, `'hsl'`, `'hwb'`, `'lch'` or `'oklch'`; `hue` is `'shorter'` (default), `'longer'`, `'increasing'` or `'decreasing'` |
 | `alpha(c, a)` | `c` with opacity `a` |
+| `opacity(c, t)` | `c` with its opacity multiplied by `t`, so a translucent color fades in proportion |
+| `lightness(c, l)` | `c` at OKLCH lightness `l` (0 to 1), keeping chroma and hue: the same tone across hues |
+| `rgb(r, g, b, a?)`, `hsl(h, s, l, a?)`, `oklch(l, c, h, a?)` | a color from computed channels, written with commas: `=rgb(255, 0, {dimensions.x})`; `r`, `g`, `b` from 0 to 255, `s`, `l` and alpha from 0 to 1, hues in degrees. Plain numbers only (`0.5`, not `50%`). CSS color text such as `rgb(255 0 0)` stays a literal |
 | `saturate(c, amount)`, `desaturate(c, amount)` | HSL saturation raised or lowered |
 | `hue_rotate(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
 | `grayscale(c)`, `invert(c)` | gray of the same luminance; inverted channels |
@@ -619,6 +622,10 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | `min(x, ...)`, `max(x, ...)` | the smallest or largest number |
 | `clamp(x, low, high)` | `x` kept within `low` and `high` |
 | `round(x, digits?)` | `x` rounded to 0 (default) to 6 digits |
+| `abs(x)` | `x` without its sign |
+| `floor(x)`, `ceil(x)` | `x` rounded down or up to a whole number |
+| `lerp(a, b, t)` | `a + (b - a) * t`, `t` from 0 to 1: the number twin of `mix` |
+| `pow(x, n)` | `x` to the power `n`, plain numbers (`={fonts.sizes.text} * pow(1.2, 3)` for a modular scale) |
 | `if(condition, then, else)` | `then` or `else`; only the chosen one is evaluated |
 
 A palette entry must come out as a color; a role value as a color, number or text (a condition alone is
@@ -672,7 +679,8 @@ tokenizer and parser and evaluated over a fixed table of the functions above, ea
 `svg.Color` method or arithmetic helper; there is no `eval`, `exec` or `compile`, no attribute access,
 no imports and no string formatting, and names in a file are never looked up as Python names. Text without
 `=` is never evaluated at all. After `=`, anything outside the language is an error: names that are not
-functions from the table (`=__import__('os')`, `=eval(...)`, `=a.b()`), unsupported operators (`**`, `%`)
+functions from the table (`=__import__('os')`, `=eval(...)`, `=a.b()`), unsupported operators (`**`, use
+`pow(a, b)`; `%`)
 and exponents (`9e999`). Limits keep evaluation small:
 
 | Limit | Value |

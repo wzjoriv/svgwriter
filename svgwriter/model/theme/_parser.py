@@ -34,6 +34,7 @@ from ._constants import (
     MAX_EXPRESSION_DEPTH,
     MAX_EXPRESSION_LENGTH,
     MAX_MAGNITUDE,
+    PLAIN_FUNCTIONS,
     UNSUPPORTED_OPERATORS,
 )
 from ._functions import Value, arity
@@ -231,7 +232,33 @@ class _Parser:
         if not low <= len(arguments) <= high:
             expected = str(low) if low == high else f"{low} to {high}"
             raise ExpressionError(f"{name.text}() takes {expected} arguments, got {len(arguments)}")
+        if name.text in PLAIN_FUNCTIONS:
+            _check_plain(name.text, arguments)
         return Call(name.text, tuple(arguments))
+
+
+def _literals(node: Node) -> list[Literal]:
+    """The literals in *node*, in reading order."""
+    if isinstance(node, Literal):
+        return [node]
+    if isinstance(node, Unary):
+        return _literals(node.operand)
+    if isinstance(node, Binary):
+        return _literals(node.left) + _literals(node.right)
+    if isinstance(node, Call):
+        return [found for argument in node.arguments for found in _literals(argument)]
+    return []
+
+
+def _check_plain(name: str, arguments: list[Node]) -> None:
+    """Raise ExpressionError when an argument of the plain-number function *name* carries a unit."""
+    for argument in arguments:
+        for literal in _literals(argument):
+            if literal.unit == "%":
+                raise ExpressionError(f"{name}(): takes plain numbers; write {float(literal.value) / 100:g}, "  # type: ignore[arg-type]
+                                      f"not {literal.value:g}%")
+            if literal.unit:
+                raise ExpressionError(f"{name}() takes plain numbers, not {literal.unit!r}")
 
 
 def _number(token: Token) -> int | float:
