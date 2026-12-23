@@ -38,6 +38,9 @@ __all__ = [
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "FONT_LIBRARY",
+    "LAZY_GRADIENTS",
+    "LAZY_MARKERS",
+    "LAZY_PATTERNS",
     "MATERIAL_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -762,6 +765,12 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
+LAZY_PATTERNS: Final = ()
+"""The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
+LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
+"""The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
+LAZY_MARKERS: Final = ()
+"""The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
 """The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,

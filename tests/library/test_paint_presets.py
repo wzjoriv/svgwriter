@@ -1,0 +1,61 @@
+"""Every built-in gradient builds, is listed, survives saving and reopening, and paints pixels."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+import svgwriter as svg
+
+GRADIENTS = svg.gradients.list()
+
+NEW_GRADIENTS = ("sunrise", "sky", "aurora", "fire", "forest", "neon", "pastel", "glass", "radial")
+
+
+def _painted(paint: svg.Element) -> tuple[svg.Document, np.ndarray]:
+    doc = svg.Document(60, 40)
+    doc.rect(0, 0, 60, 40, fill=paint)
+    return doc, doc.rasterize(background="gray")
+
+
+@pytest.mark.parametrize(("catalog", "names"), [(svg.gradients, NEW_GRADIENTS)])
+def test_the_new_presets_are_listed_and_reachable(catalog: object, names: tuple[str, ...]) -> None:
+    listed = catalog.list()  # type: ignore[attr-defined]
+    for name in names:
+        assert name in listed and name in dir(catalog)
+        assert getattr(catalog, name) is catalog.get(name)  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("name", GRADIENTS)
+def test_every_gradient_paints_and_reopens(name: str) -> None:
+    paint = svg.gradients.get(name)()
+    doc, pixels = _painted(paint)
+    assert pixels[..., :3].std() > 0.005
+    reopened = svg.Document.from_string(doc.to_string())
+    assert reopened.root.defs[0].tag == paint.tag
+    assert np.abs(reopened.rasterize(background="gray") - pixels).max() < 0.02
+
+
+@pytest.mark.parametrize("name", ["pastel", "radial"])
+def test_theme_gradients_follow_the_current_theme(name: str) -> None:
+    with svg.themes.get("light"):
+        light = svg.gradients.get(name)()
+    with svg.themes.get("dark"):
+        dark = svg.gradients.get(name)()
+    assert str(light) != str(dark)
+
+
+def test_colored_gradients_take_their_colors() -> None:
+    assert svg.gradients.neon("red")[0].get("stop-color").hex == "#ff0000"
+    assert svg.gradients.pastel("red", "blue")[0].get("stop-color").is_light
+    assert svg.gradients.radial("gold")[-1].get("stop-opacity") == 0
+    assert svg.gradients.radial("gold", cx=0.2).get("cx") == 0.2
+    glass = svg.gradients.glass("#ffeedd")
+    assert {stop.get("stop-color").hex for stop in glass} == {"#ffeedd"}
+    assert all(0 < stop.get("stop-opacity") < 1 for stop in glass)
+
+
+def test_lazy_presets_load_on_first_lookup() -> None:
+    registry = svg.registry.gradient
+    assert "sunrise" in registry.list() and registry.get("sunrise") is svg.gradients.sunrise
+    assert "sunrise" in registry.builtins and "sunrise" not in registry.user

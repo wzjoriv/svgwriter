@@ -31,21 +31,22 @@ class DefinitionPresets(Registry[Callable[..., D]]):
     --------
     >>> import svgwriter as svg
     >>> @svg.registry.pattern
-    ... def bricks(size: float = 8, color: str = "firebrick") -> svg.Pattern:
+    ... def tiles(size: float = 8, color: str = "firebrick") -> svg.Pattern:
     ...     return svg.Pattern(svg.rect(0, 0, size, size / 2, fill=color), width=size, height=size,
     ...                        pattern_units="userSpaceOnUse")
-    >>> svg.patterns.bricks(4).tag
+    >>> svg.patterns.tiles(4).tag
     'pattern'
     >>> @svg.registry.filter(name="soften")
     ... def blur(amount: float = 1.5) -> svg.Filter:
     ...     return svg.Filter(svg.elements.FeGaussianBlur(amount))
     >>> svg.filters.soften().children[0].tag
     'feGaussianBlur'
-    >>> _ = svg.registry.pattern.unregister("bricks"), svg.registry.filter.unregister("soften")
+    >>> _ = svg.registry.pattern.unregister("tiles"), svg.registry.filter.unregister("soften")
     """
 
-    def __init__(self, kind: str, types: Callable[[], tuple[type, ...]]) -> None:
-        super().__init__(kind)
+    def __init__(self, kind: str, types: Callable[[], tuple[type, ...]],
+                 builtins: Callable[[], object] | None = None) -> None:
+        super().__init__(kind, builtins)
         self._types = types
 
     @overload
