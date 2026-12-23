@@ -402,7 +402,7 @@ class Project:
         """
         if headless():
             return []
-        chosen = check_formats("formats", formats) if formats is not None else self.config.formats
+        chosen = check_formats("formats", formats) if formats is not None else self.config.output_formats
         register_fonts(self.config)
         theme = load_theme(self.config)
         target, attribute = entry_parts(self.config)

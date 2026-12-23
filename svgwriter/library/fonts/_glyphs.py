@@ -7,7 +7,6 @@ from __future__ import annotations
 from ...model.elements import Element
 from ...model.pathdata import PathData
 from ...model.transform import Matrix
-from ...ops.silhouette import silhouette
 from ._color import drawing_layers
 from ._compile import FontInfo, GlyphRecord
 from ._constants import FONT_FORMATS, NOTDEF, NOTDEF_INSET, NOTDEF_WIDTH, PRIVATE_USE_END, SPACE, SPACE_WIDTH
@@ -136,6 +135,8 @@ def place(name: str, codepoint: int, shape: Element | None, advance: float | Non
     >>> place("I", 73, svg.rect(10, -70, 10, 70), None, 5, 5, 0, 10).outline.bbox
     BBox(x=5.0, y=0.0, width=100.0, height=700.0)
     """
+    from ...ops.silhouette import silhouette
+
     outline = silhouette(shape) if shape is not None else PathData()
     bounds = outline.bbox
     if bounds is None:

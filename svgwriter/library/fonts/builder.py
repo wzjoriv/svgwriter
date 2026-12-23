@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._pictured import Pictured
 from ...model.elements import Element
-from ...ops.silhouette import silhouette
 from ._compile import FontInfo, GlyphRecord, compile_font
 from ._constants import (
     CSS_FORMATS,
@@ -194,6 +193,8 @@ class FontBuilder:
         >>> fb.icon("tiger", svg.circle(0, 0, 12, fill="orange"), char="\\U0001f42f") == "\\U0001f42f"
         True
         """
+        from ...ops.silhouette import silhouette
+
         glyph_name = icon_name(name)
         codepoint = self._codepoint(glyph_name) if char is None else self._claimed(glyph_name, char)
         box = size if size is not None else self.info.ascent + self.info.descent
