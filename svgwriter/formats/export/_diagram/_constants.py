@@ -31,7 +31,7 @@ __all__ = [
     "SWEEPS",
 ]
 
-MERMAID_CONFIG: Final = {"flowchart": {"htmlLabels": False}, "class": {"htmlLabels": False}}
+MERMAID_CONFIG: Final = {"htmlLabels": False, "flowchart": {"htmlLabels": False}, "class": {"htmlLabels": False}}
 FONT_SIZE: Final = 14.0
 PADDING_X: Final = 14.0
 PADDING_Y: Final = 9.0
