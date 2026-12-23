@@ -4,6 +4,7 @@ Constants for ``svgwriter.ops``: defaults, tables and patterns.
 
 from __future__ import annotations
 
+import re
 from typing import Final
 
 __all__ = [
