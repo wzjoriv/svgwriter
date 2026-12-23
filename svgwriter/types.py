@@ -195,8 +195,8 @@ GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
-PathDataLike: TypeAlias = _PathData | str | Iterable[_PathCommand]
-"""A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""
+PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
+"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""
 TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str
 """A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
 ViewBoxLike: TypeAlias = _ViewBox | tuple[float, float, float, float] | str

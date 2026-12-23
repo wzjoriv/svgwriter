@@ -186,6 +186,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             value = self.get(key, _ABSENT)
             if value is not _ABSENT:
                 return value
+        _reraise_from_property(self, name)
         if name in GEOMETRY_PROPERTIES:
             raise AttributeError(f"<{self.tag}> has no geometry, so it has no {name}; shapes, text, groups, "
                                  "images and <use> have one", name=name, obj=self)
@@ -557,3 +558,14 @@ def _follow_arguments(value: Any, placed: dict[int, Element]) -> Any:
 @format_value.register(Element)
 def _format_element(value: Element, precision: int = DEFAULT_PRECISION) -> str:
     return value.url.svg_value(precision)
+
+
+def _reraise_from_property(element: object, name: str) -> None:
+    """Run the property *name* again when the class has one, so an ``AttributeError`` raised inside its getter
+    surfaces as itself instead of as a missing attribute (Python falls back to ``__getattr__`` on it)."""
+    for klass in type(element).__mro__:
+        found = klass.__dict__.get(name)
+        if found is not None:
+            if isinstance(found, property) and found.fget is not None:
+                found.fget(element)
+            return

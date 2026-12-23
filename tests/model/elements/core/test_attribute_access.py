@@ -118,3 +118,14 @@ class TestDeterministicIds:
         doc = svg.Document(10, 10)
         doc.rect(0, 0, 1, 1, fill=svg.LinearGradient(id="mine"))
         assert 'id="mine"' in doc.to_string()
+
+
+def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
+    class Badge(svg.Group):
+        @property
+        def label_width(self) -> float:
+            return self.missing_helper()  # type: ignore[attr-defined]
+
+    with pytest.raises(AttributeError) as raised:
+        _ = Badge().label_width
+    assert "missing_helper" in str(raised.value) and "label_width" not in str(raised.value)

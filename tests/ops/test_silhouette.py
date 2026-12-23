@@ -79,3 +79,10 @@ def test_text_paints_its_glyphs() -> None:
     assert not svg.ops.contains(shape, middle.x, middle.y)
     assert svg.ops.contains(solid, middle.x, middle.y)
     assert np.isclose(solid.bbox.width, shape.bbox.width)
+
+
+def test_a_path_takes_the_outline_of_a_shape() -> None:
+    merged = svg.circle(0, 0, 10) | svg.circle(10, 0, 10)
+    copy = svg.path(merged, fill="gold")
+    assert copy.bbox == merged.bbox and copy.get("fill") == "gold"
+    assert str(svg.PathData(svg.rect(0, 0, 2, 2))) == "M0 0 H2 V2 H0 Z"
