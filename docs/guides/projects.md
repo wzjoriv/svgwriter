@@ -156,7 +156,7 @@ table holds settings of other tools and is ignored, as in `pyproject.toml`.
 
 `[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can `extends = "theme.toml"` to hold only what differs (see
-[Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
+[Theme files](custom-themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
 else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemePicker()` offers them as a
 control, handing the page function the chosen `svg.Theme`:
 
@@ -233,7 +233,7 @@ Two outputs exist for sets of files. `sprite` writes every page as a `<symbol>` 
 `theme_color` and `background_color` from the theme's `primary` and `background`; keys in
 `[outputs] webmanifest = { ... }` replace any default.
 
-A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and icons](logos.md).
+A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and app icons](export.md#logos-and-app-icons).
 
 ## Presets
 

@@ -80,16 +80,8 @@ blobs.filter = svg.filters.goo()                 # the circles melt together
 :alt: Every built-in filter
 ```
 
-The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
-less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
-keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
-
-Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
-Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
-you pass a color, so they restyle with the document theme. `bevel`, `relief`, `point_light` and
-`spot_light` are lighting presets; `duotone` maps brightness onto two colors; `grain` and `noise` mix seeded
-noise into the shape. The CSS color functions (`grayscale`, `sepia`, `hue_rotate`, ...), photo looks,
-distortions and the gallery of every filter on one sample are in the [Filters guide](filters.md#ready-made-filters).
+Every filter, its options and the gallery of each one on the same sample are in
+[Ready-made filters](filters.md#ready-made-filters).
 
 ```{svg-figure} goo
 :alt: Gooey blobs

@@ -33,6 +33,7 @@ extensions = [
     "gallery_svgs",
     "tutorial_pages",
     "registry_sources",
+    "redirects",
 ]
 
 autodoc_default_options = {
@@ -59,6 +60,19 @@ intersphinx_mapping = (
 )
 
 myst_enable_extensions = ["colon_fence", "deflist"]
+
+# Pages that were renamed, merged or split: the old address opens the page that holds the content now, keeping the
+# #anchor (docs/_ext/redirects.py). moved_anchors: pages that still exist but gave sections to other pages.
+redirects = {
+    "guides/colors-and-images": ["guides/colors", "guides/images"],
+    "guides/diagrams-and-office": ["guides/diagrams", "guides/office", "guides/export"],
+    "guides/logos": ["guides/export#logos-and-app-icons"],
+}
+moved_anchors = {
+    "guides/documents": ["guides/show", "guides/python-objects"],
+    "guides/themes": ["guides/custom-themes"],
+    "guides/print-and-color": ["guides/images"],
+}
 myst_heading_anchors = 3
 
 copybutton_prompt_text = r">>> |\.\.\. |\$ "
