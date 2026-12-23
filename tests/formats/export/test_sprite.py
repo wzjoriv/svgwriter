@@ -50,3 +50,17 @@ def test_the_sprite_extension_selects_the_sprite_format(tmp_path) -> None:
 def test_several_documents_to_a_single_page_format_point_to_the_multi_page_ones(tmp_path) -> None:
     with pytest.raises(ValueError, match=r"the png format holds one document; .*multi-page format: drawio, pdf, pptx, sprite"):
         svg.Document.save_all([_icon("a", "shape"), _icon("b", "shape")], tmp_path / "a.png")
+
+
+def test_a_sprite_reads_back_as_its_icons_and_writes_the_same_sprite() -> None:
+    icons = [_icon("dot", "shape"), _icon(None, "accent"), _icon("ring", "shape")]
+    source = str(svg.Document.export_all(icons, "sprite"))
+    back = svg.formats.reader("sprite").read(source.encode())
+    assert isinstance(back, list)
+    assert [doc.root.get("id") for doc in back] == ["dot", None, "ring"]
+    assert [doc.root.get("viewBox") for doc in back] == [icon.root.get("viewBox") for icon in icons]
+    assert svg.Document.export_all(back, "sprite") == source
+    one = svg.formats.reader("sprite").read(source.encode(), page=2)
+    assert isinstance(one, svg.Document) and one.root.get("id") == "ring"
+    with pytest.raises(ValueError, match="out of range"):
+        svg.formats.reader("sprite").read(source.encode(), page=3)

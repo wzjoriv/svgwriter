@@ -7,13 +7,13 @@ from __future__ import annotations
 import html
 import json
 from collections.abc import Mapping
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._pictured import scrub_script
 from .._constants import HTML_RE, PRIORITY_MARKUP
 from .._format import Format
 from .._sniff import text_head
-from ._constants import PAGE, SCRIPT, SVG_RE
+from ._constants import PAGE, SCRIPT, SVG_RE, SVG_READ_OPTIONS
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -79,13 +79,15 @@ def html_page(document: Document, *, title: str | None = None, background: str =
                        script=script + scrub_script(markup))
 
 
-def read_html(data: bytes) -> Document:
+def read_html(data: bytes, **options: Any) -> Document:
     """The first inline ``<svg>`` of an HTML page as a document.
 
     Parameters
     ----------
     data : bytes
         The page (UTF-8).
+    **options
+        Passed to :meth:`~svgwriter.Document.from_string` (``strictness``, ``plain``, ``theme``), as for SVG.
 
     Returns
     -------
@@ -107,25 +109,41 @@ def read_html(data: bytes) -> Document:
     """
     from ...document import Document
 
-    found = SVG_RE.search(data.decode("utf-8", "replace"))
-    if found is None:
+    markup = _inline_svg(data.decode("utf-8", "replace"))
+    if markup is None:
         raise ValueError("the page has no inline <svg>")
-    markup = found.group(0)
     if "xmlns=" not in markup.split(">", 1)[0]:
         markup = markup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
-    return Document.from_string(markup)
+    return Document.from_string(markup, **options)
+
+
+def _inline_svg(page: str) -> str | None:
+    """The first outermost ``<svg>`` element of *page*, nested ``<svg>`` elements included, or None."""
+    depth, start = 0, None
+    for tag in SVG_RE.finditer(page):
+        closing, empty = tag.group(1), tag.group(2)
+        if start is None:
+            if closing:
+                continue
+            start = tag.start()
+        if empty:
+            continue
+        depth += -1 if closing else 1
+        if depth == 0:
+            return page[start:tag.end()]
+    return None
 
 
 class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False, interactive=True,
-                 animated=True, links=True, priority=PRIORITY_MARKUP):
+                 animated=True, links=True, priority=PRIORITY_MARKUP, read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, *, title: str | None = None, background: str = "white", css: str = "",
               handlers: Mapping[str, Mapping[str, str]] | None = None) -> str:
         """A standalone HTML page showing the drawing as inline SVG."""
         return html_page(document, title=title, background=background, css=css, handlers=handlers)
 
-    def read(self, data: bytes) -> Document:
+    def read(self, data: bytes, **options: Any) -> Document:
         """The first inline ``<svg>`` of an HTML page as a document."""
-        return read_html(data)
+        return read_html(data, **options)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``<!doctype html>`` or ``<html>`` start."""

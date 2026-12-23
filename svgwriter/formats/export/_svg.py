@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 from .._constants import PRIORITY_MARKUP, SVG_ROOT_RE
 from .._format import Format
 from .._sniff import gunzip_head, text_head
-from ._constants import GZIP_MAGIC, SERIALIZE_OPTIONS, SPRITE_ID, SVG_READ_OPTIONS
+from ._constants import GZIP_MAGIC, SERIALIZE_OPTIONS, SPRITE_ID, SPRITE_ID_RE, SVG_READ_OPTIONS
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -124,6 +124,76 @@ def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
     return sheet.to_string(**options)
 
 
+def read_sprite(data: bytes, *, page: int | None = None, **options: Any) -> Document | list[Document]:
+    """The icons of a sprite: each ``<symbol>`` as a document sized to its view box.
+
+    Parameters
+    ----------
+    data : bytes
+        The sprite's SVG.
+    page : int, optional
+        Zero-based index of the one symbol to read. Defaults to None, every symbol.
+    **options
+        Passed to :meth:`~svgwriter.Document.from_string`.
+
+    Returns
+    -------
+    Document or list of Document
+        One document per symbol, its root ``id`` the symbol's (names :func:`sprite` made up are left out),
+        holding the sprite's style sheet and definitions; one document when *page* is given.
+
+    Raises
+    ------
+    ValueError
+        If the sprite has no ``<symbol>`` or no symbol *page*.
+
+    See Also
+    --------
+    sprite : Write a sprite.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> icon = svg.Document(24, 24)
+    >>> _ = icon.circle(12, 12, 8)
+    >>> _ = icon.root.set("id", "dot")
+    >>> [doc.root.get("id") for doc in read_sprite(svg.Document.export_all([icon], "sprite").encode())]
+    ['dot']
+    """
+    from ...document import Document
+    from ...model.elements.structure import Symbol
+
+    sheet = Document.from_string(data, **options)
+    symbols = [child for child in sheet.root.children if isinstance(child, Symbol)]
+    shared = [child for child in sheet.root.children if not isinstance(child, (str, Symbol))]
+    if not symbols:
+        raise ValueError("the sprite has no <symbol>")
+    chosen = symbols if page is None else symbols[page:page + 1] if 0 <= page < len(symbols) else []
+    if not chosen:
+        raise ValueError(f"symbol {page} out of range: the sprite has {len(symbols)}")
+    icons = [_icon(symbol, shared) for symbol in chosen]
+    return icons if page is None else icons[0]
+
+
+def _icon(symbol: Any, shared: list[Any]) -> Document:
+    """A sprite's symbol as its own document, with copies of the sprite's sheet and definitions."""
+    from ...document import Document
+
+    box = symbol.get("viewBox")
+    parts = [float(value) for value in str(box).replace(",", " ").split()] if box is not None else []
+    icon = Document(*parts[2:4], view_box=tuple(parts)) if len(parts) == 4 else Document()
+    for element in shared:
+        icon.root.add(element.clone())
+    for child in list(symbol.children):
+        if not isinstance(child, str):
+            symbol.remove(child)
+            icon.root.add(child)
+    name = str(symbol.get("id") or "")
+    if name and SPRITE_ID_RE.fullmatch(name) is None:
+        icon.root.set("id", name)
+    return icon
+
+
 def read_svg(data: bytes, **options: Any) -> Document:
     """SVG or gzip-compressed SVG.
 
@@ -176,10 +246,15 @@ class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svg
 
 
 class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,
-                   interactive=True, animated=True, links=True, write_options=SERIALIZE_OPTIONS):
+                   interactive=True, animated=True, links=True, write_options=SERIALIZE_OPTIONS,
+                   read_options=("page", *SVG_READ_OPTIONS)):
     def write(self, documents: Document | Sequence[Document], **options: Any) -> str:
         """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``."""
         return sprite(documents, **options)
+
+    def read(self, data: bytes, *, page: int | None = None, **options: Any) -> Document | list[Document]:
+        """The icons of a sprite: each ``<symbol>`` as a document sized to its view box."""
+        return read_sprite(data, page=page, **options)
 
 
 class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True, animated=True,

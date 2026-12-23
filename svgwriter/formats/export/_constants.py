@@ -28,6 +28,7 @@ __all__ = [
     "SANS",
     "SCRIPT",
     "SPRITE_ID",
+    "SPRITE_ID_RE",
     "SERIALIZE_OPTIONS",
     "SVG_READ_OPTIONS",
     "GEO_MODULE",
@@ -45,7 +46,8 @@ GEO_MODULE: Final = "svgwriter.library.geo"
 CNC_MODULE: Final = "svgwriter.formats.export._plotter._cnc"
 CNC_READ_MODULE: Final = "svgwriter.formats.export._plotter._cnc_read"
 
-SVG_RE: Final = re.compile(r"<svg[\s>].*?</svg\s*>", re.S | re.I)
+SVG_RE: Final = re.compile(r"<(/?)svg(?=[\s>/])[^>]*?(/?)>", re.I)
+"""An ``<svg>`` start tag, end tag (group 1 ``/``) or empty tag (group 2 ``/``), for finding a whole inline SVG."""
 PAGE: Final = """<!doctype html>
 <html lang="en">
 <head>
@@ -96,3 +98,5 @@ SPACES_PER_LEVEL: Final = 2
 PHYSICAL_UNITS: Final = frozenset({Unit.MM, Unit.CM, Unit.IN, Unit.PT, Unit.PC})
 """Page size units that fix the printed size, so ``units_per_inch`` leaves them alone."""
 SPRITE_ID: Final = "symbol-{}"
+SPRITE_ID_RE: Final = re.compile(r"symbol-\d+")
+"""The symbol names a sprite makes up for documents without a root ``id``."""
