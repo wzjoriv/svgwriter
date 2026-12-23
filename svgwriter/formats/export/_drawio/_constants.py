@@ -10,7 +10,7 @@ from typing import Final
 __all__ = [
     "ARROWS", "ARROW_SIZE", "CELL_ID", "CELL_ID_PREFIX", "CONTAINERS", "DEFAULT_FONT", "DEFAULT_FONT_SIZE", "DEFAULT_STROKE", "DRAWIO_RE",
     "EDGE_LABEL", "GEOMETRY_TOLERANCE", "HOST", "HTML_BREAK_RE", "HTML_TAG_RE", "LABEL_HEIGHT", "LABEL_TOLERANCE",
-    "LINE_HEIGHT", "MIN_EXTENT", "MXFILE_RE", "PAGE_NAME", "PERCENT", "RESERVED_IDS", "PNG_KEYWORD", "ROOT_ID", "LAYER_ID",
+    "LINE_HEIGHT", "MIN_EXTENT", "MXFILE_RE", "PAGE_NAME", "PAGE_NAME_RE", "PERCENT", "RESERVED_IDS", "PNG_KEYWORD", "ROOT_ID", "LAYER_ID",
     "SHAPE_ELLIPSE", "SHAPE_IMAGE", "SHAPE_RHOMBUS", "SHAPE_RECT", "SHAPE_STENCIL", "SHAPE_TEXT", "TEXT_ASCENT", "URI_SAFE",
     "ENCODED_MODEL", "STENCIL_PREFIX",
 ]
@@ -19,6 +19,8 @@ HOST: Final = "svgwriter"
 """The ``host`` attribute of written ``<mxfile>`` elements."""
 PAGE_NAME: Final = "Page-{number}"
 """The name of a written page whose document has no title."""
+PAGE_NAME_RE: Final = re.compile(r"Page-\d+")
+"""Page names draw.io and svgwriter make up, which reading does not turn into titles."""
 ROOT_ID: Final = "0"
 LAYER_ID: Final = "1"
 """The ids draw.io gives the root cell and the default layer."""

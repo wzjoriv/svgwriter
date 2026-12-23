@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
 from ._codec import diagram_models
-from ._constants import CELL_ID_PREFIX, HOST, STENCIL_PREFIX
+from ._constants import CELL_ID_PREFIX, HOST, PAGE_NAME_RE, STENCIL_PREFIX
 from ._edges import edge_element, edge_label, edge_text
 from ._model import Cell, absolute_box, page_cells
 from ._paint import label_texts, paints
@@ -256,8 +256,14 @@ def read_drawio(data: bytes, *, page: int | None = 0) -> Document | list[Documen
     except ElementTree.ParseError as error:
         raise ValueError(f"not a readable draw.io diagram ({error})") from error
     if page is None:
-        return [_page(model, sized) for _, model in pages]
+        return [_named(_page(model, sized), name) for name, model in pages]
     if not 0 <= page < len(pages):
         raise ValueError(f"the diagram has {len(pages)} page{'s' if len(pages) != 1 else ''}, not a page {page}")
-    return _page(pages[page][1], sized)
+    return _named(_page(pages[page][1], sized), pages[page][0])
 
+
+def _named(doc: Document, name: str | None) -> Document:
+    """*doc* titled with its page's name, unless that is the name draw.io or svgwriter makes up (``Page-1``)."""
+    if name and not PAGE_NAME_RE.fullmatch(name):
+        doc.accessible_title(name)
+    return doc

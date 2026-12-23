@@ -210,7 +210,10 @@ class TestExport:
         text = _text(svg.formats.get("drawio").write([one, two], compressed=True))
         names = [name for name, _ in diagram_models(text.encode())]
         assert names == ["First", "Page-2"] and "<mxGraphModel" not in text
-        assert len(svg.Document.from_string(text, "drawio", page=None)) == 2
+        back = svg.Document.from_string(text, "drawio", page=None)
+        assert len(back) == 2
+        again = _text(svg.formats.get("drawio").write(back))
+        assert [name for name, _ in diagram_models(again.encode())] == ["First", "Page-2"]
 
     def test_round_trip_looks_the_same(self) -> None:
         doc, start, end = _flow()
@@ -230,6 +233,7 @@ class TestExport:
         back = svg.Document.from_string(doc.export("drawio"))
         [read] = [element for element in back if isinstance(element, svg.Connector)]
         assert read.label is not None and read.label.text_content == "yes"
+        assert wire.label is not None and read.label.bbox is not None and wire.label.bbox is not None
         assert read.label.bbox.center.x == pytest.approx(wire.label.bbox.center.x, abs=0.5)
         assert np.abs(doc.rasterize() - back.rasterize()).mean() < 0.01
 
