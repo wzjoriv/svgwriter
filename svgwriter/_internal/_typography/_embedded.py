@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
 import re
+import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -27,6 +29,7 @@ from ._font_constants import (
     FACES_KEPT,
     FILE_URL,
     STYLES,
+    WEB_FONT_TAGS,
 )
 from ._font_match import FaceStyle, describe
 
@@ -129,12 +132,33 @@ def _read(address: str, folder: str | None) -> bytes | None:
 def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     """The skia typeface and content digest of a font address, or None when it cannot be read."""
     blob = _read(address, folder)
+    if blob and blob[:4] in WEB_FONT_TAGS:
+        blob = _unpacked(blob)
     if not blob:
         return None
     typeface = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(blob))
     if typeface is None:
         return None
     return typeface, hashlib.blake2b(blob, digest_size=16).hexdigest()
+
+
+def _unpacked(blob: bytes) -> bytes | None:
+    """The OpenType font inside a WOFF or WOFF2 file, which skia cannot read; None (with a warning) without fontTools."""
+    from .._platform import missing
+
+    try:
+        from fontTools.ttLib import TTFont
+
+        font = TTFont(io.BytesIO(blob))
+        font.flavor = None
+        unpacked = io.BytesIO()
+        font.save(unpacked)
+    except ImportError:
+        warnings.warn(str(missing(WEB_FONT_TAGS[blob[:4]], "reading WOFF and WOFF2 fonts")), stacklevel=2)
+        return None
+    except Exception:
+        return None
+    return unpacked.getvalue()
 
 
 def _faces(root: Element) -> DocumentFaces:

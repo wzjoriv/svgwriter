@@ -22,12 +22,6 @@ from ._constants import (
 __all__ = ["encode_apng", "encode_webp_animation"]
 
 
-def _encode_png(frame: np.ndarray) -> bytes:
-    from ....model.elements.structure import Pixels
-
-    return Pixels.from_array(frame).encode("png")
-
-
 def encode_apng(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> bytes:
     """Animated PNG from RGBA frames (full color and alpha, lossless).
 
@@ -60,23 +54,6 @@ def encode_apng(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> b
     from ...._internal._codecs._apng import encode_apng as chunked
 
     return chunked([_encode_png(frame) for frame in frames], fps, loop=loop)
-
-
-def _riff_chunks(webp: bytes) -> list[tuple[bytes, bytes]]:
-    chunks, position = [], RIFF_HEADER
-    while position < len(webp):
-        kind, size = struct.unpack("<4sI", webp[position:position + WEBP_CHUNK_HEADER])
-        chunks.append((kind, webp[position + WEBP_CHUNK_HEADER:position + WEBP_CHUNK_HEADER + size]))
-        position += WEBP_CHUNK_HEADER + size + (size & 1)
-    return chunks
-
-
-def _webp_chunk(kind: bytes, data: bytes) -> bytes:
-    return kind + struct.pack("<I", len(data)) + data + (b"\x00" if len(data) & 1 else b"")
-
-
-def _uint24(value: int) -> bytes:
-    return struct.pack("<I", value)[:3]
 
 
 def encode_webp_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> bytes:
@@ -128,3 +105,26 @@ def encode_webp_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int
         body.append(_webp_chunk(b"ANMF", placement + payload))
     content = b"WEBP" + b"".join(body)
     return b"RIFF" + struct.pack("<I", len(content)) + content
+
+
+def _encode_png(frame: np.ndarray) -> bytes:
+    from ....model.elements.structure import Pixels
+
+    return Pixels.from_array(frame).encode("png")
+
+
+def _riff_chunks(webp: bytes) -> list[tuple[bytes, bytes]]:
+    chunks, position = [], RIFF_HEADER
+    while position < len(webp):
+        kind, size = struct.unpack("<4sI", webp[position:position + WEBP_CHUNK_HEADER])
+        chunks.append((kind, webp[position + WEBP_CHUNK_HEADER:position + WEBP_CHUNK_HEADER + size]))
+        position += WEBP_CHUNK_HEADER + size + (size & 1)
+    return chunks
+
+
+def _webp_chunk(kind: bytes, data: bytes) -> bytes:
+    return kind + struct.pack("<I", len(data)) + data + (b"\x00" if len(data) & 1 else b"")
+
+
+def _uint24(value: int) -> bytes:
+    return struct.pack("<I", value)[:3]

@@ -22,6 +22,10 @@ __all__ = [
     "CONCEALED",
     "CONIC_SUBDIVISION",
     "CONVOLVE_ORDER",
+    "CSS_FILTER_FUNCTION_RE",
+    "CSS_FILTER_PRESETS",
+    "CSS_FILTER_WRAPPED",
+    "CSS_SHADOW_SIGMA",
     "CORNER_TOLERANCE",
     "COVERAGE_WHITE",
     "DASH_INTERVALS",
@@ -271,3 +275,15 @@ DOT_RADIUS: Final = 1.5
 """Default ``dotted`` spacing and dot radius, in CSS pixels."""
 MARKUP_PARSER: Final = "svgwriter.formats.io.parser"
 """The module whose ``parse`` reads SVG markup into elements (the drawings of OpenType ``SVG `` glyphs)."""
+CSS_FILTER_FUNCTION_RE: Final = re.compile(r"\s*([a-zA-Z-]+)\(((?:[^()]|\([^()]*\))*)\)\s*")
+"""One function of a CSS ``filter`` list (``blur(2px)``, ``drop-shadow(1px 2px rgba(0, 0, 0, .5))``)."""
+CSS_FILTER_PRESETS: Final = {
+    "blur": ("blur", "0"), "brightness": ("brightness", "1"), "contrast": ("contrast", "1"),
+    "drop-shadow": ("drop_shadow", ""), "grayscale": ("grayscale", "1"), "hue-rotate": ("hue_rotate", "0deg"),
+    "invert": ("invert", "1"), "opacity": ("opacity", "1"), "saturate": ("saturate", "1"), "sepia": ("sepia", "1"),
+}
+"""Each CSS filter function: the filter preset with its meaning and the argument an empty call takes."""
+CSS_SHADOW_SIGMA: Final = 0.5
+"""The Gaussian standard deviation per unit of a CSS ``drop-shadow()`` blur radius, as for ``box-shadow``."""
+CSS_FILTER_WRAPPED: Final = ("transform", "clip-path", "mask", "opacity")
+"""Properties that act outside the whole filter list, so they move to the outermost group when the list nests."""
