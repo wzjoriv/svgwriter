@@ -279,15 +279,15 @@ element with an outline, or path data for the padded content `box` (a `BBox`) an
 Pass one as `shape=`, or register it, and the name works in both `svg.Callout` and `svg.paths.callout`:
 
 ```python
-@svg.registry.callout.register(name="tag")
-def tag(box, tail, radius):
+@svg.registry.callout.register(name="sticker")
+def sticker(box, tail, radius):
     return svg.paths.callout(box.x, box.y, box.width, box.height, tail=tail, corner_radius=box.height / 2)
 
 
-svg.Callout("Sale", shape="tag", fill="#fde68a")
+svg.Callout("Sale", shape="sticker", fill="#fde68a")
 ```
 
-`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("tag")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
+`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("sticker")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Your own layout
 
