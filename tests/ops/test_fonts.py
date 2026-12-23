@@ -79,7 +79,8 @@ def test_text_width_reads_a_role_font_and_given_arguments_win():
     assert svg.ops.text_width("AA", role="label", theme=theme, font_size=100) == pytest.approx(140, abs=0.5)
     with theme:
         assert svg.ops.text_width("AA", role="label") == pytest.approx(70, abs=0.5)
-        assert svg.ops.text_outline("AA", role="label").bbox.height == pytest.approx(35, abs=0.5)
+        box = svg.ops.text_outline("AA", role="label").bbox
+        assert box is not None and box.height == pytest.approx(35, abs=0.5)
     with pytest.raises(ValueError, match="role="):
         svg.ops.text_width("AA", theme=theme)
     with pytest.raises(svg.errors.ThemeError, match="no role"):
@@ -88,5 +89,5 @@ def test_text_width_reads_a_role_font_and_given_arguments_win():
 
 def test_text_width_of_a_role_without_font_size_takes_the_theme_text_size():
     theme = svg.themes.get("default")
-    plain = svg.ops.text_width("Hello", font_family=theme.fonts.family, font_size=theme.fonts.sizes["text"])
+    plain = svg.ops.text_width("Hello", font_family=str(theme.fonts.family), font_size=theme.fonts.sizes["text"])
     assert svg.ops.text_width("Hello", role="ui.text", theme=theme) == plain

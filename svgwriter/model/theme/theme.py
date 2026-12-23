@@ -367,8 +367,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
     def _resolve_role(self, role: str, tables: RoleTables) -> None:
         """Work out *role*'s style, its inherited values and origins, and its effect, path effect and paints."""
-        merged = tables.roles
-        source = merged[role]
+        merged = self._roles
+        source: RoleSource = merged[role]
         specials: dict[str, Any] = {}
         chain = role_chain(role, merged)
         if len(chain) > 1:

@@ -55,7 +55,7 @@ def test_graphs_take_their_colors_and_label_font_from_the_theme_roles(family, si
     circle = next(c for c in nodes if c.tag == "circle")
     assert label.classes == ["role-graph-label"]
     size = float(str(theme.style("graph.label")["font-size"]).removesuffix("px"))
-    assert float(label.get("y")) - float(circle.get("cy")) == pytest.approx(0.35 * size)
+    assert float(str(label.get("y"))) - float(str(circle.get("cy"))) == pytest.approx(0.35 * size)
     for role in ("graph.node", "graph.edge", "graph.arrow", "graph.label", "graph.edge.label"):
         assert role in theme.roles
 

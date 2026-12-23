@@ -166,7 +166,7 @@ def text_width(
     >>> text_width("Sales", role="chart.title") > text_width("Sales", role="chart.tick")
     True
     >>> text_width("Sales", role="text", theme="paper") == text_width(
-    ...     "Sales", font_family=svg.themes.get("paper").fonts.family, font_size=14)
+    ...     "Sales", font_family=str(svg.themes.get("paper").fonts.family), font_size=14)
     True
     """
     font_family, font_size, font_weight, font_style = _font(role, theme, font_family, font_size, font_weight,

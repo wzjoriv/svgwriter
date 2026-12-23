@@ -134,6 +134,5 @@ def test_geometries_take_their_colors_from_the_theme_roles(family, side):
         doc.add(drawn)
         out = doc.to_string()
     assert [child.classes[-1] for child in drawn] == ["role-geo-area", "role-geo-line", "role-geo-point"]
-    area = theme.style("geo.area")
-    assert f".role-geo-area {{ fill:{area['fill'].hex}" in out or area["fill"].hex in out
+    assert svg.Color(theme.style("geo.area")["fill"]).hex in out
     assert theme.style("geo.line")["fill"] == "none" and "fill" in theme.style("geo.point")

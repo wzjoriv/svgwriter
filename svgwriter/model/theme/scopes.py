@@ -166,9 +166,8 @@ def drawn_side(element: Element) -> Theme:
             side = str(attributes[SCOPE_SCHEME_KEY])
         node = node.parent
     root = element.root.__dict__
-    if theme is None:
-        theme = root.get(DOCUMENT_THEME_KEY) or Theme.current()
-    return shown_theme(theme, side or root.get(DOCUMENT_SCHEME_KEY))[0]
+    document: Theme = root.get(DOCUMENT_THEME_KEY) or Theme.current() if theme is None else theme
+    return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
 
 
 def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:
