@@ -283,6 +283,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libfontconfig1 fonts-dejavu-core \
             fonts-noto-color-emoji graphviz inkscape texlive-latex-extra dvisvgm default-jre-headless xvfb xauth
+          # Ubuntu 26.04 ships Graphviz's neato, fdp, sfdp, circo and twopi layouts as a separate plugin package
+          if apt-cache show libgvplugin-neato-layout8 > /dev/null 2>&1; then
+            sudo apt-get install -y -qq --no-install-recommends libgvplugin-neato-layout8
+          fi
+          sudo dot -c
       - name: D2 and PlantUML (pinned releases)
         run: |
           tools="$HOME/.cache/svgwriter-tools"
@@ -307,6 +312,7 @@ jobs:
       - name: Every program is found
         run: |
           svgwriter doctor
+          for engine in dot neato fdp sfdp circo twopi; do echo 'graph { a -- b }' | "$engine" -Tsvg > /dev/null; done
           python -c "import svgwriter as svg; c = svg.capabilities(); gone = [n for n in ('graphviz', 'd2', 'mermaid', 'plantuml', 'inkscape', 'latex', 'brotli', 'pyav') if not c[n].available]; assert not gone, gone"
       - name: Real-program tests
         run: xvfb-run -a pytest -q -p no:cacheprovider -n auto --dist loadgroup -m tool -rs

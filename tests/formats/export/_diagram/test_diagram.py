@@ -43,6 +43,18 @@ def test_tool_errors_are_reported(monkeypatch, tmp_path):
         read_dot(b"digraph {")
 
 
+def test_a_missing_layout_engine_names_the_ones_there_and_how_to_add_it(monkeypatch, tmp_path):
+    complaint = 'There is no layout engine support for "neato"\nUse one of: dot circo\n'
+    tool = _fake_tool(tmp_path, "dot", f"import sys; sys.stdin.read(); sys.stderr.write({complaint!r}); sys.exit(1)")
+    _fake_tool(tmp_path, "neato", f"import sys; sys.stdin.read(); sys.stderr.write({complaint!r}); sys.exit(1)")
+    monkeypatch.setenv("SVGWRITER_DOT", tool)
+    with pytest.raises(DiagramToolError) as raised:
+        read_dot(b"digraph { a -> b }", engine="neato")
+    message = str(raised.value)
+    assert "no 'neato' layout engine (it has: dot, circo)" in message
+    assert "dot -c" in message
+
+
 def test_mermaid_runs_with_svg_labels(monkeypatch, tmp_path):
     body = (
         "import sys, json, pathlib\n"

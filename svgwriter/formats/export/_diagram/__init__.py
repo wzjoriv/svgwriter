@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ...._internal._constants import DOT, MERMAID
-from ...._internal._platform import find_executable
+from ...._internal._errors import DiagramToolError
+from ...._internal._platform import find_executable, layouts_hint
 from ...._internal._tools import find_tool, run_tool, svg_document
 from ..._constants import (
     BLOCK_COMMENT_RE,
@@ -27,7 +28,7 @@ from ..._constants import (
 )
 from ..._format import Format
 from ..._sniff import code_lines, text_head
-from ._constants import MERMAID_CONFIG
+from ._constants import GRAPHVIZ_ENGINES_RE, MERMAID_CONFIG
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -54,7 +55,8 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
     Raises
     ------
     DiagramToolError
-        If Graphviz is not installed or rejects the graph.
+        If Graphviz is not installed, lacks the *engine* (the message lists the engines it has and how to
+        add the others) or rejects the graph.
 
     Notes
     -----
@@ -69,7 +71,15 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
     executable = find_tool(DOT)
     if engine != DOT:
         executable = str(Path(executable).with_name(Path(executable).name.replace(DOT, engine, 1)))
-    return svg_document(run_tool([executable, "-Tsvg"], data))
+    try:
+        return svg_document(run_tool([executable, "-Tsvg"], data))
+    except DiagramToolError as error:
+        lacking = GRAPHVIZ_ENGINES_RE.search(str(error))
+        if lacking is None:
+            raise
+        found = ", ".join(lacking.group(1).split()) or "none"
+        raise DiagramToolError(f"this Graphviz has no {engine!r} layout engine (it has: {found}); "
+                               f"{layouts_hint()}") from error
 
 
 def read_mermaid(data: bytes, *, theme: str = "default") -> Document:

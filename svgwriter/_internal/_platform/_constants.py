@@ -40,6 +40,7 @@ __all__ = [
     "TERMINAL_SHELL",
     "PYODIDE_UNAVAILABLE",
     "PYTHON_CAPABILITIES",
+    "SUDO",
     "SUMMARY_FAMILY",
     "SUMMARY_GENERICS",
     "SYSTEM_FONTS",
@@ -110,6 +111,9 @@ UNSUPPORTED_DISTROS: Final = {"alpine": "skia-python ships no musllinux wheels, 
 
 MANAGER_OF: Final = {WINDOWS: WINGET, MACOS: BREW}
 
+SUDO: Final = "sudo "
+"""How the install commands of a non-root user begin."""
+
 COMMANDS: Final = {
     APT: "sudo apt install {}",
     DNF: "sudo dnf install {}",
@@ -152,6 +156,8 @@ TOOL_CAPABILITIES: Final = {
         "tools": ("dot",), "version": ("-V",), "purpose": "Graphviz DOT diagrams",
         "packages": {APT: "graphviz", DNF: "graphviz", PACMAN: "graphviz", ZYPPER: "graphviz", APK: "graphviz",
                      NIX: "nixpkgs#graphviz", BREW: "graphviz", WINGET: "Graphviz.Graphviz"},
+        "layouts": {APT: "libgvplugin-neato-layout8"},
+        "register": "dot -c",
         "url": "https://graphviz.org/download/",
     },
     "plantuml": {
@@ -179,7 +185,11 @@ TOOL_CAPABILITIES: Final = {
         "url": "https://github.com/bugaevc/wl-clipboard",
     },
 }
-"""External programs: executables (each ``SVGWRITER_<NAME>`` overrides PATH), version flag and packages."""
+"""External programs: executables (each ``SVGWRITER_<NAME>`` overrides PATH), version flag and packages.
+
+Graphviz also names the package holding its layout engines other than ``dot`` where a distribution ships
+them apart (Ubuntu 26.04: ``layouts``), and the command that registers installed plugins (``register``).
+"""
 
 PYTHON_CAPABILITIES: Final = {
     "skia": {"module": "skia", "distribution": "skia-python", "purpose": "geometry, text and rendering",

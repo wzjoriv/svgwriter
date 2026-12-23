@@ -29,7 +29,7 @@ if TYPE_CHECKING:
         generic_candidates,
         scans_fallback,
     )
-    from ._hints import install_hint, system_packages_hint
+    from ._hints import install_hint, layouts_hint, system_packages_hint
     from ._process import Watchdog, kill_tree, open_tree, run_tree
     from ._system import (
         System,
@@ -64,6 +64,7 @@ _LAZY: dict[str, str] = {
     "generic_candidates": "._fonts",
     "scans_fallback": "._fonts",
     "install_hint": "._hints",
+    "layouts_hint": "._hints",
     "system_packages_hint": "._hints",
     "Watchdog": "._process",
     "kill_tree": "._process",
@@ -105,6 +106,7 @@ __all__ = [
     "install_hint",
     "javascript",
     "kill_tree",
+    "layouts_hint",
     "missing",
     "open_browser",
     "open_tree",
