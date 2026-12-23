@@ -526,11 +526,9 @@ class Mockup(Layout):
 
     def _local_bbox(self) -> BBox:
         """The box around what the mockup draws: its layout box and what stands out of it (a phone's buttons)."""
-        from ...model.elements._behavior import children_bbox
-
         box = super()._local_bbox()
         with self._held():
-            drawn = children_bbox(self)
+            drawn = Group._local_bbox(self)
         return box if drawn is None else box.union(drawn)
 
     def _values(self) -> tuple[Any, ...]:
