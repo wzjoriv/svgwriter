@@ -37,10 +37,11 @@ class Drift(svg.video.Scene):
 frame = Drift().snapshot(1.0)                   # cx 60 from Python, r 20 from SMIL, fully faded in
 ```
 
-## Video through ffmpeg
+## Video files
 
-`to_video()` draws every frame and pipes it to ffmpeg, returning the video as `svg.video.Footage`;
-`footage.save(path)` copies it out. A document plays its SMIL; a scene runs its Python too:
+`to_video()` draws every frame and hands it to a video backend (ffmpeg, when it is installed), returning the
+video as `svg.video.Footage`; `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its
+Python too:
 
 ```python
 doc = svg.Document(100, 100)
@@ -58,13 +59,51 @@ moves it); `to_video(cache=False)` skips it.
 
 The built-in `"raster"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
 returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name; a custom
-renderer is known to the cache only by its name, so pass `cache=False` while changing one. Missing
-ffmpeg raises `FFmpegNotFoundError` before any rendering, except for GIF, which has a built-in encoder.
-A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.
+renderer is known to the cache only by its name, so pass `cache=False` while changing one. With no backend
+that can write the file, saving raises `FFmpegNotFoundError` before any rendering; GIF, APNG and numbered
+PNG frames always work, through the built-in encoders. A stalled ffmpeg is stopped, with every process it
+started, after two minutes without progress.
 
 To work with frames rather than a video, `svg.video.frames(doc, fps=, renderer="raster")` yields each
 `svg.video.Frame` without encoding; `frame.save("frame.png")` writes one as PNG, JPEG or WebP and
 `frame.export("webp")` returns the file's bytes.
+
+## Choosing a video backend
+
+A video backend writes frames into video files, reads them back, or both. Four are built in, tried in this
+order:
+
+| Backend | Writes | Reads | Runs when |
+|---------|--------|-------|-----------|
+| `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`SVGWRITER_FFMPEG`, else `PATH`) |
+| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install av`) |
+| `webcodecs` | `.mp4`, `.m4v`, `.mov`, `.webm` | the same | in the browser (Pyodide), through the page's `VideoEncoder` and `VideoDecoder` |
+| `builtin` | `.gif`, `.apng`, PNG frames | nothing | always |
+
+Each call takes the first backend that runs here and handles the file, so the same script makes MP4 with
+ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. `svgwriter doctor` lists the
+backends and marks the one in use. To pick one, pass it per call or for the session:
+
+```python
+doc.to_video(format="gif", encoder="builtin")              # this call only
+svg.video.backends.use("builtin")                          # from now on
+svg.video.backends.use(None)                               # automatic again
+with svg.video.backends.use("builtin"):                    # inside the block only
+    doc.to_video(format="apng")
+# doc.save("fade.mp4", encoder="pyav")                     # also doc.save, scene.save, footage.save
+# svg.video.Footage("clip.mp4", decoder="pyav")            # reading
+```
+
+Every API that writes video takes `encoder=` (`doc.to_video`, `doc.save` of a video file, `scene.to_video`,
+`scene.save`, `footage.save`, `sweep.save`, `svgwriter animate --encoder`), and `Footage` takes `decoder=`. A chosen
+backend that cannot handle the file raises a `ValueError` naming the ones that can. Settings live on the
+backend: `svg.video.backends.ffmpeg.configure(executable="/opt/ffmpeg/bin/ffmpeg")` is an ffmpeg backend
+that runs that program, usable wherever a name is. Earlier versions spelled this `ffmpeg="/path"`, which now
+raises an error showing the new form.
+
+Your own backend subclasses `svg.video.VideoBackend`, names the suffixes it writes and reads, and registers
+with `svg.registry.video_backend.register(backend)`. Automatic selection tries it after the built-in ones,
+except that a backend naming a suffix comes before one that takes any file.
 
 ## Scenes
 
@@ -225,11 +264,18 @@ last moment.
 
 ## Video in
 
-`svg.video.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
-`footage.frame(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
-`footage.trim(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
-frame is used; `footage.save(path)` writes a view as a new file. `svg.video.Footage.from_array(frames, fps=)`
-makes footage from a `(count, height, width[, channels])` array or a list of images.
+`svg.video.Footage(path)` reads a video lazily through a video backend (`decoder=` picks one, as above):
+`footage[i]` is frame `i` as an `svg.Image`, `footage.frame(seconds)` the frame shown at that time, and
+iterating streams every frame. Slices and `footage.trim(start, end)` (in seconds) are views of the same
+frames, so cutting costs nothing until a frame is used; `footage.save(path)` writes a view as a new file.
+`svg.video.Footage.from_array(frames, fps=)` makes footage from a `(count, height, width[, channels])` array
+or a list of images.
+
+In the browser, frames come from the page's WebCodecs decoder, which only answers asynchronously:
+`footage = await svg.video.Footage("clip.mp4").load_async()` decodes every frame once, and the footage it
+returns works like any other. Under JavaScript Promise Integration, `footage[i]` also works directly. MP4, MOV
+(H.264, VP9) and WebM (VP8, VP9, H.264) files are read this way; the alpha channel of a transparent WebM
+is not.
 
 ## Video in a drawing
 

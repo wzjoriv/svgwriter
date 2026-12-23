@@ -65,6 +65,7 @@ if TYPE_CHECKING:
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video._animation import RENDERERS as renderer
+    from ...motion.video._backends import VIDEO_BACKENDS as video_backend
     from ...tools.clipboard import ClipboardFormats
     from ...tools.project import Preset
     from ..icons import ICONS as icon
@@ -82,6 +83,7 @@ _LAZY: Final = {
     "icon": ("svgwriter.library.icons", "ICONS"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
+    "video_backend": ("svgwriter.motion.video._backends", "VIDEO_BACKENDS"),
 }
 
 __all__ = [
@@ -112,6 +114,7 @@ __all__ = [
     "shape3d",
     "size",
     "theme",
+    "video_backend",
 ]
 
 

@@ -2,7 +2,7 @@
 
 Built in, out: SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, PPM, TIFF, PDF (vector, via skia), TikZ,
 EPS, EMF, DXF, HPGL, G-code, Excalidraw, draw.io, GeoJSON, WKT, HTML, ICO and ICNS, plus video (MP4, WebM, MOV) when
-ffmpeg is installed. In: SVG, SVGZ, raster images (PNG,
+ffmpeg or PyAV is installed. In: SVG, SVGZ, raster images (PNG,
 JPEG, WebP, GIF, BMP, PNM), PDF, TikZ and EPS (their vector paths), DXF, HPGL, G-code,
 Excalidraw, draw.io, GeoJSON, WKT, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
 when their command-line tools are installed; with the ``office`` extra, PPTX (editable shapes,

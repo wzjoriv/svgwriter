@@ -166,7 +166,9 @@ class Format:
 
     Every call of :meth:`write` and :meth:`read` checks its options first (:meth:`check_options`): an
     unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
-    value outside its ``limits`` a ``ValueError``.
+    value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of
+    earlier versions to a function giving their current spelling from the value passed; using one raises a
+    ``TypeError`` with that spelling.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -205,6 +207,7 @@ class Format:
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
     priority: ClassVar[int] = DEFAULT_PRIORITY
     limits: ClassVar[dict[str, OptionLimit]] = {}
+    renamed_options: ClassVar[Mapping[str, Callable[[Any], str]]] = {}
     _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
     _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
@@ -316,6 +319,7 @@ class Format:
         ------
         TypeError
             If an option is unknown; the message names the format, the closest option and every option.
+            An option in ``renamed_options`` names its current spelling instead.
         ValueError
             If a value is outside its limit.
 
@@ -333,6 +337,9 @@ class Format:
         ...     print(error)
         jpeg: quality must be from 0 to 100, not 500
         """
+        renamed = next((name for name in options if name in self.renamed_options), None)
+        if renamed is not None:
+            raise TypeError(f"{self.name}: {renamed}= is now {self.renamed_options[renamed](options[renamed])}")
         names = self.option_names(way)
         if names is not None:
             for name in options:
