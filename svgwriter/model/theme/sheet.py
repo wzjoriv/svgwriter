@@ -471,7 +471,8 @@ def sheet_theme(root: Element) -> Theme | None:
     for name in themes.list():
         family = themes.get(name)
         for theme in (family, family.side("light" if family.is_dark else "dark")):
-            if sheet_css(theme, used_roles(theme, root, strict=False)) == css:
+            roles = used_roles(theme, root, strict=False)
+            if css in (theme.to_css(roles).to_css(), sheet_css(theme, roles)):
                 return theme
     prefix = "." + ROLE_CLASS_PREFIX
     roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):

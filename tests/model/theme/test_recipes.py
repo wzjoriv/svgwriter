@@ -20,7 +20,7 @@ def test_gradient_built_outside_follows_the_document_theme() -> None:
     assert out.count("<linearGradient") == 1 and 'fill="url(#linearGradient1)"' in out
     assert _stops(str(paint))[0] == "#0f766e"  # the gradient itself is left as built
     assert doc.to_string() == out
-    doc.theme = "light"
+    doc.theme = "default"
     assert _stops(doc.to_string())[0] == "#0f766e"
 
 

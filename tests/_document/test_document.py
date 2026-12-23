@@ -109,13 +109,13 @@ def test_documents_embed_as_a_placeable_nested_svg_copy():
 def test_nested_documents_keep_their_own_theme():
     import svgwriter as svg
 
-    def card(theme: str) -> svg.Document:
+    def card(theme: str | svg.Theme) -> svg.Document:
         doc = svg.Document(20, 10, theme=theme)
         doc.rect(0, 0, 20, 10).as_role("background")
         return doc
 
     sheet = svg.Document(theme="default")
-    sheet += svg.HStack(card("dark"), card("light"))
+    sheet += svg.HStack(card(svg.themes.get("default").dark), card("default"))
     pixels = sheet.rasterize()
     assert pixels[5, 5, :3].sum() < 0.5 and pixels[5, 25, :3].sum() > 2.9
     assert "role-" not in sheet.to_string().split("</style>")[-1]

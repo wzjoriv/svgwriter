@@ -8,7 +8,13 @@ from svgwriter.errors import ThemeError
 from svgwriter.model.theme.sheet import STYLE_ID
 
 
-def _themed(theme: str = "dark") -> svg.Document:
+DARK = svg.themes.get("default").dark
+SIDES = {"default": svg.themes.get("default"), "default-dark": DARK, "paper": svg.themes.get("paper"),
+         "noir": svg.themes.get("paper").dark, "print": svg.themes.get("print"), "mono": svg.themes.get("mono"),
+         "alucard": svg.themes.get("dracula").light}
+
+
+def _themed(theme: str | svg.Theme = DARK) -> svg.Document:
     doc = svg.Document(60, 40, theme=theme)
     doc.rect(0, 0, 60, 40).as_role("background")
     doc.rect(10, 10, 40, 20).as_role("box")
@@ -16,8 +22,8 @@ def _themed(theme: str = "dark") -> svg.Document:
     return doc
 
 
-def _inline(theme: str = "dark") -> svg.Document:
-    styles = svg.themes.get(theme)
+def _inline(theme: str | svg.Theme = DARK) -> svg.Document:
+    styles = svg.Theme.of(theme)
     doc = svg.Document(60, 40)
     doc.rect(0, 0, 60, 40, style=styles.style("background"))
     doc.rect(10, 10, 40, 20, style=styles.style("box"))
@@ -43,7 +49,7 @@ class TestSheet:
         assert [e.tag for e in svg.io.parse(doc.to_string())][:2] == ["title", "style"]
 
     def test_restyle_parsed_document(self) -> None:
-        parsed = svg.Document.from_string(_themed("dark").to_string(), theme="light")
+        parsed = svg.Document.from_string(_themed(DARK).to_string(), theme="default")
         text = parsed.to_string()
         assert text.count("<style") == 1 and svg.themes.get("default").palette.surface.hex in text
         assert svg.themes.get("default").dark.palette.surface.hex in str(parsed.root[0])
@@ -69,9 +75,14 @@ class TestSheet:
 
 
 class TestRenderers:
-    @pytest.mark.parametrize("theme", ["light", "dark", "paper", "print", "mono"])
-    def test_png_matches_inline_styles(self, theme: str) -> None:
-        assert np.array_equal(_themed(theme).rasterize(), _inline(theme).rasterize())
+    @pytest.mark.parametrize("name", SIDES)
+    def test_png_matches_inline_styles(self, name: str) -> None:
+        assert np.array_equal(_themed(SIDES[name]).rasterize(), _inline(SIDES[name]).rasterize())
+
+    def test_a_color_scheme_rasterizes_as_its_side(self) -> None:
+        doc = _themed("paper")
+        doc.color_scheme = "dark"
+        assert np.array_equal(doc.rasterize(), _inline(SIDES["noir"]).rasterize())
 
     def test_pdf_matches_inline_styles(self) -> None:
         pytest.importorskip("skia")
@@ -98,7 +109,7 @@ class TestUnknownRoles:
             doc.to_string()
 
     def test_as_role_fails_early_in_a_document(self) -> None:
-        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'dark' has no role 'boxx'; did you mean"):
+        with pytest.raises(ThemeError, match=r"as_role\('boxx'\): theme 'default' has no role 'boxx'; did you mean"):
             svg.Document(10, 10, color_scheme="dark").rect(0, 0, 1, 1).as_role("boxx")
 
     def test_as_role_fails_early_under_an_active_theme(self) -> None:

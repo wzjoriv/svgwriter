@@ -13,8 +13,13 @@ pytestmark = pytest.mark.pure
 CODE_SHAPES = ("code.background", "code.highlight")
 """Code roles drawn as shapes, not text, though they inherit the ``code`` role's font."""
 
-BUILTINS = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
-            "one-light", "sketch")
+FAMILIES = ("default", "paper", "print", "mono", "brutalist", "dracula", "one", "sketch")
+LOOKS: dict[str, svg.Theme] = {}
+for _name in FAMILIES:
+    for _scheme in ("light", "dark"):
+        LOOKS.setdefault(svg.themes.get(_name).side(_scheme).label, svg.themes.get(_name).side(_scheme))
+BUILTINS = tuple(LOOKS)
+"""Every distinct look the built-in themes give, by label: Default, Default Dark, Paper, Noir, ..."""
 AA_TEXT = 4.5
 AA_LARGE_TEXT = 3.0
 LARGE_TEXT_PX = 24.0
@@ -66,14 +71,14 @@ class TestFonts:
 class TestTheme:
     @pytest.mark.parametrize("name", BUILTINS)
     def test_builtins_resolve_every_role(self, name: str) -> None:
-        theme = svg.themes.get(name)
-        assert theme.name == name and set(svg.themes.list()) >= set(BUILTINS)
+        theme = LOOKS[name]
+        assert theme.label == name and set(svg.themes.list()) >= set(FAMILIES) and len(LOOKS) == 12
         for role in theme.roles:
             assert theme.style(role)
 
     @pytest.mark.parametrize("name", BUILTINS)
     def test_builtin_text_meets_wcag_aa(self, name: str) -> None:
-        theme = svg.themes.get(name)
+        theme = LOOKS[name]
         p = theme.palette
 
         def contrast(a: svg.Color, b: svg.Color) -> float:
@@ -94,7 +99,7 @@ class TestTheme:
 
     @pytest.mark.parametrize("name", BUILTINS)
     def test_builtin_themes_are_distinct(self, name: str) -> None:
-        styles = {other: (svg.themes.get(other).style("title")["fill"].hex, svg.themes.get(other).palette.surface.hex)
+        styles = {other: (LOOKS[other].style("title")["fill"].hex, LOOKS[other].palette.surface.hex)
                   for other in BUILTINS}
         assert list(styles.values()).count(styles[name]) == 1
 
@@ -149,13 +154,15 @@ class TestTheme:
 
     def test_of_and_equality(self) -> None:
         dark = svg.themes.get("default").dark
-        assert svg.Theme.of(dark) is dark and svg.Theme.of("dark") is dark
+        assert svg.Theme.of(dark) is dark and svg.Theme.of("default").dark is dark
+        with pytest.raises(KeyError, match="theme 'dark' is now theme='default', color_scheme='dark'"):
+            svg.Theme.of("dark")
         with pytest.raises(TypeError):
             svg.Theme.of(3)  # type: ignore[arg-type]
         with pytest.raises(KeyError):
             svg.themes.get("nope")
         assert dark == dark.replace() and dark != svg.themes.get("default") and dark != "dark"
-        assert repr(dark) == "Theme('dark')"
+        assert repr(svg.themes.get("paper")) == "Theme('paper')"
 
     def test_custom_theme_from_scratch(self) -> None:
         palette = dict(svg.themes.get("default").palette.sources)
@@ -172,7 +179,7 @@ class TestContext:
             with dark:
                 assert svg.Theme.current() is dark
             assert svg.Theme.current() is dark
-        assert svg.Theme.current().name == "light"
+        assert svg.Theme.current().name == "default"
 
     def test_threads_are_independent(self) -> None:
         seen: list[str] = []
@@ -180,7 +187,7 @@ class TestContext:
             worker = threading.Thread(target=lambda: seen.append(svg.Theme.current().name))
             worker.start()
             worker.join()
-        assert seen == ["light"]
+        assert seen == ["default"]
 
 
 class TestRobustness:
@@ -208,7 +215,7 @@ class TestRobustness:
         finally:
             inner.__exit__(None, None, None)
             outer.__exit__(None, None, None)
-        assert svg.Theme.current().name == "light"
+        assert svg.Theme.current().name == "default"
 
     def test_exit_without_enter_raises(self) -> None:
         with pytest.raises(ThemeError, match="not active"):
@@ -238,7 +245,7 @@ class TestTypeScale:
 
     @pytest.mark.parametrize("name", BUILTINS)
     def test_every_builtin_has_the_text_roles(self, name: str) -> None:
-        theme = svg.themes.get(name)
+        theme = LOOKS[name]
         for role in ("body", "quote", "list", "link", "footnote", *(f"heading.{n}" for n in range(1, 7))):
             assert theme.style(role)["font-size"]
 

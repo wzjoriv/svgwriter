@@ -184,7 +184,7 @@ def test_palette_names_follow_the_document_theme_when_written() -> None:
 
 def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
     class Night(svg.video.Scene):
-        width, height, theme = 100, 100, "dark"
+        width, height, theme = 100, 100, svg.themes.get("default").dark
 
         def build(self, doc: svg.Document) -> None:
             doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))

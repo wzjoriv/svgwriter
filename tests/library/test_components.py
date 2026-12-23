@@ -313,8 +313,8 @@ class NotebookBadge(svg.Group):
         self.add(svg.text(label, x=size / 2, y=size * 0.65, text_anchor="middle", style="font-weight: bold"))
 
 
-@pytest.mark.parametrize("theme", ["light", "dark"])
-def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str) -> None:
+@pytest.mark.parametrize("theme", ["default", svg.themes.get("default").dark])
+def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str | svg.Theme) -> None:
     badge = NotebookBadge("A")
     doc = svg.Document(60, 40, theme=theme)
     doc.add(badge).translate(4, 4)

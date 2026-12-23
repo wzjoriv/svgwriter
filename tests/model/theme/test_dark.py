@@ -6,42 +6,62 @@ import svgwriter as svg
 from svgwriter.errors import ThemeError
 
 LIGHT = svg.themes.get("default")
-PAIRED = LIGHT.replace(dark="dark")
+DARK = LIGHT.dark
+PAIRED = svg.themes.get("print").replace(name="duo", dark="paper")
 DARK_BG = "#111827"
 
 
-def _document(theme: svg.Theme = PAIRED) -> svg.Document:
-    doc = svg.Document(40, 20, theme=theme)
+def _document(theme: svg.Theme = LIGHT, color_scheme: str | None = "auto") -> svg.Document:
+    doc = svg.Document(40, 20, theme=theme, color_scheme=color_scheme)
     doc.rect(0, 0, 40, 20).as_role("background")
     doc.circle(10, 10, 5).as_role("shape")
     return doc
 
 
+def test_every_builtin_family_has_both_sides() -> None:
+    assert DARK is not None and DARK.label == "Default Dark" and DARK.is_dark and DARK.light is LIGHT
+    assert DARK.palette.background.hex == DARK_BG and LIGHT.side("dark") is DARK and DARK.side("dark") is DARK
+    assert svg.themes.get("paper").side("dark").label == "Noir"
+    assert svg.themes.get("dracula").is_dark and svg.themes.get("dracula").side("light").label == "Alucard"
+    assert svg.themes.get("dracula").dark is None and svg.themes.get("dracula").light.label == "Alucard"
+    assert (svg.themes.get("one").label, svg.themes.get("one").dark.label) == ("One Light", "One Dark")
+    assert svg.themes.get("mono").side("dark").label == "Default Dark"
+
+
 def test_pairing_forms() -> None:
-    assert PAIRED.dark is svg.themes.get("default").dark and LIGHT.dark is None
+    assert PAIRED.dark is not None and PAIRED.dark.label == "Noir"
+    assert PAIRED.dark.dimensions == PAIRED.dimensions
     soft = svg.themes.get("paper").replace(dark={"palette": {"background": "#2b2620"}})
     assert soft.dark.palette.background.hex == "#2b2620" and soft.dark.dark is None
     assert soft.replace(palette={"primary": "red"}).dark.palette.primary.hex == "#ff0000"
     assert PAIRED.replace(dark="none").dark is None and PAIRED.replace(name="x").dark is PAIRED.dark
-    assert PAIRED != LIGHT and PAIRED == LIGHT.replace(dark="dark")
+    assert PAIRED != svg.themes.get("print") and PAIRED == svg.themes.get("print").replace(name="duo", dark="paper")
 
 
 def test_pairing_errors_suggest() -> None:
-    with pytest.raises(ThemeError, match="dark: unknown theme 'drak'; did you mean 'dark'"):
-        LIGHT.replace(dark="drak")
+    with pytest.raises(ThemeError, match="dark: unknown theme 'papr'; did you mean 'paper'"):
+        LIGHT.replace(dark="papr")
     with pytest.raises(ThemeError, match="dark: unknown key 'palete'; did you mean 'palette'"):
         LIGHT.replace(dark={"palete": {}})
-    with pytest.raises(ThemeError, match="paired with a dark theme of its own"):
-        LIGHT.replace(dark=PAIRED)
+    with pytest.raises(ThemeError, match="dark.dimensions: a dark side keeps the dimensions"):
+        svg.Theme.from_toml("[dark.dimensions]\nradius = 2\n")
 
 
-def test_svg_has_the_media_query_and_notebook_hosts() -> None:
+def test_the_theme_shows_as_it_is_unless_a_side_is_chosen() -> None:
+    plain = _document(color_scheme=None)
+    assert plain.color_scheme is None and "prefers-color-scheme" not in plain.to_string()
+    assert DARK_BG not in plain.to_string()
+    dark = _document(color_scheme="dark").to_string()
+    assert "prefers-color-scheme" not in dark and DARK_BG in dark
+    assert "prefers-color-scheme" not in _document(svg.themes.get("dracula"), None).to_string()
+
+
+def test_auto_has_the_media_query_and_notebook_hosts() -> None:
     text = _document().to_string()
     light, media = text.index(".role-background { fill:#ffffff"), text.index("@media (prefers-color-scheme: dark) {")
     assert light < media and f".role-background {{ fill:{DARK_BG} }}" in text[media:]
     assert 'body.vscode-dark .role-background, body[data-jp-theme-light="false"] .role-background' in text
     assert 'body.vscode-light .role-shape, body[data-jp-theme-light="true"] .role-shape { fill:#0f766e }' in text
-    assert "prefers-color-scheme" not in _document(LIGHT).to_string()
 
 
 def test_notebook_output_keeps_the_query_over_light_attributes() -> None:
@@ -63,17 +83,18 @@ def test_raster_picks_light_unless_dark_is_chosen() -> None:
 
 
 def test_files_round_trip_the_pairing() -> None:
-    named = LIGHT.replace(name="duo", dark="dark")
-    assert 'dark = "dark"' in named.to_toml() and svg.Theme.from_toml(named.to_toml()) == named
-    custom = LIGHT.replace(name="duo", dark={"palette": {"background": "#000000"}, "roles": {"line": {"stroke-width": 3}}})
+    assert 'dark = "paper"' in PAIRED.to_toml() and svg.Theme.from_toml(PAIRED.to_toml()) == PAIRED
+    custom = LIGHT.replace(name="duo", dark={"label": "Duo Night", "palette": {"background": "#000000"},
+                                             "roles": {"line": {"stroke-width": 3}}})
     text = custom.to_toml()
     assert '[dark.palette]\nbackground = "#000000"' in text and "[dark.roles.line]" in text
-    assert svg.Theme.from_toml(text) == custom
+    assert 'label = "Duo Night"' in text and svg.Theme.from_toml(text) == custom
+    assert svg.Theme.from_toml(text).dark.label == "Duo Night"
     with pytest.raises(ThemeError, match="dark: unknown key 'role'; did you mean 'roles'"):
         svg.Theme.from_toml("[dark.role.box]\nfill = 'red'\n")
 
 
-def test_reopened_paired_drawing_keeps_its_light_side() -> None:
+def test_reopened_drawing_keeps_its_light_side() -> None:
     text = _document().to_string()
     reopened = svg.Document(root=svg.io.parse(text))
     assert str(reopened.theme.style("shape")["fill"]) == "#0f766e"

@@ -28,7 +28,7 @@ def drawing() -> svg.Document:
 
 def test_mix_in_oklch_from_python_and_toml_agree():
     python = theme().palette.blend
-    toml = svg.Theme.from_toml('name = "w"\nextends = "light"\n[palette]\nprimary = "oklch(0.7 0.25 30)"\n'
+    toml = svg.Theme.from_toml('name = "w"\nextends = "default"\n[palette]\nprimary = "oklch(0.7 0.25 30)"\n'
                                f'accent = "{P3_RED}"\nblend = "=mix({{palette.primary}}, {{palette.accent}}, 0.5, \'oklch\')"\n')
     assert toml.palette.blend.hex == python.hex
     assert python.hex != theme().palette.primary.mix(theme().palette.accent).hex

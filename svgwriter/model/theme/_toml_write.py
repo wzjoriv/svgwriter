@@ -299,6 +299,9 @@ def _write_side(theme: Theme, base: Theme | None, root: _Table, scheme: str) -> 
             return
     side = theme.side(scheme)
     own = theme.replace(dark="none", light="none")
+    if isinstance(base_source, Mapping) and "link" not in base_source:
+        inherited = {key: value for key, value in base_source.items() if key != "label"}
+        own = own.replace(**{scheme: inherited}).side(scheme)
     table = root.child(scheme, super_table=True)
     if side.label != f"{theme.label} {scheme.title()}":
         table.put("label", side.label, side.label)

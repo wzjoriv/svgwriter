@@ -37,12 +37,12 @@ def test_markup_without_ids_is_only_made_ascii():
 
 
 def test_theme_role_classes_are_scoped_per_drawing():
-    def themed(name: str) -> str:
+    def themed(name: str | svg.Theme) -> str:
         doc = svg.Document(width=60, height=30, theme=name)
         doc.text("Hi", x=5, y=20).as_role("title")
         return doc._repr_svg_()
 
-    dark, light = themed("dark"), themed("light")
+    dark, light = themed(svg.themes.get("default").dark), themed("default")
     classes = [set(re.findall(r'class="([^"]+)"', markup)) for markup in (dark, light)]
     assert not classes[0] & classes[1]
     for markup, names in zip((dark, light), classes, strict=True):

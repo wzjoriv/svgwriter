@@ -101,9 +101,9 @@ class TestRegistry:
                                     (svg.Project.presets, svg.registry.project_preset)):
             assert catalog.list() == registry.list() and not hasattr(catalog, "register")
             assert catalog.get(catalog.list()[0]) is registry.get(registry.list()[0])
-        assert svg.themes.default.dark is svg.themes.get("default").dark and "dark" in dir(svg.themes)
-        with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'dark'"):
-            svg.themes.drak  # noqa: B018
+        assert svg.themes.paper is svg.themes.get("paper") and "paper" in dir(svg.themes)
+        with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'paper'"):
+            svg.themes.papr  # noqa: B018
         assert not hasattr(svg.formats, "register") and not hasattr(svg.formats, "unregister")
 
 
@@ -141,8 +141,8 @@ def test_every_access_style_raises_the_same_error() -> None:
         assert str(raised.value) == expected
     with pytest.raises(AttributeError, match="did you mean 'glow'"):
         svg.filters.glowy  # noqa: B018
-    with pytest.raises(KeyError, match="unknown theme 'drak'; did you mean 'dark'"):
-        svg.themes.get("drak")
+    with pytest.raises(KeyError, match="unknown theme 'papr'; did you mean 'paper'"):
+        svg.themes.get("papr")
     assert not hasattr(element.effect, "neonn") and getattr(svg.filters, "glowy", None) is None
 
 

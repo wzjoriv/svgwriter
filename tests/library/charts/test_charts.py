@@ -182,8 +182,8 @@ def _has(name: str) -> bool:
 
 
 @pytest.mark.parametrize("kind", KINDS)
-@pytest.mark.parametrize("theme", ["light", "dark"])
-def test_a_chart_shown_in_a_notebook_reopens_as_itself(kind: str, theme: str) -> None:
+@pytest.mark.parametrize("theme", ["default", svg.themes.get("default").dark])
+def test_a_chart_shown_in_a_notebook_reopens_as_itself(kind: str, theme: str | svg.Theme) -> None:
     chart = KINDS[kind]()
     doc = svg.Document(400, 260, theme=theme)
     doc.add(chart)
