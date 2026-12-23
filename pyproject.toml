@@ -113,7 +113,7 @@ docs = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.31.5",
+    "stubpy>=1.33.0",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
