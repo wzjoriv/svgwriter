@@ -4,8 +4,8 @@ The core of svgwriter installs with everything it needs. Extras add the librarie
 install several at once with a comma, `"pysvgwriter[office,plot]"`. A feature whose extra is missing raises an
 error naming the command that adds it, and `svgwriter doctor` lists what is installed ({doc}`installation`).
 
-svgwriter itself does not run in Pyodide (in the browser) yet, as skia-python has no Pyodide build. Extras
-marked **Not in Pyodide** need something the browser cannot provide, so they will not work there even then.
+svgwriter runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
+with micropip). Extras marked **Not in Pyodide** need something the browser cannot provide.
 
 
 - **3d**: 3D worlds drawn as vector SVG ({doc}`../guides/3d`), with numpy and pillow.
@@ -29,7 +29,8 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   ::::
 
 - **clipboard**: `svg.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
-  **Not in Pyodide**: no system clipboard yet.
+  In Pyodide the page's clipboard needs nothing extra: copy from a click or key press, and paste with
+  `await svg.clipboard.paste_async()`, which the browser may ask the user to allow.
 
   ::::{tab-set}
   :sync-group: installer
