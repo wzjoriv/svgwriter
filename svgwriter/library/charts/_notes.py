@@ -10,15 +10,16 @@ from typing import Any
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._roles import themed_role
 from ...model.elements.core import Element
 from ...model.elements.shapes import Line as LineShape
 from ...model.elements.shapes import Path, Rect
 from ._constants import AXIS_GAP, NOTE_ARROW, NOTE_CLEAR, NOTE_HEAD, NOTE_HEAD_ANGLE, NOTE_OFFSET
 from ._data import times_of
-from ._frame import Axes, Frame, locate
 from ._plot import PlotLayer
+from ._plot_area import Axes, PlotArea, locate
 from ._scale import seconds
-from ._style import font_size, role, text
+from ._style import font_size, text
 
 __all__ = ["Annotation", "Band", "Note", "Rule"]
 
@@ -112,20 +113,20 @@ class Rule(Annotation):
         _one(self.x, self.y, "Rule")
         return _wants(self.x), _wants(self.y)
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         _one(self.x, self.y, "Rule")
         size = font_size("chart.note")
         if self.y is not None:
-            at = frame.top + float(locate(frame.y, [self.y])[0])
-            marks: list[Element] = [role(LineShape(frame.left, at, frame.left + frame.width, at), "chart.rule")]
+            at = area.top + float(locate(area.y, [self.y])[0])
+            marks: list[Element] = [themed_role(LineShape(area.left, at, area.left + area.width, at), "chart.rule")]
             if self.label:
-                marks.append(text(self.label, frame.left + frame.width - AXIS_GAP / 2, at - AXIS_GAP / 2,
+                marks.append(text(self.label, area.left + area.width - AXIS_GAP / 2, at - AXIS_GAP / 2,
                                   "chart.note", "end"))
             return marks
-        at = frame.left + float(locate(frame.x, [self.x])[0])
-        marks = [role(LineShape(at, frame.top, at, frame.top + frame.height), "chart.rule")]
+        at = area.left + float(locate(area.x, [self.x])[0])
+        marks = [themed_role(LineShape(at, area.top, at, area.top + area.height), "chart.rule")]
         if self.label:
-            marks.append(text(self.label, at + AXIS_GAP / 2, frame.top + size, "chart.note"))
+            marks.append(text(self.label, at + AXIS_GAP / 2, area.top + size, "chart.note"))
         return marks
 
 
@@ -163,19 +164,19 @@ class Band(Annotation):
         span = self._span()
         return (_wants(span), None) if self.x is not None else (None, _wants(span))
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         low, high = self._span()
         if self.y is not None:
-            a, b = (frame.top + float(p) for p in locate(frame.y, [low, high]))
-            left, top = frame.left, min(a, b)
-            box = Rect(left, top, frame.width, abs(b - a))
+            a, b = (area.top + float(p) for p in locate(area.y, [low, high]))
+            left, top = area.left, min(a, b)
+            box = Rect(left, top, area.width, abs(b - a))
         else:
-            scale = frame.x
-            a, b = (frame.left + float(p) for p in locate(scale, [low, high]))
+            scale = area.x
+            a, b = (area.left + float(p) for p in locate(scale, [low, high]))
             half = getattr(scale, "step", 0.0) / 2
-            left, top = min(a, b) - half, frame.top
-            box = Rect(left, top, abs(b - a) + 2 * half, frame.height)
-        marks: list[Element] = [role(box, "chart.band")]
+            left, top = min(a, b) - half, area.top
+            box = Rect(left, top, abs(b - a) + 2 * half, area.height)
+        marks: list[Element] = [themed_role(box, "chart.band")]
         if self.label:
             marks.append(text(self.label, left + AXIS_GAP / 2, top + font_size("chart.note"),
                               "chart.note"))
@@ -214,9 +215,9 @@ class Note(Annotation):
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         return _wants(self.x), _wants(self.y)
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
-        px = frame.left + float(locate(frame.x, [self.x])[0])
-        py = frame.top + float(locate(frame.y, [self.y])[0])
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
+        px = area.left + float(locate(area.x, [self.x])[0])
+        py = area.top + float(locate(area.y, [self.y])[0])
         dx, dy = (float(value) for value in self.offset)
         size = font_size("chart.note")
         tx, ty = px + dx, py + dy
@@ -232,5 +233,5 @@ class Note(Annotation):
                      ey - NOTE_HEAD * (uy * math.cos(a) + ux * math.sin(a))) for a in (turn, -turn)]
             data = (f"M{sx:.2f} {sy:.2f} L{ex:.2f} {ey:.2f} M{head[0][0]:.2f} {head[0][1]:.2f} "
                     f"L{ex:.2f} {ey:.2f} L{head[1][0]:.2f} {head[1][1]:.2f}")
-            marks.insert(0, role(Path(data), "chart.arrow"))
+            marks.insert(0, themed_role(Path(data), "chart.arrow"))
         return marks

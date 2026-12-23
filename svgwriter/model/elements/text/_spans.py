@@ -63,7 +63,7 @@ if TYPE_CHECKING:
 __all__ = ["TRef", "TSpan"]
 
 
-class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, _TextPositioning, tag="tspan", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
+class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, _TextPositioning, tag="tspan", category=Category.TEXT_CONTENT, content_model=ContentModel.MIXED):
     """``<tspan>``: a sub-run of text with its own position or style.
 
     Parameters

@@ -8,11 +8,12 @@ from collections.abc import Collection
 from typing import Any
 
 from ..._internal._component import component
+from ..._internal._roles import role_name
 from ..._internal._typography._fonts import font_size
 from ...model.elements import Element, Group
 from ._constants import CODE_PADDING, CODE_RADIUS, LINE_HEIGHT, TAB_SIZE
 from ._highlight import Token, split
-from ._lines import CodeLook, draw_lines, role
+from ._lines import CodeLook, draw_lines
 
 __all__ = ["CodeBlock", "highlighted_lines"]
 
@@ -160,7 +161,7 @@ class CodeBlock(Group):
                         int(self.start), highlighted_lines(self.highlight), bool(self.background),
                         float(self.corner_radius), float(self.min_width))
         drawn, _, _ = draw_lines(self._tokens(), look)
-        body = Group(*drawn).as_role(role("text"))
+        body = Group(*drawn).as_role(role_name("code"))
         if given_size is not None:
             body.set("font-size", size)
         if given_family is not None:

@@ -72,7 +72,7 @@ __all__ = ["Image"]
 
 
 class Image(
-    GraphicsElement, XLinkAttributes, Positioned, tag="image", category=Category.GRAPHICS, content=ContentModel.ELEMENTS
+    GraphicsElement, XLinkAttributes, Positioned, tag="image", category=Category.GRAPHICS, content_model=ContentModel.ELEMENTS
 ):
     """``<image>``: embedded pixels (numpy) or a linked file.
 

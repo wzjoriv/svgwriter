@@ -1,5 +1,5 @@
 """
-The plot area of charts with axes: what each axis shows (``Axes``), the fitted area (``Frame``), and merging axes.
+The plot area of charts with axes: what each axis shows (``Axes``), the fitted area (``PlotArea``), and merging axes.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from ._parts import axis_space, draw_axis, rotated_reach
 from ._scale import BandScale, Scale, ScaleName, make_scale
 from ._style import font_size, text_width
 
-__all__ = ["Axes", "Frame", "locate", "merge_axes"]
+__all__ = ["Axes", "PlotArea", "locate", "merge_axes"]
 
 
 @dataclass(frozen=True)
@@ -108,7 +108,7 @@ def locate(scale: Scale, values: Any) -> np.ndarray:
 
 
 @dataclass(frozen=True)
-class Frame:
+class PlotArea:
     """A plot area inside a chart of a given size, with the scales of its axes in drawing units."""
 
     left: float
@@ -121,7 +121,7 @@ class Frame:
 
     @classmethod
     def fit(cls, width: float, height: float, x: Axes, y: Axes, *, right: Axes | None = None, top: float = 0.0,
-            room: float = 0.0) -> Frame:
+            room: float = 0.0) -> PlotArea:
         """The largest area whose tick labels and axis titles fit *width* by *height*; *room* is kept at the right."""
         size = font_size("chart.tick")
         left = axis_space(y.build(1.0, 0.0), "left", y.label)
@@ -145,7 +145,7 @@ class Frame:
         right_scale = right.build(plot_height, 0.0) if right is not None else None
         return cls(left, top, plot_width, plot_height, x_scale, y_scale, right_scale)
 
-    def on_right(self) -> Frame:
+    def on_right(self) -> PlotArea:
         """The same area with the right axis as its y scale, for layers drawn against it."""
         if self.right_y is None:
             raise ValueError("the plot has no right axis")

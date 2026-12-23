@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overlo
 
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
-from ...._internal._component import CALL, MADE_BY, declare, to_plain
+from ...._internal._component import CALL, MADE_BY, declare, guard_renamed, to_plain
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -111,7 +111,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     _id_owner: Element | None = None
     namespace: ClassVar[str | None] = None
     category: ClassVar[Category] = Category.OTHER
-    content: ClassVar[ContentModel] = ContentModel.ELEMENTS
+    content_model: ClassVar[ContentModel] = ContentModel.ELEMENTS
     _registry: ClassVar[dict[str, type[Element]]] = {}
     _forward_common = staticmethod(forward_common)
     _z_attribute: ClassVar[bool] = False
@@ -122,7 +122,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         *,
         tag: str | None = None,
         category: Category | None = None,
-        content: ContentModel | None = None,
+        content_model: ContentModel | None = None,
         native: Mapping[str, Callable[..., Any]] | None = None,
         **kwargs: Any,
     ) -> None:
@@ -136,8 +136,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         super().__init_subclass__(**kwargs)
         if category is not None:
             cls.category = category
-        if content is not None:
-            cls.content = content
+        if content_model is not None:
+            cls.content_model = content_model
         if tag is not None:
             cls.tag = tag
             Element._registry[tag] = cls
@@ -167,6 +167,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             self.z_index = extra.pop("z_index")  # type: ignore[assignment]
         if "z" in extra and not self._z_attribute:
             raise TypeError(f"{type(self).__name__}() takes z_index= for the drawing order (z is the light position of fePointLight and feSpotLight)")
+        if extra:
+            guard_renamed(type(self), extra)
         for name in extra:
             key = svg_name(name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):

@@ -9,7 +9,7 @@ import importlib
 import inspect
 import weakref
 from collections.abc import Callable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Final, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
 from ._pictured import Pictured
@@ -24,7 +24,8 @@ else:
     def dataclass_transform(**_: Any) -> Any:
         return lambda function: function
 
-__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "Preview", "FunctionComponent", "Maker", "record_calls"]
+__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker",
+           "guard_renamed", "record_calls"]
 
 R = TypeVar("R", bound="Element")
 C = TypeVar("C", bound=type)
@@ -36,8 +37,9 @@ MADE_BY = "_component_made_by"
 _NAME = "_component_name"
 _CATEGORY = "_component_category"
 _PREVIEW = "_component_preview"
+_TAGS = "_component_tags"
 _RECORDS = "_component_records"
-_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.frames",
+_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.mockups",
                     "svgwriter.library.code", "svgwriter.library.fonts._emoji", "svgwriter.library.icons",
                     "svgwriter.model.layout",
                     "svgwriter.formats.export._office._pptx_text", "svgwriter.library.scene3d.view")
@@ -93,6 +95,7 @@ class FunctionComponent(Generic[P, R], Pictured):
         self.function = function
         self.name = name
         self.category: str | None = None
+        self.tags: tuple[str, ...] = ()
         self.preview: Any = None
 
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R:
@@ -166,3 +169,75 @@ def record_calls(cls: type) -> None:
 
     setattr(__init__, _RECORDS, True)
     type.__setattr__(cls, "__init__", __init__ if own else mark_inherited(__init__))
+
+
+def _log_scale(log: Any) -> str:
+    return "log" if log else "linear"
+
+
+def _dark_scheme(dark: Any) -> str:
+    return "dark" if dark else "auto"
+
+
+def _camera_shape(notch: Any) -> str | None:
+    return "island" if notch else None
+
+
+RENAMED_PARAMETERS: Final[dict[str, dict[str, str | tuple[str, Callable[[Any], Any]]]]] = {
+    "Layout": {"radius": "corner_radius", "measure": "sizing"},
+    "Star": {"sides": "points"},
+    "RegularPolygon": {"r": "radius"},
+    "RoundedRect": {"radius": "corner_radius"},
+    "Bar": {"horizontal": ("direction", lambda on: "horizontal" if on else "vertical"),
+            "log": ("value_scale", _log_scale)},
+    "Line": {"log": ("value_scale", _log_scale)},
+    "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Axis": {"log": ("scale", _log_scale)},
+    "ColorBar": {"ramp": "colormap"},
+    "Mockup": {"screen": "size", "radius": "corner_radius", "dark": ("color_scheme", _dark_scheme)},
+    "Phone": {"notch": ("shape", _camera_shape)},
+    "Browser": {"url": "address"},
+}
+"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.
+
+A ``(name, convert)`` pair also converts the saved value. Passing a former name to the class raises an error
+naming the current one (:func:`guard_renamed`)."""
+_GUARDS: dict[type, dict[str, str | tuple[str, Callable[[Any], Any]]]] = {}
+"""Each class's former keyword names with their current ones, its svgwriter ancestors' included, filled on demand."""
+
+
+def guard_renamed(cls: type, keywords: Mapping[str, Any]) -> None:
+    """Raise a TypeError naming the current keyword when *keywords* holds a former parameter name of *cls*.
+
+    Raises
+    ------
+    TypeError
+        For a name in :data:`RENAMED_PARAMETERS` for *cls* or one of its svgwriter ancestors.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> try:
+    ...     svg.VStack(radius=4)
+    ... except TypeError as error:
+    ...     print(error)
+    VStack() takes corner_radius= (formerly radius=)
+    """
+    renames = _GUARDS.get(cls)
+    if renames is None:
+        renames = {}
+        for klass in reversed(cls.__mro__):
+            if _internal(klass):
+                renames.update(RENAMED_PARAMETERS.get(klass.__qualname__, {}))
+        _GUARDS[cls] = renames
+    if not renames:
+        return
+    for name, value in keywords.items():
+        rename = renames.get(name)
+        if rename is None:
+            continue
+        if isinstance(rename, tuple):
+            new, convert = rename
+            raise TypeError(f"{cls.__name__}() takes {new}={convert(value)!r} (formerly {name}={value!r})")
+        raise TypeError(f"{cls.__name__}() takes {rename}= (formerly {name}=)")

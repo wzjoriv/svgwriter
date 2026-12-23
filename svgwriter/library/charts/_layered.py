@@ -12,9 +12,9 @@ from ..._internal._component import component
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ._constants import CHART_HEIGHT, CHART_WIDTH, HELD, PLOT
-from ._frame import Axes, Frame, merge_axes
 from ._parts import Legend, label_step
 from ._plot import Chart, PlotLayer
+from ._plot_area import Axes, PlotArea, merge_axes
 from ._style import highlighted
 
 __all__ = ["Plot", "share"]
@@ -225,14 +225,14 @@ class Plot(Chart):
         right = self._on_right()
         x, y, side = self._merged()
         rooms = [layer._room() for layer in layers]
-        frame = Frame.fit(float(self.width), float(self.height), x, y, right=side,
+        area = PlotArea.fit(float(self.width), float(self.height), x, y, right=side,
                           top=max(room[0] for room in rooms), room=max(room[1] for room in rooms))
-        drawn = frame.axes(x, y, side)
+        drawn = area.axes(x, y, side)
         if side is None:
             drawn.append(Group())
         start = 0
         for index, layer in enumerate(layers):
-            layer._place(self, frame.on_right() if index in right else frame, start)
+            layer._place(self, area.on_right() if index in right else area, start)
             drawn.append(layer)
             start += len(layer.series_names())
         fields = vars(self)

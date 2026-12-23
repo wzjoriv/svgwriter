@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._roles import themed_role
 from ...model import batch
 from ...model.elements.core import Element
 from ...model.elements.shapes import Line as LineShape
@@ -23,11 +24,11 @@ from ._constants import (
     VALUE_ROOM,
 )
 from ._data import plain, times_of, values_of
-from ._frame import Axes, Frame, locate
 from ._parts import ColorBar, label_step
 from ._plot import Chart, nan_range, value_text
+from ._plot_area import Axes, PlotArea, locate
 from ._scale import seconds
-from ._style import font_size, role, series_role, text
+from ._style import font_size, series_role, text
 
 __all__ = ["Histogram", "Scatter"]
 
@@ -163,12 +164,12 @@ class Scatter(Chart):
             x = value_axes(self.x_scale == "log", *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
         return x, value_axes(self.y_scale == "log", *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         xs, ys, shown = self._points()
-        across = locate(frame.x, [x for x, ok in zip(xs, shown, strict=True) if ok]) if isinstance(xs, list) \
-            else frame.x.map(xs[shown])
-        px = frame.left + across
-        py = frame.top + frame.y.map(ys[shown])
+        across = locate(area.x, [x for x, ok in zip(xs, shown, strict=True) if ok]) if isinstance(xs, list) \
+            else area.x.map(xs[shown])
+        px = area.left + across
+        py = area.top + area.y.map(ys[shown])
         diameters: Any = SCATTER_SIZE if self.size is None else self.size
         if not np.isscalar(diameters):
             amounts = values_of(diameters, "Scatter", "size")
@@ -187,7 +188,7 @@ class Scatter(Chart):
         elif self.color is not None:
             fill = self.color
         dots = batch.points(px, py, diameters, opacity=SCATTER_OPACITY)
-        role(dots, series_role(start))
+        themed_role(dots, series_role(start))
         if fill is not None:
             dots.set(fill=fill)
         return [dots]
@@ -287,15 +288,15 @@ class Histogram(Chart):
     def _room(self) -> tuple[float, float]:
         return (font_size("chart.value") * VALUE_ROOM if self.values else 0.0), 0.0
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         edges, counts = self._counts()
 
         marks: list[Element] = []
-        left = frame.left + frame.x.map(edges[:-1]) + 0.5
-        right = frame.left + frame.x.map(edges[1:]) - 0.5
-        baseline = frame.top + float(frame.y.map(0.0))
+        left = area.left + area.x.map(edges[:-1]) + 0.5
+        right = area.left + area.x.map(edges[1:]) - 0.5
+        baseline = area.top + float(area.y.map(0.0))
         for index, found in enumerate(counts):
-            tops = frame.top + frame.y.map(found)
+            tops = area.top + area.y.map(found)
             for mark in bars(left, tops, np.maximum(right - left, 0.5), baseline - tops, index, None, self.colors, 0,
                               start=start):
                 if len(counts) > 1:
@@ -304,5 +305,5 @@ class Histogram(Chart):
             if self.values:
                 marks += [text(value_text(float(c), self.format), float((a + b) / 2), float(t) - 4, "chart.value",
                                "middle") for a, b, t, c in zip(left, right, tops, found, strict=True) if c]
-        marks.append(role(LineShape(frame.left, baseline, frame.left + frame.width, baseline), "chart.axis"))
+        marks.append(themed_role(LineShape(area.left, baseline, area.left + area.width, baseline), "chart.axis"))
         return marks

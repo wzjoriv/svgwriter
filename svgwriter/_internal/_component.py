@@ -11,7 +11,7 @@ registry in ``_component_registry``. Writing and reading the data is in ``svgwri
 from __future__ import annotations
 
 import functools
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from typing import Any, Final, Protocol, TypeVar, cast, overload
 
 from ._component_behavior import give_parameters, has_parameters, unwrapped
@@ -23,6 +23,7 @@ from ._component_state import (
     CALL,
     CHILD_STATES,
     MADE_BY,
+    RENAMED_PARAMETERS,
     C,
     FunctionComponent,
     Maker,
@@ -31,12 +32,13 @@ from ._component_state import (
     _internal,
     _qualified,
     constructor_signature,
+    guard_renamed,
     record_calls,
 )
 from ._typing import P, dataclass_transform
 
-__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "ComponentRegistry", "Preview", "FunctionComponent",
-           "constructor_signature",
+__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "RENAMED_PARAMETERS", "ComponentRegistry", "Preview",
+           "FunctionComponent", "constructor_signature", "guard_renamed",
            "Maker", "component", "component_class", "declare", "describe_component", "find_maker", "keeps_constructor",
            "listed", "maker_of", "recorded", "record_calls", "saved_name", "to_plain"]
 
@@ -54,10 +56,10 @@ def component(target: C, /) -> C: ...
 @overload
 def component(target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
 @overload
-def component(name: str | None = None, /, *, category: str | None = None,
+def component(name: str | None = None, /, *, category: str | None = None, tags: Iterable[str] = (),
               preview: Preview = None) -> _Decorator: ...
 def component(target: type | Callable[..., Any] | str | None = None, /, *, category: str | None = None,
-              preview: Preview = None) -> Any:
+              tags: Iterable[str] = (), preview: Preview = None) -> Any:
     """Make an element class or a function a component: listed, browsable, and drawn from typed parameters.
 
     On a class (any element class: a :class:`~svgwriter.Group`, an :class:`~svgwriter.Image`, a layout...)
@@ -80,6 +82,9 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
         The function or class, when used bare; or the name saved in files. Defaults to None, the module path.
     category : str, optional
         The group it is listed under in ``svg.components.swatches()``. Defaults to None.
+    tags : iterable of str, optional
+        Finer groups within the category, for ``svg.components.list(category, tag=...)``
+        (``("device",)`` for a phone among the mockups). Defaults to no tags.
     preview : callable or mapping or sequence, optional
         A small preview for the swatch sheet: a function returning it (``lambda: badge("New")``), or keyword
         (a mapping) or positional (a sequence) arguments to call the component with. Defaults to None, which
@@ -153,7 +158,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
             made = COMPONENTS.claim(FunctionComponent(item, name or _qualified(item)), name or _qualified(item))
         else:
             raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
-        describe_component(made, category=category, preview=preview)
+        describe_component(made, category=category, preview=preview, tags=tags)
         return made
 
     if target is None or name is not None:
@@ -179,30 +184,11 @@ def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: 
             COMPONENTS.native(cls, format, writer)
 
 
-RENAMED: Final[dict[str, str]] = {"box": "overlay", "pptx_text": "formats.pptx_text"}
+RENAMED: Final[dict[str, str]] = {
+    "box": "overlay", "pptx_text": "formats.pptx_text",
+    **{f"frames.{name}": f"mockups.{name}" for name in ("phone", "tablet", "laptop", "browser", "window", "editor",
+                                                         "terminal")}}
 """Component names saved by earlier versions, read as their current names."""
-
-def _log_scale(log: Any) -> str:
-    return "log" if log else "linear"
-
-
-RENAMED_PARAMETERS: Final[dict[str, dict[str, str | tuple[str, Callable[[Any], Any]]]]] = {
-    "Layout": {"radius": "corner_radius", "measure": "sizing"},
-    "Star": {"sides": "points"},
-    "RegularPolygon": {"r": "radius"},
-    "RoundedRect": {"radius": "corner_radius"},
-    "Bar": {"horizontal": ("direction", lambda on: "horizontal" if on else "vertical"),
-            "log": ("value_scale", _log_scale)},
-    "Line": {"log": ("value_scale", _log_scale)},
-    "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
-    "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
-    "Axis": {"log": ("scale", _log_scale)},
-    "ColorBar": {"ramp": "colormap"},
-}
-"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.
-
-A ``(name, convert)`` pair also converts the saved value."""
-
 
 def current_parameters(cls: Any, params: dict[str, Any]) -> dict[str, Any]:
     """*params* saved for *cls* with parameter names of earlier versions renamed to the current ones."""

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
+from ..._internal._parts import SAME, unscoped
 from ..elements import Group, Path, Rect
 from ..elements.core import Element
 from ._constants import VISUAL
@@ -240,9 +241,11 @@ class Layout(LayoutBounds):
         edits: dict[str, dict[str, Any]] = {}
         for name, part in self._layout_parts().items():
             drawn = self._part_baseline(name)
-            change = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
-                      for key, value in part.attributes.items()
-                      if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value}
+            change: dict[str, Any] = {}
+            for key, value in part.attributes.items():
+                kept = unscoped(key, value, drawn)
+                if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value and kept is not SAME:
+                    change[key] = kept if kept is None or isinstance(kept, (str, int, float)) else str(kept)
             change.update({key: None for key in drawn if key not in part.attributes and key not in PART_GEOMETRY})
             if change:
                 edits[name] = change

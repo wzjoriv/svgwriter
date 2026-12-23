@@ -59,7 +59,7 @@ if TYPE_CHECKING:
 __all__ = ["FeMerge", "FeMergeNode"]
 
 
-class FeMergeNode(CoreAttributes, tag="feMergeNode", content=ContentModel.ELEMENTS):
+class FeMergeNode(CoreAttributes, tag="feMergeNode", content_model=ContentModel.ELEMENTS):
     """``<feMergeNode>``: one layer of ``feMerge``.
 
     Parameters
