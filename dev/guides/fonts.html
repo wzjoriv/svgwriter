@@ -454,7 +454,7 @@
           <section id="making-fonts">
 <h1>Making fonts<a class="headerlink" href="#making-fonts" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">svg.FontBuilder</span></code> turns drawings into a font: letters from paths, strokes or text outlines, icons on
-private-use code points, kerning pairs, and files in OpenType (<code class="docutils literal notranslate"><span class="pre">.otf</span></code>), TrueType (<code class="docutils literal notranslate"><span class="pre">.ttf</span></code>) and web formats
+private-use code points, color glyphs from colored drawings, kerning pairs, and files in OpenType (<code class="docutils literal notranslate"><span class="pre">.otf</span></code>), TrueType (<code class="docutils literal notranslate"><span class="pre">.ttf</span></code>) and web formats
 (<code class="docutils literal notranslate"><span class="pre">.woff</span></code>, <code class="docutils literal notranslate"><span class="pre">.woff2</span></code>). Compiling needs the <code class="docutils literal notranslate"><span class="pre">fonts</span></code> extra:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
@@ -586,10 +586,38 @@ the character, and <code class="docutils literal notranslate"><span class="pre">
 <p><code class="docutils literal notranslate"><span class="pre">tutorial/05_text/04_making_fonts/fonts.py</span></code> in the repository builds a small handwritten alphabet and a four-icon font with its
 stylesheet and cheatsheet.</p>
 </section>
+<section id="color-glyphs">
+<h2>Color glyphs<a class="headerlink" href="#color-glyphs" title="Link to this heading">¶</a></h2>
+<p>A drawing that uses a gradient or more than one color becomes a color glyph: each filled or stroked shape is
+a layer with its own paint, written as <code class="docutils literal notranslate"><span class="pre">COLR</span></code> and <code class="docutils literal notranslate"><span class="pre">CPAL</span></code> tables. Solid colors give a version 0 table, which
+every color-font renderer reads; linear and radial gradients need version 1.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Badges"</span><span class="p">)</span>
+<span class="n">sun</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#fde68a"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#f97316"</span><span class="p">))</span>
+<span class="n">disc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sun</span><span class="p">)</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"sun"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">disc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fff7ed"</span><span class="p">)))</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">glyph</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># one color, kept on purpose</span>
+<span class="n">badges</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">typeface</span><span class="p">()</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">emoji</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">icons</span><span class="p">[</span><span class="s2">"sun"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">badges</span><span class="p">)</span>                <span class="c1"># the layers back as shapes</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-fonts-4-0.svg"><img alt="What the code above draws" src="../_images/guides-fonts-4-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-fonts-4-1.svg"><img alt="What the code above draws" src="../_images/guides-fonts-4-1.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-fonts-4-2.svg"><img alt="What the code above draws" src="../_images/guides-fonts-4-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">color=None</span></code> (the default) decides from the drawing; <code class="docutils literal notranslate"><span class="pre">color=True</span></code> keeps even a one-color drawing in its
+color, and <code class="docutils literal notranslate"><span class="pre">color=False</span></code> makes a plain glyph that takes the text’s color. Each color glyph also keeps the
+union of its layers as its plain outline, for programs that read no color tables. Opacity is kept per
+layer; gradient spread methods are kept, <code class="docutils literal notranslate"><span class="pre">gradientTransform</span></code> and object-bounding-box units are baked in.</p>
+</section>
 <section id="limits">
 <h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">¶</a></h2>
-<p>Glyphs are single outlines without hinting, color layers or variable axes; kerning is pair kerning
-(no classes or contextual features).</p>
+<p>Glyphs have no hinting or variable axes; color glyphs use one palette and no sweep gradients or blend
+modes; kerning is pair kerning (no classes or contextual features).</p>
 </section>
 </section>
 
@@ -653,6 +681,7 @@ stylesheet and cheatsheet.</p>
 <li><a class="reference internal" href="#using-the-font-at-once">Using the font at once</a></li>
 <li><a class="reference internal" href="#formats">Formats</a></li>
 <li><a class="reference internal" href="#icon-fonts">Icon fonts</a></li>
+<li><a class="reference internal" href="#color-glyphs">Color glyphs</a></li>
 <li><a class="reference internal" href="#limits">Limits</a></li>
 </ul>
 </li>

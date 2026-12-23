@@ -442,7 +442,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.ops._text_ops</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Text outlines and measurement from installed fonts.</span>
+<span class="sd">Text outlines and measurement from installed fonts, and color glyphs (emoji) drawn as shapes.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -461,7 +461,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FAMILY</span><span class="p">,</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">GLYPH_CACHE</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">layout_glyphs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">color_glyph_items</span><span class="p">,</span> <span class="n">color_group</span><span class="p">,</span> <span class="n">emoji_layers</span><span class="p">,</span> <span class="n">layout_glyphs</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -475,7 +475,8 @@
     <span class="p">)</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span> <span class="s2">"text_width"</span><span class="p">,</span>
+    <span class="s2">"GlyphBox"</span><span class="p">,</span> <span class="s2">"color_glyph_items"</span><span class="p">,</span> <span class="s2">"color_group"</span><span class="p">,</span> <span class="s2">"emoji_layers"</span><span class="p">,</span> <span class="s2">"glyph_shape"</span><span class="p">,</span> <span class="s2">"layout_glyphs"</span><span class="p">,</span> <span class="s2">"text_outline"</span><span class="p">,</span>
+    <span class="s2">"text_width"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
@@ -687,7 +688,7 @@
         <span class="k">return</span> <span class="n">PathData</span><span class="p">()</span>
     <span class="n">width</span> <span class="o">=</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">advance</span> <span class="o">-</span> <span class="n">boxes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">x</span>
     <span class="n">shift</span> <span class="o">=</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">ANCHOR_SHIFT</span><span class="p">[</span><span class="n">text_anchor</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">placed</span><span class="p">()</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">),</span> <span class="n">PathData</span><span class="p">())</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">shift</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">box</span><span class="o">.</span><span class="n">placed</span><span class="p">(</span><span class="n">color_glyphs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">),</span> <span class="n">PathData</span><span class="p">())</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">shift</span><span class="p">)</span></div>
 
 
 </pre></div>
