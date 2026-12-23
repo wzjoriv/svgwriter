@@ -36,6 +36,8 @@ __all__ = [
     "CNC_READ_MODULE",
     "DXF_READ_MODULE",
     "DXF_WRITE_MODULE",
+    "FCM_MODULE",
+    "FCM_READ_MODULE",
     "SPACES_PER_LEVEL",
     "SVG_RE",
 ]
@@ -51,6 +53,8 @@ CNC_MODULE: Final = "svgwriter.formats.export._plotter._cnc"
 CNC_READ_MODULE: Final = "svgwriter.formats.export._plotter._cnc_read"
 DXF_READ_MODULE: Final = "svgwriter.formats.export._plotter._dxf_read"
 DXF_WRITE_MODULE: Final = "svgwriter.formats.export._plotter._dxf_write"
+FCM_MODULE: Final = "svgwriter.formats.export._plotter._fcm"
+FCM_READ_MODULE: Final = "svgwriter.formats.export._plotter._fcm_read"
 
 SVG_RE: Final = re.compile(r"<svg[\s>].*?</svg\s*>", re.S | re.I)
 PAGE: Final = """<!doctype html>

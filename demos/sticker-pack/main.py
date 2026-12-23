@@ -2,9 +2,10 @@
 
 *Pocket Pals*, eight original characters made into a sticker pack four ways. Each sticker is die-cut: its
 white edge and its cut line follow the drawing and its caption, the drawing's silhouette (`silhouette()`)
-grown with `offset()`. The print sheet is a CMYK PDF with the cut lines in magenta ink on a layer of their
-own, for the cutter; each sticker is also a 512-pixel PNG with a clear background, as messaging apps take
-them; and `svg.FontBuilder` turns the cast into a color font that draws each character on its emoji, so
+grown with `offset()`. The print sheet is a CMYK PDF with the cut lines in magenta ink on a cut layer of their
+own, for a print-and-cut shop, and the same sheet goes to home cutters: a print-then-cut SVG for Cricut Design
+Space and Silhouette Studio and an FCM file for a Brother ScanNCut. Each sticker is also a 512-pixel PNG with a
+clear background, as messaging apps take them; and `svg.FontBuilder` turns the cast into a color font that draws each character on its emoji, so
 typing 🐯 shows the pack's tiger. The showcase puts it all in a chat inside the built-in phone mockup
 (`svg.mockups.Phone`), its messages `svg.ui.ChatBubble`s.
 """
@@ -111,11 +112,13 @@ def showcase(doc: svg.Document, *, border: float = BORDER, cut_lines: bool = Tru
 # %% [markdown]
 # The other pages: the print sheet (A5, in millimeters), one 512-pixel page per sticker for the messaging
 # apps, and the font itself. `svgwriter.toml` gives each its own formats under `[outputs.pages]`: the sheet
-# as a PDF/X-4 in CMYK, the stickers as PNGs, the font as OTF and WOFF2 files.
+# as a PDF/X-4 in CMYK, as a print-then-cut SVG (`cutter="print-then-cut"`: sized in millimeters, every sticker
+# a group of its white cut path and its art, ready to flatten in Cricut Design Space) and as a ScanNCut FCM
+# file of the cut lines; the stickers as PNGs, the font as OTF and WOFF2 files.
 
 # %%
 def sheet(doc: svg.Document) -> svg.Document:
-    """The A5 print sheet: every sticker, the art on one layer and the cut lines on another."""
+    """The A5 print sheet: every sticker, the art on one layer and the cut lines on a cut layer."""
     page = svg.Document(size="a5")
     page.theme = doc.theme
     return print_sheet(page, list(stickers().values()), title=f"{FAMILY} stickers",

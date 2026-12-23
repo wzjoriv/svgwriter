@@ -1,15 +1,31 @@
 """
-CNC and plotter formats: DXF, HPGL and G-code, out and in.
+CNC, plotter and cutter formats: DXF, HPGL, G-code and Brother ScanNCut FCM, out and in.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ..._constants import DXF_COMMENT_CODE, GCODE_MODES, GCODE_RE, HPGL_RE, PRIORITY_DIAGRAM, PRIORITY_MARKUP
+from ..._constants import (
+    DXF_COMMENT_CODE,
+    GCODE_MODES,
+    GCODE_RE,
+    HPGL_RE,
+    PRIORITY_BINARY,
+    PRIORITY_DIAGRAM,
+    PRIORITY_MARKUP,
+)
 from ..._format import Format
 from ..._sniff import code_lines, text_head
-from .._constants import CNC_MODULE, CNC_READ_MODULE, DXF_READ_MODULE, DXF_WRITE_MODULE
+from .._constants import (
+    CNC_MODULE,
+    CNC_READ_MODULE,
+    DXF_READ_MODULE,
+    DXF_WRITE_MODULE,
+    FCM_MODULE,
+    FCM_READ_MODULE,
+)
+from ._constants import FCM_MAGICS, FCM_MATS
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -210,6 +226,72 @@ def read_gcode(data: bytes, **options: Any) -> Document:
     return read(data.decode("ascii", "replace"), **options)
 
 
+def fcm(document: Document, **options: Any) -> bytes:
+    """Brother ScanNCut FCM cut file: the cut and draw lines, each element a piece (``mat``).
+
+    Parameters
+    ----------
+    document : Document
+        The drawing; lines on ``svg.Layer(operation="cut")`` layers are cut and on ``operation="draw"``
+        ones drawn, every outline when there is no cut layer.
+    **options
+        ``mat``, as for :func:`~svgwriter.formats.export._plotter._fcm.to_fcm`.
+
+    Returns
+    -------
+    bytes
+        The FCM file.
+
+    See Also
+    --------
+    read_fcm : Read FCM back.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(100 * svg.mm, 100 * svg.mm)
+    >>> _ = doc.layer("Cut", operation="cut").circle(50, 50, 30)
+    >>> doc.export("fcm")[:8]
+    b'#FCM0100'
+    """
+    from ._fcm import to_fcm
+
+    return to_fcm(document, **options)
+
+
+def read_fcm(data: bytes, **options: Any) -> Document:
+    """FCM pieces as stroked paths on ``Cut`` and ``Draw`` layers.
+
+    Parameters
+    ----------
+    data : bytes
+        The FCM file.
+    **options
+        ``unit_mm``: millimeters per user unit (a CSS pixel by default, ``1`` for millimeters).
+
+    Returns
+    -------
+    Document
+        A document the size of the file's cut area.
+
+    See Also
+    --------
+    fcm : Write FCM.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(100 * svg.mm, 100 * svg.mm)
+    >>> _ = doc.layer("Cut", operation="cut").circle(50, 50, 30)
+    >>> back = svg.formats.reader(".fcm").read(doc.export("fcm"), unit_mm=1)
+    >>> back.layers["Cut"].operation, round(back.layers["Cut"][0].bbox.width, 2)
+    ('cut', 60.0)
+    """
+    from ._fcm_read import read_fcm as read
+
+    return read(data, **options)
+
+
 class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP,
                 write_options=(f"{DXF_WRITE_MODULE}:to_dxf",), read_options=(f"{DXF_READ_MODULE}:read_dxf",)):
     def write(self, document: Document, **options: Any) -> str:
@@ -263,3 +345,19 @@ class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), bi
         text = text_head(data)
         lines = code_lines(text, ("(", ";", "%")) if text is not None else []
         return bool(lines) and GCODE_RE.match(lines[0]) is not None
+
+
+class FcmFormat(Format, name="fcm", extensions=(".fcm",), priority=PRIORITY_BINARY,
+                write_options=(f"{FCM_MODULE}:to_fcm",), read_options=(f"{FCM_READ_MODULE}:read_fcm",),
+                limits={"mat": tuple(FCM_MATS)}):
+    def write(self, document: Document, **options: Any) -> bytes:
+        """Brother ScanNCut FCM cut file: the cut and draw lines, each element a piece (``mat``)."""
+        return fcm(document, **options)
+
+    def read(self, data: bytes, **options: Any) -> Document:
+        """FCM pieces as stroked paths on ``Cut`` and ``Draw`` layers (``unit_mm``)."""
+        return read_fcm(data, **options)
+
+    def recognizes(self, data: bytes) -> bool:
+        """``#FCM`` (cut file) or ``#VCM`` (print and cut) at the start."""
+        return data[:4] in FCM_MAGICS

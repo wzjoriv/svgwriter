@@ -20,7 +20,7 @@ print(svg.formats.writers(), svg.formats.readers())
 
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
-| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below) |
+| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
@@ -41,6 +41,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
+| FCM | `.fcm` | ✓ | ✓ | Brother ScanNCut cut files: the lines of cut and draw layers (every outline without a cut layer), each element a piece, curves kept; `mat="12x12"` or `"12x24"`; import puts the pieces on `Cut` and `Draw` layers (`unit_mm=1` for millimeters) ([Cutting machines](#cutting-machines)) |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | native rectangles, ellipses and diamonds, connectors as arrows bound to their shapes with arrowheads and labels, text, images, groups and links; import reads them back, bound arrows as connectors, frames as clipped groups (also `.json`) ([Excalidraw](diagrams.md#excalidraw)) |
 | draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
@@ -263,6 +264,64 @@ pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, w
 `"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.
+
+## Cutting machines
+
+Craft cutters (Cricut, Silhouette, Brother ScanNCut) import SVG through their apps, which want a plain file
+at its real size. Put each piece's cut line on a layer with `operation="cut"` (pen lines on one with
+`operation="draw"`), then save with `cutter=`:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(100 * svg.mm, 60 * svg.mm)
+with doc.layer("Art"):
+    badge = doc.circle(30, 30, 18, fill="white")
+    face = doc.circle(30, 28, 11, fill="tomato", stroke="navy", stroke_width=0.8)
+    doc.text("Hi", font_size=4, font_weight="bold", fill="navy").below(face, gap=1)
+with doc.layer("Cut", operation="cut"):
+    doc.add(badge.copy().update(fill="none", stroke="magenta"))
+
+doc.save("badge-print.svg", cutter="print-then-cut")   # art grouped with its cut line, for print then cut
+doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, for cutting vinyl or card
+```
+
+The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
+PDF writes the cut layer as a layer of its own, the way print shops take a `CutContour` layer.
+
+What the cutter file holds:
+
+- **Real size.** `width` and `height` are in millimeters for a metric document and in inches otherwise
+  (96 user units per inch, as drawn), so Cricut Design Space and Silhouette Studio import it at the size
+  you drew instead of guessing pixels per inch.
+- **Plain filled paths only.** Text is outlined, strokes become filled outlines of the same width,
+  patterns their tiles, clipping is worked into the shapes, and a gradient becomes its average color
+  (reported): cutter apps take no fonts, CSS classes, gradients, patterns or clip paths.
+- **`"print-then-cut"`** writes one group per piece, `id="piece-1"`, `"piece-2"`, ...: its cut path first,
+  filled white (`id="cut-1"`, ...), then the art printed on it. A cut line inside another (a hole) belongs
+  to the same piece. Art belongs to the smallest piece whose box holds it; art that reaches past its cut
+  line is trimmed to it, and art on no piece (a sheet's title) is left out, each reported. In Cricut
+  Design Space select a piece's group and choose Flatten: the piece becomes one printable image whose
+  outline, the white cut path, is the cut. Design Space prints pieces up to 9.25 x 6.75 in; larger ones
+  are reported.
+- **`"cut-only"`** keeps the cut lines alone, closed ones filled black (even-odd, so holes show) and open
+  ones stroked, then the draw lines in a group `id="draw"`. A document without a cut layer cuts every
+  shape's outline.
+- **Effects.** Print-then-cut art with a filter or mask is drawn as a picture at `dpi=` (300 by default)
+  so it prints as it looks; Cricut Design Space refuses SVG files with pictures, so the export reports each
+  one, and `fallback="drop"` keeps the shapes without the effect instead.
+- Animation, hovers and links are left out and reported, as in any still format.
+
+Registration marks are the cutter app's job: it adds them when it prints the page. The same options go to
+`doc.to_string(cutter=...)` and `svg.io.SerializeOptions(cutter=...)`.
+
+**Brother ScanNCut.** `doc.save("badge.fcm")` writes the machine's own FCM file: the lines of the cut layers
+cut (and of draw layers drawn with the pen), each element one piece the machine moves as a unit, its curves
+kept as curves, the page's top-left corner on the mat's. Without a cut layer every outline is written and the
+machine is told it may cut or draw it. The mat is the 12 x 12 in one when the page fits it, else the
+12 x 24 in one (`mat=` picks one); a page larger than the mat raises `ValueError`. Opening an FCM file gives
+its pieces back as paths on `Cut` and `Draw` layers, the size of the file's cut area, in CSS pixels like the
+other plotter files; `svg.Document.open("badge.fcm", unit_mm=1)` gives a document in millimeters.
 
 ## Text stays text
 

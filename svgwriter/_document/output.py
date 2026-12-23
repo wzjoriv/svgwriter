@@ -78,7 +78,13 @@ class Output:
         >>> _ = doc.circle(5, 5, 2)
         >>> print(doc.to_string(pretty=False, xml_declaration=False))
         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1"><circle cx="5" cy="5" r="2"/></svg>
+        >>> with doc.layer("Cut", operation="cut"):
+        ...     _ = doc.circle(5, 5, 4, fill="none", stroke="magenta")
+        >>> 'width="0.1042in"' in doc.to_string(cutter="print-then-cut")
+        True
         """
+        if _cutter_asked(options):
+            return cast("str", self.export("svg", **options))
         with self._prepared():
             return self.root.to_string(**options)
 
@@ -532,7 +538,11 @@ class Output:
         >>> doc.save("figure.pdf")  # doctest: +SKIP
         PosixPath('figure.pdf')
         """
-        if format is None and (not isinstance(target, (str, os.PathLike)) or _plain_svg(target)):
+        if format is None and not isinstance(target, (str, os.PathLike)) and _cutter_asked(options):
+            target.write(self.to_string(**options))
+            return None
+        if format is None and (not isinstance(target, (str, os.PathLike)) or _plain_svg(target)) \
+                and not _cutter_asked(options):
             with self._prepared():
                 self.root.save(target, **options)
             return FilePath(target) if isinstance(target, (str, os.PathLike)) else None
@@ -1042,3 +1052,9 @@ def _plain_svg(target: str | os.PathLike[str]) -> bool:
     from ..formats import writer
 
     return writer(path).name == "svg"
+
+
+def _cutter_asked(options: dict[str, Any]) -> bool:
+    """Whether SVG *options* ask for a cutting machine's file (``cutter=``, or a ready ``options=`` with one)."""
+    settings = options.get("options")
+    return getattr(settings, "cutter", None) is not None if settings is not None else options.get("cutter") is not None
