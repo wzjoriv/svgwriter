@@ -330,6 +330,7 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mockups.html">Mockups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Components</a></li>
@@ -560,7 +561,9 @@ screen, with the same rule as <code class="docutils literal notranslate"><span c
 other layouts place many.</p></li>
 </ul>
 <p>Everything above with a name and parameters is also a <strong>component</strong>: <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code>, the layouts,
-<code class="docutils literal notranslate"><span class="pre">mockups.phone</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> reopen from a saved file as themselves, as the classes and functions on this page do.</p>
+<code class="docutils literal notranslate"><span class="pre">mockups.phone</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> reopen from a saved file as themselves, as the classes and functions on this page do.
+The interface pieces of <code class="docutils literal notranslate"><span class="pre">svg.ui</span></code> (<code class="docutils literal notranslate"><span class="pre">Button</span></code>, <code class="docutils literal notranslate"><span class="pre">Badge</span></code>, <code class="docutils literal notranslate"><span class="pre">Table</span></code>, <code class="docutils literal notranslate"><span class="pre">Card</span></code>, …) are ready-made components drawn
+from typed parameters, in the <code class="docutils literal notranslate"><span class="pre">&quot;ui&quot;</span></code> category (<a class="reference internal" href="ui.html"><span class="std std-doc">Interface components</span></a>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">arrow</span></code> shows the difference in one word. <code class="docutils literal notranslate"><span class="pre">svg.paths.arrow(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code> is a line with a head, sized by
 its ends; <code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">svg.markers.arrow()</span></code>) puts a head on the end of any line and grows with
 its stroke; <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;arrows.right&quot;)</span></code> is the interface arrow, the same at every placement. Any element can be

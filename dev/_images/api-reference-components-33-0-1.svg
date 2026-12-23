@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="417.6" height="239.6" viewBox="-28.8 -28.8 417.6 239.6" version="1.1">
+  <style id="s10b07b_svgwriter-theme" type="text/css">.s10b07b_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s10b07b_role-ui-info { fill:#4f46e5;stroke:none;color:#4f46e5 }
+.s10b07b_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }</style>
+  <g>
+    <rect x="0" y="0" width="240" height="182" rx="8" class="s10b07b_role-ui-info" fill="#4f46e5" stroke="none" color="#4f46e5"/>
+    <path d="M4 0 H232 A8 8 0 0 1 240 8 V174 A8 8 0 0 1 232 182 H4 Z" class="s10b07b_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
+    <g>
+      <text x="16.6" y="27.3" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="46.9" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="66.5" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="86.1" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="105.7" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="125.3" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="144.9" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+      <text x="16.6" y="164.5" style="font-size:14px" class="s10b07b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word</text>
+    </g>
+  </g>
+</svg>

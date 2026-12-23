@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="199.9993" viewBox="-8 -8 80.0003 80" version="1.1">
+  <style id="s2ba815_svgwriter-theme" type="text/css">.s2ba815_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s2ba815_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s2ba815_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g>
+    <circle cx="32" cy="32" r="28.16" style="fill:none;stroke:currentColor;stroke-width:7.68;stroke-linecap:round" class="s2ba815_role-ui-track" fill="none" stroke="currentColor" color="#dddfe0" stroke-width="7.68" stroke-linecap="round"/>
+    <path d="M32 3.84 A28.16 28.16 0 0 1 58.782 40.702" style="fill:none;stroke:currentColor;stroke-width:7.68;stroke-linecap:round" class="s2ba815_role-ui-primary" fill="none" stroke="currentColor" color="#0f766e" stroke-width="7.68" stroke-linecap="round"/>
+    <text x="32" y="37.824" style="font-size:16.64px;text-anchor:middle;font-weight:bold" class="s2ba815_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.64" text-anchor="middle" font-weight="bold">30%</text>
+  </g>
+</svg>

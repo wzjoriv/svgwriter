@@ -330,6 +330,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/mockups.html">Mockups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/ui.html">Interface components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -677,6 +678,46 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code> takes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.types.DataFrameLike">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DataFrameLike</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/types.html#DataFrameLike"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.types.DataFrameLike" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>A data frame (a pandas or polars-style table): named <code class="docutils literal notranslate"><span class="pre">columns</span></code> and rows from <code class="docutils literal notranslate"><span class="pre">itertuples</span></code>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.types.DataFrameLike.columns">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.types.DataFrameLike.columns" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.types.DataFrameLike.itertuples">
+<span class="sig-name descname"><span class="pre">itertuples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Ellipsis</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/types.html#DataFrameLike.itertuples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.types.DataFrameLike.itertuples" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.TableRows">
+<span class="sig-name descname"><span class="pre">TableRows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Sequence[Sequence[object]]</span> <span class="pre">|</span> <span class="pre">Sequence[Mapping[str,</span> <span class="pre">object]]</span> <span class="pre">|</span> <span class="pre">Mapping[str,</span> <span class="pre">Sequence[object]]</span> <span class="pre">|</span> <span class="pre">DataFrameLike'</span></span><a class="headerlink" href="#svgwriter.types.TableRows" title="Link to this definition">¶</a></dt>
+<dd><p>rows of cells, rows as mappings, columns by name, or a data frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.ui.Table</span></code> shows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.TimelineEvents">
+<span class="sig-name descname"><span class="pre">TimelineEvents</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Iterable[tuple[object,</span> <span class="pre">object]</span> <span class="pre">|</span> <span class="pre">tuple[object,</span> <span class="pre">object,</span> <span class="pre">object]</span> <span class="pre">|</span> <span class="pre">Mapping[str,</span> <span class="pre">object]]</span> <span class="pre">|</span> <span class="pre">Mapping[object,</span> <span class="pre">object]'</span></span><a class="headerlink" href="#svgwriter.types.TimelineEvents" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(date,</span> <span class="pre">title)</span></code> or <code class="docutils literal notranslate"><span class="pre">(date,</span> <span class="pre">title,</span> <span class="pre">text)</span></code> tuples, mappings with those keys,
+or one mapping of dates to titles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.ui.Timeline</span></code> shows</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2074,6 +2115,13 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 </li>
 <li><a class="reference internal" href="#svgwriter.types.ColorSpaceName"><code class="docutils literal notranslate"><span class="pre">ColorSpaceName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Copyable"><code class="docutils literal notranslate"><span class="pre">Copyable</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.DataFrameLike"><code class="docutils literal notranslate"><span class="pre">DataFrameLike</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.types.DataFrameLike.columns"><code class="docutils literal notranslate"><span class="pre">DataFrameLike.columns</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.DataFrameLike.itertuples"><code class="docutils literal notranslate"><span class="pre">DataFrameLike.itertuples()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#svgwriter.types.TableRows"><code class="docutils literal notranslate"><span class="pre">TableRows</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.TimelineEvents"><code class="docutils literal notranslate"><span class="pre">TimelineEvents</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ProfileLike"><code class="docutils literal notranslate"><span class="pre">ProfileLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Coordinates"><code class="docutils literal notranslate"><span class="pre">Coordinates</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.CornerFilter"><code class="docutils literal notranslate"><span class="pre">CornerFilter</span></code></a></li>

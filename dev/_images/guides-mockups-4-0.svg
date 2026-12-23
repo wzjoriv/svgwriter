@@ -1,57 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="958" height="227.3828" viewBox="-30 -30 958 227.3828" version="1.1" font-family="sans-serif">
-  <style type="text/css">.se95595_filtered-1{filter:url(#se95595_filter1)}.se95595_filtered-2{filter:url(#se95595_filter1)}</style>
-  <style id="se95595_svgwriter-theme" type="text/css">.se95595_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.se95595_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
-.se95595_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.se95595_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.se95595_role-frame-screen { fill:#ffffff;stroke:none }
-.se95595_role-frame-chrome { fill:#edeeef;stroke:none }
-.se95595_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.se95595_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.se95595_role-frame-control { fill:#bcbfc2;stroke:none }
+  <style type="text/css">.scaa7c4_filtered-1{filter:url(#scaa7c4_filter1)}.scaa7c4_filtered-2{filter:url(#scaa7c4_filter1)}</style>
+  <style id="scaa7c4_svgwriter-theme" type="text/css">.scaa7c4_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.scaa7c4_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.scaa7c4_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.scaa7c4_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.scaa7c4_role-frame-screen { fill:#ffffff;stroke:none }
+.scaa7c4_role-frame-chrome { fill:#edeeef;stroke:none }
+.scaa7c4_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.scaa7c4_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.scaa7c4_role-frame-control { fill:#bcbfc2;stroke:none }
 /* theme scopes */
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-card { fill:#1f2937;stroke:#3d4451;stroke-width:1px }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-filter-shadow { flood-color:#000000;flood-opacity:0.6 }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-screen { fill:#111827;stroke:none }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-chrome { fill:#222937;stroke:none }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-icon { fill:#b0b3ba;color:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.se95595_theme-default-dark.se95595_theme-default-dark.se95595_role-frame-control { fill:#515662;stroke:none }</style>
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-card { fill:#1f2937;stroke:#3d4451;stroke-width:1px }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-filter-shadow { flood-color:#000000;flood-opacity:0.6 }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-screen { fill:#111827;stroke:none }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-chrome { fill:#222937;stroke:none }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-icon { fill:#b0b3ba;color:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.scaa7c4_theme-default-dark.scaa7c4_theme-default-dark.scaa7c4_role-frame-control { fill:#515662;stroke:none }</style>
   <defs>
-    <clipPath id="se95595_clipPath1">
+    <clipPath id="scaa7c4_clipPath5">
       <rect x="0" y="0" width="428" height="166.3828" rx="10"/>
     </clipPath>
-    <clipPath id="se95595_clipPath2">
+    <clipPath id="scaa7c4_clipPath6">
       <rect x="0" y="38" width="428" height="128.3828"/>
     </clipPath>
-    <clipPath id="se95595_clipPath3">
+    <clipPath id="scaa7c4_clipPath3">
       <rect x="0" y="0" width="428" height="166.3828" rx="10"/>
     </clipPath>
-    <clipPath id="se95595_clipPath4">
+    <clipPath id="scaa7c4_clipPath4">
       <rect x="0" y="38" width="428" height="128.3828"/>
     </clipPath>
-    <symbol id="se95595_icon-ui-minus" viewBox="0 0 24 24">
+    <symbol id="scaa7c4_icon-ui-minus" viewBox="0 0 24 24">
       <path d="M5 12 H19"/>
     </symbol>
-    <symbol id="se95595_icon-layout-maximize" viewBox="0 0 24 24">
+    <symbol id="scaa7c4_icon-layout-maximize" viewBox="0 0 24 24">
       <rect x="5" y="5" width="14" height="14" rx="1.5"/>
     </symbol>
-    <symbol id="se95595_icon-ui-close" viewBox="0 0 24 24">
+    <symbol id="scaa7c4_icon-ui-close" viewBox="0 0 24 24">
       <path d="M6 6 L18 18 M18 6 L6 18"/>
     </symbol>
-    <filter id="se95595_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="se95595_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
-      <feOffset id="se95595_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
-      <feColorMatrix id="se95595_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="se95595_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="se95595_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="se95595_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="se95595_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
-      <feOffset id="se95595_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
-      <feFlood id="se95595_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="se95595_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="se95595_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+    <filter id="scaa7c4_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="scaa7c4_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="scaa7c4_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="scaa7c4_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="scaa7c4_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="scaa7c4_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="scaa7c4_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="scaa7c4_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="scaa7c4_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="scaa7c4_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="scaa7c4_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="scaa7c4_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="feComposite2-out"/>
@@ -61,88 +61,88 @@
   </defs>
   <g>
     <g transform="translate(0.5 0.5)">
-      <g rx="8" class="se95595_role-card se95595_filtered-1" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px">
-        <rect x="0" y="0" width="428" height="166.3828" rx="10" class="se95595_role-frame-chrome" fill="#edeeef" stroke="none"/>
+      <g rx="8" class="scaa7c4_role-card scaa7c4_filtered-1" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px">
+        <rect x="0" y="0" width="428" height="166.3828" rx="10" class="scaa7c4_role-frame-chrome" fill="#edeeef" stroke="none"/>
       </g>
-      <g clip-path="url(#se95595_clipPath1)">
-        <g clip-path="url(#se95595_clipPath2)">
-          <rect x="0" y="38" width="428" height="128.3828" class="se95595_role-frame-screen" fill="#ffffff" stroke="none"/>
+      <g clip-path="url(#scaa7c4_clipPath5)">
+        <g clip-path="url(#scaa7c4_clipPath6)">
+          <rect x="0" y="38" width="428" height="128.3828" class="scaa7c4_role-frame-screen" fill="#ffffff" stroke="none"/>
           <g transform="translate(0 38)">
             <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;width&quot;:428,&quot;gap&quot;:14}" svgwriter:hash="b9c654733b2ea3b2">
               <g transform="translate(24 24)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="d7644c631d0754cb">
                 <text font-size="15" transform="translate(0 13.5791)">Theme</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption" transform="translate(342.5659 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Light</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption" transform="translate(342.5659 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Light</text>
               </g>
               <g transform="translate(24 55.4609)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="5f9cc4e0679ca1ef">
                 <text font-size="15" transform="translate(0 13.5791)">Font size</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption" transform="translate(360.9131 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption" transform="translate(360.9131 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
               </g>
               <g transform="translate(24 86.9219)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="b8b31d69abe81357">
                 <text font-size="15" transform="translate(0 13.5791)">Autosave</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption" transform="translate(358.6865 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption" transform="translate(358.6865 13.9233)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
               </g>
             </g>
           </g>
         </g>
-        <rect x="0" y="37" width="428" height="1" class="se95595_role-frame-control" fill="#bcbfc2" stroke="none"/>
+        <rect x="0" y="37" width="428" height="1" class="scaa7c4_role-frame-control" fill="#bcbfc2" stroke="none"/>
         <g>
-          <g class="se95595_role-frame-control" fill="#bcbfc2" stroke="none">
+          <g class="scaa7c4_role-frame-control" fill="#bcbfc2" stroke="none">
             <circle cx="20" cy="19" r="6"/>
             <circle cx="40" cy="19" r="6"/>
             <circle cx="60" cy="19" r="6"/>
           </g>
-          <text x="214" y="23.55" style="font-size:13px;text-anchor:middle" class="se95595_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13px" text-anchor="middle">Settings</text>
+          <text x="214" y="23.55" style="font-size:13px;text-anchor:middle" class="scaa7c4_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">Settings</text>
         </g>
       </g>
-      <rect x="0" y="0" width="428" height="166.3828" rx="10" class="se95595_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="0" y="0" width="428" height="166.3828" rx="10" class="scaa7c4_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
     </g>
-    <g svgwriter:color-scheme="dark" transform="translate(469.5 0.5)" class="se95595_role-scope se95595_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
-      <g rx="8" class="se95595_role-card se95595_theme-default-dark se95595_filtered-2" fill="#1f2937" stroke="#3d4451" stroke-width="1px">
-        <rect x="0" y="0" width="428" height="166.3828" rx="10" class="se95595_role-frame-chrome se95595_theme-default-dark" fill="#222937" stroke="none"/>
+    <g svgwriter:color-scheme="dark" transform="translate(469.5 0.5)" class="scaa7c4_role-scope scaa7c4_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+      <g rx="8" class="scaa7c4_role-card scaa7c4_filtered-2" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px">
+        <rect x="0" y="0" width="428" height="166.3828" rx="10" class="scaa7c4_role-frame-chrome" fill="#edeeef" stroke="none"/>
       </g>
-      <g clip-path="url(#se95595_clipPath3)">
-        <g clip-path="url(#se95595_clipPath4)">
-          <rect x="0" y="38" width="428" height="128.3828" class="se95595_role-frame-screen se95595_theme-default-dark" fill="#111827" stroke="none"/>
+      <g clip-path="url(#scaa7c4_clipPath3)">
+        <g clip-path="url(#scaa7c4_clipPath4)">
+          <rect x="0" y="38" width="428" height="128.3828" class="scaa7c4_role-frame-screen" fill="#ffffff" stroke="none"/>
           <g transform="translate(0 38)">
             <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;width&quot;:428,&quot;gap&quot;:14}" svgwriter:hash="85d85203f8df5c92">
               <g transform="translate(24 24)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="8d3014f6fa6ddf40">
                 <text font-size="15" transform="translate(0 13.5791)">Theme</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption se95595_theme-default-dark" transform="translate(344.4043 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Dark</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption scaa7c4_theme-default-dark" transform="translate(344.4043 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Dark</text>
               </g>
               <g transform="translate(24 55.4609)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="5f9cc4e0679ca1ef">
                 <text font-size="15" transform="translate(0 13.5791)">Font size</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption se95595_theme-default-dark" transform="translate(360.9131 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption scaa7c4_theme-default-dark" transform="translate(360.9131 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
               </g>
               <g transform="translate(24 86.9219)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" svgwriter:hash="b8b31d69abe81357">
                 <text font-size="15" transform="translate(0 13.5791)">Autosave</text>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-                <text style="font-size:15px" class="se95595_role-caption se95595_theme-default-dark" transform="translate(358.6865 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
+                <text style="font-size:15px" class="scaa7c4_role-caption scaa7c4_theme-default-dark" transform="translate(358.6865 13.9233)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
               </g>
             </g>
           </g>
         </g>
-        <rect x="0" y="37" width="428" height="1" class="se95595_role-frame-control se95595_theme-default-dark" fill="#515662" stroke="none"/>
+        <rect x="0" y="37" width="428" height="1" class="scaa7c4_role-frame-control" fill="#bcbfc2" stroke="none"/>
         <g>
-          <g class="se95595_role-frame-icon se95595_theme-default-dark" fill="#b0b3ba" color="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(307 13)">
-              <use width="12" height="12" xlink:href="#se95595_icon-ui-minus"/>
+          <g class="scaa7c4_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(307 13)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.minus&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" svgwriter:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#scaa7c4_icon-ui-minus"/>
             </g>
-            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(353 13)">
-              <use width="12" height="12" xlink:href="#se95595_icon-layout-maximize"/>
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(353 13)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;layout.maximize&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" svgwriter:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#scaa7c4_icon-layout-maximize"/>
             </g>
-            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(399 13)">
-              <use width="12" height="12" xlink:href="#se95595_icon-ui-close"/>
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(399 13)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" svgwriter:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#scaa7c4_icon-ui-close"/>
             </g>
           </g>
-          <text x="14" y="23.55" style="font-size:13px" class="se95595_role-frame-text se95595_theme-default-dark" fill="#e5e7eb" color="#e5e7eb" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13px">Settings</text>
+          <text x="14" y="23.55" style="font-size:13px" class="scaa7c4_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Settings</text>
         </g>
       </g>
-      <rect x="0" y="0" width="428" height="166.3828" rx="10" class="se95595_role-frame-edge se95595_theme-default-dark" fill="none" stroke="#515662" stroke-width="1px"/>
+      <rect x="0" y="0" width="428" height="166.3828" rx="10" class="scaa7c4_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
     </g>
   </g>
 </svg>

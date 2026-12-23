@@ -31,3 +31,16 @@ Source code as highlighted SVG text, the component `code_block`. See [Code block
    :members:
    :show-inheritance:
 ```
+
+## Interface components
+
+Buttons, badges, keys, avatars, switches, checkboxes, sliders, progress bars and rings, ratings, tables,
+key-value lists, statistics, timelines, tabs, breadcrumbs, steps, alerts, dividers and cards: the classes of
+`svg.ui`, registered as the components `ui.button`, `ui.badge`, ... in the `ui` category. See the
+[Interface components guide](../guides/ui.md).
+
+```{eval-rst}
+.. automodule:: svgwriter.library.ui
+   :members:
+   :show-inheritance:
+```

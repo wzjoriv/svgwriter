@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="92.0151" viewBox="-8 -8 110.8514 51" version="1.1">
+  <style id="sf0ddfe_svgwriter-theme" type="text/css">.sf0ddfe_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.sf0ddfe_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <defs>
+    <symbol id="sf0ddfe_icon-ui-download" viewBox="0 0 24 24">
+      <path d="M12 3.5 V14.5 M7.5 10 L12 14.5 L16.5 10"/>
+      <path d="M4 15 V18 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V15"/>
+    </symbol>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="94.8514" height="35" rx="6.3" class="sf0ddfe_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <g class="sf0ddfe_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.1 8.75)">
+        <use width="17.5" height="17.5" xlink:href="#sf0ddfe_icon-ui-download"/>
+      </g>
+    </g>
+    <text x="40.6" y="22.4" style="font-size:14px;font-weight:bold" class="sf0ddfe_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Save</text>
+  </g>
+</svg>

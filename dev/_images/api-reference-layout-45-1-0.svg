@@ -1,28 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="94.4444" viewBox="-8 -8 72 34" version="1.1">
-  <style type="text/css">.s563e37_filtered-1{filter:url(#s563e37_filter1)}</style>
-  <style id="s563e37_svgwriter-theme" type="text/css">.s563e37_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.s563e37_role-surface { fill:#f4f6f8;stroke:none }
-.s563e37_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="s563e37_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s563e37_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
-      <feOffset id="s563e37_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
-      <feColorMatrix id="s563e37_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="s563e37_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s563e37_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s563e37_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="s563e37_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
-      <feOffset id="s563e37_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
-      <feFlood id="s563e37_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s563e37_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="s563e37_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feComposite2-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+  <style id="sf13abe_svgwriter-theme" type="text/css">.sf13abe_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.sf13abe_role-surface { fill:#f4f6f8;stroke:none }
+.sf13abe_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
   <g>
-    <rect x="0" y="0" width="56" height="18" rx="8" class="s563e37_role-card s563e37_role-surface s563e37_filtered-1" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
+    <rect x="0" y="0" width="56" height="18" class="sf13abe_role-card sf13abe_role-surface" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
     <rect x="0" y="0" width="40" height="10" transform="translate(8 4)"/>
   </g>
 </svg>
