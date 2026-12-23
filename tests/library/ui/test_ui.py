@@ -275,7 +275,9 @@ def test_a_chat_thread_puts_received_messages_at_the_start_and_sent_ones_at_the_
     assert all(box(line).width < box(asked.parts.bubble).width for line in asked.parts.content)
     assert asked.parts.content[0].classes == ["role-ui-neutral-ink"]
     assert answered.parts.content[0].classes == ["role-ui-primary-on"]
-    assert box(answered.parts.time).right == pytest.approx(box(answered.parts.content).right, abs=12)
+    tail = box(asked.parts.time).x - box(asked.parts.bubble).x
+    assert tail > 0 and box(answered.parts.bubble).right - box(answered.parts.time).right == pytest.approx(tail, abs=1)
+    assert box(answered.parts.time).right > box(answered.parts.content).right
     assert "bubble" not in sticker.parts and box(sticker.parts.content).right == pytest.approx(320)
     assert (box(sticker.parts.content).width, box(sticker.parts.content).height) == (90, 60)
 
