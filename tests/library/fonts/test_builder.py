@@ -106,6 +106,34 @@ def test_icons_get_stable_private_use_points() -> None:
     assert cmap[0xE000] == "rocket"
 
 
+TIGER, CAT = "\U0001f42f", "\U0001f431"
+
+
+def test_icon_on_a_character_of_its_own() -> None:
+    fb = svg.FontBuilder(family="Faces")
+    assert fb.icon("tiger", svg.circle(0, 0, 12), char=TIGER) == TIGER
+    assert fb.icon("dot", svg.circle(0, 0, 3)) == "\ue000"
+    assert fb.icons == {"tiger": TIGER, "dot": "\ue000"}
+    assert fb.advance(TIGER) == fb.advance("tiger") == 1000
+    assert _font(fb).getBestCmap()[ord(TIGER)] == "tiger"
+    assert fb.icon("tiger", svg.circle(0, 0, 12), char=CAT) == CAT
+    assert ord(TIGER) not in _font(fb).getBestCmap()
+
+
+def test_a_character_is_drawn_by_one_glyph() -> None:
+    fb = svg.FontBuilder(family="Faces")
+    fb.icon("tiger", svg.circle(0, 0, 12), char=TIGER)
+    with pytest.raises(ValueError, match="already drawn by the icon 'tiger'"):
+        fb.icon("cat", svg.circle(0, 0, 12), char=TIGER)
+    with pytest.raises(ValueError, match="already drawn by the icon 'tiger'"):
+        fb.glyph(TIGER, svg.circle(0, 0, 12))
+    fb.glyph("a", svg.rect(0, -500, 400, 500))
+    with pytest.raises(ValueError, match="already drawn by another glyph"):
+        fb.icon("letter", svg.circle(0, 0, 12), char="a")
+    with pytest.raises(ValueError, match="one character"):
+        fb.icon("pair", svg.circle(0, 0, 12), char="ab")
+
+
 def test_icon_fills_the_em() -> None:
     fb = svg.FontBuilder(family="Fit")
     fb.icon("wide", svg.rect(10, 10, 40, 20))
