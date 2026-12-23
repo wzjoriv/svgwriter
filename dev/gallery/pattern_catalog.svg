@@ -1,30 +1,111 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="576" height="274.8125" viewBox="0 0 576 274.8125" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="576" height="663.0312" viewBox="0 0 576 663.0312" version="1.1" font-family="sans-serif">
   <style id="svgwriter-theme" type="text/css">.role-pattern { fill:#0f766e;stroke:none }</style>
   <defs>
-    <pattern id="pattern1" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+    <pattern id="pattern1" x="0" y="0" width="12" height="18" patternUnits="userSpaceOnUse">
+      <polygon points="6,0 12,9 6,18 0,9" fill="black" class="role-pattern"/>
+      <polygon points="0,-9 6,0 0,9 -6,0" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+      <polygon points="0,9 6,18 0,27 -6,18" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+      <polygon points="12,-9 18,0 12,9 6,0" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+      <polygon points="12,9 18,18 12,27 6,18" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+      <polygon points="-0.208,0.1387 11.792,18.1387 12.208,17.8613 0.208,-0.1387" fill="black" class="role-pattern"/>
+      <polygon points="11.792,-0.1387 -0.208,17.8613 0.208,18.1387 12.208,0.1387" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern2" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <polygon points="0.5,0.5 15.5,0.5 15.5,7.5 0.5,7.5" fill="black" class="role-pattern"/>
+      <polygon points="-7.5,8.5 7.5,8.5 7.5,15.5 -7.5,15.5" fill="black" class="role-pattern"/>
+      <polygon points="8.5,8.5 23.5,8.5 23.5,15.5 8.5,15.5" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern3" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="12" height="12" fill="black" class="role-pattern"/>
       <rect x="12" y="12" width="12" height="12" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern2" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <pattern id="pattern4" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="#4a8fd8"/>
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff" filter="url(#filter1)"/>
+    </pattern>
+    <filter id="filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence1" baseFrequency="0.0156 0.0156" numOctaves="5" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
+      <feComponentTransfer id="feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
+        <feFuncA type="linear" slope="3.2" intercept="-1.35"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer1-out" operator="in"/>
+    </filter>
+    <pattern id="pattern5" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5.5" width="4" height="1" fill="black" class="role-pattern"/>
+      <rect x="5.5" y="4" width="1" height="4" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern6" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="1" height="7" fill="black" class="role-pattern"/>
       <rect x="0" y="0" width="7" height="1" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern3" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+    <pattern id="pattern7" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
       <circle cx="4.5" cy="4.5" r="1.5" fill="black" class="role-pattern"/>
       <circle cx="0" cy="0" r="1.5" fill="black" class="role-pattern"/>
       <circle cx="9" cy="0" r="1.5" fill="black" class="role-pattern"/>
       <circle cx="0" cy="9" r="1.5" fill="black" class="role-pattern"/>
       <circle cx="9" cy="9" r="1.5" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern4" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
+    <pattern id="pattern8" x="0" y="0" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="128" height="128" fill="black" class="role-pattern" style="filter:url(#filter2)"/>
+    </pattern>
+    <filter id="filter2" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence2" baseFrequency="0.7109 0.7109" numOctaves="2" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence2-out"/>
+      <feColorMatrix id="feColorMatrix2" in="feTurbulence2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix2-out"/>
+      <feComponentTransfer id="feComponentTransfer2" in="feColorMatrix2-out" result="feComponentTransfer2-out">
+        <feFuncA type="linear" slope="1.4" intercept="-0.56"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer2-out" operator="in"/>
+    </filter>
+    <pattern id="pattern9" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="1" height="13" fill="black" class="role-pattern"/>
       <rect x="0" y="0" width="13" height="1" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern5" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <pattern id="pattern10" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="1" height="7" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern6" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+    <pattern id="pattern11" x="0" y="0" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <polygon points="-5.5,18.5 5.5,18.5 5.5,23.5 -5.5,23.5" fill="black" class="role-pattern"/>
+      <polygon points="0.5,0.5 11.5,0.5 11.5,5.5 0.5,5.5" fill="black" class="role-pattern"/>
+      <polygon points="0.5,6.5 5.5,6.5 5.5,17.5 0.5,17.5" fill="black" class="role-pattern"/>
+      <polygon points="6.5,6.5 17.5,6.5 17.5,11.5 6.5,11.5" fill="black" class="role-pattern"/>
+      <polygon points="6.5,12.5 11.5,12.5 11.5,23.5 6.5,23.5" fill="black" class="role-pattern"/>
+      <polygon points="12.5,12.5 23.5,12.5 23.5,17.5 12.5,17.5" fill="black" class="role-pattern"/>
+      <polygon points="12.5,18.5 17.5,18.5 17.5,29.5 12.5,29.5" fill="black" class="role-pattern"/>
+      <polygon points="18.5,18.5 29.5,18.5 29.5,23.5 18.5,23.5" fill="black" class="role-pattern"/>
+      <polygon points="12.5,-5.5 17.5,-5.5 17.5,5.5 12.5,5.5" fill="black" class="role-pattern"/>
+      <polygon points="18.5,0.5 23.5,0.5 23.5,11.5 18.5,11.5" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern12" x="0" y="0" width="18" height="10.3923" patternUnits="userSpaceOnUse">
+      <polygon points="5.4226,0 2.7113,4.6962 -2.7113,4.6962 -5.4226,0 -2.7113,-4.6962 2.7113,-4.6962" fill="black" class="role-pattern"/>
+      <polygon points="23.4226,0 20.7113,4.6962 15.2887,4.6962 12.5774,0 15.2887,-4.6962 20.7113,-4.6962" fill="black" class="role-pattern"/>
+      <polygon points="5.4226,10.3923 2.7113,15.0885 -2.7113,15.0885 -5.4226,10.3923 -2.7113,5.6962 2.7113,5.6962" fill="black" class="role-pattern"/>
+      <polygon points="23.4226,10.3923 20.7113,15.0885 15.2887,15.0885 12.5774,10.3923 15.2887,5.6962 20.7113,5.6962" fill="black" class="role-pattern"/>
+      <polygon points="14.4226,5.1962 11.7113,9.8923 6.2887,9.8923 3.5774,5.1962 6.2887,0.5 11.7113,0.5" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern13" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="#f2f0ec"/>
+      <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" fill-opacity="0.5" filter="url(#filter3)"/>
+      <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" filter="url(#filter4)"/>
+    </pattern>
+    <filter id="filter3" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence3" baseFrequency="0.0215 0.0215" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence3-out"/>
+      <feColorMatrix id="feColorMatrix3" in="feTurbulence3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix3-out"/>
+      <feComponentTransfer id="feComponentTransfer3" in="feColorMatrix3-out" result="feComponentTransfer3-out">
+        <feFuncA type="linear" slope="0.8" intercept="-0.3"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer3-out" operator="in"/>
+    </filter>
+    <filter id="filter4" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence4" baseFrequency="0.0098 0.0098" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence4-out"/>
+      <feColorMatrix id="feColorMatrix4" in="feTurbulence4-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix4-out"/>
+      <feComponentTransfer id="feComponentTransfer4" in="feColorMatrix4-out" result="feComponentTransfer4-out">
+        <feFuncA type="table" tableValues="0 0.85 0.1 0 0 0.35 0 0 0 0"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer4-out" operator="in"/>
+    </filter>
+    <pattern id="pattern14" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
       <rect x="4" y="0" width="2" height="2" fill="black" class="role-pattern" style="fill-opacity:0.41"/>
       <rect x="8" y="0" width="2" height="2" fill="black" class="role-pattern" style="fill-opacity:0.83"/>
       <rect x="10" y="0" width="2" height="2" fill="black" class="role-pattern" style="fill-opacity:0.58"/>
@@ -153,52 +234,173 @@
       <rect x="22" y="30" width="2" height="2" fill="black" class="role-pattern" style="fill-opacity:0.33"/>
       <rect x="24" y="30" width="2" height="2" fill="black" class="role-pattern" style="fill-opacity:0.72"/>
     </pattern>
-    <pattern id="pattern7" x="0" y="0" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <pattern id="pattern15" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="#f5f0e4"/>
+      <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.35" filter="url(#filter5)"/>
+      <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.3" filter="url(#filter6)"/>
+    </pattern>
+    <filter id="filter5" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence5" baseFrequency="0.334 0.334" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence5-out"/>
+      <feColorMatrix id="feColorMatrix5" in="feTurbulence5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix5-out"/>
+      <feComponentTransfer id="feComponentTransfer5" in="feColorMatrix5-out" result="feComponentTransfer5-out">
+        <feFuncA type="linear" slope="1.1" intercept="-0.25"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer5-out" operator="in"/>
+    </filter>
+    <filter id="filter6" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence6" baseFrequency="0.0254 0.0254" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence6-out"/>
+      <feColorMatrix id="feColorMatrix6" in="feTurbulence6-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix6-out"/>
+      <feComponentTransfer id="feComponentTransfer6" in="feColorMatrix6-out" result="feComponentTransfer6-out">
+        <feFuncA type="linear" slope="1.2" intercept="-0.45"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer6-out" operator="in"/>
+    </filter>
+    <pattern id="pattern16" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="8.16" height="24" fill="black" class="role-pattern" style="fill-opacity:0.45"/>
+      <rect x="0" y="0" width="24" height="8.16" fill="black" class="role-pattern" style="fill-opacity:0.45"/>
+      <rect x="10.08" y="0" width="1.44" height="24" fill="black" class="role-pattern" style="fill-opacity:0.6"/>
+      <rect x="0" y="10.08" width="24" height="1.44" fill="black" class="role-pattern" style="fill-opacity:0.6"/>
+      <rect x="13.44" y="0" width="1.44" height="24" fill="black" class="role-pattern" style="fill-opacity:0.6"/>
+      <rect x="0" y="13.44" width="24" height="1.44" fill="black" class="role-pattern" style="fill-opacity:0.6"/>
+      <rect x="17.76" y="0" width="2.88" height="24" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+      <rect x="0" y="17.76" width="24" height="2.88" fill="black" class="role-pattern" style="fill-opacity:0.3"/>
+    </pattern>
+    <pattern id="pattern17" x="0" y="0" width="12" height="6" patternUnits="userSpaceOnUse">
+      <polygon points="12.75,0 12.6203,1.3169 12.2362,2.5831 11.6124,3.7501 10.773,4.773 9.7501,5.6124 8.5831,6.2362 7.3169,6.6203 6,6.75 4.6831,6.6203 3.4169,6.2362 2.2499,5.6124 1.227,4.773 0.3876,3.7501 -0.2362,2.5831 -0.6203,1.3169 -0.75,0 0.75,0 0.8509,1.0242 1.1496,2.0091 1.6348,2.9167 2.2877,3.7123 3.0833,4.3652 3.9909,4.8504 4.9758,5.1491 6,5.25 7.0242,5.1491 8.0091,4.8504 8.9167,4.3652 9.7123,3.7123 10.3652,2.9167 10.8504,2.0091 11.1491,1.0242 11.25,0" fill="black" class="role-pattern"/>
+    </pattern>
+    <pattern id="pattern18" x="0" y="0" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="6" height="12" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern8" x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
+    <pattern id="pattern19" x="0" y="0" width="12" height="20.7846" patternUnits="userSpaceOnUse">
+      <polygon points="0.866,9.8923 6,1 11.134,9.8923" fill="black" class="role-pattern"/>
+      <polygon points="-5.134,20.2846 0,11.3923 5.134,20.2846" fill="black" class="role-pattern"/>
+      <polygon points="6.866,20.2846 12,11.3923 17.134,20.2846" fill="black" class="role-pattern"/>
+      <polygon points="-5.134,0.5 5.134,0.5 0,9.3923" fill="black" class="role-pattern" style="fill-opacity:0.55"/>
+      <polygon points="6.866,0.5 17.134,0.5 12,9.3923" fill="black" class="role-pattern" style="fill-opacity:0.55"/>
+      <polygon points="0.866,10.8923 11.134,10.8923 6,19.7846" fill="black" class="role-pattern" style="fill-opacity:0.55"/>
+    </pattern>
+    <pattern id="pattern20" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="black" class="role-pattern" style="filter:url(#filter7)"/>
+    </pattern>
+    <filter id="filter7" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence7" baseFrequency="0.041 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence7-out"/>
+      <feColorMatrix id="feColorMatrix7" in="feTurbulence7-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix7-out"/>
+      <feComponentTransfer id="feComponentTransfer7" in="feColorMatrix7-out" result="feComponentTransfer7-out">
+        <feFuncA type="linear" slope="3" intercept="-1"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer7-out" operator="in"/>
+    </filter>
+    <pattern id="pattern21" x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
       <polygon points="0,6 0.6667,6.7765 1.3333,7.5 2,8.1213 2.6667,8.5981 3.3333,8.8978 4,9 4.6667,8.8978 5.3333,8.5981 6,8.1213 6.6667,7.5 7.3333,6.7765 8,6 8.6667,5.2235 9.3333,4.5 10,3.8787 10.6667,3.4019 11.3333,3.1022 12,3 12.6667,3.1022 13.3333,3.4019 14,3.8787 14.6667,4.5 15.3333,5.2235 16,6 16,8 15.3333,7.2235 14.6667,6.5 14,5.8787 13.3333,5.4019 12.6667,5.1022 12,5 11.3333,5.1022 10.6667,5.4019 10,5.8787 9.3333,6.5 8.6667,7.2235 8,8 7.3333,8.7765 6.6667,9.5 6,10.1213 5.3333,10.5981 4.6667,10.8978 4,11 3.3333,10.8978 2.6667,10.5981 2,10.1213 1.3333,9.5 0.6667,8.7765 0,8" fill="black" class="role-pattern"/>
     </pattern>
-    <pattern id="pattern9" x="0" y="0" width="8" height="14" patternUnits="userSpaceOnUse">
+    <pattern id="pattern22" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="#c8965a"/>
+      <rect x="0" y="0" width="512" height="512" fill="#5a3417" fill-opacity="0.55" filter="url(#filter8)"/>
+    </pattern>
+    <filter id="filter8" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence8" baseFrequency="0.0039 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence8-out"/>
+      <feColorMatrix id="feColorMatrix8" in="feTurbulence8-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix8-out"/>
+      <feComponentTransfer id="feComponentTransfer8" in="feColorMatrix8-out" result="feComponentTransfer8-out">
+        <feFuncA type="table" tableValues="0 1 0 0.8 0 1 0 0.7 0 1 0"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer8-out" operator="in"/>
+    </filter>
+    <pattern id="pattern23" x="0" y="0" width="8" height="14" patternUnits="userSpaceOnUse">
       <polygon points="0,3 4,9 8,3 8,5 4,11 0,5" fill="black" class="role-pattern"/>
     </pattern>
   </defs>
-  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:5,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="db816983560a80a7">
-    <rect x="0" y="0" width="576" height="274.8125" fill="white"/>
-    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4e903c0a793e6bd3">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:5,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="ca6fff566acf1c98">
+    <rect x="0" y="0" width="576" height="663.0312" fill="white"/>
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bcab7b5e314c6c45">
       <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern1)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(31.6582 110.8633)">argyle</text>
+    </g>
+    <g transform="translate(128 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f9d43ee411cb5d03">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern2)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(32.332 110.8633)">bricks</text>
+    </g>
+    <g transform="translate(240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4e903c0a793e6bd3">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern3)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(26.9912 110.8633)">checker</text>
     </g>
-    <g transform="translate(128 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e176171980093afa">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern2)" stroke="#cbd5e1"/>
+    <g transform="translate(352 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e1db04adaea0fde8">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern4)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(30.6562 110.8633)">clouds</text>
+    </g>
+    <g transform="translate(464 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7142d162f6269edb">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern5)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(27.3281 110.8633)">crosses</text>
+    </g>
+    <g transform="translate(16 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e176171980093afa">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern6)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(18.9873 110.8633)">crosshatch</text>
     </g>
-    <g transform="translate(240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="984f107f2d709010">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern3)" stroke="#cbd5e1"/>
+    <g transform="translate(128 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="984f107f2d709010">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern7)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(36.6592 110.8633)">dots</text>
     </g>
-    <g transform="translate(352 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="28e3b9cb04eea9cf">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern4)" stroke="#cbd5e1"/>
+    <g transform="translate(240 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3d1311a909595367">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern8)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(34.6582 110.8633)">grain</text>
+    </g>
+    <g transform="translate(352 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="28e3b9cb04eea9cf">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern9)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(37.9951 110.8633)">grid</text>
     </g>
-    <g transform="translate(464 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="670f12d19400d717">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern5)" stroke="#cbd5e1"/>
+    <g transform="translate(464 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="670f12d19400d717">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern10)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(33.3223 110.8633)">hatch</text>
     </g>
-    <g transform="translate(16 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="361c4eb04b849d0a">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern6)" stroke="#cbd5e1"/>
+    <g transform="translate(16 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bd9aa0984af4d0bd">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern11)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(15.9756 110.8633)">herringbone</text>
+    </g>
+    <g transform="translate(128 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f84834fa30e7f3dd">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern12)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(16.9805 110.8633)">honeycomb</text>
+    </g>
+    <g transform="translate(240 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="863786522dc6ce45">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern13)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(29.6602 110.8633)">marble</text>
+    </g>
+    <g transform="translate(352 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="361c4eb04b849d0a">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern14)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">noise</text>
     </g>
-    <g transform="translate(128 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6fb5d44f05ea7775">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern7)" stroke="#cbd5e1"/>
+    <g transform="translate(464 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ad292866082d44cb">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern15)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(32.6543 110.8633)">paper</text>
+    </g>
+    <g transform="translate(16 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="006fb2abb156b106">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern16)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(35.3232 110.8633)">plaid</text>
+    </g>
+    <g transform="translate(128 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="46a14d7f35fcfa2d">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern17)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(30.9932 110.8633)">scales</text>
+    </g>
+    <g transform="translate(240 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6fb5d44f05ea7775">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern18)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(30.3281 110.8633)">stripes</text>
     </g>
-    <g transform="translate(240 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="39fe5d41b5491060">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern8)" stroke="#cbd5e1"/>
+    <g transform="translate(352 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3a406a0513ab3ec8">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern19)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(25.3213 110.8633)">triangles</text>
+    </g>
+    <g transform="translate(464 404.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b8cea6cc4f55a479">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern20)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(19.9805 110.8633)">turbulence</text>
+    </g>
+    <g transform="translate(16 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="39fe5d41b5491060">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern21)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(30.9932 110.8633)">waves</text>
     </g>
-    <g transform="translate(352 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e1ed7fbd0bd728ff">
-      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern9)" stroke="#cbd5e1"/>
+    <g transform="translate(128 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9f9e818a7eb8259a">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern22)" stroke="#cbd5e1"/>
+      <text fill="#475569" font-size="12" transform="translate(33.6562 110.8633)">wood</text>
+    </g>
+    <g transform="translate(240 533.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e1ed7fbd0bd728ff">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern23)" stroke="#cbd5e1"/>
       <text fill="#475569" font-size="12" transform="translate(30.6562 110.8633)">zigzag</text>
     </g>
   </g>

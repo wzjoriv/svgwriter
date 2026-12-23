@@ -69,6 +69,11 @@ The primitives center on the origin:
 - `scene3d.plane(width, depth)`: a floor on the xz plane, facing up, shown from both sides.
 - `scene3d.surface(heights, width, depth)`: a height field over the floor.
 - `scene3d.prism(sides=6, radius=0.5, height=1)`: a column with regular polygon ends, standing along y.
+- `scene3d.cylinder(radius=0.5, height=1, segments=32)` and `scene3d.cone(radius=0.5, height=1)`: round
+  solids standing along y, the cone's tip at the top.
+- `scene3d.pyramid(sides=4, radius=0.5, height=1)`: a regular polygon base and a tip above it.
+- `scene3d.torus(radius=0.5, tube=0.2)`: a ring lying on the floor, `tube` thick around a circle of `radius`.
+- `scene3d.capsule(radius=0.25, height=1)`: a cylinder with round ends, `height` tall from end to end.
 
 `scene3d.extrude(outline, depth=1)` pushes an outline along z, `depth / 2` to the front and to the
 back: a keycap rounded in plan, a gable, a logo. Points `(x, y)` are one closed outline in the world's xy
@@ -167,6 +172,17 @@ spots = [node.world_matrix for node in fan]
   away keep the ambient share. The light is a key light above, to the left of and in front of the
   camera, so it turns with the camera; `View3D(..., light=(x, y, z))` fixes it in the world instead, a
   direction towards the light (a planet lit from the Sun's side however the camera circles it).
+
+Ready-made finishes are Lambert or Flat materials with fitting colors and shadows, by name
+(`material="clay"`) or as functions in `svg.scene3d.materials` that take a color and any of the
+material's options: `clay`, `plastic` (the theme's accent, deep shadows), `paper` (both sides drawn), `chalk`,
+`rubber`, `slate`, `glass` and `ghost` (see-through, both sides drawn) and `silhouette` (one flat color, the
+theme's text color).
+
+```python
+world.add(scene3d.box(material="clay"))
+world.add(scene3d.sphere(material=scene3d.materials.glass("lightgreen"))).translate(1.2, 0, 0)
+```
 
 Colors may be palette names (`"accent"`): a view paints them with the theme of the document it is
 written in, so a view made in a `Scene.build`, or before a dark document's theme is in effect, still takes

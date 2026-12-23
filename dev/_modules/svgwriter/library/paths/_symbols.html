@@ -587,7 +587,7 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="callout">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.callout">[docs]</a>
-<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"tail"</span><span class="p">:</span> <span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">85</span><span class="p">)})</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">callout</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -612,7 +612,9 @@
 <span class="sd">    shape : str or callable, optional</span>
 <span class="sd">        The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),</span>
 <span class="sd">        ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),</span>
-<span class="sd">        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function</span>
+<span class="sd">        ``"shout"`` (a jagged burst), ``"oval"`` (an ellipse), ``"pointer"`` (a needle of a tail),</span>
+<span class="sd">        ``"tag"`` (the side toward the tail narrows to a point), ``"wavy"`` (a wavy edge), another name in</span>
+<span class="sd">        ``svg.registry.callout``, or a function</span>
 <span class="sd">        ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.</span>
 <span class="sd">        Defaults to ``"speech"``.</span>
 <span class="sd">    corner_radius : float, optional</span>
@@ -770,7 +772,7 @@
 
 <div class="viewcode-block" id="rounded_rect">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.rounded_rect">[docs]</a>
-<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="mi">12</span><span class="p">})</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">rounded_rect</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">corner_radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a rectangle with round corners, each corner its own radius if you like.</span>

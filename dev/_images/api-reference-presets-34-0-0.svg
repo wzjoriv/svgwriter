@@ -1,18 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
-  <style type="text/css">.s236069_filtered-1{filter:url(#s236069_filter1)}.s236069_filtered-2{filter:url(#s236069_filter1)}</style>
-  <g>
-    <filter id="s236069_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s236069_feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
-      <feOffset id="s236069_feOffset1" in="feGaussianBlur1-out" dx="3" dy="3" result="feOffset1-out"/>
-      <feFlood id="s236069_feFlood1" flood-color="navy" flood-opacity="0.4" result="feFlood1-out"/>
-      <feComposite id="s236069_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="s236069_filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s236069_filtered-2">Aa</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1">
+  <defs>
+    <linearGradient id="s08e3b2_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.6"/>
+      <stop offset="0.48" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="0.5" stop-color="white" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="white" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="80" height="40" rx="12" fill="teal"/>
+  <rect x="0" y="0" width="80" height="40" rx="12" fill="url(#s08e3b2_linearGradient1) #ffffff"/>
 </svg>

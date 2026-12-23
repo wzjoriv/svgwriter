@@ -467,7 +467,8 @@
 <span class="sd">Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.</span>
 
 <span class="sd">Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to</span>
-<span class="sd">the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered</span>
+<span class="sd">the light), and finishes made of them: :func:`clay`, :func:`plastic`, :func:`paper`, :func:`chalk`,</span>
+<span class="sd">:func:`rubber`, :func:`slate`, :func:`glass`, :func:`ghost` and :func:`silhouette`. Add your own with ``@svg.registry.material``; meshes take a material object or a registered</span>
 <span class="sd">name (``material="flat"``). The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.</span>
 <span class="sd">"""</span>
 
@@ -490,7 +491,8 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flat"</span><span class="p">,</span> <span class="s2">"Lambert"</span><span class="p">,</span> <span class="s2">"Material"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flat"</span><span class="p">,</span> <span class="s2">"Lambert"</span><span class="p">,</span> <span class="s2">"Material"</span><span class="p">,</span> <span class="s2">"chalk"</span><span class="p">,</span> <span class="s2">"clay"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"ghost"</span><span class="p">,</span> <span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">,</span> <span class="s2">"plastic"</span><span class="p">,</span> <span class="s2">"rubber"</span><span class="p">,</span>
+           <span class="s2">"silhouette"</span><span class="p">,</span> <span class="s2">"slate"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
 
 <span class="n">_UNKNOWN</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_scene3d_unknown_colors"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
@@ -636,7 +638,6 @@
 
 <div class="viewcode-block" id="Flat">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Flat">[docs]</a>
-<span class="nd">@MATERIALS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Flat</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One color on every face, whatever the light: silhouettes, diagrams and flat-design looks.</span>
 
@@ -663,7 +664,6 @@
 
 <div class="viewcode-block" id="Lambert">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Lambert">[docs]</a>
-<span class="nd">@MATERIALS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"lambert"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Lambert</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A matte surface: faces turned to the light are bright, faces turned away keep the ambient share.</span>
 
@@ -710,6 +710,10 @@
 
 
 
+<span class="n">MATERIALS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Flat</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="n">MATERIALS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Lambert</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"lambert"</span><span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">as_material</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Material</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""*value* as a material: a registered name makes one with its defaults; None is a :class:`Lambert`.</span>
 
@@ -732,6 +736,7 @@
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span> <span class="k">as</span> <span class="n">_browsing</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._finishes</span><span class="w"> </span><span class="kn">import</span> <span class="n">chalk</span><span class="p">,</span> <span class="n">clay</span><span class="p">,</span> <span class="n">ghost</span><span class="p">,</span> <span class="n">glass</span><span class="p">,</span> <span class="n">paper</span><span class="p">,</span> <span class="n">plastic</span><span class="p">,</span> <span class="n">rubber</span><span class="p">,</span> <span class="n">silhouette</span><span class="p">,</span> <span class="n">slate</span>  <span class="c1"># noqa: E402</span>
 
 <span class="n">get</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Material</span><span class="p">]]</span>
 <span class="nb">list</span><span class="p">,</span> <span class="n">get</span><span class="p">,</span> <span class="n">swatches</span> <span class="o">=</span> <span class="n">_browsing</span><span class="p">(</span><span class="n">MATERIALS</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">,</span> <span class="s2">"scene3d.materials"</span><span class="p">)</span>  <span class="c1"># noqa: A001</span>

@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="s33bfeb_svgwriter-theme" type="text/css">.s33bfeb_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <linearGradient id="s8dcaf0_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#000080"/>
-      <stop offset="0.2" stop-color="#004f95"/>
-      <stop offset="0.4" stop-color="#00848c"/>
-      <stop offset="0.6" stop-color="#00ad6a"/>
-      <stop offset="0.8" stop-color="#8dc732"/>
-      <stop offset="1" stop-color="#ffd700"/>
-    </linearGradient>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s8dcaf0_linearGradient1) #368a66" stroke="#bbbbbb" stroke-width="1"/>
+    <pattern id="s33bfeb_pattern1" x="0" y="0" width="10" height="17.3205" patternUnits="userSpaceOnUse">
+      <polygon points="0.866,8.1603 5,1 9.134,8.1603" fill="#0f766e" class="s33bfeb_role-pattern" stroke="none"/>
+      <polygon points="-4.134,16.8205 0,9.6603 4.134,16.8205" fill="#0f766e" class="s33bfeb_role-pattern" stroke="none"/>
+      <polygon points="5.866,16.8205 10,9.6603 14.134,16.8205" fill="#0f766e" class="s33bfeb_role-pattern" stroke="none"/>
+      <polygon points="-4.134,0.5 4.134,0.5 0,7.6603" fill="#0f766e" class="s33bfeb_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+      <polygon points="5.866,0.5 14.134,0.5 10,7.6603" fill="#0f766e" class="s33bfeb_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+      <polygon points="0.866,9.1603 9.134,9.1603 5,16.3205" fill="#0f766e" class="s33bfeb_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s33bfeb_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

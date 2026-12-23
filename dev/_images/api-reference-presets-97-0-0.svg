@@ -1,27 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="1.4375 1.4375 77.125 77.125" version="1.1">
-  <style type="text/css">.s44d6bb_filtered-1{filter:url(#s44d6bb_filter1)}</style>
-  <defs>
-    <linearGradient id="s44d6bb_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#fff3b2"/>
-      <stop offset="0.22" stop-color="#806c00"/>
-      <stop offset="0.45" stop-color="#fffbe5"/>
-      <stop offset="0.5" stop-color="#ccac00"/>
-      <stop offset="0.72" stop-color="#ffe766"/>
-      <stop offset="1" stop-color="#4d4000"/>
-    </linearGradient>
-    <filter id="s44d6bb_filter1" x="-44" y="-44" width="168" height="168" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s44d6bb_feGaussianBlur1" in="SourceAlpha" stdDeviation="2.344" result="feGaussianBlur1-out"/>
-      <feSpecularLighting id="s44d6bb_feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="4.688" lighting-color="white" specularConstant="0.6" specularExponent="20" result="feSpecularLighting1-out">
-        <feDistantLight azimuth="200" elevation="45"/>
-      </feSpecularLighting>
-      <feComposite id="s44d6bb_feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feComposite id="s44d6bb_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
-      <feColorMatrix result="feComposite325-out-alpha" in="feComposite2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feTurbulence id="s44d6bb_feTurbulence1" baseFrequency="0.48" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="s44d6bb_feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
-      <feComposite id="s44d6bb_feComposite3" in="feComposite2-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.12" k4="-0.06" result="feComposite3-out"/>
-      <feComposite in="feComposite3-out" in2="feComposite325-out-alpha" operator="in"/>
-    </filter>
-  </defs>
-  <circle cx="40" cy="40" r="30" fill="url(#s44d6bb_linearGradient1) #c3b04d" stroke="#806c00" stroke-width="1.125" class="s44d6bb_filtered-1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="504.5469" height="283.2788" viewBox="0 0 504.5469 283.2788" version="1.1">
+  <style id="s42e30e_svgwriter-theme" type="text/css">.s42e30e_role-background { fill:#ffffff;stroke:none }
+.s42e30e_role-arrow-head { fill:#1f2933;stroke:none }
+.s42e30e_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+  <g transform="translate(6.5469 20.1562)">
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">marker (13)</text>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 19.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker1)" marker-mid="url(#s42e30e_marker1)" marker-start="url(#s42e30e_marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">arrow</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 103.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker2" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker2)" marker-mid="url(#s42e30e_marker2)" marker-start="url(#s42e30e_marker2)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">open_arrow</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 187.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <circle cx="5" cy="5" r="5" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker3)" marker-mid="url(#s42e30e_marker3)" marker-start="url(#s42e30e_marker3)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">dot</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 271.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <rect x="4" y="0" width="2" height="10" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker4)" marker-mid="url(#s42e30e_marker4)" marker-start="url(#s42e30e_marker4)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">bar</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 355.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker5)" marker-mid="url(#s42e30e_marker5)" marker-start="url(#s42e30e_marker5)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">diamond</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 439.6 21.6)">
+        <g>
+          <marker id="s42e30e_marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <rect x="0" y="0" width="10" height="10" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker6)" marker-mid="url(#s42e30e_marker6)" marker-start="url(#s42e30e_marker6)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">square</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 19.6 105.6)">
+        <g>
+          <marker id="s42e30e_marker7" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <polygon points="0,0 10,5 0,10 3,5" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker7)" marker-mid="url(#s42e30e_marker7)" marker-start="url(#s42e30e_marker7)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">swept_arrow</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 103.6 105.6)">
+        <g>
+          <marker id="s42e30e_marker8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <polygon points="0,0 10,6 0,6" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker8)" marker-mid="url(#s42e30e_marker8)" marker-start="url(#s42e30e_marker8)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">harpoon</text>
+    </g>
+    <g>
+      <g transform="matrix(0.5 0 0 0.5 190 108)">
+        <g>
+          <marker id="s42e30e_marker9" viewBox="0 0 10 10" refX="8.6025" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <polygon points="0.9375,1.5169 7.9037,5 0.9375,8.4831" fill="#ffffff" class="s42e30e_role-background" stroke="none"/>
+            <path d="M0 0 L10 5 L0 10 Z M0.9375 1.5169 L7.9037 5 L0.9375 8.4831 Z" fill-rule="evenodd" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker9)" marker-mid="url(#s42e30e_marker9)" marker-start="url(#s42e30e_marker9)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">hollow_arrow</text>
+    </g>
+    <g>
+      <g transform="matrix(0.5 0 0 0.5 274 108)">
+        <g>
+          <marker id="s42e30e_marker10" viewBox="0 0 10 10" refX="9.1161" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <polygon points="1.3258,5 5,1.3258 8.6742,5 5,8.6742" fill="#ffffff" class="s42e30e_role-background" stroke="none"/>
+            <path d="M0 5 L5 0 L10 5 L5 10 Z M1.3258 5 L5 1.3258 L8.6742 5 L5 8.6742 Z" fill-rule="evenodd" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker10)" marker-mid="url(#s42e30e_marker10)" marker-start="url(#s42e30e_marker10)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">hollow_diamond</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 355.6 105.6)">
+        <g>
+          <marker id="s42e30e_marker11" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <circle cx="5" cy="5" r="3.5" fill="#ffffff" class="s42e30e_role-background" stroke="none"/>
+            <path d="M10 5 A5 5 0 1 0 0 5 A5 5 0 1 0 10 5 Z M8.5 5 A3.5 3.5 0 1 0 1.5 5 A3.5 3.5 0 1 0 8.5 5 Z" fill-rule="evenodd" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker11)" marker-mid="url(#s42e30e_marker11)" marker-start="url(#s42e30e_marker11)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">ring</text>
+    </g>
+    <g>
+      <g transform="matrix(0.56 0 0 0.56 439.6 105.6)">
+        <g>
+          <marker id="s42e30e_marker12" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <polygon points="-0.5303,0.5303 9.4697,10.5303 10.5303,9.4697 0.5303,-0.5303" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+            <polygon points="0.5303,10.5303 10.5303,0.5303 9.4697,-0.5303 -0.5303,9.4697" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker12)" marker-mid="url(#s42e30e_marker12)" marker-start="url(#s42e30e_marker12)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cross</text>
+    </g>
+    <g>
+      <g transform="translate(24.9268 194.9268) scale(0.4268)">
+        <g>
+          <marker id="s42e30e_marker13" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="12.8" markerHeight="8" orient="auto-start-reverse">
+            <polygon points="8.231,5.4079 16.231,0.8766 15.769,0.0609 7.769,4.5921" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+            <polygon points="8,5.4688 16,5.4688 16,4.5312 8,4.5312" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+            <polygon points="7.769,5.4079 15.769,9.9391 16.231,9.1234 8.231,4.5921" fill="#1f2933" class="s42e30e_role-arrow-head" stroke="none"/>
+          </marker>
+          <polyline points="0,56 40,24 80,56" marker-end="url(#s42e30e_marker13)" marker-mid="url(#s42e30e_marker13)" marker-start="url(#s42e30e_marker13)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        </g>
+      </g>
+      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s42e30e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">crow_foot</text>
+    </g>
+  </g>
 </svg>

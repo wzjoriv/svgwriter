@@ -476,7 +476,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLORMAP_PREVIEW</span><span class="p">,</span> <span class="n">COLORMAP_SAMPLES</span><span class="p">,</span> <span class="n">COLORMAP_SPACE</span><span class="p">,</span> <span class="n">COLORMAPS</span><span class="p">,</span> <span class="n">STOP_DECIMALS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CATEGORICAL_COLORMAPS</span><span class="p">,</span>
+    <span class="n">COLORMAP_PREVIEW</span><span class="p">,</span>
+    <span class="n">COLORMAP_SAMPLES</span><span class="p">,</span>
+    <span class="n">COLORMAP_SPACE</span><span class="p">,</span>
+    <span class="n">COLORMAPS</span><span class="p">,</span>
+    <span class="n">STOP_DECIMALS</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">as_color</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -775,6 +782,19 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">ColormapRegistry</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Colormap</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Colormaps by name: the built-in colormaps and your own (``svg.registry.colormap(colormap, name="heat")``).</span>
 
+<span class="sd">    The built-in colormaps come in four families:</span>
+
+<span class="sd">    - perceptual and sequential, for values from low to high: ``viridis``, ``plasma``, ``inferno``, ``magma``,</span>
+<span class="sd">      ``cividis``, ``turbo``, ``grays``, and the single-hue ``blues``, ``greens``, ``reds``, ``oranges`` and</span>
+<span class="sd">      ``purples``, pale to deep;</span>
+<span class="sd">    - diverging, for values either side of a middle: ``red_blue``, ``cool_warm``, ``brown_teal`` and</span>
+<span class="sd">      ``purple_green``;</span>
+<span class="sd">    - cyclic, ending on the color they start with, for angles, phases and times of day: ``phase`` and</span>
+<span class="sd">      ``day_night``;</span>
+<span class="sd">    - categorical, in hard-edged bands, so categories numbered ``0 .. n - 1`` take one color each:</span>
+<span class="sd">      ``categories`` (10 colors), ``colorblind`` (8 colors told apart with any color vision) and ``pastel``</span>
+<span class="sd">      (10 colors).</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
@@ -782,6 +802,19 @@
 <span class="sd">    &gt;&gt;&gt; svg.colors.colormaps.ice.name</span>
 <span class="sd">    'ice'</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.colormap.unregister("ice")</span>
+<span class="sd">    &gt;&gt;&gt; [color.hex for color in svg.colors.colormaps.colorblind.at([0, 1 / 7, 1])]</span>
+<span class="sd">    ['#e69f00', '#56b4e9', '#000000']</span>
+<span class="sd">    &gt;&gt;&gt; svg.batch.colormap("categories", [0, 1, 2]).shape</span>
+<span class="sd">    (3, 3)</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    ``viridis``, ``plasma``, ``inferno`` and ``magma`` (by Stéfan van der Walt and Nathaniel Smith) and</span>
+<span class="sd">    ``cividis`` (by Jamie Nuñez, Christopher Anderton and Ryan Renslow) are released under CC0 1.0, in the public</span>
+<span class="sd">    domain. ``turbo`` (by Anton Mikhailov) is released under the Apache License 2.0. Each is sampled here at ten</span>
+<span class="sd">    evenly spaced colors. ``colorblind`` holds the eight colors Masataka Okabe and Kei Ito proposed for figures</span>
+<span class="sd">    read by people with any type of color vision (2002). The other built-in colormaps are svgwriter's own, sampled</span>
+<span class="sd">    from even steps of OKLCH lightness and chroma.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Colormap</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Colormap</span><span class="p">:</span>
@@ -793,6 +826,16 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_colormap_builtins</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">colors</span> <span class="ow">in</span> <span class="n">COLORMAPS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">COLORMAP_REGISTRY</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">colors</span> <span class="ow">in</span> <span class="n">CATEGORICAL_COLORMAPS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">COLORMAP_REGISTRY</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">banded</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">banded</span><span class="p">(</span><span class="n">colors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ColorLike</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Colormap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*colors* in equal hard-edged bands from 0 to 1: value ``k / (n - 1)`` falls in band ``k`` of ``n``."""</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="n">index</span> <span class="o">/</span> <span class="n">count</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">count</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">Colormap</span><span class="p">([</span><span class="n">color</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="mf">1.0</span><span class="p">],</span>
+                    <span class="n">space</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 
 
 <span class="n">COLORMAP_REGISTRY</span> <span class="o">=</span> <span class="n">ColormapRegistry</span><span class="p">(</span><span class="s2">"colormap"</span><span class="p">,</span> <span class="n">_colormap_builtins</span><span class="p">)</span>

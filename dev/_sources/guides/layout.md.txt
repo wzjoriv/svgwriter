@@ -241,7 +241,8 @@ doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
 one path. A string becomes a `TextBlock`, which wraps when the callout has a `width` or `max_width`; any
 other elements are layered like a `Overlay`. The bubble fits the content and is drawn again when the content,
 the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom-left"`,
-`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down. For the bare outline at
+`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down; or `tail=(x, y)` puts the
+tip at a point measured from the box's top-left corner, as `svg.paths.callout` takes it. For the bare outline at
 a fixed size, `svg.paths.callout()` draws the same shape.
 
 ```python
@@ -260,7 +261,9 @@ doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 ```
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
-`"thought"` (a cloud and a trail of circles) and `"shout"` (a jagged burst). The bubble is always one path
+`"thought"` (a cloud and a trail of circles), `"shout"` (a jagged burst), `"oval"` (an ellipse),
+`"pointer"` (a needle of a tail, for labels), `"tag"` (the side toward the tail narrows to a point) and
+`"wavy"` (a wavy edge). The bubble is always one path
 and the `bubble` part. `svg.paths.callout(x, y, width, height, tail=..., shape=...)` draws the same outline
 at a fixed size, from the same geometry.
 
@@ -277,15 +280,15 @@ element with an outline, or path data for the padded content `box` (a `BBox`) an
 Pass one as `shape=`, or register it, and the name works in both `svg.Callout` and `svg.paths.callout`:
 
 ```python
-@svg.registry.callout.register(name="tag")
-def tag(box, tail, radius):
+@svg.registry.callout.register(name="sticker")
+def sticker(box, tail, radius):
     return svg.paths.callout(box.x, box.y, box.width, box.height, tail=tail, corner_radius=box.height / 2)
 
 
-svg.Callout("Sale", shape="tag", fill="#fde68a")
+svg.Callout("Sale", shape="sticker", fill="#fde68a")
 ```
 
-`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("tag")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
+`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("sticker")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Your own layout
 

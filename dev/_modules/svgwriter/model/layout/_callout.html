@@ -520,10 +520,11 @@
 <span class="sd">        The bubble's outline (:attr:`shape`): ``"speech"``, ``"rect"``, ``"round"``, ``"thought"``,</span>
 <span class="sd">        ``"shout"``, another name in ``svg.registry.callout``, or an outline function. Defaults to</span>
 <span class="sd">        ``"speech"``.</span>
-<span class="sd">    tail : str, optional</span>
+<span class="sd">    tail : str or (length, length), optional</span>
 <span class="sd">        The point of the box the tip starts from: ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``,</span>
-<span class="sd">        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``. Defaults to None:</span>
-<span class="sd">        ``"bottom-left"``, or with a `target` the point facing it.</span>
+<span class="sd">        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``; or the tip itself as an</span>
+<span class="sd">        ``(x, y)`` point from the box's top-left corner, as :func:`svgwriter.paths.callout` takes it (then</span>
+<span class="sd">        `tail_offset` is ignored). Defaults to None: ``"bottom-left"``, or with a `target` the point facing it.</span>
 <span class="sd">    tail_offset : (length, length), optional</span>
 <span class="sd">        Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the</span>
 <span class="sd">        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for</span>
@@ -573,7 +574,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Child</span><span class="p">,</span>
         <span class="n">shape</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span> <span class="o">=</span> <span class="n">CALLOUT_SHAPE</span><span class="p">,</span>
-        <span class="n">tail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">tail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">tail_offset</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">target</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">padding</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">=</span> <span class="n">CALLOUT_PADDING</span><span class="p">,</span>
@@ -625,8 +626,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_shape</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">tail</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The point of the box the tail's tip starts from; None for ``"bottom-left"``, or the point facing :attr:`target`.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tail</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The point of the box the tail's tip starts from, or the tip as an ``(x, y)`` point from the box's top-left.</span>
+
+<span class="sd">        None means ``"bottom-left"``, or the point facing :attr:`target`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If it is neither a point name nor an ``(x, y)`` pair.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -635,12 +643,23 @@
 <span class="sd">        &gt;&gt;&gt; say.tail, say.tail_offset = "top-right", (-16, -14)</span>
 <span class="sd">        &gt;&gt;&gt; say.parts.bubble.bbox.y &lt; 0</span>
 <span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; say.tail = (-30, 60)</span>
+<span class="sd">        &gt;&gt;&gt; bubble = say.parts.bubble.bbox</span>
+<span class="sd">        &gt;&gt;&gt; bubble.x, bubble.y + bubble.height</span>
+<span class="sd">        (-30.0, 60.0)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span>
 
     <span class="nd">@tail</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">tail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">point_name</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tail</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">point_name</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tail is a point name or an (x, y) pair, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
+            <span class="n">resolve</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -686,7 +705,7 @@
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">box</span>
         <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">column</span> <span class="o">=</span> <span class="s2">"left"</span> <span class="k">if</span> <span class="n">dx</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">"right"</span> <span class="k">if</span> <span class="n">dx</span> <span class="o">&gt;</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">""</span>
@@ -773,11 +792,15 @@
 
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
         <span class="n">aim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_aim</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
-        <span class="n">tail</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="ow">or</span> <span class="n">CALLOUT_TAIL</span><span class="p">)</span> <span class="k">if</span> <span class="n">aim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">aim</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">POINTS</span><span class="p">[</span><span class="n">tail</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)]</span>
         <span class="n">scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale</span>
+        <span class="n">point</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="k">if</span> <span class="n">aim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">tail</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">CALLOUT_TAIL</span><span class="p">)</span> <span class="k">if</span> <span class="n">aim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">aim</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">POINTS</span><span class="p">[</span><span class="n">tail</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)]</span>
         <span class="n">offset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail_offset</span>
-        <span class="k">if</span> <span class="n">aim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">point</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">fx</span> <span class="o">=</span> <span class="n">fy</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="n">point</span>
+        <span class="k">elif</span> <span class="n">aim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="n">aim</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">fx</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">aim</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">fy</span> <span class="o">*</span> <span class="n">height</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">offset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">out</span><span class="p">,</span> <span class="n">inset</span> <span class="o">=</span> <span class="n">CALLOUT_TAIL_OFFSET</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">CALLOUT_TAIL_OFFSET</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
