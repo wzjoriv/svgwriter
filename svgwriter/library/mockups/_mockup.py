@@ -34,8 +34,8 @@ _BACKING = ("box", "border")
 
 
 def role(name: str) -> str:
-    """The theme role ``frame.<name>`` of a mockup part."""
-    return role_name("frame", name)
+    """The theme role ``mockup.<name>`` of a mockup part."""
+    return role_name("mockup", name)
 
 
 def device_size(size: str | PageSize | tuple[float, float]) -> tuple[float, float]:
@@ -193,7 +193,7 @@ class Mockup(Layout):
 
     Notes
     -----
-    The colors are the theme's ``frame.*`` roles (``frame.bezel``, ``frame.screen``, ``frame.chrome``, ...), so
+    The colors are the theme's ``mockup.*`` roles (``mockup.bezel``, ``mockup.screen``, ``mockup.chrome``, ...), so
     a theme restyles every mockup. Each mockup is a component (``mockups.phone``, ...): a saved file keeps its
     parameters and part edits and opens as the class.
 
@@ -207,7 +207,7 @@ class Mockup(Layout):
     ...         return (24.0, 8.0, 8.0, 8.0)
     ...
     ...     def decorate(self, box):
-    ...         outer = svg.rect(0, 0, box.right + 8, box.bottom + 8, rx=10).as_role("frame.bezel")
+    ...         outer = svg.rect(0, 0, box.right + 8, box.bottom + 8, rx=10).as_role("mockup.bezel")
     ...         return {"body": outer, "view": self.view(box, radius=4)}
     >>> card = Card(svg.rect(0, 0, 200, 120, fill="teal"), (200, 120))
     >>> card.screen.bbox, sorted(card.parts)

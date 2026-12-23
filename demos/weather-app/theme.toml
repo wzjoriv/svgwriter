@@ -163,6 +163,6 @@ background = "#0e1014"
 foreground = "#f2f3f5"
 surface = "{palette.bezel}"
 
-[dark.roles."frame.bezel"]
+[dark.roles."mockup.bezel"]
 stroke = "#3a4252"
 stroke-width = 1.5

@@ -25,7 +25,7 @@ from ._constants import (
 )
 from ._expression import is_expression
 from ._resolve import resolve_role
-from ._validate import suggest
+from ._validate import role_hint, suggest
 from .theme import Theme, role_state, themes
 
 _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
@@ -134,7 +134,7 @@ def unknown_role_message(theme: Theme, element: Element, name: str) -> str:
     role = name.removeprefix(ROLE_CLASS_PREFIX).replace("-", ".")
     label = f"<{element.tag} id={element.id!r}>" if element.id else f"<{element.tag}>"
     return (f"{label}.as_role({role!r}): theme {theme.name!r} has no role {role!r}"
-            f"{suggest(role, theme.roles)}")
+            f"{role_hint(role, theme.roles)}")
 
 
 def check_color_scheme(value: str | None) -> str | None:

@@ -174,8 +174,8 @@ class Laptop(Mockup):
     -----
     The laptop is a component (``mockups.laptop``). Its parts are ``shadow`` (with a token shadow), ``body``
     (the lid and the base), ``lid``, ``base``, ``glass``, ``camera``, ``view`` and ``screen``; its colors are
-    ``frame.bezel`` (the lid's rim and the base), ``frame.camera`` (the bezel's glass), ``frame.screen`` and
-    ``frame.control`` (the notch).
+    ``mockup.bezel`` (the lid's rim and the base), ``mockup.camera`` (the bezel's glass), ``mockup.screen`` and
+    ``mockup.control`` (the notch).
 
     Examples
     --------

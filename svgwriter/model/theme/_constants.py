@@ -76,6 +76,7 @@ __all__ = [
     "REFERENCE_RE",
     "RELATIVE_UNITS",
     "REMOVED_THEMES",
+    "RENAMED_ROLES",
     "ROLE_ATTRIBUTES",
     "ROLE_FILTER_KEY",
     "ROLE_NAME_RE",
@@ -132,6 +133,11 @@ REMOVED_THEMES: Final = {
     "one-light": "theme='one'", "one-dark": "theme='one', color_scheme='dark'",
 }
 """Former built-in themes, now one side of a family: the error for the old name names the new spelling."""
+RENAMED_ROLES: Final = {f"frame.{part}": f"mockup.{part}" for part in (
+    "accent", "bezel", "camera", "chrome", "control", "edge", "field", "icon", "screen", "selection", "sidebar",
+    "status", "text", "toolbar")}
+"""Former role names and their current ones (``frame.*`` became ``mockup.*``), with the roles below them: a theme
+that sets one and an element that takes one raise an error naming the new name."""
 SCHEMA_SECTIONS: Final = ("palette", "dimensions", "motion")
 SCHEMA_KINDS: Final = ("length", "number", "ratio", "duration", "angle", "integer", "choice", "color", "list")
 SCHEMA_FIELDS: Final = frozenset({"kind", "min", "max", "above", "step", "choices", "items", "length", "note", "core"})

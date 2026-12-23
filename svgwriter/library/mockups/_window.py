@@ -170,8 +170,8 @@ class Window(Windowed):
     The window is a component (``mockups.window``). Its parts are ``shadow`` (with a token shadow), ``chrome``
     (the background), ``body`` (everything clipped to the corners), ``view``, ``screen``, ``divider``,
     ``title_bar``, ``buttons``, ``title`` and ``edge`` (the outline). Its colors are the theme's
-    ``frame.chrome``, ``frame.screen``, ``frame.text``, ``frame.control`` (the round buttons), ``frame.icon``
-    (the glyphs) and ``frame.edge`` roles. The buttons are drawn for a mockup and stand for no particular system.
+    ``mockup.chrome``, ``mockup.screen``, ``mockup.text``, ``mockup.control`` (the round buttons), ``mockup.icon``
+    (the glyphs) and ``mockup.edge`` roles. The buttons are drawn for a mockup and stand for no particular system.
 
     Examples
     --------

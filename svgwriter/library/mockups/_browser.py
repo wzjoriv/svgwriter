@@ -35,7 +35,7 @@ __all__ = ["Browser", "shortened"]
 
 
 def _tinted(drawn: Element) -> Group:
-    """*drawn* in a group taking the ``frame.icon`` role, so the icon keeps its own fill and takes the color."""
+    """*drawn* in a group taking the ``mockup.icon`` role, so the icon keeps its own fill and takes the color."""
     return Group(drawn).as_role(role("icon"))
 
 
@@ -185,8 +185,8 @@ class Browser(Mockup):
     The browser is a component (``mockups.browser``). Its parts are ``shadow`` (with a token shadow),
     ``chrome`` (the tab strip), ``toolbar``, ``tabs``, ``buttons`` (the window buttons), ``address_bar``,
     ``address`` (the field), ``url`` (its text), ``view``, ``screen`` (the page), ``divider`` and ``edge`` (the
-    outline). Its colors are the theme's ``frame.chrome``, ``frame.toolbar``, ``frame.field``, ``frame.text``,
-    ``frame.icon``, ``frame.control``, ``frame.screen`` and ``frame.edge`` roles.
+    outline). Its colors are the theme's ``mockup.chrome``, ``mockup.toolbar``, ``mockup.field``, ``mockup.text``,
+    ``mockup.icon``, ``mockup.control``, ``mockup.screen`` and ``mockup.edge`` roles.
 
     Examples
     --------

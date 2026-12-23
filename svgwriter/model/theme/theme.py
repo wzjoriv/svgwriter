@@ -35,7 +35,7 @@ from ._recipes import note_theme_read, remember_definition, remember_effect, rem
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
 from ._typed import resolve_typed
-from ._validate import suggest
+from ._validate import renamed_role, role_hint, suggest
 from .fonts import Fonts
 from .palette import Palette
 
@@ -750,7 +750,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
         if role not in self._styles:
-            raise ThemeError(f"theme {self._name!r} has no role {role!r}{suggest(role, self._styles)}")
+            raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
         return Style(self._styles[role])
 
     def resolve(self, role: str) -> ResolvedRole:
@@ -873,7 +873,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         wanted = set(self._styles) if roles is None else set(roles)
         missing = sorted(wanted - set(self._styles))
         if missing:
-            hint = suggest(missing[0], self._styles) if len(missing) == 1 else ""
+            hint = role_hint(missing[0], self._styles) if len(missing) == 1 else ""
             raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}{hint}")
         return StyleSheet((self.selector(k), {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
                           for k, v in self._styles.items() if k in wanted)
@@ -1169,13 +1169,17 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
 
     With neither known the check waits for output, where the document theme is.
     """
+    for role in roles:
+        now = renamed_role(role)
+        if now is not None:
+            raise ThemeError(f"as_role({role!r}): role {role!r} is now {now!r}")
     theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
     if theme is None:
         return
     for role in roles:
         if role not in theme.roles and not _scoped_role(element, role):
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
-                             f"{suggest(role, theme.roles)}")
+                             f"{role_hint(role, theme.roles)}")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

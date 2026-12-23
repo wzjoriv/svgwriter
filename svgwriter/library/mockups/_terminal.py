@@ -93,7 +93,7 @@ class Terminal(Windowed):
     Notes
     -----
     The terminal is a component (``mockups.terminal``) with the parts of a :class:`Window`. Its colors are the
-    ``frame.*`` roles of a window and the ``code``, ``code.prompt`` and ``code.output`` roles.
+    ``mockup.*`` roles of a window and the ``code``, ``code.prompt`` and ``code.output`` roles.
 
     Examples
     --------

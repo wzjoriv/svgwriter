@@ -17,12 +17,12 @@ E = TypeVar("E", bound="Element")
 
 
 def role_name(family: str, part: str | None = None) -> str:
-    """The theme role of *part* in a family of roles (``frame.bezel``, ``code.keyword``), or the family's own role.
+    """The theme role of *part* in a family of roles (``mockup.bezel``, ``code.keyword``), or the family's own role.
 
     Examples
     --------
-    >>> role_name("frame", "bezel"), role_name("code")
-    ('frame.bezel', 'code')
+    >>> role_name("mockup", "bezel"), role_name("code")
+    ('mockup.bezel', 'code')
     """
     return family if part is None else f"{family}.{part}"
 

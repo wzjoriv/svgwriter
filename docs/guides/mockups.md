@@ -255,21 +255,21 @@ print(list(phone.parts))
 
 ## Colors and dark mockups
 
-The mockups take their colors from the theme's `frame.*` roles, so a theme restyles them:
+The mockups take their colors from the theme's `mockup.*` roles, so a theme restyles them:
 
 | Role | Paints |
 | --- | --- |
-| `frame.bezel` | the phone's, tablet's and laptop's body (the theme's `surface`) |
-| `frame.camera` | the devices' front glass and the phone's camera |
-| `frame.screen` | the screen behind the content |
-| `frame.status` | the phone's status bar and home indicator (text and icons) |
-| `frame.chrome` | the browser's strip of tabs, the windows' title bars and the editor's bars |
-| `frame.toolbar` | the active tab and the toolbar |
-| `frame.field` | the address field |
-| `frame.text`, `frame.icon` | the address and tab titles, and the buttons and muted text |
-| `frame.control`, `frame.edge` | the window buttons, the phone's fold and the dividers, and the window's outline |
-| `frame.sidebar`, `frame.selection` | the editor's file list and its selected file |
-| `frame.accent` | the editor's active tab line and activity marker |
+| `mockup.bezel` | the phone's, tablet's and laptop's body (the theme's `surface`) |
+| `mockup.camera` | the devices' front glass and the phone's camera |
+| `mockup.screen` | the screen behind the content |
+| `mockup.status` | the phone's status bar and home indicator (text and icons) |
+| `mockup.chrome` | the browser's strip of tabs, the windows' title bars and the editor's bars |
+| `mockup.toolbar` | the active tab and the toolbar |
+| `mockup.field` | the address field |
+| `mockup.text`, `mockup.icon` | the address and tab titles, and the buttons and muted text |
+| `mockup.control`, `mockup.edge` | the window buttons, the phone's fold and the dividers, and the window's outline |
+| `mockup.sidebar`, `mockup.selection` | the editor's file list and its selected file |
+| `mockup.accent` | the editor's active tab line and activity marker |
 
 `color_scheme="dark"` draws the mockup and its content in the dark side of the theme (see
 [Part of a drawing in another theme](themes.md#part-of-a-drawing-in-another-theme)): a dark body with light
@@ -312,7 +312,7 @@ class Watch(svg.mockups.Mockup):
         return (14, 14, 14, 14)
 
     def decorate(self, box: svg.BBox) -> dict[str, svg.Element]:
-        body = svg.rect(0, 0, box.right + 14, box.bottom + 14, rx=box.width * 0.3).as_role("frame.bezel")
+        body = svg.rect(0, 0, box.right + 14, box.bottom + 14, rx=box.width * 0.3).as_role("mockup.bezel")
         return {"bezel": body, "view": self.view(box, radius=box.width * 0.24)}
 
 doc = svg.Document(240, 240)

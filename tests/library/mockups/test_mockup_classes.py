@@ -227,7 +227,7 @@ def test_a_mockup_of_ones_own_draws_around_its_screen(tmp_path: Path) -> None:
             return (10.0, 10.0, 10.0, 10.0)
 
         def decorate(self, box: svg.BBox) -> dict[str, svg.Element | None]:
-            return {"mat": svg.rect(0, 0, box.right + 10, box.bottom + 10).as_role("frame.bezel"),
+            return {"mat": svg.rect(0, 0, box.right + 10, box.bottom + 10).as_role("mockup.bezel"),
                     "view": self.view(box)}
 
     frame = Frame(svg.rect(0, 0, 50, 50), (100, 80))
