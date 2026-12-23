@@ -66,7 +66,6 @@ __all__ = [
     "MORPHOLOGY_RADIUS",
     "MOSAIC_DOT",
     "MOSAIC_SIZE",
-    "MOTION_LENGTH",
     "NOISE_AMOUNT",
     "NOISE_FREQUENCY",
     "OPACITY_AMOUNT",
@@ -181,7 +180,6 @@ ABERRATION_SHIFT: Final = 2.0
 SKETCH_STRENGTH: Final = 2.0
 FROST_AMOUNT: Final = 4.0
 WATERCOLOR_SCALE: Final = 8.0
-MOTION_LENGTH: Final = 6.0
 GLITCH_SHIFT: Final = 3.0
 GLITCH_STEPS: Final = (2 / 3, -1.0, 4 / 3, 0.0, -2 / 3, 1.0, 1 / 3)
 GLITCH_COLORS: Final = ("#ff004d", "#00e5ff")
