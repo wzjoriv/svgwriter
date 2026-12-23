@@ -251,9 +251,9 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
         Follow each outlined, rendered text that has color glyphs (emoji, which have no outline)
         with a copy kept as ``<text>``, from which a canvas draws just those glyphs. Defaults to False.
     color_layers : bool, optional
-        Follow each text that has color glyphs with a ``<g>`` of their layers as shapes (paths, gradients,
-        images of bitmap glyphs), for outputs that keep only outlines; see
-        ``svgwriter.ops._text._emoji_layers.emoji_layers``. Defaults to False.
+        Follow each text that has color glyphs with a ``<g>`` of their layers as shapes (paths and gradients;
+        emoji that cannot be shapes, such as bitmap ones, are left out), for outputs that keep only outlines;
+        see ``svgwriter.ops._text._emoji_layers.emoji_layers``. Defaults to False.
     compact_batches : bool, optional
         Leave compact batches of shapes as they are (their markup draws the same) instead of
         expanding them into elements; text batches always expand. Defaults to False.

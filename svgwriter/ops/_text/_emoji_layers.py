@@ -26,7 +26,9 @@ def text_emoji(text: Text) -> Group | None:
     """The color glyphs of *text* as one ``<g>`` of editable layers, placed like the text; None without emoji.
 
     Each glyph's layers drawn in the text color take its run's fill (``currentColor`` through ``color``)
-    and its fill opacity. The group carries the text's transform, clip, mask, filter and opacity.
+    and its fill opacity. The group carries the text's transform, clip, mask, filter and opacity. Emoji
+    that cannot become shapes (bitmap glyphs, or any without fontTools, see
+    :func:`~svgwriter._internal._typography._color_tables.drawn_as_shapes`) are left out; the caller reports them.
 
     Parameters
     ----------
@@ -45,6 +47,7 @@ def text_emoji(text: Text) -> Group | None:
     >>> text_emoji(svg.Text("plain", x=0, y=10)) is None
     True
     """
+    from ..._internal._typography._color_tables import drawn_as_shapes
     from ..._internal._typography._emoji import may_draw_color
     from ...model.attributes.cascade import computed
     from ...model.elements import Group
@@ -53,7 +56,8 @@ def text_emoji(text: Text) -> Group | None:
 
     if not may_draw_color(text):
         return None
-    boxes = [box for box in text.glyph_boxes() if box.color is not None]
+    boxes = [box for box in text.glyph_boxes()
+             if box.color is not None and drawn_as_shapes(box.color.font.getTypeface(), box.color.glyphs)]
     if not boxes:
         return None
     layer = Group(transform=text.matrix)
@@ -80,6 +84,8 @@ def text_emoji(text: Text) -> Group | None:
 
 def emoji_layers(root: Element) -> Element:
     """Put each text's emoji, as shapes, right after the text; a lone text comes back in a ``<g>`` with them.
+
+    Only emoji that can be drawn as shapes are added, as :func:`text_emoji` says.
 
     Parameters
     ----------
@@ -141,7 +147,7 @@ def color_glyph_items(document: Document, pixels_per_em: float) -> list[Item]:
     []
     """
     from ..._internal._flat._flatten import flatten
-    from ..._internal._typography._color_tables import glyph_kind, has_layers
+    from ..._internal._typography._color_tables import drawn_as_shapes
     from ..._internal._typography._emoji import color_glyph_boxes, pixel_cells, render_color_glyphs
     from ...model.attributes.cascade import computed
     from .._render import page_size
@@ -150,15 +156,13 @@ def color_glyph_items(document: Document, pixels_per_em: float) -> list[Item]:
     boxes = list(color_glyph_boxes(document))
     if not boxes:
         return []
-    vector = has_layers()
     with document._prepared():
         width, height = page_size(document)
     page = type(document)(width, height)
     pictures = []
     for box, matrix, alpha in boxes:
         assert box.color is not None
-        typeface = box.color.font.getTypeface()
-        if not vector or any(glyph_kind(typeface, glyph) == "bitmap" for glyph in box.color.glyphs):
+        if not drawn_as_shapes(box.color.font.getTypeface(), box.color.glyphs):
             pixels, grid = render_color_glyphs(box.color, alpha, pixels_per_em)
             pictures.append((pixels, matrix @ grid))
             continue
