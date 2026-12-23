@@ -168,8 +168,14 @@ def _released(node: Element) -> Element:
     """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
     copy = node.clone()
     for element in copy.iter():
-        if "filter" in element.attributes and any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
+        if not any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
+            continue
+        if "filter" in element.attributes:
             del element.attributes["filter"]
+        style = element.style
+        if "filter" in style:
+            del style["filter"]
+            element.style = style
     return copy
 
 
@@ -219,6 +225,10 @@ def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numb
             if not classes:
                 continue
             value = " ".join(classes)
+        elif local == "style" and not root and _has_role(classes):
+            value = ";".join(part for part in value.split(";") if part.partition(":")[0].strip() != "filter")
+            if not value.strip():
+                continue
         elif local in styled and local in PRESENTATION_ATTRIBUTES:
             continue
         elif not corners and local in _ROLE_CORNERS and not root and _has_role(classes):
