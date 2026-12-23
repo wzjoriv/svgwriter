@@ -577,6 +577,7 @@
     <span class="s2">"ProfileLike"</span><span class="p">,</span>
     <span class="s2">"Coordinates"</span><span class="p">,</span>
     <span class="s2">"CornerFilter"</span><span class="p">,</span>
+    <span class="s2">"Cutter"</span><span class="p">,</span>
     <span class="s2">"Drawable"</span><span class="p">,</span>
     <span class="s2">"EaseLike"</span><span class="p">,</span>
     <span class="s2">"EaseName"</span><span class="p">,</span>
@@ -602,6 +603,7 @@
     <span class="s2">"HueMethod"</span><span class="p">,</span>
     <span class="s2">"InterpolatorFunction"</span><span class="p">,</span>
     <span class="s2">"Join"</span><span class="p">,</span>
+    <span class="s2">"LayerOperation"</span><span class="p">,</span>
     <span class="s2">"LayoutLength"</span><span class="p">,</span>
     <span class="s2">"SizingMode"</span><span class="p">,</span>
     <span class="s2">"LengthAdjust"</span><span class="p">,</span>
@@ -678,6 +680,11 @@
 <span class="sd">"""What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""</span>
 <span class="n">GroundShadow</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"planar"</span><span class="p">,</span> <span class="s2">"contact"</span><span class="p">]</span>
 <span class="sd">"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""</span>
+<span class="n">LayerOperation</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">]</span>
+<span class="sd">"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""</span>
+<span class="n">Cutter</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"print-then-cut"</span><span class="p">,</span> <span class="s2">"cut-only"</span><span class="p">]</span>
+<span class="sd">"""The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut</span>
+<span class="sd">lines, or the cut lines alone."""</span>
 <span class="n">Pivot</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="sd">"""A point or an anchor name (``"center"``, ``"top-left"``)."""</span>
 <span class="n">PathDataLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"_PathData | str | Iterable[_PathCommand] | PathOperand"</span>
@@ -907,7 +914,7 @@
 <span class="n">VideoBackendLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"VideoBackend | VideoBackendName"</span>
 <span class="sd">"""What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""</span>
 <span class="n">FormatName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">"bmp"</span><span class="p">,</span> <span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"docx"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"drawio"</span><span class="p">,</span> <span class="s2">"dxf"</span><span class="p">,</span> <span class="s2">"emf"</span><span class="p">,</span> <span class="s2">"eps"</span><span class="p">,</span> <span class="s2">"excalidraw"</span><span class="p">,</span> <span class="s2">"gcode"</span><span class="p">,</span> <span class="s2">"geojson"</span><span class="p">,</span> <span class="s2">"gif"</span><span class="p">,</span> <span class="s2">"hpgl"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">,</span> <span class="s2">"icns"</span><span class="p">,</span> <span class="s2">"ico"</span><span class="p">,</span>
+    <span class="s2">"bmp"</span><span class="p">,</span> <span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"docx"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"drawio"</span><span class="p">,</span> <span class="s2">"dxf"</span><span class="p">,</span> <span class="s2">"emf"</span><span class="p">,</span> <span class="s2">"eps"</span><span class="p">,</span> <span class="s2">"excalidraw"</span><span class="p">,</span> <span class="s2">"fcm"</span><span class="p">,</span> <span class="s2">"gcode"</span><span class="p">,</span> <span class="s2">"geojson"</span><span class="p">,</span> <span class="s2">"gif"</span><span class="p">,</span> <span class="s2">"hpgl"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">,</span> <span class="s2">"icns"</span><span class="p">,</span> <span class="s2">"ico"</span><span class="p">,</span>
     <span class="s2">"icon"</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">,</span> <span class="s2">"jpeg"</span><span class="p">,</span> <span class="s2">"markdown"</span><span class="p">,</span> <span class="s2">"mermaid"</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"plantuml"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"pnm"</span><span class="p">,</span> <span class="s2">"ppm"</span><span class="p">,</span> <span class="s2">"pptx"</span><span class="p">,</span> <span class="s2">"sprite"</span><span class="p">,</span> <span class="s2">"svg"</span><span class="p">,</span>
     <span class="s2">"svgz"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"tiff"</span><span class="p">,</span> <span class="s2">"tikz"</span><span class="p">,</span> <span class="s2">"video"</span><span class="p">,</span> <span class="s2">"webp"</span><span class="p">,</span> <span class="s2">"wkt"</span><span class="p">,</span> <span class="s2">"xlsx"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="sd">"""A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format</span>

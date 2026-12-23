@@ -767,6 +767,19 @@ or one mapping of dates to titles.</p>
 </dl>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.Cutter">
+<span class="sig-name descname"><span class="pre">Cutter</span></span><a class="headerlink" href="#svgwriter.types.Cutter" title="Link to this definition">¶</a></dt>
+<dd><p>printed art with its cut
+lines, or the cut lines alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The cutting-machine file an SVG is written as (<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.svg&quot;,</span> <span class="pre">cutter=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘print-then-cut’, ‘cut-only’]</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.types.Drawable">
 <span class="sig-name descname"><span class="pre">Drawable</span></span><a class="headerlink" href="#svgwriter.types.Drawable" title="Link to this definition">¶</a></dt>
@@ -1073,6 +1086,18 @@ them; text falls back through the list for characters a family lacks.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.LayerOperation">
+<span class="sig-name descname"><span class="pre">LayerOperation</span></span><a class="headerlink" href="#svgwriter.types.LayerOperation" title="Link to this definition">¶</a></dt>
+<dd><p>cut along them or draw them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What a cutting machine does with a layer’s lines (<code class="docutils literal notranslate"><span class="pre">svg.Layer(operation=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘cut’, ‘draw’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.LayoutLength">
 <span class="sig-name descname"><span class="pre">LayoutLength</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.LayoutLength" title="Link to this definition">¶</a></dt>
 <dd><p>the same as <a class="reference internal" href="#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><code class="xref py py-data docutils literal notranslate"><span class="pre">LengthLike</span></code></a> (user units, a CSS length string or a <code class="xref py py-class docutils literal notranslate"><span class="pre">Length</span></code>),
@@ -1305,7 +1330,7 @@ for outlined text); the parts left out follow in their usual order.</p>
 <span class="sig-name descname"><span class="pre">FormatName</span></span><a class="headerlink" href="#svgwriter.types.FormatName" title="Link to this definition">¶</a></dt>
 <dd><p>A file format by its name in <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> (<code class="docutils literal notranslate"><span class="pre">save(format=)</span></code>, <code class="docutils literal notranslate"><span class="pre">export()</span></code>, <code class="docutils literal notranslate"><span class="pre">open(format=)</span></code>); a format
 registered later is named the same way.</p>
-<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘bmp’, ‘d2’, ‘docx’, ‘dot’, ‘drawio’, ‘dxf’, ‘emf’, ‘eps’, ‘excalidraw’, ‘gcode’, ‘geojson’, ‘gif’, ‘hpgl’, ‘html’, ‘icns’, ‘ico’, ‘icon’, ‘image’, ‘jpeg’, ‘markdown’, ‘mermaid’, ‘pdf’, ‘plantuml’, ‘png’, ‘pnm’, ‘ppm’, ‘pptx’, ‘sprite’, ‘svg’, ‘svgz’, ‘text’, ‘tiff’, ‘tikz’, ‘video’, ‘webp’, ‘wkt’, ‘xlsx’] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘bmp’, ‘d2’, ‘docx’, ‘dot’, ‘drawio’, ‘dxf’, ‘emf’, ‘eps’, ‘excalidraw’, ‘fcm’, ‘gcode’, ‘geojson’, ‘gif’, ‘hpgl’, ‘html’, ‘icns’, ‘ico’, ‘icon’, ‘image’, ‘jpeg’, ‘markdown’, ‘mermaid’, ‘pdf’, ‘plantuml’, ‘png’, ‘pnm’, ‘ppm’, ‘pptx’, ‘sprite’, ‘svg’, ‘svgz’, ‘text’, ‘tiff’, ‘tikz’, ‘video’, ‘webp’, ‘wkt’, ‘xlsx’] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
 </dd></dl>
 
 <dl class="py data">
@@ -2153,6 +2178,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.ProfileLike"><code class="docutils literal notranslate"><span class="pre">ProfileLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Coordinates"><code class="docutils literal notranslate"><span class="pre">Coordinates</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.CornerFilter"><code class="docutils literal notranslate"><span class="pre">CornerFilter</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Cutter"><code class="docutils literal notranslate"><span class="pre">Cutter</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EaseLike"><code class="docutils literal notranslate"><span class="pre">EaseLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EaseName"><code class="docutils literal notranslate"><span class="pre">EaseName</span></code></a></li>
@@ -2183,6 +2209,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.HueMethod"><code class="docutils literal notranslate"><span class="pre">HueMethod</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.InterpolatorFunction"><code class="docutils literal notranslate"><span class="pre">InterpolatorFunction</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Join"><code class="docutils literal notranslate"><span class="pre">Join</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.LayerOperation"><code class="docutils literal notranslate"><span class="pre">LayerOperation</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LayoutLength"><code class="docutils literal notranslate"><span class="pre">LayoutLength</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.SizingMode"><code class="docutils literal notranslate"><span class="pre">SizingMode</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthAdjust"><code class="docutils literal notranslate"><span class="pre">LengthAdjust</span></code></a></li>

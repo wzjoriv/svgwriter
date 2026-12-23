@@ -771,9 +771,10 @@ layer and sublayer by label, including those read from a file.</p>
 <img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
 </figure>
 <p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds three properties:
-<code class="docutils literal notranslate"><span class="pre">name</span></code> (the label), <code class="docutils literal notranslate"><span class="pre">visible</span></code> (False writes <code class="docutils literal notranslate"><span class="pre">style=&quot;display:none&quot;</span></code>, how Inkscape hides a layer) and
-<code class="docutils literal notranslate"><span class="pre">locked</span></code> (<code class="docutils literal notranslate"><span class="pre">sodipodi:insensitive=&quot;true&quot;</span></code>). Files read back with their layers as <code class="docutils literal notranslate"><span class="pre">Layer</span></code> objects.</p>
+<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds these properties:
+<code class="docutils literal notranslate"><span class="pre">name</span></code> (the label), <code class="docutils literal notranslate"><span class="pre">visible</span></code> (False writes <code class="docutils literal notranslate"><span class="pre">style=&quot;display:none&quot;</span></code>, how Inkscape hides a layer),
+<code class="docutils literal notranslate"><span class="pre">locked</span></code> (<code class="docutils literal notranslate"><span class="pre">sodipodi:insensitive=&quot;true&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">operation</span></code> (for cutting machines, below). Files read back with
+their layers as <code class="docutils literal notranslate"><span class="pre">Layer</span></code> objects.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
@@ -790,6 +791,10 @@ layer and sublayer by label, including those read from a file.</p>
 </figure>
 <p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
 plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.</p>
+<p>A layer can also say what a cutting machine does with its lines: <code class="docutils literal notranslate"><span class="pre">operation=&quot;cut&quot;</span></code> (cut along them) or
+<code class="docutils literal notranslate"><span class="pre">operation=&quot;draw&quot;</span></code> (draw them with a pen), as in <code class="docutils literal notranslate"><span class="pre">doc.layer(&quot;Cut&quot;,</span> <span class="pre">operation=&quot;cut&quot;)</span></code>. Sublayers take it from
+their layer. Cutter files read it: an SVG saved with <code class="docutils literal notranslate"><span class="pre">cutter=</span></code> and the Brother ScanNCut FCM format
+(<a class="reference internal" href="export.html#cutting-machines"><span class="std std-ref">Cutting machines</span></a>).</p>
 </section>
 <section id="guides">
 <h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">¶</a></h2>

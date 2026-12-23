@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="50" viewBox="0 0 160 50" version="1.1" font-family="sans-serif">
-  <rect x="0" y="0" width="160" height="50" fill="lavender"/>
-  <text x="80" y="30" fill="indigo" font-size="16" text-anchor="middle">Selectable text</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="100mm" height="60mm" viewBox="0 0 100 60" version="1.1" font-family="sans-serif">
+  <g inkscape:groupmode="layer" inkscape:label="Art">
+    <circle cx="30" cy="30" r="18" fill="white"/>
+    <circle cx="30" cy="28" r="11" fill="tomato" stroke="navy" stroke-width="0.8"/>
+    <text fill="navy" font-size="4" font-weight="bold" transform="translate(28.0078 42.8984)">Hi</text>
+  </g>
+  <g inkscape:groupmode="layer" inkscape:label="Cut" svgwriter:operation="cut">
+    <circle cx="30" cy="30" r="18" fill="none" stroke="magenta"/>
+  </g>
 </svg>

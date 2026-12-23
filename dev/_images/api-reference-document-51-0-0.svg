@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="10" height="10" viewBox="0 0 10 10" version="1.1">
   <circle cx="5" cy="5" r="2"/>
+  <g inkscape:groupmode="layer" inkscape:label="Cut" svgwriter:operation="cut">
+    <circle cx="5" cy="5" r="4" fill="none" stroke="magenta"/>
+  </g>
 </svg>

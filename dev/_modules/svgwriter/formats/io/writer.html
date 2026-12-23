@@ -693,6 +693,11 @@
 <span class="sd">        str</span>
 <span class="sd">            Consecutive fragments of the document.</span>
 
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the options ask for a ``cutter`` file, which only a document writes.</span>
+
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
 <span class="sd">        to_string : Join the chunks into one string.</span>
@@ -705,6 +710,9 @@
 <span class="sd">        ['&lt;circle cx="5" cy="5" r="2"', '/&gt;']</span>
 <span class="sd">        """</span>
         <span class="n">opts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">options</span>
+        <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">cutter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cutter= rebuilds a whole document: write it with doc.to_string(cutter=...) or "</span>
+                             <span class="s2">"doc.save(path, cutter=...)"</span><span class="p">)</span>
         <span class="n">declaration</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">xml_declaration</span> <span class="k">if</span> <span class="n">xml_declaration</span> <span class="ow">is</span> <span class="n">MISSING</span> <span class="k">else</span> <span class="n">xml_declaration</span>
         <span class="k">if</span> <span class="n">declaration</span><span class="p">:</span>
             <span class="k">yield</span> <span class="sa">f</span><span class="s1">'&lt;?xml version="1.0" encoding="</span><span class="si">{</span><span class="n">opts</span><span class="o">.</span><span class="n">encoding</span><span class="si">}</span><span class="s1">" standalone="no"?&gt;</span><span class="si">{</span><span class="n">opts</span><span class="o">.</span><span class="n">newline</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="nb">chr</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
