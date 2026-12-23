@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -610,6 +610,12 @@ Roles with an effect, a path effect or properties that do not inherit (<code cla
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
 <td><p>filled with the status colors</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.*</span></code></p></td>
+<td><p>the parts of the <a class="reference internal" href="frames.html#colors-and-dark-frames"><span class="std std-ref">frames</span></a>; a dark frame takes them from the dark side</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code.keyword</span></code>, <code class="docutils literal notranslate"><span class="pre">code.string</span></code>, …</p></td>
+<td><p>the tokens of <a class="reference internal" href="frames.html#code-blocks"><span class="std std-ref">code blocks</span></a>, from the palette</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -883,12 +889,12 @@ Viewers that are not interactive (images, PDF, video, office formats) show the r
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="70" viewBox="0 0 200 70" version="1.1">
-  <style id="sadf7aa_svgwriter-theme" type="text/css">.sadf7aa_role-label { fill:#ffffff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700 }
-.sadf7aa_role-button { fill:#0f766e }
-.sadf7aa_role-button:hover { fill:#15a398 }
-.sadf7aa_role-button:active { fill:#094944 }</style>
-  <rect x="20" y="15" width="160" height="40" rx="6" class="sadf7aa_role-button" fill="#0f766e"/>
-  <text x="100" y="40" style="text-anchor:middle" class="sadf7aa_role-label" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="700" text-anchor="middle">Hover me</text>
+  <style id="s5e2726_svgwriter-theme" type="text/css">.s5e2726_role-label { fill:#ffffff;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700 }
+.s5e2726_role-button { fill:#0f766e }
+.s5e2726_role-button:hover { fill:#15a398 }
+.s5e2726_role-button:active { fill:#094944 }</style>
+  <rect x="20" y="15" width="160" height="40" rx="6" class="s5e2726_role-button" fill="#0f766e"/>
+  <text x="100" y="40" style="text-anchor:middle" class="s5e2726_role-label" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14px" font-weight="700" text-anchor="middle">Hover me</text>
 </svg>
 </div></figure>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[roles.button.hover]</span>
@@ -986,7 +992,7 @@ and <code class="docutils literal notranslate"><span class="pre">surface</span><
 too faint for caption text, the theme uses a lighter gray from the same palette.</p>
 <p>Palette roles: <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">foreground</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code>, <code class="docutils literal notranslate"><span class="pre">muted</span></code>, <code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">on_primary</span></code> (ink on
 <code class="docutils literal notranslate"><span class="pre">primary</span></code>), <code class="docutils literal notranslate"><span class="pre">secondary</span></code>, <code class="docutils literal notranslate"><span class="pre">accent</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">shadow</span></code>. Unless a theme gives them, five
-are <a class="reference internal" href="#expressions">expressions</a> or references to the others:</p>
+are <a class="reference external" href="https://docs.python.org/3/reference/expressions.html#expressions" title="Python 3.15"><span class="xref myst">expressions</span></a> or references to the others:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1075,6 +1081,40 @@ JupyterLab (by the classes their pages carry), and the system setting elsewhere;
 written for viewers that drop style sheets (GitHub) show the light side, and the sheet wins wherever it is
 read. Formats with one look (PNG, PDF, PowerPoint, Word, …) show the light side. <code class="docutils literal notranslate"><span class="pre">doc.color_scheme</span></code> picks:
 <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (the default) as above, or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> everywhere.</p>
+<p>A theme without a pairing still has a dark and a light side: <code class="docutils literal notranslate"><span class="pre">theme.side(&quot;dark&quot;)</span></code> is the paired theme, the theme
+itself when its background is already dark, else its counterpart among the built-in themes, found through what
+it extends:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Theme</p></th>
+<th class="head"><p>Other side</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dark</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paper</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">noir</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alucard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dracula</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">one-light</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">one-dark</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>any other light theme</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dark</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>any other dark theme</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">light</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So <code class="docutils literal notranslate"><span class="pre">doc.color_scheme</span> <span class="pre">=</span> <span class="pre">&quot;dark&quot;</span></code> on a <code class="docutils literal notranslate"><span class="pre">light</span></code> document draws it in <code class="docutils literal notranslate"><span class="pre">dark</span></code>. Pair your theme with <code class="docutils literal notranslate"><span class="pre">dark=</span></code> to choose
+its dark side instead; a pair’s own theme is its light side.</p>
 <p>Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
 light side. In a theme file, <code class="docutils literal notranslate"><span class="pre">dark</span></code> is a registered name or a table:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"duo"</span>
@@ -1089,8 +1129,46 @@ light side. In a theme file, <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 </section>
-<section id="expressions">
-<h2>Expressions<a class="headerlink" href="#expressions" title="Link to this heading">¶</a></h2>
+<section id="part-of-a-drawing-in-another-theme">
+<h2>Part of a drawing in another theme<a class="headerlink" href="#part-of-a-drawing-in-another-theme" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">el.theme</span></code> and <code class="docutils literal notranslate"><span class="pre">el.color_scheme</span></code> draw one element and everything inside it in another theme, or in the other
+side of the theme around it: a dark card on a light page, a light panel in a dark slide, the screen of a dark
+phone. Both are also keywords of every element (<code class="docutils literal notranslate"><span class="pre">svg.group(...,</span> <span class="pre">color_scheme=&quot;dark&quot;)</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+<span class="n">day</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">),</span>
+                <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Day"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">56</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"plain text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">96</span><span class="p">))</span>
+<span class="n">night</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">),</span>
+                  <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Night"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">56</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"plain text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">96</span><span class="p">),</span>
+                  <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">night</span><span class="o">.</span><span class="n">color_scheme</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-15-0.svg" />
+</figure>
+<ul class="simple">
+<li><p><strong>What changes:</strong> the roles inside take the scope’s theme. A role that theme lacks keeps the document theme’s
+style, so your own roles still work. Content without a fill or stroke of its own draws in the scope’s
+<code class="docutils literal notranslate"><span class="pre">foreground</span></code> instead of black (text, icons in <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>, plain shapes), unless a fill reaches the scope
+from around it.</p></li>
+<li><p><strong>Nesting:</strong> the nearest scope wins. Each scope takes what it does not set from around it: a group with
+<code class="docutils literal notranslate"><span class="pre">theme=&quot;paper&quot;</span></code> inside a <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> group shows the dark side of <code class="docutils literal notranslate"><span class="pre">paper</span></code>, which is <code class="docutils literal notranslate"><span class="pre">noir</span></code>.</p></li>
+<li><p><strong>Sides:</strong> <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> shows <a class="reference internal" href="#light-and-dark"><code class="docutils literal notranslate"><span class="pre">theme.side(&quot;dark&quot;)</span></code></a> of the theme in effect; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>
+(the default) follows what is around. A scope with a paired theme and no scheme of its own follows the viewer
+as a paired document does.</p></li>
+<li><p><strong>Effects:</strong> role effects, path effects, role gradients and presets built from theme colors follow the scope
+too: a <code class="docutils literal notranslate"><span class="pre">card</span></code> in a dark scope gets the dark theme’s shadow, a <code class="docutils literal notranslate"><span class="pre">sketch</span></code> scope wobbles only its own shapes.</p></li>
+</ul>
+<p>The SVG keeps the classes: elements in a scope also carry its class (<code class="docutils literal notranslate"><span class="pre">theme-dark</span></code>) and the sheet adds rules after
+the document’s own, such as <code class="docutils literal notranslate"><span class="pre">.theme-dark.theme-dark.role-box</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> (the class repeats so the rule outranks
+every document-wide one). Notebook viewers that drop the sheet get the scope’s values as attributes, images, PDF
+and office formats draw it, and a saved file opens with the scope again. A scope whose theme is not registered
+where the file is opened keeps the look it was saved with.</p>
+<p>Measuring before the document is written uses the document theme, so text in a scope whose theme has other
+fonts sizes to the document’s fonts until layouts settle when it is written.</p>
 <p>An expression starts with <code class="docutils literal notranslate"><span class="pre">=</span></code>, like a spreadsheet formula: <code class="docutils literal notranslate"><span class="pre">&quot;=readable({palette.primary})&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;={fonts.sizes.text}</span> <span class="pre">*</span> <span class="pre">1.5&quot;</span></code> (spaces after the <code class="docutils literal notranslate"><span class="pre">=</span></code> are fine). A text value without the <code class="docutils literal notranslate"><span class="pre">=</span></code> is never
 evaluated: a color, a lone reference such as <code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code>, or CSS text with its references filled
@@ -1117,7 +1195,7 @@ Derived values follow their sources: replacing <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-themes-15-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-15-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-themes-16-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-16-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -1243,7 +1321,7 @@ elsewhere they convert at 96 per inch. <code class="docutils literal notranslate
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-17-0.svg" />
 </figure>
 </section>
 <section id="fonts">
@@ -1338,7 +1416,7 @@ so threads and async tasks each keep their own; outside any block the default is
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-18-0.svg" />
 </figure>
 </section>
 <section id="your-own-theme">
@@ -1356,7 +1434,7 @@ name does: <code class="docutils literal notranslate"><span class="pre">Document
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-themes-18-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-themes-19-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A package ships themes through the <code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code> entry-point group (see
@@ -1367,7 +1445,7 @@ name does: <code class="docutils literal notranslate"><span class="pre">Document
 <h2>Theme files<a class="headerlink" href="#theme-files" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">theme.save(path)</span></code> writes TOML and <code class="docutils literal notranslate"><span class="pre">svg.Theme.open(path)</span></code> reads it. A file extends a registered theme
 (<code class="docutils literal notranslate"><span class="pre">light</span></code> unless <code class="docutils literal notranslate"><span class="pre">extends</span></code> says otherwise) and holds only literals, references and
-<a class="reference internal" href="#expressions">expressions</a>; nothing in it runs.</p>
+<a class="reference external" href="https://docs.python.org/3/reference/expressions.html#expressions" title="Python 3.15"><span class="xref myst">expressions</span></a>; nothing in it runs.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"night"</span>
 <span class="n">extends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dark"</span>
 
@@ -1507,7 +1585,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
 <li><a class="reference internal" href="#built-in-themes">Built-in themes</a></li>
 <li><a class="reference internal" href="#variants">Variants</a></li>
 <li><a class="reference internal" href="#light-and-dark">Light and dark</a></li>
-<li><a class="reference internal" href="#expressions">Expressions</a><ul>
+<li><a class="reference internal" href="#part-of-a-drawing-in-another-theme">Part of a drawing in another theme</a><ul>
 <li><a class="reference internal" href="#lengths-with-units">Lengths with units</a></li>
 <li><a class="reference internal" href="#fonts">Fonts</a></li>
 <li><a class="reference internal" href="#safety">Safety</a></li>
@@ -1528,7 +1606,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="150" viewBox="0 0 940 150" version="1.1">
   <defs>
-    <filter id="filter1" x="0.3775" y="-0.6961" width="0.1557" height="2.1658" color-interpolation-filters="sRGB">
+    <filter id="filter1" x="0.3763" y="-0.6961" width="0.1543" height="2.1658" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence1" baseFrequency="0.0195 0.0812" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out">
         <animate attributeName="baseFrequency" values="0.0195 0.0812;0.0292 0.1137;0.0195 0.0812" dur="4s" repeatCount="indefinite"/>
       </feTurbulence>
@@ -25,7 +25,7 @@
       <stop offset="0.72" stop-color="#dfe1e4"/>
       <stop offset="1" stop-color="#4e545c"/>
     </linearGradient>
-    <filter id="filter2" x="0.7756" y="-0.6961" width="0.1386" height="2.1658" color-interpolation-filters="sRGB">
+    <filter id="filter2" x="0.7747" y="-0.6961" width="0.1389" height="2.1658" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="0.616" result="feGaussianBlur3-out"/>
       <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur3-out" surfaceScale="1.539" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
         <feDistantLight azimuth="200" elevation="40">
@@ -55,7 +55,7 @@
       <stop offset="0.9" stop-color="#6899b8"/>
       <stop offset="1" stop-color="#5c8fb0"/>
     </linearGradient>
-    <filter id="filter3" x="0.1227" y="-0.7037" width="0.1621" height="2.1893" color-interpolation-filters="sRGB">
+    <filter id="filter3" x="0.1225" y="-0.7037" width="0.1615" height="2.1893" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur4" in="SourceGraphic" stdDeviation="4.963 0" result="feGaussianBlur4-out"/>
       <feOffset id="feOffset2" in="feGaussianBlur4-out" dx="-6.204" dy="0" result="feOffset2-out">
         <animate attributeName="dx" values="-3.722;-9.926;-3.722" dur="1.6s" repeatCount="indefinite"/>
@@ -89,7 +89,7 @@
       <stop offset="0.95" stop-color="#7b0612"/>
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="filter4" x="0.3703" y="-0.9" width="0.1927" height="2.8" color-interpolation-filters="sRGB">
+    <filter id="filter4" x="0.3718" y="-0.9" width="0.1927" height="2.8" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence2" baseFrequency="0.0252 0.063" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
         <animate attributeName="baseFrequency" values="0.0252 0.063;0.0302 0.0819;0.0227 0.0731;0.0252 0.063" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
@@ -115,7 +115,7 @@
       <stop offset="0.9" stop-color="#c5daee"/>
       <stop offset="1" stop-color="#bcd4ea"/>
     </linearGradient>
-    <filter id="filter5" x="0.7099" y="-0.6319" width="0.1618" height="2.0747" color-interpolation-filters="sRGB">
+    <filter id="filter5" x="0.7122" y="-0.6319" width="0.1601" height="2.0747" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence3" baseFrequency="0.3062" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence3-out"/>
       <feColorMatrix id="feColorMatrix2" in="feTurbulence3-out" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -10" result="feColorMatrix2-out"/>
       <feOffset id="feOffset3" in="feColorMatrix2-out" dx="0" dy="0" result="feOffset3-out">

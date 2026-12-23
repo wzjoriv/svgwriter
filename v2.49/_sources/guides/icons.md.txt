@@ -1,0 +1,133 @@
+# Icons
+
+`svg.icon(name)` places one of about seventy built-in icons: weather, interface controls, arrows and the
+`svg.paths` shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
+icons from every set sit together and take their color from wherever they are placed. How icons differ from
+shapes, frames and layouts is in [Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components).
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 40)
+for index, name in enumerate(["sun", "rain", "storm", "search", "settings", "arrows.right"]):
+    doc.add(svg.icon(name, size=32, color="#1f2937")).translate(4 + 33 * index, 4)
+```
+
+## Every icon
+
+`svg.icons.list()` names them all and `svg.icons.swatches()` is a sheet of them:
+
+```python
+sheet = svg.icons.swatches()
+```
+
+Names have a set and a name, joined by a dot: `weather.rain`, `ui.search`, `arrows.left`, `shapes.spiral`.
+The name alone finds an icon when no other icon ends with it, so `svg.icon("rain")` is
+`svg.icon("weather.rain")`; a name two icons share raises an error that lists both. A misspelled name
+suggests the closest ones.
+
+## Shapes as icons
+
+The `shapes.` set holds the `svg.paths` shapes (`heart`, `star`, `gear`, `arrow`, `cross`, `spiral`, `wave`,
+`grid`, `regular_polygon`, `rounded_rect`, `callout`), drawn on the grid in icon style by the same functions:
+`svg.icon("shapes.heart")` is the outline `svg.paths.heart(12, 12, 18)` draws. The closed ones have a solid
+variant. A short name gives way to the other sets: `"heart"` and `"star"` are `ui.heart` and `ui.star`,
+while `"spiral"` finds `shapes.spiral`.
+
+```python
+doc = svg.Document(200, 40)
+for index, name in enumerate(["shapes.heart", "shapes.star", "gear", "spiral", "wave", "shapes.arrow"]):
+    doc.add(svg.icon(name, size=28, color="#0f766e")).translate(6 + 33 * index, 6)
+```
+
+## One symbol, many placements
+
+The first `svg.icon("rain")` in a document defines one `<symbol id="icon-weather-rain">` (its 24-unit grid
+is the `viewBox`), and every placement is a `<use>` of it inside the icon's group, so a page of forty rain
+icons holds the drawing once. The solid variant is a second symbol. Everything else works as for any group:
+boxes, layouts, `fit`, export to PNG, PDF, PowerPoint and the other formats.
+
+```python
+doc = svg.Document(120, 24)
+for index in range(5):
+    doc.add(svg.icon("rain", size=20, color="steelblue")).translate(24 * index, 2)
+print(doc.to_string().count("<symbol"), doc.to_string().count("<use"))  # 1 5
+```
+
+An icon is a placed linked clone (`symbol.clone(linked=True)`); reading a part turns it into an unlinked
+clone ([Named parts](#named-parts)). It is also a component: a saved file keeps the name and size and opens as
+the icon again.
+
+## Size, color and weight
+
+`size=` sets the width and height in user units; the line weight stays in grid units, so a 48-unit icon has
+lines twice as thick as a 24-unit one, and `stroke_width=` changes the weight at any size. The icon's group
+takes any presentation attribute:
+
+```python
+doc = svg.Document(160, 48)
+doc.add(svg.icon("heart", size=40, color="crimson")).translate(4, 4)
+doc.add(svg.icon("heart", size=40, color="crimson", filled=True)).translate(58, 4)
+doc.add(svg.icon("heart", size=40, stroke="slateblue", stroke_width=1.25)).translate(112, 4)
+```
+
+The lines and the filled shapes are painted `currentColor`, so `color=` colors the whole icon, and an icon
+without a color takes its parent's. `stroke=` colors the filled shapes too. A theme role that sets `color`
+restyles every icon it is given to.
+
+`filled=True` draws the solid variant: suns, clouds, hearts, stars, the play and pause buttons and more.
+Shapes with a mark inside (`ui.info`, `ui.lock`, `ui.location`) cut the mark out of the solid shape. An icon
+without a solid variant draws its outline.
+
+## Named parts
+
+An icon's pieces are named parts, reached with a string index (`icon["drops"]`) or through `icon.parts`
+(`icon.parts.drops`, `list(icon.parts)`), as for charts and other components. Reading one turns that
+placement's `<use>` into its own copy of the drawing (copy on write; `icon.linked` turns False), so a part can
+be colored or animated on its own without changing the other placements:
+
+```python
+doc = svg.Document(64, 64)
+storm = doc.add(svg.icon("storm", size=56, filled=True, color="#94a3b8")).translate(4, 4)
+storm["bolt"].color = "#f59e0b"
+rain = svg.icon("rain", size=56, color="#2563eb")
+rain["drops"].animate.translate(-1, 3, duration=0.8, repeat="indefinite")
+print(list(rain.parts))
+```
+
+A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (`weather.partly_cloudy`, `weather.clouds`), so a part in
+front can take another color and still read cleanly.
+
+## Icons as markers
+
+An icon, like any drawn element, can end a line: `marker_end=svg.icon(...)` wraps it in a `<marker>` that
+turns with the line, five stroke widths across, and paints it in the line's stroke color unless the icon has a
+`color=` of its own. The marker shows the icon's one `<symbol>` too. `svg.Marker(icon, anchor=, size=)` sets
+the point on the vertex and the size in stroke widths ([markers](presets.md#markers)).
+
+```python
+doc = svg.Document(160, 40)
+doc.path("M10 30 C50 0 90 40 140 12", fill="none", stroke="#be123c", stroke_width=2,
+         marker_end=svg.icon("heart", filled=True))
+```
+
+## Your own icon
+
+`svg.registry.icon` adds an icon. Draw it on the 24-unit grid and return its pieces, by part name in a
+dictionary, or as an element or a list. Lines inherit the round caps and the current color; give a filled
+shape `fill="currentColor"`. Taking a `filled` keyword gives the icon a solid variant:
+
+```python
+@svg.registry.icon(name="brand.badge")
+def badge(*, filled: bool = False) -> dict[str, svg.Element]:
+    return {"ring": svg.circle(12, 12, 9, fill="currentColor" if filled else None),
+            "mark": svg.path("M8 12.5L11 15.5L16.5 9", stroke="white" if filled else None)}
+
+doc = svg.Document(64, 32)
+doc.add(svg.icon("badge", size=28, color="teal")).translate(2, 2)
+doc.add(svg.icon("brand.badge", size=28, color="teal", filled=True)).translate(34, 2)
+svg.registry.icon.unregister("brand.badge")
+```
+
+Start a package's icon names with the package's import name (`brand.badge`). A package adds icons for
+everyone who installs it through the `svgwriter.icon` entry-point group ({doc}`extending/packages`).

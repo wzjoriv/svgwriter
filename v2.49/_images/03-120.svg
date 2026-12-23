@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="184" viewBox="0 0 300 184" version="1.1">
+  <rect x="0" y="0" width="300" height="184" rx="16" fill="#14213d"/>
+  <circle cx="80" cy="90" r="52" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7 326.7" stroke-dashoffset="326.7">
+    <animate attributeName="stroke-dashoffset" begin="0.2s" dur="1.2s" fill="freeze" values="326.7;0"/>
+  </circle>
+</svg>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -1407,10 +1407,10 @@ Inkscape applies it again when it opens the file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x1</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a>) – Start of the shaft.</p></li>
-<li><p><strong>y1</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a>) – Start of the shaft.</p></li>
-<li><p><strong>x2</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a>) – Tip of the arrow. Either end may be a point: <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(10,</span> <span class="pre">5))</span></code>.</p></li>
-<li><p><strong>y2</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a>) – Tip of the arrow. Either end may be a point: <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(10,</span> <span class="pre">5))</span></code>.</p></li>
+<li><p><strong>x1</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a>) – Start of the shaft.</p></li>
+<li><p><strong>y1</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a>) – Start of the shaft.</p></li>
+<li><p><strong>x2</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a>) – Tip of the arrow. Either end may be a point: <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(10,</span> <span class="pre">5))</span></code>.</p></li>
+<li><p><strong>y2</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a>) – Tip of the arrow. Either end may be a point: <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(10,</span> <span class="pre">5))</span></code>.</p></li>
 <li><p><strong>head</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Length of each head stroke. Defaults to 10.0.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>;
 <code class="docutils literal notranslate"><span class="pre">fill</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
@@ -1506,8 +1506,8 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;s
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Full width and height of the sign.</p></li>
 <li><p><strong>thickness</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Width of each arm. Defaults to a third of <cite>size</cite>.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code>.</p></li>
@@ -1595,8 +1595,8 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>r</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Radius. Defaults to 2.</p></li>
 <li><p><strong>**kwargs</strong> – Forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Circle</span></code>; presentation attributes keep priority over the role.</p></li>
 </ul>
@@ -1642,8 +1642,8 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radius of the tooth tips.</p></li>
 <li><p><strong>teeth</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of teeth. Defaults to 12.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Polygon</span></code>.</p></li>
@@ -1763,8 +1763,8 @@ top-left corner and stop at the last one that fits.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center of the bounding box; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center of the bounding box; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center of the bounding box; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center of the bounding box; leave it out for the origin.</p></li>
 <li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Width of the heart; its height is 95% of that.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>.</p></li>
 </ul>
@@ -1863,8 +1863,8 @@ a parameter redraws it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the center to each corner before rounding.</p></li>
 <li><p><strong>sides</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of sides, at least 3.</p></li>
 <li><p><strong>rotation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Clockwise rotation in degrees; the first corner is at the top when 0. Defaults to 0.</p></li>
@@ -1986,8 +1986,8 @@ winds clockwise.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>turns</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Number of revolutions; fractions are allowed.</p></li>
 <li><p><strong>start_radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the center at the start and at the end.</p></li>
 <li><p><strong>end_radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the center at the start and at the end.</p></li>
@@ -2040,8 +2040,8 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.point" title="svgwriter.model.elements.shapes.PathNode.point"><em>point</em></a><em>, </em><em>optional</em>) – Center; leave it out for the origin.</p></li>
 <li><p><strong>outer</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radius of the tips.</p></li>
 <li><p><strong>inner</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Radius of the notches. Defaults to half of <cite>outer</cite>.</p></li>
 <li><p><strong>tips</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of tips. Defaults to 5.</p></li>
@@ -2343,7 +2343,7 @@ the crest; sawtooth starts at the trough and ramps up. Defaults to <code class="
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

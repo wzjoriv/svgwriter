@@ -1,68 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="700" height="520" viewBox="0 0 700 520" version="1.1" font-family="sans-serif">
-  <style id="se88d91_svgwriter-theme" type="text/css">.se88d91_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.se88d91_role-frame-screen { fill:#ffffff;stroke:none }
-.se88d91_role-frame-chrome { fill:#edeeef;stroke:none }
-.se88d91_role-frame-toolbar { fill:#ffffff;stroke:none }
-.se88d91_role-frame-field { fill:#f2f2f3;stroke:none }
-.se88d91_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
-.se88d91_role-frame-control { fill:#bcbfc2;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="700" height="520" viewBox="0 0 700 520" version="1.1" font-family="sans-serif">
+  <style id="s38d3cd_svgwriter-theme" type="text/css">.s38d3cd_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s38d3cd_role-frame-screen { fill:#ffffff;stroke:none }
+.s38d3cd_role-frame-chrome { fill:#edeeef;stroke:none }
+.s38d3cd_role-frame-toolbar { fill:#ffffff;stroke:none }
+.s38d3cd_role-frame-field { fill:#f2f2f3;stroke:none }
+.s38d3cd_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s38d3cd_role-frame-control { fill:#bcbfc2;stroke:none }</style>
   <defs>
-    <clipPath id="se88d91_clipPath1">
+    <symbol id="s38d3cd_icon-arrows-left" viewBox="0 0 24 24">
+      <path d="M19.5 12 L4.5 12"/>
+      <path d="M11 18.5 L4.5 12 L11 5.5"/>
+    </symbol>
+    <symbol id="s38d3cd_icon-arrows-right" viewBox="0 0 24 24">
+      <path d="M4.5 12 L19.5 12"/>
+      <path d="M13 5.5 L19.5 12 L13 18.5"/>
+    </symbol>
+    <symbol id="s38d3cd_icon-arrows-refresh" viewBox="0 0 24 24">
+      <path d="M19.25 15.38 A8 8 0 1 1 16.59 5.45"/>
+      <path d="M12.65 6.14 L16.59 5.45 L15.89 1.51"/>
+    </symbol>
+    <symbol id="s38d3cd_icon-ui-more" viewBox="0 0 24 24">
+      <g>
+        <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+        <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <clipPath id="s38d3cd_clipPath1">
       <rect x="0" y="40" width="640" height="412" rx="12"/>
     </clipPath>
   </defs>
-  <g transform="translate(10 10)" svgwriter:component="frames.browser" svgwriter:params="{&quot;content&quot;:null,&quot;size&quot;:{&quot;$tuple&quot;:[640,400]}}" svgwriter:hash="e1cbbcb6dfbc267c">
-    <rect x="0" y="0" width="640" height="452" rx="12" class="se88d91_role-frame-chrome" fill="#edeeef" stroke="none"/>
-    <rect x="0" y="0" width="640" height="64" rx="12" class="se88d91_role-frame-toolbar" fill="#ffffff" stroke="none"/>
-    <g class="se88d91_role-frame-control" fill="#bcbfc2" stroke="none">
+  <g transform="translate(10 10)" svgwriter:component="frames.browser" svgwriter:params="{&quot;content&quot;:null,&quot;size&quot;:{&quot;$tuple&quot;:[640,400]}}" svgwriter:hash="c60be44157c0319c">
+    <rect x="0" y="0" width="640" height="452" rx="12" class="s38d3cd_role-frame-chrome" fill="#edeeef" stroke="none"/>
+    <rect x="0" y="0" width="640" height="64" rx="12" class="s38d3cd_role-frame-toolbar" fill="#ffffff" stroke="none"/>
+    <g class="s38d3cd_role-frame-control" fill="#bcbfc2" stroke="none">
       <circle cx="22" cy="26" r="6"/>
       <circle cx="42" cy="26" r="6"/>
       <circle cx="62" cy="26" r="6"/>
     </g>
     <g>
-      <g class="se88d91_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+      <g class="s38d3cd_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(102 17)">
-          <g transform="scale(0.75)">
-            <path d="M19.5 12 L4.5 12"/>
-            <path d="M11 18.5 L4.5 12 L11 5.5"/>
-          </g>
+          <use width="18" height="18" xlink:href="#s38d3cd_icon-arrows-left"/>
         </g>
       </g>
-      <g class="se88d91_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+      <g class="s38d3cd_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(134 17)">
-          <g transform="scale(0.75)">
-            <path d="M4.5 12 L19.5 12"/>
-            <path d="M13 5.5 L19.5 12 L13 18.5"/>
-          </g>
+          <use width="18" height="18" xlink:href="#s38d3cd_icon-arrows-right"/>
         </g>
       </g>
-      <g class="se88d91_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+      <g class="s38d3cd_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(166 17)">
-          <g transform="scale(0.75)">
-            <path d="M19.25 15.38 A8 8 0 1 1 16.59 5.45"/>
-            <path d="M12.65 6.14 L16.59 5.45 L15.89 1.51"/>
-          </g>
+          <use width="18" height="18" xlink:href="#s38d3cd_icon-arrows-refresh"/>
         </g>
       </g>
-      <rect x="196" y="9" width="392" height="34" rx="17" class="se88d91_role-frame-field" fill="#f2f2f3" stroke="none"/>
-      <g class="se88d91_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+      <rect x="196" y="9" width="392" height="34" rx="17" class="s38d3cd_role-frame-field" fill="#f2f2f3" stroke="none"/>
+      <g class="s38d3cd_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(604 17)">
-          <g transform="scale(0.75)">
-            <g>
-              <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
-              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
-              <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
-            </g>
-          </g>
+          <use width="18" height="18" xlink:href="#s38d3cd_icon-ui-more"/>
         </g>
       </g>
     </g>
-    <g clip-path="url(#se88d91_clipPath1)">
-      <rect x="0" y="52" width="640" height="400" class="se88d91_role-frame-screen" fill="#ffffff" stroke="none"/>
+    <g clip-path="url(#s38d3cd_clipPath1)">
+      <rect x="0" y="52" width="640" height="400" class="s38d3cd_role-frame-screen" fill="#ffffff" stroke="none"/>
       <g/>
     </g>
-    <rect x="0" y="51" width="640" height="1" class="se88d91_role-frame-control" fill="#bcbfc2" stroke="none"/>
-    <rect x="0" y="0" width="640" height="452" rx="12" class="se88d91_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="51" width="640" height="1" class="s38d3cd_role-frame-control" fill="#bcbfc2" stroke="none"/>
+    <rect x="0" y="0" width="640" height="452" rx="12" class="s38d3cd_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
-  <text font-size="12" transform="translate(318.4375 266.2891)">Live</text>
+  <text font-size="12" transform="translate(318.7676 266.2891)">Live</text>
 </svg>

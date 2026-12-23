@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
@@ -438,35 +438,112 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.ops.along</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Walking along an outline: evenly spaced samples and shapes distributed along a path.</span>
+<span class="sd">Walking along an outline: frames, evenly spaced samples and shapes placed along a path.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathFrame</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MEASURE_PRECISION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lengths</span><span class="p">,</span> <span class="n">_skia_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lengths</span><span class="p">,</span> <span class="n">_position</span><span class="p">,</span> <span class="n">_skia_path</span><span class="p">,</span> <span class="n">length</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sk</span>
+
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformable</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"path geometry"</span><span class="p">)</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"distribute"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"sample_frames"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PathFrame"</span><span class="p">,</span> <span class="s2">"distribute"</span><span class="p">,</span> <span class="s2">"frame_at"</span><span class="p">,</span> <span class="s2">"frame_at_length"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"sample_frames"</span><span class="p">]</span>
 
 <span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Transformable"</span><span class="p">)</span>
 
 
+<div class="viewcode-block" id="frame_at_length">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.frame_at_length">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">frame_at_length</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The position, direction and angle *distance* along the outline.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    item : shape, text, PathData or str</span>
+<span class="sd">        The outline to walk along.</span>
+<span class="sd">    distance : float</span>
+<span class="sd">        Distance from the start in user units; clamped to ``0..length``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    PathFrame</span>
+<span class="sd">        The point with the unit tangent, unit normal and angle there.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the outline has zero length.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    frame_at : The same at a fraction of the length.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import frame_at_length</span>
+<span class="sd">    &gt;&gt;&gt; frame = frame_at_length("M0 0 L30 40", 25)</span>
+<span class="sd">    &gt;&gt;&gt; frame.point, frame.angle.degrees.__round__(2)</span>
+<span class="sd">    (Point(x=15.0, y=20.0), 53.13)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">PathFrame</span><span class="o">.</span><span class="n">_of</span><span class="p">(</span><span class="o">*</span><span class="n">_position</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="s2">"frame at length"</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="frame_at">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.frame_at">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">frame_at</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The position, direction and angle at fraction *t* (0..1) of the outline's length.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    item : shape, text, PathData or str</span>
+<span class="sd">        The outline to walk along.</span>
+<span class="sd">    t : float</span>
+<span class="sd">        Fraction of the length; clamped to ``0..1``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    PathFrame</span>
+<span class="sd">        The point with the unit tangent, unit normal and angle there.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the outline has zero length.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    frame_at_length : The same at a distance in user units.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import frame_at</span>
+<span class="sd">    &gt;&gt;&gt; frame_at("M0 0 L10 0", 0.5).point</span>
+<span class="sd">    Point(x=5.0, y=0.0)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">frame_at_length</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">t</span> <span class="o">*</span> <span class="n">length</span><span class="p">(</span><span class="n">item</span><span class="p">))</span></div>
+
+
+
 <div class="viewcode-block" id="sample_frames">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.sample_frames">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Point</span><span class="p">,</span> <span class="n">Point</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">"""Positions and unit tangents at *count* evenly spaced distances along the outline.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Frames at *count* evenly spaced distances along the outline.</span>
 
 <span class="sd">    An outline whose subpaths are all closed is split into *count* equal</span>
 <span class="sd">    steps that do not repeat the start; an open one includes both ends.</span>
@@ -480,8 +557,8 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    list of (Point, Point)</span>
-<span class="sd">        Each position with the direction of travel there.</span>
+<span class="sd">    list of PathFrame</span>
+<span class="sd">        Each position with the direction of travel, the normal and the angle there.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -495,8 +572,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.ops import sample_frames</span>
-<span class="sd">    &gt;&gt;&gt; sample_frames("M0 0 L10 0", 2)[1]</span>
-<span class="sd">    (Point(x=10.0, y=0.0), Point(x=1.0, y=0.0))</span>
+<span class="sd">    &gt;&gt;&gt; sample_frames("M0 0 L10 0", 2)[1].point</span>
+<span class="sd">    Point(x=10.0, y=0.0)</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"need at least one place, got </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -505,7 +582,7 @@
     <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">total</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the outline has zero length"</span><span class="p">)</span>
-    <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
+    <span class="n">measure</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="n">closed</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">closed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">measure</span><span class="o">.</span><span class="n">isClosed</span><span class="p">())</span>
@@ -513,7 +590,7 @@
             <span class="k">break</span>
     <span class="n">steps</span> <span class="o">=</span> <span class="n">count</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">closed</span><span class="p">)</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">measure</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
+    <span class="n">measure</span> <span class="o">=</span> <span class="n">sk</span><span class="o">.</span><span class="n">PathMeasure</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">MEASURE_PRECISION</span><span class="p">)</span>
     <span class="n">contour</span><span class="p">,</span> <span class="n">walked</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span>
     <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
         <span class="n">distance</span> <span class="o">=</span> <span class="n">total</span> <span class="o">*</span> <span class="n">step</span> <span class="o">/</span> <span class="n">steps</span>
@@ -522,7 +599,7 @@
             <span class="n">contour</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">measure</span><span class="o">.</span><span class="n">nextContour</span><span class="p">()</span>
         <span class="n">point</span><span class="p">,</span> <span class="n">tangent</span> <span class="o">=</span> <span class="n">measure</span><span class="o">.</span><span class="n">getPosTan</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">distance</span> <span class="o">-</span> <span class="n">walked</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">lengths</span><span class="p">[</span><span class="n">contour</span><span class="p">]))</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">Point</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">()),</span> <span class="n">Point</span><span class="p">(</span><span class="n">tangent</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">tangent</span><span class="o">.</span><span class="n">y</span><span class="p">())))</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PathFrame</span><span class="o">.</span><span class="n">_of</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">()),</span> <span class="n">Point</span><span class="p">(</span><span class="n">tangent</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="n">tangent</span><span class="o">.</span><span class="n">y</span><span class="p">())))</span>
     <span class="k">return</span> <span class="n">result</span></div>
 
 
@@ -557,7 +634,7 @@
 <span class="sd">    &gt;&gt;&gt; sample("M0 0 H10 V10 H0 Z", 4).shape</span>
 <span class="sd">    (4, 2)</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">frame</span><span class="o">.</span><span class="n">point</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
 
 
 
@@ -567,7 +644,8 @@
 <span class="w">    </span><span class="sd">"""Move shapes to evenly spaced places along a path.</span>
 
 <span class="sd">    Each shape's anchor (its center unless set otherwise) lands on its place;</span>
-<span class="sd">    places are spaced as in `sample`. The shapes are moved in place.</span>
+<span class="sd">    places are spaced as in `sample`. The shapes are moved in place, each as</span>
+<span class="sd">    :meth:`~svgwriter.model.elements.Transformable.place_along` places one.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -597,11 +675,9 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">shapes</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">tangent</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">shapes</span><span class="p">,</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">shapes</span><span class="p">)),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="n">shape</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
-        <span class="n">heading</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">tangent</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">tangent</span><span class="o">.</span><span class="n">x</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">orient</span> <span class="ow">and</span> <span class="n">heading</span><span class="p">:</span>
-            <span class="n">shape</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">heading</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+    <span class="n">space</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="s2">"parent"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">shape</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">shapes</span><span class="p">,</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">shapes</span><span class="p">)),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">shape</span><span class="o">.</span><span class="n">_put_on</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">orient</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">shapes</span><span class="p">)</span></div>
 
 
@@ -641,7 +717,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

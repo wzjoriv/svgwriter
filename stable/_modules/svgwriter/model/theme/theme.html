@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -826,6 +826,99 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dark</span>
 
+<div class="viewcode-block" id="Theme.side">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.side">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">side</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The theme that shows this one in the light or dark *scheme*.</span>
+
+<span class="sd">        The dark side is the paired :attr:`dark` theme, else this theme when its background is already dark;</span>
+<span class="sd">        the light side is this theme when it is paired (a pair's own theme is its light side) or light. A theme</span>
+<span class="sd">        that is not that side takes its counterpart: the built-in theme that belongs with it (``light`` and</span>
+<span class="sd">        ``dark``, ``paper`` and ``noir``, ``alucard`` and ``dracula``, ``one-light`` and ``one-dark``), found</span>
+<span class="sd">        through what it extends, else ``dark`` or ``light``. Pair a theme with ``dark=`` to choose its dark side.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        scheme : {"light", "dark"}</span>
+<span class="sd">            The side wanted.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Theme</span>
+<span class="sd">            The theme for that side.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *scheme* is neither ``"light"`` nor ``"dark"``.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        svgwriter.Element.color_scheme : Shows a part of a drawing in one side.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.get("light").side("dark").name, svg.themes.get("dracula").side("light").name</span>
+<span class="sd">        ('dark', 'alucard')</span>
+<span class="sd">        &gt;&gt;&gt; brand = svg.themes.get("paper").replace(name="brand")</span>
+<span class="sd">        &gt;&gt;&gt; brand.side("light") is brand, brand.side("dark").name</span>
+<span class="sd">        (True, 'noir')</span>
+<span class="sd">        &gt;&gt;&gt; duo = svg.themes.get("light").replace(dark="dracula")</span>
+<span class="sd">        &gt;&gt;&gt; duo.side("dark").name</span>
+<span class="sd">        'dracula'</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCHEME_COUNTERPARTS</span><span class="p">,</span> <span class="n">SCHEME_DEFAULTS</span>
+
+        <span class="k">if</span> <span class="n">scheme</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SCHEME_DEFAULTS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a theme's side is 'light' or 'dark', got </span><span class="si">{</span><span class="n">scheme</span><span class="si">!r}{</span><span class="n">suggest</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">scheme</span><span class="p">),</span><span class="w"> </span><span class="n">SCHEME_DEFAULTS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"dark"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dark</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_dark</span> <span class="o">==</span> <span class="p">(</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"dark"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="n">extends</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extends</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="o">*</span><span class="p">((</span><span class="n">extends</span><span class="p">,)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">extends</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">extends</span> <span class="ow">or</span> <span class="p">())]</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">other</span> <span class="o">=</span> <span class="n">SCHEME_COUNTERPARTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">other</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">found</span> <span class="o">=</span> <span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">is_dark</span> <span class="o">==</span> <span class="p">(</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"dark"</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="n">found</span>
+        <span class="k">return</span> <span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCHEME_DEFAULTS</span><span class="p">[</span><span class="n">scheme</span><span class="p">])</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_dark</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the background is dark: light text on a dark ground.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.get("noir").is_dark, svg.themes.get("paper").is_dark</span>
+<span class="sd">        (True, False)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">is_dark</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Theme.svg_value">
+<a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.svg_value">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">svg_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The theme's name, as an element's ``theme`` writes it into the file; *precision* is not used.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.themes.get("dark").svg_value()</span>
+<span class="sd">        'dark'</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__copy__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
 <div class="viewcode-block" id="Theme.effect">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme.effect">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">effect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1250,6 +1343,22 @@
     <span class="n">bump</span><span class="p">()</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_scoped_role</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a theme scope around *element* (itself included) has *role*, any side of it."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCOPE_SCHEME_KEY</span><span class="p">,</span> <span class="n">SCOPE_THEME_KEY</span>
+
+    <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_THEME_KEY</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">SCOPE_SCHEME_KEY</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">value</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Theme</span><span class="p">)</span> <span class="k">else</span> <span class="n">THEMES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">sides</span> <span class="o">=</span> <span class="p">[</span><span class="n">found</span><span class="p">]</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="o">.</span><span class="n">list</span><span class="p">()]</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">role</span> <span class="ow">in</span> <span class="n">side</span><span class="o">.</span><span class="n">roles</span> <span class="ow">or</span> <span class="n">side</span><span class="o">.</span><span class="n">_dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">side</span><span class="o">.</span><span class="n">_dark</span><span class="o">.</span><span class="n">roles</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">sides</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">check_roles</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Raise ThemeError for a role the known theme lacks: *element*'s chosen document theme, else a ``with`` theme.</span>
 
@@ -1259,7 +1368,7 @@
     <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_scoped_role</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">role</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"as_role(</span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2">): theme </span><span class="si">{</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has no role </span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2">"</span>
                              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">suggest</span><span class="p">(</span><span class="n">role</span><span class="p">,</span><span class="w"> </span><span class="n">theme</span><span class="o">.</span><span class="n">roles</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
@@ -1299,7 +1408,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -450,8 +450,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AXIS_WEIGHT</span><span class="p">,</span>
@@ -459,13 +458,17 @@
     <span class="n">REGULAR_SUBFAMILY</span><span class="p">,</span>
     <span class="n">STANDALONE_SUFFIXES</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceStyle</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">Range</span><span class="p">,</span> <span class="n">axis_tag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceStyle</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">Range</span><span class="p">,</span> <span class="n">axis_tag</span><span class="p">,</span> <span class="n">layout_font</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_names</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_count</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._sfnt</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">sfnt_bytes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">FAMILY_IDENTIFIER</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sk</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"measuring text"</span><span class="p">)</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Face"</span><span class="p">,</span> <span class="s2">"FaceMetrics"</span><span class="p">,</span> <span class="s2">"css_family"</span><span class="p">]</span>
 
@@ -563,9 +566,9 @@
 <span class="sd">    reference, as text layout does) to ``skia.Font``; the same style looked up by name is held and works.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">layout_font</span><span class="p">(</span><span class="n">typeface</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">skia</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">layout_font</span><span class="p">(</span><span class="n">sk</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="n">typeface</span><span class="o">.</span><span class="n">getFamilyName</span><span class="p">(),</span> <span class="n">typeface</span><span class="o">.</span><span class="n">fontStyle</span><span class="p">()),</span> <span class="n">size</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Face">
@@ -889,7 +892,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

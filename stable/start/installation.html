@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -559,7 +559,9 @@ plus the installed font families and what <code class="docutils literal notransl
 <p>svgwriter draws text with the system’s fonts, so the fonts installed decide what <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, emoji,
 Devanagari, Arabic or CJK text looks like. Each generic family tries common faces in order (Arial,
 Helvetica, Liberation Sans, Arimo, DejaVu Sans, Noto Sans for <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>), and characters a font
-lacks fall back to any installed font that has them.</p>
+lacks fall back to any installed font that has them. For text that must look the same on every
+system, use the bundled family, <code class="docutils literal notranslate"><span class="pre">font_family=&quot;DejaVu</span> <span class="pre">Sans&quot;</span></code> (see
+<a class="reference internal" href="../guides/text.html#the-bundled-font"><span class="std std-ref">the bundled font</span></a>).</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-4">
@@ -712,7 +714,7 @@ never available there. <a class="reference internal" href="extras.html"><span cl
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

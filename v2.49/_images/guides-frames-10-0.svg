@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="240" height="240" viewBox="0 0 240 240" version="1.1">
+  <style id="s3c68c2_svgwriter-theme" type="text/css">.s3c68c2_role-frame-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+/* theme scopes */
+.s3c68c2_theme-dark.s3c68c2_theme-dark.s3c68c2_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s3c68c2_theme-dark.s3c68c2_theme-dark.s3c68c2_role-frame-bezel { fill:#1f2937;stroke:#515662;stroke-width:1px }</style>
+  <defs>
+    <clipPath id="s3c68c2_clipPath1">
+      <rect x="0" y="0" width="180" height="180" rx="43.2"/>
+    </clipPath>
+  </defs>
+  <g svgwriter:color-scheme="dark" transform="translate(30 30)" class="s3c68c2_role-scope s3c68c2_theme-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="-14" y="-14" width="208" height="208" rx="54" class="s3c68c2_role-frame-bezel s3c68c2_theme-dark" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <g clip-path="url(#s3c68c2_clipPath1)">
+      <rect x="0" y="0" width="10" height="10" fill="teal" transform="scale(18)"/>
+    </g>
+  </g>
+</svg>

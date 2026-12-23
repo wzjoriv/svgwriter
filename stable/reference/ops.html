@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -879,6 +879,61 @@ Defaults to None.</p></li>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.ops.PathFrame">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PathFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><span class="pre">Angle</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/frame.html#PathFrame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.PathFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<p>Where a place along an outline is and which way the outline runs there.</p>
+<p>The tangent and the normal are at right angles; a shape turned by <cite>angle</cite> has its +x axis along
+the tangent and its -y axis (up, for text) along the normal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a>) – The position on the outline.</p></li>
+<li><p><strong>tangent</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a>) – The unit direction of travel.</p></li>
+<li><p><strong>normal</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a>) – The unit normal: the tangent turned 90 degrees counter-clockwise on screen, to the left of the
+direction of travel (outwards on rectangles, circles and ellipses).</p></li>
+<li><p><strong>angle</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – The tangent’s direction as the angle <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>
+takes: degrees from +x towards +y (clockwise on screen).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.ops.frame_at" title="svgwriter.ops.frame_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_at</span></code></a>, <a class="reference internal" href="#svgwriter.ops.frame_at_length" title="svgwriter.ops.frame_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_at_length</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">frame_at_length</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame_at_length</span><span class="p">(</span><span class="s2">"M0 0 L0 10"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">PathFrame(point=Point(x=0.0, y=4.0), tangent=Point(x=0.0, y=1.0), normal=Point(x=1.0, y=0.0), angle=Angle(value=90.0, unit='deg'))</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.ops.PathFrame.point">
+<span class="sig-name descname"><span class="pre">point</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.ops.PathFrame.point" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.ops.PathFrame.tangent">
+<span class="sig-name descname"><span class="pre">tangent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.ops.PathFrame.tangent" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.ops.PathFrame.normal">
+<span class="sig-name descname"><span class="pre">normal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.ops.PathFrame.normal" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.ops.PathFrame.angle">
+<span class="sig-name descname"><span class="pre">angle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.angles.Angle"><span class="pre">Angle</span></a></span><a class="headerlink" href="#svgwriter.ops.PathFrame.angle" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 3</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.at">
 <span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.at" title="Link to this definition">¶</a></dt>
@@ -886,7 +941,7 @@ Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the length; clamped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
 </ul>
 </dd>
@@ -920,7 +975,7 @@ Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units.</p></li>
 </ul>
 </dd>
@@ -955,7 +1010,7 @@ spans several subpaths keeps them as separate pieces.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to cut.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to cut.</p></li>
 <li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 <li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distances from the start in user units, clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 </ul>
@@ -994,9 +1049,9 @@ When that leaves the result empty a warning says so.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
+<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honored.</p></li>
-<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
+<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honored.</p></li>
 <li><p><strong>operation</strong> (<a class="reference internal" href="#svgwriter.ops.BooleanOperation" title="svgwriter.ops.BooleanOperation"><em>BooleanOperation</em></a>) – The operation.</p></li>
 </ul>
@@ -1081,7 +1136,7 @@ definitions on premultiplied color.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to test.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to test.</p></li>
 <li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The point, in the outline’s user units.</p></li>
 <li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The point, in the outline’s user units.</p></li>
 </ul>
@@ -1108,7 +1163,7 @@ definitions on premultiplied color.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline.</p></li>
 <li><p><strong>tolerance</strong> (<a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Turns at or below this (degrees for a number) count as smooth. Defaults to 0.01 degrees.</p></li>
 </ul>
 </dd>
@@ -1169,8 +1224,8 @@ means 6 and 4 CSS pixels.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to keep and the outline to subtract.</p></li>
-<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to keep and the outline to subtract.</p></li>
+<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to keep and the outline to subtract.</p></li>
+<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to keep and the outline to subtract.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1199,12 +1254,13 @@ means 6 and 4 CSS pixels.</p></li>
 <span class="sig-name descname"><span class="pre">distribute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shapes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color.T" title="svgwriter.Color.T"><span class="pre">T</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">along</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">orient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color.T" title="svgwriter.Color.T"><span class="pre">T</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#distribute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.distribute" title="Link to this definition">¶</a></dt>
 <dd><p>Move shapes to evenly spaced places along a path.</p>
 <p>Each shape’s anchor (its center unless set otherwise) lands on its place;
-places are spaced as in <cite>sample</cite>. The shapes are moved in place.</p>
+places are spaced as in <cite>sample</cite>. The shapes are moved in place, each as
+<a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.place_along" title="svgwriter.model.elements.Transformable.place_along"><code class="xref py py-meth docutils literal notranslate"><span class="pre">place_along()</span></code></a> places one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>shapes</strong> (<em>sequence</em><em> of </em><em>elements</em>) – The shapes, in the order they go along the path.</p></li>
-<li><p><strong>along</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The path to follow.</p></li>
+<li><p><strong>along</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The path to follow.</p></li>
 <li><p><strong>orient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Also turn each shape so its +x axis follows the path. Defaults to True.</p></li>
 </ul>
 </dd>
@@ -1265,7 +1321,7 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place.</p>
 <dd><p>Tight bounding box computed from the curves, not from samples.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline.</p>
@@ -1276,6 +1332,73 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">exact_bbox</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(10.0, 20.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.ops.frame_at">
+<span class="sig-name descname"><span class="pre">frame_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.ops.PathFrame" title="svgwriter.ops.PathFrame"><span class="pre">PathFrame</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#frame_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.frame_at" title="Link to this definition">¶</a></dt>
+<dd><p>The position, direction and angle at fraction <em>t</em> (0..1) of the outline’s length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the length; clamped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>PathFrame</em> – The point with the unit tangent, unit normal and angle there.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the outline has zero length.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.ops.frame_at_length" title="svgwriter.ops.frame_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_at_length</span></code></a></dt><dd><p>The same at a distance in user units.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">frame_at</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame_at</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">point</span>
+<span class="go">Point(x=5.0, y=0.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.ops.frame_at_length">
+<span class="sig-name descname"><span class="pre">frame_at_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.ops.PathFrame" title="svgwriter.ops.PathFrame"><span class="pre">PathFrame</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#frame_at_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.frame_at_length" title="Link to this definition">¶</a></dt>
+<dd><p>The position, direction and angle <em>distance</em> along the outline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units; clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>PathFrame</em> – The point with the unit tangent, unit normal and angle there.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the outline has zero length.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.ops.frame_at" title="svgwriter.ops.frame_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_at</span></code></a></dt><dd><p>The same at a fraction of the length.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">frame_at_length</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span> <span class="o">=</span> <span class="n">frame_at_length</span><span class="p">(</span><span class="s2">"M0 0 L30 40"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span><span class="o">.</span><span class="n">point</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">angle</span><span class="o">.</span><span class="n">degrees</span><span class="o">.</span><span class="fm">__round__</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">(Point(x=15.0, y=20.0), 53.13)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1378,8 +1501,8 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to intersect.</p></li>
-<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to intersect.</p></li>
+<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to intersect.</p></li>
+<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to intersect.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1409,7 +1532,7 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <dd><p>Length of every subpath added together, like <code class="docutils literal notranslate"><span class="pre">getTotalLength()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>float</em> – Length in user units.</p>
@@ -1437,7 +1560,7 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the length; clamped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
 </ul>
 </dd>
@@ -1471,7 +1594,7 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units; clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 </ul>
 </dd>
@@ -1498,6 +1621,60 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.ops.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">join</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Join" title="svgwriter.types.Join"><span class="pre">Join</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'miter'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">miter_limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/offset.html#offset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.offset" title="Link to this definition">¶</a></dt>
+<dd><p>The parallel curve <em>distance</em> to the left of the outline’s direction of travel.</p>
+<p>Every point moves along the normal (see <a class="reference internal" href="#svgwriter.ops.normal_at_length" title="svgwriter.ops.normal_at_length"><code class="xref py py-func docutils literal notranslate"><span class="pre">normal_at_length()</span></code></a>): a positive
+<em>distance</em> goes to the left as the outline is drawn (on screen, with y pointing down), a negative
+one to the right. Rectangles, circles and ellipses are drawn clockwise on screen, so a positive
+distance grows them and a negative one shrinks them. Each subpath is offset on its own and keeps
+its direction.</p>
+<p>Where the curve folds over itself, as it does at the inside of a corner or a bend tighter than
+<em>distance</em>, the overlap is cut away, so every point of the result lies <em>distance</em> from the
+outline. A closed subpath becomes the edge of its area grown or shrunk (a shape shrunk past its
+width vanishes; one with a narrow waist can split in two); an open one becomes the matching side
+of its stroke, which merges where the line comes back within <em>distance</em> of itself.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to offset.</p></li>
+<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – How far, in user units; positive to the left of the direction of travel.</p></li>
+<li><p><strong>join</strong> (<em>{&quot;miter&quot;</em><em>, </em><em>&quot;round&quot;</em><em>, </em><em>&quot;bevel&quot;}</em><em>, </em><em>optional</em>) – How the curve goes around the outside of a corner, as <code class="docutils literal notranslate"><span class="pre">stroke-linejoin</span></code>. Defaults to “miter”.</p></li>
+<li><p><strong>miter_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Longest miter, as a multiple of <em>distance</em>, before it is cut to a bevel (<code class="docutils literal notranslate"><span class="pre">stroke-miterlimit</span></code>
+counts the full stroke width the same way). Defaults to 4.0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>PathData</em> – The parallel curves as lines, quadratics and cubics; empty when nothing is left.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>join</em> is not a known join.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.ops.stroked" title="svgwriter.ops.stroked"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stroked</span></code></a></dt><dd><p>Both sides at once, as an area to fill.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.ops.normal_at_length" title="svgwriter.ops.normal_at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normal_at_length</span></code></a></dt><dd><p>The direction each point moves.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">offset</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">offset</span><span class="p">(</span><span class="s2">"M0 0 H10 V10 H0 Z"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">'M-2 -2 L12 -2 L12 12 L-2 12 Z'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">offset</span><span class="p">(</span><span class="s2">"M0 0 H10 V10 H0 Z"</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">'M2 2 L8 2 L8 8 L2 8 Z'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">offset</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">'M0 -3 L10 -3'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">offset</span><span class="p">(</span><span class="s2">"M0 0 L10 0 L10 10"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"bevel"</span><span class="p">))</span>
+<span class="go">'M0 -2 L10 -2 L12 0 L12 10'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.rasterize">
 <span class="sig-name descname"><span class="pre">rasterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../_modules/svgwriter/ops/_render.html#rasterize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.rasterize" title="Link to this definition">¶</a></dt>
 <dd><p>Render a document, or SVG markup, into an RGBA array, embedded images included.</p>
@@ -1509,7 +1686,8 @@ first, as for every output.</p></li>
 <li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Draw the moment <em>seconds</em> into the animation (SMIL and events applied, as
 <a class="reference internal" href="document.html#svgwriter.Document.snapshot" title="svgwriter.Document.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.snapshot</span></code></a>). Defaults to None (the drawing as written).</p></li>
 <li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Pixels per user unit of the document’s size (see <code class="xref py py-func docutils literal notranslate"><span class="pre">document_size()</span></code>). Defaults to 1.0.</p></li>
-<li><p><strong>pixels</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>) or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Exact output <code class="docutils literal notranslate"><span class="pre">(columns,</span> <span class="pre">rows)</span></code>, or one int for a square; a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> drawing is fitted
+<li><p><strong>pixels</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>) or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Exact output <code class="docutils literal notranslate"><span class="pre">(columns,</span> <span class="pre">rows)</span></code>, or one int for the longer side (the other follows the
+drawing’s aspect); a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> drawing is fitted
 into it and <em>scale</em> is ignored. Without a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> this is the
 viewport size in user units. Defaults to None.</p></li>
 <li><p><strong>padding</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Margin around the drawing in its own (<code class="docutils literal notranslate"><span class="pre">viewBox</span></code>) units; with
@@ -1625,7 +1803,7 @@ smoothly, a fillet’s reach from the vertex.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline.</p></li>
 <li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fillet radius in user units.</p></li>
 <li><p><strong>where</strong> (<em>callable</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>iterable</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em><em>, </em><em>optional</em>) – Which corners: None for all, a predicate taking a <cite>Corner</cite>, or one or more vertex
 numbers (<code class="docutils literal notranslate"><span class="pre">Corner.index</span></code>). Defaults to None.</p></li>
@@ -1663,7 +1841,7 @@ numbers (<code class="docutils literal notranslate"><span class="pre">Corner.ind
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk.</p></li>
 <li><p><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many points; at least 1.</p></li>
 </ul>
 </dd>
@@ -1686,19 +1864,19 @@ numbers (<code class="docutils literal notranslate"><span class="pre">Corner.ind
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.sample_frames">
-<span class="sig-name descname"><span class="pre">sample_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><span class="pre">Point</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#sample_frames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.sample_frames" title="Link to this definition">¶</a></dt>
-<dd><p>Positions and unit tangents at <em>count</em> evenly spaced distances along the outline.</p>
+<span class="sig-name descname"><span class="pre">sample_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.ops.PathFrame" title="svgwriter.ops.PathFrame"><span class="pre">PathFrame</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#sample_frames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.sample_frames" title="Link to this definition">¶</a></dt>
+<dd><p>Frames at <em>count</em> evenly spaced distances along the outline.</p>
 <p>An outline whose subpaths are all closed is split into <em>count</em> equal
 steps that do not repeat the start; an open one includes both ends.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk.</p></li>
 <li><p><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many places; at least 1.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>list of (Point, Point)</em> – Each position with the direction of travel there.</p>
+<dd class="field-even"><p><em>list of PathFrame</em> – Each position with the direction of travel, the normal and the angle there.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>count</em> is below 1 or the outline has zero length.</p>
@@ -1713,8 +1891,8 @@ steps that do not repeat the start; an open one includes both ends.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_frames</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sample_frames</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">(Point(x=10.0, y=0.0), Point(x=1.0, y=0.0))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sample_frames</span><span class="p">(</span><span class="s2">"M0 0 L10 0"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">point</span>
+<span class="go">Point(x=10.0, y=0.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1725,7 +1903,7 @@ steps that do not repeat the start; an open one includes both ends.</p>
 <dd><p>Equivalent outline with no self-intersections or overlaps.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to clean up.</p>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to clean up.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>PathData</em> – An outline that fills the same area.</p>
@@ -1759,7 +1937,7 @@ and a polygon a rounded blob. Open subpaths stay open and closed ones close smoo
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline; its vertices are the points the curve runs through.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline; its vertices are the points the curve runs through.</p></li>
 <li><p><strong>tension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – How tight the curve is, 0 to 1: 0 swings widest through the points (a Catmull-Rom spline), 1 draws the
 straight lines between them. Defaults to 0.</p></li>
 <li><p><strong>keep</strong> (<em>callable</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>iterable</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em><em>, </em><em>optional</em>) – Corners kept sharp: None for none, a predicate taking a <a class="reference internal" href="#svgwriter.ops.Corner" title="svgwriter.ops.Corner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Corner</span></code></a>, or one or more vertex numbers
@@ -1833,7 +2011,7 @@ neighbor. Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to stroke.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to stroke.</p></li>
 <li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Stroke width in user units. Defaults to 1.0.</p></li>
 <li><p><strong>cap</strong> (<em>{&quot;butt&quot;</em><em>, </em><em>&quot;round&quot;</em><em>, </em><em>&quot;square&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">stroke-linecap</span></code> value. Defaults to “butt”.</p></li>
 <li><p><strong>join</strong> (<em>{&quot;miter&quot;</em><em>, </em><em>&quot;round&quot;</em><em>, </em><em>&quot;bevel&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">stroke-linejoin</span></code> value. Defaults to “miter”.</p></li>
@@ -1866,7 +2044,7 @@ neighbor. Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the length; clamped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p></li>
 </ul>
 </dd>
@@ -1899,7 +2077,7 @@ neighbor. Defaults to None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to walk along.</p></li>
 <li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance from the start in user units; clamped to <code class="docutils literal notranslate"><span class="pre">0..length</span></code>.</p></li>
 </ul>
 </dd>
@@ -1979,7 +2157,7 @@ children’s transforms (<code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-46-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-50-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2015,7 +2193,7 @@ Joins an enclosing block.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-47-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-51-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2149,8 +2327,8 @@ so the cost grows close to linearly with their number.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The first outline.</p></li>
-<li><p><strong>*others</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Further outlines to add.</p></li>
+<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The first outline.</p></li>
+<li><p><strong>*others</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Further outlines to add.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2211,9 +2389,9 @@ page size.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-ops-52-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-52-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-ops-56-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-56-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-ops-52-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-52-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-ops-56-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-ops-56-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -2226,8 +2404,8 @@ page size.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to compare.</p></li>
-<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to compare.</p></li>
+<li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to compare.</p></li>
+<li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outlines to compare.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2269,7 +2447,7 @@ defines glyphs inside a document.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The family name. Alone, it loads the installed family (generic names
 such as <code class="docutils literal notranslate"><span class="pre">&quot;serif&quot;</span></code> pick the first installed candidate).</p></li>
-<li><p><strong>faces</strong> (<em>iterable</em><em> of </em><em>path</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, or </em><em>mapping</em><em> of </em><em>(</em><a class="reference internal" href="#svgwriter.ops.Face.weight" title="svgwriter.ops.Face.weight"><em>weight</em></a><em>, </em><a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.style" title="svgwriter.model.layout.Layout.style"><em>style</em></a><em>) </em><em>to path</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, </em><em>optional</em>) – Font files instead of installed fonts. A mapping states each file’s
+<li><p><strong>faces</strong> (<em>iterable</em><em> of </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, or </em><em>mapping</em><em> of </em><em>(</em><a class="reference internal" href="#svgwriter.ops.Face.weight" title="svgwriter.ops.Face.weight"><em>weight</em></a><em>, </em><a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.style" title="svgwriter.model.layout.Layout.style"><em>style</em></a><em>) </em><em>to path</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, </em><em>optional</em>) – Font files instead of installed fonts. A mapping states each file’s
 weight and style itself, overriding what the file says. Defaults to
 None.</p></li>
 </ul>
@@ -2300,7 +2478,7 @@ None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-ops-54-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-58-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Typeface.from_files">
@@ -2309,7 +2487,7 @@ None.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>*sources</strong> (<em>path</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – <code class="docutils literal notranslate"><span class="pre">.ttf</span></code>/<code class="docutils literal notranslate"><span class="pre">.otf</span></code> files, their contents (bytes, a binary stream or a
+<li><p><strong>*sources</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – <code class="docutils literal notranslate"><span class="pre">.ttf</span></code>/<code class="docutils literal notranslate"><span class="pre">.otf</span></code> files, their contents (bytes, a binary stream or a
 <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI), one per face; collections
 (<code class="docutils literal notranslate"><span class="pre">.ttc</span></code>/<code class="docutils literal notranslate"><span class="pre">.otc</span></code>) add every face they hold; variable fonts cover
 their whole axis ranges.</p></li>
@@ -2620,6 +2798,13 @@ next to its fonts stays small.</p></li>
 <li><a class="reference internal" href="#svgwriter.ops.FaceMetrics.at"><code class="docutils literal notranslate"><span class="pre">FaceMetrics.at()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.ops.PathFrame"><code class="docutils literal notranslate"><span class="pre">PathFrame</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.ops.PathFrame.point"><code class="docutils literal notranslate"><span class="pre">PathFrame.point</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.PathFrame.tangent"><code class="docutils literal notranslate"><span class="pre">PathFrame.tangent</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.PathFrame.normal"><code class="docutils literal notranslate"><span class="pre">PathFrame.normal</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.PathFrame.angle"><code class="docutils literal notranslate"><span class="pre">PathFrame.angle</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.ops.at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.at_length"><code class="docutils literal notranslate"><span class="pre">at_length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.between"><code class="docutils literal notranslate"><span class="pre">between()</span></code></a></li>
@@ -2632,12 +2817,15 @@ next to its fonts stays small.</p></li>
 <li><a class="reference internal" href="#svgwriter.ops.distribute"><code class="docutils literal notranslate"><span class="pre">distribute()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.encode"><code class="docutils literal notranslate"><span class="pre">encode()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.exact_bbox"><code class="docutils literal notranslate"><span class="pre">exact_bbox()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.frame_at"><code class="docutils literal notranslate"><span class="pre">frame_at()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.frame_at_length"><code class="docutils literal notranslate"><span class="pre">frame_at_length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.from_skia"><code class="docutils literal notranslate"><span class="pre">from_skia()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.interpolate"><code class="docutils literal notranslate"><span class="pre">interpolate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.intersection"><code class="docutils literal notranslate"><span class="pre">intersection()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.length"><code class="docutils literal notranslate"><span class="pre">length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.normal_at"><code class="docutils literal notranslate"><span class="pre">normal_at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.normal_at_length"><code class="docutils literal notranslate"><span class="pre">normal_at_length()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.ops.offset"><code class="docutils literal notranslate"><span class="pre">offset()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize"><code class="docutils literal notranslate"><span class="pre">rasterize()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.rasterize_many"><code class="docutils literal notranslate"><span class="pre">rasterize_many()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.ops.roughen"><code class="docutils literal notranslate"><span class="pre">roughen()</span></code></a></li>
@@ -2683,7 +2871,7 @@ next to its fonts stays small.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

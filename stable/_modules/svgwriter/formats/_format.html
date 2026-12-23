@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
@@ -572,7 +572,7 @@
 <span class="sd">        Whether the format holds only time-based media (video), so a still document cannot be written</span>
 <span class="sd">        unless the export is given a ``duration``. Defaults to False.</span>
 <span class="sd">    links : bool, optional</span>
-<span class="sd">        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:</span>
+<span class="sd">        Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw, draw.io). Defaults to False:</span>
 <span class="sd">        an export of a document with links reports them dropped.</span>
 <span class="sd">    extension_options : dict of str to dict, optional</span>
 <span class="sd">        Write options an extension implies, under any given explicitly: ``{".tex": {"standalone": True}}``</span>
@@ -696,6 +696,8 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">options_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The write options the extension of *key* (a path, ``".tex"`` or ``"tex"``) implies; empty for a name.</span>
 
+<span class="sd">        A path's longest matching extension counts, so ``"a.drawio.svg"`` gives what ``.drawio.svg`` implies.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        key : str or os.PathLike</span>
@@ -713,8 +715,12 @@
 <span class="sd">        ({'standalone': True}, {})</span>
 <span class="sd">        """</span>
         <span class="n">lowered</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-        <span class="n">suffix</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">lowered</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">or</span> <span class="p">(</span><span class="n">lowered</span> <span class="k">if</span> <span class="n">lowered</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">EXTENSION_DOT</span><span class="p">)</span> <span class="k">else</span> <span class="n">EXTENSION_DOT</span> <span class="o">+</span> <span class="n">lowered</span><span class="p">)</span>
-        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extension_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="p">{}))</span></div>
+        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">lowered</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="p">:</span>
+            <span class="n">endings</span> <span class="o">=</span> <span class="n">_endings</span><span class="p">(</span><span class="n">lowered</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">endings</span> <span class="o">=</span> <span class="p">[</span><span class="n">lowered</span> <span class="k">if</span> <span class="n">lowered</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">EXTENSION_DOT</span><span class="p">)</span> <span class="k">else</span> <span class="n">EXTENSION_DOT</span> <span class="o">+</span> <span class="n">lowered</span><span class="p">]</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">ending</span> <span class="k">for</span> <span class="n">ending</span> <span class="ow">in</span> <span class="n">endings</span> <span class="k">if</span> <span class="n">ending</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extension_options</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extension_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="p">{}))</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="p">{}</span></div>
 
 
 <div class="viewcode-block" id="Format.option_names">
@@ -1115,7 +1121,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

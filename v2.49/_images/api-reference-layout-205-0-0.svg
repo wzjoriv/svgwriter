@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1" font-family="sans-serif">
+  <style id="sac397a_svgwriter-theme" type="text/css">.sac397a_role-background { fill:#ffffff;stroke:none }
+/* theme scopes */
+.sac397a_theme-dark.sac397a_theme-dark.sac397a_role-background { fill:#111827;stroke:none }
+.sac397a_theme-dark.sac397a_theme-dark.sac397a_role-scope { fill:#e5e7eb;color:#e5e7eb }</style>
+  <g svgwriter:theme="dark" class="sac397a_role-scope sac397a_theme-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="0" y="0" width="200" height="60" class="sac397a_role-background sac397a_theme-dark" fill="#111827" stroke="none"/>
+    <text x="10" y="36">Night</text>
+  </g>
+</svg>

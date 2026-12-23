@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="111" height="161.7969" viewBox="0 0 111 161.7969" version="1.1" font-family="sans-serif">
-  <style id="sd466f5_svgwriter-theme" type="text/css">.sd466f5_role-surface { fill:#f4f6f8;stroke:none }
-.sd466f5_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="110.3584" height="161.7969" viewBox="0 0 110.3584 161.7969" version="1.1" font-family="sans-serif">
+  <style id="s00d379_svgwriter-theme" type="text/css">.s00d379_role-surface { fill:#f4f6f8;stroke:none }
+.s00d379_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
   <g>
-    <rect x="0" y="0" width="111" height="161.7969" class="sd466f5_role-surface" fill="#f4f6f8" stroke="none"/>
+    <rect x="0" y="0" width="110.3584" height="161.7969" class="s00d379_role-surface" fill="#f4f6f8" stroke="none"/>
     <text font-size="16" transform="translate(12 26.4844)">Calculator</text>
     <g transform="translate(12 39.875)">
       <g transform="translate(0.5 0.5)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">7</text>
       </g>
-      <g transform="translate(31.5 0.5)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.2861 0.5)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">8</text>
       </g>
-      <g transform="translate(62.5 0.5)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.0723 0.5)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">9</text>
       </g>
       <g transform="translate(0.5 39.1406)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">4</text>
       </g>
-      <g transform="translate(31.5 39.1406)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.2861 39.1406)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">5</text>
       </g>
-      <g transform="translate(62.5 39.1406)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.0723 39.1406)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">6</text>
       </g>
       <g transform="translate(0.5 77.7813)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">1</text>
       </g>
-      <g transform="translate(31.5 77.7813)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(31.2861 77.7813)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">2</text>
       </g>
-      <g transform="translate(62.5 77.7813)">
-        <rect x="0" y="0" width="24" height="31.6406" class="sd466f5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g transform="translate(62.0723 77.7813)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="s00d379_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
         <text font-size="14" transform="translate(8 20.6738)">3</text>
       </g>
     </g>

@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 12 8" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-9 -9 18 18" version="1.1">
+  <style id="s65e975_svgwriter-theme" type="text/css">.s65e975_role-ink { stroke:#1f2933 }</style>
   <g>
-    <circle cx="0" cy="0" r="2" transform="translate(6 2)"/>
-    <rect x="0" y="0" width="4" height="4"/>
+    <rect x="0" y="0" width="1" height="1"/>
+    <line x1="0" y1="0" x2="1" y2="1" class="s65e975_role-ink" stroke="#1f2933"/>
+    <circle cx="0" cy="0" r="1"/>
   </g>
 </svg>

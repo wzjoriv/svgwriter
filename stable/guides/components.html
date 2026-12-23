@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Components</a></li>
@@ -483,6 +483,73 @@ import path (<code class="docutils literal notranslate"><span class="pre">&quot;
 have a short saved name and a category, and a class draws itself from typed parameters
 (<a class="reference internal" href="#draw-from-typed-parameters">below</a>). Functions that return an element become components the same way.</p></li>
 </ul>
+<section id="shapes-icons-frames-and-components">
+<h2>Shapes, icons, frames and components<a class="headerlink" href="#shapes-icons-frames-and-components" title="Link to this heading">¶</a></h2>
+<p>Four kinds of ready-made drawing sound alike; each answers a different question.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>kind</p></th>
+<th class="head"><p>what it is</p></th>
+<th class="head"><p>made with</p></th>
+<th class="head"><p>sized by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>shape</p></td>
+<td><p>geometry you size and style: one path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.paths.heart(cx,</span> <span class="pre">cy,</span> <span class="pre">size)</span></code></p></td>
+<td><p>its arguments</p></td>
+</tr>
+<tr class="row-odd"><td><p>icon</p></td>
+<td><p>a reusable symbol on a 24-unit grid, in the current color</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;heart&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">size=</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>frame</p></td>
+<td><p>a device drawn around <em>one</em> piece of content</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.frames.phone(content)</span></code></p></td>
+<td><p>the screen</p></td>
+</tr>
+<tr class="row-odd"><td><p>layout</p></td>
+<td><p>a group that arranges <em>several</em> children by rules</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.VStack(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code></p></td>
+<td><p>its children</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Shapes</strong> are plain geometry: a heart is one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> exactly where and as big as you ask, ready for
+boolean operations, measurement and path effects (<a class="reference internal" href="paths.html#ready-made-shapes"><span class="std std-ref">paths</span></a>).</p></li>
+<li><p><strong>Icons</strong> are drawings meant to be placed many times. The first <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> in a document defines
+one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code>; every placement is a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> of it, colored by <code class="docutils literal notranslate"><span class="pre">color=</span></code> through <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>
+(<a class="reference internal" href="icons.html"><span class="std std-doc">icons</span></a>). The shapes are icons too, in the <code class="docutils literal notranslate"><span class="pre">shapes.</span></code> set, drawn from the same geometry:
+<code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;shapes.heart&quot;)</span></code> is the symbol, <code class="docutils literal notranslate"><span class="pre">svg.paths.heart(12,</span> <span class="pre">12,</span> <span class="pre">18)</span></code> the path it is drawn from.</p></li>
+<li><p><strong>Frames</strong> wrap one piece of content in fixed decoration (a bezel, a status bar, tabs) and fit it to the
+screen, with the same rule as <code class="docutils literal notranslate"><span class="pre">element.fit</span></code> (<a class="reference internal" href="frames.html"><span class="std std-doc">frames</span></a>).</p></li>
+<li><p><strong>Layouts</strong> arrange several children (stacks, grids, boxes) and re-flow them when one changes
+(<a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>). A frame and a layout are both groups; the frame decorates one child, the layout
+places many.</p></li>
+</ul>
+<p>Everything above with a name and parameters is also a <strong>component</strong>: <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code>, the layouts,
+<code class="docutils literal notranslate"><span class="pre">frames.phone</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> reopen from a saved file as themselves, as the classes and functions on this page do.</p>
+<p><code class="docutils literal notranslate"><span class="pre">arrow</span></code> shows the difference in one word. <code class="docutils literal notranslate"><span class="pre">svg.paths.arrow(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code> is a line with a head, sized by
+its ends; <code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">svg.markers.arrow()</span></code>) puts a head on the end of any line and grows with
+its stroke; <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;arrows.right&quot;)</span></code> is the interface arrow, the same at every placement. Any element can be
+a marker too: <code class="docutils literal notranslate"><span class="pre">marker_end=svg.icon(&quot;heart&quot;)</span></code> draws the icon at the end of the line, in its stroke color.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"arrows.right"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+         <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-1-0.svg" />
+</figure>
+</section>
 <section id="a-shape-with-a-property">
 <h2>A shape with a property<a class="headerlink" href="#a-shape-with-a-property" title="Link to this heading">¶</a></h2>
 <p>A subclass may add plain Python properties. A square is a rectangle whose <code class="docutils literal notranslate"><span class="pre">size</span></code> keeps its sides equal:</p>
@@ -508,7 +575,7 @@ have a short saved name and a category, and a class draws itself from typed para
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> gives controls for the attributes the element holds and edits the element as they move;
 a keyword naming a property, as <code class="docutils literal notranslate"><span class="pre">size=</span></code> here, edits through the property. See <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
@@ -534,9 +601,9 @@ element; the call is recorded, so saving and opening the file calls the function
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-2-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-2-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-3-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-3-2.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> without a name saves the function’s module path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.labels.badge&quot;</span></code>);
@@ -558,7 +625,7 @@ edits to them are saved with the call (see <a class="reference internal" href="#
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-4-0.svg" />
 </figure>
 <p>The same goes for svgwriter’s own classes: layouts (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Overlay</span></code>, <code class="docutils literal notranslate"><span class="pre">Cascade</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Spacer</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>) come back as live layouts, and the shape classes in <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> (<code class="docutils literal notranslate"><span class="pre">Star</span></code>, <code class="docutils literal notranslate"><span class="pre">Arc</span></code>, <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>,
@@ -575,8 +642,8 @@ edit:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-4-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-5-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -636,7 +703,7 @@ the new value:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-components-5-0.svg"><img alt="What the code above draws" src="../_images/guides-components-5-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-components-6-0.svg"><img alt="What the code above draws" src="../_images/guides-components-6-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A class without its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> gets a constructor taking the parameters in order or by name, plus the
@@ -657,7 +724,7 @@ constructor’s. <code class="docutils literal notranslate"><span class="pre">dr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-7-0.svg" />
 </figure>
 <p>On a layout, <code class="docutils literal notranslate"><span class="pre">draw()</span></code> fills it while its box stays. Give the class a constructor that takes its
 parameters and passes the rest on, so the layout’s own options (<code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>…) go through
@@ -679,7 +746,7 @@ and type checkers see both:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-8-0.svg" />
 </figure>
 <p>A component with its own constructor draws once that constructor returns, and saves its current
 parameters. Without one, the generated constructor also accepts the layout’s options at run time, but type
@@ -723,8 +790,8 @@ the next redraw, and the component saves as plain SVG. For free edits, take a pl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-8-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-9-1.svg" />
 </figcaption>
 </figure>
 <p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
@@ -760,8 +827,8 @@ the parameter:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-9-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-10-1.svg" />
 </figcaption>
 </figure>
 <p>Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
@@ -888,7 +955,7 @@ preview for the sheet:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-13-0.svg" />
 </figure>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
@@ -907,10 +974,10 @@ every group has it too:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-14-0.svg" />
 </figure>
-<p>A component can be as small as a styled shape: <code class="docutils literal notranslate"><span class="pre">svg.paths.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> and <code class="docutils literal notranslate"><span class="pre">outline</span></code> are function
-components, so a saved file opens them as <code class="docutils literal notranslate"><span class="pre">dot(...)</span></code> again.</p>
+<p>A component can be as small as a styled shape, but <code class="docutils literal notranslate"><span class="pre">svg.paths.dot</span></code> and <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> are plain functions that
+return a <code class="docutils literal notranslate"><span class="pre">Circle</span></code> and a <code class="docutils literal notranslate"><span class="pre">Line</span></code>, so a saved file opens them as those classes, not as components.</p>
 </section>
 <section id="components-from-packages">
 <h2>Components from packages<a class="headerlink" href="#components-from-packages" title="Link to this heading">¶</a></h2>
@@ -1008,6 +1075,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Components</a><ul>
+<li><a class="reference internal" href="#shapes-icons-frames-and-components">Shapes, icons, frames and components</a></li>
 <li><a class="reference internal" href="#a-shape-with-a-property">A shape with a property</a></li>
 <li><a class="reference internal" href="#function-components">Function components</a></li>
 <li><a class="reference internal" href="#what-gets-saved">What gets saved</a></li>
@@ -1030,7 +1098,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
@@ -639,6 +639,7 @@
     <span class="s2">"Plot"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"log_x"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"x_scale"</span><span class="p">,</span> <span class="n">_log_scale</span><span class="p">),</span> <span class="s2">"log_y"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"y_scale"</span><span class="p">,</span> <span class="n">_log_scale</span><span class="p">)},</span>
     <span class="s2">"Scatter"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"log_x"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"x_scale"</span><span class="p">,</span> <span class="n">_log_scale</span><span class="p">),</span> <span class="s2">"log_y"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"y_scale"</span><span class="p">,</span> <span class="n">_log_scale</span><span class="p">)},</span>
     <span class="s2">"Axis"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"log"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"scale"</span><span class="p">,</span> <span class="n">_log_scale</span><span class="p">)},</span>
+    <span class="s2">"ColorBar"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"ramp"</span><span class="p">:</span> <span class="s2">"colormap"</span><span class="p">},</span>
 <span class="p">}</span>
 <span class="sd">"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.</span>
 
@@ -691,11 +692,14 @@
 <span class="n">F</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">recorded</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">preview</span><span class="p">:</span> <span class="n">Preview</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recorded</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">preview</span><span class="p">:</span> <span class="n">Preview</span><span class="p">,</span>
+             <span class="n">saved</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Register a built-in shape function as a function component, keeping the function itself.</span>
 
 <span class="sd">    The function stays what it was (its overloads and broadcasting too); each call's element remembers the</span>
-<span class="sd">    call, so a saved file opens it by calling the function again. ``svg.components.get(name)`` returns the</span>
+<span class="sd">    call, so a saved file opens it by calling the function again. *saved* rewrites the arguments remembered</span>
+<span class="sd">    (a short name saved as the full one). ``svg.components.get(name)`` returns the</span>
 <span class="sd">    :class:`FunctionComponent` it is registered as.</span>
 <span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
@@ -706,7 +710,8 @@
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
             <span class="n">made</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-            <span class="n">made</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">MADE_BY</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">maker</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+            <span class="n">kept</span> <span class="o">=</span> <span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span> <span class="k">if</span> <span class="n">saved</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">saved</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+            <span class="n">made</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">MADE_BY</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">maker</span><span class="p">,</span> <span class="o">*</span><span class="n">kept</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">made</span>
 
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">call</span><span class="p">)</span>
@@ -810,7 +815,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -443,24 +443,57 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTENT</span><span class="p">,</span> <span class="n">PART</span><span class="p">,</span> <span class="n">SCREEN</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">Rect</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DeviceFrame"</span><span class="p">,</span> <span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"content_size"</span><span class="p">,</span> <span class="s2">"device_size"</span><span class="p">,</span> <span class="s2">"fitted"</span><span class="p">,</span> <span class="s2">"frame_group"</span><span class="p">,</span> <span class="s2">"lifted"</span><span class="p">,</span> <span class="s2">"marked"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">]</span>
 
 <span class="n">FitMode</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"contain"</span><span class="p">,</span> <span class="s2">"cover"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">]</span>
+<span class="n">E</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The width and height in user units of a screen given as a size name, a :class:`~svgwriter.PageSize` or a pair."""</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="p">(</span><span class="n">side</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span> <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="n">resolve_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">content_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">minimum</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">empty</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The screen's size: *size* when given, else the content's own size and at least *minimum*.</span>
+
+<span class="sd">    Without content to measure it is *empty*, or *minimum* when that is None.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">content</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">content</span><span class="o">.</span><span class="n">bbox</span>
+    <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">minimum</span> <span class="k">if</span> <span class="n">empty</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">empty</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">minimum</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">minimum</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lifted</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">E</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">E</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*element* raised *level* steps off the page by an elevation shadow; unchanged at level 0."""</span>
+    <span class="k">if</span> <span class="n">level</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a frame's shadow is a level of 0 or more, got </span><span class="si">{</span><span class="n">level</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">level</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FILTERS</span>
+
+        <span class="n">element</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">FILTERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"elevation"</span><span class="p">)(</span><span class="n">level</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="k">return</span> <span class="n">element</span>
 
 
 <div class="viewcode-block" id="DeviceFrame">
 <a class="viewcode-back" href="../../../../reference/components.html#svgwriter.library.frames.DeviceFrame">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DeviceFrame</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A device drawn around content: a phone or a browser window, made by :mod:`svgwriter.frames`.</span>
+<span class="w">    </span><span class="sd">"""A device drawn around content: a phone, a tablet, a laptop or a window, made by :mod:`svgwriter.frames`.</span>
 
 <span class="sd">    Everything a :class:`~svgwriter.Group` does works on it. :attr:`screen` is the area the content shows in, a</span>
 <span class="sd">    placement target like any element (``label.place(frame.screen.top_right)``), and :attr:`display` is the</span>
@@ -524,18 +557,39 @@
     <span class="k">return</span> <span class="n">element</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dark</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The theme role ``frame.&lt;name&gt;``, or its dark twin."""</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.dark"</span> <span class="k">if</span> <span class="n">dark</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme role ``frame.&lt;name&gt;``."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"frame.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">FitMode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A group holding *content*, scaled into *box* by *mode* and lined up with its top."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">frame_group</span><span class="p">(</span><span class="n">maker</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">properties</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DeviceFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The frame's group, showing the theme's *color_scheme* side, with the caller's *properties*.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        For ``dark=``, which ``color_scheme=`` replaced.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"dark"</span> <span class="ow">in</span> <span class="n">properties</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">maker</span><span class="si">}</span><span class="s2">() takes color_scheme=</span><span class="se">\"</span><span class="s2">dark</span><span class="se">\"</span><span class="s2"> for a dark frame and content (formerly dark=True)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DeviceFrame</span><span class="p">(</span><span class="n">color_scheme</span><span class="o">=</span><span class="n">color_scheme</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fitted</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A group holding *content*, scaled into *box* by *mode* and lined up with its top.</span>
+
+<span class="sd">    With *mode* None the content keeps its size and its top left corner moves to the box's.</span>
+<span class="sd">    """</span>
     <span class="n">holder</span> <span class="o">=</span> <span class="n">marked</span><span class="p">(</span><span class="n">Group</span><span class="p">(),</span> <span class="n">CONTENT</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">content</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">holder</span>
     <span class="n">holder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">holder</span><span class="o">.</span><span class="n">bbox</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">holder</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">holder</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">drawn</span> <span class="o">=</span> <span class="n">holder</span><span class="o">.</span><span class="n">bbox</span>
+    <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">drawn</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">drawn</span><span class="o">.</span><span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">holder</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">holder</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">drawn</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">drawn</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
         <span class="n">holder</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">holder</span>
 </pre></div>
@@ -570,7 +624,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

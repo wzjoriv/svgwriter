@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/components.html">Components</a></li>
@@ -452,7 +452,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.aids</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrawingAids</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.building</span><span class="w"> </span><span class="kn">import</span> <span class="n">Building</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sizing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.theming</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theming</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.typography</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typography</span>
@@ -461,6 +460,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stack</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span><span class="p">,</span> <span class="n">ElementFactory</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Svg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.formats.io.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span>
@@ -555,6 +555,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
                  <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Svg</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">release_scopes</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">release_role_filters</span><span class="p">,</span> <span class="n">sheet_theme</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">set_document_theme</span>
 
@@ -568,6 +569,7 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">root</span> <span class="o">=</span> <span class="n">Svg</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
+            <span class="n">release_scopes</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
             <span class="n">release_role_filters</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">:</span> <span class="n">Svg</span> <span class="o">=</span> <span class="n">root</span>
         <span class="n">chosen</span> <span class="o">=</span> <span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span> <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sheet_theme</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
@@ -854,7 +856,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

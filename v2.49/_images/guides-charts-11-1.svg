@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="405.377" height="270.4839" viewBox="-27.4199 -24.5711 405.377 270.4839" version="1.1">
+  <style id="sf5bafa_svgwriter-theme" type="text/css">.sf5bafa_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.sf5bafa_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+  <g transform="translate(0 -2)">
+    <rect x="27.0403" y="105.35" width="84.2504" height="97.65" rx="2" fill="#0f766e" stroke="none" class="sf5bafa_role-chart-series-1"/>
+    <rect x="139.3741" y="32.1125" width="84.2504" height="170.8875" rx="2" fill="#0f766e" stroke="none" class="sf5bafa_role-chart-series-1"/>
+    <rect x="251.7079" y="80.9375" width="84.2504" height="122.0625" rx="2" fill="#0f766e" stroke="none" class="sf5bafa_role-chart-series-1"/>
+    <line x1="12.9985" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="sf5bafa_role-chart-axis"/>
+  </g>
+</svg>

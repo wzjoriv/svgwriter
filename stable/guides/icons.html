@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Device frames" href="frames.html"><link rel="prev" title="Presets" href="presets.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Frames" href="frames.html"><link rel="prev" title="Presets" href="presets.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -449,9 +449,10 @@
         <article role="main" id="furo-main-content">
           <section id="icons">
 <h1>Icons<a class="headerlink" href="#icons" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code> draws one of about sixty built-in icons: weather, interface controls and arrows. Each is
-drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so icons from the three sets sit
-together and take their color from wherever they are placed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code> places one of about seventy built-in icons: weather, interface controls, arrows and the
+<code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
+icons from every set sit together and take their color from wherever they are placed. How icons differ from
+shapes, frames and layouts is in <a class="reference internal" href="components.html#shapes-icons-frames-and-components"><span class="std std-ref">Shapes, icons, frames and components</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
@@ -471,9 +472,46 @@ together and take their color from wherever they are placed.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-icons-1-0.svg" />
 </figure>
-<p>Names have a set and a name, joined by a dot: <code class="docutils literal notranslate"><span class="pre">weather.rain</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.search</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows.left</span></code>. The name alone finds
-an icon when no other icon ends with it, so <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;weather.rain&quot;)</span></code>; a name two
-icons share raises an error that lists both. A misspelled name suggests the closest ones.</p>
+<p>Names have a set and a name, joined by a dot: <code class="docutils literal notranslate"><span class="pre">weather.rain</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.search</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows.left</span></code>, <code class="docutils literal notranslate"><span class="pre">shapes.spiral</span></code>.
+The name alone finds an icon when no other icon ends with it, so <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> is
+<code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;weather.rain&quot;)</span></code>; a name two icons share raises an error that lists both. A misspelled name
+suggests the closest ones.</p>
+</section>
+<section id="shapes-as-icons">
+<h2>Shapes as icons<a class="headerlink" href="#shapes-as-icons" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">shapes.</span></code> set holds the <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes (<code class="docutils literal notranslate"><span class="pre">heart</span></code>, <code class="docutils literal notranslate"><span class="pre">star</span></code>, <code class="docutils literal notranslate"><span class="pre">gear</span></code>, <code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">cross</span></code>, <code class="docutils literal notranslate"><span class="pre">spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">wave</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">regular_polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">rounded_rect</span></code>, <code class="docutils literal notranslate"><span class="pre">callout</span></code>), drawn on the grid in icon style by the same functions:
+<code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;shapes.heart&quot;)</span></code> is the outline <code class="docutils literal notranslate"><span class="pre">svg.paths.heart(12,</span> <span class="pre">12,</span> <span class="pre">18)</span></code> draws. The closed ones have a solid
+variant. A short name gives way to the other sets: <code class="docutils literal notranslate"><span class="pre">&quot;heart&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;star&quot;</span></code> are <code class="docutils literal notranslate"><span class="pre">ui.heart</span></code> and <code class="docutils literal notranslate"><span class="pre">ui.star</span></code>,
+while <code class="docutils literal notranslate"><span class="pre">&quot;spiral&quot;</span></code> finds <code class="docutils literal notranslate"><span class="pre">shapes.spiral</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"shapes.heart"</span><span class="p">,</span> <span class="s2">"shapes.star"</span><span class="p">,</span> <span class="s2">"gear"</span><span class="p">,</span> <span class="s2">"spiral"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">,</span> <span class="s2">"shapes.arrow"</span><span class="p">]):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="mi">33</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-icons-2-0.svg" />
+</figure>
+</section>
+<section id="one-symbol-many-placements">
+<h2>One symbol, many placements<a class="headerlink" href="#one-symbol-many-placements" title="Link to this heading">¶</a></h2>
+<p>The first <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> in a document defines one <code class="docutils literal notranslate"><span class="pre">&lt;symbol</span> <span class="pre">id=&quot;icon-weather-rain&quot;&gt;</span></code> (its 24-unit grid
+is the <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>), and every placement is a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> of it inside the icon’s group, so a page of forty rain
+icons holds the drawing once. The solid variant is a second symbol. Everything else works as for any group:
+boxes, layouts, <code class="docutils literal notranslate"><span class="pre">fit</span></code>, export to PNG, PDF, PowerPoint and the other formats.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rain"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">24</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;symbol"</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;use"</span><span class="p">))</span>  <span class="c1"># 1 5</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-icons-3-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-3-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>An icon is a placed linked clone (<code class="docutils literal notranslate"><span class="pre">symbol.clone(linked=True)</span></code>); reading a part turns it into an unlinked
+clone (<a class="reference internal" href="#named-parts">Named parts</a>). It is also a component: a saved file keeps the name and size and opens as
+the icon again.</p>
 </section>
 <section id="size-color-and-weight">
 <h2>Size, color and weight<a class="headerlink" href="#size-color-and-weight" title="Link to this heading">¶</a></h2>
@@ -487,7 +525,7 @@ takes any presentation attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-4-0.svg" />
 </figure>
 <p>The lines and the filled shapes are painted <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>, so <code class="docutils literal notranslate"><span class="pre">color=</span></code> colors the whole icon, and an icon
 without a color takes its parent’s. <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> colors the filled shapes too. A theme role that sets <code class="docutils literal notranslate"><span class="pre">color</span></code>
@@ -498,8 +536,10 @@ without a solid variant draws its outline.</p>
 </section>
 <section id="named-parts">
 <h2>Named parts<a class="headerlink" href="#named-parts" title="Link to this heading">¶</a></h2>
-<p>An icon’s pieces are named parts, reached with a string index (<code class="docutils literal notranslate"><span class="pre">icon[&quot;drops&quot;]</span></code>) or all at once through
-<code class="docutils literal notranslate"><span class="pre">icon.parts</span></code>. A part can be colored or animated on its own without redrawing the icon:</p>
+<p>An icon’s pieces are named parts, reached with a string index (<code class="docutils literal notranslate"><span class="pre">icon[&quot;drops&quot;]</span></code>) or through <code class="docutils literal notranslate"><span class="pre">icon.parts</span></code>
+(<code class="docutils literal notranslate"><span class="pre">icon.parts.drops</span></code>, <code class="docutils literal notranslate"><span class="pre">list(icon.parts)</span></code>), as for charts and other components. Reading one turns that
+placement’s <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> into its own copy of the drawing (copy on write; <code class="docutils literal notranslate"><span class="pre">icon.linked</span></code> turns False), so a part can
+be colored or animated on its own without changing the other placements:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
 <span class="n">storm</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"storm"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">storm</span><span class="p">[</span><span class="s2">"bolt"</span><span class="p">]</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="s2">"#f59e0b"</span>
@@ -509,12 +549,27 @@ without a solid variant draws its outline.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-icons-3-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-5-1.svg" />
 </figcaption>
 </figure>
-<p>Clouds hide what is behind them with a clear gap (<code class="docutils literal notranslate"><span class="pre">weather.partly_cloudy</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.clouds</span></code>), so a part in
+<p>A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (<code class="docutils literal notranslate"><span class="pre">weather.partly_cloudy</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.clouds</span></code>), so a part in
 front can take another color and still read cleanly.</p>
+</section>
+<section id="icons-as-markers">
+<h2>Icons as markers<a class="headerlink" href="#icons-as-markers" title="Link to this heading">¶</a></h2>
+<p>An icon, like any drawn element, can end a line: <code class="docutils literal notranslate"><span class="pre">marker_end=svg.icon(...)</span></code> wraps it in a <code class="docutils literal notranslate"><span class="pre">&lt;marker&gt;</span></code> that
+turns with the line, five stroke widths across, and paints it in the line’s stroke color unless the icon has a
+<code class="docutils literal notranslate"><span class="pre">color=</span></code> of its own. The marker shows the icon’s one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> too. <code class="docutils literal notranslate"><span class="pre">svg.Marker(icon,</span> <span class="pre">anchor=,</span> <span class="pre">size=)</span></code> sets
+the point on the vertex and the size in stroke widths (<a class="reference internal" href="presets.html#markers"><span class="std std-ref">markers</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M10 30 C50 0 90 40 140 12"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#be123c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+         <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-icons-6-0.svg" />
+</figure>
 </section>
 <section id="your-own-icon">
 <h2>Your own icon<a class="headerlink" href="#your-own-icon" title="Link to this heading">¶</a></h2>
@@ -533,7 +588,7 @@ shape <code class="docutils literal notranslate"><span class="pre">fill=&quot;cu
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-icons-4-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-icons-7-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-7-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Start a package’s icon names with the package’s import name (<code class="docutils literal notranslate"><span class="pre">brand.badge</span></code>). A package adds icons for
@@ -551,7 +606,7 @@ everyone who installs it through the <code class="docutils literal notranslate">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Device frames</div>
+                <div class="title">Frames</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -598,8 +653,11 @@ everyone who installs it through the <code class="docutils literal notranslate">
             <ul>
 <li><a class="reference internal" href="#">Icons</a><ul>
 <li><a class="reference internal" href="#every-icon">Every icon</a></li>
+<li><a class="reference internal" href="#shapes-as-icons">Shapes as icons</a></li>
+<li><a class="reference internal" href="#one-symbol-many-placements">One symbol, many placements</a></li>
 <li><a class="reference internal" href="#size-color-and-weight">Size, color and weight</a></li>
 <li><a class="reference internal" href="#named-parts">Named parts</a></li>
+<li><a class="reference internal" href="#icons-as-markers">Icons as markers</a></li>
 <li><a class="reference internal" href="#your-own-icon">Your own icon</a></li>
 </ul>
 </li>
@@ -612,7 +670,7 @@ everyone who installs it through the <code class="docutils literal notranslate">
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

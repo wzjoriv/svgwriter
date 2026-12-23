@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="300" height="200" viewBox="0 0 300 200" version="1.1" font-family="sans-serif">
-  <style id="s203dae_svgwriter-theme" type="text/css">.s203dae_role-surface { fill:#f4f6f8;stroke:none }</style>
+  <style id="s689e6a_svgwriter-theme" type="text/css">.s689e6a_role-surface { fill:#f4f6f8;stroke:none }</style>
   <circle cx="250" cy="30" r="5"/>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L43 0 A8 8 0 0 1 51 8 L51 16.64 L241.0077 29.4397 L51 27.2 L51 27.2 A8 8 0 0 1 43 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s203dae_role-surface" fill="#f4f6f8" stroke="none"/>
+    <path d="M0 8 A8 8 0 0 1 8 0 L42.6797 0 A8 8 0 0 1 50.6797 8 L50.6797 16.64 L241.0077 29.4406 L50.6797 27.2 L50.6797 27.2 A8 8 0 0 1 42.6797 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s689e6a_role-surface" fill="#f4f6f8" stroke="none"/>
     <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Here&quot;}" svgwriter:hash="2b4a8efa08de0842">
       <text><tspan x="0" y="15.1469">Here</tspan></text>
     </g>

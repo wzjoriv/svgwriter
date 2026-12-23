@@ -121,6 +121,34 @@ map_card
 ```
 
 Turn the camera and render again, and `project` follows: the labels stay on their houses from any side.
+
+## Labels and shadows in the world
+
+A label can also live in the world. `scene3d.Label3D` is flat text placed like any node; it turns to
+face the camera and paints with the faces, so a house in front hides it, while `on_top=True` keeps it over
+everything. A `Ground` gives the world a level that catches shadows: `"planar"` casts each shape along
+the light, `"contact"` puts a soft spot under each object. `light=` fixes the light in the world, so the
+shadows fall the same way from any side.
+
+```python
+shadowed = scene3d.World(background="#f8fafc", ground=scene3d.Ground(blur=3))
+shadowed.add(scene3d.plane(5, 3, material=scene3d.Lambert("#e2e8f0")))
+shadowed.add(scene3d.box(0.9, 1.2, 0.9, radius=0.05, material=scene3d.Lambert("#f97316"))).translate(-1.2, 0.6, 0)
+shadowed.add(scene3d.sphere(0.45, material=scene3d.Lambert("#38bdf8"))).translate(0.2, 0.9, 0.3)
+shadowed.add(scene3d.text("Hi", depth=0.2, size=0.9, font_weight="bold",
+                          material=scene3d.Lambert("#a855f7"))).translate(1.5, 0.35, -0.3)
+shadowed.add(scene3d.Label3D("tower", size=0.3)).translate(-1.2, 1.5, 0)
+shadowed.add(scene3d.Label3D("always seen", size=0.25, on_top=True, color="#be123c")).translate(0.2, 0.4, -0.9)
+sunny = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=25, elevation=30, distance=6.5, target=(0, 0.5, 0))
+scene3d.View3D(shadowed, sunny, width=560, height=300, light=(-0.8, 1, 0.3))
+```
+
+```{image} outputs/11-1.png
+:alt: Figure 4 of Cameras, materials and labels
+:width: 480px
+:align: center
+```
+
 Save the map. Next: [8.3 Layout in 3D](../03_layout_3d/index.md) lines things up in rows, grids and
 circles.
 

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -721,15 +721,15 @@ chart’s series names in the same colors, and <code class="docutils literal not
 <p><code class="docutils literal notranslate"><span class="pre">legend(direction=&quot;horizontal&quot;)</span></code> puts the entries in a row; a pie’s legend names its slices.</p>
 <section id="color-bars">
 <h3>Color bars<a class="headerlink" href="#color-bars" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar</span></code> is the key of a <a class="reference internal" href="colors-and-images.html#ramps"><span class="std std-ref">color ramp</span></a>: a bar of its colors with tick
-labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a ramp, a
-registered ramp’s name (<code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>) or a list of colors, and <code class="docutils literal notranslate"><span class="pre">domain=</span></code> for the values at its ends (the ramp’s
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar</span></code> is the key of a <a class="reference internal" href="colors-and-images.html#colormaps"><span class="std std-ref">colormap</span></a>: a bar of its colors with tick
+labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
+registered colormap’s name (<code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>) or a list of colors, and <code class="docutils literal notranslate"><span class="pre">domain=</span></code> for the values at its ends (the colormap’s
 own stops by default); <code class="docutils literal notranslate"><span class="pre">direction=&quot;vertical&quot;</span></code> stands it up with the labels to its right. A scatter colored by
 values gives its own bar with <code class="docutils literal notranslate"><span class="pre">chart.colorbar()</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Ramp</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Colormap</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">400</span><span class="p">))</span>
 <span class="n">scatter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="mi">10</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="n">heat</span><span class="p">)</span>
@@ -930,7 +930,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -550,12 +550,12 @@ corner), <code class="docutils literal notranslate"><span class="pre">gear</span
 themed <code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> and <code class="docutils literal notranslate"><span class="pre">outline</span></code>. The classes of the same names (<code class="docutils literal notranslate"><span class="pre">Star</span></code>, <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>, <code class="docutils literal notranslate"><span class="pre">Gear</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">Wave</span></code>, <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">Cross</span></code>, <code class="docutils literal notranslate"><span class="pre">RoundedRect</span></code>, and <code class="docutils literal notranslate"><span class="pre">Arc</span></code> for ellipses, arcs and pie slices) keep
 their parameters: assign one (<code class="docutils literal notranslate"><span class="pre">star.tips</span> <span class="pre">=</span> <span class="pre">7</span></code>) and the shape redraws, and a saved file opens as the class
-again (<a class="reference internal" href="components.html"><span class="std std-doc">components</span></a>). Add shapes of your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.paths.star(...)</span></code>
+again (<a class="reference internal" href="components.html"><span class="std std-doc">components</span></a>). Each shape is also an icon in the <code class="docutils literal notranslate"><span class="pre">shapes.</span></code> set (<code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;shapes.heart&quot;)</span></code>), drawn by the same function (<a class="reference internal" href="components.html#shapes-icons-frames-and-components"><span class="std std-ref">Shapes, icons, frames and components</span></a>). Add shapes of your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.paths.star(...)</span></code>
 (and <code class="docutils literal notranslate"><span class="pre">group.paths.star(...)</span></code>) draws a shape and adds it in one step, returning it.</p>
 <p>Shapes with a center take short forms: without <code class="docutils literal notranslate"><span class="pre">cx,</span> <span class="pre">cy</span></code> they sit at the origin (<code class="docutils literal notranslate"><span class="pre">star(10)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">star(10,</span> <span class="pre">4)</span></code>, <code class="docutils literal notranslate"><span class="pre">gear(20,</span> <span class="pre">teeth=8)</span></code>, <code class="docutils literal notranslate"><span class="pre">regular_polygon(10,</span> <span class="pre">6)</span></code>, <code class="docutils literal notranslate"><span class="pre">heart(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">cross(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">dot()</span></code>), and a point
 can replace them (<code class="docutils literal notranslate"><span class="pre">star((30,</span> <span class="pre">30),</span> <span class="pre">24)</span></code>). The count of positional numbers decides: <code class="docutils literal notranslate"><span class="pre">star(0,</span> <span class="pre">0,</span> <span class="pre">10)</span></code> is
-unchanged; in the short form pass optional parameters beyond the second number (<code class="docutils literal notranslate"><span class="pre">points=</span></code> of a star) by keyword. <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(40,</span> <span class="pre">10))</span></code> takes its ends as points.</p>
+unchanged; in the short form pass optional parameters beyond the second number (<code class="docutils literal notranslate"><span class="pre">tips=</span></code> of a star) by keyword. <code class="docutils literal notranslate"><span class="pre">arrow((0,</span> <span class="pre">0),</span> <span class="pre">(40,</span> <span class="pre">10))</span></code> takes its ends as points.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">tips</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
@@ -598,6 +598,24 @@ numpy broadcasting edits the whole path at once:</p>
 </a>
 </figcaption>
 </figure>
+<p>One node at a time, <code class="docutils literal notranslate"><span class="pre">path[i]</span></code> is a live <code class="docutils literal notranslate"><span class="pre">PathNode</span></code>: the anchor <code class="docutils literal notranslate"><span class="pre">point</span></code> (or <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>) and the curve handles
+<code class="docutils literal notranslate"><span class="pre">handle_in</span></code> and <code class="docutils literal notranslate"><span class="pre">handle_out</span></code> (None next to lines and arcs). Writing to it rewrites <code class="docutils literal notranslate"><span class="pre">d</span></code>. Nodes are the end points
+of the drawing commands; <code class="docutils literal notranslate"><span class="pre">Z</span></code> is not one, and an arc’s radii stay on its command (<code class="docutils literal notranslate"><span class="pre">node.command</span></code>). <code class="docutils literal notranslate"><span class="pre">len(path)</span></code>
+counts the nodes and <code class="docutils literal notranslate"><span class="pre">path[a:b]</span></code> is a new <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> drawing that stretch. A float index is an error, since
+<code class="docutils literal notranslate"><span class="pre">path[0.5]</span></code> would read like a position along the path: that is <code class="docutils literal notranslate"><span class="pre">at(0.5)</span></code>, <code class="docutils literal notranslate"><span class="pre">at_length(d)</span></code> or <code class="docutils literal notranslate"><span class="pre">frame_at(t)</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">swoosh</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M10 60 C40 10 80 10 110 60 L150 60"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">swoosh</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">handle_out</span> <span class="o">=</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>        <span class="c1"># pull the curve higher at the start</span>
+<span class="n">swoosh</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mi">20</span>                    <span class="c1"># lengthen the tail</span>
+<span class="n">tail</span> <span class="o">=</span> <span class="n">swoosh</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">)</span>   <span class="c1"># the nodes from 1 on, as their own path</span>
+<span class="n">handles</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="o">*</span><span class="n">point</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#7c3aed"</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">swoosh</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">handle_in</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">handle_out</span><span class="p">)</span>
+           <span class="k">if</span> <span class="n">point</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+<span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">sketch</span> <span class="o">+=</span> <span class="p">[</span><span class="n">swoosh</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="o">*</span><span class="n">handles</span><span class="p">]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-paths-6-0.svg" />
+</figure>
 </section>
 <section id="boolean-operations">
 <h2>Boolean operations<a class="headerlink" href="#boolean-operations" title="Link to this heading">¶</a></h2>
@@ -620,7 +638,7 @@ numpy broadcasting edits the whole path at once:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-7-0.svg" />
 </figure>
 <p>Results are <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements carrying the left operand’s style. <code class="docutils literal notranslate"><span class="pre">simplify()</span></code> removes overlaps, and
 <code class="docutils literal notranslate"><span class="pre">stroked()</span></code> turns a stroke into a filled outline.</p>
@@ -645,7 +663,7 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-8-0.svg" />
 </figure>
 </section>
 <section id="measurement">
@@ -660,7 +678,7 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-paths-8-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-8-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-paths-9-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-9-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -680,11 +698,57 @@ is the same under either rule:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-paths-9-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-paths-10-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">normal_at</span></code> is the tangent turned a quarter counter-clockwise on screen, which points outwards on
 rectangles, circles and ellipses. <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">distribute</span></code> on a closed outline do not repeat the start.</p>
+</section>
+<section id="following-a-path">
+<h2>Following a path<a class="headerlink" href="#following-a-path" title="Link to this heading">¶</a></h2>
+<p>Three tools put things along a path and beside it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_at(t)</span></code> (or <code class="docutils literal notranslate"><span class="pre">frame_at_length(d)</span></code>) gives the point, the unit tangent, the unit normal and the <code class="docutils literal notranslate"><span class="pre">angle</span></code> that
+<code class="docutils literal notranslate"><span class="pre">rotate()</span></code> takes, all at once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset(distance,</span> <span class="pre">join=)</span></code> draws the parallel curve: positive distances go to the left of the direction of travel
+(on screen), negative ones to the right. Rectangles, circles and ellipses are drawn clockwise on screen, so a
+positive distance grows them. Overlaps at the inside of corners and tight bends are cut away, and <code class="docutils literal notranslate"><span class="pre">join=</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&quot;miter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;round&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bevel&quot;</span></code>) shapes the outside of corners.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">place_along(path,</span> <span class="pre">t,</span> <span class="pre">by=,</span> <span class="pre">at=,</span> <span class="pre">offset=)</span></code> moves an element onto the path, its anchor (or the point <code class="docutils literal notranslate"><span class="pre">at</span></code>) on it,
+and turns it to face along. Placing it again moves and turns it there; the turns do not add up.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">spine</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M30 110 C110 10 190 190 290 70"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">width</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">26</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+
+
+<span class="n">ribbon</span> <span class="o">=</span> <span class="n">spine</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="n">width</span><span class="p">)</span>                                     <span class="c1"># widest in the middle</span>
+<span class="n">rails</span> <span class="o">=</span> <span class="p">[</span><span class="n">spine</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="s2">"4 3"</span><span class="p">)</span>
+         <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="o">-</span><span class="mi">22</span><span class="p">)]</span>                                 <span class="c1"># parallel curves on either side</span>
+<span class="n">stripes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">):</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">spine</span><span class="o">.</span><span class="n">frame_at</span><span class="p">(</span><span class="n">step</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>                           <span class="c1"># point, tangent, normal, angle</span>
+    <span class="n">across</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">normal</span> <span class="o">*</span> <span class="p">(</span><span class="n">width</span><span class="p">(</span><span class="n">step</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">stripes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">point</span> <span class="o">+</span> <span class="n">across</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">point</span> <span class="o">-</span> <span class="n">across</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">arrow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">)],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">)</span><span class="o">.</span><span class="n">place_along</span><span class="p">(</span><span class="n">spine</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"downstream"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">)</span><span class="o">.</span><span class="n">place_along</span><span class="p">(</span><span class="n">spine</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"bottom_center"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">26</span><span class="p">)</span>
+
+<span class="n">river</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">river</span> <span class="o">+=</span> <span class="p">[</span><span class="o">*</span><span class="n">rails</span><span class="p">,</span> <span class="n">ribbon</span><span class="p">,</span> <span class="o">*</span><span class="n">stripes</span><span class="p">,</span> <span class="n">arrow</span><span class="p">,</span> <span class="n">label</span><span class="p">]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-paths-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-11-1.svg" />
+</figcaption>
+</figure>
+<p>To turn an element yourself, <code class="docutils literal notranslate"><span class="pre">rotate(frame.angle,</span> <span class="pre">about=frame.point)</span></code> turns it about the point on the path;
+<code class="docutils literal notranslate"><span class="pre">rotate</span></code> turns about the element’s anchor unless <code class="docutils literal notranslate"><span class="pre">about=</span></code> names another point, so SVG’s <code class="docutils literal notranslate"><span class="pre">rotate(a</span> <span class="pre">cx</span> <span class="pre">cy)</span></code> is
+<code class="docutils literal notranslate"><span class="pre">rotate(a,</span> <span class="pre">about=(cx,</span> <span class="pre">cy))</span></code>.</p>
 </section>
 <section id="corners">
 <h2>Corners<a class="headerlink" href="#corners" title="Link to this heading">¶</a></h2>
@@ -704,7 +768,7 @@ quadratics with <code class="docutils literal notranslate"><span class="pre">fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" />
 </figure>
 </section>
 <section id="smooth-curves-through-points">
@@ -729,7 +793,7 @@ and a polygon a rounded blob: each vertex is left heading from the vertex before
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-13-0.svg" />
 </figure>
 <p>The land keeps its four outer corners square (vertices 0, 1 and 2, and the last) while the shore between
 them curves. <code class="docutils literal notranslate"><span class="pre">svg.charts.Line(data,</span> <span class="pre">curve=&quot;smooth&quot;)</span></code> draws chart lines the same way.</p>
@@ -757,7 +821,7 @@ or one function of the position 0..1), filled with the element’s stroke paint.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-14-0.svg" />
 </figure>
 <p>Each effect has one name and one set of parameters in three places: the element method (<code class="docutils literal notranslate"><span class="pre">el.dash(6,</span> <span class="pre">4)</span></code>),
 the registered preset (<code class="docutils literal notranslate"><span class="pre">el.path_effect.dash(6,</span> <span class="pre">4)</span></code>, or <code class="docutils literal notranslate"><span class="pre">el.path_effect(&quot;dash&quot;,</span> <span class="pre">6,</span> <span class="pre">4)</span></code> with the name held in
@@ -780,8 +844,8 @@ result is an outline to fill). <code class="docutils literal notranslate"><span 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-13-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-13-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-15-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -796,9 +860,9 @@ result is an outline to fill). <code class="docutils literal notranslate"><span 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-paths-14-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-14-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-14-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-16-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-paths-16-2.svg" />
 </figcaption>
 </figure>
 <p>The clip shapes are in the element’s local coordinates, so the clip moves with the element.</p>
@@ -901,6 +965,7 @@ result is an outline to fill). <code class="docutils literal notranslate"><span 
 <li><a class="reference internal" href="#boolean-operations">Boolean operations</a></li>
 <li><a class="reference internal" href="#measurement">Measurement</a></li>
 <li><a class="reference internal" href="#walking-along-a-path">Walking along a path</a></li>
+<li><a class="reference internal" href="#following-a-path">Following a path</a></li>
 <li><a class="reference internal" href="#corners">Corners</a></li>
 <li><a class="reference internal" href="#smooth-curves-through-points">Smooth curves through points</a></li>
 <li><a class="reference internal" href="#path-effects">Path effects</a></li>
@@ -917,7 +982,7 @@ result is an outline to fill). <code class="docutils literal notranslate"><span 
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

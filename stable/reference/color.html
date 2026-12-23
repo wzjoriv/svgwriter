@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/components.html">Components</a></li>
@@ -477,7 +477,7 @@ one per channel of <cite>profile</cite>. Leading shape <code class="docutils lit
 <li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Alpha (opacity) in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>; 1 is opaque. Defaults to 1.0.</p></li>
 <li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The color space of <cite>values</cite> in the general form: a CSS space or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> (ink amounts previewed
 through the built-in Coated CMYK press). Defaults to None, sRGB or the space of <cite>profile</cite>.</p></li>
-<li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> or </em><em>path</em><em> or </em><em>lcms2.Profile</em><em>, </em><em>optional</em>) – An ICC profile whose device values <cite>values</cite> are, named by its inks; with <cite>space</cite> too, the two must agree.
+<li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a><em> or </em><em>lcms2.Profile</em><em>, </em><em>optional</em>) – An ICC profile whose device values <cite>values</cite> are, named by its inks; with <cite>space</cite> too, the two must agree.
 Defaults to None.</p></li>
 <li><p><strong>profiles</strong> (<em>mapping</em><em> of </em><em>str to profile</em><em>, </em><em>optional</em>) – Profiles by name, so color text ending in <code class="docutils literal notranslate"><span class="pre">icc-color(name,</span> <span class="pre">...)</span></code> gives that profile’s channels.
 Defaults to None.</p></li>
@@ -533,8 +533,8 @@ A single color is immutable; an array can be written in place.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="p">(</span><span class="s2">"device-cmyk(0</span><span class="si">% 80%</span><span class="s2"> 100</span><span class="si">% 0%</span><span class="s2">)"</span><span class="p">)[</span><span class="s2">"m"</span><span class="p">]</span>
 <span class="go">0.8</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ramp</span> <span class="o">=</span> <span class="n">Color</span><span class="p">([</span><span class="s2">"red"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ramp</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">ramp</span><span class="o">.</span><span class="n">hex</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">ramp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hex</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colormap</span> <span class="o">=</span> <span class="n">Color</span><span class="p">([</span><span class="s2">"red"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colormap</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">colormap</span><span class="o">.</span><span class="n">hex</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">colormap</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hex</span>
 <span class="go">((3,), ['#ff0000', '#ba00c2', '#0000ff'], '#ba00c2')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="s2">"oklab"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">lighten</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">alpha</span>
 <span class="go">0.5</span>
@@ -1634,7 +1634,7 @@ hue (blue turns purple on the way to white).</p>
 <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;xyz-d65&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d50&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hsl&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;hwb&quot;</span></code>; or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> for ink
 amounts on the built-in Coated CMYK press. Defaults to None: sRGB, or the space of <cite>profile</cite>.</p></li>
-<li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> or </em><em>path</em><em> or </em><em>lcms2.Profile</em><em>, </em><em>optional</em>) – An ICC profile whose device values to convert to, through LittleCMS. Defaults to None.</p></li>
+<li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a><em> or </em><em>lcms2.Profile</em><em>, </em><em>optional</em>) – An ICC profile whose device values to convert to, through LittleCMS. Defaults to None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1967,7 +1967,7 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

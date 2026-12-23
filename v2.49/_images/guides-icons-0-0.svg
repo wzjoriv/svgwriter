@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+  <defs>
+    <symbol id="sc77185_icon-weather-sun" viewBox="0 0 24 24">
+      <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28"/>
+      <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z"/>
+    </symbol>
+    <symbol id="sc77185_icon-weather-rain" viewBox="0 0 24 24">
+      <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z"/>
+      <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5"/>
+    </symbol>
+    <symbol id="sc77185_icon-weather-storm" viewBox="0 0 24 24">
+      <path d="M6.55 14.97 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 0 1 19.35 14.47"/>
+      <path d="M13.5 12 L9 17.5 L12.5 17.5 L10.5 22 L16 15.5 L12.5 15.5 L14.5 12 Z"/>
+    </symbol>
+    <symbol id="sc77185_icon-ui-search" viewBox="0 0 24 24">
+      <path d="M17 10.5 A6.5 6.5 0 0 1 4 10.5 A6.5 6.5 0 0 1 17 10.5"/>
+      <path d="M15.25 15.25 L20.5 20.5"/>
+    </symbol>
+    <symbol id="sc77185_icon-ui-settings" viewBox="0 0 24 24">
+      <path d="M10.42 5.44 L10.77 2.83 L13.23 2.83 L13.58 5.44 L15.53 6.24 L17.61 4.65 L19.35 6.39 L17.76 8.47 L18.56 10.42 L21.17 10.77 L21.17 13.23 L18.56 13.58 L17.76 15.53 L19.35 17.61 L17.61 19.35 L15.53 17.76 L13.58 18.56 L13.23 21.17 L10.77 21.17 L10.42 18.56 L8.47 17.76 L6.39 19.35 L4.65 17.61 L6.24 15.53 L5.44 13.58 L2.83 13.23 L2.83 10.77 L5.44 10.42 L6.24 8.47 L4.65 6.39 L6.39 4.65 L8.47 6.24 Z Z"/>
+      <path d="M14.75 12 A2.75 2.75 0 0 1 9.25 12 A2.75 2.75 0 0 1 14.75 12"/>
+    </symbol>
+    <symbol id="sc77185_icon-arrows-right" viewBox="0 0 24 24">
+      <path d="M4.5 12 L19.5 12"/>
+      <path d="M13 5.5 L19.5 12 L13 18.5"/>
+    </symbol>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(4 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.sun&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-weather-sun"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(37 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-weather-rain"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(70 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.storm&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-weather-storm"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(103 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.search&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-ui-search"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(136 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.settings&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-ui-settings"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(169 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.right&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#sc77185_icon-arrows-right"/>
+  </g>
+</svg>

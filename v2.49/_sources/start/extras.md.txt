@@ -1,0 +1,253 @@
+# Optional extras
+
+The core of svgwriter installs with everything it needs. Extras add the libraries for one area each;
+install several at once with a comma, `"pysvgwriter[office,plot]"`. A feature whose extra is missing raises an
+error naming the command that adds it, and `svgwriter doctor` lists what is installed ({doc}`installation`).
+
+svgwriter itself does not run in Pyodide (in the browser) yet, as skia-python has no Pyodide build. Extras
+marked **Not in Pyodide** need something the browser cannot provide, so they will not work there even then.
+
+
+- **3d**: 3D worlds drawn as vector SVG ({doc}`../guides/3d`), with numpy and pillow.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[3d]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[3d]"
+  ```
+  :::
+  ::::
+
+- **clipboard**: `svg.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
+  **Not in Pyodide**: no system clipboard yet.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[clipboard]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[clipboard]"
+  ```
+  :::
+  ::::
+
+- **cli**: arrow-key prompts in `svgwriter new` (preset, script or notebook, theme, page size) through [questionary](https://questionary.readthedocs.io/). Without it, `svgwriter new` asks with a numbered menu.
+  **Not in Pyodide**: no terminal.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[cli]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[cli]"
+  ```
+  :::
+  ::::
+
+- **code**: syntax highlighting for `svg.CodeBlock` and the editor frame ({doc}`../guides/frames`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[code]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[code]"
+  ```
+  :::
+  ::::
+
+- **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, and WOFF2 through brotli.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[fonts]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[fonts]"
+  ```
+  :::
+  ::::
+
+- **geo**: `doc.to_object("shapely")` and drawing shapely geometries through [shapely](https://shapely.readthedocs.io/); GeoJSON and WKT need nothing extra.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[geo]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[geo]"
+  ```
+  :::
+  ::::
+
+- **graph**: drawing networkx, python-igraph and rustworkx graphs (`doc.add(graph)`).
+  **Not in Pyodide**: python-igraph and rustworkx have no Pyodide build; networkx graphs work.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[graph]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[graph]"
+  ```
+  :::
+  ::::
+
+- **math**: `svg.latex` without a TeX install, through ziamath.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[math]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[math]"
+  ```
+  :::
+  ::::
+
+- **notebook**: projects whose drawing is a notebook (`svgwriter new --notebook`), run through nbclient and ipykernel ({doc}`../guides/projects`).
+  **Not in Pyodide**: it starts a kernel as a separate process.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[notebook]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[notebook]"
+  ```
+  :::
+  ::::
+
+- **office**: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml ({doc}`../guides/diagrams-and-office`).
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[office]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[office]"
+  ```
+  :::
+  ::::
+
+- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`) and matplotlib's mathtext for `svg.latex`.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[plot]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[plot]"
+  ```
+  :::
+  ::::
+
+- **widget**: {doc}`notebook panels <../guides/widgets>` (`svg.explore`) through ipywidgets. Controls, sweeps and the controls of `svgwriter preview` work without it.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[widget]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[widget]"
+  ```
+  :::
+  ::::

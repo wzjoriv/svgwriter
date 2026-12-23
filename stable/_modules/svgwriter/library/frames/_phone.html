@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/components.html">Components</a></li>
@@ -458,23 +458,23 @@
     <span class="n">PHONE_ISLAND</span><span class="p">,</span>
     <span class="n">PHONE_RADIUS</span><span class="p">,</span>
     <span class="n">PHONE_RIM</span><span class="p">,</span>
-    <span class="n">PHONE_SCREEN</span><span class="p">,</span>
     <span class="n">PHONE_STATUS</span><span class="p">,</span>
     <span class="n">PHONE_TIME</span><span class="p">,</span>
     <span class="n">SCREEN</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeviceFrame</span><span class="p">,</span> <span class="n">FitMode</span><span class="p">,</span> <span class="n">device_size</span><span class="p">,</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">frame_group</span><span class="p">,</span> <span class="n">lifted</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">role</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"phone"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="phone">
 <a class="viewcode-back" href="../../../../reference/components.html#svgwriter.library.frames.phone">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">phone</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">screen</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">PHONE_SCREEN</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-          <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dark</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">phone</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">screen</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"phone"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+          <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
           <span class="n">fit</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Draw a phone around *content*: a rounded body, a camera pill, a status bar and a home indicator.</span>
 
@@ -487,8 +487,10 @@
 <span class="sd">    ----------</span>
 <span class="sd">    content : Element or None</span>
 <span class="sd">        What the screen shows, drawn at any size; None leaves the screen empty.</span>
-<span class="sd">    screen : (float, float), optional</span>
-<span class="sd">        Width and height of the screen in user units. Defaults to (360, 760).</span>
+<span class="sd">    screen : str, PageSize or (float, float), optional</span>
+<span class="sd">        The screen's size: a name from ``svg.sizes`` (``"phone"``, ``"instagram-story"``, any with a</span>
+<span class="sd">        ``-landscape`` suffix), a :class:`~svgwriter.PageSize`, or a width and height in user units. Defaults</span>
+<span class="sd">        to ``"phone"``, 360 by 760, the same size as ``svg.Document(size="phone")``.</span>
 <span class="sd">    status : bool or str, optional</span>
 <span class="sd">        Draw the status bar: the time on the left, the signal, network and battery icons on the right, and</span>
 <span class="sd">        the home indicator at the bottom. A string is the time it shows. Defaults to True, showing ``"9:41"``.</span>
@@ -497,9 +499,13 @@
 <span class="sd">    radius : float, optional</span>
 <span class="sd">        Corner radius of the screen; the body's is this plus the bezel. Defaults to None, 13% of the screen's</span>
 <span class="sd">        shorter side.</span>
-<span class="sd">    dark : bool, optional</span>
-<span class="sd">        Use the dark frame roles (``frame.bezel.dark``, ``frame.status.dark``, ...): a graphite body and light</span>
-<span class="sd">        status bar text, for content with a dark background. Defaults to False.</span>
+<span class="sd">    shadow : float, optional</span>
+<span class="sd">        How high the phone floats over the page: an elevation level (1 for a card, 3 for an overlay), 0 for</span>
+<span class="sd">        no shadow. Defaults to 0.</span>
+<span class="sd">    color_scheme : {"auto", "light", "dark"}, optional</span>
+<span class="sd">        The side of the theme the phone and its screen show (see :attr:`svgwriter.Element.color_scheme`):</span>
+<span class="sd">        ``"dark"`` draws a dark body and light status bar text, and the content's roles and unstyled text take</span>
+<span class="sd">        the dark theme too. Defaults to ``"auto"``, the theme around the frame.</span>
 <span class="sd">    fit : {"contain", "cover", "fill"}, optional</span>
 <span class="sd">        How the content is scaled to the screen: whole inside it, covering it (cropped by the screen's</span>
 <span class="sd">        corners), or stretched. Defaults to ``"contain"``.</span>
@@ -514,7 +520,10 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the screen has no area, or `radius` is negative or more than half its shorter side.</span>
+<span class="sd">        If the screen has no area, `radius` is negative or more than half its shorter side, or `shadow` is</span>
+<span class="sd">        negative.</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        For ``dark=``: ``color_scheme="dark"`` replaced it.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -525,8 +534,8 @@
 <span class="sd">    -----</span>
 <span class="sd">    The frame is a component (``frames.phone``): a saved file keeps the arguments and opens as the phone. Its</span>
 <span class="sd">    colors are the theme's ``frame.*`` roles: ``frame.bezel`` (the body, from ``surface``), ``frame.screen``,</span>
-<span class="sd">    ``frame.status`` (the status bar text and icons) and ``frame.camera``; ``dark=True`` uses their ``.dark``</span>
-<span class="sd">    twins.</span>
+<span class="sd">    ``frame.status`` (the status bar text and icons) and ``frame.camera``; ``color_scheme="dark"`` takes them</span>
+<span class="sd">    from the dark side of the theme.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -537,10 +546,14 @@
 <span class="sd">    (395.0, 788.0)</span>
 <span class="sd">    &gt;&gt;&gt; frame.screen.width, frame.screen.height</span>
 <span class="sd">    (360.0, 760.0)</span>
-<span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, (300, 600), status="12:30", notch=False, dark=True).screen.rx</span>
+<span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, "phone-landscape").screen.width</span>
+<span class="sd">    760.0</span>
+<span class="sd">    &gt;&gt;&gt; svg.frames.phone(None, (300, 600), status="12:30", notch=False, color_scheme="dark").screen.rx</span>
 <span class="sd">    39.0</span>
+<span class="sd">    &gt;&gt;&gt; sum(rect.get("filter") is not None for rect in svg.frames.phone(None, shadow=2).find_all("rect"))</span>
+<span class="sd">    1</span>
 <span class="sd">    """</span>
-    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">screen</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">screen</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">device_size</span><span class="p">(</span><span class="n">screen</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a phone screen needs a positive width and height, got </span><span class="si">{</span><span class="n">screen</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">corner</span> <span class="o">=</span> <span class="n">PHONE_RADIUS</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">radius</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span>
@@ -548,24 +561,24 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a phone screen's radius is between 0 and half its shorter side, got </span><span class="si">{</span><span class="n">radius</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">bezel</span> <span class="o">=</span> <span class="n">PHONE_BEZEL</span>
     <span class="n">outer_width</span><span class="p">,</span> <span class="n">outer_height</span> <span class="o">=</span> <span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bezel</span>
-    <span class="n">frame</span> <span class="o">=</span> <span class="n">DeviceFrame</span><span class="p">(</span><span class="o">**</span><span class="n">properties</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">frame_group</span><span class="p">(</span><span class="s2">"phone"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">,</span> <span class="n">properties</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">PHONE_BUTTONS</span><span class="p">:</span>
         <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="n">PHONE_RIM</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"left"</span> <span class="k">else</span> <span class="n">outer_width</span> <span class="o">-</span> <span class="n">PHONE_RIM</span>
         <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bezel</span> <span class="o">+</span> <span class="n">start</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">length</span> <span class="o">*</span> <span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">PHONE_RIM</span> <span class="o">*</span> <span class="mf">0.6</span><span class="p">)</span>
-                  <span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">,</span> <span class="n">dark</span><span class="p">)))</span>
-    <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">outer_width</span><span class="p">,</span> <span class="n">outer_height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">,</span> <span class="n">dark</span><span class="p">)))</span>
+                  <span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">)))</span>
+    <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">lifted</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">outer_width</span><span class="p">,</span> <span class="n">outer_height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"bezel"</span><span class="p">)),</span> <span class="n">shadow</span><span class="p">))</span>
     <span class="n">glass</span> <span class="o">=</span> <span class="n">corner</span> <span class="o">+</span> <span class="n">bezel</span> <span class="o">-</span> <span class="n">PHONE_RIM</span>
     <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">outer_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">outer_height</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">PHONE_RIM</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">glass</span><span class="p">)</span>
               <span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"frame.camera"</span><span class="p">))</span>
-    <span class="n">face</span> <span class="o">=</span> <span class="n">marked</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">bezel</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"screen"</span><span class="p">,</span> <span class="n">dark</span><span class="p">)),</span> <span class="n">SCREEN</span><span class="p">)</span>
+    <span class="n">face</span> <span class="o">=</span> <span class="n">marked</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">bezel</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"screen"</span><span class="p">)),</span> <span class="n">SCREEN</span><span class="p">)</span>
     <span class="n">display</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">fitted</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">bezel</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="n">fit</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">notch</span><span class="p">:</span>
         <span class="n">display</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">_island</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">bezel</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">status</span><span class="p">:</span>
-        <span class="n">display</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">_status_bar</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">PHONE_TIME</span> <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">status</span><span class="p">),</span> <span class="n">notch</span><span class="p">,</span> <span class="n">dark</span><span class="p">))</span>
+        <span class="n">display</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">_status_bar</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">PHONE_TIME</span> <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">status</span><span class="p">),</span> <span class="n">notch</span><span class="p">))</span>
         <span class="n">home</span> <span class="o">=</span> <span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span>
         <span class="n">display</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">bezel</span> <span class="o">+</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="n">home</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bezel</span> <span class="o">+</span> <span class="n">height</span> <span class="o">-</span> <span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"bottom"</span><span class="p">]</span> <span class="o">-</span> <span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span>
-                         <span class="n">home</span><span class="p">,</span> <span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="n">rx</span><span class="o">=</span><span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">dark</span><span class="p">)))</span>
+                         <span class="n">home</span><span class="p">,</span> <span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="n">rx</span><span class="o">=</span><span class="n">PHONE_HOME</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)))</span>
     <span class="n">display</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">bezel</span><span class="p">,</span> <span class="n">bezel</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corner</span><span class="p">))</span>
     <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">display</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">frame</span></div>
@@ -582,7 +595,7 @@
                  <span class="n">Circle</span><span class="p">(</span><span class="o">*</span><span class="n">center</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">LENS</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">Circle</span><span class="p">(</span><span class="o">*</span><span class="n">center</span><span class="p">,</span> <span class="n">lens</span> <span class="o">*</span> <span class="mf">0.45</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">LENS</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_status_bar</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">bezel</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">dark</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_status_bar</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">bezel</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">notch</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The time on the left and the signal, network and battery icons on the right of a screen *width* wide.</span>
 
 <span class="sd">    Beside a camera pill each side is centered in the room left of it; without one they sit at the edges.</span>
@@ -606,7 +619,7 @@
     <span class="n">network</span> <span class="o">=</span> <span class="n">icon</span><span class="p">(</span><span class="s2">"ui.wifi"</span><span class="p">,</span> <span class="n">small</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">line</span> <span class="o">/</span> <span class="n">small</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">icons_x</span> <span class="o">+</span> <span class="n">small</span> <span class="o">+</span> <span class="n">gap</span><span class="p">,</span> <span class="n">middle</span> <span class="o">-</span> <span class="n">small</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
     <span class="n">charge</span> <span class="o">=</span> <span class="n">icon</span><span class="p">(</span><span class="s2">"ui.battery"</span><span class="p">,</span> <span class="n">battery</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">line</span> <span class="o">/</span> <span class="n">battery</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span>
         <span class="n">icons_x</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">small</span> <span class="o">+</span> <span class="n">gap</span><span class="p">),</span> <span class="n">middle</span> <span class="o">-</span> <span class="n">battery</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Group</span><span class="p">(</span><span class="n">clock</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">charge</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">dark</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Group</span><span class="p">(</span><span class="n">clock</span><span class="p">,</span> <span class="n">signal</span><span class="p">,</span> <span class="n">network</span><span class="p">,</span> <span class="n">charge</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"status"</span><span class="p">))</span>
 </pre></div>
         </article>
       </div>
@@ -639,7 +652,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

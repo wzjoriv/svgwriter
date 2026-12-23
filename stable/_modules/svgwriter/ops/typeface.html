@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -324,7 +324,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
@@ -444,13 +444,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">NORMAL_WEIGHT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span> <span class="k">as</span> <span class="n">_FONTS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._bundled</span><span class="w"> </span><span class="kn">import</span> <span class="n">BUNDLED_FAMILY</span><span class="p">,</span> <span class="n">bundled_files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._font_constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FONT_FILE_SUFFIXES</span><span class="p">,</span>
 <span class="p">)</span>
@@ -534,7 +535,8 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_faces"</span><span class="p">,</span> <span class="s2">"_installed"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_faces"</span><span class="p">,</span> <span class="s2">"_installed"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_pending"</span><span class="p">)</span>
+    <span class="n">_pending</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">FontSource</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A specimen: the family name and a sample line in each face (``doc.add(typeface)``, notebook display)."""</span>
@@ -547,7 +549,7 @@
         <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="n">installed_faces</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_installed</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_installed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
             <span class="n">_KNOWN</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">self</span>
             <span class="k">return</span>
         <span class="n">entries</span> <span class="o">=</span> <span class="n">faces</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">faces</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">)</span>
@@ -562,12 +564,20 @@
 <span class="w">        </span><span class="sd">"""Load file faces (with optional ``(weight, style)`` overrides) without registering them."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">entries</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"typeface </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> needs at least one face"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_installed</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_installed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span>
         <span class="n">loaded</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">override</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
             <span class="n">loaded</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">load_face</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">typeface</span><span class="p">,</span> <span class="n">override</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">blob</span><span class="p">)</span> <span class="k">for</span> <span class="n">typeface</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">blob</span> <span class="ow">in</span> <span class="n">load</span><span class="p">(</span><span class="n">source</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">loaded</span><span class="p">)</span>
         <span class="n">_KNOWN</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">self</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_deferred</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">FontSource</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A family of font files read on first use, for families the library ships: named and listed at once."""</span>
+        <span class="n">typeface</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">typeface</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">typeface</span><span class="o">.</span><span class="n">_installed</span><span class="p">,</span> <span class="n">typeface</span><span class="o">.</span><span class="n">_pending</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">sources</span>
+        <span class="n">_KNOWN</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="n">typeface</span>
+        <span class="k">return</span> <span class="n">typeface</span>
 
 <div class="viewcode-block" id="Typeface.from_files">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.from_files">[docs]</a>
@@ -673,6 +683,9 @@
 <span class="sd">        &gt;&gt;&gt; len(svg.Typeface("serif").faces) &gt;= 1</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sources</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span> <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">()])</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span>
 
     <span class="nd">@property</span>
@@ -747,7 +760,7 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_weight</span>
 
         <span class="n">wanted</span><span class="p">,</span> <span class="n">slant</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">font_weight</span><span class="p">(</span><span class="n">weight</span><span class="p">)),</span> <span class="n">style_of</span><span class="p">(</span><span class="n">style</span><span class="p">)</span>
-        <span class="n">chosen</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">face</span><span class="p">:</span> <span class="n">match_rank</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">wanted</span><span class="p">,</span> <span class="n">slant</span><span class="p">))</span>
+        <span class="n">chosen</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">face</span><span class="p">:</span> <span class="n">match_rank</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">wanted</span><span class="p">,</span> <span class="n">slant</span><span class="p">))</span>
         <span class="n">chosen</span> <span class="o">=</span> <span class="n">chosen</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">wanted</span><span class="p">)</span> <span class="k">if</span> <span class="n">chosen</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">chosen</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="n">chosen</span>
         <span class="k">return</span> <span class="n">chosen</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="n">axes</span><span class="p">)</span> <span class="k">if</span> <span class="n">axes</span> <span class="k">else</span> <span class="n">chosen</span></div>
 
@@ -811,7 +824,7 @@
 <span class="sd">        &gt;&gt;&gt; sans.to_css([sans.face()]).count("@font-face")</span>
 <span class="sd">        1</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Typeface.svg_value">
@@ -842,13 +855,13 @@
         <span class="k">return</span> <span class="n">css_family</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Typeface(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">)</span><span class="si">}</span><span class="s2"> faces)"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Typeface(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span><span class="si">}</span><span class="s2"> faces)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Face</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span></div>
 
 
 
@@ -928,6 +941,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
 
 <span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bundled_typeface</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Typeface</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The bundled family, its files read when its faces are first needed; the font registry loads it by name."""</span>
+    <span class="k">return</span> <span class="n">Typeface</span><span class="o">.</span><span class="n">_deferred</span><span class="p">(</span><span class="n">BUNDLED_FAMILY</span><span class="p">,</span> <span class="n">bundled_files</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
@@ -960,7 +979,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../../../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

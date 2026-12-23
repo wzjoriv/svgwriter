@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <style id="se22500_svgwriter-theme" type="text/css">.se22500_role-background { fill:#ffffff;stroke:none }
+.se22500_role-box { fill:#ffffff;stroke:#d1d5db;stroke-width:1px }
+.se22500_role-arrow-line { fill:none;stroke:#0b0f19;stroke-width:2px }
+.se22500_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
+.se22500_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
+.se22500_role-subtitle { fill:#484b52;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
+  <rect x="0" y="0" width="480" height="270" class="se22500_role-background" fill="#ffffff" stroke="none"/>
+  <text x="36" y="64" style="font-size:30px" class="se22500_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="30px" font-weight="700">How Pip dances</text>
+  <text class="se22500_role-subtitle" style="font-size:12px" transform="translate(37.2305 94)" fill="#484b52" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="12px" font-weight="400">Each step is a native shape</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="se22500_role-box" transform="translate(38.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <text class="se22500_role-title" style="fill:#2563eb;font-size:20px" transform="translate(51.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20px" font-weight="700">01</text>
+  <text class="se22500_role-text" transform="translate(51.3862 184.0239)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">listen</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="se22500_role-box" transform="translate(186.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <path d="M158.2559 158.2842 L178.2559 158.2842 M173.0597 161.2842 L178.2559 158.2842 M173.0597 155.2842 L178.2559 158.2842" fill="none" class="se22500_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <text class="se22500_role-title" style="fill:#2563eb;font-size:20px" transform="translate(199.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20px" font-weight="700">02</text>
+  <text class="se22500_role-text" transform="translate(199.8813 184.0366)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">count</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="se22500_role-box" transform="translate(334.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <path d="M306.2559 158.2842 L326.2559 158.2842 M321.0597 161.2842 L326.2559 158.2842 M321.0597 155.2842 L326.2559 158.2842" fill="none" class="se22500_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <text class="se22500_role-title" style="fill:#2563eb;font-size:20px" transform="translate(347.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20px" font-weight="700">03</text>
+  <text class="se22500_role-text" transform="translate(347.9004 184.043)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">dance</text>
+</svg>

@@ -95,6 +95,8 @@ Roles with an effect, a path effect or properties that do not inherit (`opacity`
 | `link` | underlined text in the `link` palette color (`secondary` unless a theme sets it) |
 | `footnote` | `muted` text one scale step below `base` |
 | `success`, `warning`, `error` | filled with the status colors |
+| `frame.*` | the parts of the [frames](frames.md#colors-and-dark-frames); a dark frame takes them from the dark side |
+| `code.keyword`, `code.string`, ... | the tokens of [code blocks](frames.md#code-blocks), from the palette |
 
 ## Type scale
 
@@ -490,6 +492,22 @@ written for viewers that drop style sheets (GitHub) show the light side, and the
 read. Formats with one look (PNG, PDF, PowerPoint, Word, ...) show the light side. `doc.color_scheme` picks:
 `"auto"` (the default) as above, or `"light"` or `"dark"` everywhere.
 
+A theme without a pairing still has a dark and a light side: `theme.side("dark")` is the paired theme, the theme
+itself when its background is already dark, else its counterpart among the built-in themes, found through what
+it extends:
+
+| Theme | Other side |
+| --- | --- |
+| `light` | `dark` |
+| `paper` | `noir` |
+| `alucard` | `dracula` |
+| `one-light` | `one-dark` |
+| any other light theme | `dark` |
+| any other dark theme | `light` |
+
+So `doc.color_scheme = "dark"` on a `light` document draws it in `dark`. Pair your theme with `dark=` to choose
+its dark side instead; a pair's own theme is its light side.
+
 Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
 light side. In a theme file, `dark` is a registered name or a table:
 
@@ -505,7 +523,46 @@ foreground = "#efe6d8"
 stroke-width = 2
 ```
 
-## Expressions
+## Part of a drawing in another theme
+
+`el.theme` and `el.color_scheme` draw one element and everything inside it in another theme, or in the other
+side of the theme around it: a dark card on a light page, a light panel in a dark slide, the screen of a dark
+phone. Both are also keywords of every element (`svg.group(..., color_scheme="dark")`).
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(420, 140)
+doc.rect(0, 0, 420, 140).as_role("background")
+day = doc.group(svg.rect(16, 16, 180, 108, rx=10).as_role("box"),
+                svg.text("Day", x=32, y=56).as_role("title"), svg.text("plain text", x=32, y=96))
+night = doc.group(svg.rect(224, 16, 180, 108, rx=10).as_role("box"),
+                  svg.text("Night", x=240, y=56).as_role("title"), svg.text("plain text", x=240, y=96),
+                  color_scheme="dark")
+print(night.color_scheme, doc.theme.side("dark").name)
+```
+
+- **What changes:** the roles inside take the scope's theme. A role that theme lacks keeps the document theme's
+  style, so your own roles still work. Content without a fill or stroke of its own draws in the scope's
+  `foreground` instead of black (text, icons in `currentColor`, plain shapes), unless a fill reaches the scope
+  from around it.
+- **Nesting:** the nearest scope wins. Each scope takes what it does not set from around it: a group with
+  `theme="paper"` inside a `color_scheme="dark"` group shows the dark side of `paper`, which is `noir`.
+- **Sides:** `color_scheme="dark"` shows [`theme.side("dark")`](#light-and-dark) of the theme in effect; `"auto"`
+  (the default) follows what is around. A scope with a paired theme and no scheme of its own follows the viewer
+  as a paired document does.
+- **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
+  too: a `card` in a dark scope gets the dark theme's shadow, a `sketch` scope wobbles only its own shapes.
+
+The SVG keeps the classes: elements in a scope also carry its class (`theme-dark`) and the sheet adds rules after
+the document's own, such as `.theme-dark.theme-dark.role-box { ... }` (the class repeats so the rule outranks
+every document-wide one). Notebook viewers that drop the sheet get the scope's values as attributes, images, PDF
+and office formats draw it, and a saved file opens with the scope again. A scope whose theme is not registered
+where the file is opened keeps the look it was saved with.
+
+Measuring before the document is written uses the document theme, so text in a scope whose theme has other
+fonts sizes to the document's fonts until layouts settle when it is written.
+
 
 An expression starts with `=`, like a spreadsheet formula: `"=readable({palette.primary})"`,
 `"={fonts.sizes.text} * 1.5"` (spaces after the `=` are fine). A text value without the `=` is never

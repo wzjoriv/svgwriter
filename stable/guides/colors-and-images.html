@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.48.0</span>
+  <span class="sidebar-versions-label">2.49.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -325,7 +325,7 @@
 <li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Device frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
@@ -718,20 +718,20 @@ with <code class="docutils literal notranslate"><span class="pre">k=</span></cod
 <code class="docutils literal notranslate"><span class="pre">svg.colors.red.over(img.color,</span> <span class="pre">opacity=0.25)</span></code>. Raw arrays are not colors here; wrap them with
 <code class="docutils literal notranslate"><span class="pre">svg.Color(array,</span> <span class="pre">space=&quot;srgb&quot;)</span></code> first.</p>
 </section>
-<section id="ramps">
-<h3>Ramps<a class="headerlink" href="#ramps" title="Link to this heading">¶</a></h3>
-<p>A <code class="docutils literal notranslate"><span class="pre">svg.colors.Ramp</span></code> places colors along a line of values and blends between them, so it turns numbers into
-colors: a temperature scale, a heat map, a brand ramp. <code class="docutils literal notranslate"><span class="pre">stops=</span></code> puts each color at a value in your own units
+<section id="colormaps">
+<h3>Colormaps<a class="headerlink" href="#colormaps" title="Link to this heading">¶</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code> places colors along a line of values and blends between them, so it turns numbers into
+colors: a temperature scale, a heat map, a brand colormap. <code class="docutils literal notranslate"><span class="pre">stops=</span></code> puts each color at a value in your own units
 (evenly from 0 to 1 by default; two equal stops make a hard edge) and <code class="docutils literal notranslate"><span class="pre">space=</span></code> is the color space it blends in,
-OKLCH by default so the middle stays vivid. <code class="docutils literal notranslate"><span class="pre">ramp.at(values)</span></code> reads it at a number or a whole array (values
-past the ends take the end colors), <code class="docutils literal notranslate"><span class="pre">ramp.gradient(angle=)</span></code> draws it as a linear gradient, and
-<code class="docutils literal notranslate"><span class="pre">rescale(low,</span> <span class="pre">high)</span></code>, <code class="docutils literal notranslate"><span class="pre">between(low,</span> <span class="pre">high)</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse()</span></code> return new ramps stretched, cut to a part or run
+OKLCH by default so the middle stays vivid. <code class="docutils literal notranslate"><span class="pre">colormap.at(values)</span></code> reads it at a number or a whole array (values
+past the ends take the end colors), <code class="docutils literal notranslate"><span class="pre">colormap.gradient(angle=)</span></code> draws it as a linear gradient, and
+<code class="docutils literal notranslate"><span class="pre">rescale(low,</span> <span class="pre">high)</span></code>, <code class="docutils literal notranslate"><span class="pre">between(low,</span> <span class="pre">high)</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse()</span></code> return new colormaps stretched, cut to a part or run
 backwards:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Ramp</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#9fe0c8"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Colormap</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#9fe0c8"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">([</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span><span class="o">.</span><span class="n">hex</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 <span class="n">temperatures</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">36</span><span class="p">))</span>
 <span class="n">image</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">temperatures</span><span class="p">))</span>                      <span class="c1"># one color per value</span>
-<span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">heat</span><span class="o">.</span><span class="n">gradient</span><span class="p">())</span>      <span class="c1"># the ramp as a bar</span>
+<span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">heat</span><span class="o">.</span><span class="n">gradient</span><span class="p">())</span>      <span class="c1"># the colormap as a bar</span>
 <span class="n">today</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">heat</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">())</span>  <span class="c1"># just today's range</span>
 </pre></div>
 </div>
@@ -741,16 +741,16 @@ backwards:</p>
 <img alt="What the code above draws" src="../_images/guides-colors-and-images-12-2.svg" />
 </figcaption>
 </figure>
-<p>The same ramp colors everything that takes one: <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(heat,</span> <span class="pre">values,</span> <span class="pre">vmin=,</span> <span class="pre">vmax=)</span></code> colors a
-<a class="reference internal" href="batches.html#colors-and-colormaps"><span class="std std-ref">batch</span></a> (stretching the ramp to <code class="docutils literal notranslate"><span class="pre">vmin..vmax</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend(heat)</span></code>
+<p>The same colormap colors everything that takes one: <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(heat,</span> <span class="pre">values,</span> <span class="pre">vmin=,</span> <span class="pre">vmax=)</span></code> colors a
+<a class="reference internal" href="batches.html#colors-and-colormaps"><span class="std std-ref">batch</span></a> (stretching the colormap to <code class="docutils literal notranslate"><span class="pre">vmin..vmax</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend(heat)</span></code>
 is its gradient, <code class="docutils literal notranslate"><span class="pre">svg.charts.Scatter(...,</span> <span class="pre">colormap=heat)</span></code> colors dots and <code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar(heat)</span></code> draws its
 key beside a chart or map (<a class="reference internal" href="charts.html#color-bars"><span class="std std-ref">Color bars</span></a>).</p>
-<p>The built-in colormaps are ramps in the catalog <code class="docutils literal notranslate"><span class="pre">svg.colors.ramps</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.colors.ramps.viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>,
-<code class="docutils literal notranslate"><span class="pre">grays</span></code>, …; <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them). Register your own under a name with <code class="docutils literal notranslate"><span class="pre">svg.registry.ramp</span></code>, and every place
-that takes a ramp takes the name; packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.ramp</span></code> entry-point group:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">ramp</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Ramp</span><span class="p">([</span><span class="s2">"#08306b"</span><span class="p">,</span> <span class="s2">"#6baed6"</span><span class="p">,</span> <span class="s2">"#f7fbff"</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ice"</span><span class="p">)</span>
+<p>The built-in colormaps are in the catalog <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps.viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grays</span></code>, …; <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them). Register your own under a name with <code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code>, and every place
+that takes a colormap takes the name; packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.colormap</span></code> entry-point group:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Colormap</span><span class="p">([</span><span class="s2">"#08306b"</span><span class="p">,</span> <span class="s2">"#6baed6"</span><span class="p">,</span> <span class="s2">"#f7fbff"</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ice"</span><span class="p">)</span>
 <span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"ice"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">ramp</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ice"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">colormap</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ice"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1132,7 +1132,7 @@ composites onto a whole image.</p>
 <li><a class="reference internal" href="#many-colors-at-once">Many colors at once</a></li>
 <li><a class="reference internal" href="#shapes-channels-and-alpha">Shapes, channels and alpha</a></li>
 <li><a class="reference internal" href="#arithmetic-and-compositing">Arithmetic and compositing</a></li>
-<li><a class="reference internal" href="#ramps">Ramps</a></li>
+<li><a class="reference internal" href="#colormaps">Colormaps</a></li>
 <li><a class="reference internal" href="#your-own-color-spaces-and-profiles">Your own color spaces and profiles</a></li>
 </ul>
 </li>
@@ -1158,7 +1158,7 @@ composites onto a whole image.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=a2a85d7c"></script>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="93.244" viewBox="-6.4336 -0.6328 88.3623 41.1962" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s01abcb_filtered-1{filter:url(#s01abcb_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="93.5677" viewBox="-6.4336 -0.6328 88.0566 41.1962" version="1.1" font-family="sans-serif">
+  <style type="text/css">.s6bbf9f_filtered-1{filter:url(#s6bbf9f_filter1)}</style>
   <defs>
-    <linearGradient id="s01abcb_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s6bbf9f_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#fff3b2"/>
       <stop offset="0.22" stop-color="#806c00"/>
       <stop offset="0.45" stop-color="#fffbe5"/>
@@ -9,23 +9,23 @@
       <stop offset="0.72" stop-color="#ffe766"/>
       <stop offset="1" stop-color="#4d4000"/>
     </linearGradient>
-    <filter id="s01abcb_filter1" x="-0.2865" y="-0.9" width="1.5731" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s01abcb_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.688" result="feGaussianBlur1-out"/>
-      <feSpecularLighting id="s01abcb_feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="1.721" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
+    <filter id="s6bbf9f_filter1" x="-0.2878" y="-0.9" width="1.5756" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s6bbf9f_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.688" result="feGaussianBlur1-out"/>
+      <feSpecularLighting id="s6bbf9f_feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="1.721" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
         <feDistantLight azimuth="200" elevation="40">
           <animate attributeName="azimuth" values="200;250;200" dur="3s" repeatCount="indefinite"/>
         </feDistantLight>
       </feSpecularLighting>
-      <feComposite id="s01abcb_feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feComposite id="s01abcb_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
-      <feOffset id="s01abcb_feOffset1" in="feGaussianBlur1-out" dx="0.688" dy="0.688" result="feOffset1-out"/>
-      <feFlood id="s01abcb_feFlood1" flood-color="black" flood-opacity="0.4" result="feFlood1-out"/>
-      <feComposite id="s01abcb_feComposite3" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite3-out"/>
+      <feComposite id="s6bbf9f_feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feComposite id="s6bbf9f_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
+      <feOffset id="s6bbf9f_feOffset1" in="feGaussianBlur1-out" dx="0.688" dy="0.688" result="feOffset1-out"/>
+      <feFlood id="s6bbf9f_feFlood1" flood-color="black" flood-opacity="0.4" result="feFlood1-out"/>
+      <feComposite id="s6bbf9f_feComposite3" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite3-out"/>
       <feMerge>
         <feMergeNode in="feComposite3-out"/>
         <feMergeNode in="feComposite2-out"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="url(#s01abcb_linearGradient1) #c3b04d" stroke="#2f3338" stroke-width="0.413" class="s01abcb_filtered-1">Metal</text>
+  <text x="0" y="30" font-size="30" fill="url(#s6bbf9f_linearGradient1) #c3b04d" stroke="#2f3338" stroke-width="0.413" class="s6bbf9f_filtered-1">Metal</text>
 </svg>
