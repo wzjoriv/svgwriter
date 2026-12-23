@@ -165,6 +165,7 @@ __all__ = [
     "INTERPOLATOR_LIBRARY",
     "INTERVAL_LIMIT",
     "JOIN_TOLERANCE",
+    "KEY_TIME_DIGITS",
     "KNOWN_NAMESPACES",
     "LABEL_SIZE",
     "LATEX",
@@ -249,6 +250,7 @@ __all__ = [
     "PERCENT",
     "PICTURE_BOX",
     "PLACED_MARKER",
+    "PLAY_BACK_HOLD",
     "PLAY_HOOK",
     "PRESS_DEPTH",
     "PREVIEW_FONT",
@@ -865,6 +867,11 @@ on too; ``mouseenter`` and ``mouseleave``, unlike ``mouseover`` and ``mouseout``
 an element's children."""
 BUILTIN_EVENT_BACKS: Final = {"hover": "mouseout"}
 """The built-in events that play back: each name and the SVG 1.1 event that reverses its animations."""
+KEY_TIME_DIGITS: Final = 10
+"""Decimals of a key time written for a hold, whose first keyframes sit far below 1."""
+PLAY_BACK_HOLD: Final = 3600.0
+"""Seconds an additive animation played back on an event keeps its end value while waiting for that event,
+so a hover-started move holds until the pointer leaves."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")

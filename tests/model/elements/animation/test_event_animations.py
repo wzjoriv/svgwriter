@@ -74,6 +74,27 @@ def test_hover_on_additive_and_repeating_animations():
     assert all(str(node.get("end")) == "key.mouseout" for node in key.children[3:])
 
 
+@pytest.mark.parametrize("where", ["key", (10, 10)])
+@pytest.mark.parametrize("move", [
+    lambda a: a.translate(0, -4, duration=0.2),
+    lambda a: a.scale(1.5, duration=0.2, ease="ease-out"),
+    lambda a: a.rotate(30, duration=0.2),
+])
+def test_hover_holds_an_additive_move_until_the_pointer_leaves_then_plays_it_back(where, move):
+    doc = svg.Document(width=40, height=40)
+    key = doc.rect(0, 0, 20, 20, id="key")
+    move(key.animate.on("hover"))
+    events = [(where, "mouseover", 1), (where, "mouseout", 5), (where, "mouseover", 8)]
+
+    def shown(t):
+        return str(doc.snapshot(t, events=events)[0].get("transform") or "")
+
+    held = shown(1.5)
+    assert held not in ("", "matrix(1 0 0 1 0 0)")
+    assert shown(4.9) == held and shown(9) == held
+    assert shown(5.1) != held and shown(6) in ("", "matrix(1 0 0 1 0 0)")
+
+
 def test_hover_keeps_the_resting_state_in_still_output():
     doc = svg.Document(width=40, height=40)
     dot = doc.circle(20, 20, 10, fill="black")

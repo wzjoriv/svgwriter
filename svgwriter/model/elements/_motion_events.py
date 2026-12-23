@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._constants import DEFAULT_PRECISION, KEY_TIME_DIGITS, PLAY_BACK_HOLD
 from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured
 
@@ -196,7 +196,9 @@ def play_back(animation: Element, begin: EventStart) -> None:
 
     A ``<set>`` and a repeating animation stop there. A plain animation is played back as a to-animation of
     its first value, so it leaves from wherever the forward one got to. An additive or motion-path one
-    stops and plays its keyframes in reverse from the end.
+    holds its last keyframe until *begin* (for up to ``PLAY_BACK_HOLD`` seconds), then stops and plays its
+    keyframes in reverse from the end; that reverse leaves nothing behind and stops when the forward one
+    starts again, so offsets never pile up.
 
     Parameters
     ----------
@@ -236,6 +238,8 @@ def play_back(animation: Element, begin: EventStart) -> None:
                        keySplines=None if splines is None else
                        ";".join(_mirror(spline) for spline in reversed(str(splines).split(";"))))
         changes["from"] = None
+        if additive:
+            changes.update(fill="remove", end=animation.get("begin"))
     else:
         splines = str(animation.get("keySplines") or "").split(";")
         single = animation.get("keySplines") is not None and len(splines) == 1
@@ -247,6 +251,49 @@ def play_back(animation: Element, begin: EventStart) -> None:
     for name, value in changes.items():
         reverse.set(name, value)
     parent.insert(parent.children.index(animation) + 1, reverse)
+    if additive and keyframes is not None:
+        _hold(animation, keyframes)
+
+
+def _hold(animation: Element, keyframes: list[str]) -> None:
+    """Stretch *animation* so it keeps its last keyframe for ``PLAY_BACK_HOLD`` seconds after it plays.
+
+    An additive animation cannot freeze while it waits to be played back, since the frozen offset would
+    stay under the reverse, so it ends on the playing-back event with ``fill="remove"`` and holds by
+    repeating its last value. Paced and discrete timing, which have no key time to stretch, are left alone.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> box = svg.Document(20, 20).rect(5, 5, 10, 10, id="box")
+    >>> _ = box.animate.on("hover").translate(0, -4, duration=0.2)
+    >>> forward = box.children[0]
+    >>> forward.get("values"), forward.get("keyTimes"), forward.get("dur")
+    ('0 0;0 -4;0 -4', '0;0.0000555525;1', '3600.2s')
+    """
+    from ..._internal._animation._timing import clock
+
+    seconds = clock(str(animation.get("dur")))
+    mode = str(animation.get("calcMode", "linear"))
+    if not seconds or mode not in ("linear", "spline") or animation.get("keyPoints") is not None:
+        return
+    share = seconds / (seconds + PLAY_BACK_HOLD)
+    times = animation.get("keyTimes")
+    spaced = ([float(t) for t in str(times).split(";")] if times is not None
+              else [i / (len(keyframes) - 1) for i in range(len(keyframes))])
+    changes = {"values": ";".join([*keyframes, keyframes[-1]]), "from": None, "to": None, "by": None,
+               "dur": f"{format_number(seconds + PLAY_BACK_HOLD)}s",
+               "keyTimes": ";".join([*(_digits(t * share) for t in spaced[:-1]), _digits(share), "1"])}
+    for name, value in changes.items():
+        animation.set(name, value)
+    splines = animation.get("keySplines")
+    if mode == "spline" and splines is not None:
+        animation.set("keySplines", f"{splines};0 0 1 1")
+
+
+def _digits(fraction: float) -> str:
+    """*fraction* in plain decimals fine enough for a key time far below 1."""
+    return f"{fraction:.{KEY_TIME_DIGITS}f}".rstrip("0").rstrip(".") or "0"
 
 
 def _keyframes(animation: Element) -> list[str] | None:
