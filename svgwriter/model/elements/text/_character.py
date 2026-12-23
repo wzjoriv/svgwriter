@@ -242,7 +242,7 @@ class _Characters(RangeEffects):
 
         boxes = self._boxes()
         data = sum((b.placed(color_glyphs=True) for b in boxes), PathData()).transformed(self.text.matrix)
-        path = self.text._styled_path(data, boxes[0].source if boxes else None)
+        path = self.text._styled_path(data, boxes[0].source if boxes else None, authored=True)
         path.update(**kwargs)
         return path
 
