@@ -4,14 +4,12 @@ Picture fallback for vector exports: elements with filters or masks drawn as emb
 
 from __future__ import annotations
 
-from typing import Any, Final, Literal, get_args
+from typing import Any, Final, get_args
 
 from ..._internal._constants import PX_PER_INCH
+from ..._internal._typing import Fallback
 
 __all__ = ["FALLBACK_DPI", "Fallback", "effect_scale", "every_text"]
-
-Fallback = Literal["image", "drop"]
-"""What a vector export does with filters and masks: draw a picture of the element, or drop the effect."""
 
 FALLBACK_DPI: Final = 192.0
 """Default resolution of fallback pictures, twice screen resolution so they stay sharp when zoomed."""

@@ -12,6 +12,7 @@ from .._constants import PRIORITY_MARKUP, SVG_ROOT_RE
 from .._format import Format
 from .._sniff import gunzip_head, text_head
 from ._constants import GZIP_MAGIC, SERIALIZE_OPTIONS, SPRITE_ID, SPRITE_ID_RE, SVG_READ_OPTIONS
+from ._cutter import cutter_svg, wants_cutter
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -42,6 +43,8 @@ def svg_text(document: Document, **options: Any) -> str:
     >>> svg.Document(4, 4).export("svg").startswith("<?xml")
     True
     """
+    if wants_cutter(options):
+        return cutter_svg(document, **options)
     return document.to_string(**options)
 
 
@@ -70,7 +73,7 @@ def svgz(document: Document, **options: Any) -> bytes:
     >>> svg.Document(4, 4).export("svgz")[:2] == bytes.fromhex("1f8b")
     True
     """
-    return gzip.compress(document.to_string(**options).encode("utf-8"), mtime=0)
+    return gzip.compress(svg_text(document, **options).encode("utf-8"), mtime=0)
 
 
 def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
