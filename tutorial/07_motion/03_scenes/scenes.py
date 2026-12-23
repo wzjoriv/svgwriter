@@ -3,10 +3,12 @@
 You will build: a planet orbiting its sun, moved from Python frame by frame, then a title card and a growing
 bar chart kept as named scenes in one file and rendered to video from the command line.
 
-Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes::
+Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes:
 
-    python -m svgwriter animate scenes.py --list
-    python -m svgwriter animate scenes.py Orbit --format gif
+```console
+$ python -m svgwriter animate scenes.py --list
+$ python -m svgwriter animate scenes.py Orbit --format gif
+```
 """
 
 import math
@@ -88,7 +90,9 @@ Title()
 # %% [markdown]
 # `Bars` draws a ready-made chart, `svg.charts.Bar`, set in from the card's edges so its labels have room, and
 # animates its bars: they sit in the chart's `series` part, and each wipes up from the baseline a little after
-# the one before. These are the same ready-made animations, so a saved SVG plays them with no Python.
+# the one before. Animating single bars edits the chart's drawing, so the scene then adds a plain copy
+# (`.plain()`, ordinary shapes that no longer redraw). These are the same ready-made animations, so a saved
+# SVG plays them with no Python.
 
 # %%
 SALES = {"Q1": 40, "Q2": 90, "Q3": 60, "Q4": 75}
@@ -99,10 +103,10 @@ class Bars(_Card):
 
     def build(self, doc: svg.Document) -> None:
         super().build(doc)
-        chart = doc.add(svg.charts.Bar(SALES, width=self.width - 48, height=self.height - 40, colors=[ACCENT]))
-        chart.top_left = (24, 20)
+        chart = svg.charts.Bar(SALES, width=self.width - 48, height=self.height - 40, colors=[ACCENT])
         for step, bar in enumerate(chart.parts.series.find_all("rect")):
             bar.animate.wipe_in("bottom", 0.6, begin=0.25 * step)
+        doc.add(chart.plain()).top_left = (24, 20)
 
 
 bars = Bars()

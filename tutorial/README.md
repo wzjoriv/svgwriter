@@ -2,8 +2,8 @@
 
 Draw pictures, diagrams, animations, slides and fonts with plain Python, one small lesson at a time.
 
-```
-pip install pysvgwriter
+```console
+$ pip install pysvgwriter
 ```
 
 The course has twelve modules, from a first drawing to 3D, interactivity, export and data graphics, and ends

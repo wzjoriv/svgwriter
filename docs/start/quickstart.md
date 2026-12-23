@@ -63,10 +63,10 @@ For a design with its own theme, components and outputs, start a project folder 
 the command line build it:
 
 ```console
-svgwriter new my-poster --preset poster      # or: blank, slides, animation (--notebook for main.ipynb)
-cd my-poster
-svgwriter preview                            # a browser page that reloads on every save
-svgwriter build                              # PDF, SVG and PNG into output/
+$ svgwriter new my-poster --preset poster      # or: blank, slides, animation (--notebook for main.ipynb)
+$ cd my-poster
+$ svgwriter preview                            # a browser page that reloads on every save
+$ svgwriter build                              # PDF, SVG and PNG into output/
 ```
 
 Named sizes work in any document: `svg.Document(size="a4")` draws in millimeters. See
