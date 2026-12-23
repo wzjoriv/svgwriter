@@ -25,13 +25,6 @@ if TYPE_CHECKING:
 __all__ = ["ICNS_SIZES", "ICO_SIZES", "read_icon", "to_icns", "to_ico"]
 
 
-def _pngs(document: Document, sizes: Iterable[int], padding: float) -> dict[int, bytes]:
-    from ....ops._render import encode_image
-
-    return {size: encode_image(document.rasterize(pixels=(size, size), padding=padding, snapshot=True))
-            for size in sorted(set(sizes))}
-
-
 def to_ico(document: Document, *, sizes: Iterable[int] = ICO_SIZES, padding: float = 0.0) -> bytes:
     """A Windows icon with one square PNG per size (Vista and later).
 
@@ -122,25 +115,6 @@ def to_icns(document: Document, *, sizes: Iterable[int] = ICNS_SIZES, padding: f
     return ICNS_HEADER.pack(b"icns", ICNS_HEADER.size + len(body)) + body
 
 
-def _largest_png(data: bytes) -> bytes:
-    if data[:4] == b"icns":
-        best, position = b"", ICNS_HEADER.size
-        while position + ICNS_HEADER.size <= len(data):
-            _, length = ICNS_HEADER.unpack_from(data, position)
-            payload = data[position + ICNS_HEADER.size:position + length]
-            if payload.startswith(PNG_SIGNATURE) and len(payload) > len(best):
-                best = payload
-            position += max(length, ICNS_HEADER.size)
-        return best
-    _, kind, count = ICO_HEADER.unpack_from(data, 0)
-    if kind != 1:
-        raise ValueError("not an icon file")
-    entries = [ICO_ENTRY.unpack_from(data, ICO_HEADER.size + i * ICO_ENTRY.size) for i in range(count)]
-    width, *_, length, offset = max(entries, key=lambda e: (e[0] or ICO_MAX))
-    del width
-    return data[offset:offset + length]
-
-
 def read_icon(data: bytes) -> Document:
     """The largest image of an ICO or ICNS file as a document (PNG-backed entries only).
 
@@ -176,3 +150,29 @@ def read_icon(data: bytes) -> Document:
     if not png:
         raise ValueError("no PNG image found in the icon file")
     return read_image(png)
+
+
+def _pngs(document: Document, sizes: Iterable[int], padding: float) -> dict[int, bytes]:
+    from ....ops._render import encode_image
+
+    return {size: encode_image(document.rasterize(pixels=(size, size), padding=padding, snapshot=True))
+            for size in sorted(set(sizes))}
+
+
+def _largest_png(data: bytes) -> bytes:
+    if data[:4] == b"icns":
+        best, position = b"", ICNS_HEADER.size
+        while position + ICNS_HEADER.size <= len(data):
+            _, length = ICNS_HEADER.unpack_from(data, position)
+            payload = data[position + ICNS_HEADER.size:position + length]
+            if payload.startswith(PNG_SIGNATURE) and len(payload) > len(best):
+                best = payload
+            position += max(length, ICNS_HEADER.size)
+        return best
+    _, kind, count = ICO_HEADER.unpack_from(data, 0)
+    if kind != 1:
+        raise ValueError("not an icon file")
+    entries = [ICO_ENTRY.unpack_from(data, ICO_HEADER.size + i * ICO_ENTRY.size) for i in range(count)]
+    width, *_, length, offset = max(entries, key=lambda e: (e[0] or ICO_MAX))
+    del width
+    return data[offset:offset + length]

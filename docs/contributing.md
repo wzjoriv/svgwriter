@@ -22,6 +22,7 @@ $ python scripts/dev.py --help
 | `dev.py check` | Lint (ruff), the tests, the docs build with warnings as errors and the project's own checks; exits 1 when a check finds problems, 2 on a usage or config error. `--no-docs` skips the docs. |
 | `dev.py test [tier] [-- pytest args]` | Runs a test tier, memory-capped and logged to `build/test-logs`. |
 | `dev.py svgwriter signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
+| `dev.py svgwriter order check` | Lists modules whose private helpers come before their public names; `write` reorders them, keeping what import time needs above. |
 | `dev.py svgwriter typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/svgwriter_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
 | `dev.py svgwriter typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
 | `dev.py svgwriter typing tests` | Pyright on the test files: no errors beyond `scripts/svgwriter_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
@@ -79,6 +80,10 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
   inside their own package. Public names are re-exported with an explicit `__all__`.
 - NumPy-style docstrings with type hints, and runnable examples for public functions.
 - Named constants live in `_constants.py` modules.
+- Each module puts its public names first and its private `_helpers` after them. A helper that a
+  public name needs while the module loads (a decorator, a default value, a base class, a table of
+  handlers) stays above it; when many public names need one, move it to a private module instead.
+  `dev.py svgwriter order check` lists modules out of order and `order write` reorders them.
 - The live page of `explore()`, `show()` and `svgwriter preview` is plain files, not Python strings: edit
   `svgwriter/tools/_live/assets/page.html`, `page.css` and `page.js`. Python only fills the `{name}`
   places of `page.html` (title, state, controls). The notebook gallery and drawing styles are

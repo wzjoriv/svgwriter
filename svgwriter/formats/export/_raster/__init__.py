@@ -35,95 +35,6 @@ if TYPE_CHECKING:
     from ....types import ColorLike
 
 
-def _frames(document: Document, fps: float, duration: float | None, **options: Any) -> list[Any]:
-    """Every frame of the SMIL animation as uint8 RGBA, or an empty list when nothing animates."""
-    from ...._internal._codecs._rgba import to_uint8
-    from ....motion.video import animation_duration, frame_times
-    from ....ops.parallel import rasterize_many
-
-    processes = options.pop("processes", 1)
-    length = duration if duration is not None else animation_duration(document)
-    if not length:
-        return []
-    if processes == 1:
-        return [to_uint8(document.snapshot(seconds).rasterize(**options)) for seconds in frame_times(fps, length)]
-    snapshots = [document.snapshot(seconds) for seconds in frame_times(fps, length)]
-    return rasterize_many(snapshots, processes=processes, dtype="uint8", **options)
-
-
-def _animation_encoders() -> dict[str, Any]:
-    from ._animated import encode_apng, encode_webp_animation
-
-    return {"png": encode_apng, "webp": encode_webp_animation}
-
-
-def _profiled(frames: list[Any], icc: IccLike | None, encoder: Callable[[list[Any]], bytes]) -> bytes:
-    """Encode sRGB *frames*, first converted to the *icc* profile, with the profile embedded."""
-    if icc is None:
-        return encoder(frames)
-    from ...._internal._color._icc_embedded import embed_profile
-    from ...._internal._color._icc_output import output_profile, to_profile
-
-    target = output_profile(icc)
-    if target.space != "RGB":
-        raise ValueError(f"PNG and JPEG take RGB profiles, not {target.space}; export CMYK as tiff or pdf")
-    return embed_profile(encoder(frames if target.srgb else [to_profile(frame, target) for frame in frames]), target.data)
-
-
-def _is_srgb(icc: IccLike) -> bool:
-    """Whether *icc* names sRGB, so the rendered pixels are written as they are."""
-    from ...._internal._color._icc_output import output_profile
-
-    return output_profile(icc).srgb
-
-
-def _raster(format: str) -> Callable[..., bytes]:
-    def exporter(document: Document, *, scale: float | None = None, pixels: tuple[int, int] | int | None = None,
-                 padding: float = 0.0, background: ColorLike | None = None, quality: int = DEFAULT_QUALITY,
-                 dpi: float | None = None, units_per_inch: float = PX_PER_INCH, animate: bool = False, fps: float = DEFAULT_GIF_FPS,
-                 duration: float | None = None, loop: int = 0, processes: int | None = 1,
-                 icc: IccLike | None = None) -> bytes:
-        from ...._internal._codecs._encoders import ENCODERS
-        from ...._internal._codecs._rgba import to_uint8
-        from ....ops._render import encode_image
-        from ...inkscape import export_hints
-
-        if icc is not None and format not in ICC_FORMATS:
-            raise ValueError(f"{format} cannot embed an ICC profile; use one of {', '.join(ICC_FORMATS)} or tiff")
-        if format == "jpeg" and background is None:
-            background = "white"
-        if dpi is None and scale is None and pixels is None:
-            dpi = export_hints(document).dpi
-        scale = dpi_scale(document, dpi, units_per_inch) if dpi is not None else 1.0 if scale is None else scale
-        animated = _animation_encoders()
-        if animate and format in animated:
-            frames = _frames(document, fps, duration, scale=scale, pixels=pixels, padding=padding, background=background,
-                             processes=processes)
-            if frames:
-                return _profiled(frames, icc, lambda done: animated[format](done, fps, loop=loop))
-        if icc is not None and not _is_srgb(icc):
-            from ....ops._render import encode
-
-            still = [to_uint8(document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background))]
-            return _profiled(still, icc, lambda done: encode(done[0], format, quality=quality))
-        if icc is not None:
-            image = document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=True)
-            return _profiled([image], icc, lambda done: encode_image(done[0], format, quality=quality))
-        native = format not in ENCODERS
-        image = document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=native)
-        if not native:
-            return ENCODERS[format](to_uint8(image))
-        return encode_image(image, format, quality=quality)
-
-    exporter.__doc__ = (f"{format.upper()} raster (``scale`` or ``dpi`` with ``units_per_inch``, defaulting to Inkscape's "
-                        "``inkscape:export-xdpi`` when the document has one, ``pixels``, ``padding``, ``background``, "
-                        "``quality``" + (", ``icc`` (``'srgb'``, ``'display-p3'`` or RGB profile bytes: the sRGB pixels are "
-                                         "converted and the profile embedded)" if format in ICC_FORMATS else "")
-                        + ")" + ("; ``animate=True`` with ``fps``, ``duration``, ``loop`` writes the SMIL "
-                                          "animation" if format in ("png", "webp") else "") + ".")
-    return exporter
-
-
 def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
         background: ColorLike | None = None, animate: bool | None = None, fps: float = DEFAULT_GIF_FPS,
         duration: float | None = None, loop: int = 0, quality: int = DEFAULT_QUALITY,
@@ -343,15 +254,51 @@ def read_pnm(data: bytes) -> Document:
     return _image_document(Pixels.from_array(decode_pnm(data)))
 
 
-def _image_document(pixels: Any) -> Document:
-    """A document sized to the pixels, holding them as one ``<image>``."""
-    from ....document import Document
-    from ....model.elements.structure import Image
+def _raster(format: str) -> Callable[..., bytes]:
+    def exporter(document: Document, *, scale: float | None = None, pixels: tuple[int, int] | int | None = None,
+                 padding: float = 0.0, background: ColorLike | None = None, quality: int = DEFAULT_QUALITY,
+                 dpi: float | None = None, units_per_inch: float = PX_PER_INCH, animate: bool = False, fps: float = DEFAULT_GIF_FPS,
+                 duration: float | None = None, loop: int = 0, processes: int | None = 1,
+                 icc: IccLike | None = None) -> bytes:
+        from ...._internal._codecs._encoders import ENCODERS
+        from ...._internal._codecs._rgba import to_uint8
+        from ....ops._render import encode_image
+        from ...inkscape import export_hints
 
-    rows, columns = pixels.shape
-    document = Document(columns, rows)
-    document.add(Image(pixels.rgba(), 0, 0, columns, rows))
-    return document
+        if icc is not None and format not in ICC_FORMATS:
+            raise ValueError(f"{format} cannot embed an ICC profile; use one of {', '.join(ICC_FORMATS)} or tiff")
+        if format == "jpeg" and background is None:
+            background = "white"
+        if dpi is None and scale is None and pixels is None:
+            dpi = export_hints(document).dpi
+        scale = dpi_scale(document, dpi, units_per_inch) if dpi is not None else 1.0 if scale is None else scale
+        animated = _animation_encoders()
+        if animate and format in animated:
+            frames = _frames(document, fps, duration, scale=scale, pixels=pixels, padding=padding, background=background,
+                             processes=processes)
+            if frames:
+                return _profiled(frames, icc, lambda done: animated[format](done, fps, loop=loop))
+        if icc is not None and not _is_srgb(icc):
+            from ....ops._render import encode
+
+            still = [to_uint8(document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background))]
+            return _profiled(still, icc, lambda done: encode(done[0], format, quality=quality))
+        if icc is not None:
+            image = document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=True)
+            return _profiled([image], icc, lambda done: encode_image(done[0], format, quality=quality))
+        native = format not in ENCODERS
+        image = document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=native)
+        if not native:
+            return ENCODERS[format](to_uint8(image))
+        return encode_image(image, format, quality=quality)
+
+    exporter.__doc__ = (f"{format.upper()} raster (``scale`` or ``dpi`` with ``units_per_inch``, defaulting to Inkscape's "
+                        "``inkscape:export-xdpi`` when the document has one, ``pixels``, ``padding``, ``background``, "
+                        "``quality``" + (", ``icc`` (``'srgb'``, ``'display-p3'`` or RGB profile bytes: the sRGB pixels are "
+                                         "converted and the profile embedded)" if format in ICC_FORMATS else "")
+                        + ")" + ("; ``animate=True`` with ``fps``, ``duration``, ``loop`` writes the SMIL "
+                                          "animation" if format in ("png", "webp") else "") + ".")
+    return exporter
 
 
 class PngFormat(Format, name="png", extensions=(".png", ".apng"), extension_options={".apng": {"animate": True}},
@@ -433,3 +380,56 @@ class PnmFormat(Format, name="pnm", extensions=(".ppm", ".pgm", ".pbm", ".pnm"),
     def recognizes(self, data: bytes) -> bool:
         """A ``P1`` to ``P6`` magic number followed by the width and height."""
         return PNM_RE.match(data) is not None
+
+
+def _frames(document: Document, fps: float, duration: float | None, **options: Any) -> list[Any]:
+    """Every frame of the SMIL animation as uint8 RGBA, or an empty list when nothing animates."""
+    from ...._internal._codecs._rgba import to_uint8
+    from ....motion.video import animation_duration, frame_times
+    from ....ops.parallel import rasterize_many
+
+    processes = options.pop("processes", 1)
+    length = duration if duration is not None else animation_duration(document)
+    if not length:
+        return []
+    if processes == 1:
+        return [to_uint8(document.snapshot(seconds).rasterize(**options)) for seconds in frame_times(fps, length)]
+    snapshots = [document.snapshot(seconds) for seconds in frame_times(fps, length)]
+    return rasterize_many(snapshots, processes=processes, dtype="uint8", **options)
+
+
+def _animation_encoders() -> dict[str, Any]:
+    from ._animated import encode_apng, encode_webp_animation
+
+    return {"png": encode_apng, "webp": encode_webp_animation}
+
+
+def _profiled(frames: list[Any], icc: IccLike | None, encoder: Callable[[list[Any]], bytes]) -> bytes:
+    """Encode sRGB *frames*, first converted to the *icc* profile, with the profile embedded."""
+    if icc is None:
+        return encoder(frames)
+    from ...._internal._color._icc_embedded import embed_profile
+    from ...._internal._color._icc_output import output_profile, to_profile
+
+    target = output_profile(icc)
+    if target.space != "RGB":
+        raise ValueError(f"PNG and JPEG take RGB profiles, not {target.space}; export CMYK as tiff or pdf")
+    return embed_profile(encoder(frames if target.srgb else [to_profile(frame, target) for frame in frames]), target.data)
+
+
+def _is_srgb(icc: IccLike) -> bool:
+    """Whether *icc* names sRGB, so the rendered pixels are written as they are."""
+    from ...._internal._color._icc_output import output_profile
+
+    return output_profile(icc).srgb
+
+
+def _image_document(pixels: Any) -> Document:
+    """A document sized to the pixels, holding them as one ``<image>``."""
+    from ....document import Document
+    from ....model.elements.structure import Image
+
+    rows, columns = pixels.shape
+    document = Document(columns, rows)
+    document.add(Image(pixels.rgba(), 0, 0, columns, rows))
+    return document
