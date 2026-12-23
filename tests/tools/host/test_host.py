@@ -30,8 +30,11 @@ def test_save_and_options(tmp_path: Path) -> None:
 def test_theme_role() -> None:
     doc = host.load(DRAWING)
     with pytest.raises(svg.errors.HostError, match="no role"):
-        host.apply_theme(doc, "dark", role="nope", selection=host.selected(doc, ["box"]))
-    assert host.apply_theme(doc, "dark", role="accent", selection=host.selected(doc, ["box"])).name == "dark"
+        host.apply_theme(doc, "dracula", role="nope", selection=host.selected(doc, ["box"]))
+    assert host.apply_theme(doc, "dracula", role="accent", selection=host.selected(doc, ["box"])).name == "dracula"
+    assert host.apply_theme(doc, "paper", color_scheme="dark").name == "paper" and doc.color_scheme == "dark"
+    with pytest.raises(svg.errors.HostError, match="color_scheme"):
+        host.apply_theme(doc, "paper", color_scheme="night")
 
 
 def test_missing_file() -> None:

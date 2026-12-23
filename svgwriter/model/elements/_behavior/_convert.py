@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from ...._internal._constants import SVG_NS, XLINK_NS
 from ...._internal._frames import spaced_box
+from ...._internal._raster_size import raster_size
 from ..core import Element, references_of
 from ._transformable import Transformable
 
@@ -292,6 +293,44 @@ class Convertible(Transformable):
 
         return spaced_box(cached_box(self, "visual", self._visual_bbox), self.parent)  # type: ignore[no-any-return]
 
+    @property
+    def layout_bbox(self) -> BBox | None:
+        """The box a parent layout measures this element by, in parent coordinates.
+
+        Stacks, grids and the other layouts place and space each child by this box. It is
+        :attr:`visual_bbox` unless the element says otherwise: a layout with a set size or a :attr:`box`
+        is held to that box on those axes, so its children's shadows paint outside it without moving its
+        neighbors, and a chart part takes the room its marks and labels need. An element class sets its
+        own by overriding ``_layout_bbox()``, which returns the box in parent coordinates or None.
+
+        Returns
+        -------
+        BBox or None
+            The box, or None when nothing is measured.
+
+        See Also
+        --------
+        visual_bbox : The box of what is painted.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 40, 20)
+        >>> card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+        >>> card.layout_bbox == card.visual_bbox
+        True
+        >>> held = svg.VStack(card, width=40, height=20)
+        >>> held.layout_bbox, held.visual_bbox
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=25.0))
+        """
+        from ...._internal._boxes import cached_box
+
+        return spaced_box(cached_box(self, "layout", self._layout_bbox), self.parent)  # type: ignore[no-any-return]
+
+    def _layout_bbox(self) -> BBox | None:
+        """Compute :attr:`layout_bbox`: :attr:`visual_bbox`, unless a class overrides this."""
+        return self.visual_bbox
+
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
         from ...._internal._tree import settle_parent
@@ -341,8 +380,8 @@ class Convertible(Transformable):
         scale : float, optional
             Pixels per user unit. Defaults to 1.0.
         pixels : (int, int) or int, optional
-            Exact output ``(columns, rows)``, or one int for a square; the
-            element is fitted and centered, and *scale* is ignored. Defaults to None.
+            Exact output ``(columns, rows)``, or one int for the longer side (the other follows the
+            element's aspect); the element is fitted and centered, and *scale* is ignored. Defaults to None.
         padding : float, optional
             Extra margin in user units. Defaults to 0.0.
         background : color, optional
@@ -384,7 +423,7 @@ class Convertible(Transformable):
             raise unsized_error(self, "; give it width and height or rasterize the document")  # type: ignore[arg-type]
         canvas = type(box)(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
         if pixels is not None:
-            canvas, scale = _fit(canvas, (pixels, pixels) if isinstance(pixels, int) else pixels)
+            canvas, scale = _fit(canvas, raster_size(pixels, canvas.width, canvas.height))
         return render_box(self, canvas, scale, background)
 
 

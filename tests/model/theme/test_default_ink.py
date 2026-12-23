@@ -32,7 +32,7 @@ def test_the_foreground_follows_the_theme():
     doc = _doc()
     doc.line(0, 10, 20, 10)
     light = doc.to_string()
-    doc.theme = "dark"
+    doc.theme = svg.themes.get("default").dark
     dark = doc.to_string()
     assert doc.theme.palette.foreground.hex in dark
     assert dark != light

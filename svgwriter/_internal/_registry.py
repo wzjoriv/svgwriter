@@ -7,6 +7,7 @@ from __future__ import annotations
 import builtins
 import difflib
 import functools
+import sys
 import warnings
 from collections.abc import Callable, Iterator
 from typing import Any, Concatenate, Generic, TypeVar, overload
@@ -31,6 +32,20 @@ def owner_of(item: object) -> str:
     if qualname is None:
         return f"a {type(item).__name__} ({item!r})"
     return f"{getattr(item, '__module__', None) or '?'}.{qualname}"
+
+
+def _module_of(item: object) -> str:
+    """The module *item* or its class is defined in."""
+    module = getattr(item, "__module__", None)
+    return module if isinstance(module, str) else type(item).__module__
+
+
+def _origin() -> str:
+    """The module of the nearest caller outside this file and outside any registry's own methods."""
+    frame = sys._getframe(1)
+    while frame is not None and (frame.f_code.co_filename == __file__ or isinstance(frame.f_locals.get("self"), Registry)):
+        frame = frame.f_back
+    return frame.f_globals.get("__name__", "?") if frame is not None else "?"
 
 
 def importing_library(item: object) -> bool:
@@ -69,7 +84,7 @@ class Registry(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> "dark" in svg.registry.theme.list(), svg.registry.theme.group
+    >>> "paper" in svg.registry.theme.list(), svg.registry.theme.group
     (True, 'svgwriter.theme')
     """
 
@@ -90,7 +105,11 @@ class Registry(Generic[T], Pictured):
         self._plugins_loaded = False
         self._loading = False
         self.renamed: dict[str, str] = {}
-        """Former built-in names and their current ones, named by the unknown-name error."""
+        """Former built-in names and their current ones, named by the unknown-name error; a value with ``=`` is
+        the whole new spelling (``"theme='paper', color_scheme='dark'"``)."""
+        self.origins: dict[str, str] = {}
+        """The module that registered each built-in entry, by name."""
+        self._user_origins: dict[str, str] = {}
         REGISTRIES.append(self)
 
     @overload
@@ -155,26 +174,33 @@ class Registry(Generic[T], Pictured):
             raise ValueError(f"{self.kind} name {name!r} is reserved: it is a method of the catalog "
                              f"(svg.<catalog>.{name}), so the entry could not be reached as an attribute; pick another name")
         if (self._loading or importing_library(item)) and name not in self.builtins:
-            return self._add_builtin(name, item)
+            return self._add_builtin(name, item, origin=_origin())
         self._builtins()
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:
-            built_in = " (built in)" if name in self.builtins and name not in self.user else ""
-            raise ValueError(f"{self.kind} {name!r} is already registered by {owner_of(current)}{built_in}; "
+            built_in = name in self.builtins and name not in self.user
+            owner = owner_of(current)
+            if built_in and getattr(current, "__qualname__", None) is None and name in self.origins:
+                owner = self.origins[name]
+            raise ValueError(f"{self.kind} {name!r} is already registered by {owner}{' (built in)' if built_in else ''}; "
                              "pass replace=True to replace it")
         self.user[name] = item
+        self._user_origins[name] = _origin()
         bump()
         return item
 
-    def _add_builtin(self, name: str, item: T) -> T:
-        """Store a built-in entry."""
+    def _add_builtin(self, name: str, item: T, *, origin: str | None = None) -> T:
+        """Store a built-in entry, noting the module that registered it."""
         self.builtins[name] = item
+        self.origins[name] = origin or _origin()
         return item
 
     def seal(self) -> None:
         """Make every entry registered so far a built-in one (called once the built-ins are imported)."""
         self.builtins.update(self.user)
+        self.origins.update({name: self._user_origins.get(name) or _module_of(item) for name, item in self.user.items()})
         self.user.clear()
+        self._user_origins.clear()
 
     def unregister(self, name: str) -> T:
         """Remove the entry registered as *name* and return it; a replaced built-in comes back.
@@ -257,7 +283,7 @@ class Registry(Generic[T], Pictured):
         return [*self.builtins, *(name for name in self.user if name not in self.builtins)]
 
     def _unknown(self, name: str) -> str:
-        """The message for an unknown *name*: the closest names (or every name, when there are few), and what adds one.
+        """The message for an unknown *name*: the closest names (or the first names and how many), and what adds one.
 
         Examples
         --------
@@ -266,12 +292,17 @@ class Registry(Generic[T], Pictured):
         "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
         if name in self.renamed and name not in self.user:
-            return f"unknown {self.kind} {name!r}; it is now {self.renamed[name]!r}"
+            now = self.renamed[name]
+            if "=" in now:
+                return f"{self.kind} {name!r} is now {now}"
+            return f"unknown {self.kind} {name!r}; it is now {now!r}"
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
         if not close and 0 < len(names) <= LIST_ALL_NAMES:
             hint = f"; it is one of {', '.join(map(repr, names))}"
+        elif not close and names:
+            hint = f"; there are {len(names)}, among them {', '.join(map(repr, names[:LIST_ALL_NAMES]))}"
         return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
 
     def _missing(self, name: str) -> UnknownNameError:
@@ -334,7 +365,7 @@ class Catalog(Generic[T], Pictured):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
-    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.dark``).
+    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.default.dark``).
 
     Parameters
     ----------
@@ -344,9 +375,9 @@ class Catalog(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.themes.get("dark") is svg.themes.dark is svg.registry.theme.get("dark")
+    >>> svg.themes.get("paper") is svg.themes.paper is svg.registry.theme.get("paper")
     True
-    >>> "dark" in svg.themes, hasattr(svg.themes, "register")
+    >>> "paper" in svg.themes, hasattr(svg.themes, "register")
     (True, False)
     """
 
@@ -382,7 +413,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("dark") is svg.themes.dark
+        >>> svg.themes.get("default").dark is svg.themes.default.dark
         True
         """
         return self._registry.get(name)
@@ -419,7 +450,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> "dark" in svg.themes.list()
+        >>> "paper" in svg.themes.list()
         True
         """
         return self._registry.list()

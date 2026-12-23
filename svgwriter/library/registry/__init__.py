@@ -6,7 +6,7 @@ materials register by decorator (bare, or with ``name=`` and ``replace=``), them
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
-(``svg.registry.profile(name, path)``), color ramps by a call (``svg.registry.ramp(ramp, name="heat")``), icons by decorator
+(``svg.registry.profile(name, path)``), colormaps by a call (``svg.registry.colormap(colormap, name="heat")``), icons by decorator
 (``@svg.registry.icon(name="brand.logo")``), events by a call
 (``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
@@ -14,7 +14,7 @@ taken name raises an error naming its owner, built-in presets included; ``replac
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
-``svg.formats``; registered ramps join ``svg.colors.ramps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
+``svg.formats``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
 :class:`~svgwriter.registry.Registry`).
 
 Example
@@ -27,10 +27,18 @@ Example
 >>> "lift" in svg.registry.animation.list()
 True
 >>> _ = svg.registry.animation.unregister("lift")
+
+The kinds come in four groups, listed by tag: ``"components"`` (things that reopen as themselves),
+``"presets"`` (ready-made looks and pieces), ``"effects"`` (what changes and moves them) and ``"platform"``
+(files, fonts, colors and rendering):
+
+>>> svg.registry.list("components")
+['component', 'icon']
 """
 
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
@@ -38,7 +46,7 @@ from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._registry import Registry
 from ...model.color import PROFILES as _PROFILES
 from ...model.color import SPACES as _SPACES
-from ...model.color.ramp import RAMP_REGISTRY as _RAMPS
+from ...model.color.colormap import COLORMAP_REGISTRY as _COLORMAPS
 
 animation: Final = _presets.ANIMATIONS
 shape: Final = _presets.SHAPES
@@ -57,7 +65,7 @@ converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
 color_space: Final = _SPACES
 profile: Final = _PROFILES
-ramp: Final = _RAMPS
+colormap: Final = _COLORMAPS
 shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
@@ -65,6 +73,7 @@ if TYPE_CHECKING:
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video._animation import RENDERERS as renderer
+    from ...motion.video._backends import VIDEO_BACKENDS as video_backend
     from ...tools.clipboard import ClipboardFormats
     from ...tools.project import Preset
     from ..icons import ICONS as icon
@@ -74,6 +83,53 @@ if TYPE_CHECKING:
     clipboard_format: ClipboardFormats
     project_preset: Registry[Preset]
 
+_TAGS: Final = {
+    "components": ("component", "icon"),
+    "presets": ("callout", "colormap", "gradient", "marker", "material", "pattern", "project_preset", "shape",
+                "shape3d", "size", "theme"),
+    "effects": ("animation", "effect", "event", "filter", "interaction", "interpolator", "path_effect"),
+    "platform": ("clipboard_format", "color_space", "converter", "font", "format", "profile", "renderer",
+                 "video_backend"),
+}
+"""The kinds of registry by tag."""
+
+
+def list(tag: str | None = None) -> builtins.list[str]:  # noqa: A001
+    """The kinds of registry, alphabetically: each is ``svg.registry.<kind>``.
+
+    Parameters
+    ----------
+    tag : str, optional
+        Only the kinds with this tag: ``"components"``, ``"presets"``, ``"effects"`` or ``"platform"``.
+        Defaults to None, every kind.
+
+    Returns
+    -------
+    list of str
+        The kind names.
+
+    Raises
+    ------
+    UnknownNameError
+        If *tag* is not one of the four.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.list("effects")[:3]
+    ['animation', 'effect', 'event']
+    >>> len(svg.registry.gradient.list()) > 0
+    True
+    """
+    if tag is None:
+        return sorted(kind for kinds in _TAGS.values() for kind in kinds)
+    if tag not in _TAGS:
+        from ..._internal._errors import UnknownNameError
+
+        raise UnknownNameError(f"unknown registry tag {tag!r}; the tags are {', '.join(map(repr, _TAGS))}")
+    return sorted(_TAGS[tag])
+
+
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
@@ -82,6 +138,7 @@ _LAZY: Final = {
     "icon": ("svgwriter.library.icons", "ICONS"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
+    "video_backend": ("svgwriter.motion.video._backends", "VIDEO_BACKENDS"),
 }
 
 __all__ = [
@@ -100,18 +157,20 @@ __all__ = [
     "icon",
     "interaction",
     "interpolator",
+    "list",
     "marker",
     "material",
     "path_effect",
     "pattern",
     "profile",
     "project_preset",
-    "ramp",
+    "colormap",
     "renderer",
     "shape",
     "shape3d",
     "size",
     "theme",
+    "video_backend",
 ]
 
 
@@ -130,6 +189,8 @@ def __getattr__(name: str) -> Any:
         return getattr(importlib.import_module(module_name), attribute)
     import difflib
 
+    if name == "ramp":
+        raise AttributeError("svg.registry.ramp is gone; use svg.registry.colormap", name=name)
     close = difflib.get_close_matches(name, __all__, n=1)
     hint = f"; it is svg.types.{_MOVED[name]}" if name in _MOVED else f"; did you mean {close[0]!r}?" if close else ""
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")

@@ -11,6 +11,7 @@ import numpy as np
 
 from .._internal._backend import lazy_backend, require
 from .._internal._constants import DEFAULT_QUALITY
+from .._internal._raster_size import raster_size
 from .._internal._render._rendering import view_matrix
 from ..model.attributes.viewbox import ViewBox
 from ..model.units.lengths import Length, Unit
@@ -188,7 +189,8 @@ def rasterize(
     scale : float, optional
         Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.
     pixels : (int, int) or int, optional
-        Exact output ``(columns, rows)``, or one int for a square; a ``viewBox`` drawing is fitted
+        Exact output ``(columns, rows)``, or one int for the longer side (the other follows the
+        drawing's aspect); a ``viewBox`` drawing is fitted
         into it and *scale* is ignored. Without a ``viewBox`` this is the
         viewport size in user units. Defaults to None.
     padding : float, optional
@@ -245,10 +247,8 @@ def rasterize_prepared(document: Document, *, scale: float = 1.0, pixels: tuple[
         padded = ViewBox(base.min_x - padding, base.min_y - padding, base.width + 2 * padding,
                          base.height + 2 * padding)
         box, width, height = padded, padded.width * unit, padded.height * unit
-    if isinstance(pixels, int):
-        pixels = (pixels, pixels)
     if pixels is not None:
-        columns, rows = pixels
+        columns, rows = raster_size(pixels, width, height)
         if box is None:
             width, height, scale = float(columns), float(rows), 1.0
         else:

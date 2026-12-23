@@ -276,8 +276,8 @@ class CharacterSelection:
             raise ValueError("the selection is empty, so it has no outline")
         text = self.ranges[0].text
         boxes = [box for run in self.ranges for box in run._boxes()]
-        data = sum((box.placed() for box in boxes), PathData()).transformed(text.matrix)
-        path = text._styled_path(data, boxes[0].source if boxes else None)
+        data = sum((box.placed(color_glyphs=True) for box in boxes), PathData()).transformed(text.matrix)
+        path = text._styled_path(data, boxes[0].source if boxes else None, authored=True)
         path.update(**kwargs)
         return path
 

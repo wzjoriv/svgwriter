@@ -141,8 +141,8 @@ class TestBroadcasting:
 
     def test_weights_and_amounts_as_arrays(self):
         t = np.linspace(0, 1, 6).reshape(2, 3)
-        ramp = svg.colors.red.mix("blue", t, space="oklab")
-        assert ramp.shape == (2, 3) and ramp[1, 2].hex == "#0000ff"
+        colormap = svg.colors.red.mix("blue", t, space="oklab")
+        assert colormap.shape == (2, 3) and colormap[1, 2].hex == "#0000ff"
         assert svg.colors.gray.lighten(np.array([0.1, 0.2])).hex.tolist() == [
             svg.colors.gray.lighten(0.1).hex, svg.colors.gray.lighten(0.2).hex]
 

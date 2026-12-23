@@ -4,11 +4,11 @@ Picture fallback for vector exports: elements with filters or masks drawn as emb
 
 from __future__ import annotations
 
-from typing import Final, Literal, get_args
+from typing import Any, Final, Literal, get_args
 
 from ..._internal._constants import PX_PER_INCH
 
-__all__ = ["FALLBACK_DPI", "Fallback", "effect_scale"]
+__all__ = ["FALLBACK_DPI", "Fallback", "effect_scale", "every_text"]
 
 Fallback = Literal["image", "drop"]
 """What a vector export does with filters and masks: draw a picture of the element, or drop the effect."""
@@ -53,3 +53,25 @@ def effect_scale(fallback: Fallback, dpi: float, units_per_inch: float = PX_PER_
     if not dpi > 0:
         raise ValueError(f"dpi must be positive, not {dpi!r}")
     return dpi / units_per_inch if fallback == "image" else None
+
+
+def every_text(text: Any) -> bool:
+    """Whether a text stays text in the export: always, for formats that write every text as real text.
+
+    Parameters
+    ----------
+    text : Text
+        The text element of the render tree.
+
+    Returns
+    -------
+    bool
+        True.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._fallback import every_text
+    >>> every_text(None)
+    True
+    """
+    return True

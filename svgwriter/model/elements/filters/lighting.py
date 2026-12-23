@@ -35,7 +35,7 @@ def _num(element: CoreAttributes, name: str, default: float = 0.0) -> float:
     return float(element.get(name, default))
 
 
-class LightSource(CoreAttributes, ABC, category=Category.LIGHT_SOURCE, content=ContentModel.ELEMENTS):
+class LightSource(CoreAttributes, ABC, category=Category.LIGHT_SOURCE, content_model=ContentModel.ELEMENTS):
     """Abstract light source; the child of a lighting primitive.
 
     Parameters

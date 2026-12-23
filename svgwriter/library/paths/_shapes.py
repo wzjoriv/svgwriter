@@ -283,7 +283,7 @@ def arrow(
     head: NumbersLike = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="arrow.line", ends=True)
+@shape(role="arrow.line", ends=True, sample={"x1": 10, "y1": 50, "x2": 90, "y2": 50})
 def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD_SIZE, **kwargs: Any) -> Path:
     """Build a line with an open arrowhead at ``(x2, y2)``.
 
@@ -386,7 +386,7 @@ def regular_polygon(
     parametric: bool = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(centered=("radius", "sides"))
+@shape(centered=("radius", "sides"), sample={"cx": 50, "cy": 50, "radius": 40, "sides": 6})
 def regular_polygon(
     cx: float,
     cy: float,

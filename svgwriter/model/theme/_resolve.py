@@ -51,7 +51,12 @@ def _reference(theme: Theme, where: str, path: str) -> object:
             return theme.fonts.lookup(rest)
         except ThemeError:
             raise ThemeError(f"{where}: unknown reference {{{path}}}") from None
-    raise ThemeError(f"{where}: unknown reference {{{path}}}; use {{palette.name}} or {{fonts.name}}")
+    if section in ("dimensions", "motion"):
+        from ._typed import reference_lookup
+
+        return reference_lookup(theme, where)(path)
+    raise ThemeError(f"{where}: unknown reference {{{path}}}; use {{palette.name}}, {{fonts.name}}, "
+                     "{dimensions.name} or {motion.name}")
 
 
 def resolve_value(theme: Theme, where: str, value: object) -> object:

@@ -12,6 +12,8 @@ import svgwriter as svg
 
 ELEVATION = ("card", "raised", "overlay")
 BUILTINS = svg.themes.list()
+NOIR = svg.themes.get("paper").dark
+SIDES = [svg.themes.get(name).side(scheme) for name in BUILTINS for scheme in ("light", "dark")]
 
 
 def _page(theme: str | svg.Theme) -> svg.Document:
@@ -26,15 +28,14 @@ def _filtered(out: str, tag: str) -> list[str]:
     return [line for line in out.splitlines() if f"<{tag}" in line and "filter=" in line]
 
 
-@pytest.mark.parametrize("name", BUILTINS)
-def test_every_builtin_has_the_elevation_roles(name: str) -> None:
-    theme = svg.themes.get(name)
+@pytest.mark.parametrize("theme", SIDES, ids=lambda theme: theme.label)
+def test_every_builtin_has_the_elevation_roles(theme: svg.Theme) -> None:
     for role in ELEVATION:
         assert theme.style(role)["fill"]
 
 
 def test_elevation_levels_rise() -> None:
-    light = svg.themes.get("light")
+    light = svg.themes.get("default")
     assert [light.effect(role) for role in ELEVATION] == [{"name": "elevation", "level": level} for level in (1, 2, 3)]
     offsets = [[child.get("dy") for child in svg.filters.elevation(level) if child.tag == "feOffset"]
                for level in (1, 3)]
@@ -44,19 +45,19 @@ def test_elevation_levels_rise() -> None:
 def test_the_ambient_layer_is_scaled_inside_the_filter() -> None:
     lifted = svg.filters.elevation()
     assert [child.tag for child in lifted].count("feColorMatrix") == 1
-    out = _page("light").to_string()
+    out = _page("default").to_string()
     assert ".role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }" in out
 
 
 def test_text_keeps_being_text_under_a_role_effect() -> None:
-    out = _page("noir").to_string()
+    out = _page(NOIR).to_string()
     assert _filtered(out, "text") and "<text" in out and "Results" in out
 
 
 def test_a_theme_swap_replaces_and_removes_role_effects() -> None:
-    doc = _page("noir")
+    doc = _page(NOIR)
     assert len(_filtered(doc.to_string(), "text")) == 1 and len(_filtered(doc.to_string(), "circle")) == 1
-    doc.theme = "light"
+    doc.theme = "default"
     out = doc.to_string()
     assert not _filtered(out, "text") and not _filtered(out, "circle") and len(_filtered(out, "rect")) == 1
     doc.theme = "print"
@@ -69,7 +70,7 @@ def test_a_theme_swap_replaces_and_removes_role_effects() -> None:
 
 def test_a_layout_background_floats_on_its_role() -> None:
     stack = svg.VStack(svg.text("Storage"), svg.text("42 GB"), padding=12, shadow='raised')
-    doc = svg.Document(theme="light")
+    doc = svg.Document(theme="default")
     doc += stack
     out = doc.to_string()
     assert len(_filtered(out, "rect")) == 1 and 'stdDeviation="5"' in out
@@ -90,7 +91,7 @@ def test_a_path_effect_redraws_a_layout_background_at_its_final_size() -> None:
 
 
 def test_role_effects_round_trip_through_toml() -> None:
-    theme = svg.themes.get("light").replace(name="fx", roles={
+    theme = svg.themes.get("default").replace(name="fx", roles={
         "title": {"effect": {"name": "long_shadow", "length": 4}},
         "card": {"effect": {"name": "elevation", "level": 2}},
         "accent": {"effect": "none"},
@@ -117,8 +118,8 @@ class Panel(svg.Group):
         self.add(svg.text(label, x=8, y=20).as_role("title"))
 
 
-@pytest.mark.parametrize("theme", ["light", "paper", "noir", "brutalist"])
-def test_a_component_with_role_effects_reopens_after_notebook_display(theme: str) -> None:
+@pytest.mark.parametrize("theme", ["default", "paper", NOIR, "brutalist"])
+def test_a_component_with_role_effects_reopens_after_notebook_display(theme: str | svg.Theme) -> None:
     panel = Panel("A")
     doc = svg.Document(120, 60, theme=theme)
     doc.add(panel).translate(10, 10)
@@ -130,17 +131,16 @@ def test_a_component_with_role_effects_reopens_after_notebook_display(theme: str
 
 
 def test_the_swatch_sheet_shows_role_effects() -> None:
-    doc = svg.Document(theme="light")
-    doc.add(svg.themes.get("noir"))
+    doc = svg.Document(theme="default")
+    doc.add(svg.themes.get("paper").dark)
     out = doc.to_string()
     assert out.count("<filter") >= 4
-    assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep noir's color
+    assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep Noir's color
 
 
-@pytest.mark.parametrize("name", BUILTINS)
+@pytest.mark.parametrize("theme", SIDES, ids=lambda theme: theme.label)
 @pytest.mark.parametrize("role", ELEVATION)
-def test_text_on_elevated_fills_meets_wcag_aa(name: str, role: str) -> None:
-    theme = svg.themes.get(name)
+def test_text_on_elevated_fills_meets_wcag_aa(theme: svg.Theme, role: str) -> None:
     ground = theme.style(role)["fill"]
     for text, least in (("text", 4.5), ("caption", 4.5), ("link", 4.5), ("title", 3.0)):
         low, high = sorted((theme.style(text)["fill"].luminance, ground.luminance))

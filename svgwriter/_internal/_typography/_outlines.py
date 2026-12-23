@@ -88,19 +88,22 @@ class _Pen:
 def _font_units(font: Any, glyph: int) -> tuple[Any, float] | None:
     """The outline of *glyph* in font units read from the font file by HarfBuzz, with the units per em.
 
-    None without ``uharfbuzz`` and for color fonts, whose color glyphs skia leaves without an outline. The points are the file's own, so the outline is the same on every
-    platform; skia's paths come back rounded to 1/4096 em where FreeType makes them.
+    None without ``uharfbuzz``, for a color glyph (drawn by its layers, not its plain outline) and for a glyph
+    the file draws no outline for. The points are the file's own, so the outline is the same on every
+    platform, the layer glyphs of color fonts included; skia's paths come back rounded to 1/4096 em where
+    FreeType makes them.
     """
+    from ._color_tables import glyph_kind
     from ._fonts import color_font
     from ._shaping import harfbuzz, hb_font
 
     typeface = font.getTypeface()
-    if harfbuzz() is None or color_font(typeface):
+    if harfbuzz() is None or (color_font(typeface) and glyph_kind(typeface, glyph) is not None):
         return None
     shaper, upem = hb_font(typeface)[:2]
     pen = _Pen()
     shaper.draw_glyph_with_pen(glyph, pen)
-    return pen.path, float(upem or DEFAULT_EM)
+    return (pen.path, float(upem or DEFAULT_EM)) if pen.path.countVerbs() else None
 
 
 def _unit_outline(font: Any, glyph: int) -> _Outline | None:

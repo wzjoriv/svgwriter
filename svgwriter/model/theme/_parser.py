@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import TypeAlias
 
@@ -27,6 +27,7 @@ from ..color.color import parse_color
 from ._constants import (
     BOOLEAN_WORDS,
     COMPARISONS,
+    COMPUTED_COLORS,
     EXPONENT_RE,
     EXPRESSION_CACHE_SIZE,
     EXPRESSION_UNITS,
@@ -34,6 +35,7 @@ from ._constants import (
     MAX_EXPRESSION_DEPTH,
     MAX_EXPRESSION_LENGTH,
     MAX_MAGNITUDE,
+    PLAIN_FUNCTIONS,
     UNSUPPORTED_OPERATORS,
 )
 from ._functions import Value, arity
@@ -52,9 +54,10 @@ class Literal:
 
 @dataclass(frozen=True)
 class Reference:
-    """A ``{section.name}`` reference, by its dotted path."""
+    """A ``{section.name}`` reference, by its dotted path, and its column in the expression."""
 
     path: str
+    column: int = field(default=0, compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -76,10 +79,11 @@ class Binary:
 
 @dataclass(frozen=True)
 class Call:
-    """A call of a function from the table, or of ``if``."""
+    """A call of a function from the table, or of ``if``, and its column in the expression."""
 
     name: str
     arguments: tuple[Node, ...]
+    column: int = field(default=0, compare=False, repr=False)
 
 
 Node: TypeAlias = "Literal | Reference | Unary | Binary | Call"
@@ -94,7 +98,7 @@ def check_magnitude(value: float) -> float:
 
 def _describe(token: Token) -> str:
     if token.kind == "end":
-        return "unexpected end of expression"
+        return f"unexpected end of expression at column {token.column}"
     if token.text in UNSUPPORTED_OPERATORS:
         return UNSUPPORTED_OPERATORS[token.text]
     return f"unexpected {token.text!r} at column {token.column}"
@@ -203,7 +207,7 @@ class _Parser:
         if token.kind == "color":
             return Literal(_color(token))
         if token.kind == "reference":
-            return Reference(token.text)
+            return Reference(token.text, token.column)
         if token.kind == "(":
             node = self.expression()
             self._expect(")")
@@ -226,12 +230,41 @@ class _Parser:
             arguments.append(self.expression())
             while self._accept(","):
                 arguments.append(self.expression())
+            if self._token.kind == "end":
+                what = "color function" if name.text in COMPUTED_COLORS else f"call of {name.text}()"
+                raise ExpressionError(f"unclosed {what} at column {name.column}")
             self._expect(")")
         low, high = limits
         if not low <= len(arguments) <= high:
             expected = str(low) if low == high else f"{low} to {high}"
             raise ExpressionError(f"{name.text}() takes {expected} arguments, got {len(arguments)}")
-        return Call(name.text, tuple(arguments))
+        if name.text in PLAIN_FUNCTIONS:
+            _check_plain(name.text, arguments)
+        return Call(name.text, tuple(arguments), name.column)
+
+
+def _literals(node: Node) -> list[Literal]:
+    """The literals in *node*, in reading order."""
+    if isinstance(node, Literal):
+        return [node]
+    if isinstance(node, Unary):
+        return _literals(node.operand)
+    if isinstance(node, Binary):
+        return _literals(node.left) + _literals(node.right)
+    if isinstance(node, Call):
+        return [found for argument in node.arguments for found in _literals(argument)]
+    return []
+
+
+def _check_plain(name: str, arguments: list[Node]) -> None:
+    """Raise ExpressionError when an argument of the plain-number function *name* carries a unit."""
+    for argument in arguments:
+        for literal in _literals(argument):
+            if literal.unit == "%":
+                raise ExpressionError(f"{name}(): takes plain numbers; write {float(literal.value) / 100:g}, "  # type: ignore[arg-type]
+                                      f"not {literal.value:g}%")
+            if literal.unit:
+                raise ExpressionError(f"{name}() takes plain numbers, not {literal.unit!r}")
 
 
 def _number(token: Token) -> int | float:

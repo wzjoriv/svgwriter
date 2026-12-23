@@ -12,7 +12,7 @@ from svgwriter.model.theme._expression import evaluate, is_expression
 
 pytestmark = pytest.mark.pure
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 SIZES = {"fonts.sizes.text": 14.0, "fonts.sizes.caption": 11.0}
 
 
@@ -65,7 +65,7 @@ class TestColors:
     def test_builtin_derived_entries(self) -> None:
         sources = LIGHT.palette.sources
         assert sources["on_primary"] == "=readable({palette.primary}, {palette.background}, {palette.foreground})"
-        assert LIGHT.palette.on_primary.hex == "#ffffff" and svg.themes.get("dark").palette.on_primary.hex == "#042f2e"
+        assert LIGHT.palette.on_primary.hex == "#ffffff" and svg.themes.get("default").dark.palette.on_primary.hex == "#042f2e"
         assert LIGHT.palette.border == LIGHT.palette.foreground.mix(LIGHT.palette.background, 0.7)
         assert LIGHT.palette.shadow == LIGHT.palette.foreground.with_alpha(0.2)
 

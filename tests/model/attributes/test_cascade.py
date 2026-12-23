@@ -109,7 +109,7 @@ def test_inline_values_keep_winning_when_resolved_inside_frozen_rules():
 @pytest.mark.parametrize("role", ["box", "raised"])
 def test_own_text_weight_beats_its_role_in_raster_output(role: str) -> None:
     def ink(weight: int) -> float:
-        doc = svg.Document(200, 60, theme="light")
+        doc = svg.Document(200, 60, theme="default")
         doc += svg.text("Forest", x=5, y=30, font_weight=weight).as_role("caption")
         doc += svg.rect(0, 40, 10, 10).as_role(role)    # "raised" has a theme effect
         return float(doc.rasterize(scale=2)[..., 3].sum())

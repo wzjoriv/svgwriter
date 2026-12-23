@@ -81,10 +81,10 @@ ring.center = (190, 30)
 | Charts | `svg.charts.Bar`, `Line`, `Area`, `Scatter`, `Histogram`, `Pie` and `Donut` from lists, dicts, numpy or pandas; real text, theme colors, `highlight=`, and `chart.data = new` redraws ([Charts](https://wzjoriv.github.io/svgwriter/stable/guides/charts.html)) |
 | Equations | `svg.latex(r"e^{i\pi} + 1 = 0")`, MathML and AsciiMath as real outlines, with or without a TeX install ([Equations](https://wzjoriv.github.io/svgwriter/stable/guides/equations.html)) |
 | 3D | `svg.scene3d`: meshes, cameras and materials drawn as vector paths with correct overlaps; saved files reopen as live views (`pip install "pysvgwriter[3d]"`) ([3D](https://wzjoriv.github.io/svgwriter/stable/guides/3d.html)) |
-| Themes | `svg.Theme` palettes and role styles with `el.as_role("box")`; light, dark, sketch, paper and more built in; TOML theme files ([Themes](https://wzjoriv.github.io/svgwriter/stable/guides/themes.html)) |
+| Themes | `svg.Theme` palettes, sizes and role styles with `el.as_role("box")`; default, paper, dracula, sketch and more built in, each with a light and a dark side (`color_scheme="dark"`, or `"auto"` to follow the viewer); TOML theme files ([Themes](https://wzjoriv.github.io/svgwriter/stable/guides/themes.html)) |
 | Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()` (or `marker_end="arrow"`), 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/stable/guides/presets.html)) |
-| Icons | `svg.icon("rain")`: about 60 weather, interface and arrow icons on one 24-unit grid in the current color, with solid variants and named parts to animate ([Icons](https://wzjoriv.github.io/svgwriter/stable/guides/icons.html)) |
-| Device frames | `svg.frames.phone(screen)` and `svg.frames.browser(page, url=, tabs=)` put a drawing in a phone or a browser window, fitted and clipped to the screen, themed and dark-ready ([Device frames](https://wzjoriv.github.io/svgwriter/stable/guides/frames.html)) |
+| Icons | `svg.icon("rain")`: about 300 icons in 19 sets (interface, media, devices, travel, weather and more) on one 24-unit grid in the current color, with solid variants and named parts to animate ([Icons](https://wzjoriv.github.io/svgwriter/stable/guides/icons.html)) |
+| Mockups | `svg.mockups.Phone(screen)` and `svg.mockups.Browser(page, address=, tabs=)` put a drawing in a phone or a browser window, fitted and clipped to the screen, themed and dark-ready ([Mockups](https://wzjoriv.github.io/svgwriter/stable/guides/mockups.html)) |
 | Effects | `shape.effect("neon")`, `text[4:9].effect("fire")`: glass, sticker, neon, smoke and more; text stays text; animated for GIF and video ([Filters](https://wzjoriv.github.io/svgwriter/stable/guides/filters.html)) |
 | Animation | SMIL and `el.animate` presets, `svg.video.Scene` rendered to SVG, GIF or video, letter-by-letter `stagger`, soft `wipe_in`/`wipe_out`, `svg.ops.interpolate(a, b, t)` morphs ([Animation](https://wzjoriv.github.io/svgwriter/stable/guides/animation.html)) |
 | Widgets | `svg.explore(fn)` and `element.explore()` with sliders and toggles in a notebook or a browser tab, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/stable/guides/widgets.html)) |
@@ -109,8 +109,8 @@ The [`tutorial/`](https://wzjoriv.github.io/svgwriter/stable/tutorial/) is a cou
 Formats are found by name or file extension: `doc.save("figure.pdf")`, `svg.Document.open("figure.pdf")`,
 `doc.export("eps")` for bytes.
 
-- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
-- **Out only:** Excel.
+- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, draw.io, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
+- **Out only:** Excel and EMF.
 - **In only:** Markdown, plain text, Graphviz DOT, Mermaid, PlantUML, D2 and LaTeX math (`svg.latex(...)`).
 
 ```python
@@ -119,6 +119,7 @@ doc.save("figure.tex", standalone=True)        # TikZ picture
 doc.save("icon.ico", sizes=(16, 32, 48), padding=4)
 doc.save("sketch.excalidraw")                  # write one, then read it back
 svg.Document.open("sketch.excalidraw").save("sketch.svg")
+doc.save("flow.drawio")                        # editable draw.io cells, connectors glued to shapes
 ```
 
 What each format keeps and its options are in the [Export and import guide](https://wzjoriv.github.io/svgwriter/stable/guides/export.html). Office output needs `pip install "pysvgwriter[office]"`.

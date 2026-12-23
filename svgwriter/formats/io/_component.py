@@ -5,7 +5,8 @@ An element whose class is a component (see ``svgwriter._internal._component``) i
 draws plus four attributes in the svgwriter namespace: ``svgwriter:component`` (the saved class name),
 ``svgwriter:bases`` (its component ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
 JSON) and ``svgwriter:hash`` (a fingerprint of the plain content). Saving rebuilds the object from the
-parameters first and records nothing when the rebuilt object draws differently; opening rebuilds it only
+parameters first and records nothing when the rebuilt object draws differently (with a warning when its
+drawing was edited after it was drawn, other than through ``parts``); opening rebuilds it only
 when the fingerprint still matches and the rebuilt object draws exactly what the file shows. Every other
 case opens the plain SVG, so the drawing never changes.
 """
@@ -33,6 +34,7 @@ from ..._internal._component import (
     FunctionComponent,
     Maker,
     constructor_signature,
+    core_class,
     current_parameters,
     find_maker,
     maker_of,
@@ -54,15 +56,16 @@ from ..._internal._constants import (
     SVG_NS,
     URL_REFERENCE_RE,
 )
-from ..._internal._errors import ComponentWarning
+from ..._internal._errors import ComponentWarning, UnknownNameError
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
+from ..._internal._losses import outside_stacklevel
 from ..._internal._numbers import format_number
-from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, saved_edits
+from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, edited, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
-from ...model.color.ramp import Ramp
+from ...model.color.colormap import Colormap
 from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
@@ -352,8 +355,8 @@ class _Encoder:
             return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
         if isinstance(value, Length):
             return {"$length": [value.value, value.unit.value]}
-        if isinstance(value, Ramp):
-            return {"$ramp": [self.encode(color, depth + 1) for color in value.colors], "stops": list(value.stops),
+        if isinstance(value, Colormap):
+            return {"$colormap": [self.encode(color, depth + 1) for color in value.colors], "stops": list(value.stops),
                     "space": value.space, "name": value.name}
         raise _Unsupported(_describe(value))
 
@@ -426,13 +429,13 @@ class _Decoder:
             from ...model.units import length
 
             return length(float(body[0]), str(body[1]))
-        if tag == "$ramp" and isinstance(body, list):
+        if tag in ("$colormap", "$ramp") and isinstance(body, list):
             try:
                 space = {"space": str(value["space"])} if "space" in value else {}
-                return Ramp([self.decode(color, depth + 1) for color in body], value.get("stops"),
+                return Colormap([self.decode(color, depth + 1) for color in body], value.get("stops"),
                             name=value.get("name"), **space)
             except (TypeError, ValueError) as error:
-                raise _Damaged(f"a ramp is not valid: {error}") from None
+                raise _Damaged(f"a colormap is not valid: {error}") from None
         raise _Damaged(f"unknown value {tag!r}")
 
 
@@ -622,6 +625,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         finally:
             set_generation(marker)  # the rebuilt copies are thrown away; the tree itself did not change
         if not verified and not any(id(parent) in component_ids for parent in _parents(element)):
+            if edited(element):
+                notes.add(_edited_note(_label(cls), core_class(type(element)).__name__))
             continue
         names = COMPONENTS.lineage(cls)
         data: list[tuple[str, str]] = [("component", names[0])]
@@ -639,12 +644,18 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     return kept
 
 
+def _edited_note(label: str, core: str) -> str:
+    return (f"{label} was edited after it was drawn (a drawn child changed), so it no longer matches its "
+            f"parameters; it was saved as plain SVG with the edits kept and opens as a plain {core}. Edit its "
+            "named parts through .parts to keep it a component, or save .plain() to make it plain on purpose.")
+
+
 def warn_notes(notes: set[str] | Counter[str]) -> None:
     """Emit each collected note once as a :class:`ComponentWarning` (with a count when several)."""
     counts = notes if isinstance(notes, Counter) else Counter(notes)
     for message, count in sorted(counts.items()):
         suffix = f" ({count} objects)" if count > 1 else ""
-        warnings.warn(message + suffix, ComponentWarning, stacklevel=4)
+        warnings.warn(message + suffix, ComponentWarning, stacklevel=outside_stacklevel())
 
 
 def _version(uri: str) -> int | None:
@@ -754,11 +765,15 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     if not candidates:
         return _Reopened(None, False, _missing(names[0], plain))
     first: _Reopened | None = None
+    gone: str | None = None
     for name, cls in candidates:
         try:
             rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
             same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node)
+        except UnknownNameError as error:
+            gone = gone or str(error)
+            continue
         except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
             continue
         note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None
@@ -766,6 +781,9 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
             return _Reopened(rebuilt, True, note)
         if first is None:
             first = _Reopened(rebuilt, False, note)
+    if gone is not None and first is None:
+        return _Reopened(None, False, f"{label} names something this program does not have ({gone}); it opened as "
+                                      f"{plain}, exactly as drawn.")
     differs = (f"{label} draws differently in this program than when it was saved; it opened as {plain}, "
                "exactly as drawn.")
     return _Reopened(first.rebuilt if first else None, False, differs)

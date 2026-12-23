@@ -61,9 +61,7 @@
   "reportArgumentType": 1
  },
  "tests/_internal/_typography/test_emoji.py": {
-  "reportArgumentType": 4,
-  "reportAttributeAccessIssue": 4,
-  "reportOperatorIssue": 3
+  "reportAttributeAccessIssue": 4
  },
  "tests/_internal/test_boxes.py": {
   "reportOptionalMemberAccess": 2
@@ -129,7 +127,7 @@
   "reportArgumentType": 3
  },
  "tests/formats/export/_raster/test_raster_formats.py": {
-  "reportArgumentType": 6,
+  "reportArgumentType": 5,
   "reportOperatorIssue": 1,
   "reportOptionalMemberAccess": 1
  },
@@ -573,8 +571,7 @@
   "reportOptionalMemberAccess": 73
  },
  "tests/model/theme/test_dark.py": {
-  "reportArgumentType": 1,
-  "reportOptionalMemberAccess": 3
+  "reportArgumentType": 1
  },
  "tests/model/theme/test_elevation.py": {
   "reportArgumentType": 1,
@@ -674,9 +671,6 @@
  },
  "tests/ops/_filters/test_precision.py": {
   "reportArgumentType": 2
- },
- "tests/ops/test_along.py": {
-  "reportArgumentType": 1
  },
  "tests/ops/test_color_profiles.py": {
   "reportArgumentType": 1,

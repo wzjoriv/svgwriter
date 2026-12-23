@@ -13,6 +13,7 @@ png = { expected_losses = ["hover", "links"] }
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]
 stills = [
-    {city = "Alder Bay"},
+    {place = "Lahore, Pakistan"},
+    {place = "Baní, Peravia, Dominican Republic"},
     {speed = 2.0, rain = false},
 ]

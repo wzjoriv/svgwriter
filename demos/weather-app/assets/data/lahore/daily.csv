@@ -1,0 +1,8 @@
+day,condition,low,high,rain
+Today,sunny,27,40,10
+Wed,partly,28,39,10
+Thu,storm,27,36,60
+Fri,rain,26,33,70
+Sat,partly,26,35,20
+Sun,sunny,27,38,0
+Mon,sunny,28,40,0

@@ -1,5 +1,6 @@
 """
-Video in the browser: frames encoded by the page's WebCodecs ``VideoEncoder`` and written into WebM or MP4 here.
+Video in the browser, the WebCodecs video backend: frames encoded by the page's ``VideoEncoder`` and written into
+WebM or MP4 here, and files read back through its ``VideoDecoder`` (see ``_webcodecs_read``).
 
 The encoder is reached through a :class:`WebCodecs` adapter on plain Python data, so a stand-in can replace the
 browser in tests. Encoding is asynchronous (the page hands back each encoded frame later), so this is the one
@@ -11,28 +12,36 @@ from __future__ import annotations
 import asyncio
 import math
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
 
 from ..._internal._codecs._chunks import MICROSECONDS, VideoChunk
+from ._backends import VideoBackend
 from ._constants import (
+    ASYNC_SAVE,
     AVC_LEVELS,
     AVC_PROFILES,
     ENCODE_QUEUE_LIMIT,
     KEY_FRAME_SECONDS,
     MACROBLOCK,
+    OPAQUE,
     QUEUE_PAUSE,
     VIDEO_BITS_PER_PIXEL,
+    VIDEO_READ,
     VP9_LEVELS,
     WEB_CODECS,
+    WEB_VIDEO_CONTAINERS,
+    WEBCODECS,
 )
-from ._frames import Frame, frame_rgba, same_size
+from ._frames import Frame, frame_rgba, padded, same_size
 
 if TYPE_CHECKING:
     import numpy as np
 
-__all__ = ["Plan", "WebCodecs", "WebEncoder", "encode_web_video", "install", "plans", "web_codecs"]
+    from ._sources import Source
 
-OPAQUE = 255
+__all__ = ["Plan", "WebCodecs", "WebCodecsVideo", "WebEncoder", "encode_web_video", "install", "plans", "web_codecs"]
 
 
 class WebEncoder(Protocol):
@@ -160,18 +169,6 @@ async def _choose(codecs: WebCodecs, container: str, width: int, height: int, fp
                        f"(tried {', '.join(tried)}); save .webm, .gif or .apng instead")
 
 
-def _padded(rgba: np.ndarray, rows: int, columns: int) -> np.ndarray:
-    """*rgba* grown to *rows* by *columns* with black, as H.264's 4:2:0 frames need even sides."""
-    import numpy as np
-
-    if rgba.shape[:2] == (rows, columns):
-        return rgba
-    grown = np.zeros((rows, columns, rgba.shape[2]), np.uint8)
-    grown[..., 3] = OPAQUE
-    grown[:rgba.shape[0], :rgba.shape[1]] = rgba
-    return grown
-
-
 def _mux(plan: Plan, container: str, chunks: list[VideoChunk], description: bytes | None, width: int,
          height: int, fps: float, alpha: bool) -> bytes:
     if container == "webm":
@@ -245,7 +242,7 @@ async def encode_web_video(frames: Iterable[Frame], container: str, fps: float,
         for index, frame in enumerate(same_size(stream, first)):
             rgba = pixels if index == 0 else frame_rgba(frame)
             start = round(index * MICROSECONDS / fps)
-            encoder.encode(_padded(rgba, rows, columns), start, round((index + 1) * MICROSECONDS / fps) - start,
+            encoder.encode(padded(rgba, rows, columns), start, round((index + 1) * MICROSECONDS / fps) - start,
                            index % key_every == 0)
             while encoder.queued() > ENCODE_QUEUE_LIMIT:
                 await asyncio.sleep(QUEUE_PAUSE)
@@ -255,3 +252,55 @@ async def encode_web_video(frames: Iterable[Frame], container: str, fps: float,
     if not chunks:
         raise RuntimeError("the browser's video encoder returned no frames")
     return _mux(plan, container, chunks, description, columns, rows, fps, config["alpha"] == "keep")
+
+
+@dataclass(frozen=True)
+class WebCodecsVideo(VideoBackend):
+    """Video through the browser's WebCodecs: MP4 and WebM encoded and decoded by the page.
+
+    Frames go through the page's ``VideoEncoder`` and ``VideoDecoder``; the files themselves are written and
+    taken apart in Python. It runs where the page has them (Pyodide in a browser or a worker); elsewhere it is
+    skipped. Encoding and decoding are asynchronous, so ``await doc.save_async(path)`` and
+    ``await footage.load_async()`` wait for them; synchronous calls can only under JavaScript Promise
+    Integration.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> web = svg.video.backends.webcodecs
+    >>> web.usable(), web.supports("write .webm"), web.supports("read .mp4"), web.supports("write .gif")
+    (False, True, True, False)
+    """
+
+    name = WEBCODECS
+    title = "the browser's WebCodecs"
+    writes = frozenset(WEB_VIDEO_CONTAINERS)
+    reads = frozenset(WEB_VIDEO_CONTAINERS)
+    waits = True
+
+    def usable(self, need: str | None = None) -> bool:
+        from ._webcodecs_read import web_decoders
+
+        if need is None:
+            return web_codecs() is not None or web_decoders() is not None
+        return (web_decoders() if need.startswith(VIDEO_READ) else web_codecs()) is not None
+
+    def check(self, need: str) -> None:
+        if not self.usable(need):
+            part = "VideoDecoder" if need.startswith(VIDEO_READ) else "VideoEncoder"
+            raise RuntimeError(f"{need.partition(' ')[2]} video through WebCodecs needs the page's {part}, "
+                               "which is not here (WebCodecs runs in a browser, through Pyodide)")
+
+    def write(self, frames: Iterable[Frame], path: Path, fps: float) -> Path:
+        from ..._internal._platform import wait
+
+        return wait(lambda: self.write_async(frames, path, fps), f"encoding {path.suffix} video", ASYNC_SAVE)
+
+    async def write_async(self, frames: Iterable[Frame], path: Path, fps: float) -> Path:
+        path.write_bytes(await encode_web_video(frames, WEB_VIDEO_CONTAINERS[path.suffix.lower()], fps))
+        return path
+
+    def read(self, path: Path) -> Source:
+        from ._webcodecs_read import WebCodecsSource
+
+        return WebCodecsSource(path)

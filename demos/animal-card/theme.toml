@@ -1,6 +1,6 @@
 # The card's look: white card stock, slate ink and the font of the card text; the page around it stays clear.
 name = "animal-card"
-extends = "light"
+extends = "default"
 
 [palette]
 surface = "#ffffff"        # the card stock

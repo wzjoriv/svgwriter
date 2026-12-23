@@ -240,9 +240,9 @@ doc.add(board).translate(16, 16)
 
 ### Color bars
 
-`svg.charts.ColorBar` is the key of a [color ramp](colors-and-images.md#ramps): a bar of its colors with tick
-labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a ramp, a
-registered ramp's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the ramp's
+`svg.charts.ColorBar` is the key of a [colormap](colors-and-images.md#colormaps): a bar of its colors with tick
+labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
+registered colormap's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the colormap's
 own stops by default); `direction="vertical"` stands it up with the labels to its right. A scatter colored by
 values gives its own bar with `chart.colorbar()`:
 
@@ -250,7 +250,7 @@ values gives its own bar with `chart.colorbar()`:
 import numpy as np
 import svgwriter as svg
 
-heat = svg.colors.Ramp(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
+heat = svg.colors.Colormap(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
 rng = np.random.default_rng(3)
 x, y = rng.normal(size=(2, 400))
 scatter = svg.charts.Scatter(x, y, color=10 + 8 * x, colormap=heat)
@@ -309,7 +309,7 @@ import svgwriter as svg
 doc = svg.Document(380, 240)
 doc.rect(0, 0, 380, 240).as_role("background")
 doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
-doc.theme = svg.themes.get("dark")      # the same chart, dark
+doc.theme = svg.themes.get("default").dark      # the same chart, dark
 ```
 
 ## Many points

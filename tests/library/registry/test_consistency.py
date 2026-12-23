@@ -16,7 +16,7 @@ from svgwriter._internal._previews import _registry_sample
 from svgwriter._internal._registry import Registry
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
-KINDS = sorted(svg.registry.__all__)
+KINDS = svg.registry.list()
 
 CATALOGS: dict[str, Callable[[], Any]] = {
     "animation": lambda: svg.animations,
@@ -41,17 +41,18 @@ CATALOGS: dict[str, Callable[[], Any]] = {
     "pattern": lambda: svg.patterns,
     "profile": lambda: svg.colors.profiles,
     "project_preset": lambda: svg.Project.presets,
-    "ramp": lambda: svg.colors.ramps,
+    "colormap": lambda: svg.colors.colormaps,
     "renderer": lambda: svg.renderers,
     "shape": lambda: svg.paths,
     "size": lambda: svg.sizes,
     "theme": lambda: svg.themes,
+    "video_backend": lambda: svg.video.backends,
 }
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
-                        "interpolator", "project_preset", "renderer"})
+                        "interpolator", "project_preset", "renderer", "video_backend"})
 """Kinds whose entries are not drawable: their catalog sheet shows names only."""
 
 

@@ -79,9 +79,9 @@ class TestInvalidation:
         doc = svg.Document(10, 10)
         rect = doc.rect(0, 0, 1, 1).as_role("surface")
         light = rect.computed("fill")
-        doc.theme = "dark"
+        doc.theme = svg.themes.get("default").dark
         assert rect.computed("fill") != light
-        doc.theme = "light"
+        doc.theme = "default"
         assert rect.computed("fill") == light
 
 

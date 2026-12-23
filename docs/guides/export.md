@@ -35,12 +35,14 @@ print(svg.formats.writers(), svg.formats.readers())
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
+| EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, circles, arcs, ellipses and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
+| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams-and-office.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
 | HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
@@ -54,9 +56,9 @@ print(svg.formats.writers(), svg.formats.readers())
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | — | ✓ | drawn by `d2` |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs ffmpeg: `doc.save("x.mp4")` and `to_video()` render the animation, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
-Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats, which
+Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
 says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
 
@@ -73,7 +75,7 @@ pptx: 2 elements with filters or masks drawn as images (fallback='drop' keeps th
 
 Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
 SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated GIF, APNG and WebP;
-links survive in SVG, HTML, PDF, PowerPoint and Excalidraw. Other formats draw the document as written
+links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other formats draw the document as written
 (`seconds=` picks a frame instead) and report the animations and links they dropped. A format class
 declares what it keeps with `interactive=`, `animated=` and `links=`.
 `warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
@@ -101,7 +103,7 @@ remain ordinary groups, so the drawing looks the same.
 
 Every readable format recognizes its own data from the first bytes: magic numbers for binary files (PNG,
 JPEG, GIF, WebP, BMP, TIFF, PNM, ICO, ICNS, PDF, PostScript, the ZIP parts of PowerPoint and Word) and
-the header for text (an `<svg>` root, gzipped too; an HTML page; Excalidraw JSON; DXF sections; HPGL and
+the header for text (an `<svg>` root, gzipped too; an HTML page; Excalidraw JSON; a draw.io `<mxfile>` or its clipboard text; DXF sections; HPGL and
 G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
 requirement:
 
@@ -127,7 +129,7 @@ so SVG parse errors stay as they were; other unrecognized text raises. `svg.form
 format, or `None` when nothing recognizes the content.
 
 Formats are asked by `priority`, highest first: binary signatures (100); markup and structured text
-(SVG, HTML, Excalidraw, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
+(SVG, HTML, Excalidraw, draw.io, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
 heuristic: only shape and `->` connection lines); Markdown (-100, a `#` heading first, the fallback when
 nothing else matches). Plain text is never detected; read it with `format="text"`. One overlap is by
 design: a D2 file that opens with a `#` comment also looks like Markdown, and D2 wins.
@@ -139,28 +141,28 @@ and comparing (`tests/formats/test_kept_features.py`). "shapes" means the effect
 outlines, which look the same but are no longer the effect itself; "reported" means the export says so
 in its `ExportLossWarning`.
 
-| feature | SVG, HTML | PNG and other rasters | PDF | EPS | TikZ | PowerPoint | Word | Excel | Excalidraw | DXF, HPGL, G-code |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| solid fill | yes | yes | yes | yes | yes | yes | yes | picture | yes | outline only |
-| linear, radial gradient | yes | yes | yes | yes (`shfill`) | yes (shading) | yes (radial approximate) | yes (radial approximate) | picture | average color (reported) | no |
-| pattern | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | outlines |
-| stroke width | yes | yes | yes | yes | yes | yes | yes | picture | yes | no |
-| dashes | yes | yes | shapes | yes | yes | yes | yes | picture | dashed style | no |
-| caps, joins | yes | yes | yes | yes | yes | yes | yes | picture | round | no |
-| fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | no |
-| group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | no |
-| clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes |
-| masks | yes | yes | yes (pixels), read back as masks | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
-| filters | yes | yes | yes (pixels) | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
-| text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text | outlines |
-| images | yes | yes | yes | yes | skipped | pictures | pictures | picture | yes | skipped (reported) |
-| transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied |
-| markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | outlines |
-| LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines |
-| SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
-| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | DXF, HPGL and G-code layers, both ways |
-| links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | no (reported) |
-| page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes |
+| feature | SVG, HTML | PNG and other rasters | PDF | EPS | TikZ | PowerPoint | Word | Excel | Excalidraw | draw.io | DXF, HPGL, G-code |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| solid fill | yes | yes | yes | yes | yes | yes | yes | picture | yes | yes | outline only |
+| linear, radial gradient | yes | yes | yes | yes (`shfill`) | yes (shading) | yes (radial approximate) | yes (radial approximate) | picture | average color (reported) | two colors along a side, or radial (more stops and slanted ones reported) | no |
+| pattern | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes | outlines |
+| stroke width | yes | yes | yes | yes | yes | yes | yes | picture | yes | yes | no |
+| dashes | yes | yes | shapes | yes | yes | yes | yes | picture | dashed style | yes | no |
+| caps, joins | yes | yes | yes | yes | yes | yes | yes | picture | round | draw.io's own | no |
+| fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | yes | no |
+| group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | per shape | no |
+| clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes | shapes |
+| masks | yes | yes | yes (pixels), read back as masks | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
+| filters | yes | yes | yes (pixels) | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
+| text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text | text and shape labels | outlines |
+| images | yes | yes | yes | yes | skipped | pictures | pictures | picture | yes | yes | skipped (reported) |
+| transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied | applied |
+| markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | arrowheads on connectors, shapes elsewhere | outlines |
+| LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines | outlines |
+| SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
+| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
+| links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | yes, both ways | no (reported) |
+| page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes | yes |
 
 "as written" is the drawing without its animation, as `rasterize` draws it; `seconds=` exports the frame at
 that time instead, and `.mp4`, `.webm` and `.mov` (or `doc.to_video()`) render it as video.
@@ -169,7 +171,8 @@ Reading back gives each format's own view of the drawing: SVG, SVGZ and HTML giv
 PDF, EPS, PowerPoint, Word and Excalidraw give `<path>` outlines with their paints, `<text>`, `<image>`,
 gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimeters comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
-record; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
+record; draw.io gives rectangles, ellipses and paths, `<text>`, `<image>` and connectors glued to their
+shapes; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.
 
 PowerPoint keeps SMIL as slide effects; the table of what carries over is under
@@ -233,6 +236,7 @@ same but are shapes. Only raster formats turn text into pixels.
 | EPS | ASCII text in Helvetica, Times or Courier | other characters |
 | PowerPoint | everything, as text boxes with font, size, weight, style, color, opacity and rotation | nothing |
 | Excalidraw | everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil) | nothing |
+| draw.io | everything, as text cells with font, size, weight, style, color, opacity and rotation; a text centered on a shape as its label | nothing |
 
 Pass `text=False` to `pdf`, `tikz` or `eps` to get exact outlines everywhere, for example when the
 reader of the file may lack the fonts:
@@ -320,7 +324,7 @@ through the `svgwriter.size` entry-point group (see [Write an extension](extendi
 | Paper (in) | `letter`, `legal`, `tabloid`, `business-card` |
 | Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-720p`, `video-1080p`, `youtube-thumbnail` |
 | Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image` |
-| Devices (px) | `phone` (360 x 760), `desktop` (1280 x 800), the default screens of `svg.frames.phone` and `svg.frames.browser` |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
 | Icons (px) | `favicon`, `apple-touch-icon`, `icon` |
 
 `svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names

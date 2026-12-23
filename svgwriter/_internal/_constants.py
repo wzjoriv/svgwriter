@@ -26,6 +26,7 @@ __all__ = [
     "MARKER_STROKES",
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
+    "ISOLATION_HIDE",
     "PART_LAYER",
     "INLINE_STYLE",
     "ROLE_CLASS_PREFIX",
@@ -38,6 +39,10 @@ __all__ = [
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "FONT_LIBRARY",
+    "LAZY_GRADIENTS",
+    "LAZY_MARKERS",
+    "LAZY_PATTERNS",
+    "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -201,6 +206,10 @@ __all__ = [
     "MARKED_TOGETHER",
     "MARKER_CLIP_ID",
     "MARKER_DEFAULT_SIZE",
+    "HEAD_OUTLINES",
+    "HEAD_ENDS",
+    "HEAD_TOLERANCE",
+    "AUTO_ORIENTS",
     "MARKER_FREE",
     "MARKER_PROPERTIES",
     "MARKER_SHORTHAND",
@@ -264,10 +273,22 @@ __all__ = [
     "RENDER_LANGUAGE",
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
+    "SUGGESTIONS",
+    "MEMBER_HINTS",
+    "METHOD_HINTS",
+    "LIST_ALL_NAMES",
+    "ENTRY_POINT_PREFIX",
+    "INTERPOLATOR_LIBRARY",
+    "FILTER_LIBRARY",
+    "PATH_EFFECT_LIBRARY",
+    "COLOR_GLYPH_PROVIDER",
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
+    "SAMPLE_FRAME",
+    "SAMPLE_REACH",
     "SAMPLE_SIZE",
+    "STROKED_ROLES",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "SERVER_ATTRIBUTES",
@@ -278,6 +299,7 @@ __all__ = [
     "SHEET_COLUMNS",
     "SHEET_LIMIT",
     "SHEET_SAMPLE",
+    "SHEET_TEXT",
     "SIDES",
     "SPECIMEN_FACES",
     "SPECIMEN_TEXT",
@@ -454,9 +476,17 @@ SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
 SHEET_LIMIT: Final = 36
+SHEET_TEXT: Final = "text"
+"""Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
 SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0
+SAMPLE_FRAME: Final = 100.0
+"""Side of the square a shape's registered sample draws it in, from the origin."""
+SAMPLE_REACH: Final = 0.4
+"""Size of a shape without a sample, as a share of that square: ``shape(50, 50, 40)``."""
+STROKED_ROLES: Final = frozenset({"line", "grid", "arrow.line"})
+"""Shape roles drawn as lines: their previews and ``svgwriter draw`` stroke them instead of filling."""
 PAGE_PREVIEW: Final = 120.0
 PICTURE_BOX: Final = 120.0
 HIGHLIGHT: Final = "#ffd166"
@@ -563,6 +593,18 @@ MARKER_PROPERTIES: Final = ("marker-start", "marker-mid", "marker-end")
 ARROW_HEAD_ROLE: Final = "arrow.head"
 """The theme role of the arrow marker presets' heads."""
 MARKER_DEFAULT_SIZE: Final = 3.0
+HEAD_OUTLINES: Final = {
+    "triangle": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0)),
+    "arrow": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0), (0.0, 0.75), (0.5, 0.5), (0.0, 0.25)),
+    "diamond": ((0.5, 0.0), (1.0, 0.5), (0.5, 1.0), (0.0, 0.5)),
+}
+"""Polygon markers, as corners in their ``viewBox`` scaled to a unit square, and the line end each one is."""
+HEAD_ENDS: Final = frozenset({"triangle", "arrow"})
+"""Line ends that point along the line, so a marker must turn with it (backwards at the start) to be one."""
+HEAD_TOLERANCE: Final = 1e-3
+"""Largest difference, as a share of the ``viewBox``, between a marker's corner and a line end's."""
+AUTO_ORIENTS: Final = frozenset({"auto", "auto-start-reverse"})
+"""The ``orient`` values of a marker that turns with its line."""
 MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
 PLACED_MARKER: Final = "_placed_marker"
@@ -718,7 +760,8 @@ MEMBER_HINTS: Final = {"text": "text_content"}
 METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
 """Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
-"""A registry with at most this many names lists them all in its unknown-name message."""
+"""A registry with at most this many names lists them all in its unknown-name message; a larger one lists this
+many and says how many there are."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
 ROLE_FILTER_KEY: Final = "_role_filter"
@@ -737,7 +780,18 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
+LAZY_PATTERNS: Final = ("svgwriter.library.patterns._tiling", "svgwriter.library.patterns._textures")
+"""The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
+LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
+"""The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
+LAZY_MARKERS: Final = ("svgwriter.library.markers._diagram",)
+"""The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
+LAZY_SHAPES: Final = ("svgwriter.library.paths._figures",)
+"""The modules registering the built-in shapes that load on the first lookup, not with ``svg.paths``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
+COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
+"""The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,
+imported when a text with emoji is drawn so."""
 MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
@@ -766,6 +820,8 @@ DEFINITION_KEY: Final = "_definition_key"
 LINK_WRAPPER: Final = "_link_wrapper"
 """Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
+ISOLATION_HIDE: Final = "_isolation_hide"
+"""Set on a ``visibility="hidden"`` span that hides characters shown by their isolated copy, not by the author."""
 PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""

@@ -1,5 +1,5 @@
 """
-``animate``, ``render`` and ``outline``: commands needing ffmpeg or skia.
+``animate``, ``render`` and ``outline``: commands needing a video backend or skia.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from pathlib import Path
 import click
 
 from ...document import Document
-from ...errors import FFmpegError, FFmpegNotFoundError, SceneError
+from ...errors import SceneError
 from ...motion.video import DEFAULT_FPS, Scene, load_scenes, renderers
 from ._basic import emit, output_options
 from ._constants import DEFAULT_FONT, DEFAULT_TEXT_SIZE, EXIT_FAILURE, FRAME_FORMAT, TEXT_MARGIN
@@ -65,22 +65,29 @@ def _targets(source: str, names: Sequence[str], output: str | None,
 @click.option("--duration", type=float, help="seconds (default: the scene's duration or the SMIL animation length)")
 @click.option("--renderer",
               help=f"registered name ({', '.join(renderers.list())}) or module:function (default: the scene's)")
-@click.option("--ffmpeg", help="ffmpeg executable (default: found on PATH)")
+@click.option("--encoder", metavar="BACKEND",
+              help="video backend: ffmpeg, pyav, webcodecs, builtin or a registered name (default: the first "
+                   "that can write the format; `svgwriter doctor` lists them)")
+@click.option("--ffmpeg", "old_ffmpeg", hidden=True)
 def animate(source: str, names: tuple[str, ...], output: str | None, extension: str | None, list_: bool,
-            fps: float | None, duration: float | None, renderer: str | None, ffmpeg: str | None) -> None:
-    """Render scenes to mp4/gif/webm/png frames through ffmpeg.
+            fps: float | None, duration: float | None, renderer: str | None, encoder: str | None,
+            old_ffmpeg: str | None) -> None:
+    """Render scenes to mp4/gif/webm/png frames through a video backend.
 
     SCENE is a scene file (.py), file.py:Name, package.module:Name, or an .svg file. Each svgwriter.video.Scene
-    subclass in it (or the NAMES given) is rendered frame by frame and encoded with ffmpeg to <Name>.<format>.
+    subclass in it (or the NAMES given) is rendered frame by frame and encoded to <Name>.<format> by the first
+    video backend that can write it, or by --encoder. SVGWRITER_FFMPEG names the ffmpeg program to use.
     """
+    if old_ffmpeg is not None:
+        raise click.UsageError(f"--ffmpeg is now --encoder ffmpeg with SVGWRITER_FFMPEG={old_ffmpeg} set")
     try:
         if list_:
             for scene in load_scenes(source, names):
                 click.echo(scene.name)
             return
         for scene, target in _targets(source, names, output, extension):
-            click.echo(scene.save(target, fps=fps, duration=duration, renderer=renderer, ffmpeg=ffmpeg))
-    except (FFmpegNotFoundError, FFmpegError, ValueError) as exc:
+            click.echo(scene.save(target, fps=fps, duration=duration, renderer=renderer, encoder=encoder))
+    except (RuntimeError, ImportError, ValueError) as exc:
         raise fail(str(exc)) from None
 
 
@@ -140,7 +147,7 @@ def add_media_commands(app: click.Group) -> None:
 
     See Also
     --------
-    svgwriter.tools.cli._basic.add_basic_commands : The commands that need neither ffmpeg nor skia.
+    svgwriter.tools.cli._basic.add_basic_commands : The commands that need neither a video backend nor skia.
     """
     for command in (animate, render, outline):
         app.add_command(command)

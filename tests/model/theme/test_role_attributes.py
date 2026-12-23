@@ -2,7 +2,7 @@ import svgwriter as svg
 
 
 def _theme():
-    return svg.themes.get("light").replace(name="tiles", roles={"tile": {"fill": "#eeeeee", "rx": "6", "ry": "4"}})
+    return svg.themes.get("default").replace(name="tiles", roles={"tile": {"fill": "#eeeeee", "rx": "6", "ry": "4"}})
 
 
 def test_role_geometry_is_written_as_attributes_not_css():

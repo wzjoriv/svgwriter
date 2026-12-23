@@ -1,6 +1,6 @@
 # The sheet is light; the screens are a deep evening sky with light text on frosted cards.
 name = "weather-app"
-extends = "light"
+extends = "default"
 
 [palette]
 background = "#e9eef5"

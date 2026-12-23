@@ -300,10 +300,16 @@ class PathEffects(PresetAccessor["Path"]):
 
     if TYPE_CHECKING:
         dash = _preset(_path_effects.dash)
+        dotted = _preset(_path_effects.dotted)
         roughen = _preset(_path_effects.roughen)
+        round_corners = _preset(_path_effects.round_corners)
+        scallop = _preset(_path_effects.scallop)
+        sketch = _preset(_path_effects.sketch)
         smooth = _preset(_path_effects.smooth)
         stamp = _preset(_path_effects.stamp)
         taper = _preset(_path_effects.taper)
+        wiggle = _preset(_path_effects.wiggle)
+        zigzag = _preset(_path_effects.zigzag)
 
     def apply(self, function: Callable[..., Any], /, *args: Any, **options: Any) -> Any:
         from ..._internal._page import on_page, page_unit

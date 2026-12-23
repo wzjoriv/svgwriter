@@ -31,7 +31,9 @@ if TYPE_CHECKING:
 if TYPE_CHECKING:
     import svgwriter
     import svgwriter.library.charts
+    import svgwriter.library.code
     import svgwriter.library.components
+    import svgwriter.library.mockups
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
     import svgwriter.model.layout
@@ -80,11 +82,23 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
-    class _FramesComponents:
-        """The built-in components under ``frames.``."""
+    class _MockupsComponents:
+        """The built-in components under ``mockups.``."""
 
-        browser: svgwriter.library.components.FunctionComponent[..., Any]
-        phone: svgwriter.library.components.FunctionComponent[..., Any]
+        browser: type[svgwriter.library.mockups.Browser]
+        Browser: type[svgwriter.library.mockups.Browser]
+        editor: type[svgwriter.library.mockups.Editor]
+        Editor: type[svgwriter.library.mockups.Editor]
+        laptop: type[svgwriter.library.mockups.Laptop]
+        Laptop: type[svgwriter.library.mockups.Laptop]
+        phone: type[svgwriter.library.mockups.Phone]
+        Phone: type[svgwriter.library.mockups.Phone]
+        tablet: type[svgwriter.library.mockups.Tablet]
+        Tablet: type[svgwriter.library.mockups.Tablet]
+        terminal: type[svgwriter.library.mockups.Terminal]
+        Terminal: type[svgwriter.library.mockups.Terminal]
+        window: type[svgwriter.library.mockups.Window]
+        Window: type[svgwriter.library.mockups.Window]
 
         def __getattr__(self, name: str) -> Any: ...
 
@@ -103,8 +117,11 @@ if TYPE_CHECKING:
     Callout: type[svgwriter.model.layout.Callout]
     cascade: type[svgwriter.model.layout.Cascade]
     Cascade: type[svgwriter.model.layout.Cascade]
+    code_block: type[svgwriter.library.code.CodeBlock]
+    CodeBlock: type[svgwriter.library.code.CodeBlock]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
+    emoji: svgwriter.library.components.FunctionComponent[..., Any]
     gear: type[svgwriter.library.paths.Gear]
     Gear: type[svgwriter.library.paths.Gear]
     grid: type[svgwriter.model.layout.Grid]
@@ -134,7 +151,7 @@ if TYPE_CHECKING:
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
     formats: _FormatsComponents
-    frames: _FramesComponents
+    mockups: _MockupsComponents
     scene3d: _Scene3DComponents
 # -- end of built-in component names
 
@@ -148,13 +165,16 @@ get: Callable[[str], type | FunctionComponent[..., Any]]
 _all, get, _sheet = browsing(COMPONENTS, __name__)
 
 
-def list(category: str | None = None) -> builtins.list[str]:  # noqa: A001
-    """Every component name, built-in and registered, alphabetically; or those of one category.
+def list(category: str | None = None, *, tag: str | None = None) -> builtins.list[str]:  # noqa: A001
+    """Every component name, built-in and registered, alphabetically; or those of one category or tag.
 
     Parameters
     ----------
     category : str, optional
         Only the components that declared this category (``"shapes"``). Defaults to None, all of them.
+    tag : str, optional
+        Only the components that declared this tag, a finer group within a category (``"device"`` among the
+        ``"mockups"``). Defaults to None, any.
 
     Returns
     -------
@@ -166,11 +186,15 @@ def list(category: str | None = None) -> builtins.list[str]:  # noqa: A001
     >>> import svgwriter as svg
     >>> "vstack" in svg.components.list("layout"), "vstack" in svg.components.list("shapes")
     (True, False)
+    >>> svg.components.list("mockups", tag="device")
+    ['mockups.laptop', 'mockups.phone', 'mockups.tablet']
     """
     names = _all()
-    if category is None:
-        return names
-    return [name for name in names if (COMPONENTS.category_of(name) or _UNSORTED) == category]
+    if category is not None:
+        names = [name for name in names if (COMPONENTS.category_of(name) or _UNSORTED) == category]
+    if tag is not None:
+        names = [name for name in names if tag in COMPONENTS.tags_of(name)]
+    return names
 
 
 def categories() -> builtins.list[str]:

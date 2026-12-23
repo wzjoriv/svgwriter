@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import warnings
 from collections.abc import Iterator
 from importlib import metadata
@@ -64,7 +65,8 @@ class TestFunctionComponents:
 
         made = dot()
         made.add(svg.rect(0, 0, 1, 1))
-        assert "svgwriter:" not in one(made).to_string()
+        with pytest.warns(svg.errors.ComponentWarning, match="dot was edited after it was drawn"):
+            assert "svgwriter:" not in one(made).to_string()
 
     def test_must_return_an_element(self) -> None:
         @svg.component("test.wrong")
@@ -311,8 +313,8 @@ class NotebookBadge(svg.Group):
         self.add(svg.text(label, x=size / 2, y=size * 0.65, text_anchor="middle", style="font-weight: bold"))
 
 
-@pytest.mark.parametrize("theme", ["light", "dark"])
-def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str) -> None:
+@pytest.mark.parametrize("theme", ["default", svg.themes.get("default").dark])
+def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str | svg.Theme) -> None:
     badge = NotebookBadge("A")
     doc = svg.Document(60, 40, theme=theme)
     doc.add(badge).translate(4, 4)
@@ -374,7 +376,8 @@ def test_every_builtin_follows_the_editing_model(name: str) -> None:
     holder = svg.Document(400, 400)
     holder.add(flat)
     plain_text = holder.to_string()
-    assert "svgwriter:" not in plain_text
+    assert "svgwriter:" not in re.sub(r'svgwriter:(?:theme|color-scheme)="[^"]*"', "", plain_text), \
+        f"{name}: plain output keeps component data (only theme scope attributes may stay)"
     assert plain_text == svg.Document.from_string(doc.to_string(), plain=True).to_string(), \
         f"{name}: plain copy draws differently"
 
@@ -498,3 +501,132 @@ def test_typed_names_match_the_builtins() -> None:
 
 def test_paths_namespace_lists_only_shapes_and_browsing() -> None:
     assert not {"COMPONENTS", "SHAPES", "OUTLINES", "Outline", "browsing", "describe_component"} & set(dir(svg.paths))
+
+
+class TestRenamedParameters:
+    @pytest.mark.parametrize(("make", "message"), [
+        (lambda: svg.charts.ColorBar(ramp="viridis"), "ColorBar(ramp=) is now colormap="),  # pyright: ignore[reportCallIssue]
+        (lambda: svg.VStack(svg.rect(0, 0, 4, 4), radius=3), "VStack(radius=) is now corner_radius="),
+        (lambda: svg.Grid(columns=2, measure="visual"), "Grid(measure=) is now sizing="),
+        (lambda: svg.charts.Bar([1, 2], horizontal=True), "Bar(horizontal=True) is now direction='horizontal'"),  # pyright: ignore[reportCallIssue]
+        (lambda: svg.charts.Axis(log=True), "Axis(log=True) is now scale='log'"),  # pyright: ignore[reportCallIssue]
+        (lambda: svg.paths.RoundedRect(0, 0, 5, 5, radius=2), "RoundedRect(radius=) is now corner_radius="),
+        (lambda: svg.paths.Star(5, 5, 4, sides=5), "Star(sides=) is now points="),
+    ])
+    def test_an_old_keyword_names_the_new_one(self, make: Any, message: str) -> None:
+        with pytest.raises(TypeError) as caught:
+            make()
+        assert str(caught.value) == message
+
+    def test_subclasses_and_function_components_check_too(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        class Wide(svg.charts.ColorBar):
+            extra: int = 1
+
+        with pytest.raises(TypeError, match=r"^Wide\(ramp=\) is now colormap=$"):
+            Wide(ramp="viridis")  # pyright: ignore[reportCallIssue]
+        from svgwriter._internal import _component_state
+
+        def tag(text: str, tone: str = "teal") -> svg.Group:
+            return svg.group(svg.text(text, fill=tone))
+
+        tag.__module__ = "svgwriter.test"
+        monkeypatch.setitem(_component_state.RENAMED_PARAMETERS, tag.__qualname__, {"color": "tone"})
+        made = svg.component("test.tag")(tag)
+        with pytest.raises(TypeError, match=r"^tag\(color=\) is now tone=$"):
+            made("New", color="red")  # pyright: ignore[reportCallIssue]
+        assert made("New", tone="red").tag == "g"
+
+    def test_unknown_keywords_suggest_the_components_own_parameters_first(self) -> None:
+        with pytest.raises(TypeError, match="did you mean 'colormap'"):
+            svg.charts.ColorBar(colourmap="viridis")  # pyright: ignore[reportCallIssue]
+        with pytest.raises(TypeError) as caught:
+            svg.charts.ColorBar(dark=True)  # pyright: ignore[reportCallIssue]
+        assert "did you mean" not in str(caught.value)
+
+
+def _bar() -> tuple[svg.Document, Any]:
+    bar = svg.charts.Bar([3, 5, 2], labels=["a", "b", "c"])
+    return one(bar), bar
+
+
+def _component_warnings(run: Any) -> list[str]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        run()
+    return [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+
+
+class TestEditedDrawings:
+    def test_saving_a_deep_edit_warns_and_keeps_the_edit(self) -> None:
+        doc, bar = _bar()
+        bar.parts.series[1].fill = "green"
+        texts: list[str] = []
+        caught = _component_warnings(lambda: texts.append(doc.to_string()))
+        assert len(caught) == 1 and caught[0].startswith("Bar was edited after it was drawn")
+        assert ".parts" in caught[0] and ".plain()" in caught[0] and "plain Group" in caught[0]
+        opened, notes = reopen_text(texts[0])
+        group = opened.root.children[-1]
+        assert type(group) is svg.Group and not notes
+        assert "green" in group.to_string()
+
+    def test_redrawing_after_a_deep_edit_warns_once(self) -> None:
+        _, bar = _bar()
+        bar.parts.series[1].fill = "green"
+
+        def change() -> None:
+            bar.data = [4, 4, 4]
+
+        caught = _component_warnings(change)
+        assert len(caught) == 1 and "drawing it again replaces those edits" in caught[0]
+        assert "green" not in bar.to_string()
+        assert not _component_warnings(lambda: setattr(bar, "data", [1, 2, 3]))
+
+    def test_a_layout_component_warns_for_edited_children_only(self) -> None:
+        @svg.component("test.card")
+        class Card(svg.VStack):
+            title: str = "x"
+
+            def draw(self) -> list[svg.Element]:
+                return [svg.rect(0, 0, 10, 10), svg.text(self.title), svg.group(svg.circle(0, 0, 3))]
+
+        card = Card()
+        doc = one(card)
+
+        def retitle() -> None:
+            doc.to_string()
+            card.title = "longer title"
+            doc.to_string()
+            card.title = "y"
+
+        assert not _component_warnings(retitle)
+        card[1].fill = "red"
+        assert len(_component_warnings(lambda: setattr(card, "title", "z"))) == 1
+
+    def test_part_edits_and_untouched_components_stay_quiet(self) -> None:
+        doc, bar = _bar()
+
+        def edit() -> None:
+            doc.to_string()
+            bar.parts.series.opacity = 0.5
+            bar.parts.x_axis.opacity = 0.3
+            doc.to_string()
+            bar.data = [2, 2, 2]
+            doc.to_string()
+            bar.clone().data = [1, 1, 1]
+
+        assert not _component_warnings(edit)
+        opened, notes = reopen_text(doc.to_string())
+        assert type(opened.root.children[-1]) is svg.charts.Bar and not notes
+
+    def test_a_copy_of_an_edited_component_still_warns(self) -> None:
+        _, bar = _bar()
+        bar.parts.series[0].fill = "green"
+        copy = bar.clone()
+        assert len(_component_warnings(lambda: setattr(copy, "data", [1, 1, 1]))) == 1
+
+
+def reopen_text(text: str) -> tuple[svg.Document, list[str]]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        opened = svg.Document.from_string(text)
+    return opened, [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]

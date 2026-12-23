@@ -204,7 +204,7 @@ def _contrasts(doc: svg.Document) -> dict[str, float]:
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("theme", ["default", "dracula"])
 @pytest.mark.parametrize("preset", list(OUTPUTS))
 def test_every_preset_reads_in_light_and_dark(preset: str, theme: str, tmp_path: Path) -> None:
     # A chosen theme used to keep the preset's own palette: the dark social card kept its light background.

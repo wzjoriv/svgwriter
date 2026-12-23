@@ -1,7 +1,14 @@
-"""Video: drawings rendered into video files through ffmpeg, and video files read back as footage.
+"""Video: drawings rendered into video files through the video backends, and video files read back as footage.
+
+A video backend writes frames into a file, reads a file back as frames, or both: ``ffmpeg`` (the ffmpeg
+program), ``pyav`` (the optional ``av`` package), ``webcodecs`` (the browser's encoder and decoder) and
+``builtin`` (GIF, APNG and numbered PNG frames, everywhere). A call uses its ``encoder=`` or ``decoder=``, else
+the session's ``backends.use(...)``, else the first of ``backends.order`` that runs here and handles the file;
+``svgwriter doctor`` shows which that is. :class:`VideoBackend` is the interface for adding one.
 
 In the browser, where ffmpeg cannot run, GIF and APNG are written by the built-in encoders and MP4 and WebM by
-the page's WebCodecs encoder (``await doc.save_async("x.webm")``, ``await scene.save_async(...)``).
+the page's WebCodecs encoder (``await doc.save_async("x.webm")``, ``await scene.save_async(...)``); footage is
+read through its decoder (``await footage.load_async()``).
 
 ``doc.to_video()`` and ``scene.to_video()`` render frame by frame and return a :class:`Footage`, kept in a
 cache by content so the same video is never rendered twice (:func:`clear_cache` empties it);
@@ -20,6 +27,8 @@ Example
 ...     def step(self, seconds):
 ...         self.dot.r = 4 + 20 * seconds
 >>> Grow().to_video().save("grow.mp4")  # doctest: +SKIP
+>>> svg.video.backends.order
+['ffmpeg', 'pyav', 'webcodecs', 'builtin']
 """
 
 from __future__ import annotations
@@ -31,6 +40,7 @@ from ._animation import (
     frames,
     renderers,
 )
+from ._backends import VideoBackend, backends
 from ._cache import clear_cache
 from ._element import Video
 from ._ffmpeg import find_ffmpeg
@@ -44,6 +54,8 @@ __all__ = [
     "per_frame",
     "Footage",
     "Video",
+    "VideoBackend",
+    "backends",
     "DEFAULT_FPS",
     "renderers",
     "Frame",

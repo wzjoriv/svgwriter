@@ -12,10 +12,11 @@ from __future__ import annotations
 import functools
 import inspect
 import sys
+import warnings
 from collections.abc import Sequence
 from typing import Any, ClassVar, Protocol, cast
 
-from ._parts import EDITS, Parts, capture, fill, saved_edits
+from ._parts import EDITS, Parts, capture, edited, fill, remember, saved_edits
 
 __all__ = ["GENERATED", "OWNER", "READY", "Drawn", "give_parameters", "has_parameters", "mark_inherited", "parts",
            "redraw", "to_params", "unwrapped"]
@@ -205,6 +206,12 @@ def redraw(self: Drawn) -> None:
     TypeError
         If ``draw()`` of an element that holds no children returns elements.
 
+    Warns
+    -----
+    ComponentWarning
+        If the drawn children were edited since the last draw other than through ``parts``: those edits are
+        replaced.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -228,16 +235,25 @@ def redraw(self: Drawn) -> None:
 
     holds = isinstance(self, Container)
     if holds:
+        if self.children and edited(self):
+            from ._errors import ComponentWarning
+            from ._losses import outside_stacklevel
+
+            warnings.warn(f"{type(self).__name__} was edited after it was drawn (a drawn child changed); drawing "
+                          "it again replaces those edits. Edit its named parts through .parts to keep changes "
+                          "across redraws, or keep the drawing as plain SVG with .plain().", ComponentWarning,
+                          stacklevel=outside_stacklevel())
         capture(self)
         self.clear()
     drawn = draw(self)
-    if drawn is None:
-        return
-    if not holds:
-        raise TypeError(f"{type(self).__name__}.draw() returned content, but <{self.tag}> holds no children; "
-                        "set the element's own attributes in draw() and return None")
-    naming = getattr(type(self), "_name_parts", None)
-    fill(self, naming(self, drawn) if callable(naming) else drawn)
+    if drawn is not None:
+        if not holds:
+            raise TypeError(f"{type(self).__name__}.draw() returned content, but <{self.tag}> holds no children; "
+                            "set the element's own attributes in draw() and return None")
+        naming = getattr(type(self), "_name_parts", None)
+        fill(self, naming(self, drawn) if callable(naming) else drawn)
+    if holds:
+        remember(self)
 
 
 def parts(self: Any) -> Parts:

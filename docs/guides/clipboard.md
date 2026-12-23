@@ -31,6 +31,27 @@ a `str`. It writes every format that fits at once, and each application pastes i
 | `text/html` | an `<img>` holding the PNG | a picture in mail and rich-text editors |
 | `text/plain` | the SVG markup (a `str` as itself) | text in editors and terminals |
 
+Some applications paste their own shapes only from their own data. Those formats are opt-in: `copy`
+writes them only when you name them, since they travel in the same system slot as plain text (or as
+SVG) and copying them by default would replace it:
+
+| Format | Written as | Pastes as |
+| --- | --- | --- |
+| `application/vnd.excalidraw.clipboard+json` | Excalidraw's clipboard JSON (`"type": "excalidraw/clipboard"`), from the Excalidraw export, in the text slot | Excalidraw shapes, text and images |
+| `application/vnd.jgraph.mxfile` | draw.io's clipboard text (a URL-encoded `<mxGraphModel>`), from the draw.io export, in the text slot | draw.io cells: shapes, connectors glued to them, labels |
+| `image/x-inkscape-svg` | the SVG markup, under Inkscape's own name (`org.inkscape.svg` on macOS) | Inkscape objects (Inkscape also pastes plain `image/svg+xml`) |
+| `image/emf` | the EMF export, as a Windows metafile (`CF_ENHMETAFILE`; `image/x-emf` on Linux) | a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape) |
+
+```python
+svg.clipboard.copy(doc, formats=["application/vnd.excalidraw.clipboard+json"])  # then paste in Excalidraw
+svg.clipboard.copy(doc, formats=["application/vnd.jgraph.mxfile"])              # then paste in draw.io
+```
+
+Copy them on their own: Excalidraw and draw.io paste a picture first whenever the clipboard has one, and
+two formats that share a slot can't go together (`copy` raises `ClipboardError` naming both). Pasting goes
+the other way without asking: what Excalidraw or draw.io copied arrives as text, and `clip.to(svg.Document)`
+recognizes it and reads their shapes.
+
 Pick formats with `formats=`, a list of MIME types; the order does not matter, since they are always
 written richest first:
 
@@ -58,11 +79,11 @@ clip["image/png"]            # the raw PNG bytes (read once, then reused)
 clip.as_dict()               # {'image/svg+xml': 694, 'image/png': 3645, ...}
 ```
 
-`clip.to(T)` converts the richest format that can become `T`, so a drawing copied from Inkscape or
-PowerPoint comes back as a document and a screenshot as an image:
+`clip.to(T)` converts the richest format that can become `T`, so a drawing copied from Inkscape,
+Excalidraw, draw.io or PowerPoint comes back as a document and a screenshot as an image:
 
 ```python
-drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ... whichever is there
+drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ..., then text it recognizes
 photo = clip.to(svg.Image)                              # PNG, JPEG, TIFF, GIF, a Windows bitmap
 words = clip.to(str)                                    # text
 picture = clip.to(svg.Document, mime="image/png")       # this format only
@@ -103,5 +124,7 @@ svg.registry.clipboard_format(
 
 Names default to the MIME type on Windows (a registered clipboard format) and Linux; give `macos=` the
 uniform type identifiers for macOS, and `platforms=` to limit where `copy` writes it (formats are read
-wherever their names appear). Packages register formats through the `svgwriter.clipboard_format` entry-point
+wherever their names appear). `opt_in=True` makes `copy` write it only when named in `formats=`; a format
+that shares system names with another should be opt-in, and on paste the shared name is listed under the
+format that is not. Packages register formats through the `svgwriter.clipboard_format` entry-point
 group, whose object is a `ClipboardFormat`.

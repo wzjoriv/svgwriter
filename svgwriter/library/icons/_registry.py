@@ -20,7 +20,27 @@ IconDrawing = Callable[..., Any]
 
 
 def _builtins() -> None:
-    from . import _arrows, _shapes, _ui, _weather  # noqa: F401
+    from . import (  # noqa: F401
+        _arrows,
+        _commerce,
+        _communication,
+        _data,
+        _devices,
+        _education,
+        _files,
+        _health,
+        _layout,
+        _media,
+        _nature,
+        _people,
+        _shapes,
+        _social,
+        _text,
+        _time,
+        _travel,
+        _ui,
+        _weather,
+    )
 
 
 class IconRegistry(Registry[IconDrawing]):
@@ -103,6 +123,8 @@ class IconRegistry(Registry[IconDrawing]):
 
     def _unknown(self, name: str) -> str:
         """The message for an unknown or ambiguous *name*."""
+        if name in self.renamed and name not in self.user:
+            return super()._unknown(name)
         names = self.list()
         matches = self._endings(name, names)
         if len(matches) > 1:
@@ -117,3 +139,7 @@ class IconRegistry(Registry[IconDrawing]):
 
 ICONS: IconRegistry = IconRegistry("icon", _builtins)
 """Every icon by name (``svg.registry.icon``; browsed as ``svg.icons``)."""
+ICONS.renamed.update({f"ui.{name}": f"{moved}.{name}" for moved, names in (
+    ("media", ("play", "pause", "stop")), ("communication", ("mail",)), ("devices", ("signal", "wifi", "battery")),
+    ("files", ("file", "folder", "code", "terminal", "branch")), ("layout", ("maximize",)), ("time", ("calendar", "clock")),
+    ("people", ("user",)), ("travel", ("location",))) for name in names})

@@ -65,6 +65,15 @@ def test_every_kind_is_reachable_by_name() -> None:
     assert "registry" in svg.__all__ and "registry" in dir(svg)
 
 
+def test_every_kind_has_one_tag() -> None:
+    tags = ("components", "presets", "effects", "platform")
+    tagged = [kind for tag in tags for kind in svg.registry.list(tag)]
+    assert sorted(tagged) == svg.registry.list() == sorted(set(tagged))
+    assert set(svg.registry.list()) == set(dir(svg.registry)) - {"list"}
+    with pytest.raises(svg.errors.UnknownNameError, match="the tags are 'components'"):
+        svg.registry.list("colours")
+
+
 def test_the_old_name_is_gone() -> None:
     with pytest.raises(AttributeError):
         svg.preset  # noqa: B018
@@ -117,6 +126,6 @@ def test_plugins_load_from_entry_points(kind: str, entry_point: Callable[..., No
 
 def test_the_namespace_lists_only_the_registries() -> None:
     names = set(dir(svg.registry))
-    assert names == {*KINDS, "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
-                     "profile", "ramp", "icon"}
+    assert names == {*KINDS, "list", "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
+                     "profile", "colormap", "icon", "video_backend"}
     assert all(name.islower() for name in names)

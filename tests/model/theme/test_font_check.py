@@ -20,7 +20,7 @@ def fresh() -> object:
 
 
 def _document(family: str) -> svg.Document:
-    doc = svg.Document(100, 40, theme=svg.themes.get("light").replace(fonts={"family": family}))
+    doc = svg.Document(100, 40, theme=svg.themes.get("default").replace(fonts={"family": family}))
     doc.text("AA", x=0, y=30).as_role("text")
     return doc
 

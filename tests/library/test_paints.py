@@ -23,7 +23,7 @@ class TestPatterns:
         assert svg.patterns.stripes(role=None)[0].classes == []
 
     def test_follows_the_document_theme(self) -> None:
-        doc = svg.Document(20, 20, theme="dark")
+        doc = svg.Document(20, 20, color_scheme="dark")
         doc.rect(0, 0, 20, 20, fill=svg.patterns.dots())
         assert ".role-pattern {" in doc.to_string()
 
@@ -49,9 +49,9 @@ class TestGradients:
         assert max(middle.r, middle.g, middle.b) > 0.5
 
     def test_theme_gradient_follows_the_current_theme(self) -> None:
-        with svg.themes.get("dark"):
+        with svg.themes.get("default").dark:
             dark = svg.gradients.theme()
-        assert _got(dark[0], "stop-color") == svg.themes.get("dark").palette.primary
+        assert _got(dark[0], "stop-color") == svg.themes.get("default").dark.palette.primary
 
     def test_angle_sets_the_direction(self) -> None:
         down = svg.gradients.blend("red", "blue", angle=90)
@@ -66,15 +66,15 @@ class TestMarkers:
     @pytest.mark.parametrize("name", [n for n in svg.markers.__all__ if n not in BROWSING])
     def test_sized_by_stroke_and_oriented(self, name: str) -> None:
         marker = getattr(svg.markers, name)(3)
-        heads = ("arrow", "open_arrow")
+        heads = ("arrow", "open_arrow", "swept_arrow", "harpoon", "hollow_arrow", "hollow_diamond", "crow_foot")
         assert marker.get("orient") == ("auto-start-reverse" if name in heads else "auto")
-        assert marker.get("markerWidth") == 3
+        assert marker.get("markerHeight") == 3 and marker.get("markerWidth") == (4.8 if name == "crow_foot" else 3)
         assert marker.get("markerUnits") is None
 
     def test_head_follows_the_theme(self) -> None:
         head = svg.markers.arrow()[0]
         assert head.classes == ["role-arrow-head"] and head.get("fill") == "black"
-        doc = svg.Document(20, 20, theme="dark")
+        doc = svg.Document(20, 20, color_scheme="dark")
         doc.path("M0 0 L10 10", stroke="white", marker_end=svg.markers.arrow())
         assert ".role-arrow-head { fill:#e5e7eb" in doc.to_string()
 
@@ -118,7 +118,7 @@ class TestMarkers:
     def test_any_element_becomes_a_centered_marker_five_stroke_widths_across(self) -> None:
         doc = svg.Document(120, 40)
         line = doc.line(10, 20, 90, 20, stroke="black", stroke_width=2,
-                        marker_end=svg.icon("ui.stop", filled=True, color="red"))
+                        marker_end=svg.icon("media.stop", filled=True, color="red"))
         marker = _got(line, "marker-end").element
         assert marker.tag == "marker" and marker.parent is doc.root.defs and marker.get("orient") == "auto"
         assert max(marker.get("markerWidth"), marker.get("markerHeight")) == pytest.approx(5)
@@ -128,7 +128,7 @@ class TestMarkers:
 
     def test_an_element_marker_follows_the_line_color(self) -> None:
         doc = svg.Document(120, 40)
-        heart = svg.icon("ui.stop", filled=True)
+        heart = svg.icon("media.stop", filled=True)
         doc.line(10, 10, 90, 10, stroke="red", stroke_width=2, marker_end=heart)
         doc.line(10, 30, 90, 30, stroke="blue", stroke_width=2, marker_end=heart)
         doc.line(10, 20, 90, 20, stroke="green", stroke_width=2, marker_end=svg.rect(0, 0, 4, 4))
@@ -182,7 +182,7 @@ class TestFilters:
         assert inputs <= results | {svg.types.StandardInput.SOURCE_ALPHA, svg.types.StandardInput.SOURCE_GRAPHIC}
 
     def test_shadow_color_follows_the_theme(self) -> None:
-        doc = svg.Document(20, 20, theme="dark")
+        doc = svg.Document(20, 20, color_scheme="dark")
         doc.rect(0, 0, 10, 10, filter=svg.filters.drop_shadow())
         assert ".role-filter-shadow { flood-color:" in doc.to_string()
 

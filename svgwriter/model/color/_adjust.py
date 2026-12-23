@@ -153,6 +153,47 @@ class ColorAdjustments:
         r, g, b = (1.0 - c for c in self.rgb)  # type: ignore[attr-defined]
         return Color(r, g, b, self.a)  # type: ignore[attr-defined]
 
+    def with_lightness(self, lightness: Opacity) -> Color:
+        """The color at an OKLCH lightness, keeping its chroma, hue and alpha.
+
+        Colors of one lightness look equally light whatever their hue, which HSL lightness does not give.
+
+        Parameters
+        ----------
+        lightness : float
+            OKLCH lightness in ``0..1``: 0 is black, 1 white.
+
+        Returns
+        -------
+        Color
+            An sRGB color. Outside the sRGB gamut, chroma is reduced until it fits (CSS Color 4 gamut mapping).
+
+        Raises
+        ------
+        ValueError
+            If *lightness* is outside ``0..1``.
+
+        See Also
+        --------
+        grayscale : The same lightness without chroma.
+
+        Examples
+        --------
+        >>> from svgwriter.model.color import Color
+        >>> Color.from_string("#0f766e").with_lightness(0.7).hex
+        '#58b0a7'
+        >>> Color.from_string("red").with_lightness(1).hex
+        '#ffffff'
+        """
+        from ._space import css_space
+        from .color import Color
+
+        if not 0 <= lightness <= 1:
+            raise ValueError(f"lightness must be between 0 and 1, got {lightness:g}")
+        _, chroma, hue = self._values("oklch")  # type: ignore[attr-defined]
+        made = Color._single((float(lightness), chroma, hue), self._alpha, css_space("oklch"))  # type: ignore[attr-defined]
+        return made.to_gamut("srgb").to("srgb")  # type: ignore[no-any-return]
+
     def contrast(self, other: ColorLike) -> float:
         """The WCAG 2 contrast ratio with another color, from 1 to 21.
 

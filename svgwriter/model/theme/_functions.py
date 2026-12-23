@@ -4,16 +4,25 @@ The functions theme expressions may call: a fixed table of names mapped to expli
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Final, TypeAlias
 
 from ..color.color import Color, parse_color
-from ._constants import CONDITIONAL, MAX_ARGUMENTS, MAX_ROUND_DIGITS
+from ._constants import (
+    CHANNEL_MAX,
+    CONDITIONAL,
+    DEGREES,
+    MAX_ARGUMENTS,
+    MAX_MAGNITUDE,
+    MAX_ROUND_DIGITS,
+    PLAIN_FUNCTIONS,
+)
 from ._lexer import ExpressionError
 
-__all__ = ["FUNCTIONS", "RENAMED", "Function", "Value", "arity", "current", "kind"]
+__all__ = ["FUNCTIONS", "PLAIN_FUNCTIONS", "RENAMED", "Function", "Value", "arity", "current", "kind"]
 
 Value: TypeAlias = "bool | int | float | str | Color"
 """What an expression produces: a condition, a number, text or a color."""
@@ -87,6 +96,69 @@ def _clamp(args: Sequence[Value]) -> float:
     return min(max(value, low), high)
 
 
+def _whole(rounding: Callable[[float], int]) -> Callable[[Sequence[Value]], Value]:
+    def whole(args: Sequence[Value]) -> Value:
+        return rounding(_number(args, 0))
+
+    return whole
+
+
+def _lerp(args: Sequence[Value]) -> float:
+    start, end = _number(args, 0), _number(args, 1)
+    return start + (end - start) * _fraction(args, 2)
+
+
+def _pow(args: Sequence[Value]) -> float:
+    base, exponent = _number(args, 0), _number(args, 1)
+    if base == 0 and exponent < 0:
+        raise ExpressionError("0 cannot be raised to a negative power")
+    if base < 0 and exponent != int(exponent):
+        raise ExpressionError("a negative number needs a whole exponent")
+    try:
+        result = float(base) ** exponent
+    except OverflowError:
+        raise ExpressionError(f"number too large; the limit is {MAX_MAGNITUDE:g}") from None
+    if not abs(result) <= MAX_MAGNITUDE:
+        raise ExpressionError(f"number too large; the limit is {MAX_MAGNITUDE:g}")
+    return result
+
+
+def _opacity(args: Sequence[Value]) -> Color:
+    color = _color(args, 0)
+    return color.with_alpha(color.a * _fraction(args, 1))
+
+
+def _channel(args: Sequence[Value], index: int, low: float, high: float | None) -> float:
+    value = _number(args, index)
+    if value < low or (high is not None and value > high):
+        bound = f"between {low:g} and {high:g}" if high is not None else f"at least {low:g}"
+        raise ExpressionError(f"argument {index + 1} must be {bound}, got {value:g}")
+    return value
+
+
+def _alpha_of(args: Sequence[Value]) -> float:
+    return _fraction(args, 3) if len(args) > 3 else 1.0
+
+
+def _rgb(args: Sequence[Value]) -> Color:
+    red, green, blue = (_channel(args, i, 0, CHANNEL_MAX) / CHANNEL_MAX for i in range(3))
+    return Color(red, green, blue, _alpha_of(args))
+
+
+def _hsl(args: Sequence[Value]) -> Color:
+    return Color.from_hsl(_number(args, 0) % DEGREES, _fraction(args, 1), _fraction(args, 2), _alpha_of(args))
+
+
+def _oklch(args: Sequence[Value]) -> Color:
+    lightness, chroma = _fraction(args, 0), _channel(args, 1, 0, None)
+    made = Color((lightness, chroma, _number(args, 2) % DEGREES), "oklch", alpha=_alpha_of(args))
+    return made.to_gamut("srgb").to("srgb")  # type: ignore[no-any-return]
+
+
+def _lightness(args: Sequence[Value]) -> Color:
+    return _color(args, 0).with_lightness(_fraction(args, 1))
+
+
 def _round(args: Sequence[Value]) -> float:
     if len(args) == 1:
         return round(_number(args, 0))
@@ -127,6 +199,16 @@ FUNCTIONS: Final[Mapping[str, Function]] = MappingProxyType({
     "max": Function(1, MAX_ARGUMENTS, lambda a: max(_numbers(a))),
     "clamp": Function(3, 3, _clamp),
     "round": Function(1, 2, _round),
+    "abs": Function(1, 1, lambda a: abs(_number(a, 0))),
+    "floor": Function(1, 1, _whole(math.floor)),
+    "ceil": Function(1, 1, _whole(math.ceil)),
+    "lerp": Function(3, 3, _lerp),
+    "pow": Function(2, 2, _pow),
+    "opacity": Function(2, 2, _opacity),
+    "lightness": Function(2, 2, _lightness),
+    "rgb": Function(3, 4, _rgb),
+    "hsl": Function(3, 4, _hsl),
+    "oklch": Function(3, 4, _oklch),
 })
 
 

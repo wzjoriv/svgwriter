@@ -13,6 +13,7 @@ from ...._internal._boxes import BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
+from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -111,7 +112,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     _id_owner: Element | None = None
     namespace: ClassVar[str | None] = None
     category: ClassVar[Category] = Category.OTHER
-    content: ClassVar[ContentModel] = ContentModel.ELEMENTS
+    content_model: ClassVar[ContentModel] = ContentModel.ELEMENTS
     _registry: ClassVar[dict[str, type[Element]]] = {}
     _forward_common = staticmethod(forward_common)
     _z_attribute: ClassVar[bool] = False
@@ -122,7 +123,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         *,
         tag: str | None = None,
         category: Category | None = None,
-        content: ContentModel | None = None,
+        content_model: ContentModel | None = None,
         native: Mapping[str, Callable[..., Any]] | None = None,
         **kwargs: Any,
     ) -> None:
@@ -136,8 +137,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         super().__init_subclass__(**kwargs)
         if category is not None:
             cls.category = category
-        if content is not None:
-            cls.content = content
+        if content_model is not None:
+            cls.content_model = content_model
         if tag is not None:
             cls.tag = tag
             Element._registry[tag] = cls
@@ -170,7 +171,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         for name in extra:
             key = svg_name(name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):
-                raise UnknownKeywordError(type(self).__name__, name)
+                raise UnknownKeywordError(type(self).__name__, name, type(self))
         self._assign(**extra)
         self.add_all(children)
 
@@ -474,6 +475,16 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             call = node.__dict__.get(CALL)
             if call is not None:
                 node.__dict__[CALL] = _follow_arguments(call, placed)
+            named = node.__dict__.get(PARTS)
+            if named:
+                node.__dict__[PARTS] = {name: placed.get(id(part), part) for name, part in named.items()}
+                node.__dict__[EDITS] = {name: dict(change) for name, change in node.__dict__.get(EDITS, {}).items()}
+        for node in [node for node in self.iter() if DRAWN in node.__dict__]:
+            copy = placed[id(node)]
+            if edited(node):
+                copy.__dict__[DRAWN] = EDITED
+            else:
+                remember(copy)
         return duplicate
 
     def _duplicate(self) -> Element:
@@ -489,6 +500,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
+        duplicate.__dict__.pop(DRAWN, None)
         duplicate.__dict__.pop("_id_index", None)
         if "_id_counts" in self.__dict__:
             duplicate.__dict__["_id_counts"] = dict(self.__dict__["_id_counts"])

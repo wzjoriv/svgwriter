@@ -88,7 +88,7 @@ a browser tab that later calls update in place. `svg.explore(fn)` adds sliders a
 - {doc}`../guides/components` to turn a drawing into a reusable piece (`@svg.component`), and
   {doc}`../guides/charts` for bar, line and pie charts (`svg.charts`).
 - {doc}`../guides/presets` for the built-in patterns, filters and effects, and {doc}`../guides/extending/index` to register your own.
-- {doc}`../guides/icons` for `svg.icon(...)`, {doc}`../guides/frames` for phone and browser mockups and
+- {doc}`../guides/icons` for `svg.icon(...)`, {doc}`../guides/mockups` for device, window and code mockups and
   {doc}`../guides/3d` for 3D worlds; {doc}`../guides/clipboard` to copy a drawing into another application.
 - {doc}`../guides/export` for every file format (`save`, `Document.open`, `export`); {doc}`../guides/documents` for
   `doc.add`, drawing order (`z_index`), connectors (`doc.line(a, b)`), links, `doc.defaults()`,

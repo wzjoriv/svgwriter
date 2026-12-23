@@ -1,6 +1,6 @@
 # The cards' look: palette, fonts and role styles. It extends a built-in theme, so only changes go here.
 name = "{{ project_name }}"
-extends = "light"
+extends = "default"
 
 [palette]
 background = "#fff7ed"
