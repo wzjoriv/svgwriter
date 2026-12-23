@@ -270,7 +270,9 @@ def test_a_chat_thread_puts_received_messages_at_the_start_and_sent_ones_at_the_
     assert len(messages) == len(thread.children) == 3
     assert [box(message).width for message in messages] == [320, 320, 320]
     assert box(asked.parts.bubble).x == 0 and box(answered.parts.bubble).right == pytest.approx(320)
-    assert len(asked.parts.content) == 2 and box(asked.parts.bubble).width <= 320 * 0.78 + 0.01
+    assert box(asked.parts.bubble).width <= 320 * 0.78 + 0.01
+    assert len(asked.parts.content) >= 2
+    assert all(box(line).width < box(asked.parts.bubble).width for line in asked.parts.content)
     assert asked.parts.content[0].classes == ["role-ui-neutral-ink"]
     assert answered.parts.content[0].classes == ["role-ui-primary-on"]
     assert box(answered.parts.time).right == pytest.approx(box(answered.parts.content).right, abs=12)

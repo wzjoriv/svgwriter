@@ -26,7 +26,7 @@ CLASSES = _classes()
 SHARED = frozenset(inspect.signature(forward_common).parameters)
 SAMPLE: dict[str, tuple[Any, ...]] = {
     "Alert": ("Saved",), "Arc": (0, 0, 4, 4), "Area": ([1, 2],), "Arrow": (0, 0, 4, 4), "Bar": ([1, 2],),
-    "Breadcrumbs": (["a", "b"],), "CodeBlock": ("x = 1",), "ColorProfile": ("sRGB",), "Cross": (0, 0, 4),
+    "Breadcrumbs": (["a", "b"],), "ChatBubble": ("hi",), "CodeBlock": ("x = 1",), "ColorProfile": ("sRGB",), "Cross": (0, 0, 4),
     "Donut": ([1, 2],), "Gear": (0, 0, 4), "Grid": (2,), "HKern": (-10,), "Heart": (0, 0, 4),
     "Histogram": ([1, 2, 2],), "Kbd": (["Ctrl", "C"],), "KeyValueList": ({"a": "1"},), "Legend": (["a"],),
     "Line": ([1, 2],), "Note": ("hi", 0, 0), "Pie": ([1, 2],), "PptxText": ([],), "RegularPolygon": (0, 0, 4, 5),
