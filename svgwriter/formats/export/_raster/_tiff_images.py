@@ -20,44 +20,6 @@ if TYPE_CHECKING:
 __all__ = ["exact_images"]
 
 
-def _press_ink(image: Image, target: Any) -> np.ndarray | None:
-    """The ink of *image* as ``(H, W, 4)`` uint8 when it is CMYK for *target*'s press, else None."""
-    from ...._internal._color._transforms import profile_key
-
-    pixels = image.pixels
-    if pixels is None:
-        return None
-    space = pixels.color.space
-    if not (space.device and space.size == 4) or space.profile is not None and space.key != profile_key(target.profile):
-        return None
-    return np.clip(np.rint(np.asarray(pixels.to_array(), float) * 255.0), 0, 255).astype(np.uint8)
-
-
-@contextmanager
-def _coded(images: list[Image]) -> Iterator[None]:
-    """Draw each image as opaque codes numbering its pixels from 1, sampled without blending."""
-    from ....model.elements.structure import Pixels
-
-    saved = [(image.attributes.get(XLINK_HREF), image.attributes.get("image-rendering")) for image in images]
-    start = 1
-    try:
-        for image in images:
-            rows, columns = image.pixels.shape  # type: ignore[union-attr]
-            codes = np.arange(start, start + rows * columns, dtype=np.uint32).reshape(rows, columns)
-            start += rows * columns
-            channels = np.stack([codes >> 16, (codes >> 8) & 0xFF, codes & 0xFF], axis=-1) / 255.0
-            image.attributes[XLINK_HREF] = Pixels(channels)
-            image.attributes["image-rendering"] = IMAGE_RENDERING_NEAREST
-        yield
-    finally:
-        for image, (href, rendering) in zip(images, saved, strict=True):
-            image.attributes[XLINK_HREF] = href
-            if rendering is None:
-                image.attributes.pop("image-rendering", None)
-            else:
-                image.attributes["image-rendering"] = rendering
-
-
 def exact_images(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,
                  target: Any) -> np.ndarray:
     """*separated* with every page pixel that shows one CMYK image pixel unchanged set to that pixel's ink.
@@ -129,3 +91,41 @@ def exact_images(document: Document, options: dict[str, Any], rendered: np.ndarr
     rows, columns = np.nonzero(candidate)
     exact[rows[shown], columns[shown]] = ink_table[source[shown]]
     return exact
+
+
+def _press_ink(image: Image, target: Any) -> np.ndarray | None:
+    """The ink of *image* as ``(H, W, 4)`` uint8 when it is CMYK for *target*'s press, else None."""
+    from ...._internal._color._transforms import profile_key
+
+    pixels = image.pixels
+    if pixels is None:
+        return None
+    space = pixels.color.space
+    if not (space.device and space.size == 4) or space.profile is not None and space.key != profile_key(target.profile):
+        return None
+    return np.clip(np.rint(np.asarray(pixels.to_array(), float) * 255.0), 0, 255).astype(np.uint8)
+
+
+@contextmanager
+def _coded(images: list[Image]) -> Iterator[None]:
+    """Draw each image as opaque codes numbering its pixels from 1, sampled without blending."""
+    from ....model.elements.structure import Pixels
+
+    saved = [(image.attributes.get(XLINK_HREF), image.attributes.get("image-rendering")) for image in images]
+    start = 1
+    try:
+        for image in images:
+            rows, columns = image.pixels.shape  # type: ignore[union-attr]
+            codes = np.arange(start, start + rows * columns, dtype=np.uint32).reshape(rows, columns)
+            start += rows * columns
+            channels = np.stack([codes >> 16, (codes >> 8) & 0xFF, codes & 0xFF], axis=-1) / 255.0
+            image.attributes[XLINK_HREF] = Pixels(channels)
+            image.attributes["image-rendering"] = IMAGE_RENDERING_NEAREST
+        yield
+    finally:
+        for image, (href, rendering) in zip(images, saved, strict=True):
+            image.attributes[XLINK_HREF] = href
+            if rendering is None:
+                image.attributes.pop("image-rendering", None)
+            else:
+                image.attributes["image-rendering"] = rendering
