@@ -48,6 +48,28 @@ class TestDocumentSize:
         page = svg.sizes.get(name)
         assert isinstance(page, svg.PageSize) and tuple(side.value for side in page.lengths) == expected
 
+    @pytest.mark.parametrize("name", sorted(BUILTIN_SIZES))
+    def test_every_builtin_makes_a_document_of_its_size(self, name: str) -> None:
+        page = svg.sizes.get(name)
+        box = svg.Document(size=name).root.get("viewBox")
+        assert page.width > 0 and page.height > 0 and (box.width, box.height) == (page.width, page.height)
+        turned = svg.sizes.get(f"{name}-landscape")
+        assert turned.width >= turned.height and {turned.width, turned.height} == {page.width, page.height}
+
+    @pytest.mark.parametrize(("name", "expected"), [
+        ("a7", ("74mm", "105mm")),
+        ("b5", ("176mm", "250mm")),
+        ("executive", ("7.25in", "10.5in")),
+        ("photo-4x6", ("4in", "6in")),
+        ("envelope-dl", ("220mm", "110mm")),
+        ("video-4k", ("3840", "2160")),
+        ("x-header", ("1500", "500")),
+        ("ad-rectangle", ("300", "250")),
+        ("app-store-icon", ("1024", "1024")),
+    ])
+    def test_print_screen_social_and_icon_sizes(self, name: str, expected: tuple[str, str]) -> None:
+        assert tuple(str(side) for side in svg.sizes.get(name).lengths) == expected
+
     def test_size_with_width_is_an_error(self) -> None:
         with pytest.raises(TypeError, match="either size= or width"):
             svg.Document(100, size="a4")
