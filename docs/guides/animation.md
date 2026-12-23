@@ -145,8 +145,9 @@ A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in
 
 `element.animate.on(event)` gives the same presets, started by an event instead of the clock;
 `begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"enter"`, `"leave"`, `"press"`,
-`"release"`, `"focus"` and `"blur"`, any SVG 1.1 event name, or one you register; a second argument names
-another element to watch:
+`"release"`, `"focus"`, `"blur"` and `"double_click"`, any SVG 1.1 event name, the DOM events `"dblclick"`,
+`"mouseenter"` and `"mouseleave"` (which, unlike `"mouseover"` and `"mouseout"`, ignore the pointer moving
+between a group's children), or one you register; a second argument names another element to watch:
 
 ```python
 doc = svg.Document(width=200, height=60)

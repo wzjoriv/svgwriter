@@ -805,11 +805,16 @@ HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""
 BUILTIN_EVENTS: Final = {
     "click": "click", "hover": "mouseover", "enter": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
-    "focus": "focusin", "blur": "focusout",
+    "focus": "focusin", "blur": "focusout", "double_click": "dblclick",
     **{name: name for name in ("mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout",
-                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad")},
+                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad", "dblclick",
+                               "mouseenter", "mouseleave")},
 }
-"""The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
+"""The built-in entries of ``svg.registry.event``: each name and the event (SMIL ``begin`` token) it starts on.
+
+All are SVG 1.1 events except ``dblclick``, ``mouseenter`` and ``mouseleave``, DOM events that browsers start SMIL
+on too; ``mouseenter`` and ``mouseleave``, unlike ``mouseover`` and ``mouseout``, ignore the pointer moving between
+an element's children."""
 BUILTIN_EVENT_BACKS: Final = {"hover": "mouseout"}
 """The built-in events that play back: each name and the SVG 1.1 event that reverses its animations."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
