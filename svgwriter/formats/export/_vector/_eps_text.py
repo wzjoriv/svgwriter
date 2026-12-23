@@ -5,7 +5,7 @@ PostScript fonts and ``show`` operators read into text.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ....model.transform.matrix import Matrix
 from ._constants import DEFAULT_FONT, DEFAULT_TEXT_SIZE, STYLE_RE
@@ -14,6 +14,7 @@ from ._pdf_content import _clip
 from ._reading import _svg_paint, _xy
 
 if TYPE_CHECKING:
+    from ....types import FontStyle, FontWeight
     from ._eps_machine import _Machine
 
 __all__: list[str] = []
@@ -84,6 +85,42 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
     width = text_width(text, font_family=family, font_size=size,
                        font_weight="bold" if bold else "normal", font_style="italic" if italic else "normal")
     return _xy(unit.map(width, 0.0))
+
+
+def _charpath(machine: _Machine, _: int) -> None:
+    """``charpath``: the glyph outlines of a string at the current point join the current path, as ``show`` advances."""
+    from ....ops._text_ops import text_outline, text_width
+    from ._pdf_painter import _operations_of
+
+    text, _ = machine.pop(2, object)
+    current = machine.outline.user_current(machine.state.ctm)
+    font = machine.state.font
+    if not isinstance(text, bytes) or current is None or font is None:
+        raise _Underflow
+    string = text.decode("latin-1")
+    family, size, unit, weight, style = _face(font)
+    frame = machine.state.ctm @ Matrix.translate(*current) @ unit @ Matrix.scale(1, -1)
+    for op, args in _operations_of(text_outline(string, font_family=family, font_size=size, font_weight=weight,
+                                                font_style=style)):
+        if op == "M":
+            machine.outline.move(frame, *args)
+        elif op == "L":
+            machine.outline.line(frame, *args)
+        elif op == "C":
+            machine.outline.curve(frame, *args)
+        else:
+            machine.outline.close()
+    width = text_width(string, font_family=family, font_size=size, font_weight=weight, font_style=style)
+    _move_current(machine, *_xy((Matrix.translate(*current) @ unit).map(width, 0.0)))
+
+
+def _face(font: Any) -> tuple[str, float, Matrix, FontWeight, FontStyle]:
+    """The family, size, unit frame, weight and style of a PostScript font."""
+    a, b, c, d, _, _ = font.matrix.to_tuple()
+    size = math.sqrt(abs(a * d - b * c)) or DEFAULT_TEXT_SIZE
+    style = font.name.lower()
+    return (STYLE_RE.sub("", font.name) or DEFAULT_FONT, size, Matrix(a / size, b / size, c / size, d / size, 0.0, 0.0),
+            "bold" if "bold" in style else "normal", "italic" if "italic" in style or "oblique" in style else "normal")
 
 
 def _advance(machine: _Machine, dx: float, dy: float) -> None:

@@ -37,10 +37,11 @@ def _rectangle(machine: _Machine, fill: bool) -> None:
 
 
 def _setdash(machine: _Machine, _: int) -> None:
-    """``setdash``: the dash array; the offset is dropped."""
-    machine.pop(1)
+    """``setdash``: the dash array and the offset into it."""
+    offset = machine.pop(1)[0]
     pattern = machine.pop(1, list)[0]
     machine.state.dashes = tuple(float(v) for v in pattern if isinstance(v, float))
+    machine.state.dash_offset = offset if machine.state.dashes else 0.0
 
 
 def _grestore(machine: _Machine, _: int) -> None:
