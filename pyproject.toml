@@ -154,6 +154,7 @@ addopts = "--strict-markers"
 markers = [
     "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
     "ffmpeg: needs the ffmpeg program; skipped without it (select with -m ffmpeg)",
+    "tool(*names): runs the named external programs (dot, d2, mmdc, plantuml, inkscape, latex, dvisvgm) for real; skipped without them (select with -m tool)",
     "pure: passes without skia and uharfbuzz, as in Pyodide (run with -p tests._no_native -m pure)",
     "xdist_group(name): run these tests on one pytest-xdist worker under --dist loadgroup (also registered by pytest-xdist)",
 ]

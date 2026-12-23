@@ -180,7 +180,7 @@ ENVIRONMENTS = {
     "split": r"\begin{split} a &= b + c \\ &= d \end{split}",
     "multline": r"\begin{multline} a + b + c \\ + d + e \end{multline}",
 }
-TEX = pytest.mark.skipif("tex" not in svg.math.engines, reason="needs latex and dvisvgm")
+TEX = pytest.mark.tool("latex", "dvisvgm")
 
 
 @pytest.mark.parametrize("engine", [pytest.param("tex", marks=TEX), "ziamath"])

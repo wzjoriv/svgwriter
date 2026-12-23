@@ -1,4 +1,3 @@
-import shutil
 import sys
 from pathlib import Path
 
@@ -59,13 +58,6 @@ def test_mermaid_runs_with_svg_labels(monkeypatch, tmp_path):
 def test_extensions_route_to_the_importers():
     assert svg.formats.reader("x.gv").name == "dot"
     assert svg.formats.reader("x.mmd").name == "mermaid"
-
-
-@pytest.mark.skipif(shutil.which("latex") is None or shutil.which("dvisvgm") is None, reason="no TeX installed")
-def test_latex_formula_becomes_outlines():
-    formula = svg.latex(r"\frac{a}{b}", display=True)
-    box = formula.bbox
-    assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
 
 
 def test_latex_falls_back_to_mathtext_without_tex(monkeypatch):
