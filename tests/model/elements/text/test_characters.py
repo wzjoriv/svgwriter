@@ -329,6 +329,22 @@ class TestRangeAccessors:
         assert group.children[:2] == [line, layer]
 
 
+class TestPathsOfIsolatedCharacters:
+    def test_a_range_path_is_visible_after_its_characters_were_isolated(self):
+        doc = svg.Document(320, 60)
+        line = doc.text("into the cold night", x=10, y=40, font_size=28)
+        line[[0, 1, 2, 3]].animate.spin(4)
+        assert line[0:4].path_effect.roughen(seed=1).get("visibility") is None
+        assert line[[0, 2]].to_path().get("visibility") is None
+        assert line[0].to_path().get("visibility") is None
+
+    def test_the_authors_hidden_span_stays_hidden(self):
+        line = text("ab")
+        line.span("cd", visibility="hidden")
+        line[0:1].isolate()
+        assert line[2:4].to_path().get("visibility") == "hidden"
+
+
 class TestSelectionAccessors:
     def test_animate_runs_on_every_run(self):
         doc = svg.Document(200, 40)

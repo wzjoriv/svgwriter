@@ -277,7 +277,7 @@ class CharacterSelection:
         text = self.ranges[0].text
         boxes = [box for run in self.ranges for box in run._boxes()]
         data = sum((box.placed(color_glyphs=True) for box in boxes), PathData()).transformed(text.matrix)
-        path = text._styled_path(data, boxes[0].source if boxes else None)
+        path = text._styled_path(data, boxes[0].source if boxes else None, authored=True)
         path.update(**kwargs)
         return path
 
