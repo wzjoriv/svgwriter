@@ -14,14 +14,15 @@ from ..color.color import Color
 from ._constants import (
     ARRAY_CHANNELS,
     ARRAY_INTEGER_MAX,
-    DARK_KEYS,
     DEFAULT_THEME,
     EFFECT_TABLE_KEYS,
     FILE_FONT_KEYS,
     FILE_KEYS,
     FONT_TABLES,
     MAX_MAGNITUDE,
+    PACKAGE_KEYS,
     PAINT_SPEC_PROPERTIES,
+    SIDE_KEYS,
     THEME_FILE_SUFFIX,
 )
 from ._validate import suggest
@@ -31,7 +32,8 @@ if TYPE_CHECKING:
 
     from .theme import Theme
 
-__all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "read_value", "theme_from_toml"]
+__all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "read_value", "side_changes",
+           "theme_from_data", "theme_from_toml"]
 
 
 def parse_document(text: str) -> tomlkit.TOMLDocument:
@@ -185,7 +187,8 @@ def _entry(name: str, folder: Path | None, chain: tuple[Path, ...], current: The
     if current is None:
         return found
     return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles,
-                           motion=found.motion, dark=found.dark)
+                           motion=dict(found._motion_sources), dimensions=dict(found._dimension_sources),
+                           dark=found._dark_source or "none", light=found._light_source or "none")
 
 
 def _extends(data: Mapping[str, Any]) -> tuple[str, ...] | None:
@@ -204,10 +207,20 @@ def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ..
                     current: Theme | None = None) -> Theme:
     """Build a theme from TOML text; see :meth:`Theme.from_toml`. Font files and ``extends`` files resolve against
     *folder*. *current* is the theme an ``extends`` list has built so far; the text layers over it."""
-    data = parse_document(text).unwrap()
-    unknown = sorted(set(data) - FILE_KEYS)
+    return theme_from_data(parse_document(text).unwrap(), folder, chain, current, text=text)
+
+
+def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: tuple[Path, ...] = (),
+                    current: Theme | None = None, *, text: str | None = None, package: bool = False) -> Theme:
+    """Build a theme from a parsed theme file; see :func:`theme_from_toml`. *package* allows the keys only the
+    built-in files use (``include``, ``schema``); *text* is the file's text, kept for :meth:`Theme.save`."""
+    allowed = FILE_KEYS | PACKAGE_KEYS if package else FILE_KEYS
+    for key in sorted(set(data) & PACKAGE_KEYS - allowed):
+        raise ThemeError(f"{key}: only the built-in theme files use it; a theme file holds {sorted(FILE_KEYS)}")
+    unknown = sorted(set(data) - allowed)
     if unknown:
-        raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}")
+        raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}"
+                         f"{suggest(unknown[0], sorted(FILE_KEYS)) if len(unknown) == 1 else ''}")
     names: tuple[str, ...] = _extends(data) or ()
     listed = isinstance(data.get("extends"), (list, tuple))
     if "extends" not in data and current is None:
@@ -217,8 +230,11 @@ def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ..
         base = _entry(name, folder, chain, base)
     assert base is not None
     changes = _changes(data, folder)
-    if "dark" in data:
-        changes["dark"] = _dark(data["dark"], folder)
+    for scheme in ("dark", "light"):
+        if scheme in data:
+            changes[scheme] = side_changes(data[scheme], scheme, folder)
+    if "label" in data:
+        changes["label"] = _text("label", data["label"])
     theme = base.replace(name=_text("name", data.get("name", base.name)), **changes)
     if current is not None:
         return theme
@@ -227,26 +243,47 @@ def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ..
     return theme._from_file(shown, text, base if is_file or listed else None)
 
 
+def _typed_value(where: str, value: object) -> object:
+    """One ``[dimensions]`` or ``[motion]`` value: text, a number, or a list of them (never a color)."""
+    if isinstance(value, list):
+        return [_typed_value(f"{where}.{index + 1}", item) for index, item in enumerate(value)]
+    if isinstance(value, bool):
+        raise ThemeError(f"{where}: expected a number or text, got {value!r}")
+    return read_value(where, value)
+
+
 def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> dict[str, Any]:
-    """The ``palette``, ``fonts``, ``roles`` and ``motion`` tables of *data* as ``Theme.replace`` keywords."""
+    """The ``palette``, ``fonts``, ``roles``, ``motion`` and ``dimensions`` tables of *data* as ``Theme.replace``
+    keywords."""
+    from ._standard import flat_table
+
     try:
         return {
             "palette": {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()},
             "fonts": _fonts(_table("fonts", data.get("fonts", {})), folder),
             "roles": read_roles(_table("roles", data.get("roles", {}))),
-            "motion": {k: _option(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()},
+            "motion": {k: _typed_value(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()},
+            "dimensions": {k: _typed_value(f"dimensions.{k}", v)
+                           for k, v in flat_table(_table("dimensions", data.get("dimensions", {})), "dimensions").items()},
         }
     except ThemeError as error:
         raise ThemeError(f"{prefix}{error}") from None
 
 
-def _dark(value: object, folder: Path | None) -> object:
-    """The ``dark`` entry: a registered theme name, or a table of changes over the light theme."""
+def side_changes(value: object, scheme: str, folder: Path | None) -> object:
+    """A ``dark`` or ``light`` entry: a registered theme name (whose side it takes), or a table of changes."""
     if isinstance(value, str):
         return value
-    table = _table("dark", value)
-    unknown = sorted(set(table) - set(DARK_KEYS))
+    table = _table(scheme, value)
+    if "dimensions" in table:
+        raise ThemeError(f"{scheme}.dimensions: a {scheme} side keeps the dimensions of the theme it belongs to; set "
+                         "[dimensions] on the theme itself")
+    unknown = sorted(set(table) - set(SIDE_KEYS))
     if unknown:
-        raise ThemeError(f"dark: unknown key {unknown[0]!r}{suggest(unknown[0], DARK_KEYS)}; a [dark] table holds "
-                         f"{', '.join(DARK_KEYS)}")
-    return {key: item for key, item in _changes(table, folder, "dark.").items() if item}
+        raise ThemeError(f"{scheme}: unknown key {unknown[0]!r}{suggest(unknown[0], SIDE_KEYS)}; a [{scheme}] table "
+                         f"holds {', '.join(SIDE_KEYS)}")
+    changes: dict[str, Any] = {key: item for key, item in _changes(table, folder, f"{scheme}.").items()
+                               if item and key != "dimensions"}
+    if "label" in table:
+        changes["label"] = _text(f"{scheme}.label", table["label"])
+    return changes

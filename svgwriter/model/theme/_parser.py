@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import TypeAlias
 
@@ -53,9 +53,10 @@ class Literal:
 
 @dataclass(frozen=True)
 class Reference:
-    """A ``{section.name}`` reference, by its dotted path."""
+    """A ``{section.name}`` reference, by its dotted path, and its column in the expression."""
 
     path: str
+    column: int = field(default=0, compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -77,10 +78,11 @@ class Binary:
 
 @dataclass(frozen=True)
 class Call:
-    """A call of a function from the table, or of ``if``."""
+    """A call of a function from the table, or of ``if``, and its column in the expression."""
 
     name: str
     arguments: tuple[Node, ...]
+    column: int = field(default=0, compare=False, repr=False)
 
 
 Node: TypeAlias = "Literal | Reference | Unary | Binary | Call"
@@ -204,7 +206,7 @@ class _Parser:
         if token.kind == "color":
             return Literal(_color(token))
         if token.kind == "reference":
-            return Reference(token.text)
+            return Reference(token.text, token.column)
         if token.kind == "(":
             node = self.expression()
             self._expect(")")
@@ -234,7 +236,7 @@ class _Parser:
             raise ExpressionError(f"{name.text}() takes {expected} arguments, got {len(arguments)}")
         if name.text in PLAIN_FUNCTIONS:
             _check_plain(name.text, arguments)
-        return Call(name.text, tuple(arguments))
+        return Call(name.text, tuple(arguments), name.column)
 
 
 def _literals(node: Node) -> list[Literal]:

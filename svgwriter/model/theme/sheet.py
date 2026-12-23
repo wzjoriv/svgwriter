@@ -137,11 +137,11 @@ def unknown_role_message(theme: Theme, element: Element, name: str) -> str:
             f"{suggest(role, theme.roles)}")
 
 
-def check_color_scheme(value: str) -> str:
-    """Return *value* if it is a ``Document.color_scheme`` choice, else raise ValueError suggesting one."""
+def check_color_scheme(value: str | None) -> str | None:
+    """Return *value* if it is a ``Document.color_scheme`` choice (None included), else raise ValueError suggesting one."""
     from ._constants import COLOR_SCHEMES
 
-    if value not in COLOR_SCHEMES:
+    if value is not None and value not in COLOR_SCHEMES:
         raise ValueError(f"color_scheme must be one of {', '.join(map(repr, COLOR_SCHEMES))}, got {value!r}"
                          f"{suggest(str(value), COLOR_SCHEMES)}")
     return value
@@ -168,7 +168,7 @@ def role_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
 
 
 def sheet_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
-    """The theme sheet text for *roles*: their rules, and for a paired theme the dark side's rules.
+    """The theme sheet text for *roles*: their rules, then the rules of the dark side that differ.
 
     The dark rules come three ways: under ``@media (prefers-color-scheme: dark)``, for the viewer's
     setting; behind the classes notebook pages carry in a dark theme (VS Code's ``body.vscode-dark``,
@@ -181,15 +181,15 @@ def sheet_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.sheet import sheet_css
-    >>> css = sheet_css(svg.themes.get("mono").replace(dark="dark"), ["dot"])
+    >>> css = sheet_css(svg.themes.get("mono"), ["dot"])
     >>> css.splitlines()[:3]
     ['.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }', '@media (prefers-color-scheme: dark) {', '.role-dot { fill:#b45309;stroke:#99f6e4 }']
     """
     from ..attributes.style import StyleSheet
 
     css = role_css(theme, roles, prefix)
-    dark = theme.dark
-    if dark is None:
+    dark = theme.side("dark")
+    if dark is theme:
         return css
     changed = [role for role in roles if role in dark._styles
                and dark._style_texts()[role] != theme._style_texts()[role]]
@@ -247,7 +247,7 @@ def page_lengths(text: str, root: Element) -> str:
 
 
 @contextmanager
-def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generator[None, None, None]:
+def applied(theme: Theme, root: Element, color_scheme: str | None = None) -> Generator[None, None, None]:
     """Hold the theme sheet in *root* for the duration of the block.
 
     The sheet is a ``<style id="svgwriter-theme">`` with rules for the roles in use. An existing one
@@ -263,8 +263,8 @@ def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generato
     root : Element
         The root ``<svg>``.
     color_scheme : {"auto", "light", "dark"}, optional
-        For a paired theme: ``"auto"`` writes both sides (see :func:`sheet_css`), ``"light"`` and ``"dark"``
-        one. Defaults to ``"auto"``.
+        ``"auto"`` writes both sides (see :func:`sheet_css`), ``"light"`` and ``"dark"`` one. Defaults to None,
+        the theme as it is.
 
     Yields
     ------
@@ -301,7 +301,8 @@ def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generato
                                                                    for scope in scopes]:
             check_families(side, side_roles)
             if both:
-                check_families(side.dark, [role for role in side_roles if role in side.dark._styles])  # type: ignore[union-attr]
+                other = side.side("dark")
+                check_families(other, [role for role in side_roles if role in other._styles])
         extra = "\n".join(_scope_css(scope, scoped[id(scope)]) for scope in scopes)
         with _role_attributes(theme, roles, root, scopes), _role_instances(theme, roles, root), \
                 scope_marks(scopes), _sheet(theme, roles, root, existing, paired, extra):
@@ -359,7 +360,7 @@ def _role_instances(theme: Theme, roles: list[str], root: Element) -> Generator[
     from ..attributes.style import Style
     from ..elements.structure import Use
 
-    sides = [theme] if theme.dark is None else [theme, theme.dark]
+    sides = [theme] if theme.side("dark") is theme else [theme, theme.side("dark")]
     by_class: dict[str, set[str]] = {}
     for role in roles:
         if role_state(role) is None:

@@ -1,0 +1,53 @@
+name = "brutalist"
+label = "Brutalist"
+extends = "default"
+dark = "default"
+
+[palette]
+background = "#fff9c4"
+foreground = "#000000"
+surface = "#ffffff"
+primary = "#1e40ff"
+secondary = "#ef4444"
+accent = "#facc15"
+success = "#10b981"
+warning = "#f59e0b"
+error = "#ef4444"
+border = "#000000"
+on_primary = "#ffffff"
+link = "#1e40ff"
+shadow = "#000000"
+
+[fonts]
+family = "Inter, system-ui, sans-serif"
+
+[fonts.weights]
+regular = 500
+bold = 800
+
+[fonts.scale]
+ratio = 1.333
+
+[roles.box]
+stroke-width = 2.0
+
+[roles.outline]
+stroke-width = 2.0
+
+[roles.card]
+rx = 0
+stroke = "{palette.foreground}"
+stroke-width = 2.0
+effect = {name = "drop_shadow", dx = 4, dy = 4, blur = 0}
+
+[roles.raised]
+rx = 0
+stroke = "{palette.foreground}"
+stroke-width = 2.0
+effect = {name = "drop_shadow", dx = 6, dy = 6, blur = 0}
+
+[roles.overlay]
+rx = 0
+stroke = "{palette.foreground}"
+stroke-width = 2.0
+effect = {name = "drop_shadow", dx = 8, dy = 8, blur = 0}

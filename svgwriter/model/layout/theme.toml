@@ -1,0 +1,18 @@
+# Theme keys of the layout components: callouts and text blocks.
+# Built in: the default theme includes this file. Theme files override any key under [dimensions].
+
+[dimensions.callout]
+padding = 8
+radius = "{dimensions.radius}"
+target_gap = 4
+
+[dimensions.text]
+line_height = "{dimensions.line_height}"
+
+[schema.dimensions.callout]
+padding = {kind = "length", min = 0, note = "Space between a callout's outline and its content"}
+radius = {kind = "length", min = 0, note = "Corner radius of a callout's box"}
+target_gap = {kind = "length", min = 0, note = "Space between a callout's tail tip and the element it points at"}
+
+[schema.dimensions.text]
+line_height = {kind = "number", above = 0, note = "Distance between the baselines of a text block's lines, in font sizes"}

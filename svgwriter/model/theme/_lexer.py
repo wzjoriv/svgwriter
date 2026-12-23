@@ -23,7 +23,11 @@ __all__ = ["ExpressionError", "Token", "tokenize"]
 
 
 class ExpressionError(Exception):
-    """A malformed or failing theme expression; the reason, without the key path."""
+    """A malformed or failing theme expression; the reason, without the key path, and the column it points at."""
+
+    def __init__(self, message: str, column: int | None = None) -> None:
+        super().__init__(message)
+        self.column = column
 
 
 class Token(NamedTuple):

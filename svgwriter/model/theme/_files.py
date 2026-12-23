@@ -69,6 +69,9 @@ class ThemeFiles:
     def save(self, path: PathLike) -> None:
         """Write the theme as TOML (see :meth:`to_toml`).
 
+        The file is written whole or not at all: the text goes to a temporary file beside it, which then replaces
+        it, so an error or a crash midway leaves the old file as it was.
+
         Parameters
         ----------
         path : str or os.PathLike
@@ -85,7 +88,18 @@ class ThemeFiles:
         extends = "dark"
         <BLANKLINE>
         """
-        Path(os.fspath(path)).write_text(self.to_toml(), encoding="utf-8")
+        import tempfile
+
+        target = Path(os.fspath(path))
+        text = self.to_toml()
+        handle, temporary = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
+        try:
+            with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
+                stream.write(text)
+            os.replace(temporary, target)
+        except BaseException:
+            Path(temporary).unlink(missing_ok=True)
+            raise
 
     @classmethod
     def from_toml(cls, text: str) -> Theme:

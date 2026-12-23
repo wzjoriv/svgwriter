@@ -67,7 +67,10 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     theme : Theme or str, optional
         Styles elements marked with ``as_role``. Defaults to None, which keeps the theme that wrote
         the theme sheet of an existing `root`, else takes :meth:`Theme.current() <svgwriter.Theme.current>`
-        (``"light"`` outside a ``with theme:`` block).
+        (``"default"`` outside a ``with theme:`` block).
+    color_scheme : {"light", "dark", "auto"}, optional
+        The side of the theme the output shows (see :attr:`color_scheme`): ``theme="paper", color_scheme="dark"``
+        draws Noir. Defaults to None, the theme as it is.
     **kwargs
         Forwarded to :class:`~svgwriter.model.elements.Svg`.
 
@@ -113,7 +116,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
-                 **kwargs: Any) -> None:
+                 color_scheme: str | None = None, **kwargs: Any) -> None:
         from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme
         from .model.theme.theme import Theme, set_document_theme
@@ -135,6 +138,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         self.theme = chosen or Theme.current()
         if chosen is None:
             set_document_theme(root, None)  # the fallback may still change, so as_role waits for output
+        if color_scheme is not None:
+            self.color_scheme = color_scheme
         self._stack: Stack[Element] = Stack([root])
         attach_cursor(root, self._stack)
 

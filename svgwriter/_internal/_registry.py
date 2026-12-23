@@ -90,7 +90,8 @@ class Registry(Generic[T], Pictured):
         self._plugins_loaded = False
         self._loading = False
         self.renamed: dict[str, str] = {}
-        """Former built-in names and their current ones, named by the unknown-name error."""
+        """Former built-in names and their current ones, named by the unknown-name error; a value with ``=`` is
+        the whole new spelling (``"theme='paper', color_scheme='dark'"``)."""
         REGISTRIES.append(self)
 
     @overload
@@ -266,7 +267,10 @@ class Registry(Generic[T], Pictured):
         "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
         if name in self.renamed and name not in self.user:
-            return f"unknown {self.kind} {name!r}; it is now {self.renamed[name]!r}"
+            now = self.renamed[name]
+            if "=" in now:
+                return f"{self.kind} {name!r} is now {now}"
+            return f"unknown {self.kind} {name!r}; it is now {now!r}"
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""

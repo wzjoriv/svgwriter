@@ -1,0 +1,270 @@
+# Theme keys of charts: the chart roles and the spacing and sizes of their parts.
+# Built in: the default theme includes this file. Theme files override any key.
+
+[dimensions.chart.axis]
+gap = 6
+label_gap = "{dimensions.gap}"
+tick_rotation = -40
+
+[dimensions.chart.bar]
+radius = 2
+gap = 0.25
+group_gap = 0.06
+
+[dimensions.chart.line]
+marker = 3.5
+
+[dimensions.chart.scatter]
+size = 6
+
+[dimensions.chart.pie]
+label_gap = 10
+hole = 0.6
+
+[dimensions.chart.legend]
+swatch = 10
+swatch_radius = 2
+swatch_gap = 6
+gap = "={dimensions.gap} * 2"
+
+[dimensions.chart.colorbar]
+thickness = 10
+
+[dimensions.chart.title]
+gap = 4
+
+[dimensions.chart.note]
+head = 5
+gap = 4
+
+[schema.dimensions.chart.axis]
+gap = {kind = "length", min = 0, note = "Space between the plot and its tick labels"}
+label_gap = {kind = "length", min = 0, note = "Space between tick labels and the axis title"}
+tick_rotation = {kind = "angle", min = -90, max = 90, note = "Slant of category labels too wide to sit side by side"}
+
+[schema.dimensions.chart.bar]
+radius = {kind = "length", min = 0, note = "Corner radius of bars, at most a quarter of their thickness"}
+gap = {kind = "ratio", min = 0, max = 0.9, note = "Share of each category's band left empty between bars"}
+group_gap = {kind = "ratio", min = 0, max = 0.9, note = "Share of a bar's slot left empty between grouped bars"}
+
+[schema.dimensions.chart.line]
+marker = {kind = "length", min = 0, note = "Radius of the markers on line chart points"}
+
+[schema.dimensions.chart.scatter]
+size = {kind = "length", min = 0, note = "Dot diameter of scatter points without a size of their own"}
+
+[schema.dimensions.chart.pie]
+label_gap = {kind = "length", min = 0, note = "Space between a pie and its outside labels"}
+hole = {kind = "ratio", min = 0, max = 0.95, note = "Donut hole, as a share of the radius"}
+
+[schema.dimensions.chart.legend]
+swatch = {kind = "length", min = 0, note = "Side of a legend swatch"}
+swatch_radius = {kind = "length", min = 0, note = "Corner radius of legend swatches and color bars"}
+swatch_gap = {kind = "length", min = 0, note = "Space between a legend swatch and its name"}
+gap = {kind = "length", min = 0, note = "Space between legend entries side by side"}
+
+[schema.dimensions.chart.colorbar]
+thickness = {kind = "length", min = 0, note = "Thickness of a color bar across its colormap"}
+
+[schema.dimensions.chart.title]
+gap = {kind = "length", min = 0, note = "Space between a chart's title and its subtitle"}
+
+[schema.dimensions.chart.note]
+head = {kind = "length", min = 0, note = "Length of the arrowhead strokes of a note"}
+gap = {kind = "length", min = 0, note = "Gap left between a note's arrow and its text and point"}
+
+[roles."chart.axis"]
+fill = "none"
+stroke = "{palette.muted}"
+stroke-width = 1.0
+
+[roles."chart.grid"]
+fill = "none"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles."chart.tick"]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.label"]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.value"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.inside"]
+fill = "{palette.on_primary}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."chart.legend"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.title"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.subtitle}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."chart.subtitle"]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.series.1"]
+fill = "{palette.series_1}"
+stroke = "none"
+
+[roles."chart.series.2"]
+fill = "{palette.series_2}"
+stroke = "none"
+
+[roles."chart.series.3"]
+fill = "{palette.series_3}"
+stroke = "none"
+
+[roles."chart.series.4"]
+fill = "{palette.series_4}"
+stroke = "none"
+
+[roles."chart.series.5"]
+fill = "{palette.series_5}"
+stroke = "none"
+
+[roles."chart.series.6"]
+fill = "{palette.series_6}"
+stroke = "none"
+
+[roles."chart.series.7"]
+fill = "{palette.series_7}"
+stroke = "none"
+
+[roles."chart.series.8"]
+fill = "{palette.series_8}"
+stroke = "none"
+
+[roles."chart.line.1"]
+fill = "none"
+stroke = "{palette.series_1}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.2"]
+fill = "none"
+stroke = "{palette.series_2}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.3"]
+fill = "none"
+stroke = "{palette.series_3}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.4"]
+fill = "none"
+stroke = "{palette.series_4}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.5"]
+fill = "none"
+stroke = "{palette.series_5}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.6"]
+fill = "none"
+stroke = "{palette.series_6}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.7"]
+fill = "none"
+stroke = "{palette.series_7}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.8"]
+fill = "none"
+stroke = "{palette.series_8}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.highlight"]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles."chart.dim"]
+fill = "{palette.border}"
+stroke = "none"
+
+[roles."chart.line.highlight"]
+fill = "none"
+stroke = "{palette.accent}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.line.dim"]
+fill = "none"
+stroke = "{palette.border}"
+stroke-width = 2.0
+stroke-linejoin = "round"
+stroke-linecap = "round"
+
+[roles."chart.rule"]
+fill = "none"
+stroke = "{palette.muted}"
+stroke-width = 1.0
+stroke-dasharray = "4 3"
+
+[roles."chart.band"]
+fill = "=alpha({palette.muted}, 0.15)"
+stroke = "none"
+
+[roles."chart.note"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."chart.arrow"]
+fill = "none"
+stroke = "{palette.muted}"
+stroke-width = 1.0
+stroke-linecap = "round"
+
+[roles."chart.edge"]
+stroke = "{palette.background}"
+stroke-width = 1.5
