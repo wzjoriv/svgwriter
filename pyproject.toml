@@ -89,6 +89,9 @@ cli = [
 code = [
     "pygments>=2.12",
 ]
+video = [
+    "av>=12",
+]
 clipboard = [
     "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
 ]
@@ -98,7 +101,7 @@ notebook = [
     "ipykernel>=6",
 ]
 test = [
-    "pysvgwriter[office,plot,graph,geo,math,widget,cli,3d,code]",
+    "pysvgwriter[office,plot,graph,geo,math,fonts,widget,cli,3d,code,video]",
     "pytest>=7",
     "ezdxf>=1.0",
     "pillow>=10",

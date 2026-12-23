@@ -41,6 +41,8 @@ def _to_js(value: Any, dict_converter: Any = None, **_: Any) -> Any:
 def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
     """Pyodide as far as svgwriter can tell, with JavaScript Promise Integration off until the test turns it on.
 
+    PyAV, which has no Pyodide build, cannot be imported.
+
     The ``pyodide`` fixture calls this and forgets the detected system afterward.
     """
     js = types.SimpleNamespace(navigator=types.SimpleNamespace(), Object=types.SimpleNamespace(fromEntries=dict))
@@ -66,6 +68,7 @@ def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
     monkeypatch.setitem(sys.modules, "js", js)
     monkeypatch.setitem(sys.modules, "pyodide", package)
     monkeypatch.setitem(sys.modules, "pyodide.ffi", ffi)
+    monkeypatch.setitem(sys.modules, "av", None)
     pyodide = System("pyodide", None, "Pyodide", None, None)
     for module in (_capabilities, _hints):
         monkeypatch.setattr(module, "system", lambda: pyodide)

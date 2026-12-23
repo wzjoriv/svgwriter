@@ -207,7 +207,8 @@ PYTHON_CAPABILITIES: Final = {
                     "pip": "'pysvgwriter[cli]'"},
     "pygments": {"module": "pygments", "distribution": "pygments", "purpose": "highlighted code (svg.CodeBlock)",
                  "pip": "'pysvgwriter[code]'"},
-    "pyav": {"module": "av", "distribution": "av", "purpose": "video files without the ffmpeg program", "pip": "av"},
+    "pyav": {"module": "av", "distribution": "av", "purpose": "video files without the ffmpeg program",
+              "pip": "'pysvgwriter[video]'"},
 }
 """Python libraries: import name, distribution (for the version), purpose and what to pip install."""
 
