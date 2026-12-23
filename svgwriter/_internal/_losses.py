@@ -14,7 +14,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
 
-from ._constants import ANIMATION_TAGS, HOVER_STYLE
+from ._constants import ANIMATION_TAGS, HOVER_STYLE, SCRUB_STOP
 from ._errors import ExportLossWarning
 
 __all__ = ["count_animations", "outside_stacklevel", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
@@ -161,8 +161,9 @@ def _elements(document: Any) -> Generator[Any, None, None]:
 
 
 def count_animations(document: Any) -> int:
-    """How many SMIL animation elements *document* (or a list of documents) holds."""
-    return sum(1 for element in _elements(document) if getattr(element, "tag", None) in ANIMATION_TAGS)
+    """How many SMIL animation elements *document* (or a list of documents) holds, not counting the stops of scrubs."""
+    return sum(1 for element in _elements(document)
+               if getattr(element, "tag", None) in ANIMATION_TAGS and SCRUB_STOP not in element.attributes)
 
 
 def count_links(document: Any) -> int:

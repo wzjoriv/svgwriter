@@ -229,6 +229,29 @@ svg.registry.interaction.unregister("nudge")
 `svg.interactions.list()` lists the interactions, and packages ship them through the `svgwriter.interaction`
 entry-point group (see [Write an extension](extending/packages.md)).
 
+### A time slider
+
+`knob.interact.scrub(track)` makes any element the knob of a time slider: it travels along `track` as the
+drawing plays, and dragging it moves the drawing to that moment. `steps=` makes it snap to that many stops (both
+ends count), `axis="y"` runs it down a vertical track, `duration=` sets the seconds the track covers (by default up
+to the end of the last animation), and `rest=` the moment still pictures show:
+
+```python
+doc = svg.Document(width=230, height=90)
+ball = doc.circle(20, 30, 10, fill="tomato")
+ball.animate.tween("cx", 20, 210, duration=2, repeat="indefinite")
+track = doc.rect(0, 0, 200, 6, rx=3, fill="lightgray").below(ball, gap=24, align="left")
+knob = doc.circle(0, 0, 8, fill="teal").align(track.center_left)
+knob.interact.scrub(track, steps=9)
+doc.save("player.html")  # drag the knob; arrow keys step and Space plays or pauses
+```
+
+Each output does what it can. Web pages and notebooks add a small fixed script (you write none) that drags the
+knob and sets the drawing's clock; a press on the track jumps there. The plain SVG has no script: clicking the
+track jumps to the nearest stop and holds it, clicking the knob steps to the next one, and pressing shows the
+file playing on its own clock. Still images, PDF and video show the knob at rest. `target=` limits the plain
+SVG's stops to one animated part of the drawing, since each stop holds a copy of every animated value.
+
 ## Component parameters
 
 A component's parameters animate through the same namespace: `gauge.animate.value(70, 1)` tweens the

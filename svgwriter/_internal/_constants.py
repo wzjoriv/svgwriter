@@ -10,6 +10,15 @@ from typing import Final
 
 __all__ = [
     "ACCENT",
+    "SCRUB_AXIS",
+    "SCRUB_BEGIN",
+    "SCRUB_DURATION",
+    "SCRUB_LOOP",
+    "SCRUB_REST",
+    "SCRUB_SCRIPT",
+    "SCRUB_STEPS",
+    "SCRUB_STOP",
+    "SCRUB_TRACK",
     "ACTIVATE",
     "SHOUT_SPIKES",
     "CALLOUT_SHAPE",
@@ -909,6 +918,105 @@ NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
+SCRUB_TRACK: Final = "data-scrub-track"
+"""Marks a scrub knob (``el.interact.scrub``): ``#id`` of its track. The other ``data-scrub-*`` attributes hold
+the rest of its settings, so copies, notebook outputs (which rename ids) and reopened files keep the scrub."""
+SCRUB_AXIS: Final = "data-scrub-axis"
+"""``x`` or ``y``: the direction a scrub knob travels along its track."""
+SCRUB_BEGIN: Final = "data-scrub-begin"
+"""Seconds of the document clock at the start of a scrub track."""
+SCRUB_DURATION: Final = "data-scrub-duration"
+"""Seconds of the document clock a scrub track covers, from its start."""
+SCRUB_STEPS: Final = "data-scrub-steps"
+"""How many stops a scrub knob snaps to, both ends included; absent for a knob that moves freely."""
+SCRUB_REST: Final = "data-scrub-rest"
+"""Seconds an HTML page holds a scrub at when it opens; absent when the page plays from the start."""
+SCRUB_LOOP: Final = "data-scrub-loop"
+"""Present when what a scrub drives repeats, so the page reads the playing time modulo the track."""
+SCRUB_STOP: Final = "data-scrub-stop"
+"""Marks the script-free stand-in of a scrub (track segments, knob targets, sampled ``<set>`` elements): the
+page script removes them and drives the clock itself."""
+SCRUB_SCRIPT: Final = """<script>
+(() => {
+  for (const knob of document.querySelectorAll("[data-scrub-track]")) {
+    if (knob.hasAttribute("data-scrub-ready")) continue;
+    let root = knob.ownerSVGElement;
+    while (root && root.ownerSVGElement) root = root.ownerSVGElement;
+    if (!root || !root.setCurrentTime) continue;
+    const track = root.querySelector(`[id="${CSS.escape(knob.getAttribute("data-scrub-track").slice(1))}"]`);
+    if (!track) continue;
+    knob.setAttribute("data-scrub-ready", "");
+    for (const node of root.querySelectorAll("[data-scrub-stop]")) node.remove();
+    const vertical = knob.getAttribute("data-scrub-axis") === "y";
+    const begin = parseFloat(knob.getAttribute("data-scrub-begin"));
+    const duration = parseFloat(knob.getAttribute("data-scrub-duration"));
+    const steps = parseInt(knob.getAttribute("data-scrub-steps") || "0", 10);
+    const loop = knob.hasAttribute("data-scrub-loop");
+    const stride = steps > 1 ? 1 / (steps - 1) : 0.05;
+    let share = 0, grip = 0, held = null;
+    const snap = value => {
+      const clamped = Math.min(Math.max(value, 0), 1);
+      return steps > 1 ? Math.round(clamped * (steps - 1)) / (steps - 1) : clamped;
+    };
+    const seek = value => {
+      share = snap(value);
+      root.pauseAnimations();
+      root.setCurrentTime(begin + Math.min(share * duration, duration * (1 - 1e-6)));
+      knob.setAttribute("aria-valuenow", (share * duration).toFixed(3));
+    };
+    const now = () => {
+      if (root.animationsPaused()) return share;
+      const elapsed = Math.max(root.getCurrentTime() - begin, 0);
+      return loop ? (elapsed % duration) / duration : Math.min(elapsed / duration, 1);
+    };
+    const at = event => {
+      const box = track.getBoundingClientRect();
+      return vertical ? (event.clientY - box.top) / box.height : (event.clientX - box.left) / box.width;
+    };
+    const press = (element, offset) => event => {
+      event.preventDefault();
+      event.stopPropagation();
+      held = element;
+      element.setPointerCapture(event.pointerId);
+      grip = offset ? at(event) - now() : 0;
+      knob.focus();
+      seek(at(event) - grip);
+    };
+    const move = event => { if (held) seek(at(event) - grip); };
+    const release = () => { held = null; };
+    knob.addEventListener("pointerdown", press(knob, true));
+    track.addEventListener("pointerdown", press(track, false));
+    for (const element of [knob, track]) {
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerup", release);
+      element.addEventListener("pointercancel", release);
+      element.style.touchAction = "none";
+    }
+    knob.style.cursor = "grab";
+    track.style.cursor = "pointer";
+    knob.setAttribute("tabindex", "0");
+    knob.setAttribute("role", "slider");
+    knob.setAttribute("aria-valuemin", "0");
+    knob.setAttribute("aria-valuemax", String(duration));
+    knob.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+    knob.addEventListener("keydown", event => {
+      const keys = {ArrowRight: stride, ArrowUp: stride, ArrowLeft: -stride, ArrowDown: -stride};
+      if (event.key in keys) seek(now() + keys[event.key]);
+      else if (event.key === "Home") seek(0);
+      else if (event.key === "End") seek(1);
+      else if (event.key === " " || event.key === "Enter") {
+        if (root.animationsPaused()) root.unpauseAnimations();
+        else root.pauseAnimations();
+      } else return;
+      event.preventDefault();
+    });
+    if (knob.hasAttribute("data-scrub-rest")) seek((parseFloat(knob.getAttribute("data-scrub-rest")) - begin) / duration);
+  }
+})();
+</script>
+"""
+"""The page script of scrubs: drag the knob or press the track to set the document clock, arrow keys to step,
+Space to play or pause. It reads the ``data-scrub-*`` attributes, so one fixed script serves every scrub."""
 ROLE_CLASS_PREFIX: Final = "role-"
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)((?:role|theme)-[\w-]+)")
 """A theme role class (``role-title``) or theme scope class (``theme-dark``) in a ``class`` attribute or a CSS

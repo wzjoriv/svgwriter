@@ -1,14 +1,14 @@
 """
-Ready-made interactions: ``el.interact.button()``, ``el.interact.elevate()``, ``trigger.interact.reveal(tooltip)``;
-add your own with ``@svg.registry.interaction``.
+Ready-made interactions: ``el.interact.button()``, ``el.interact.elevate()``, ``trigger.interact.reveal(tooltip)``,
+``knob.interact.scrub(track=slider)``; add your own with ``@svg.registry.interaction``.
 
-Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1; still images, PDF and video
-show the resting state.
+Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1 (a scrub adds a page script
+in HTML and notebook outputs); still images, PDF and video show the resting state.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._hover import add_hover_style as _add_hover_style
 from ..._internal._numbers import unit_fraction as _unit_fraction
@@ -28,6 +28,7 @@ from ._constants import PRESS_SECONDS as _PRESS_SECONDS
 from ._constants import REVEAL_SECONDS as _REVEAL_SECONDS
 from ._constants import TILT_ANGLE as _TILT_ANGLE
 from ._constants import ZOOM_FACTOR as _ZOOM_FACTOR
+from ._scrub import add_scrub as _add_scrub
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -35,8 +36,8 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...types import ColorLike, LengthLike
 
-__all__ = ["brighten", "button", "elevate", "get", "halo", "highlight", "hover", "lift", "list", "reveal", "tilt", "underline",
-           "zoom"]
+__all__ = ["brighten", "button", "elevate", "get", "halo", "highlight", "hover", "lift", "list", "reveal", "scrub", "tilt",
+           "underline", "zoom"]
 
 
 @_INTERACTIONS
@@ -352,6 +353,81 @@ def tilt(element: Element, *, angle: float = _TILT_ANGLE, duration: float = _HOV
     ('rotate', '-6 40 40')
     """
     element.animate.on("hover").rotate(angle, duration=duration, ease="ease-out")
+
+
+@_INTERACTIONS
+def scrub(element: Element, track: Element, *, axis: Literal["x", "y"] = "x", target: Element | None = None,
+          begin: float = 0.0, duration: float | None = None, steps: int | None = None,
+          rest: float | None = None) -> None:
+    """Drag the element along *track* to move through the animation, like the time slider of a player.
+
+    The element is the knob: it travels along *track* as the document plays, and dragging it (or pressing the
+    track) sets the document clock to the matching moment. Each output does what it can:
+
+    - HTML pages (``doc.save("page.html")``) and notebooks: a real drag, a press on the track jumps there, arrow keys
+      step while the knob has focus and Space plays or pauses. A fixed script in the page does it, so the drawing
+      itself holds no code.
+    - Plain SVG: without script, the file plays with the knob moving along; clicking a part of the track jumps to
+      that stop and holds there, clicking the knob then steps to the next stop, and while the knob is pressed the
+      file plays on its own clock.
+    - Still images, PDF and video: the knob rests at *rest* (the start by default).
+
+    Call it once the drawing is laid out: the track is measured where it is, and the knob moves to its resting
+    place on it (a knob that a layout places, such as a child of a stack, must already be there).
+
+    Parameters
+    ----------
+    element : Element
+        The knob.
+    track : Element
+        What the knob slides along, in the same drawing; its box gives the start and the end.
+    axis : {"x", "y"}, optional
+        The direction the knob travels: across or down. Defaults to "x".
+    target : Element, optional
+        Limit the plain-SVG stops to the animations of this part of the drawing (they hold a copy of each animated
+        value per stop), and take the track's length from them. Defaults to None, the whole document.
+    begin : float, optional
+        Seconds of the animation at the start of the track. Defaults to 0.
+    duration : float, optional
+        Seconds the track covers from *begin*. Defaults to None: up to the end of the last animation of *target*
+        (or of the document) when the scrub is made.
+    steps : int, optional
+        Stops the knob snaps to, both ends included (``steps=3`` stops at the start, the middle and the end).
+        Defaults to None: it moves freely, and the plain SVG has 9 stops.
+    rest : float, optional
+        Seconds the knob shows in still pictures, and where HTML pages open, paused. Defaults to None: stills show
+        the start and pages play.
+
+    Raises
+    ------
+    ValueError
+        If *axis* is not "x" or "y", *steps* is not a whole number of 2 or more, the knob and track are not in one
+        drawing, the track has no length along *axis*, nothing is animated and no *duration* is given, *rest*
+        is outside the track's time, the knob is a scrub already, or a layout places the knob away from its rest.
+    TypeError
+        If *track* is not an element.
+
+    See Also
+    --------
+    svgwriter.Document.snapshot : The drawing at one moment, as stills show it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(width=200, height=60)
+    >>> ball = doc.circle(20, 20, 8, fill="tomato")
+    >>> _ = ball.animate.tween("cx", 20, 180, duration=2)
+    >>> slider = doc.rect(20, 44, 160, 4, rx=2, fill="lightgray", id="slider")
+    >>> knob = doc.circle(20, 46, 6, fill="teal", id="knob").interact.scrub(slider, steps=5)
+    >>> knob.get("data-scrub-track"), knob.get("data-scrub-duration"), knob.get("data-scrub-steps")
+    ('#slider', '2', '5')
+    >>> "setCurrentTime" in doc.export("html")
+    True
+    >>> doc.snapshot(1, events=[((100, 46), "click", 0.5)])[0].get("cx")  # a click mid-track holds the middle stop
+    '100'
+    """
+    _add_scrub(element, track, axis=axis, target=target, begin=begin, duration=duration, steps=steps, rest=rest)
+
 
 get: Callable[[str], Callable[..., None]]
 list, get = _browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture

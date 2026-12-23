@@ -18,6 +18,9 @@ __all__ = [
     "PRESS_OPACITY",
     "PRESS_SECONDS",
     "REVEAL_SECONDS",
+    "SCRUB_CLICK_DELAY",
+    "SCRUB_SAMPLE_GAP",
+    "SCRUB_STOPS",
     "TILT_ANGLE",
     "ZOOM_FACTOR",
 ]
@@ -48,3 +51,10 @@ ZOOM_FACTOR: Final = 1.08
 """How much a zoomed element grows under the pointer."""
 TILT_ANGLE: Final = 4.0
 """Degrees a tilted element turns under the pointer."""
+SCRUB_STOPS: Final = 9
+"""Stops of a scrub's script-free stand-in (plain SVG) when the scrub moves freely (no ``steps=``)."""
+SCRUB_SAMPLE_GAP: Final = 1e-3
+"""Seconds before the end at which a looping scrub samples its last stop (the end is the start again); also the
+smallest angle, skew or scale change written for a sampled transform."""
+SCRUB_CLICK_DELAY: Final = 1e-3
+"""Seconds after a click that a scrub's plain-SVG stop starts, so the click's own press does not end it."""
