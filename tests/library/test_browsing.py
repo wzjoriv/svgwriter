@@ -33,3 +33,12 @@ def test_swatches(module):
 def test_catalog_swatches():
     sheet = svg.themes.swatches()
     assert isinstance(sheet, svg.Document) and "dark" in sheet.to_string()
+
+
+def test_sheet_names_follow_the_document_theme() -> None:
+    sheet = svg.callouts.swatches()
+    names = [text for text in sheet.find_all(svg.Text) if text.text_content in ("speech", "callout (9)")]
+    assert names and all("role-text" in text.classes and "fill" not in text.style for text in names)
+    for theme in ("light", "dark"):
+        sheet.theme = theme
+        assert str(svg.themes.get(theme).to_css(["text"])).split("{")[1].split(";")[0] in sheet.to_string()

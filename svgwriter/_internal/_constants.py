@@ -39,6 +39,10 @@ __all__ = [
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "FONT_LIBRARY",
+    "LAZY_GRADIENTS",
+    "LAZY_MARKERS",
+    "LAZY_PATTERNS",
+    "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -283,7 +287,10 @@ __all__ = [
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
+    "SAMPLE_FRAME",
+    "SAMPLE_REACH",
     "SAMPLE_SIZE",
+    "STROKED_ROLES",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "SERVER_ATTRIBUTES",
@@ -294,6 +301,7 @@ __all__ = [
     "SHEET_COLUMNS",
     "SHEET_LIMIT",
     "SHEET_SAMPLE",
+    "SHEET_TEXT",
     "SIDES",
     "DRIFT_DISTANCE",
     "HEARTBEAT_SCALE",
@@ -486,9 +494,17 @@ SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
 SHEET_LIMIT: Final = 36
+SHEET_TEXT: Final = "text"
+"""Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
 SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0
+SAMPLE_FRAME: Final = 100.0
+"""Side of the square a shape's registered sample draws it in, from the origin."""
+SAMPLE_REACH: Final = 0.4
+"""Size of a shape without a sample, as a share of that square: ``shape(50, 50, 40)``."""
+STROKED_ROLES: Final = frozenset({"line", "grid", "arrow.line"})
+"""Shape roles drawn as lines: their previews and ``svgwriter draw`` stroke them instead of filling."""
 PAGE_PREVIEW: Final = 120.0
 PICTURE_BOX: Final = 120.0
 HIGHLIGHT: Final = "#ffd166"
@@ -794,7 +810,8 @@ MEMBER_HINTS: Final = {"text": "text_content"}
 METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
 """Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
-"""A registry with at most this many names lists them all in its unknown-name message."""
+"""A registry with at most this many names lists them all in its unknown-name message; a larger one lists this
+many and says how many there are."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
 ROLE_FILTER_KEY: Final = "_role_filter"
@@ -813,6 +830,14 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
+LAZY_PATTERNS: Final = ("svgwriter.library.patterns._tiling", "svgwriter.library.patterns._textures")
+"""The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
+LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
+"""The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
+LAZY_MARKERS: Final = ("svgwriter.library.markers._diagram",)
+"""The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
+LAZY_SHAPES: Final = ("svgwriter.library.paths._figures",)
+"""The modules registering the built-in shapes that load on the first lookup, not with ``svg.paths``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
 """The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,

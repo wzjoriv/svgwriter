@@ -36,6 +36,7 @@ __all__ = [
     "DEFAULT_WIDTH",
     "END",
     "EPSILON",
+    "FINISHES",
     "FIT_CENTERED",
     "FIT_MARGIN",
     "FIT_STEPS",
@@ -69,6 +70,17 @@ DEFAULT_COLOR: Final = "#5b8def"
 """Material color when none is given."""
 AMBIENT: Final = 0.35
 """Share of a Lambert material's color that shows on faces turned away from the light."""
+FINISHES: Final = {
+    "clay": {"color": "#c47a5a", "ambient": 0.45},
+    "plastic": {"color": "accent", "ambient": 0.2},
+    "paper": {"color": "#f3eee2", "ambient": 0.7, "double_sided": True},
+    "chalk": {"color": "#f4f3ee", "ambient": 0.55},
+    "rubber": {"color": "#33353a", "ambient": 0.3},
+    "slate": {"color": "#5d6874", "ambient": 0.4},
+    "glass": {"color": "#bfe0f4", "ambient": 0.6, "opacity": 0.35, "double_sided": True},
+    "ghost": {"color": "muted", "ambient": 0.5, "opacity": 0.25, "double_sided": True},
+}
+"""Color, ambient share and other defaults of each built-in Lambert finish (palette names follow the theme)."""
 KEY_LIGHT: Final = (-0.45, 0.65, 0.6)
 """Direction towards the built-in key light in camera space (upper left, in front), until lights arrive."""
 

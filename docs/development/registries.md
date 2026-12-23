@@ -76,8 +76,8 @@ access stays flat (`svg.registry.gradient`). The Guide column links to the secti
 | `svg.registry.colormap` | an `svg.colors.Colormap`: colors at stops, blended in a color space (`svg.registry.colormap(colormap, name=)`); the built-in colormaps (`viridis`, `turbo`, ...) | `svg.batch.colormap(name, values)`, `svg.charts.ColorBar`, `svg.charts.Scatter(colormap=)`, `svg.gradients.blend(colormap)`; `svg.colors.colormaps` | [Colormaps](../guides/colors-and-images.md#colormaps) |
 | `svg.registry.size` | a page size (`svg.registry.size(name, width, height)`) | `Document(size=name)`, `svg.sizes`, `svgwriter sizes` | [Page sizes](../guides/export.md#page-sizes) |
 | `svg.registry.theme` | an `svg.Theme` | `Document(theme=name)`, `svg.themes` | [Your own theme](../guides/themes.md#your-own-theme) |
-| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`, `surface`, `prism`, `extrude`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | [Meshes](../guides/3d.md#meshes) |
-| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | [Materials](../guides/3d.md#materials) |
+| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`, `surface`, `prism`, `extrude`, `text`, `cylinder`, `cone`, `pyramid`, `torus`, `capsule`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | [Meshes](../guides/3d.md#meshes) |
+| `svg.registry.material` | a material class (`flat`, `lambert`), or a function returning a material (`clay`, `plastic`, `glass`...) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | [Materials](../guides/3d.md#materials) |
 | `svg.registry.project_preset` | an `svg.Project.Preset` starter folder | `svgwriter new --preset`, `svg.Project.presets` | [Presets](../guides/projects.md#presets) |
 
 **Effects** (`"effects"`): what changes, moves and blends them.
@@ -86,7 +86,7 @@ access stays flat (`svg.registry.gradient`). The Guide column links to the secti
 | --- | --- | --- | --- |
 | `svg.registry.filter` | a function returning an `svg.Filter` | `svg.filters.<name>()`, `filter=` | [Your own filter](../guides/filters.md#your-own-filter) |
 | `svg.registry.effect` | `f(element, *, option=default)` styling any element | `el.effect.<name>()`, `el.effect(name)`, `svg.effects` | [Your own effect](../guides/presets.md#your-own-effect) |
-| `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill | `el.path_effect(name)`, `svg.path_effects` | [Path effects](../guides/paths.md#path-effects) |
+| `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill, `sample={...}` for its preview | `el.path_effect(name)`, `svg.path_effects` | [Path effects](../guides/paths.md#path-effects) |
 | `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()`, `svg.animations` | [Presets of your own](../guides/animation.md#presets-of-your-own) |
 | `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)`, `svg.events` | [Started by a click or hover](../guides/animation.md#started-by-a-click-or-hover) |
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | [Started by a click or hover](../guides/animation.md#started-by-a-click-or-hover) |

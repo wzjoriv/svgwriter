@@ -30,9 +30,9 @@ def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, 
     Parameters
     ----------
     colormap : Colormap or str or sequence of color
-        A :class:`~svgwriter.colors.Colormap`, a registered one by name (``"viridis"``, ``"plasma"``, ``"inferno"``,
-        ``"magma"``, ``"cividis"``, ``"turbo"``, ``"grays"`` or your own; ``svg.colors.colormaps.list()`` lists
-        them), or two or more colors blended in OKLCH (a brand colormap, a temperature scale).
+        A :class:`~svgwriter.colors.Colormap`, a registered one by name (perceptual ``"viridis"`` or ``"turbo"``,
+        diverging ``"red_blue"``, categorical ``"colorblind"``, ... or your own; ``svg.colors.colormaps.list()``
+        lists them), or two or more colors blended in OKLCH (a brand colormap, a temperature scale).
     values : array_like
         The data to color, any shape.
     vmin, vmax : float, optional

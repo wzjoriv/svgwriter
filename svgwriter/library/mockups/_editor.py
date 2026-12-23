@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 __all__ = ["Editor"]
 
-ACTIVITY_ICONS = ("ui.file", "ui.search", "ui.branch", "ui.play", "ui.blocks")
+ACTIVITY_ICONS = ("files.file", "ui.search", "files.branch", "media.play", "ui.blocks")
 """The activity bar's icons from the top, the first one current; ``ui.settings`` sits at the bottom."""
 LINE_STROKE = 1.5
 """Line width of the editor's icons, in user units."""
@@ -81,7 +81,7 @@ def _files(entries: Sequence[str], left: float, top: float, height: float, curre
         if shown == current and not folder:
             rows.add(Rect(left, y, wide, row).as_role(role("selection")))
         x = left + inset + depth * EDITOR_FILES["indent"]
-        rows.add(_icon("ui.folder" if folder else "ui.file", size, x, y + (row - size) / 2, "icon"))
+        rows.add(_icon("files.folder" if folder else "files.file", size, x, y + (row - size) / 2, "icon"))
         room = wide - (x - left) - size - 8 - inset
         rows.add(_label(shortened(shown, room), x + size + 8, y + row / 2, "text"))
     rows.clip(Rect(left, top, wide, height))

@@ -117,7 +117,7 @@ def callout(
     corner_radius: NumbersLike = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 15, "width": 80, "height": 40, "tail": (25, 85)})
 def callout(
     x: float,
     y: float,
@@ -142,7 +142,9 @@ def callout(
     shape : str or callable, optional
         The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),
         ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),
-        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function
+        ``"shout"`` (a jagged burst), ``"oval"`` (an ellipse), ``"pointer"`` (a needle of a tail),
+        ``"tag"`` (the side toward the tail narrows to a point), ``"wavy"`` (a wavy edge), another name in
+        ``svg.registry.callout``, or a function
         ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.
         Defaults to ``"speech"``.
     corner_radius : float, optional
@@ -294,7 +296,7 @@ def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float
     return top_left * factor, top_right * factor, bottom_right * factor, bottom_left * factor
 
 
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 25, "width": 80, "height": 50, "corner_radius": 12})
 def rounded_rect(x: float, y: float, width: float, height: float, *,
                  corner_radius: RadiusLike = 0, **kwargs: Any) -> Path:
     """Build a rectangle with round corners, each corner its own radius if you like.
