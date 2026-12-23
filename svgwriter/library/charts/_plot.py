@@ -220,7 +220,7 @@ class Chart(PlotLayer):
             return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
         return {"series": Group(*drawn)}
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         """The box a layout gives the chart: its plain size."""
         return box(self, float(self.width), float(self.height))
 

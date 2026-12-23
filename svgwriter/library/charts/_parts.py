@@ -347,7 +347,7 @@ class Legend(Group):
             marks.append(text(name, x + self._room(shape), middle, "chart.legend", middle=True))
         return marks
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         entries = self._entries()
         shapes = self._shapes(len(entries))
         width = max(x + self._room(shape) + text_width(name, "chart.legend")
@@ -445,7 +445,7 @@ class ColorBar(Group):
         labels.translate(0, thickness) if horizontal else labels.translate(thickness, 0)
         return [bar, labels]
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         scale, side = self._scale()
         across = self._thickness() + axis_space(scale, side, self.label)
         if side == "bottom":
@@ -512,7 +512,7 @@ class Title(Group):
         x = {"start": 0.0, "middle": self._width() / 2, "end": self._width()}[self.text_align]
         return [text(words, x, y, name, self.text_align) for words, name, y in self._lines()]
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         lines = self._lines()
         height = lines[-1][2] + font_size(lines[-1][1]) * 0.25
         return box(self, self._width(), height)
