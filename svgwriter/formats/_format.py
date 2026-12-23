@@ -93,6 +93,10 @@ def _checked(method: Any, way: str) -> Callable[..., Any]:
             _check_documents(self.name, way, result)
         return result
 
+    if isinstance(method, staticmethod):
+        signature = inspect.signature(function)
+        itself = inspect.Parameter("self", inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        wrapper.__signature__ = signature.replace(parameters=[itself, *signature.parameters.values()])  # type: ignore[attr-defined]
     return wrapper
 
 
