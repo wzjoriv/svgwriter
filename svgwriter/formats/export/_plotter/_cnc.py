@@ -22,10 +22,21 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....model.color.color import Color
 
-__all__ = ["to_gcode", "to_hpgl"]
+__all__ = ["number", "to_gcode", "to_hpgl"]
 
 
 Path = tuple["Color | None", list[Point], bool]
+
+
+def number(value: float) -> str:
+    """A plotter or CAD coordinate in millimeters: at most 4 decimals, no trailing zeros.
+
+    Examples
+    --------
+    >>> number(12.5), number(1 / 3), number(-0.00001)
+    ('12.5', '0.3333', '0')
+    """
+    return format_number(value, PRECISION)
 
 
 def _paths(scene: Scene, tolerance_units: float) -> list[Path]:
@@ -187,29 +198,26 @@ def to_gcode(
     """
     scene = flatten(document)
     out = ["G21 (millimeters)", "G90 (absolute)", "G17",
-           f"(page {_n(scene.width * unit_mm)} x {_n(scene.height * unit_mm)} mm)"]
-    up = ["M5"] if mode == "laser" else [f"G0 Z{_n(travel_z)}"]
+           f"(page {number(scene.width * unit_mm)} x {number(scene.height * unit_mm)} mm)"]
+    up = ["M5"] if mode == "laser" else [f"G0 Z{number(travel_z)}"]
     out += up
     modal = ""
     for name, paths in _passes(scene, tolerance / unit_mm):
-        rate = f" F{_n((feeds or {}).get(name, feed))}"
+        rate = f" F{number((feeds or {}).get(name, feed))}"
         if scene.layers:
             out.append(f"(layer {name.replace('(', '[').replace(')', ']')})")
         for _, points, _ in paths:
             x0, y0 = points[0]
-            out.append(f"G0 X{_n(x0 * unit_mm)} Y{_n((scene.height - y0) * unit_mm)}")
+            out.append(f"G0 X{number(x0 * unit_mm)} Y{number((scene.height - y0) * unit_mm)}")
             if mode == "laser":
-                out.append(f"M3 S{_n((powers or {}).get(name, power))}")
+                out.append(f"M3 S{number((powers or {}).get(name, power))}")
             else:
-                out.append(f"G1 Z{_n(cut_z)}{'' if rate == modal else rate}")
+                out.append(f"G1 Z{number(cut_z)}{'' if rate == modal else rate}")
                 modal = rate
             for x, y in points[1:]:
-                out.append(f"G1 X{_n(x * unit_mm)} Y{_n((scene.height - y) * unit_mm)}{'' if rate == modal else rate}")
+                out.append(f"G1 X{number(x * unit_mm)} Y{number((scene.height - y) * unit_mm)}{'' if rate == modal else rate}")
                 modal = rate
             out += up
     out += ["M2"]
     return "\n".join(out) + "\n"
 
-
-def _n(value: float) -> str:
-    return format_number(value, PRECISION)

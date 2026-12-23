@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING
 
 from ...._internal._constants import LAYER_SEPARATOR
 from ...._internal._flat._flatten import flatten, polylines
-from ...._internal._numbers import format_number
 from .._nodes import outline_of
+from ._cnc import number
 from ._constants import (
     CAP_HEIGHT,
     DEFAULT_TOLERANCE,
@@ -98,7 +98,7 @@ def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm:
             writer.item(entry)
     lines = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", DXF_VERSION, "9", "$INSUNITS", "70", "4",
              "9", "$EXTMIN", "10", "0", "20", "0", "30", "0",
-             "9", "$EXTMAX", "10", _n(scene.width * unit_mm), "20", _n(scene.height * unit_mm), "30", "0",
+             "9", "$EXTMAX", "10", number(scene.width * unit_mm), "20", number(scene.height * unit_mm), "30", "0",
              "0", "ENDSEC"]
     if scene.layers or writer.linetypes:
         lines += ["0", "SECTION", "2", "TABLES", *_linetypes(writer.linetypes), *_layers(scene), "0", "ENDSEC"]
@@ -117,7 +117,7 @@ class _Writer:
         self.linetypes: dict[tuple[float, ...], str] = {}
 
     def xy(self, x: float, y: float) -> list[str]:
-        return ["10", _n(x * self.unit), "20", _n((self.scene.height - y) * self.unit), "30", "0"]
+        return ["10", number(x * self.unit), "20", number((self.scene.height - y) * self.unit), "30", "0"]
 
     def common(self, kind: str, layer: str, color: Color | None, dashes: tuple[float, ...] = ()) -> None:
         self.lines += ["0", kind, "8", layer]
@@ -141,7 +141,7 @@ class _Writer:
         if found.kind == "ellipse" and found.box is not None and math.isclose(found.box[2], found.box[3], rel_tol=1e-6):
             x, y, w, _ = found.box
             self.common("CIRCLE", layer, color, item.dashes if item.stroke is not None else ())
-            self.lines += [*self.xy(x + w / 2, y + w / 2), "40", _n(w / 2 * self.unit)]
+            self.lines += [*self.xy(x + w / 2, y + w / 2), "40", number(w / 2 * self.unit)]
             return
         for points, closed in polylines(item.data, self.tolerance):
             self.polyline(layer, color, points, closed, item.dashes if item.stroke is not None else ())
@@ -159,11 +159,11 @@ class _Writer:
         stretch = math.sqrt(abs(matrix.determinant))
         layer = self.layer(run.fill, _layer_of(run, self.scene))
         self.common("TEXT", layer, run.fill)
-        self.lines += [*self.xy(matrix.e, matrix.f), "40", _n(run.size * stretch * CAP_HEIGHT * self.unit),
+        self.lines += [*self.xy(matrix.e, matrix.f), "40", number(run.size * stretch * CAP_HEIGHT * self.unit),
                        "1", run.text.replace("\n", " ")]
         angle = -math.degrees(math.atan2(matrix.b, matrix.a))
         if abs(angle) > 1e-6:
-            self.lines += ["50", _n(angle % 360)]
+            self.lines += ["50", number(angle % 360)]
 
 
 def _layer_of(run: TextRun, scene: Scene) -> object:
@@ -196,9 +196,9 @@ def _linetypes(found: dict[tuple[float, ...], str]) -> list[str]:
              "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0"]
     for pattern, name in found.items():
         lines += ["0", "LTYPE", "2", name, "70", "0", "3", "Dashed", "72", "65", "73", str(len(pattern)),
-                  "40", _n(sum(pattern))]
+                  "40", number(sum(pattern))]
         for index, length in enumerate(pattern):
-            lines += ["49", _n(length if index % 2 == 0 else -length)]
+            lines += ["49", number(length if index % 2 == 0 else -length)]
     return [*lines, "0", "ENDTAB"]
 
 
@@ -215,6 +215,3 @@ def _layers(scene: Scene) -> list[str]:
         lines += ["0", "LAYER", "2", name, "70", str(flags), "62", "7" if visible else "-7", "6", "CONTINUOUS"]
     return [*lines, "0", "ENDTAB"]
 
-
-def _n(value: float) -> str:
-    return format_number(value, PRECISION)

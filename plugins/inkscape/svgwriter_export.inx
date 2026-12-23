@@ -32,6 +32,9 @@
     <option value="emf">Windows metafile (.emf)</option>
     <option value="geojson">GeoJSON (.geojson)</option>
     <option value="wkt">WKT geometry (.wkt)</option>
+    <option value="dot">Graphviz DOT graph (.dot)</option>
+    <option value="mermaid">Mermaid flowchart (.mmd)</option>
+    <option value="d2">D2 diagram (.d2)</option>
   </param>
   <param name="options" type="string" gui-text="Options (name=value, comma separated):"></param>
   <label>Options go to the exporter, for example dpi=300 for images, animate=True for an animated PNG or WebP, feed=1200 for G-code. A wrong name lists the ones the format takes. The drawing in Inkscape is not changed.</label>
