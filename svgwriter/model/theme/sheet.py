@@ -162,9 +162,9 @@ def role_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
     from ..attributes.style import StyleSheet
 
     wanted = set(roles)
-    return StyleSheet((prefix + Theme.selector(role), {name: value for name, value in style.items()
+    return StyleSheet((prefix + Theme.selector(role), {name: value for name, value in theme._styles[role].items()
                                                        if name not in ROLE_ATTRIBUTES})
-                      for role, style in theme._styles.items() if role in wanted).to_css()
+                      for role in theme._styles if role in wanted).to_css()
 
 
 def sheet_css(theme: Theme, roles: list[str], prefix: str = "") -> str:

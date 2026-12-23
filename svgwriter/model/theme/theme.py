@@ -34,6 +34,7 @@ from ._motion import motion_defaults, motion_of
 from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
+from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
 from ._validate import renamed_role, role_hint, suggest
 from .fonts import Fonts
@@ -338,38 +339,20 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_motion", MappingProxyType(resolve_typed(self, "motion")))
         merged = {check_role_name(k): v for k, v in {**base.roles, **flatten_roles(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
-        styles: dict[str, Style] = {}
-        effects: dict[str, RoleEffect] = {}
-        path_effects: dict[str, RolePathEffect] = {}
-        paints: dict[str, dict[str, RolePaint]] = {}
-        origins: dict[str, dict[str, str]] = {}
-        for role, source in merged.items():
-            specials: dict[str, Any] = {}
-            chain = role_chain(role, merged)
-            if len(chain) > 1:
-                flat: dict[str, object] = {}
-                found: dict[str, str] = {}
-                for link in chain:
-                    for prop, raw in role_source(self, f"roles.{link}", merged[link]).items():
-                        flat[prop] = raw
-                        found[prop] = link
-                source = flat
-                origins[role] = found
-            styles[role] = resolve_role(self, role, source, specials=specials)
-            _check_state(role, merged, specials)
-            if specials.get(EFFECT_KEY) is not None:
-                if "filter" in styles[role]:
-                    raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
-                effects[role] = specials[EFFECT_KEY]
-            if specials.get(PATH_EFFECT_KEY) is not None:
-                path_effects[role] = specials[PATH_EFFECT_KEY]
-            if PAINTS in specials:
-                paints[role] = specials[PAINTS]
-        object.__setattr__(self, "_styles", styles)
+        for role in merged:
+            _check_state(role, merged, {})
+        tables = RoleTables(merged, self._resolve_role)
+        object.__setattr__(self, "_styles", LazyRoles(tables))
+        effects: LazySpecials[RoleEffect] = LazySpecials(tables, "effects")
+        path_effects: LazySpecials[RolePathEffect] = LazySpecials(tables, "path_effects")
+        paints: LazySpecials[dict[str, RolePaint]] = LazySpecials(tables, "paints")
         object.__setattr__(self, "_effects", effects)
         object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
-        object.__setattr__(self, "_origins", origins)
+        object.__setattr__(self, "_origins", tables.origins)
+        for role, source in merged.items():
+            if source is not base.roles.get(role) and source != base.roles.get(role):
+                tables.ensure(role)
         object.__setattr__(self, "_role_fonts", {})
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_extends_scheme", None)
@@ -380,6 +363,33 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_light_source", _side_source("light", light))
         object.__setattr__(self, "_dark", _UNSET if self._dark_source is not None else None)
         object.__setattr__(self, "_light", _UNSET if self._light_source is not None else None)
+
+    def _resolve_role(self, role: str, tables: RoleTables) -> None:
+        """Work out *role*'s style, its inherited values and origins, and its effect, path effect and paints."""
+        merged = tables.roles
+        source = merged[role]
+        specials: dict[str, Any] = {}
+        chain = role_chain(role, merged)
+        if len(chain) > 1:
+            flat: dict[str, object] = {}
+            found: dict[str, str] = {}
+            for link in chain:
+                for prop, raw in role_source(self, f"roles.{link}", merged[link]).items():
+                    flat[prop] = raw
+                    found[prop] = link
+            source = flat
+            tables.origins[role] = found
+        style = resolve_role(self, role, source, specials=specials)
+        _check_state(role, merged, specials)
+        if specials.get(EFFECT_KEY) is not None:
+            if "filter" in style:
+                raise ThemeError(f"roles.{role}: set either 'filter' or 'effect', not both")
+            tables.effects[role] = specials[EFFECT_KEY]
+        if specials.get(PATH_EFFECT_KEY) is not None:
+            tables.path_effects[role] = specials[PATH_EFFECT_KEY]
+        if PAINTS in specials:
+            tables.paints[role] = specials[PAINTS]
+        tables.styles[role] = style
 
     def _built_side(self, scheme: str) -> Theme:
         """The *scheme* side its source describes: a linked theme's side, or changes over this theme."""
@@ -875,8 +885,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         if missing:
             hint = role_hint(missing[0], self._styles) if len(missing) == 1 else ""
             raise ThemeError(f"theme {self._name!r} has no role {', '.join(map(repr, missing))}{hint}")
-        return StyleSheet((self.selector(k), {p: x for p, x in v.items() if p not in ROLE_ATTRIBUTES})
-                          for k, v in self._styles.items() if k in wanted)
+        return StyleSheet((self.selector(k), {p: x for p, x in self._styles[k].items() if p not in ROLE_ATTRIBUTES})
+                          for k in self._styles if k in wanted)
 
     def attributes(self, role: str) -> dict[str, object]:
         """The geometry a role sets as attributes (``rx``, ``ry``, ``r``); SVG 1.1 CSS cannot style them.
