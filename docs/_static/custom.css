@@ -46,6 +46,7 @@ figure.snippet-result .snippet-inline svg { margin: 0; max-width: 100%; max-heig
 
 p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .gallery-svg { display: inline-block; margin: 0; border-radius: 8px; background: #ffffff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+object.gallery-svg { clip-path: inset(0 round 8px); }
 .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
 /* Demo cards: equal heights in a row, one picture area of the same height, the text clamped to four lines
    and the outputs line at the bottom. */
