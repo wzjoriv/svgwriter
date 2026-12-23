@@ -454,6 +454,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span><span class="p">,</span> <span class="n">require</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_QUALITY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._raster_size</span><span class="w"> </span><span class="kn">import</span> <span class="n">raster_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._render._rendering</span><span class="w"> </span><span class="kn">import</span> <span class="n">view_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.attributes.viewbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
@@ -633,7 +634,8 @@
 <span class="sd">    scale : float, optional</span>
 <span class="sd">        Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.</span>
 <span class="sd">    pixels : (int, int) or int, optional</span>
-<span class="sd">        Exact output ``(columns, rows)``, or one int for a square; a ``viewBox`` drawing is fitted</span>
+<span class="sd">        Exact output ``(columns, rows)``, or one int for the longer side (the other follows the</span>
+<span class="sd">        drawing's aspect); a ``viewBox`` drawing is fitted</span>
 <span class="sd">        into it and *scale* is ignored. Without a ``viewBox`` this is the</span>
 <span class="sd">        viewport size in user units. Defaults to None.</span>
 <span class="sd">    padding : float, optional</span>
@@ -691,10 +693,8 @@
         <span class="n">padded</span> <span class="o">=</span> <span class="n">ViewBox</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">min_x</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">min_y</span> <span class="o">-</span> <span class="n">padding</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">,</span>
                          <span class="n">base</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span><span class="p">)</span>
         <span class="n">box</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">padded</span><span class="p">,</span> <span class="n">padded</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="n">unit</span><span class="p">,</span> <span class="n">padded</span><span class="o">.</span><span class="n">height</span> <span class="o">*</span> <span class="n">unit</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pixels</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-        <span class="n">pixels</span> <span class="o">=</span> <span class="p">(</span><span class="n">pixels</span><span class="p">,</span> <span class="n">pixels</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">pixels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">pixels</span>
+        <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">raster_size</span><span class="p">(</span><span class="n">pixels</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">scale</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="mf">1.0</span>
         <span class="k">else</span><span class="p">:</span>
