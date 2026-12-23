@@ -75,6 +75,7 @@ RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
     "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
     "Axis": {"log": ("scale", _log_scale)},
     "ColorBar": {"ramp": "colormap"},
+    "CodeBlock": {"dark": ("color_scheme", lambda on: "dark" if on else "light")},
 }
 """Parameter names of earlier versions, per class or function name in svgwriter (subclasses included), with
 their current names. Saved files read them as the current ones; a call with one raises a TypeError naming it.
