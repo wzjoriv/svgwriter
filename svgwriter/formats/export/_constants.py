@@ -34,6 +34,8 @@ __all__ = [
     "GEO_MODULE",
     "CNC_MODULE",
     "CNC_READ_MODULE",
+    "DXF_READ_MODULE",
+    "DXF_WRITE_MODULE",
     "SPACES_PER_LEVEL",
     "SVG_RE",
 ]
@@ -47,6 +49,8 @@ NODE_TOLERANCE: Final = 1e-3
 GEO_MODULE: Final = "svgwriter.library.geo"
 CNC_MODULE: Final = "svgwriter.formats.export._plotter._cnc"
 CNC_READ_MODULE: Final = "svgwriter.formats.export._plotter._cnc_read"
+DXF_READ_MODULE: Final = "svgwriter.formats.export._plotter._dxf_read"
+DXF_WRITE_MODULE: Final = "svgwriter.formats.export._plotter._dxf_write"
 
 SVG_RE: Final = re.compile(r"<svg[\s>].*?</svg\s*>", re.S | re.I)
 PAGE: Final = """<!doctype html>

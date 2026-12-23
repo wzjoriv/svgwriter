@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 from ..._constants import DXF_COMMENT_CODE, GCODE_MODES, GCODE_RE, HPGL_RE, PRIORITY_DIAGRAM, PRIORITY_MARKUP
 from ..._format import Format
 from ..._sniff import code_lines, text_head
-from .._constants import CNC_MODULE, CNC_READ_MODULE
+from .._constants import CNC_MODULE, CNC_READ_MODULE, DXF_READ_MODULE, DXF_WRITE_MODULE
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -23,7 +23,7 @@ def dxf(document: Document, **options: Any) -> str:
     document : Document
         The document to convert.
     **options
-        ``tolerance`` and ``unit_mm``, as for :func:`~svgwriter.formats.export._plotter._cnc.to_dxf`.
+        ``tolerance`` and ``unit_mm``, as for :func:`~svgwriter.formats.export._plotter._dxf_write.to_dxf`.
 
     Returns
     -------
@@ -42,7 +42,7 @@ def dxf(document: Document, **options: Any) -> str:
     >>> "POLYLINE" in doc.export("dxf")
     True
     """
-    from ._cnc import to_dxf
+    from ._dxf_write import to_dxf
 
     return to_dxf(document, **options)
 
@@ -112,19 +112,19 @@ def gcode(document: Document, **options: Any) -> str:
 
 
 def read_dxf(data: bytes, **options: Any) -> Document:
-    """DXF lines, polylines, circles, arcs and ellipses as stroked paths.
+    """DXF drawings: lines, arcs, polylines, splines, fills, text and blocks, on their layers.
 
     Parameters
     ----------
     data : bytes
         The DXF text, UTF-8 encoded.
     **options
-        ``unit_mm``, as for :func:`~svgwriter.formats.export._plotter._cnc_read.read_dxf`.
+        ``unit_mm``, as for :func:`~svgwriter.formats.export._plotter._dxf_read.read_dxf`.
 
     Returns
     -------
     Document
-        A document with one stroked path per entity.
+        A document with a path or text per entity.
 
     See Also
     --------
@@ -139,7 +139,7 @@ def read_dxf(data: bytes, **options: Any) -> Document:
     >>> len(svg.formats.reader(".dxf").read(data)) > 0
     True
     """
-    from ._cnc_read import read_dxf as read
+    from ._dxf_read import read_dxf as read
 
     return read(data.decode("utf-8", "replace"), **options)
 
@@ -211,13 +211,13 @@ def read_gcode(data: bytes, **options: Any) -> Document:
 
 
 class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP,
-                write_options=(f"{CNC_MODULE}:to_dxf",), read_options=(f"{CNC_READ_MODULE}:read_dxf",)):
+                write_options=(f"{DXF_WRITE_MODULE}:to_dxf",), read_options=(f"{DXF_READ_MODULE}:read_dxf",)):
     def write(self, document: Document, **options: Any) -> str:
         """AutoCAD DXF R12 polylines in mm (``tolerance``, ``unit_mm``)."""
         return dxf(document, **options)
 
     def read(self, data: bytes, **options: Any) -> Document:
-        """DXF lines, polylines, circles, arcs and ellipses as stroked paths."""
+        """DXF drawings: lines, arcs, polylines, splines, fills, text and blocks, on their layers."""
         return read_dxf(data, **options)
 
     def recognizes(self, data: bytes) -> bool:

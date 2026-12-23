@@ -1,21 +1,15 @@
 """
-Polyline formats for CAD, plotters and CNC machines: DXF (R12), HPGL and G-code.
+Polyline formats for plotters and CNC machines: HPGL and G-code.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal
 
-from ...._internal._constants import LAYER_SEPARATOR
 from ...._internal._flat._flatten import Point, Scene, flatten, polylines
 from ...._internal._numbers import format_number
 from ._constants import (
     DEFAULT_TOLERANCE,
-    DXF_BAD_NAME_RE,
-    DXF_FROZEN,
-    DXF_LAYER_SEPARATOR,
-    DXF_LOCKED,
-    DXF_TRUE_COLOR,
     HPGL_UNITS_PER_MM,
     MM_PER_USER_UNIT,
     OUTSIDE_LAYERS,
@@ -28,7 +22,7 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....model.color.color import Color
 
-__all__ = ["to_dxf", "to_gcode", "to_hpgl"]
+__all__ = ["to_gcode", "to_hpgl"]
 
 
 Path = tuple["Color | None", list[Point], bool]
@@ -49,102 +43,6 @@ def _passes(scene: Scene, tolerance_units: float) -> list[tuple[str, list[Path]]
         for points, closed in polylines(item.data, tolerance_units):
             group.append((color, points, closed))
     return list(groups.items())
-
-
-def _dxf_name(name: str) -> str:
-    """*name* as a valid DXF layer name: ``"Outer/Inner"`` becomes ``"Outer$Inner"``, other forbidden
-    characters ``_``."""
-    return DXF_BAD_NAME_RE.sub("_", name.replace(LAYER_SEPARATOR, DXF_LAYER_SEPARATOR))
-
-
-def _dxf_layers(scene: Scene) -> list[str]:
-    """The ``TABLES`` section listing layer ``0`` and every document layer with its on, frozen and locked state."""
-    states = {OUTSIDE_LAYERS: (True, False)}
-    for ref in scene.layers:
-        states.setdefault(_dxf_name(ref.name), (ref.visible, ref.locked))
-    lines = ["0", "SECTION", "2", "TABLES", "0", "TABLE", "2", "LAYER", "70", str(len(states))]
-    for name, (visible, locked) in states.items():
-        flags = (0 if visible else DXF_FROZEN) | (DXF_LOCKED if locked else 0)
-        lines += ["0", "LAYER", "2", name, "70", str(flags), "62", "7" if visible else "-7", "6", "CONTINUOUS"]
-    return [*lines, "0", "ENDTAB", "0", "ENDSEC"]
-
-
-def _n(value: float) -> str:
-    return format_number(value, PRECISION)
-
-
-def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm: float = MM_PER_USER_UNIT) -> str:
-    """AutoCAD DXF R12: one ``POLYLINE`` per subpath, in millimeters, y up, on named layers.
-
-    A document with :class:`~svgwriter.Layer` elements writes each one as a DXF layer of the same name
-    (a layer inside a layer as ``"Outer$Inner"``, as DXF forbids ``/`` in names): hidden layers are written switched off and frozen,
-    locked layers locked, shapes outside every layer go on layer ``"0"`` and each shape keeps its color
-    as a true color. A document without layers puts each color on a layer named by its hex code.
-
-    Parameters
-    ----------
-    document : Document
-        The document to convert.
-    tolerance : float, optional
-        Maximum deviation (mm) when curves become line segments. Defaults to 0.05.
-    unit_mm : float, optional
-        Millimeters per user unit. Defaults to 25.4 / 96 (96 user units per inch).
-
-    Returns
-    -------
-    str
-        DXF text.
-
-    See Also
-    --------
-    to_hpgl : Plotter output.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.formats.export._plotter._cnc import to_dxf
-    >>> doc = svg.Document(10, 10)
-    >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> to_dxf(doc).count("POLYLINE")
-    1
-
-    With layers:
-
-    >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="red", fill="none"), label="Cut"))
-    >>> "Cut" in to_dxf(doc).splitlines()
-    True
-    """
-    scene = flatten(document, hidden_layers=True)
-    lines = ["0", "SECTION", "2", "HEADER", "9", "$INSUNITS", "70", "4",
-             "9", "$EXTMIN", "10", "0", "20", "0", "30", "0",
-             "9", "$EXTMAX", "10", _n(scene.width * unit_mm), "20", _n(scene.height * unit_mm), "30", "0",
-             "0", "ENDSEC"]
-    if scene.layers:
-        lines += _dxf_layers(scene)
-    lines += ["0", "SECTION", "2", "ENTITIES"]
-    for name, paths in _passes(scene, tolerance / unit_mm):
-        for color, points, closed in paths:
-            _dxf_polyline(lines, scene, color, points, closed, _dxf_name(name) if scene.layers else None, unit_mm)
-    lines += ["0", "ENDSEC", "0", "EOF"]
-    return "\n".join(lines) + "\n"
-
-
-def _dxf_polyline(lines: list[str], scene: Scene, color: Color | None, points: list[Point], closed: bool,
-                  named: str | None, unit_mm: float) -> None:
-    """Append one ``POLYLINE`` on layer *named*, or on its color's layer when *named* is None."""
-    if named is None:
-        layer = color.hex[1:].upper() if color is not None else "0"
-        lines += ["0", "POLYLINE", "8", layer, "66", "1", "70", "1" if closed else "0"]
-    else:
-        layer = named
-        lines += ["0", "POLYLINE", "8", layer]
-        if color is not None:
-            lines += [str(DXF_TRUE_COLOR), str(int(color.hex[1:7], 16))]
-        lines += ["66", "1", "70", "1" if closed else "0"]
-    for x, y in points[:-1] if closed else points:
-        lines += ["0", "VERTEX", "8", layer, "10", _n(x * unit_mm), "20", _n((scene.height - y) * unit_mm), "30", "0"]
-    lines += ["0", "SEQEND", "8", layer]
 
 
 def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm: float = MM_PER_USER_UNIT,
@@ -270,7 +168,6 @@ def to_gcode(
 
     See Also
     --------
-    to_dxf : CAD output.
 
     Examples
     --------
@@ -312,3 +209,7 @@ def to_gcode(
             out += up
     out += ["M2"]
     return "\n".join(out) + "\n"
+
+
+def _n(value: float) -> str:
+    return format_number(value, PRECISION)
