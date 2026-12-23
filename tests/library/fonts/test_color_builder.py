@@ -151,3 +151,14 @@ def test_a_list_of_families_and_typefaces_is_one_css_value() -> None:
     text = svg.text("a", font_family=["Segoe UI", face, "Noto Sans 3", "sans-serif"])
     assert text.get("font-family") == "Segoe UI, Test Colors, 'Noto Sans 3', sans-serif"
     assert text.bbox is not None
+
+
+def test_the_cheatsheet_shows_color_glyphs_in_their_colors() -> None:
+    sheet = _builder().cheatsheet(columns=3)
+    pixels = sheet.rasterize()[..., :3]
+    width = pixels.shape[1] // 3
+    flag, gradient, plain = (pixels[:, index * width:(index + 1) * width] for index in range(3))
+    assert (flag == RED).all(axis=-1).any() and (flag == BLUE).all(axis=-1).any()
+    greenish = (gradient[..., 1] > 0.4) & (gradient[..., 0] < 0.3) & (gradient[..., 2] < 0.3)
+    assert greenish.any()
+    assert not (plain == RED).all(axis=-1).any() and (plain == (0.0, 0.0, 0.0)).all(axis=-1).any()

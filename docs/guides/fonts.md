@@ -110,7 +110,8 @@ glyph for it raises a `ValueError`.
 ```
 
 so `<i class="icon-rocket"></i>` shows the rocket; `prefix=` changes `icon`. `to_css()` returns the same text.
-`cheatsheet(columns=)` returns a document with every glyph drawn with its name and code point.
+`cheatsheet(columns=)` returns a document with every glyph drawn with its name and code point, color glyphs
+in their colors.
 
 `tutorial/05_text/04_making_fonts/fonts.py` in the repository builds a small handwritten alphabet and a four-icon font with its
 stylesheet and cheatsheet.

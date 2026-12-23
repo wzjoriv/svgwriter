@@ -391,7 +391,7 @@ class FontBuilder:
         return target
 
     def cheatsheet(self, columns: int | None = None) -> Document:
-        """A document showing every glyph with its name and code point.
+        """A document showing every glyph with its name and code point, color glyphs in their colors.
 
         Parameters
         ----------
