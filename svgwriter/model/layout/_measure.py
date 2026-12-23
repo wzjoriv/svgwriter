@@ -167,8 +167,7 @@ def _child_bbox(child: Element, measure: SizingMode = VISUAL) -> BBox | None:
         return None if box is None else _transformed(box, child.matrix)
     if measure != VISUAL:
         return child.bbox  # type: ignore[attr-defined]
-    held = getattr(child, "_layout_box", None)
-    return held() if held is not None else child.visual_bbox  # type: ignore[attr-defined]
+    return child.layout_bbox  # type: ignore[attr-defined]
 
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:

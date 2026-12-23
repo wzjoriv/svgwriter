@@ -14,6 +14,8 @@ __all__ = [
     "DEFAULT_CANVAS",
     "DEFAULT_FONT",
     "DEFAULT_TEXT_SIZE",
+    "DOCTOR_BACKEND_IN_USE",
+    "DOCTOR_BACKEND_MISSING",
     "DOCTOR_COLUMNS",
     "DOCTOR_FEW_FAMILIES",
     "DOCTOR_MARKS",
@@ -55,6 +57,10 @@ SIZE_SEPARATOR: Final = ","
 DOCTOR_COLUMNS: Final = (12, 60)
 """Width of the capability name column and the longest version shown by ``doctor``."""
 DOCTOR_MARKS: Final = {True: "ok  ", False: "--  "}
+DOCTOR_BACKEND_IN_USE: Final = "in use"
+"""How ``doctor`` marks the backend a call would use now."""
+DOCTOR_BACKEND_MISSING: Final = "not here"
+"""How ``doctor`` marks a backend that cannot run on this machine."""
 DOCTOR_FEW_FAMILIES: Final = 10
 """Below this many installed families, ``doctor`` suggests the distribution's font packages."""
 JSON_INDENT: Final = 2
