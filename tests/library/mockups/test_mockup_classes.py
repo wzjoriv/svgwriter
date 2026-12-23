@@ -154,8 +154,9 @@ def test_frames_files_open_as_mockups() -> None:
     (lambda: svg.VStack(radius=4), "radius=", "corner_radius="),
 ])
 def test_former_keywords_name_the_current_ones(make: object, old: str, new: str) -> None:
-    with pytest.raises(TypeError, match=rf"takes {new} \(formerly {old}\)"):
+    with pytest.raises(TypeError) as caught:
         make()  # type: ignore[operator]
+    assert str(caught.value).endswith(f"({old}) is now {new}")
 
 
 def test_layout_keywords_that_do_not_apply_are_refused() -> None:

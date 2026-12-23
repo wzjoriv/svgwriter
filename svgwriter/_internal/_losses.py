@@ -17,7 +17,7 @@ from typing import Any
 from ._constants import ANIMATION_TAGS, HOVER_STYLE
 from ._errors import ExportLossWarning
 
-__all__ = ["count_animations", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
+__all__ = ["count_animations", "outside_stacklevel", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
            "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -186,10 +186,10 @@ def unexpressed_events(document: Any) -> list[str]:
 
 
 def _warn(losses: _Losses) -> None:
-    warnings.warn(losses.message(), ExportLossWarning, stacklevel=_outside())
+    warnings.warn(losses.message(), ExportLossWarning, stacklevel=outside_stacklevel())
 
 
-def _outside() -> int:
+def outside_stacklevel() -> int:
     """The ``stacklevel`` of the first caller outside svgwriter, so the warning points at the user's line."""
     frame = sys._getframe(2)
     level = 2

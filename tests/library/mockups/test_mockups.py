@@ -86,7 +86,7 @@ def test_a_dark_mockup_shows_itself_and_its_content_in_the_dark_theme(make: obje
 
 @pytest.mark.parametrize("make", ALL_MOCKUPS)
 def test_dark_is_now_the_color_scheme(make: object) -> None:
-    with pytest.raises(TypeError, match=r"takes color_scheme='dark' \(formerly dark=True\)"):
+    with pytest.raises(TypeError, match=r"\(dark=True\) is now color_scheme='dark'$"):
         make(None, dark=True)  # type: ignore[operator]
 
 

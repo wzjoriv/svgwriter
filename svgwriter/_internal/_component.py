@@ -34,13 +34,16 @@ from ._component_state import (
     constructor_signature,
     guard_renamed,
     record_calls,
+    renamed_keyword,
+    renamed_parameters,
 )
 from ._typing import P, dataclass_transform
 
 __all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "RENAMED_PARAMETERS", "ComponentRegistry", "Preview",
            "FunctionComponent", "constructor_signature", "guard_renamed",
-           "Maker", "component", "component_class", "declare", "describe_component", "find_maker", "keeps_constructor",
-           "listed", "maker_of", "recorded", "record_calls", "saved_name", "to_plain"]
+           "Maker", "component", "component_class", "core_class", "declare", "describe_component", "find_maker",
+           "keeps_constructor", "listed", "maker_of", "recorded", "record_calls", "renamed_parameters", "saved_name",
+           "to_plain"]
 
 
 class _Decorator(Protocol):
@@ -149,6 +152,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
             if not issubclass(item, Element):
                 raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
             give_parameters(item)
+            guard_renamed(item)
             label = name or COMPONENTS._name_of(item)
             old = item.__dict__.get(_NAME)
             if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
@@ -179,6 +183,8 @@ def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: 
     if tag is None and not _internal(cls):
         _SAVED[_qualified(cls)] = cls
         record_calls(cls)
+    if tag is None:
+        guard_renamed(cls)
     if native:
         for format, writer in native.items():  # noqa: A001
             COMPONENTS.native(cls, format, writer)
@@ -192,10 +198,7 @@ RENAMED: Final[dict[str, str]] = {
 
 def current_parameters(cls: Any, params: dict[str, Any]) -> dict[str, Any]:
     """*params* saved for *cls* with parameter names of earlier versions renamed to the current ones."""
-    renames: dict[str, str | tuple[str, Callable[[Any], Any]]] = {}
-    for klass in getattr(cls, "__mro__", ()):
-        if klass.__module__.startswith("svgwriter."):
-            renames.update(RENAMED_PARAMETERS.get(klass.__qualname__, {}))
+    renames = renamed_parameters(cls)
     if not renames or not any(old in params for old in renames):
         return params
     current: dict[str, Any] = {}
@@ -250,9 +253,12 @@ def recorded(name: str, *, category: str, preview: Preview,
         maker: FunctionComponent[..., Any] = FunctionComponent(function, name)
         COMPONENTS.register(maker, name=name)
         describe_component(maker, category=category, preview=preview)
+        renames = renamed_parameters(function)
 
         @functools.wraps(function)
         def call(*args: Any, **kwargs: Any) -> Any:
+            if renames and kwargs and not renames.keys().isdisjoint(kwargs):
+                raise renamed_keyword(function.__name__, renames, kwargs)
             made = function(*args, **kwargs)
             kept = (args, dict(kwargs)) if saved is None else saved(args, dict(kwargs))
             made.__dict__[MADE_BY] = (maker, *kept)
@@ -286,7 +292,7 @@ def keeps_constructor(element: object) -> bool:
     return False
 
 
-def _core(cls: type) -> type:
+def core_class(cls: type) -> type:
     """The SVG element class *cls* builds on (``Group`` for a layout, ``Path`` for a star)."""
     from ..model.elements.core import Element
 
@@ -307,7 +313,7 @@ def to_plain(element: Any) -> Any:
         node.__dict__.pop(MADE_BY, None)
         if getattr(node, "compact", False) is True and callable(getattr(node, "expand", None)):
             node.expand()
-        core = _core(type(node))
+        core = core_class(type(node))
         if core is type(node):
             continue
         fields = {key: value for key, value in node.__dict__.items() if key != CALL}

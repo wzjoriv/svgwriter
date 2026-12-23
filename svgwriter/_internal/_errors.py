@@ -146,10 +146,39 @@ class UnknownKeywordError(UnknownAttributeError, TypeError):
     __module__ = "svgwriter.errors"
 
     def __str__(self) -> str:
-        hint = difflib.get_close_matches(self.attribute, _python_names(), n=1)
+        own = _parameter_names(self.members)
+        hint = difflib.get_close_matches(self.attribute, own, n=1) or difflib.get_close_matches(
+            self.attribute, _python_names(), n=1, cutoff=_COMPONENT_CUTOFF if _is_component(self.members) else 0.6)
         suggestion = f"; did you mean {hint[0]!r}?" if hint else ""
         return (f"{self.owner}() got an unknown attribute keyword {self.attribute!r}{suggestion} "
                 "(custom attributes: attributes={...} or data_* keywords)")
+
+
+_COMPONENT_CUTOFF = 0.7
+"""How close an SVG attribute name must be to a component's unknown keyword to be suggested (difflib's ratio)."""
+
+
+def _is_component(cls: type | None) -> bool:
+    from ._component import component_class
+
+    return cls is not None and component_class(cls) is not None
+
+
+def _parameter_names(cls: type | None) -> list[str]:
+    """The keywords *cls*'s constructor names (a component's parameters), without ``self`` and catch-alls."""
+    if cls is None:
+        return []
+    import inspect
+
+    from ._component_state import constructor_signature
+
+    names: list[str] = list(getattr(cls, "parameters", ()))
+    try:
+        signature = constructor_signature(cls)
+    except (TypeError, ValueError):
+        return names
+    return names + [name for name, parameter in signature.parameters.items() if not name.startswith("_")
+                    and parameter.kind not in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD)]
 
 
 def _python_names() -> list[str]:
