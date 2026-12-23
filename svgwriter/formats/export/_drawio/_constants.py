@@ -8,10 +8,10 @@ import re
 from typing import Final
 
 __all__ = [
-    "ARROWS", "ARROW_SIZE", "CONTAINERS", "DEFAULT_FONT", "DEFAULT_FONT_SIZE", "DEFAULT_STROKE", "DRAWIO_RE",
+    "ARROWS", "ARROW_SIZE", "CELL_ID", "CELL_ID_PREFIX", "CONTAINERS", "DEFAULT_FONT", "DEFAULT_FONT_SIZE", "DEFAULT_STROKE", "DRAWIO_RE",
     "EDGE_LABEL", "GEOMETRY_TOLERANCE", "HOST", "HTML_BREAK_RE", "HTML_TAG_RE", "LABEL_HEIGHT", "LABEL_TOLERANCE",
-    "LINE_HEIGHT", "MIN_EXTENT", "MXFILE_RE", "PAGE_NAME", "PERCENT", "PNG_KEYWORD", "ROOT_ID", "LAYER_ID",
-    "SHAPE_ELLIPSE", "SHAPE_IMAGE", "SHAPE_RECT", "SHAPE_STENCIL", "SHAPE_TEXT", "TEXT_ASCENT", "URI_SAFE",
+    "LINE_HEIGHT", "MIN_EXTENT", "MXFILE_RE", "PAGE_NAME", "PERCENT", "RESERVED_IDS", "PNG_KEYWORD", "ROOT_ID", "LAYER_ID",
+    "SHAPE_ELLIPSE", "SHAPE_IMAGE", "SHAPE_RHOMBUS", "SHAPE_RECT", "SHAPE_STENCIL", "SHAPE_TEXT", "TEXT_ASCENT", "URI_SAFE",
     "ENCODED_MODEL", "STENCIL_PREFIX",
 ]
 
@@ -22,6 +22,11 @@ PAGE_NAME: Final = "Page-{number}"
 ROOT_ID: Final = "0"
 LAYER_ID: Final = "1"
 """The ids draw.io gives the root cell and the default layer."""
+RESERVED_IDS: Final = (ROOT_ID, LAYER_ID)
+"""Cell ids a written shape never takes, even when its element has one of them."""
+CELL_ID: Final = "svgw-{number}"
+"""The id of a written cell whose element has none of its own; reading leaves these ids out."""
+CELL_ID_PREFIX: Final = CELL_ID.split("{")[0]
 URI_SAFE: Final = "-_.!~*'()"
 """Characters JavaScript's ``encodeURIComponent`` leaves alone, which draw.io's compression and clipboard use."""
 ENCODED_MODEL: Final = "%3CmxGraphModel%3E"
@@ -34,6 +39,7 @@ CONTAINERS: Final = ("xml", "svg", "png", "clipboard")
 
 SHAPE_RECT: Final = "rect"
 SHAPE_ELLIPSE: Final = "ellipse"
+SHAPE_RHOMBUS: Final = "rhombus"
 SHAPE_TEXT: Final = "text"
 SHAPE_IMAGE: Final = "image"
 SHAPE_STENCIL: Final = "stencil"

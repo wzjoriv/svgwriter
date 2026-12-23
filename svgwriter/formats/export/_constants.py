@@ -23,6 +23,7 @@ __all__ = [
     "INLINE_RE",
     "LINE_HEIGHT",
     "MARGIN",
+    "NODE_TOLERANCE",
     "NUMBERED_RE",
     "PAGE",
     "SANS",
@@ -41,6 +42,8 @@ SERIALIZE_OPTIONS: Final = ("options", "svgwriter.formats.io.options:SerializeOp
 """The write options of the SVG formats: a ready ``SerializeOptions`` or its fields."""
 SVG_READ_OPTIONS: Final = ("strictness", "plain", "theme")
 """The read options of SVG, as :meth:`Document.from_string <svgwriter.Document.from_string>` takes them."""
+NODE_TOLERANCE: Final = 1e-3
+"""Largest gap, in page units, between an outline's points and the rectangle, ellipse or diamond it is taken for."""
 GEO_MODULE: Final = "svgwriter.library.geo"
 CNC_MODULE: Final = "svgwriter.formats.export._plotter._cnc"
 CNC_READ_MODULE: Final = "svgwriter.formats.export._plotter._cnc_read"
