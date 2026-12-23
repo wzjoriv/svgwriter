@@ -90,7 +90,7 @@ def cloud(*, filled: bool = False) -> dict[str, Element]:
 @ICONS.register(name="weather.clouds")
 def clouds(*, filled: bool = False) -> dict[str, Element]:
     """A small cloud behind a larger one."""
-    back = Cloud(11.5, 2.75, 15.75, 7.5, 4.25, 19.75, 2.5, 13.5)
+    back = Cloud(11, 2.75, 15.25, 7.5, 4.25, 19.25, 2.5, 13.5)
     front = Cloud(5.25, 2.75, 9.75, 14.25, 4.25, 14.25, 3, 20.5)
     grown = front.grown(CLEAR)
     if filled:
@@ -137,7 +137,7 @@ def rain(*, filled: bool = False) -> dict[str, Element]:
 def drizzle(*, filled: bool = False) -> dict[str, Element]:
     """A cloud with short, scattered drops under it."""
     return {"cloud": _cloud(HIGH, filled),
-            "drops": outline("M8 18l-.5 1.25M12 18l-.5 1.25M16 18l-.5 1.25M10 21l-.5 1.25M14 21l-.5 1.25")}
+            "drops": outline("M8 18l-.5 1.25M12 18l-.5 1.25M16 18l-.5 1.25M10 20.5l-.5 1.25M14 20.5l-.5 1.25")}
 
 
 @ICONS.register(name="weather.snow")
@@ -150,7 +150,7 @@ def snow(*, filled: bool = False) -> dict[str, Element]:
 def sleet(*, filled: bool = False) -> dict[str, Element]:
     """A cloud with rain and snow falling together."""
     return {"cloud": _cloud(HIGH, filled), "drops": _streaks([8.75, 16.75], 18, 3.5),
-            "flakes": dots([(12.25, 19), (11.5, 22)], 1.25)}
+            "flakes": dots([(12.25, 18.75), (11.5, 21.5)], 1.25)}
 
 
 @ICONS.register(name="weather.hail")
@@ -264,3 +264,24 @@ def tornado() -> dict[str, Element]:
     """A funnel of narrowing, drifting bands."""
     return {"funnel": outline("M3 4.5H21M5 8.5H18M8 12.5H17M10 16.5H15M11 20.5H13")}
 
+
+
+@ICONS.register(name="weather.clear_night")
+def clear_night(*, filled: bool = False) -> dict[str, Element]:
+    """A crescent moon with two small stars."""
+    return {"moon": shape(crescent((10.5, 13.5, 7.5), (15.5, 9, 6.25)), filled),
+            "stars": outline("M17.5 3.5V7.5M15.5 5.5H19.5M20 11V13.5M18.75 12.25H21.25")}
+
+
+@ICONS.register(name="weather.sun_dim")
+def sun_dim(*, filled: bool = False) -> dict[str, Element]:
+    """A disc ringed by dots in place of rays: a weak sun."""
+    points = "".join(f"M{number(12 + 8 * math.cos(math.tau * step / 8))} {number(12 + 8 * math.sin(math.tau * step / 8))}h0"
+                     for step in range(8))
+    return {"rays": outline(points), "disc": _disc(12, 12, 4, filled)}
+
+
+@ICONS.register(name="weather.rainbow")
+def rainbow() -> dict[str, Element]:
+    """Three bands of a rainbow."""
+    return {"bands": outline("M2.5 18a9.5 9.5 0 0 1 19 0M6 18a6 6 0 0 1 12 0M9.5 18a2.5 2.5 0 0 1 5 0")}

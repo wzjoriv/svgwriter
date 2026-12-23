@@ -118,7 +118,7 @@ class TestMarkers:
     def test_any_element_becomes_a_centered_marker_five_stroke_widths_across(self) -> None:
         doc = svg.Document(120, 40)
         line = doc.line(10, 20, 90, 20, stroke="black", stroke_width=2,
-                        marker_end=svg.icon("ui.stop", filled=True, color="red"))
+                        marker_end=svg.icon("media.stop", filled=True, color="red"))
         marker = _got(line, "marker-end").element
         assert marker.tag == "marker" and marker.parent is doc.root.defs and marker.get("orient") == "auto"
         assert max(marker.get("markerWidth"), marker.get("markerHeight")) == pytest.approx(5)
@@ -128,7 +128,7 @@ class TestMarkers:
 
     def test_an_element_marker_follows_the_line_color(self) -> None:
         doc = svg.Document(120, 40)
-        heart = svg.icon("ui.stop", filled=True)
+        heart = svg.icon("media.stop", filled=True)
         doc.line(10, 10, 90, 10, stroke="red", stroke_width=2, marker_end=heart)
         doc.line(10, 30, 90, 30, stroke="blue", stroke_width=2, marker_end=heart)
         doc.line(10, 20, 90, 20, stroke="green", stroke_width=2, marker_end=svg.rect(0, 0, 4, 4))
