@@ -166,11 +166,40 @@ def _closed(segments: list[Segment], distance: float, join: Join, miter_limit: f
     pieces = [contour for contour in _contours(from_skia(region)) if contour[1]] if region is not None else []
     if not pieces:
         return []
+    if grow and len(pieces) > 1:
+        pieces = _without_false_holes(pieces, segments, abs(distance))
     areas = [_area(contour) for contour, _ in pieces]
     outer = areas[int(np.argmax(np.abs(areas)))]
     flip = (outer >= 0) != (area >= 0)
     target = _start_offset(segments, distance)
     return [(_start_near(_reversed(contour) if flip else contour, target), True) for contour, _ in pieces]
+
+
+def _without_false_holes(pieces: list[tuple[list[Segment], bool]], segments: list[Segment],
+                         reach: float) -> list[tuple[list[Segment], bool]]:
+    """*pieces* of a grown area without the holes that lie within *reach* of the contour *segments*.
+
+    The stroke of a contour smaller than twice its width leaves its middle unpainted, so the grown area
+    comes back with a hole there; a true hole (inside a C closed by the growth) lies farther than *reach*
+    from the contour everywhere.
+    """
+    contours = [contour for contour, _ in pieces]
+    paths = [to_skia(_to_data(contour, True)) for contour in contours]
+    polyline = _polyline(segments, reach / OFFSET_STEPS_PER_DISTANCE)
+    outer = int(np.argmax(np.abs([_area(contour) for contour in contours])))
+    turn = _area(contours[outer]) >= 0
+    false = [index for index, contour in enumerate(contours) if (_area(contour) >= 0) != turn
+             and _nearest(polyline, np.asarray([_inner_point(contour, paths[index])]))[0][0]
+             < reach * (1 - OFFSET_INSIDE_STEP)]
+    if not false:
+        return pieces
+    summed = sk.Path()
+    for index, path in enumerate(paths):
+        if index not in false:
+            summed.addPath(path)
+    summed.setFillType(sk.PathFillType.kWinding)
+    simple = sk.Simplify(summed)
+    return [contour for contour in _contours(from_skia(simple)) if contour[1]] if simple is not None else pieces
 
 
 def _nearest(polyline: np.ndarray, queries: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

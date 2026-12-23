@@ -120,6 +120,19 @@ def test_edges_turned_any_which_way_are_offset_one_by_one() -> None:
     assert len(offset(mixed, 3).subpaths()) == 2
 
 
+def test_a_shape_smaller_than_the_distance_grows_into_one_disc() -> None:
+    dot = svg.circle(0, 0, 1.6)
+    grown = offset(dot, 9, join="round")
+    assert len(grown.subpaths()) == 1 and grown.bbox == pytest.approx((-10.6, -10.6, 21.2, 21.2), abs=0.01)
+    assert svg.path(grown).contains(5, 0)
+
+
+def test_a_c_that_growth_closes_keeps_its_hole() -> None:
+    c = svg.ops.stroked(svg.path("M30 16 A20 20 0 1 0 30 24"), 4)
+    grown = offset(svg.ops.silhouette(c), 5, join="round")
+    assert len(grown.subpaths()) == 2 and not svg.path(grown).contains(11, 20)
+
+
 def test_zero_distance_returns_the_outline_and_bad_joins_raise() -> None:
     assert str(offset("M0 0 H10 V10 H0 Z", 0)) == "M0 0 H10 V10 H0 Z"
     with pytest.raises(ValueError, match="join must be"):
