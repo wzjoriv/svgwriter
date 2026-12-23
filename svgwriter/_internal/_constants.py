@@ -295,6 +295,7 @@ __all__ = [
     "SHEET_COLUMNS",
     "SHEET_LIMIT",
     "SHEET_SAMPLE",
+    "SHEET_TEXT",
     "SIDES",
     "SPECIMEN_FACES",
     "SPECIMEN_TEXT",
@@ -471,6 +472,8 @@ SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
 SHEET_LIMIT: Final = 36
+SHEET_TEXT: Final = "text"
+"""Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
 SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0

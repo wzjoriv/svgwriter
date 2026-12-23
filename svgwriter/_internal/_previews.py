@@ -32,6 +32,7 @@ from ._constants import (
     SHEET_COLUMNS,
     SHEET_LIMIT,
     SHEET_SAMPLE,
+    SHEET_TEXT,
     SPECIMEN_FACES,
     SPECIMEN_TEXT,
     STROKE,
@@ -457,7 +458,7 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
     shown = len(names if names is not None else registry.list()) if limit is None else limit
     group = _group()
     names = list(registry.list()) if names is None else names
-    _label(group, f"{title or registry.kind} ({len(names)})", 0, 0, size=HEADING_SIZE)
+    _sheet_label(group, f"{title or registry.kind} ({len(names)})", 0, 0, size=HEADING_SIZE)
     for index, name in enumerate(names[:shown]):
         row, column = divmod(index, SHEET_COLUMNS)
         x, y = column * SHEET_CELL, HEADING_SIZE + row * SHEET_CELL
@@ -476,13 +477,22 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
                 holder.add(sample)
                 holder.matrix = _place(x + (SHEET_CELL - box.width * scale) / 2 - box.x * scale,
                                        y + (SHEET_SAMPLE - box.height * scale) / 2 - box.y * scale, scale)
-        _label(cell, name, x + SHEET_CELL / 2, y + SHEET_SAMPLE + LABEL_SIZE * 1.3, size=LABEL_SIZE * 0.9,
-               text_anchor="middle")
+        _sheet_label(cell, name, x + SHEET_CELL / 2, y + SHEET_SAMPLE + LABEL_SIZE * 1.3, size=LABEL_SIZE * 0.9,
+                     text_anchor="middle")
     if len(names) > shown:
         rows = math.ceil(shown / SHEET_COLUMNS)
         _label(group, f"... and {len(names) - shown} more", 0, HEADING_SIZE + rows * SHEET_CELL + LABEL_SIZE,
                fill=GHOST)
     return group
+
+
+def _sheet_label(parent: Any, text: str, x: float, y: float, size: float, **properties: Any) -> Any:
+    """A label in the theme's text color (dark ink without a theme), its font kept."""
+    from ._roles import with_role
+
+    label = _label(parent, text, x, y, size, **properties)
+    label.attributes.pop("fill", None)
+    return with_role(label, SHEET_TEXT, ("font_family", "font_size", "text_anchor"), {"fill": OUTLINE})
 
 
 def _placeholder(cell: Any, x: float, y: float) -> None:
