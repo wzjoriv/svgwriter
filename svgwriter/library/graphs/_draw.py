@@ -11,17 +11,17 @@ from typing import TYPE_CHECKING, Any
 from ._adapters import ADAPTERS, GraphAdapter, adapter_for
 from ._constants import (
     ARROW_LENGTH,
+    ARROW_ROLE,
     ARROW_SPREAD,
-    EDGE_STROKE,
-    EDGE_WIDTH,
+    EDGE_LABEL_ROLE,
+    EDGE_ROLE,
     GRAPH_SIZE,
     LABEL_BASELINE,
-    LABEL_SIZE,
+    LABEL_ROLE,
     MARGIN,
     MUTUAL_BEND,
-    NODE_FILL,
     NODE_RADIUS,
-    NODE_STROKE,
+    NODE_ROLE,
 )
 
 if TYPE_CHECKING:
@@ -87,8 +87,8 @@ def _attribute(data: Mapping[str, Any], key: str, default: Any) -> Any:
 
 
 def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, labels: bool = True,
-               edge_labels: bool = False, node_radius: float = NODE_RADIUS, node_fill: ColorLike = NODE_FILL,
-               edge_stroke: ColorLike = EDGE_STROKE, edge_width: float = EDGE_WIDTH, seed: int = 0) -> Group:
+               edge_labels: bool = False, node_radius: float = NODE_RADIUS, node_fill: ColorLike | None = None,
+               edge_stroke: ColorLike | None = None, edge_width: float | None = None, seed: int = 0) -> Group:
     """Draw a networkx, igraph or rustworkx graph as SVG elements you can restyle afterwards.
 
     Nodes become ``<circle>`` elements (id ``node-<name>``), edges ``<line>``
@@ -97,6 +97,9 @@ def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, lab
     per-edge attributes override the defaults: ``fill``, ``radius``,
     ``label``, ``stroke``, ``width``; an edge's ``label`` (or else its
     ``weight``) is written at its middle when *edge_labels*.
+
+    The colors, strokes and label font are the theme's ``graph.node``, ``graph.edge``, ``graph.arrow``,
+    ``graph.label`` and ``graph.edge.label`` roles, so a theme (its dark side too) restyles the graph.
 
     Each library's own attributes are read: networkx node and edge data,
     igraph vertex and edge attributes (vertices keyed by ``name`` when set,
@@ -122,8 +125,15 @@ def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, lab
     edge_labels : bool, optional
         Write each edge's ``label`` or ``weight`` attribute at its middle.
         Defaults to False.
-    node_radius, node_fill, edge_stroke, edge_width : optional
-        Default node and edge style.
+    node_radius : float, optional
+        Radius of the nodes without a ``radius`` attribute. Defaults to 12.
+    node_fill : ColorLike, optional
+        Fill of the nodes without a ``fill`` attribute. Defaults to None, the theme's ``graph.node`` fill.
+    edge_stroke : ColorLike, optional
+        Color of the edges and arrowheads without a ``stroke`` attribute. Defaults to None, the theme's
+        ``graph.edge`` stroke.
+    edge_width : float, optional
+        Width of the edges without a ``width`` attribute. Defaults to None, the theme's ``graph.edge`` width.
     seed : int, optional
         Seed for random layouts, so drawings are reproducible. Defaults to 0.
 
@@ -156,9 +166,12 @@ def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, lab
     >>> picture = svg.graphs.draw(nx.path_graph(3), layout="circular")  # doctest: +SKIP
     >>> len([c for c in picture[1] if c.tag == "circle"])  # doctest: +SKIP
     3
+    >>> picture[1].classes  # doctest: +SKIP
+    ['nodes', 'role-graph-node']
     """
     from ...model.elements.structure import Group
     from ...model.elements.text import Text
+    from ...model.theme.theme import Theme, role_font
 
     adapter = adapter_for(graph)
     if adapter is None:
@@ -169,8 +182,11 @@ def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, lab
     positions = _fit(_layout(adapter, graph, keys, layout, seed), size) if keys else {}
     pairs = {(source, target) for source, target, _ in data.edges}
     picture = Group(class_="graph")
-    edges = picture.group(class_="edges", stroke=edge_stroke, stroke_width=edge_width, fill="none")
-    nodes = picture.group(class_="nodes", stroke=NODE_STROKE)
+    edges = picture.group(class_="edges").as_role(EDGE_ROLE)
+    nodes = picture.group(class_="nodes").as_role(NODE_ROLE)
+    edges.update(stroke=edge_stroke, stroke_width=edge_width)
+    nodes.update(fill=node_fill)
+    label_size = role_font(Theme.current(), LABEL_ROLE)[1]
     radii = {node: float(_attribute(attrs, "radius", node_radius)) for node, attrs in data.nodes.items()}
     for source, target, attrs in data.edges:
         if source == target:
@@ -178,24 +194,27 @@ def draw(graph: Any, *, layout: Layout = "spring", size: float = GRAPH_SIZE, lab
         (x1, y1), (x2, y2) = positions[source], positions[target]
         style = {"stroke": attrs.get("stroke"), "stroke_width": attrs.get("width")}
         bend = data.directed and (target, source) in pairs
-        _edge(edges, (x1, y1), (x2, y2), radii[source], radii[target], data.directed, bend, style)
+        arrow = style["stroke"] if style["stroke"] is not None else edge_stroke
+        _edge(edges, (x1, y1), (x2, y2), radii[source], radii[target], data.directed, bend, style, arrow)
         text = attrs.get("label", attrs.get("weight")) if edge_labels else None
         if text is not None:
             edges.add(Text(f"{text:g}" if isinstance(text, float) else str(text), x=(x1 + x2) / 2,
-                           y=(y1 + y2) / 2, font_size=LABEL_SIZE, text_anchor="middle", stroke="none",
-                           fill=NODE_STROKE, class_="edge-label"))
+                           y=(y1 + y2) / 2, text_anchor="middle", class_="edge-label").as_role(EDGE_LABEL_ROLE))
     for node, attrs in data.nodes.items():
         x, y = positions[node]
-        nodes.circle(x, y, radii[node], fill=_attribute(attrs, "fill", node_fill), id=f"node-{node}")
+        nodes.circle(x, y, radii[node], fill=attrs.get("fill"), id=f"node-{node}")
         if labels:
-            nodes.add(Text(str(_attribute(attrs, "label", node)), x=x, y=y + LABEL_SIZE * LABEL_BASELINE,
-                           font_size=LABEL_SIZE, text_anchor="middle", stroke="none", fill=NODE_STROKE))
+            nodes.add(Text(str(_attribute(attrs, "label", node)), x=x, y=y + label_size * LABEL_BASELINE,
+                           text_anchor="middle").as_role(LABEL_ROLE))
     return picture
 
 
 def _edge(group: Group, start: tuple[float, float], end: tuple[float, float], start_radius: float,
-          end_radius: float, directed: bool, bend: bool, style: dict[str, Any]) -> None:
-    """One edge from circle edge to circle edge, curved to one side when the reverse edge exists too."""
+          end_radius: float, directed: bool, bend: bool, style: dict[str, Any], arrow: ColorLike | None) -> None:
+    """One edge from circle edge to circle edge, curved to one side when the reverse edge exists too.
+
+    The arrowhead takes the ``graph.arrow`` role, filled with *arrow* instead when it is given.
+    """
     (x1, y1), (x2, y2) = start, end
     length = math.hypot(x2 - x1, y2 - y1) or 1.0
     ux, uy = (x2 - x1) / length, (y2 - y1) / length
@@ -215,4 +234,4 @@ def _edge(group: Group, start: tuple[float, float], end: tuple[float, float], st
         spread = math.radians(ARROW_SPREAD)
         left = (b[0] - ARROW_LENGTH * math.cos(angle - spread), b[1] - ARROW_LENGTH * math.sin(angle - spread))
         right = (b[0] - ARROW_LENGTH * math.cos(angle + spread), b[1] - ARROW_LENGTH * math.sin(angle + spread))
-        group.polygon([left, b, right], fill=extra.get("stroke", EDGE_STROKE), stroke="none")
+        group.polygon([left, b, right], fill=arrow).as_role(ARROW_ROLE)

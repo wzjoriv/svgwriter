@@ -13,10 +13,10 @@
 .role-chart-series-2 { fill:#f39a4c;stroke:none }
 .role-chart-line-2 { fill:none;stroke:#f39a4c;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
 .role-chart-edge { stroke:#e9eef5;stroke-width:1.5px }
-.role-frame-bezel { fill:#f4f6f8;stroke:#d5dde8;stroke-width:1px }
-.role-frame-screen { fill:#e9eef5;stroke:none }
-.role-frame-status { fill:#14213d;color:#14213d;stroke:none;font-family:'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700 }
-.role-frame-camera { fill:#0b0c0f;stroke:none }
+.role-mockup-bezel { fill:#f4f6f8;stroke:#d5dde8;stroke-width:1px }
+.role-mockup-screen { fill:#e9eef5;stroke:none }
+.role-mockup-status { fill:#14213d;color:#14213d;stroke:none;font-family:'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700 }
+.role-mockup-camera { fill:#0b0c0f;stroke:none }
 .role-heading { fill:#14213d }
 .role-panel { fill:#ffffff }
 .role-glass { fill:#1c3d7a;fill-opacity:0.82 }
@@ -50,10 +50,10 @@
 .role-terrain-value { fill:#2f6fdf }
 /* theme scopes */
 .theme-weather-app-dark.theme-weather-app-dark.role-scope { fill:#f2f3f5;color:#f2f3f5 }
-.theme-weather-app-dark.theme-weather-app-dark.role-frame-bezel { fill:#0c111b;stroke:#3a4252;stroke-width:1.5px }
-.theme-weather-app-dark.theme-weather-app-dark.role-frame-screen { fill:#0e1014;stroke:none }
-.theme-weather-app-dark.theme-weather-app-dark.role-frame-status { fill:#f2f3f5;color:#f2f3f5;stroke:none;font-family:'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700 }
-.theme-weather-app-dark.theme-weather-app-dark.role-frame-camera { fill:#0b0c0f;stroke:none }</style>
+.theme-weather-app-dark.theme-weather-app-dark.role-mockup-bezel { fill:#0c111b;stroke:#3a4252;stroke-width:1.5px }
+.theme-weather-app-dark.theme-weather-app-dark.role-mockup-screen { fill:#0e1014;stroke:none }
+.theme-weather-app-dark.theme-weather-app-dark.role-mockup-status { fill:#f2f3f5;color:#f2f3f5;stroke:none;font-family:'Segoe UI', Helvetica, Arial, sans-serif;font-weight:700 }
+.theme-weather-app-dark.theme-weather-app-dark.role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
   <defs>
     <clipPath id="clipPath1">
       <rect x="14" y="14" width="360" height="760" rx="46.8"/>
@@ -279,7 +279,7 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1340" height="1469.7996" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fb17c4a564dae5e6">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d862ba27bb6e1d11">
     <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a55c3c42407cb1b4">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="537a5fa7b1c7ec8d">
         <a xlink:href="https://example.org" target="_top" transform="translate(-2.7227 25.168)">
@@ -290,18 +290,18 @@
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
       <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 35.8423)">Today  ·  7 days  ·  Radar</text>
     </g>
-    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="b514e991711c78c2">
-      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="0a48fc5d348ffb2e">
+    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="48554dcfb4db33b8">
+      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="8678905ba4501a8c">
         <g>
-          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
         </g>
-        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app-dark"/>
-        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app-dark"/>
+        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-mockup-bezel theme-weather-app-dark"/>
+        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-mockup-camera theme-weather-app-dark"/>
         <g clip-path="url(#clipPath1)">
-          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-frame-screen theme-weather-app-dark"/>
+          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-mockup-screen theme-weather-app-dark"/>
           <g transform="translate(14 14)">
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
@@ -517,11 +517,11 @@
             </g>
           </g>
           <g>
-            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-frame-camera theme-weather-app-dark"/>
+            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-mockup-camera theme-weather-app-dark"/>
             <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
             <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
           </g>
-          <g class="role-frame-status theme-weather-app-dark">
+          <g class="role-mockup-status theme-weather-app-dark">
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <use width="18" height="18" xlink:href="#icon-devices-signal"/>
@@ -533,20 +533,20 @@
               <use width="26" height="26" xlink:href="#icon-devices-battery-filled"/>
             </g>
           </g>
-          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status theme-weather-app-dark"/>
+          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-mockup-status theme-weather-app-dark"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(444 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="ba4dc2282ca99e3d">
+      <g svgwriter:color-scheme="dark" transform="translate(444 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="7372c28829504b9d">
         <g>
-          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
         </g>
-        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app-dark"/>
-        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app-dark"/>
+        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-mockup-bezel theme-weather-app-dark"/>
+        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-mockup-camera theme-weather-app-dark"/>
         <g clip-path="url(#clipPath2)">
-          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-frame-screen theme-weather-app-dark"/>
+          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-mockup-screen theme-weather-app-dark"/>
           <g transform="translate(14 14)">
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
@@ -758,11 +758,11 @@
             </g>
           </g>
           <g>
-            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-frame-camera theme-weather-app-dark"/>
+            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-mockup-camera theme-weather-app-dark"/>
             <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
             <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
           </g>
-          <g class="role-frame-status theme-weather-app-dark">
+          <g class="role-mockup-status theme-weather-app-dark">
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <use width="18" height="18" xlink:href="#icon-devices-signal"/>
@@ -774,20 +774,20 @@
               <use width="26" height="26" xlink:href="#icon-devices-battery-filled"/>
             </g>
           </g>
-          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status theme-weather-app-dark"/>
+          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-mockup-status theme-weather-app-dark"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="4d02c85f487df85a">
+      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="ce864fd942856641">
         <g>
-          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
-          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-frame-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
+          <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
         </g>
-        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-frame-bezel theme-weather-app-dark"/>
-        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-frame-camera theme-weather-app-dark"/>
+        <rect x="0" y="0" width="388" height="788" rx="60.8" class="role-mockup-bezel theme-weather-app-dark"/>
+        <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="role-mockup-camera theme-weather-app-dark"/>
         <g clip-path="url(#clipPath3)">
-          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-frame-screen theme-weather-app-dark"/>
+          <rect x="14" y="14" width="360" height="760" rx="46.8" class="role-mockup-screen theme-weather-app-dark"/>
           <g transform="translate(14 14)">
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
@@ -959,11 +959,11 @@
             </g>
           </g>
           <g>
-            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-frame-camera theme-weather-app-dark"/>
+            <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="role-mockup-camera theme-weather-app-dark"/>
             <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
             <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
           </g>
-          <g class="role-frame-status theme-weather-app-dark">
+          <g class="role-mockup-status theme-weather-app-dark">
             <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
             <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
               <use width="18" height="18" xlink:href="#icon-devices-signal"/>
@@ -975,7 +975,7 @@
               <use width="26" height="26" xlink:href="#icon-devices-battery-filled"/>
             </g>
           </g>
-          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-frame-status theme-weather-app-dark"/>
+          <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-mockup-status theme-weather-app-dark"/>
         </g>
       </g>
     </g>

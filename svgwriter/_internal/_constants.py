@@ -30,6 +30,7 @@ __all__ = [
     "ELEVATION_ROLES",
     "UI_TONES",
     "ROLE_FILTER_KEY",
+    "RESHAPED_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
     "DEFINITION_KEY",
@@ -829,6 +830,8 @@ UI_TONES: Final = MappingProxyType({"neutral": "muted", "primary": "primary", "i
 """The tones of the interface components (``svg.ui``) and the palette color of each (``ui.<tone>`` roles)."""
 ROLE_FILTER_KEY: Final = "_role_filter"
 """Marks, while a document is written, an element whose ``filter`` its role's effect set."""
+RESHAPED_KEY: Final = "_role_reshaped"
+"""Holds on the root, while a document is written, the role classes whose shapes a role path effect redrew."""
 ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"

@@ -5,7 +5,7 @@
 name = "default"
 label = "Default"
 include = ["library/charts/theme.toml", "library/mockups/theme.toml", "library/code/theme.toml", "library/ui/theme.toml",
-           "model/layout/theme.toml"]
+           "library/graphs/theme.toml", "library/geo/theme.toml", "model/layout/theme.toml"]
 
 [palette]
 background = "#ffffff"

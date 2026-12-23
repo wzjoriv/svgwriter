@@ -8,7 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
-    "AREA_FILL",
+    "AREA_ROLE",
     "COLLECTION_TYPES",
     "DATA_PREFIX",
     "DEFAULT_RADIUS",
@@ -16,10 +16,10 @@ __all__ = [
     "GEOMETRY_TYPES",
     "ID_PROPERTY",
     "LABEL_PROPERTY",
-    "LINE_STROKE",
-    "LINE_WIDTH",
+    "LINE_ROLE",
     "MULTI_OF",
     "POINT_MARK",
+    "POINT_ROLE",
     "POINT_VALUE",
     "WKT_NAMES",
     "WKT_PRECISION",
@@ -30,9 +30,12 @@ DEFAULT_RADIUS: Final = 3.0
 """Radius, in user units after scaling, of the circle a Point is drawn as."""
 DEFAULT_TOLERANCE: Final = 0.1
 """Largest distance, in user units, a flattened curve strays from the curve."""
-AREA_FILL: Final = "#9ecae1"
-LINE_STROKE: Final = "#3182bd"
-LINE_WIDTH: Final = 1.0
+AREA_ROLE: Final = "geo.area"
+"""The theme role of polygons; the roles are declared in ``theme.toml`` here."""
+LINE_ROLE: Final = "geo.line"
+"""The theme role of line strings."""
+POINT_ROLE: Final = "geo.point"
+"""The theme role of the circles drawn for points."""
 
 POINT_MARK: Final = "data-geo"
 """Attribute that marks a circle drawn for a Point, so the way out gives the Point back."""

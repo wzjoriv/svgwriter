@@ -29,6 +29,7 @@ __all__ = [
     "DARK_MEDIA",
     "DEFAULT_THEME",
     "DEGREES",
+    "DOCUMENT_SCHEME_KEY",
     "DOCUMENT_THEME_KEY",
     "EFFECT_KEY",
     "EFFECT_LIBRARY",
@@ -52,6 +53,7 @@ __all__ = [
     "LIGHT_HOSTS",
     "LOGIC_WORDS",
     "MAX_ARGUMENTS",
+    "LAYOUT_FRAME_PARTS",
     "MAX_EXPRESSION_DEPTH",
     "MAX_EXPRESSION_LENGTH",
     "MAX_MAGNITUDE",
@@ -76,6 +78,7 @@ __all__ = [
     "REFERENCE_RE",
     "RELATIVE_UNITS",
     "REMOVED_THEMES",
+    "RENAMED_ROLES",
     "ROLE_ATTRIBUTES",
     "ROLE_FILTER_KEY",
     "ROLE_NAME_RE",
@@ -106,6 +109,8 @@ ROLE_ATTRIBUTES: Final = frozenset({"rx", "ry", "r"})
 """Role properties written as attributes, not CSS: geometry SVG 1.1 does not style (corner radii, radius)."""
 STYLE_ID: Final = "svgwriter-theme"
 DOCUMENT_THEME_KEY: Final = "_document_theme"
+DOCUMENT_SCHEME_KEY: Final = "_document_scheme"
+"""Where a document's root keeps the document's ``color_scheme``, for elements asking which side they show."""
 SHEET_THEME_NAME: Final = "document"
 """Name of the theme rebuilt from a parsed theme sheet that no registered theme writes."""
 ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
@@ -132,6 +137,13 @@ REMOVED_THEMES: Final = {
     "one-light": "theme='one'", "one-dark": "theme='one', color_scheme='dark'",
 }
 """Former built-in themes, now one side of a family: the error for the old name names the new spelling."""
+LAYOUT_FRAME_PARTS: Final = ("_box_child", "_border_child")
+"""The fields where a layout keeps its box and border: a role path effect redrawing one puts its path there."""
+RENAMED_ROLES: Final = {f"frame.{part}": f"mockup.{part}" for part in (
+    "accent", "bezel", "camera", "chrome", "control", "edge", "field", "icon", "screen", "selection", "sidebar",
+    "status", "text", "toolbar")}
+"""Former role names and their current ones (``frame.*`` became ``mockup.*``), with the roles below them: a theme
+that sets one and an element that takes one raise an error naming the new name."""
 SCHEMA_SECTIONS: Final = ("palette", "dimensions", "motion")
 SCHEMA_KINDS: Final = ("length", "number", "ratio", "duration", "angle", "integer", "choice", "color", "list")
 SCHEMA_FIELDS: Final = frozenset({"kind", "min", "max", "above", "step", "choices", "items", "length", "note", "core"})

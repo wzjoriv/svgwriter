@@ -312,7 +312,8 @@ kept: points become small circles, line strings polylines, a polygon one path wi
 even-odd), and the `Multi` types and collections groups. Map y points up and SVG y points down, so y is
 negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `scale=` enlarges a map in
 degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
-element id and its properties as `data-*` attributes (`name` also as the label).
+element id and its properties as `data-*` attributes (`name` also as the label). The colors are the theme's
+`geo.area`, `geo.line` and `geo.point` roles; colors set on the drawn elements win over them.
 
 `doc.to_object("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.

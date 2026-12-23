@@ -1,69 +1,69 @@
 # Roles of the device and window mockups (svg.mockups); a dark mockup takes them from the dark side of its theme.
 # Built in: the default theme includes this file.
 
-[roles."frame.bezel"]
+[roles."mockup.bezel"]
 fill = "{palette.surface}"
 stroke = "{palette.border}"
 stroke-width = 1.0
 
-[roles."frame.edge"]
+[roles."mockup.edge"]
 fill = "none"
 stroke = "{palette.border}"
 stroke-width = 1.0
 
-[roles."frame.screen"]
+[roles."mockup.screen"]
 fill = "{palette.background}"
 stroke = "none"
 
-[roles."frame.chrome"]
+[roles."mockup.chrome"]
 fill = "=mix({palette.foreground}, {palette.background}, 0.92)"
 stroke = "none"
 
-[roles."frame.toolbar"]
+[roles."mockup.toolbar"]
 fill = "{palette.background}"
 stroke = "none"
 
-[roles."frame.field"]
+[roles."mockup.field"]
 fill = "=mix({palette.foreground}, {palette.background}, 0.94)"
 stroke = "none"
 
-[roles."frame.status"]
+[roles."mockup.status"]
 fill = "{palette.foreground}"
 color = "{palette.foreground}"
 stroke = "none"
 font-family = "{fonts.family}"
 font-weight = "{fonts.weights.bold}"
 
-[roles."frame.text"]
+[roles."mockup.text"]
 fill = "{palette.foreground}"
 color = "{palette.foreground}"
 stroke = "none"
 font-family = "{fonts.family}"
 font-weight = "{fonts.weights.regular}"
 
-[roles."frame.icon"]
+[roles."mockup.icon"]
 fill = "{palette.muted}"
 color = "{palette.muted}"
 stroke = "none"
 font-family = "{fonts.family}"
 font-weight = "{fonts.weights.regular}"
 
-[roles."frame.control"]
+[roles."mockup.control"]
 fill = "{palette.border}"
 stroke = "none"
 
-[roles."frame.camera"]
+[roles."mockup.camera"]
 fill = "#0b0c0f"
 stroke = "none"
 
-[roles."frame.sidebar"]
+[roles."mockup.sidebar"]
 fill = "=mix({palette.foreground}, {palette.background}, 0.96)"
 stroke = "none"
 
-[roles."frame.selection"]
+[roles."mockup.selection"]
 fill = "=alpha({palette.primary}, 0.14)"
 stroke = "none"
 
-[roles."frame.accent"]
+[roles."mockup.accent"]
 fill = "{palette.primary}"
 stroke = "none"

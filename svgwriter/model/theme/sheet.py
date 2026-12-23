@@ -25,7 +25,7 @@ from ._constants import (
 )
 from ._expression import is_expression
 from ._resolve import resolve_role
-from ._validate import suggest
+from ._validate import role_hint, suggest
 from .theme import Theme, role_state, themes
 
 _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from .scopes import Scope
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
@@ -134,7 +134,7 @@ def unknown_role_message(theme: Theme, element: Element, name: str) -> str:
     role = name.removeprefix(ROLE_CLASS_PREFIX).replace("-", ".")
     label = f"<{element.tag} id={element.id!r}>" if element.id else f"<{element.tag}>"
     return (f"{label}.as_role({role!r}): theme {theme.name!r} has no role {role!r}"
-            f"{suggest(role, theme.roles)}")
+            f"{role_hint(role, theme.roles)}")
 
 
 def check_color_scheme(value: str | None) -> str | None:
@@ -162,9 +162,9 @@ def role_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
     from ..attributes.style import StyleSheet
 
     wanted = set(roles)
-    return StyleSheet((prefix + Theme.selector(role), {name: value for name, value in style.items()
+    return StyleSheet((prefix + Theme.selector(role), {name: value for name, value in theme._styles[role].items()
                                                        if name not in ROLE_ATTRIBUTES})
-                      for role, style in theme._styles.items() if role in wanted).to_css()
+                      for role in theme._styles if role in wanted).to_css()
 
 
 def sheet_css(theme: Theme, roles: list[str], prefix: str = "") -> str:
@@ -464,8 +464,9 @@ def sheet_theme(root: Element) -> Theme | None:
     from ..attributes.rules import parse_css
     from ..elements.structure import StyleTag
 
-    sheet = root.get_element_by_id(STYLE_ID)
-    if not isinstance(sheet, StyleTag):
+    sheet = next((element for element in root.iter() if isinstance(element, StyleTag)
+                  and element.attributes.get("id") == STYLE_ID), None)
+    if sheet is None:
         return None
     css = sheet.css
     for name in themes.list():
@@ -479,6 +480,32 @@ def sheet_theme(root: Element) -> Theme | None:
              {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
     return Theme.current().replace(name=SHEET_THEME_NAME, roles=roles)
+
+
+def reshaped_classes(theme: Theme | None) -> frozenset[str]:
+    """The role classes whose shapes *theme* redraws with a path effect as it writes, on either side.
+
+    Parameters
+    ----------
+    theme : Theme or None
+        The theme, or None for none.
+
+    Returns
+    -------
+    frozenset of str
+        The classes, such as ``"role-card"``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.sheet import reshaped_classes
+    >>> "role-card" in reshaped_classes(svg.themes.get("sketch")), reshaped_classes(svg.themes.get("default"))
+    (True, frozenset())
+    """
+    if theme is None:
+        return frozenset()
+    sides = {id(side): side for side in (theme, theme.side("light"), theme.side("dark"))}.values()
+    return frozenset(Theme.class_name(role) for side in sides for role in side._path_effects)
 
 
 def release_role_filters(root: Element) -> None:

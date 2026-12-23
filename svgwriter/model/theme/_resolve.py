@@ -22,7 +22,7 @@ from ._constants import (
 )
 from ._expression import evaluate, is_expression
 from ._specs import is_paint_spec, paint_id, resolved_options, role_effect, role_paint, role_path_effect
-from ._validate import check_property, check_value
+from ._validate import check_property, check_value, renamed_role
 
 if TYPE_CHECKING:
     from ...types import RoleSource
@@ -37,6 +37,9 @@ def check_role_name(name: str) -> str:
     """Return *name* if it is a valid role name (dotted lower-case words), else raise ThemeError."""
     if not isinstance(name, str) or ROLE_NAME_RE.fullmatch(name) is None:
         raise ThemeError(f"invalid role name {name!r}: use lower-case words joined by dots, like 'arrow.head'")
+    now = renamed_role(name)
+    if now is not None:
+        raise ThemeError(f"role {name!r} is now {now!r}")
     return name
 
 

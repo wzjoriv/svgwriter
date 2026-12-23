@@ -29,9 +29,9 @@ def box_of(element: svg.Element) -> svg.BBox:
 
 
 def roles(element: svg.Element) -> set[str]:
-    """The frame roles *element* uses, by name (``frame.bezel``)."""
+    """The mockup roles *element* uses, by name (``mockup.bezel``)."""
     return {name.removeprefix("role-").replace("-", ".") for node in element.iter() for name in node.classes
-            if name.startswith("role-frame-")}
+            if name.startswith("role-mockup-")}
 
 
 @pytest.mark.parametrize(("content", "box"), [
@@ -79,7 +79,7 @@ def test_a_dark_mockup_shows_itself_and_its_content_in_the_dark_theme(make: obje
     doc.add(frame)
     out = doc.to_string()
     dark = svg.themes.get("default").dark
-    assert f".theme-default-dark.theme-default-dark.role-frame-screen {{ fill:{dark.palette.background.hex}" in out
+    assert f".theme-default-dark.theme-default-dark.role-mockup-screen {{ fill:{dark.palette.background.hex}" in out
     assert f".theme-default-dark.theme-default-dark.role-scope {{ fill:{dark.palette.foreground.hex}" in out
     assert f".theme-default-dark.theme-default-dark.role-caption {{ fill:{dark.palette.muted.hex}" in out
 
@@ -201,3 +201,21 @@ def test_sizes_turn_and_convert_for_mockups() -> None:
     assert svg.mockups.Browser(None, "slide-16:9").screen.height == 720.0
     with pytest.raises(svg.errors.UnknownNameError):
         svg.mockups.Phone(None, "watch")
+
+
+@pytest.mark.parametrize("use", [
+    lambda: svg.rect(0, 0, 4, 4).as_role("frame.bezel"),
+    lambda: svg.themes.get("default").style("frame.screen"),
+    lambda: svg.themes.get("default").replace(name="old", roles={"frame.icon": {"fill": "red"}}),
+    lambda: svg.themes.get("default").replace(name="old", roles={"frame": {"chrome": {"fill": "red"}}}),
+    lambda: svg.Theme.from_toml('name = "old"\nextends = "default"\n[roles."frame.status.hover"]\nfill = "red"\n'),
+])
+def test_former_frame_roles_name_their_mockup_role(use):
+    with pytest.raises(svg.errors.ThemeError, match=r"is now 'mockup\.(bezel|screen|icon|chrome|status\.hover)'"):
+        use()
+
+
+def test_frame_is_still_free_for_other_roles():
+    theme = svg.themes.get("default").replace(name="photos", roles={"frame.photo": {"stroke": "gold"}})
+    assert str(theme.style("frame.photo")["stroke"]) == "gold"
+    assert "mockup.bezel" in theme.roles

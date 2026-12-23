@@ -9,7 +9,7 @@ their output. Each fits the content to its screen and clips it; ``mockup.screen`
 ``mockup.content`` the content and ``mockup.parts`` the named pieces of the frame, whose edits survive every
 redraw. Setting a parameter (``phone.status = "10:10"``) draws the mockup again. Every mockup is a
 :class:`Mockup`, a layout, and a component (``mockups.phone``, ...) tagged ``"device"`` or ``"window"``
-(:func:`list`), so saved files reopen them. The colors are the theme's ``frame.*`` and ``code.*`` roles, and
+(:func:`list`), so saved files reopen them. The colors are the theme's ``mockup.*`` and ``code.*`` roles, and
 ``color_scheme="dark"`` draws a dark mockup with its content in the dark theme.
 
 Examples

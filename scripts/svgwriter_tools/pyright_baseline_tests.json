@@ -296,7 +296,6 @@
   "reportOptionalMemberAccess": 20
  },
  "tests/library/filters/test_presets.py": {
-  "reportArgumentType": 2,
   "reportAttributeAccessIssue": 9,
   "reportOptionalMemberAccess": 1
  },
