@@ -69,6 +69,9 @@ GALLERY = {
     "filter_gallery": Picture("04_images_and_effects/06_presets", "06_filter_gallery.svg"),
     "marker_catalog": Picture("04_images_and_effects/06_presets", "06_markers.svg", background="white"),
     "photo_poster": Picture("04_images_and_effects/02_photos", "02_poster.svg"),
+    "podium_3d": Picture("08_3d/04_project_podium", "04_podium.gif"),
+    "chart_dashboard": Picture("11_data_graphics/02_charts", "02_dashboard.svg", background="white", padding=8),
+    "logo": Picture("12_capstone/02_logo", "02_logo-light.svg", padding=16),
 }
 
 
