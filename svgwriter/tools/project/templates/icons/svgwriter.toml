@@ -10,4 +10,4 @@ formats = ["svg", "sprite", "png"]   # each icon, the sprite of all of them, and
 png = { sizes = [96] }               # one PNG per icon, 96 pixels wide
 
 # `svgwriter preview` settings go in a [preview] table: see the projects guide,
-# https://wzjoriv.github.io/svgwriter/guides/projects.html
+# https://wzjoriv.github.io/svgwriter/stable/guides/projects.html

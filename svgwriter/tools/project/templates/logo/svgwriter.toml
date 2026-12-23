@@ -13,4 +13,4 @@ icns = { sizes = [16, 32, 128, 256, 512] }  # the macOS app icon
 webmanifest = { short_name = "{{ project_name }}" }   # any manifest key: name, start_url, display, ...
 
 # `svgwriter preview` settings go in a [preview] table: see the projects guide,
-# https://wzjoriv.github.io/svgwriter/guides/projects.html
+# https://wzjoriv.github.io/svgwriter/stable/guides/projects.html

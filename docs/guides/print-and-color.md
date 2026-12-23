@@ -1,7 +1,9 @@
-# Print and color
+# Print at real size and in press colors
 
 How a drawing keeps its real size on paper, and how its colors are written for a screen or a press.
-Saving and the formats themselves are in [Export and import](export.md).
+Saving and the formats themselves are in [Export and import](export.md); ink colors inside a drawing are in
+[Ink and profile colors](colors.md#ink-and-profile-colors), and the ink channels of CMYK and press images by
+name in [Channel names](images.md#channel-names).
 
 ## Physical size
 
@@ -43,7 +45,7 @@ chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
 ## Color profiles
 
 This section is about the files you write; for ink and ICC colors inside a drawing, see
-[Colors and images](colors-and-images.md#ink-and-profile-colors). Exports draw in sRGB, except that ink
+[Ink and profile colors](colors.md#ink-and-profile-colors). Exports draw in sRGB, except that ink
 and profile colors keep their values where the format can hold them (see
 [Ink colors in exports](#ink-colors-in-exports)). `icc=`
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
@@ -70,16 +72,6 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 | PDF | `"srgb"` keeps sRGB and adds an sRGB output intent (as PDF/A expects); CMYK profile bytes make a CMYK print file (see [Printing](#printing)) |
 
 Without the extra, `icc=` raises an `ImportError` naming it.
-
-## Channel names
-
-Ink channels have names. CMYK pixels read as `c`, `m`, `y`, `k`, so the black plate is
-`img.to_array("cmyk", channel="k")`. With the printer's ICC profile (`profile=`) the names come from
-the profile itself: a spot-color or DeviceN profile that lists its inks gives
-`img.to_array(profile=press, channel="PANTONE 185 C")`, in any case, and one without ink names has `ch1`,
-`ch2`, and so on. Values run `0..1` per ink (`1` is full ink). A wrong name raises a `KeyError` that lists
-the names the space or profile has, and a wrong channel count in `svg.Image(array, space="cmyk")` says
-which channels it expects.
 
 ## Printing
 

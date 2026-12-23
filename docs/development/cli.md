@@ -37,11 +37,11 @@ preset's own.
 |---|---|
 | `--preset P` | the starter project (`svgwriter presets` lists them) |
 | `--notebook` / `--script` | write `main.ipynb` instead of `main.py`, or the script (default) |
-| `--theme T` | the built-in theme `theme.toml` extends |
+| `--theme T` | the built-in theme family `theme.toml` extends: `default`, `paper`, `print`, `mono`, `brutalist`, `dracula`, `one` or `sketch` |
 | `--size S` | a size name or `WIDTH,HEIGHT` written to `svgwriter.toml` |
 
 ```console
-$ svgwriter new book-club --preset social --theme dark
+$ svgwriter new book-club --preset social --theme paper
 ```
 
 ### `build`

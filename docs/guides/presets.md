@@ -1,4 +1,4 @@
-# Presets
+# Presets: patterns, gradients, markers and effects
 
 svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
 markers and effects. Each catalog is a module of functions that build an ordinary element, so the
@@ -40,6 +40,10 @@ Patterns are in user units, so stripes keep their spacing on any shape. Without 
 the theme role `pattern` (the palette's primary color) and follow the document theme; `role=` picks
 another role and `background=` fills behind. `noise` is seeded: equal seeds give equal tiles.
 
+The catalog holds plain repeats (`stripes`, `dots`, `grid`, `checker`, `hatch`, `crosshatch`, `crosses`,
+`triangles`, `zigzag`, `waves`, `scales`), tilings (`bricks`, `honeycomb`, `herringbone`, `argyle`, `plaid`) and
+textures (`noise`, `grain`, `paper`, `marble`, `wood`, `clouds`, `turbulence`).
+
 ## Gradients
 
 ```python
@@ -55,6 +59,9 @@ bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient i
 ```{svg-figure} gradient_catalog
 :alt: Every built-in gradient
 ```
+
+Besides `blend`, `mesh` and `theme`, the catalog has ready looks: `sunset`, `sunrise`, `sky`, `aurora`, `ocean`,
+`forest`, `fire`, `neon`, `pastel`, `metallic`, `glass`, `iridescent` and `radial`.
 
 A blend between distant colors in sRGB, the space SVG interpolates in, turns gray in the middle. The
 gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
@@ -80,16 +87,8 @@ blobs.filter = svg.filters.goo()                 # the circles melt together
 :alt: Every built-in filter
 ```
 
-The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
-less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
-keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
-
-Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
-Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
-you pass a color, so they restyle with the document theme. `bevel`, `relief`, `point_light` and
-`spot_light` are lighting presets; `duotone` maps brightness onto two colors; `grain` and `noise` mix seeded
-noise into the shape. The CSS color functions (`grayscale`, `sepia`, `hue_rotate`, ...), photo looks,
-distortions and the gallery of every filter on one sample are in the [Filters guide](filters.md#ready-made-filters).
+Every filter, its options and the gallery of each one on the same sample are in
+[Ready-made filters](filters.md#ready-made-filters).
 
 ```{svg-figure} goo
 :alt: Gooey blobs
@@ -108,6 +107,9 @@ A marker can be given by its preset name (`marker_end="arrow"`; an unknown name 
 ```{svg-figure} marker_catalog
 :alt: Every built-in marker
 ```
+
+The catalog: `arrow`, `open_arrow`, `hollow_arrow`, `swept_arrow` and `harpoon` heads, `dot`, `ring`, `square`,
+`diamond`, `hollow_diamond`, `bar` and `cross` ends, and `crow_foot` for the "many" end of a diagram link.
 
 Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
 (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
