@@ -4,7 +4,7 @@
 hours as a chart, and the region in 3D. The screens are layouts (`VStack`, `HStack`, `Grid`, `Overlay`) inside
 the built-in phone frame (`svg.frames.phone`, dark); the icons come from the built-in catalog (`svg.icon`), filled,
 each named part colored by a theme role. The chart is a `svg.charts.Plot` with the rain on a second axis, and the 3D map is one `scene3d.surface` height field whose
-cells take a temperature color from a `svg.colors.Ramp`, keyed by a `svg.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
+cells take a temperature color from a `svg.colors.Colormap`, keyed by a `svg.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
 falls under the big icon and the radar's rain cells drift, on a seamless loop.
 """
 
@@ -27,7 +27,7 @@ GAP = 44
 """Room between the phones and between the panels."""
 LOOP = 2.0
 """Seconds before the scene repeats at normal speed."""
-RAMP = svg.colors.Ramp(["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"])
+COLORMAP = svg.colors.Colormap(["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"])
 """The temperature colors, cold to warm, of the range bars and the 3D map."""
 
 
@@ -70,7 +70,7 @@ class WeatherApp(svg.video.Scene):
         palette = doc.theme.palette
         sky = svg.gradients.blend(palette["sky_top"], palette["sky_bottom"], angle=90)
         now, streaks = today(self.city, hours[0], hours, low=days[0]["low"], high=days[0]["high"], href=SITE)
-        week = forecast(self.city, days, ramp=RAMP)
+        week = forecast(self.city, days, colormap=COLORMAP)
         region, cells = radar(towns)
         phones = svg.HStack(phone(now, backdrop=sky), phone(week, backdrop=sky), phone(region, backdrop=sky),
                             gap=GAP, align="start")
@@ -78,8 +78,8 @@ class WeatherApp(svg.video.Scene):
         half = (inner - GAP) / 2
         chart = hourly_chart(hours, width=half - 48, height=300)
         coast = max(float(row["temperature"]) for row in towns)
-        heat = RAMP.rescale(coast - 22, coast + 4)
-        view, marks = terrain(towns, ramp=heat, sea=palette["sea"], coast_temperature=coast, width=half - 48,
+        heat = COLORMAP.rescale(coast - 22, coast + 4)
+        view, marks = terrain(towns, colormap=heat, sea=palette["sea"], coast_temperature=coast, width=half - 48,
                               height=330)
         charts = panel("Next 24 hours", "Temperature and rain each hour", svg.VStack(chart, chart.legend(direction="horizontal"), gap=10,
                        align="center", width=half - 48), width=half)

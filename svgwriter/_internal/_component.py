@@ -197,6 +197,7 @@ RENAMED_PARAMETERS: Final[dict[str, dict[str, str | tuple[str, Callable[[Any], A
     "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
     "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
     "Axis": {"log": ("scale", _log_scale)},
+    "ColorBar": {"ramp": "colormap"},
 }
 """Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.
 

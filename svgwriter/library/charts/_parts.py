@@ -8,7 +8,7 @@ import math
 from typing import Any, Literal
 
 from ..._internal._component import component
-from ...model.color.ramp import as_ramp
+from ...model.color.colormap import as_colormap
 from ...model.elements import Group
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Line, Rect
@@ -363,15 +363,15 @@ class Legend(Group):
 
 @component("charts.colorbar")
 class ColorBar(Group):
-    """The key of a color ramp: a bar of its colors with tick labels at the values they stand for.
+    """The key of a colormap: a bar of its colors with tick labels at the values they stand for.
 
     Parameters
     ----------
-    ramp : Ramp or str or sequence of color, optional
-        The ramp shown: a :class:`~svgwriter.colors.Ramp`, a registered one by name or two or more colors.
+    colormap : Colormap or str or sequence of color, optional
+        The colormap shown: a :class:`~svgwriter.colors.Colormap`, a registered one by name or two or more colors.
         Defaults to "viridis".
     domain : tuple of float, optional
-        The values at the ends of the bar. Defaults to None, the ramp's own first and last stop.
+        The values at the ends of the bar. Defaults to None, the colormap's own first and last stop.
     size : float, optional
         Length of the bar. Defaults to 200.
     thickness : float, optional
@@ -390,23 +390,23 @@ class ColorBar(Group):
     Raises
     ------
     ValueError
-        If `direction` is unknown or `ramp` names no registered ramp.
+        If `direction` is unknown or `colormap` names no registered colormap.
 
     See Also
     --------
-    svgwriter.colors.Ramp : The colors at values the bar shows.
+    svgwriter.colors.Colormap : The colors at values the bar shows.
     Scatter.colorbar : The bar of a scatter chart colored by values.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> heat = svg.colors.Ramp(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
+    >>> heat = svg.colors.Colormap(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
     >>> bar = svg.charts.ColorBar(heat, format="{:.0f}°")
     >>> [label.text_content for label in bar.find_all("text")]
     ['-10°', '0°', '10°', '20°', '30°']
     """
 
-    ramp: Any = "viridis"
+    colormap: Any = "viridis"
     domain: Any = None
     size: float = COLORBAR_SIZE
     thickness: float = COLORBAR_THICKNESS
@@ -419,12 +419,12 @@ class ColorBar(Group):
         if self.direction not in ("horizontal", "vertical"):
             raise ValueError(f"unknown color bar direction {self.direction!r}: use 'horizontal' or 'vertical'")
         side = "bottom" if self.direction == "horizontal" else "right"
-        low, high = as_ramp(self.ramp).domain if self.domain is None else (float(v) for v in self.domain)
+        low, high = as_colormap(self.colormap).domain if self.domain is None else (float(v) for v in self.domain)
         return axis_scale("linear", (low, high), float(self.size), side, ticks=self.ticks, nice=False,
                           format=self.format), side
 
     def draw(self) -> list[Element]:
-        """The bar filled with the ramp, and the tick labels along it.
+        """The bar filled with the colormap, and the tick labels along it.
 
         Returns
         -------
@@ -440,7 +440,7 @@ class ColorBar(Group):
         scale, side = self._scale()
         size, thickness = float(self.size), float(self.thickness)
         horizontal = side == "bottom"
-        paint = as_ramp(self.ramp).gradient(angle=0.0 if horizontal else -90.0)
+        paint = as_colormap(self.colormap).gradient(angle=0.0 if horizontal else -90.0)
         bar = Rect(0, 0, size, thickness, rx=2, fill=paint) if horizontal else Rect(0, 0, thickness, size, rx=2,
                                                                                      fill=paint)
         labels = Group(*draw_axis(scale, side, size, label=self.label, line=False))

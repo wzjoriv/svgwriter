@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...model.color.color import Color, as_color
-from ...model.color.ramp import Ramp
+from ...model.color.colormap import Colormap
 from ...model.elements import LinearGradient, Pattern, RadialGradient, Rect, Stop
 from ..registry import gradient
 from ._constants import (
@@ -65,17 +65,17 @@ def theme(start: ColorLike | None = None, end: ColorLike | None = None, *, angle
 
     palette = Theme.current().palette
     colors = (palette_color(start, palette.primary), palette_color(end, palette.accent))
-    return Ramp(colors).gradient(angle=angle, **kwargs)
+    return Colormap(colors).gradient(angle=angle, **kwargs)
 
 
 @gradient
-def blend(*colors: ColorLike | Ramp, angle: float = 0.0, **kwargs: Any) -> LinearGradient:
-    """Any colors, evenly spaced and blended in OKLCH, or a ramp, as a linear gradient.
+def blend(*colors: ColorLike | Colormap, angle: float = 0.0, **kwargs: Any) -> LinearGradient:
+    """Any colors, evenly spaced and blended in OKLCH, or a colormap, as a linear gradient.
 
     Parameters
     ----------
-    *colors : Color or str, or one Ramp
-        The colors, first to last, or one :class:`~svgwriter.colors.Ramp` drawn with its own stops and space.
+    *colors : Color or str, or one Colormap
+        The colors, first to last, or one :class:`~svgwriter.colors.Colormap` drawn with its own stops and space.
         Defaults to the current theme's primary, secondary and accent colors.
     angle : float, optional
         Direction in degrees: 0 runs left to right, 90 top to bottom, -90 bottom to top. Defaults to 0.
@@ -90,14 +90,14 @@ def blend(*colors: ColorLike | Ramp, angle: float = 0.0, **kwargs: Any) -> Linea
     Raises
     ------
     TypeError
-        If a Ramp comes with other colors.
+        If a Colormap comes with other colors.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> len(svg.gradients.blend("red", "blue").children)
     6
-    >>> len(svg.gradients.blend(svg.colors.ramps.viridis).children)
+    >>> len(svg.gradients.blend(svg.colors.colormaps.viridis).children)
     10
     """
     from ...model.theme import Theme
@@ -105,12 +105,12 @@ def blend(*colors: ColorLike | Ramp, angle: float = 0.0, **kwargs: Any) -> Linea
     if not colors:
         palette = Theme.current().palette
         colors = (palette.primary, palette.secondary, palette.accent)
-    if len(colors) == 1 and isinstance(colors[0], Ramp):
+    if len(colors) == 1 and isinstance(colors[0], Colormap):
         return colors[0].gradient(angle=angle, **kwargs)
-    plain = [color for color in colors if not isinstance(color, Ramp)]
+    plain = [color for color in colors if not isinstance(color, Colormap)]
     if len(plain) != len(colors):
-        raise TypeError("blend takes colors, or one Ramp alone")
-    return Ramp(plain * 2 if len(plain) == 1 else plain).gradient(angle=angle, **kwargs)
+        raise TypeError("blend takes colors, or one Colormap alone")
+    return Colormap(plain * 2 if len(plain) == 1 else plain).gradient(angle=angle, **kwargs)
 
 
 @gradient
@@ -135,7 +135,7 @@ def sunset(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     >>> svg.gradients.sunset().children[0].get("stop-color").hex
     '#2b1055'
     """
-    return Ramp(SUNSET).gradient(angle=angle, **kwargs)
+    return Colormap(SUNSET).gradient(angle=angle, **kwargs)
 
 
 @gradient
@@ -160,7 +160,7 @@ def ocean(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     >>> len(svg.gradients.ocean().children)
     21
     """
-    return Ramp(OCEAN).gradient(angle=angle, **kwargs)
+    return Colormap(OCEAN).gradient(angle=angle, **kwargs)
 
 
 @gradient
