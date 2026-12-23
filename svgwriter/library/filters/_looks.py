@@ -1,11 +1,13 @@
 """
-Image looks: sharpen, posterize, threshold, solarize, mosaic, vignette and noise.
+Image looks: sharpen, posterize, threshold, solarize, mosaic, halftone, scanlines, vignette and noise.
 """
 
 from __future__ import annotations
 
-from typing import Any
+import math
+from typing import TYPE_CHECKING, Any
 
+from ..._internal._constants import DEFAULT_PRECISION
 from ...model.elements import (
     ColorMatrixType,
     CompositeOperator,
@@ -14,10 +16,12 @@ from ...model.elements import (
     FeComposite,
     FeConvolveMatrix,
     FeFlood,
+    FeFuncA,
     FeFuncB,
     FeFuncG,
     FeFuncR,
     FeGaussianBlur,
+    FeMerge,
     FeMorphology,
     FeOffset,
     FeTile,
@@ -31,21 +35,32 @@ from ...model.elements import (
 from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
+    FALLBACK_INK,
+    HALFTONE_EDGE,
+    HALFTONE_PAPER,
+    HALFTONE_SIZE,
+    HALFTONE_SOFTNESS,
+    INK_ROLE,
     MOSAIC_DOT,
     MOSAIC_SIZE,
     NOISE_AMOUNT,
     NOISE_FREQUENCY,
     POSTERIZE_LEVELS,
     REC709_LUMA,
+    SCANLINE_GAP,
+    SCANLINE_OPACITY,
     SHARPEN_AMOUNT,
-    STEP_SAMPLES,
     THRESHOLD_LEVEL,
     VIGNETTE_AMOUNT,
     VIGNETTE_SPREAD,
 )
-from ._parts import region
+from ._parts import flood, region, staircase
 
-__all__ = ["mosaic", "noise", "posterize", "sharpen", "solarize", "threshold", "vignette"]
+if TYPE_CHECKING:
+    from ..._internal._typing import Opacity
+    from ...types import ColorLike
+
+__all__ = ["halftone", "mosaic", "noise", "posterize", "scanlines", "sharpen", "solarize", "threshold", "vignette"]
 
 
 def _tables(values: list[float], kwargs: dict[str, Any], **regions: Any) -> Filter:
@@ -88,13 +103,6 @@ def sharpen(amount: float = SHARPEN_AMOUNT, **kwargs: Any) -> Filter:
                   **kwargs)
 
 
-def _staircase(levels: int) -> list[float]:
-    """A lookup table that is a staircase of *levels* flat steps, drawn with steep risers."""
-    levels = max(int(levels), 2)
-    samples = STEP_SAMPLES * levels
-    return [min(int(i / samples * levels), levels - 1) / (levels - 1) for i in range(samples + 1)]
-
-
 @filter
 def posterize(levels: int = POSTERIZE_LEVELS, **kwargs: Any) -> Filter:
     """Flat bands of color: each channel rounded down to one of *levels* values, like a screen print.
@@ -124,7 +132,7 @@ def posterize(levels: int = POSTERIZE_LEVELS, **kwargs: Any) -> Filter:
     >>> values[0], values[-1]
     (0.0, 1.0)
     """
-    return _tables(_staircase(levels), kwargs)
+    return _tables(staircase(levels), kwargs)
 
 
 @filter
@@ -214,6 +222,112 @@ def mosaic(size: float = MOSAIC_SIZE, **kwargs: Any) -> Filter:
     centerd = FeOffset(size / 2, size / 2, in_=samples)
     cells = FeMorphology(MorphologyOperator.DILATE, (size - MOSAIC_DOT) / 2, in_=centerd)
     return region(dot, cell, grid, samples, centerd, cells, margin="0%", extent="100%", **kwargs)
+
+
+def _coverage(offset: float, side: float, sigma: float) -> float:
+    """Along one axis, how much of a *side*-wide square blurred by *sigma* reaches *offset* from its middle."""
+    root = sigma * math.sqrt(2)
+    return (math.erf((offset + side / 2) / root) - math.erf((offset - side / 2) / root)) / 2
+
+
+def _field(x: float, y: float, gap: float, side: float, sigma: float) -> float:
+    """The blurred dot grid's coverage at ``(x, y)`` from the nearest dot, its neighbors included."""
+    near = range(-3, 4)
+    return (sum(_coverage(x + index * gap, side, sigma) for index in near)
+            * sum(_coverage(y + index * gap, side, sigma) for index in near))
+
+
+@filter
+def halftone(size: float = HALFTONE_SIZE, *, color: ColorLike | None = None,
+             paper: ColorLike | None = HALFTONE_PAPER, **kwargs: Any) -> Filter:
+    """A halftone print: a grid of round dots of *color*, larger where the picture is darker, on *paper*.
+
+    Parameters
+    ----------
+    size : float, optional
+        Distance between two dots, in user units. Defaults to 6.
+    color : Color or str, optional
+        Dot color. Defaults to None, the theme's ink (``"filter.ink"``, black without a theme).
+    paper : Color or str or None, optional
+        Color between the dots; None leaves it clear. Defaults to white.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The halftone filter.
+
+    Notes
+    -----
+    Each dot is a blurred square of a grid tiled across the element, cut sharp where its falloff meets the
+    darkness, so the dots grow into one another in the darkest parts. The grid starts at the element's top left
+    corner.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> look = svg.filters.halftone(8, color="navy", paper=None)
+    >>> [child.tag for child in look][:5]
+    ['feFlood', 'feComposite', 'feTile', 'feOffset', 'feGaussianBlur']
+    """
+    sigma = round(HALFTONE_SOFTNESS * size, DEFAULT_PRECISION)
+    middle, corner = _field(0, 0, size, MOSAIC_DOT, sigma), _field(size / 2, size / 2, size, MOSAIC_DOT, sigma)
+    slope = round(1 / (middle - corner), DEFAULT_PRECISION)
+    dot = FeFlood("black", width=MOSAIC_DOT, height=MOSAIC_DOT)
+    cell = FeComposite(in_=dot, in2=dot, width=size, height=size)
+    grid = FeTile(in_=cell)
+    centred = FeOffset((size - MOSAIC_DOT) / 2, (size - MOSAIC_DOT) / 2, in_=grid)
+    spots = FeGaussianBlur(sigma, in_=centred)
+    falloff = FeComponentTransfer(alpha=FeFuncA(TransferType.LINEAR, slope=slope,
+                                                intercept=round(-corner * slope, DEFAULT_PRECISION)), in_=spots)
+    dark = FeColorMatrix(ColorMatrixType.MATRIX, [0.0] * 15 + [-weight for weight in REC709_LUMA] + [0.0, 1.0],
+                         in_=StandardInput.SOURCE_GRAPHIC)
+    both = FeComposite(CompositeOperator.ARITHMETIC, in_=falloff, in2=dark, k2=0.5, k3=0.5)
+    cut = FeComponentTransfer(alpha=FeFuncA(TransferType.LINEAR, slope=HALFTONE_EDGE,
+                                            intercept=0.5 - HALFTONE_EDGE / 2), in_=both)
+    ink = flood(color, 1.0, INK_ROLE, FALLBACK_INK)
+    dots = FeComposite(CompositeOperator.IN, in_=ink, in2=cut)
+    printed = FeComposite(CompositeOperator.IN, in_=dots, in2=StandardInput.SOURCE_ALPHA)
+    parts: list[Any] = [dot, cell, grid, centred, spots, falloff, dark, both, cut, ink, dots, printed]
+    if paper is not None:
+        sheet = FeFlood(paper)
+        page = FeComposite(CompositeOperator.IN, in_=sheet, in2=StandardInput.SOURCE_ALPHA)
+        parts += [sheet, page, FeMerge(page, printed)]
+    return region(*parts, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def scanlines(gap: float = SCANLINE_GAP, *, opacity: Opacity = SCANLINE_OPACITY, **kwargs: Any) -> Filter:
+    """The dark horizontal lines of an old screen across the element, every *gap* units.
+
+    Parameters
+    ----------
+    gap : float, optional
+        Distance between two lines, in user units; each line is half of it. Defaults to 3.
+    opacity : float, optional
+        Darkness of the lines. Defaults to 0.35.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The scanlines filter.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> line = svg.filters.scanlines(4).children[0]
+    >>> line.get("height"), line.get("flood-opacity")
+    (2.0, 0.35)
+    """
+    line = FeFlood("black", opacity, width=gap, height=gap / 2)
+    cell = FeComposite(in_=line, in2=line, width=gap, height=gap)
+    lines = FeTile(in_=cell)
+    inside = FeComposite(CompositeOperator.IN, in_=lines, in2=StandardInput.SOURCE_ALPHA)
+    return region(line, cell, lines, inside, FeMerge(StandardInput.SOURCE_GRAPHIC, inside), margin="0%",
+                  extent="100%", **kwargs)
 
 
 @filter

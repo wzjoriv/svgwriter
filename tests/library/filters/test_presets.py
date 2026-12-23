@@ -40,6 +40,21 @@ ADDED = {
     "frosted": ["feTurbulence", "feDisplacementMap", "feGaussianBlur", "feColorMatrix"],
     "neon": ["feOffset", "feGaussianBlur", "feGaussianBlur", "feColorMatrix", "feMerge"],
     "watercolor": ["feTurbulence", "feDisplacementMap", "feGaussianBlur", "feComposite", "feColorMatrix"],
+    "bloom": ["feComponentTransfer", "feColorMatrix", "feGaussianBlur", "feComposite"],
+    "cartoon": ["feComponentTransfer", "feColorMatrix", "feConvolveMatrix", "feColorMatrix", "feComposite"],
+    "engrave": ["feOffset", "feComposite", "feFlood", "feComposite", "feOffset", "feComposite", "feFlood", "feComposite",
+                "feMerge"],
+    "halftone": ["feFlood", "feComposite", "feTile", "feOffset", "feGaussianBlur", "feComponentTransfer",
+                 "feColorMatrix", "feComposite", "feComponentTransfer", "feFlood", "feComposite", "feComposite",
+                 "feFlood", "feComposite", "feMerge"],
+    "inner_glow": ["feGaussianBlur", "feComposite", "feFlood", "feComposite", "feMerge"],
+    "night_vision": ["feColorMatrix", "feTurbulence", "feColorMatrix", "feComposite", "feComposite"],
+    "paper": ["feTurbulence", "feDiffuseLighting", "feComposite", "feComposite"],
+    "scanlines": ["feFlood", "feComposite", "feTile", "feComposite", "feMerge"],
+    "soft_focus": ["feGaussianBlur", "feComposite", "feBlend"],
+    "thermal": ["feColorMatrix", "feComponentTransfer"],
+    "tint": ["feFlood", "feComposite", "feComposite"],
+    "xray": ["feColorMatrix"],
 }
 
 
@@ -224,6 +239,95 @@ def test_chromatic_aberration_splits_red_and_blue_at_the_edges() -> None:
 def test_sketch_is_white_paper_with_dark_edges() -> None:
     drawn = tile(svg.filters.sketch(), fill="#2244aa")
     assert drawn[10:-10, 10:-10].min() > 0.95
+
+
+def test_halftone_dots_grow_with_darkness() -> None:
+    def ink(fill: str) -> float:
+        return float((tile(svg.filters.halftone(6, color="black"), fill=fill).mean(axis=2) < 0.5).mean())
+
+    assert ink("white") < 0.05 < ink("#808080") < ink("#303030") < ink("black")
+    assert 0.2 < ink("#808080") < 0.8
+
+
+def test_halftone_paper_none_leaves_the_gaps_clear() -> None:
+    doc = svg.Document(80, 60)
+    doc.rect(10, 10, 60, 40, fill="#808080", filter=svg.filters.halftone(paper=None))
+    alpha = doc.rasterize()[12:48, 12:68, 3]
+    assert (alpha < 0.1).mean() > 0.2 and (alpha > 0.9).mean() > 0.2
+
+
+def test_scanlines_alternate_dark_and_light_rows() -> None:
+    rows = tile(svg.filters.scanlines(4, opacity=0.5), fill="white").mean(axis=(1, 2))
+    assert rows.max() > 0.95 and rows.min() < 0.6
+    assert np.allclose(rows[:8], rows[4:12], atol=0.02)
+
+
+def test_thermal_maps_dark_to_its_first_color_and_bright_to_its_last() -> None:
+    grays = svg.gradients.blend("black", "white")
+    heat = tile(svg.filters.thermal(), fill=grays)
+    assert heat[:, :3].max() < 0.1 and heat[:, -3:, 0].min() > 0.9 and heat[:, -3:, 2].max() < 0.95
+    mapped = tile(svg.filters.thermal(["#0000ff", "#ff0000"]), fill=grays)
+    assert mapped[:, 2, 2] .mean() > 0.9 and mapped[:, -3, 0].mean() > 0.9
+    with pytest.raises(ValueError, match="two or more colors"):
+        svg.filters.thermal(["red"])
+
+
+def test_xray_inverts_brightness_in_cold_blue() -> None:
+    assert tile(svg.filters.xray(), fill="white").max() < 0.02
+    dark = tile(svg.filters.xray(), fill="black")
+    assert dark[..., 2].min() > 0.95 and (dark[..., 0] < dark[..., 2]).all()
+
+
+def test_tint_paints_the_shape_by_amount(plain: np.ndarray) -> None:
+    assert np.allclose(tile(svg.filters.tint("#336699")), (0.2, 0.4, 0.6), atol=0.02)
+    assert np.abs(tile(svg.filters.tint("#336699", 0)) - plain).max() < 0.02
+
+
+def test_night_vision_is_green() -> None:
+    seen = tile(svg.filters.night_vision(), fill="#999999")
+    assert seen[..., 1].mean() > seen[..., 0].mean() + 0.3 and seen[..., 1].mean() > seen[..., 2].mean() + 0.3
+
+
+def test_inner_glow_lightens_the_inside_of_the_edge() -> None:
+    lit = tile(svg.filters.inner_glow(4), fill="#203040")
+    assert lit[0, 28].mean() > lit[18, 28].mean() + 0.2
+
+
+def test_engrave_shades_the_edge_toward_the_light_and_lights_the_other() -> None:
+    doc = svg.Document(80, 60)
+    doc.rect(10, 10, 60, 40, fill="#808080", filter=svg.filters.engrave(2))
+    pixels = doc.rasterize(background="white")[..., :3].mean(axis=2)
+    assert pixels[10, 40] < pixels[30, 40] - 0.1 < pixels[49, 40] - 0.2
+    assert pixels[30, 10] < pixels[30, 40] - 0.1 < pixels[30, 69] - 0.2
+
+
+def test_bloom_spreads_light_from_bright_parts_only() -> None:
+    def around(fill: str) -> float:
+        doc = svg.Document(80, 60)
+        doc.rect(0, 0, 80, 60, fill="black")
+        doc.rect(25, 20, 30, 20, fill=fill, filter=svg.filters.bloom(4))
+        return float(doc.rasterize()[30, 22, :3].mean())
+
+    assert around("white") > 0.2 and around("#202020") < 0.02
+
+
+def test_soft_focus_zero_keeps_the_inside(plain: np.ndarray) -> None:
+    assert np.abs(tile(svg.filters.soft_focus(amount=0)) - plain).max() < 0.02
+
+
+def test_cartoon_flattens_colors_and_inks_the_edges() -> None:
+    drawn = tile(svg.filters.cartoon(2), fill=svg.gradients.blend("black", "white"))
+    assert np.isin(np.round(drawn[8:-8, 8:-8], 1), (0.0, 1.0)).mean() > 0.95
+    doc = svg.Document(80, 60)
+    doc.rect(10, 10, 60, 40, fill="#ffcc00", filter=svg.filters.cartoon())
+    pixels = doc.rasterize(background="white")
+    assert pixels[10, 40, :3].mean() < pixels[30, 40, :3].mean() - 0.3
+
+
+def test_paper_is_repeatable_and_smooth_without_roughness(plain: np.ndarray) -> None:
+    assert np.allclose(tile(svg.filters.paper(seed=2)), tile(svg.filters.paper(seed=2)))
+    flat = tile(svg.filters.paper(0), fill="#808080")
+    assert np.allclose(flat, flat.mean(), atol=0.03)
 
 
 def test_css_amounts_are_clamped_like_css() -> None:

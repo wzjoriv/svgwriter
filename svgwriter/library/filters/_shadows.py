@@ -1,5 +1,6 @@
 """
-Blurs, glows and shadows.
+Blurs, glows and shadows: blur, glow, inner_glow, bloom, soft_focus, drop_shadow, elevation, inner_shadow and
+long_shadow.
 """
 
 from __future__ import annotations
@@ -9,28 +10,42 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._typing import Opacity
 from ...model.elements import (
+    BlendMode,
     ColorMatrixType,
     CompositeOperator,
+    FeBlend,
     FeColorMatrix,
+    FeComponentTransfer,
     FeComposite,
+    FeFuncB,
+    FeFuncG,
+    FeFuncR,
     FeGaussianBlur,
     FeMerge,
     FeOffset,
     Filter,
     StandardInput,
+    TransferType,
 )
 from ...model.elements.core import Element
 from ..registry import filter
 from ._constants import (
+    BLOOM_RADIUS,
+    BLOOM_STRENGTH,
+    BLOOM_THRESHOLD,
     DEFAULT_BLUR,
     DEFAULT_OFFSET,
     ELEVATION_AMBIENT,
     ELEVATION_KEY,
     ELEVATION_REGION,
+    FALLBACK_GLOW,
     FALLBACK_SHADOW,
+    INNER_GLOW_RADIUS,
     LONG_SHADOW_EXTENT,
     LONG_SHADOW_LENGTH,
     SHADOW_ROLE,
+    SOFT_FOCUS_AMOUNT,
+    SOFT_FOCUS_RADIUS,
     WIDE_EXTENT,
     WIDE_MARGIN,
 )
@@ -39,7 +54,7 @@ from ._parts import flood, region
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["blur", "drop_shadow", "elevation", "glow", "inner_shadow", "long_shadow"]
+__all__ = ["bloom", "blur", "drop_shadow", "elevation", "glow", "inner_glow", "inner_shadow", "long_shadow", "soft_focus"]
 
 
 @filter
@@ -109,6 +124,120 @@ def glow(radius: float = DEFAULT_BLUR, *, color: ColorLike | None = None, opacit
     tint = flood(color, opacity, None, str(color))
     halo = FeComposite(CompositeOperator.IN, in_=tint, in2=blurred)
     return region(blurred, tint, halo, FeMerge(halo, StandardInput.SOURCE_GRAPHIC), **kwargs)
+
+
+@filter
+def inner_glow(radius: float = INNER_GLOW_RADIUS, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
+               **kwargs: Any) -> Filter:
+    """A soft light along the inside of the edge, fading toward the middle, as if the shape were lit from within.
+
+    Parameters
+    ----------
+    radius : float, optional
+        How far the glow reaches in from the edge (its blur). Defaults to 4.
+    color : Color or str, optional
+        Glow color. Defaults to None, white.
+    opacity : float, optional
+        Glow opacity, on top of the color's own alpha. Defaults to 1.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The inner-glow filter.
+
+    See Also
+    --------
+    glow : A halo outside the shape.
+    inner_shadow : A dark, offset shade inside the shape.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.inner_glow(color="gold")]
+    ['feGaussianBlur', 'feComposite', 'feFlood', 'feComposite', 'feMerge']
+    """
+    blurred = FeGaussianBlur(radius, in_=StandardInput.SOURCE_ALPHA)
+    rim = FeComposite(CompositeOperator.OUT, in_=StandardInput.SOURCE_ALPHA, in2=blurred)
+    tint = flood(color, opacity, None, FALLBACK_GLOW)
+    light = FeComposite(CompositeOperator.IN, in_=tint, in2=rim)
+    return region(blurred, rim, tint, light, FeMerge(StandardInput.SOURCE_GRAPHIC, light), margin="0%",
+                  extent="100%", **kwargs)
+
+
+@filter
+def bloom(radius: float = BLOOM_RADIUS, *, threshold: float = BLOOM_THRESHOLD, strength: float = BLOOM_STRENGTH,
+          **kwargs: Any) -> Filter:
+    """Light bleeding out of the bright parts: highlights glow and spill softly over their surroundings.
+
+    Parameters
+    ----------
+    radius : float, optional
+        How far the light spreads (its blur). Defaults to 6.
+    threshold : float, optional
+        Brightness of a channel above which it glows, ``0..1``. Defaults to 0.5.
+    strength : float, optional
+        How much of the glow is added back. Defaults to 1.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The bloom filter.
+
+    See Also
+    --------
+    glow : A halo of every color, not only the bright ones.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.bloom()]
+    ['feComponentTransfer', 'feColorMatrix', 'feGaussianBlur', 'feComposite']
+    """
+    slope = 1 / max(1 - threshold, 1e-6)
+    cut = {"slope": round(slope, 6), "intercept": round(-threshold * slope, 6)}
+    bright = FeComponentTransfer(*(kind(TransferType.LINEAR, **cut) for kind in (FeFuncR, FeFuncG, FeFuncB)),
+                                 in_=StandardInput.SOURCE_GRAPHIC)
+    shining = FeColorMatrix(ColorMatrixType.MATRIX, [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
+                            in_=bright)
+    spread = FeGaussianBlur(radius, in_=shining)
+    lit = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=spread, k2=1, k3=strength)
+    kwargs.setdefault("margin", WIDE_MARGIN)
+    kwargs.setdefault("extent", WIDE_EXTENT)
+    return region(bright, shining, spread, lit, **kwargs)
+
+
+@filter
+def soft_focus(radius: float = SOFT_FOCUS_RADIUS, *, amount: float = SOFT_FOCUS_AMOUNT, **kwargs: Any) -> Filter:
+    """A dreamy soft focus: a blurred copy mixed in, keeping the bright parts glowing and the detail underneath.
+
+    Parameters
+    ----------
+    radius : float, optional
+        Blur of the soft copy. Defaults to 3.
+    amount : float, optional
+        How much of the soft copy is mixed in, ``0..1``; 0 leaves the element. Defaults to 0.5.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The soft-focus filter.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> str(svg.filters.soft_focus().children[-1].get("mode"))
+    'lighten'
+    """
+    soft = FeGaussianBlur(radius, in_=StandardInput.SOURCE_GRAPHIC)
+    mixed = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=soft,
+                        k2=round(1 - amount, 6), k3=round(amount, 6))
+    return region(soft, mixed, FeBlend(BlendMode.LIGHTEN, in_=mixed, in2=StandardInput.SOURCE_GRAPHIC), **kwargs)
 
 
 @filter

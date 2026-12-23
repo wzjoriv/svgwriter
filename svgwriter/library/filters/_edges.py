@@ -1,9 +1,10 @@
 """
-Edge filters: outline, emboss and goo.
+Edge filters: outline, emboss, engrave and goo.
 """
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._typing import Opacity
@@ -16,18 +17,24 @@ from ...model.elements import (
     FeGaussianBlur,
     FeMerge,
     FeMorphology,
+    FeOffset,
     Filter,
     MorphologyOperator,
     StandardInput,
 )
+from ...model.elements.core import Element
 from ..registry import filter
 from ._constants import (
     EMBOSS_KERNEL,
+    ENGRAVE_DEPTH,
+    ENGRAVE_HIGHLIGHT,
+    ENGRAVE_SHADE,
     FALLBACK_INK,
     GOO_BLUR,
     GOO_CONTRAST,
     GOO_CUTOFF,
     INK_ROLE,
+    LIGHT_AZIMUTH,
     OUTLINE_WIDTH,
     WIDE_EXTENT,
     WIDE_MARGIN,
@@ -37,7 +44,7 @@ from ._parts import flood, region
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["emboss", "goo", "outline"]
+__all__ = ["emboss", "engrave", "goo", "outline"]
 
 
 @filter
@@ -101,6 +108,54 @@ def emboss(amount: float = 1.0, **kwargs: Any) -> Filter:
     center = len(EMBOSS_KERNEL) // 2
     kernel = [value * amount if index != center else 1.0 for index, value in enumerate(EMBOSS_KERNEL)]
     return region(FeConvolveMatrix(kernel, 3, divisor=1, preserve_alpha=True), **kwargs)
+
+
+@filter
+def engrave(depth: float = ENGRAVE_DEPTH, *, azimuth: float = LIGHT_AZIMUTH, shade: ColorLike = ENGRAVE_SHADE,
+            highlight: ColorLike = ENGRAVE_HIGHLIGHT, **kwargs: Any) -> Filter:
+    """Pressed into the page: a dark inner edge toward the light and a bright one away from it, like a deboss.
+
+    Parameters
+    ----------
+    depth : float, optional
+        How far the edges reach in, in user units. Defaults to 1.5.
+    azimuth : float, optional
+        Direction the light comes from, in degrees. Defaults to 225 (top left).
+    shade : Color or str, optional
+        Color of the edge toward the light. Defaults to a translucent black.
+    highlight : Color or str, optional
+        Color of the edge away from the light. Defaults to a translucent white.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The engrave filter.
+
+    See Also
+    --------
+    emboss, bevel : Raised instead of pressed in.
+    inner_shadow : One soft shade inside the shape.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.get("dx") for child in svg.filters.engrave(2, azimuth=180) if child.tag == "feOffset"]
+    [2.0, -2.0]
+    """
+    toward = math.radians(azimuth)
+    dx, dy = round(-depth * math.cos(toward), 6) + 0.0, round(-depth * math.sin(toward), 6) + 0.0
+    parts: list[Element] = []
+    edges: list[Element] = []
+    for color, (x, y) in ((shade, (dx, dy)), (highlight, (-dx, -dy))):
+        moved = FeOffset(x, y, in_=StandardInput.SOURCE_ALPHA)
+        rim = FeComposite(CompositeOperator.OUT, in_=StandardInput.SOURCE_ALPHA, in2=moved)
+        tint = flood(color, 1.0, None, str(color))
+        edge = FeComposite(CompositeOperator.IN, in_=tint, in2=rim)
+        parts += [moved, rim, tint, edge]
+        edges.append(edge)
+    return region(*parts, FeMerge(StandardInput.SOURCE_GRAPHIC, *edges), margin="0%", extent="100%", **kwargs)
 
 
 @filter

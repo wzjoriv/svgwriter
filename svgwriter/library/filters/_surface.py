@@ -1,9 +1,10 @@
 """
-Surface filters: grain, duotone and lighting (bevel, relief).
+Surface filters: grain, paper, duotone and lighting (bevel, relief).
 """
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any
 
 from ...model.color.color import as_color
@@ -28,6 +29,9 @@ from ._constants import (
     GRAIN_FREQUENCY,
     LIGHT_AZIMUTH,
     LIGHT_ELEVATION,
+    PAPER_ELEVATION,
+    PAPER_FREQUENCY,
+    PAPER_ROUGHNESS,
     REC709_LUMA,
     SPECULAR_CONSTANT,
     SPECULAR_EXPONENT,
@@ -38,7 +42,7 @@ from ._parts import region
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["bevel", "duotone", "grain", "relief"]
+__all__ = ["bevel", "duotone", "grain", "paper", "relief"]
 
 
 @filter
@@ -78,6 +82,48 @@ def grain(amount: float = GRAIN_AMOUNT, *, frequency: float = GRAIN_FREQUENCY, s
                         k4=-amount / 2)
     inside = FeComposite(CompositeOperator.IN, in_=mixed, in2=StandardInput.SOURCE_ALPHA)
     return region(noise, gray, mixed, inside, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def paper(roughness: float = PAPER_ROUGHNESS, *, frequency: float = PAPER_FREQUENCY, seed: int = 0,
+          azimuth: float = LIGHT_AZIMUTH, **kwargs: Any) -> Filter:
+    """Printed on rough paper: the fibers of the sheet catch a raking light across the element's colors.
+
+    Parameters
+    ----------
+    roughness : float, optional
+        Height of the fibers; 0 is smooth paper. Defaults to 0.8.
+    frequency : float, optional
+        Noise frequency of the fibers; higher is finer. Defaults to 0.9.
+    seed : int, optional
+        Noise seed. Defaults to 0.
+    azimuth : float, optional
+        Direction the light comes from, in degrees. Defaults to 225 (top left).
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The paper filter.
+
+    See Also
+    --------
+    grain : Flat film grain instead of lit fibers.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.paper()]
+    ['feTurbulence', 'feDiffuseLighting', 'feComposite', 'feComposite']
+    """
+    fibers = FeTurbulence(frequency, 3, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
+    light = FeDiffuseLighting(FeDistantLight(azimuth=azimuth, elevation=PAPER_ELEVATION), in_=fibers,
+                              surface_scale=roughness, diffuse_constant=1, lighting_color="white")
+    sheet = FeComposite(CompositeOperator.IN, in_=light, in2=StandardInput.SOURCE_ALPHA)
+    lit = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=sheet,
+                      k1=round(1 / math.sin(math.radians(PAPER_ELEVATION)), 6))
+    return region(fibers, light, sheet, lit, margin="0%", extent="100%", **kwargs)
 
 
 @filter
