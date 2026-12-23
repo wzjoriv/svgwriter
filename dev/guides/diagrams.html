@@ -503,7 +503,9 @@ tools, so layouts match what those tools draw: <code class="docutils literal not
 <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;flow.mmd&quot;)</span></code> runs <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> with SVG (not HTML) labels. The result is an ordinary document to
 edit, combine or export to any format. Install Graphviz or <code class="docutils literal notranslate"><span class="pre">&#64;mermaid-js/mermaid-cli</span></code>, or point
 <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code> / <code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code> at the executables; a missing tool raises <code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code> with
-the install hint.
+the install hint. A tool gets 60 seconds before it is stopped: <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;flow.mmd&quot;,</span> <span class="pre">timeout=180)</span></code>
+allows more for one file, and the <code class="docutils literal notranslate"><span class="pre">SVGWRITER_TOOL_TIMEOUT</span></code> environment variable (in seconds) for every call,
+LaTeX included.
 Without <code class="docutils literal notranslate"><span class="pre">mmdc</span></code>, Mermaid flowcharts (<code class="docutils literal notranslate"><span class="pre">graph</span></code> / <code class="docutils literal notranslate"><span class="pre">flowchart</span></code>: node shapes, edge styles and labels, chains, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>
 groups, subgraphs) are parsed and laid out by svgwriter itself, so they need no tool at all.</p>
 <p>PlantUML (<code class="docutils literal notranslate"><span class="pre">.puml</span></code>) and D2 (<code class="docutils literal notranslate"><span class="pre">.d2</span></code>) load the same way through <code class="docutils literal notranslate"><span class="pre">plantuml</span></code> and <code class="docutils literal notranslate"><span class="pre">d2</span></code>. Math comes from LaTeX

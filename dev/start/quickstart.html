@@ -511,7 +511,8 @@
 </figure>
 <p>Every SVG element is a class (<code class="docutils literal notranslate"><span class="pre">svg.Circle</span></code>) with a lowercase alias (<code class="docutils literal notranslate"><span class="pre">svg.circle</span></code>). Documents and groups
 have shortcuts (<code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code>) that build, add and return the element. Keyword arguments are SVG
-attributes in Python spelling: <code class="docutils literal notranslate"><span class="pre">stroke_width</span></code> is <code class="docutils literal notranslate"><span class="pre">stroke-width</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code> is <code class="docutils literal notranslate"><span class="pre">class</span></code>. Points such as
+attributes in Python spelling: <code class="docutils literal notranslate"><span class="pre">stroke_width</span></code> is <code class="docutils literal notranslate"><span class="pre">stroke-width</span></code>, <code class="docutils literal notranslate"><span class="pre">class_</span></code> is <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">view_box</span></code> is <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>
+(an SVG spelling such as <code class="docutils literal notranslate"><span class="pre">viewBox=</span></code> raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming the keyword to use). Points such as
 <code class="docutils literal notranslate"><span class="pre">sky.center</span></code> or <code class="docutils literal notranslate"><span class="pre">sun.top_left</span></code> place one element relative to another.</p>
 </section>
 <section id="move-things">

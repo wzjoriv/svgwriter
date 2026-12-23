@@ -13,7 +13,9 @@ tools, so layouts match what those tools draw: `svg.Document.open("graph.dot")` 
 `svg.Document.open("flow.mmd")` runs `mmdc` with SVG (not HTML) labels. The result is an ordinary document to
 edit, combine or export to any format. Install Graphviz or `@mermaid-js/mermaid-cli`, or point
 `SVGWRITER_DOT` / `SVGWRITER_MMDC` at the executables; a missing tool raises `DiagramToolError` with
-the install hint.
+the install hint. A tool gets 60 seconds before it is stopped: `svg.Document.open("flow.mmd", timeout=180)`
+allows more for one file, and the `SVGWRITER_TOOL_TIMEOUT` environment variable (in seconds) for every call,
+LaTeX included.
 Without `mmdc`, Mermaid flowcharts (`graph` / `flowchart`: node shapes, edge styles and labels, chains, `&`
 groups, subgraphs) are parsed and laid out by svgwriter itself, so they need no tool at all.
 

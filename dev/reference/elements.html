@@ -516,7 +516,12 @@ arguments use Python spelling (<code class="docutils literal notranslate"><span 
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownKeywordError" title="svgwriter.errors.UnknownKeywordError"><strong>UnknownKeywordError</strong></a> – If a keyword is not a known SVG attribute.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownKeywordError" title="svgwriter.errors.UnknownKeywordError"><strong>UnknownKeywordError</strong></a> – If a keyword is not a known SVG attribute.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If a keyword spells the attribute of a parameter another way (<code class="docutils literal notranslate"><span class="pre">stdDeviation=</span></code> where the class takes
+    <code class="docutils literal notranslate"><span class="pre">std_deviation=</span></code>), two keywords set one attribute, or an <code class="docutils literal notranslate"><span class="pre">attributes=</span></code> entry is one a parameter
+    writes over; the message names the parameter to use.</p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition seealso">
