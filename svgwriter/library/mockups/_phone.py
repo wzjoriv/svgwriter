@@ -233,7 +233,7 @@ class Phone(Mockup):
     def decorate(self, box: BBox) -> dict[str, Element | None]:
         """The buttons, the body, the glass, the screen with the camera and the status bar (see :meth:`Mockup.decorate`)."""
         width, height, bezel, shape = box.width, box.height, PHONE_BEZEL, self.shape
-        corner = PHONE_RADIUS[shape] * min(width, height) if self.corner_radius is None else self.corner_radius
+        corner = self.radius_or(PHONE_RADIUS[shape] * min(width, height))
         if not 0 <= corner <= min(width, height) / 2:
             raise ValueError(f"a phone screen's radius is between 0 and half its shorter side, got {corner!r}")
         outer_width, outer_height = width + 2 * bezel, height + 2 * bezel

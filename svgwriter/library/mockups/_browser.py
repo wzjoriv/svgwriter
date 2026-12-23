@@ -230,7 +230,7 @@ class Browser(Mockup):
         width, height, top = box.width, box.height, box.y
         titles = list(self.tabs or ())
         strip = top - BROWSER_TOOLBAR
-        corner = BROWSER_RADIUS if self.corner_radius is None else self.corner_radius
+        corner = self.radius_or(BROWSER_RADIUS)
         if not 0 <= corner <= min(width, top + height) / 2:
             raise ValueError(f"a browser window's radius is between 0 and half its shorter side, got {corner!r}")
         chrome = Rect(0, 0, width, top + height, rx=corner).as_role(role("chrome"))

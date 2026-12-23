@@ -103,7 +103,7 @@ class Windowed(Mockup):
     def decorate(self, box: BBox) -> dict[str, Element | None]:
         """The background, the body with the screen, the window's parts and the title bar, and the outline."""
         width, height = self.window_size(box)
-        radius = WINDOW_RADIUS if self.corner_radius is None else self.corner_radius
+        radius = self.radius_or(WINDOW_RADIUS)
         if not 0 <= radius <= min(width, height) / 2:
             raise ValueError(f"{self._window_name} radius is between 0 and half its shorter side, got {radius!r}")
         chrome = Rect(0, 0, width, height, rx=radius).as_role(role("chrome"))

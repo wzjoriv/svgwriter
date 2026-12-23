@@ -104,7 +104,7 @@ class Tablet(Mockup):
     def decorate(self, box: BBox) -> dict[str, Element | None]:
         """The body, the glass, the camera and the screen with the status bar (see :meth:`Mockup.decorate`)."""
         width, height, bezel = box.width, box.height, TABLET_BEZEL
-        corner = TABLET_RADIUS * min(width, height) if self.corner_radius is None else self.corner_radius
+        corner = self.radius_or(TABLET_RADIUS * min(width, height))
         if not 0 <= corner <= min(width, height) / 2:
             raise ValueError(f"a tablet screen's radius is between 0 and half its shorter side, got {corner!r}")
         outer_width, outer_height = width + 2 * bezel, height + 2 * bezel
@@ -203,7 +203,7 @@ class Laptop(Mockup):
     def decorate(self, box: BBox) -> dict[str, Element | None]:
         """The lid over the base, the glass, the camera and the screen (see :meth:`Mockup.decorate`)."""
         width, height = box.width, box.height
-        corner = self.corner_radius or 0.0
+        corner = self.radius_or(0.0)
         if not 0 <= corner <= min(width, height) / 2:
             raise ValueError(f"a laptop screen's radius is between 0 and half its shorter side, got {corner!r}")
         side, top, rim = LAPTOP_BEZEL["side"], LAPTOP_BEZEL["top"], LAPTOP_BEZEL["rim"]

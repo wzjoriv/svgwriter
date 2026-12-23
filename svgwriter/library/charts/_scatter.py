@@ -175,10 +175,10 @@ class Scatter(Chart):
             amounts = values_of(diameters, "Scatter", "size")
             if len(amounts) != len(xs):
                 raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} sizes")
-            area = np.sqrt(np.clip(amounts[shown], 0, None))
-            spread = float(area.max() - area.min()) or 1.0
+            sizes = np.sqrt(np.clip(amounts[shown], 0, None))
+            spread = float(sizes.max() - sizes.min()) or 1.0
             low, high = SCATTER_SIZES
-            diameters = low + (area - area.min()) / spread * (high - low)
+            diameters = low + (sizes - sizes.min()) / spread * (high - low)
         fill: Any = None
         if self.color is not None and not isinstance(self.color, str) and not np.isscalar(self.color):
             amounts = values_of(self.color, "Scatter", "color")

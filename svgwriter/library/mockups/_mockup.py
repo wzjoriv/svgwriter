@@ -230,9 +230,9 @@ class Mockup(Layout):
     size = Option(_check_size, "The screen's size as given: a size name, a PageSize, a pair, or None.")
     content_fit = Option(_check_fit, "How the content is scaled to the screen: ``\"contain\"``, "
                                           "``\"cover\"``, ``\"fill\"`` or ``\"none\"`` (the `fit` argument).")
-    corner_radius = Option(  # type: ignore[assignment]
+    corner_radius: ClassVar[Option[float | None]] = Option(  # type: ignore[assignment]
         _check_radius, "Corner radius of the screen or the window, or None for the mockup's default.")
-    shadow = Option(  # type: ignore[assignment]
+    shadow: ClassVar[Option[str | float | None]] = Option(  # type: ignore[assignment]
         _check_shadow, "The shadow: a theme elevation token, a level, or None for none.")
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] | None = None, *,
@@ -246,7 +246,7 @@ class Mockup(Layout):
             kwargs.setdefault("color_scheme", self.default_color_scheme)
         edits = {name: dict(change) for name, change in (parts or {}).items()}
         super().__init__(parts={name: edits.pop(name) for name in _BACKING if name in edits}, **kwargs)
-        self.__dict__[EDITS] = edits
+        vars(self)[EDITS] = edits
         fields = {"_option_content": content, "_option_size": _check_size(self, size),
                   "_option_content_fit": _check_fit(self, fit),
                   "_option_corner_radius": _check_radius(self, corner_radius),
@@ -260,6 +260,28 @@ class Mockup(Layout):
         for name, value in options.items():
             option = getattr(type(self), name)
             object.__setattr__(self, option.field, value if option.check is None else option.check(self, value))
+
+    def radius_or(self, default: float) -> float:
+        """The screen's corner radius in user units: `corner_radius`, or *default* when it is None.
+
+        Parameters
+        ----------
+        default : float
+            The radius the mockup draws when none is given (a phone's depends on its screen).
+
+        Returns
+        -------
+        float
+            The radius to draw with.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.mockups.Phone().radius_or(40), svg.mockups.Phone(corner_radius=20).radius_or(40)
+        (40.0, 20.0)
+        """
+        given: float | None = self.__dict__.get("_option_corner_radius")
+        return float(default if given is None else given)
 
     def insets(self) -> tuple[float, float, float, float]:
         """The room the frame takes around the screen: top, right, bottom and left, in user units.
@@ -331,9 +353,9 @@ class Mockup(Layout):
         'g'
         """
         face = Rect(box.x, box.y, box.width, box.height, rx=radius).as_role(role(SCREEN))
-        face.__dict__[PART] = SCREEN
+        vars(face)[PART] = SCREEN
         holder = Group()
-        holder.__dict__[PART] = CONTENT
+        vars(holder)[PART] = CONTENT
         shown = self.__dict__.get("_showing")
         if shown is not None:
             holder.add(shown)
@@ -545,19 +567,19 @@ class Mockup(Layout):
 
     def _draw(self) -> None:
         """Draw the frame and the content again, keeping the edits of the named parts."""
-        self.__dict__[PARTS] = self._drawn_parts()
+        vars(self)[PARTS] = self._drawn_parts()
         capture(self)
         shown = self.shown()
         width, height = self.screen_size(shown)
         if width <= 0 or height <= 0:
             raise ValueError(f"{self._screen_name} needs a positive width and height, got {self.size!r}")
         top, right, bottom, left = self.insets()
-        self.__dict__["_showing"] = shown
+        vars(self)["_showing"] = shown
         try:
             drawn = {name: part for name, part in self.decorate(BBox(left, top, width, height)).items()
                      if part is not None}
         finally:
-            self.__dict__.pop("_showing", None)
+            vars(self).pop("_showing", None)
         backing = [part for part in (self.box, self._border) if part is not None]
         self.clear()
         for index, part in enumerate(backing):
@@ -566,13 +588,13 @@ class Mockup(Layout):
             if part.parent is None:
                 self.add(part)
         for name, part in drawn.items():
-            part.__dict__[PART] = name
+            vars(part)[PART] = name
         named = dict(drawn)
         face = self._find(SCREEN)
         if face is not None:
             named.setdefault(SCREEN, face)
         adopt(self, named)
-        self.__dict__.pop(PARTS, None)
+        vars(self).pop(PARTS, None)
         self._outer = (left + width + right, top + height + bottom)
         now = self.content
         self._drawn = (self._values(), None if now is None else now.bbox)
@@ -608,11 +630,11 @@ class Mockup(Layout):
     def _part_edits(self) -> dict[str, dict[str, Any]]:
         """The edits of the named parts since they were drawn, as data (saved with the parameters)."""
         backing = {name: change for name, change in super()._part_edits().items() if name in _BACKING}
-        self.__dict__[PARTS] = self._drawn_parts()
+        vars(self)[PARTS] = self._drawn_parts()
         try:
             return {**backing, **saved_edits(self)}
         finally:
-            self.__dict__.pop(PARTS, None)
+            vars(self).pop(PARTS, None)
 
     def _duplicate(self) -> Element:
         duplicate = super()._duplicate()
