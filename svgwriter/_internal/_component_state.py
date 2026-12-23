@@ -12,6 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Final, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
+from ._keywords import Rename, renamed_keyword
 from ._pictured import Pictured
 from ._typing import P
 
@@ -24,7 +25,7 @@ else:
     def dataclass_transform(**_: Any) -> Any:
         return lambda function: function
 
-__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker",
+__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker", "Rename",
            "guard_renamed", "record_calls", "renamed_keyword", "renamed_parameters"]
 
 R = TypeVar("R", bound="Element")
@@ -69,8 +70,6 @@ def _camera_shape(notch: Any) -> str | None:
     return "island" if notch else None
 
 
-Rename: TypeAlias = "str | tuple[str, Callable[[Any], Any]]"
-"""A parameter's current name, or the name and a function converting a value given under the old one."""
 
 RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
     "Layout": {"radius": "corner_radius", "measure": "sizing"},
@@ -104,20 +103,6 @@ def renamed_parameters(maker: Any) -> dict[str, Rename]:
         if _internal(item):
             renames.update(RENAMED_PARAMETERS.get(item.__qualname__, {}))
     return renames
-
-
-def renamed_keyword(owner: str, renames: Mapping[str, Rename], keywords: Mapping[str, Any]) -> TypeError:
-    """The error for a call of *owner* with a parameter name of an earlier version, naming the current one."""
-    old = next(name for name in keywords if name in renames)
-    rename = renames[old]
-    if not isinstance(rename, tuple):
-        return TypeError(f"{owner}({old}=) is now {rename}=")
-    new, convert = rename
-    try:
-        now = f"{new}={convert(keywords[old])!r}"
-    except Exception:  # noqa: BLE001 - a value the converter can't read still gets the new name
-        now = f"{new}="
-    return TypeError(f"{owner}({old}={keywords[old]!r}) is now {now}")
 
 
 def guard_renamed(cls: type) -> None:

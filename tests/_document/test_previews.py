@@ -33,6 +33,7 @@ SKIPPED = {
     "Format": "a file format description; nothing to draw",
     "LiveTab": "the browser tab show() updates; it displays drawings rather than being one",
     "BrowserBackend": "the explore panel in a browser tab; nothing to draw",
+    "VideoBackend": "a video encoder and decoder protocol; nothing to draw",
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",

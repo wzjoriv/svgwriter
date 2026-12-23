@@ -69,7 +69,7 @@ if TYPE_CHECKING:
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
     from .model.theme import Palette, Theme
-    from .motion.video import RGBAArray
+    from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
 
 __all__ = [
@@ -153,6 +153,8 @@ __all__ = [
     "TurnDirection",
     "CoordinateUnits",
     "Update",
+    "VideoBackendLike",
+    "VideoBackendName",
     "ViewBoxLike",
     "Visibility3D",
     "TextAnchor",
@@ -383,6 +385,10 @@ Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
 """A frame renderer: draws a document at a time in seconds."""
 RendererName: TypeAlias = Literal["raster"] | str
 """A renderer by its name in ``svg.registry.renderer``: the built-in ``"raster"`` or one registered later."""
+VideoBackendName: TypeAlias = Literal["ffmpeg", "pyav", "webcodecs", "builtin"] | str
+"""A video backend by its name in ``svg.registry.video_backend``: a built-in one or one registered later."""
+VideoBackendLike: TypeAlias = "VideoBackend | VideoBackendName"
+"""What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""
 FormatName: TypeAlias = Literal[
     "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
     "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 
 from .._internal._constants import SUGGESTIONS
+from .._internal._keywords import Rename, renamed_keyword
 from .._internal._losses import reported
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
@@ -166,7 +167,9 @@ class Format:
 
     Every call of :meth:`write` and :meth:`read` checks its options first (:meth:`check_options`): an
     unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
-    value outside its ``limits`` a ``ValueError``.
+    value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of
+    earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a
+    ``TypeError`` naming the current one.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -205,6 +208,7 @@ class Format:
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
     priority: ClassVar[int] = DEFAULT_PRIORITY
     limits: ClassVar[dict[str, OptionLimit]] = {}
+    renamed_options: ClassVar[Mapping[str, Rename]] = {}
     _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
     _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
@@ -316,6 +320,7 @@ class Format:
         ------
         TypeError
             If an option is unknown; the message names the format, the closest option and every option.
+            An option in ``renamed_options`` names its current spelling instead.
         ValueError
             If a value is outside its limit.
 
@@ -333,6 +338,8 @@ class Format:
         ...     print(error)
         jpeg: quality must be from 0 to 100, not 500
         """
+        if not self.renamed_options.keys().isdisjoint(options):
+            raise renamed_keyword(self.name, self.renamed_options, options)
         names = self.option_names(way)
         if names is not None:
             for name in options:

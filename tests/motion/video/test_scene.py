@@ -83,7 +83,7 @@ def test_notebook_display_is_the_animated_svg() -> None:
 def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     with pytest.raises(FFmpegNotFoundError):
-        Orbit().save(ffmpeg="no-such-ffmpeg-xyz")
+        Orbit().save(encoder=svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz"))
     if shutil.which("ffmpeg"):
         assert Orbit().save() == Path("Orbit.mp4") and (tmp_path / "Orbit.mp4").stat().st_size > 0
         assert Orbit().save("frames.png", renderer="raster").name == "frames_%04d.png"

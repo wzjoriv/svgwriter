@@ -1,5 +1,5 @@
 """
-Piping frames into an ``ffmpeg`` subprocess.
+The ffmpeg video backend: frames piped into an ``ffmpeg`` subprocess, and files read back through one.
 """
 
 from __future__ import annotations
@@ -9,17 +9,31 @@ import os
 import subprocess
 import tempfile
 from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..._internal._platform import Watchdog, find_executable, kill_tree, missing, open_tree
 from ...errors import FFmpegError, FFmpegNotFoundError
-from ._constants import FFMPEG, OUTPUTS, STALL_TIMEOUT, STDERR_TAIL
+from ._backends import VideoBackend
+from ._constants import (
+    ANY_SUFFIX,
+    FFMPEG,
+    FFMPEG_SUFFIXES,
+    FFMPEG_TITLE,
+    FRAME_PATTERN,
+    FRAME_SUFFIX,
+    OUTPUTS,
+    STALL_TIMEOUT,
+    STDERR_TAIL,
+)
 from ._frames import Frame, same_size
 
 if TYPE_CHECKING:
     from ...types import PathLike
+    from ._sources import Source
 
-__all__ = ["encode", "find_ffmpeg", "input_args", "output_args"]
+__all__ = ["FFmpegVideo", "encode", "find_ffmpeg", "input_args", "output_args"]
 
 
 def find_ffmpeg(executable: str | None = None) -> str:
@@ -202,3 +216,57 @@ def encode(frames: Iterable[Frame], path: PathLike, fps: float, *, executable: s
             errors.seek(0)
             message = errors.read().decode("utf-8", "replace")[-STDERR_TAIL:]
             raise FFmpegError(f"ffmpeg exited with status {code}: {message.strip()}")
+
+
+@dataclass(frozen=True)
+class FFmpegVideo(VideoBackend):
+    """Video through the ffmpeg program: writes and reads every format the program knows.
+
+    Parameters
+    ----------
+    executable : str, optional
+        The ffmpeg program, a name or a path. Defaults to None (``SVGWRITER_FFMPEG``, else ``ffmpeg`` on
+        ``PATH``).
+
+    Notes
+    -----
+    Its ``repr`` is the expression that makes it, as errors about the ``ffmpeg=`` keyword of earlier
+    versions spell it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> custom = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg")
+    >>> custom.usable(), custom.supports("write .mp4"), custom.supports("read .mkv")
+    (False, True, True)
+    >>> custom
+    svg.video.backends.ffmpeg.configure(executable='no-such-ffmpeg')
+    """
+
+    executable: str | None = None
+    name = FFMPEG
+    title = FFMPEG_TITLE
+    writes = FFMPEG_SUFFIXES | {ANY_SUFFIX}
+    reads = FFMPEG_SUFFIXES | {ANY_SUFFIX}
+
+    def __repr__(self) -> str:
+        made = "svg.video.backends.ffmpeg"
+        return made if self.executable is None else f"{made}.configure(executable={self.executable!r})"
+
+    def usable(self, need: str | None = None) -> bool:
+        return find_executable(self.executable or FFMPEG) is not None
+
+    def check(self, need: str) -> None:
+        find_ffmpeg(self.executable)
+
+    def write(self, frames: Iterable[Frame], path: Path, fps: float) -> Path:
+        executable = find_ffmpeg(self.executable)
+        if path.suffix.lower() == FRAME_SUFFIX:
+            path = path.with_name(FRAME_PATTERN.format(stem=path.stem, suffix=path.suffix))
+        encode(frames, path, fps, executable=executable)
+        return path
+
+    def read(self, path: Path) -> Source:
+        from ._sources import FileSource
+
+        return FileSource(path, self.executable)

@@ -10,6 +10,7 @@ from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 from .._internal._constants import DEFAULT_FPS
+from .._internal._keywords import FFMPEG_ENCODER, renamed_keywords
 from .._internal._lazy import lazy_numpy
 from .._internal._pictured import inline_html, notebook_markup
 from ..model.elements.core import Element
@@ -27,7 +28,16 @@ if TYPE_CHECKING:
     from ..model.color import Color
     from ..model.elements.structure import Image, Svg
     from ..motion.video import Footage
-    from ..types import ColorLike, EventLike, FormatName, PathLike, PointLike, Renderer, RendererName
+    from ..types import (
+        ColorLike,
+        EventLike,
+        FormatName,
+        PathLike,
+        PointLike,
+        Renderer,
+        RendererName,
+        VideoBackendLike,
+    )
 else:
     np = lazy_numpy(globals())
 
@@ -951,12 +961,15 @@ class Output:
         if format is not None or not _plain_svg(target):
             exporter = writer(format or target)
             chosen = {**exporter.options_for(format or target), **options}
-            if exporter.timed and web_video(chosen.get("container", "mp4"), chosen.get("ffmpeg")):
-                return await save_video_async(cast("Document", self), target, **chosen)
+            if exporter.timed:
+                exporter.check_options(options)
+                if web_video(chosen.get("container", "mp4"), chosen.get("encoder")):
+                    return await save_video_async(cast("Document", self), target, **chosen)
         if in_browser():
             return self.save(target, format=format, **options)  # type: ignore[return-value]
         return await asyncio.to_thread(self.save, target, format=format, **options)  # type: ignore[return-value]
 
+    @renamed_keywords("Document.to_video", FFMPEG_ENCODER)
     def to_video(
         self,
         *,
@@ -964,7 +977,7 @@ class Output:
         duration: float | None = None,
         renderer: Renderer | RendererName = "raster",
         format: str = "mp4",
-        ffmpeg: str | None = None,
+        encoder: VideoBackendLike | None = None,
         cache: bool = True,
     ) -> Footage:
         """Render the document's SMIL animation frame by frame into a video, kept in the video cache.
@@ -982,8 +995,11 @@ class Output:
             ``"module:function"``. Defaults to ``"raster"``.
         format : str, optional
             ``"mp4"``, ``"webm"``, ``"mov"``, ``"m4v"``, ``"gif"`` or ``"apng"``. Defaults to ``"mp4"``.
-        ffmpeg : str, optional
-            The ffmpeg executable. Defaults to ``SVGWRITER_FFMPEG``, else ``ffmpeg`` on ``PATH``.
+        encoder : str or VideoBackend, optional
+            The video backend that writes it, by name (``"ffmpeg"``, ``"pyav"``, ``"webcodecs"``,
+            ``"builtin"``) or configured (``svg.video.backends.ffmpeg.configure(executable=...)``). Defaults
+            to None: the session setting (``svg.video.backends.use``), else the first of those that runs here
+            and writes the format.
         cache : bool, optional
             Keep the video in the cache, and reuse it when the document and settings are unchanged.
             Defaults to True.
@@ -996,8 +1012,8 @@ class Output:
         Raises
         ------
         FFmpegNotFoundError
-            Before rendering anything, when ffmpeg is missing (a GIF or APNG is made without it, and in the
-            browser the page's WebCodecs encoder makes the other formats).
+            Before rendering anything, when nothing here writes the format (a GIF or APNG is always made, and
+            in the browser the page's WebCodecs encoder makes the other formats).
         FFmpegError
             When ffmpeg fails.
         ValueError
@@ -1020,4 +1036,4 @@ class Output:
         from ..motion.video._rendering import render_video
 
         return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
-                            ffmpeg=ffmpeg, cache=cache)
+                            encoder=encoder, cache=cache)

@@ -304,3 +304,15 @@ class TestCli:
         monkeypatch.chdir(tmp_path)
         assert main(["build"]) == 2
         assert "no svgwriter.toml" in capsys.readouterr().err
+
+
+def test_the_old_ffmpeg_output_option_names_encoder(tmp_path: Path) -> None:
+    from svgwriter.tools.project._build import _write_scene
+
+    class Still(svg.video.Scene):
+        width, height, duration = 4, 4, 0.5
+
+    with pytest.raises(ProjectError, match='ffmpeg is now encoder = "ffmpeg"'):
+        _write_scene(Still(), tmp_path / "still.mp4", "mp4", {"ffmpeg": "/opt/ffmpeg"})
+    target = _write_scene(Still(), tmp_path / "still.gif", "gif", {"encoder": "builtin"})
+    assert target.read_bytes()[:6] == b"GIF89a"
