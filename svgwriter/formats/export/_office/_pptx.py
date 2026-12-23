@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
 from ....model.attributes.connectors import drawn_ids
+from .._pictures import place_picture
 from . import require
 from ._constants import (
     BLANK_LAYOUT,
@@ -19,16 +20,20 @@ from ._constants import (
     SLIDE_MAX_EMU,
     SLIDE_MIN_EMU,
 )
+from ._fill_rule import even_odd_items
 from ._pptx_connect import connector, glue, is_wire, line_end
+from ._pptx_groups import SlideGroups, mark_groups
 from ._pptx_guides import page_guides, slide_guides
 from ._pptx_links import SlideLinks, link_of
 from ._pptx_shapes import Place, freeform, glue_targets, picture
 from ._pptx_textbox import equation_box, text_frame, text_layers, textbox
 from ._stable import stable_zip, stamp_properties
+from ._xfrm import describe_package, name_shape
 
 if TYPE_CHECKING:
-    from ...._internal._flat._flatten import Item
+    from ...._internal._flat._flatten import Item, Scene
     from ....document import Document
+    from ._layout import TextBox
 
 
 def _emu_scale(width: float, height: float) -> float:
@@ -49,10 +54,14 @@ def _slide_size(width: float, height: float, scale: float) -> tuple[int, int]:
     return side(width), side(height)
 
 
-def write_pptx(documents: list[Document], *, effect_scale: float | None = None) -> bytes:
-    """Write the deck, one slide per document; see :func:`svgwriter.formats.export._office.pptx`."""
+def write_pptx(documents: list[Document], *, effect_scale: float | None = None, effects: bool = True) -> bytes:
+    """Write the deck, one slide per document; see :func:`svgwriter.formats.export._office.pptx`.
+
+    With *effects* false the slide effects are left out unreported, for a caller that keeps only the shapes.
+    """
     presentation_module = require("pptx")
     from ...._internal._flat._flatten import flatten
+    from .._fallback import every_text
     from ._layout import split_equations, take_text_blocks
     from ._pptx_anim import slide_animations
 
@@ -63,8 +72,11 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     animations = [slide_animations(document) for document in documents]
     parts = [split_equations(animated.document) for animated in animations]
     documents = [rest for rest, _ in parts]
+    for document in documents:
+        mark_groups(document)
     blocks = [take_text_blocks(document) for document in documents]
-    scenes = [flatten(document, handled=frozenset({"image"}), text=True, effect_scale=effect_scale) for document in documents]
+    scenes = [flatten(document, handled=frozenset({"image"}), keep_text=every_text, effect_scale=effect_scale,
+                      hidden_layers=True) for document in documents]
     width, height = max(scene.width for scene in scenes), max(scene.height for scene in scenes)
     scale = _emu_scale(width, height)
     deck = presentation_module.Presentation()
@@ -76,51 +88,65 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
         slide.shapes.turbo_add_enabled = True
         place = Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
-        drawn = drawn_ids([item[0] if isinstance(item, tuple) else item.source for item in scene.painted()]
-                          + [run.source for run in scene.texts] + [box.source for box in boxes])
-        glued: dict[str, Any] = {}
-        wires: dict[int, tuple[Any, Item]] = {}
-        for item in scene.painted():
-            if isinstance(item, tuple):
-                image, matrix = item
-                shape = picture(slide, image, matrix, place)
-                animated.attach(shape, image)
-                links.shape(shape, link_of(image), slide)
-                glue_targets(glued, shape, image)
-            elif is_wire(item.source, drawn):
-                shape = connector(slide, item, place)
-                animated.attach(shape, item.source)
-                links.shape(shape, item.link, slide)
-                wires[id(item.source)] = (shape, item)
-            elif not line_end(item, wires):
-                shape = freeform(slide, item, place)
-                animated.attach(shape, item.source)
-                links.shape(shape, item.link, slide)
-                glue_targets(glued, shape, item.source)
-        for run in scene.texts:
-            for layer in text_layers(run):
-                shape = textbox(slide, layer, place)
-                animated.attach(shape, run.source)
-                links.run(shape.text_frame.paragraphs[0].runs[0], link_of(run.source), slide)
-            glue_targets(glued, shape, run.source)
-        for box in boxes:
-            shape = text_frame(slide, box, place)
-            animated.attach(shape, box.source)
-            links.shape(shape, link_of(box.source), slide)
-            glue_targets(glued, shape, box.source)
-        for shape, item in wires.values():
-            glue(shape, item, glued)
+        _draw(slide, scene, boxes, place, animated, links)
         for equation in equations:
             equation_box(slide, equation, place)
         dropped += animated.write(slide, (width, height))
         slide_guides(slide, lines, place)
     links.finish(deck.slides)
-    lost("animation dropped (PowerPoint can't play it)", "animations dropped (PowerPoint can't play them)",
-         len(dropped), sorted(set(dropped)))
+    if effects:
+        lost("animation dropped (PowerPoint can't play it)", "animations dropped (PowerPoint can't play them)",
+             len(dropped), sorted(set(dropped)))
+    describe_package(deck.core_properties, documents[0])
     buffer = io.BytesIO()
     stamp_properties(deck.core_properties)
     deck.save(buffer)
     return stable_zip(buffer.getvalue())
+
+
+def _draw(slide: Any, scene: Scene, boxes: list[TextBox], place: Place, animated: Any, links: SlideLinks) -> None:
+    """Draw one flattened page on *slide* in paint order, then its text boxes, glue its connectors and group it all."""
+    from ...._internal._flat._text_runs import TextRun
+
+    drawn = drawn_ids([entry[0] if isinstance(entry, tuple) else entry.source for entry in scene.painted_with_text()]
+                      + [box.source for box in boxes])
+    glued: dict[str, Any] = {}
+    wires: dict[int, tuple[Any, Item]] = {}
+    groups = SlideGroups()
+
+    def placed(shape: Any, source: Any, link: str | None) -> None:
+        if shape is None:
+            return
+        name_shape(shape._element, source)
+        animated.attach(shape, source)
+        links.shape(shape, link, slide)
+        glue_targets(glued, shape, source)
+        groups.note(shape, source)
+
+    for entry in scene.painted_with_text():
+        if isinstance(entry, tuple):
+            image, matrix = entry
+            placed(picture(slide, place_picture(image, matrix), place), image, link_of(image))
+        elif isinstance(entry, TextRun):
+            for layer in text_layers(entry):
+                shape = textbox(slide, layer, place)
+                name_shape(shape._element, entry.source)
+                animated.attach(shape, entry.source)
+                links.run(shape.text_frame.paragraphs[0].runs[0], link_of(entry.source), slide)
+                glue_targets(glued, shape, entry.source)
+                groups.note(shape, entry.source)
+        elif is_wire(entry.source, drawn):
+            shape = connector(slide, entry, place)
+            placed(shape, entry.source, entry.link)
+            wires[id(entry.source)] = (shape, entry)
+        elif not line_end(entry, wires):
+            for part in even_odd_items(entry):
+                placed(freeform(slide, part, place), entry.source, entry.link)
+    for box in boxes:
+        placed(text_frame(slide, box, place), box.source, link_of(box.source))
+    for shape, item in wires.values():
+        glue(shape, item, glued)
+    groups.write(slide)
 
 
 def _record_page_size(deck: Any, width: float, height: float, inset: tuple[float, float] = (0.0, 0.0)) -> None:

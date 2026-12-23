@@ -107,7 +107,7 @@ class PptxText(TextBlock):
         if not keeps_constructor(self):
             return None
         paragraphs = [{**{f.name: getattr(p, f.name) for f in fields(p) if f.name != "runs"},
-                       "runs": [asdict(run) | {"fill": run.fill} for run in p.runs]} for p in self.paragraphs]
+                       "runs": [asdict(run) | {"fill": run.fill, "outline": run.outline} for run in p.runs]} for p in self.paragraphs]
         options = {key: value for key, value in self._component_options().items() if key not in _DERIVED}
         return {"paragraphs": paragraphs, "settings": asdict(self.settings), **options, "width": self.width,
                 "height": self.height}
@@ -423,6 +423,9 @@ def _apply(span: TSpan, run: TextRun, scale: float) -> None:
         span.set("font-kerning", KERNING_OFF)
     if run.decorations:
         span.set("text-decoration", " ".join(run.decorations))
+    if run.outline is not None and run.outline_width > 0:
+        span.set("stroke", run.outline)
+        span.set("stroke-width", round(run.outline_width * scale, TEXT_DIGITS))
 
 
 describe_component(PptxText, category="office",
