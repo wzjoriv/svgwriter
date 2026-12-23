@@ -78,9 +78,9 @@ class SampledRegistry(Registry[F]):
     def register(self, /, *, name: str | None = None, replace: bool = False,
                  sample: Mapping[str, Any] | None = None) -> Callable[[F], F]: ...
 
-    def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False,
-                 sample: Mapping[str, Any] | None = None) -> Any:
-        def decorate(function: Any) -> Any:
+    def register(self, item: F | None = None, /, *, name: str | None = None, replace: bool = False,
+                 sample: Mapping[str, Any] | None = None) -> F | Callable[[F], F]:
+        def decorate(function: F) -> F:
             return Registry.register(self, mark_sample(function, sample), name=name, replace=replace)
 
         return decorate if item is None else decorate(item)

@@ -283,7 +283,7 @@ def wavy(box: BBox, tail: tuple[float, float], radius: float) -> Path:
     """
     wavelength, amplitude = WAVY_SWING
     points, _ = _tail_corners(box, tail, 0.0, min(box.width, box.height) * CALLOUT_TAIL_RATIO)
-    tip = points.index(tuple(tail))
+    tip = points.index((tail[0], tail[1]))
     parts = [f"M{points[0][0]:g} {points[0][1]:g}"]
     for index, (ax, ay) in enumerate(points):
         bx, by = points[(index + 1) % len(points)]

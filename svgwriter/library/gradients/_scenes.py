@@ -311,6 +311,5 @@ def radial(*colors: ColorLike, cx: float = 0.5, cy: float = 0.5, r: float = 0.5,
         color = as_color(colors[0])
         return RadialGradient(Stop(0, color), Stop(1, color, 0), cx=cx, cy=cy, r=r, **kwargs)
     primary, _, accent = _theme_colors()
-    rings = Colormap(colors or (accent, primary)).gradient().children
-    return RadialGradient(*(Stop(ring.get("offset"), ring.get("stop-color")) for ring in rings), cx=cx, cy=cy, r=r,
-                          **kwargs)
+    rings = [ring.clone() for ring in Colormap(colors or (accent, primary)).gradient().children if isinstance(ring, Stop)]
+    return RadialGradient(*rings, cx=cx, cy=cy, r=r, **kwargs)

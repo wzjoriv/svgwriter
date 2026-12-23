@@ -416,36 +416,6 @@ class AlongPath:
 
         return self.path_effect.apply(stamp, shape, spacing, offset=offset, orient=orient)  # type: ignore[no-any-return]
 
-    def wiggle(self, wavelength: LengthLike | None = None, amplitude: LengthLike | None = None) -> Path:
-        """This outline as a smooth wave swinging *amplitude* to either side, one swing every *wavelength*.
-
-        Parameters
-        ----------
-        wavelength : float, str or Length, optional
-            Length of one wave along the outline; a closed outline takes a whole number of waves. Defaults to
-            None, 12 CSS pixels.
-        amplitude : float, str or Length, optional
-            How far the wave swings to each side. Defaults to None, 2 CSS pixels.
-
-        Returns
-        -------
-        Path
-            The wavy outline, with this element's presentation attributes.
-
-        See Also
-        --------
-        svgwriter.ops.wiggle : The same effect on path data.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.line(0, 10, 60, 10, stroke="black").wiggle(12, 3).bbox.height
-        6.0
-        """
-        from ....ops import wiggle
-
-        return self.path_effect.apply(wiggle, wavelength, amplitude)  # type: ignore[no-any-return]
-
     def zigzag(self, wavelength: LengthLike | None = None, amplitude: LengthLike | None = None) -> Path:
         """This outline as sharp zigzags swinging *amplitude* to either side, one zig and zag every *wavelength*.
 
@@ -471,9 +441,7 @@ class AlongPath:
         >>> svg.line(0, 10, 60, 10, stroke="black").zigzag(10, 4).bbox.height
         8.0
         """
-        from ....ops import zigzag
-
-        return self.path_effect.apply(zigzag, wavelength, amplitude)  # type: ignore[no-any-return]
+        return self.path_effect("zigzag", wavelength, amplitude)  # type: ignore[no-any-return]
 
     def scallop(self, size: LengthLike | None = None, *, inward: bool = False) -> Path:
         """This outline as a row of half-circle bumps *size* across: a scalloped edge, a cloud, a stamp.
@@ -500,9 +468,7 @@ class AlongPath:
         >>> svg.rect(0, 0, 40, 40, fill="gold").scallop(10).bbox.width > 40
         True
         """
-        from ....ops import scallop
-
-        return self.path_effect.apply(scallop, size, inward=inward)  # type: ignore[no-any-return]
+        return self.path_effect("scallop", size, inward=inward)  # type: ignore[no-any-return]
 
     def sketch(self, passes: int | None = None, deviation: LengthLike | None = None, *, seed: int = 0) -> Path:
         """This outline drawn over *passes* times by an unsteady hand, each stroke wobbling its own way.
@@ -531,9 +497,7 @@ class AlongPath:
         >>> svg.circle(20, 20, 15, fill="none", stroke="black").sketch(3, seed=1).tag
         'path'
         """
-        from ....ops import sketch
-
-        return self.path_effect.apply(sketch, passes, deviation, seed=seed)  # type: ignore[no-any-return]
+        return self.path_effect("sketch", passes, deviation, seed=seed)  # type: ignore[no-any-return]
 
     def dotted(self, spacing: LengthLike | None = None, radius: LengthLike | None = None) -> Path:
         """Round dots every *spacing* along this outline as filled shapes, painted with its stroke.
@@ -561,9 +525,7 @@ class AlongPath:
         >>> dots.get("fill"), dots.get("stroke")
         ('teal', 'none')
         """
-        from ....ops import dotted
-
-        return self.path_effect.apply(dotted, spacing, radius)  # type: ignore[no-any-return]
+        return self.path_effect("dotted", spacing, radius)  # type: ignore[no-any-return]
 
     @property
     def path_effect(self) -> PathEffects:
@@ -571,7 +533,7 @@ class AlongPath:
 
         ``el.path_effect.roughen(seed=1)`` or, with the name as data, ``el.path_effect("roughen", seed=1)``.
         The built-in effects are ``roughen``, ``dash``, ``smooth``, ``stamp``, ``taper``, ``wiggle``, ``zigzag``,
-        ``scallop``, ``sketch`` and ``dotted``; ones registered with
+        ``scallop``, ``sketch``, ``dotted`` and ``round_corners``; ones registered with
         :data:`svgwriter.registry.path_effect` appear too. Effects registered with ``fills=True`` return an
         outline to fill, so the stroke paint becomes the fill.
 

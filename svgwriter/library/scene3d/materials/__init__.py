@@ -165,7 +165,6 @@ class Material(Pictured):
         return np.broadcast_to(np.asarray(self.rgb), (len(normals), 3)).copy()
 
 
-@MATERIALS.register(name="flat")
 class Flat(Material):
     """One color on every face, whatever the light: silhouettes, diagrams and flat-design looks.
 
@@ -189,7 +188,6 @@ class Flat(Material):
     """
 
 
-@MATERIALS.register(name="lambert")
 class Lambert(Material):
     """A matte surface: faces turned to the light are bright, faces turned away keep the ambient share.
 
@@ -230,6 +228,10 @@ class Lambert(Material):
         brightness = self.ambient + (1.0 - self.ambient) * lit
         base = np.asarray(self.rgb)[None, :] if colors is None else np.asarray(colors, dtype=float)
         return base * brightness[:, None]
+
+
+MATERIALS.register(Flat, name="flat")
+MATERIALS.register(Lambert, name="lambert")
 
 
 def as_material(value: Material | str | None) -> Material:

@@ -106,12 +106,13 @@ def _fitted(path: Path, cx: float, cy: float, width: float, height: float) -> Pa
     """*path* moved and scaled so its box is *width* by *height* around ``(cx, cy)``."""
     from ...model.transform.matrix import Matrix
 
-    box = path.d.bbox
-    if box.width <= 0 or box.height <= 0:
+    data = path.d
+    box = None if data is None else data.bbox
+    if data is None or box is None or box.width <= 0 or box.height <= 0:
         return path
     matrix = (Matrix.translate(cx, cy) @ Matrix.scale(width / box.width, height / box.height)
               @ Matrix.translate(-box.x - box.width / 2, -box.y - box.height / 2))
-    path.d = path.d.transformed(matrix)
+    path.d = data.transformed(matrix)
     return path
 
 

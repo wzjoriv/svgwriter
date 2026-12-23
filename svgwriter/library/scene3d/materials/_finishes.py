@@ -27,7 +27,6 @@ def _finish(name: str, color: ColorLike | None, options: dict[str, Any]) -> Lamb
     return Lambert(settings.pop("color"), **settings)
 
 
-@MATERIALS.register
 def clay(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Matte terracotta with soft shadows, for models and figurines.
 
@@ -53,7 +52,6 @@ def clay(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("clay", color, options)
 
 
-@MATERIALS.register
 def plastic(color: ColorLike | None = None, **options: Any) -> Lambert:
     """A bright color with deep shadows, for toys, product shots and highlights.
 
@@ -78,7 +76,6 @@ def plastic(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("plastic", color, options)
 
 
-@MATERIALS.register
 def paper(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Off-white with light shadows and both sides drawn, for sheets, cards and folded shapes.
 
@@ -103,7 +100,6 @@ def paper(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("paper", color, options)
 
 
-@MATERIALS.register
 def chalk(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Chalky white with gentle shading, for plaster casts and clean study models.
 
@@ -128,7 +124,6 @@ def chalk(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("chalk", color, options)
 
 
-@MATERIALS.register
 def rubber(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Near-black and matte, for tires, grips and dark parts.
 
@@ -153,7 +148,6 @@ def rubber(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("rubber", color, options)
 
 
-@MATERIALS.register
 def slate(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Blue-gray stone, for floors, plinths and neutral bases.
 
@@ -178,7 +172,6 @@ def slate(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("slate", color, options)
 
 
-@MATERIALS.register
 def glass(color: ColorLike | None = None, **options: Any) -> Lambert:
     """Pale blue and see-through with both sides drawn, for windows, tanks and covers.
 
@@ -203,7 +196,6 @@ def glass(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("glass", color, options)
 
 
-@MATERIALS.register
 def ghost(color: ColorLike | None = None, **options: Any) -> Lambert:
     """A faint, see-through version of a shape, for hidden parts, earlier states and context.
 
@@ -228,7 +220,6 @@ def ghost(color: ColorLike | None = None, **options: Any) -> Lambert:
     return _finish("ghost", color, options)
 
 
-@MATERIALS.register
 def silhouette(color: ColorLike = "foreground", **options: Any) -> Flat:
     """One unlit color, the theme's text color unless given, for cut-out shapes and icons.
 
@@ -253,3 +244,7 @@ def silhouette(color: ColorLike = "foreground", **options: Any) -> Flat:
     True
     """
     return Flat(color, **options)
+
+
+for _finish_function in (clay, plastic, paper, chalk, rubber, slate, glass, ghost, silhouette):
+    MATERIALS.register(_finish_function)

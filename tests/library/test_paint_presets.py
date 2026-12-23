@@ -74,14 +74,28 @@ def test_theme_gradients_follow_the_current_theme(name: str) -> None:
     assert str(light) != str(dark)
 
 
+def _stop_color(stop: object) -> svg.Color:
+    assert isinstance(stop, svg.Element)
+    color = stop.get("stop-color")
+    assert isinstance(color, svg.Color)
+    return color
+
+
+def _stop_opacity(stop: object) -> float:
+    assert isinstance(stop, svg.Element)
+    opacity = stop.get("stop-opacity")
+    assert isinstance(opacity, (int, float))
+    return float(opacity)
+
+
 def test_colored_gradients_take_their_colors() -> None:
-    assert svg.gradients.neon("red")[0].get("stop-color").hex == "#ff0000"
-    assert svg.gradients.pastel("red", "blue")[0].get("stop-color").is_light
+    assert _stop_color(svg.gradients.neon("red")[0]).hex == "#ff0000"
+    assert _stop_color(svg.gradients.pastel("red", "blue")[0]).is_light
     assert svg.gradients.radial("gold")[-1].get("stop-opacity") == 0
     assert svg.gradients.radial("gold", cx=0.2).get("cx") == 0.2
     glass = svg.gradients.glass("#ffeedd")
-    assert {stop.get("stop-color").hex for stop in glass} == {"#ffeedd"}
-    assert all(0 < stop.get("stop-opacity") < 1 for stop in glass)
+    assert {_stop_color(stop).hex for stop in glass} == {"#ffeedd"}
+    assert all(0 < _stop_opacity(stop) < 1 for stop in glass)
 
 
 def test_lazy_presets_load_on_first_lookup() -> None:

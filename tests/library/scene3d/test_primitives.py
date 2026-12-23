@@ -158,4 +158,5 @@ def test_round_solids_are_registered_render_and_reopen(name: str) -> None:
     back = svg.Document.from_string(doc.to_string())[0]
     assert isinstance(back, scene3d.View3D)
     mesh = back.world if isinstance(back.world, scene3d.Mesh) else back.world.children[0]
+    assert isinstance(mesh, scene3d.Mesh)
     assert np.allclose(mesh.vertices, solid.vertices) and np.array_equal(mesh.faces, solid.faces)

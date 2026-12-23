@@ -25,7 +25,7 @@ def test_a_finish_by_name_renders_saves_and_reopens(name: str) -> None:
     view = doc.add(scene3d.View3D(mesh, camera, width=120, height=90))
     assert view.faces
     back = svg.Document.from_string(doc.to_string())[0]
-    assert isinstance(back, scene3d.View3D)
+    assert isinstance(back, scene3d.View3D) and isinstance(back.world, scene3d.Mesh)
     assert vars(back.world.material) == vars(mesh.material)
 
 

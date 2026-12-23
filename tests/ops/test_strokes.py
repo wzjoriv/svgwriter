@@ -57,6 +57,7 @@ def test_closed_outlines_close_after_a_whole_number_of_waves() -> None:
 def test_scallops_bulge_out_or_bite_in() -> None:
     square = svg.rect(0, 0, 40, 40)
     out, bitten = svg.ops.scallop(square, 10).bbox, svg.ops.scallop(square, 10, inward=True).bbox
+    assert out is not None and bitten is not None
     assert out.width == pytest.approx(50, abs=0.1)
     assert bitten.width == pytest.approx(40, abs=0.1)
 
@@ -95,7 +96,12 @@ def test_lengths_resolve_in_page_units() -> None:
 ])
 def test_element_methods_match_the_preset_and_the_function(name: str, args: tuple, kwargs: dict) -> None:
     card = svg.rect(0, 0, 64, 40, fill="#e0f2fe", stroke="#0369a1")
-    method = getattr(card, name)(*args, **kwargs)
+    method = (card.path_effect.wiggle if name == "wiggle" else getattr(card, name))(*args, **kwargs)
     assert str(method.d) == str(card.path_effect(name, *args, **kwargs).d)
     assert str(method.d) == str(getattr(svg.ops, name)(card, *args, **kwargs))
     assert str(method.d) == str(getattr(card.path_effect, name)(*args, **kwargs).d)
+
+
+def test_wiggle_on_an_element_is_still_the_animation() -> None:
+    with pytest.raises(AttributeError, match="animate.wiggle"):
+        _ = svg.rect(0, 0, 1, 1).wiggle
