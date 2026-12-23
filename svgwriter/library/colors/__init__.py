@@ -8,9 +8,9 @@ Two catalogs browse the color registries: ``svg.colors.spaces``, the color space
 ``svg.colors.profiles``, the ICC profiles every ``profile=`` and ``icc=`` takes by name. Add to them through
 ``svg.registry.color_space`` and ``svg.registry.profile``.
 
-A :class:`Ramp` places colors along a line of values (``svg.colors.Ramp(["navy", "gold"], stops=[-10, 30])``);
-``ramp.at(values)`` reads it, ``ramp.gradient()`` draws it, and ``svg.colors.ramps`` browses the registered ones,
-the built-in colormaps (``svg.colors.ramps.viridis``) among them. Add to them through ``svg.registry.ramp``.
+A :class:`Colormap` places colors along a line of values (``svg.colors.Colormap(["navy", "gold"], stops=[-10, 30])``);
+``colormap.at(values)`` reads it, ``colormap.gradient()`` draws it, and ``svg.colors.colormaps`` browses the registered ones,
+the built-in colormaps (``svg.colors.colormaps.viridis``) among them. Add to them through ``svg.registry.colormap``.
 
 :func:`to_cube` writes a color grading look as a ``.cube`` 3D LUT, which ``image.grade`` applies.
 
@@ -32,24 +32,24 @@ import difflib
 from collections.abc import Callable
 from os import PathLike
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, Any, Final, overload
 
 from ..._internal._color._icc_constants import CUBE_SIZE
 from ..._internal._errors import UnknownNameError
 from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
-from ...model.color.ramp import RAMP_REGISTRY, Ramp
+from ...model.color.colormap import COLORMAP_REGISTRY, Colormap
 
-__all__ = ["Ramp", "as_color", "convert_array", "get", "list", "profiles", "ramps", "spaces", "swatches", "to_cube"]
+__all__ = ["Colormap", "as_color", "convert_array", "get", "list", "profiles", "colormaps", "spaces", "swatches", "to_cube"]
 
 spaces: Catalog[Any] = Catalog(SPACES)
 """Every color space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
 ``svg.registry.color_space``."""
 profiles: Catalog[Any] = Catalog(PROFILES)
 """Every ICC profile by name, each answered as a loaded ``lcms2.Profile``; add one with ``svg.registry.profile``."""
-ramps: Catalog[Ramp] = Catalog(RAMP_REGISTRY)
-"""Every ramp by name, the built-in colormaps among them (``svg.colors.ramps.viridis``); add one with
-``svg.registry.ramp``."""
+colormaps: Catalog[Colormap] = Catalog(COLORMAP_REGISTRY)
+"""Every colormap by name, the built-in colormaps among them (``svg.colors.colormaps.viridis``); add one with
+``svg.registry.colormap``."""
 
 if TYPE_CHECKING:
     aliceblue: Color
@@ -353,7 +353,13 @@ def to_cube(look: Callable[[Color], Any] | Any, path: str | PathLike[str] | None
     return target
 
 
+_RENAMED: Final = {"Ramp": "svg.colors.Colormap", "ramps": "svg.colors.colormaps"}
+"""Former names and what replaced them, for the error naming the new one."""
+
+
 def __getattr__(name: str) -> Color:
+    if name in _RENAMED:
+        raise AttributeError(f"svg.colors.{name} is gone; use {_RENAMED[name]}", name=name)
     if name.startswith("_"):
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     return get(name)

@@ -8,10 +8,10 @@ import re
 from typing import Final
 
 __all__ = [
-    "RAMPS",
-    "RAMP_PREVIEW",
-    "RAMP_SAMPLES",
-    "RAMP_SPACE",
+    "COLORMAPS",
+    "COLORMAP_PREVIEW",
+    "COLORMAP_SAMPLES",
+    "COLORMAP_SPACE",
     "STOP_DECIMALS",
     "A98_GAMMA",
     "A98_TO_XYZ",
@@ -388,7 +388,7 @@ OKLAB_TO_LMS: Final = ((1.0, 0.3963377773761749, 0.2158037573099136),
                        (1.0, -0.1055613458156586, -0.0638541728258133),
                        (1.0, -0.0894841775298119, -1.2914855480194092))
 
-RAMPS: Final[dict[str, tuple[str, ...]]] = {
+COLORMAPS: Final[dict[str, tuple[str, ...]]] = {
     "viridis": ("#440154", "#482878", "#3e4989", "#31688e", "#26828e", "#1f9e89", "#35b779", "#6ece58",
                 "#b5de2b", "#fde725"),
     "plasma": ("#0d0887", "#46039f", "#7201a8", "#9c179e", "#bd3786", "#d8576b", "#ed7953", "#fb9f3a",
@@ -403,12 +403,12 @@ RAMPS: Final[dict[str, tuple[str, ...]]] = {
               "#ca2a04", "#7a0403"),
     "grays": ("#000000", "#ffffff"),
 }
-"""The built-in ramps: perceptual colormaps as evenly spaced colors, blended in sRGB."""
-RAMP_SPACE: Final = "oklch"
-"""The color space ramps blend in unless told otherwise."""
-RAMP_SAMPLES: Final = 4
-"""Extra gradient stops read between each pair of ramp colors."""
-RAMP_PREVIEW: Final = (120.0, 16.0)
-"""Width and height of a ramp's preview bar."""
+"""The built-in colormaps: perceptual colormaps as evenly spaced colors, blended in sRGB."""
+COLORMAP_SPACE: Final = "oklch"
+"""The color space colormaps blend in unless told otherwise."""
+COLORMAP_SAMPLES: Final = 4
+"""Extra gradient stops read between each pair of colormap colors."""
+COLORMAP_PREVIEW: Final = (120.0, 16.0)
+"""Width and height of a colormap's preview bar."""
 STOP_DECIMALS: Final = 4
 """Decimals of gradient stop offsets and ends."""

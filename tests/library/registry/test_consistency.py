@@ -41,7 +41,7 @@ CATALOGS: dict[str, Callable[[], Any]] = {
     "pattern": lambda: svg.patterns,
     "profile": lambda: svg.colors.profiles,
     "project_preset": lambda: svg.Project.presets,
-    "ramp": lambda: svg.colors.ramps,
+    "colormap": lambda: svg.colors.colormaps,
     "renderer": lambda: svg.renderers,
     "shape": lambda: svg.paths,
     "size": lambda: svg.sizes,

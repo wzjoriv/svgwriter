@@ -85,9 +85,9 @@ DONUT_HOLE: Final = 0.6
 PIE_LABEL_GAP: Final = 10.0
 LEGEND_SWATCH: Final = 10.0
 COLORBAR_SIZE: Final = 200.0
-"""Length of a color bar along its ramp."""
+"""Length of a color bar along its colormap."""
 COLORBAR_THICKNESS: Final = 10.0
-"""Thickness of a color bar across its ramp."""
+"""Thickness of a color bar across its colormap."""
 LEGEND_GAP: Final = 16.0
 """Space between legend entries side by side."""
 TITLE_GAP: Final = 4.0
