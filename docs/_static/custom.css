@@ -55,6 +55,7 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .demo-card > p:first-child { margin-top: 0; }
 .demo-card p.gallery-figure { height: 14rem; display: flex; align-items: center; justify-content: center; }
 .demo-card .gallery-svg { width: auto !important; height: auto; max-width: 100% !important; max-height: 100%; }
+.demo-card p.gallery-figure > .replay-host { display: inline-flex; height: 100%; max-height: 100%; align-items: center; }
 .demo-card > p:nth-last-child(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
   line-clamp: 4; overflow: hidden; }
 .demo-card > p:last-child { margin-top: auto; padding-top: 0.25rem; margin-bottom: 0;

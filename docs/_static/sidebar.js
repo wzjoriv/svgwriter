@@ -13,12 +13,22 @@
     document.head.appendChild(rules);
   }
 
+  // Before leaving: the sidebar's scroll and, for a sidebar link, where that link sat, so the next page puts
+  // the same link at the same height.
   function watch() {
     const scroller = document.querySelector(".sidebar-scroll");
     if (!scroller) return;
-    const save = () => sessionStorage.setItem("svgwriter-sidebar-scroll", String(scroller.scrollTop));
-    scroller.addEventListener("scroll", save, { passive: true });
-    window.addEventListener("pagehide", save);
+    let clicked = null;
+    scroller.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (link) {
+        clicked = { href: link.href, offset: link.getBoundingClientRect().top - scroller.getBoundingClientRect().top };
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      const state = { top: scroller.scrollTop, href: clicked && clicked.href, offset: clicked && clicked.offset };
+      sessionStorage.setItem("svgwriter-sidebar", JSON.stringify(state));
+    });
   }
 
   if (document.readyState === "loading") {

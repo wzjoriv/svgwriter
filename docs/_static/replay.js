@@ -48,6 +48,14 @@
       restart(el);
     });
     host.appendChild(button);
+    const pin = () => {
+      const box = el.getBoundingClientRect();
+      const outer = host.getBoundingClientRect();
+      button.style.top = `${box.top - outer.top + 6}px`;
+      button.style.right = `${outer.right - box.right + 6}px`;
+    };
+    pin();
+    if ("ResizeObserver" in window) new ResizeObserver(pin).observe(host);
   };
 
   const observer = "IntersectionObserver" in window && !reduced
