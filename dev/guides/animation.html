@@ -857,6 +857,94 @@ is over the trigger (<code class="docutils literal notranslate"><span class="pre
 </div></figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.interactions.list()</span></code> lists the interactions, and packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interaction</span></code>
 entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
+<section id="a-time-slider">
+<h3>A time slider<a class="headerlink" href="#a-time-slider" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">knob.interact.scrub(track)</span></code> makes any element the knob of a time slider: it travels along <code class="docutils literal notranslate"><span class="pre">track</span></code> as the
+drawing plays, and dragging it moves the drawing to that moment. <code class="docutils literal notranslate"><span class="pre">steps=</span></code> makes it snap to that many stops (both
+ends count), <code class="docutils literal notranslate"><span class="pre">axis=&quot;y&quot;</span></code> runs it down a vertical track, <code class="docutils literal notranslate"><span class="pre">duration=</span></code> sets the seconds the track covers (by default up
+to the end of the last animation), and <code class="docutils literal notranslate"><span class="pre">rest=</span></code> the moment still pictures show:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">230</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">ball</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">ball</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"cx"</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">210</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
+<span class="n">track</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">knob</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">track</span><span class="o">.</span><span class="n">center_left</span><span class="p">)</span>
+<span class="n">knob</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">scrub</span><span class="p">(</span><span class="n">track</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"player.html"</span><span class="p">)</span>  <span class="c1"># drag the knob; arrow keys step and Space plays or pauses</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="230" height="90" viewBox="0 0 230 90" version="1.1">
+  <circle cx="20" cy="30" r="10" fill="tomato">
+    <animate attributeName="cx" begin="0s" dur="2s" repeatCount="indefinite" fill="freeze" values="20;210"/>
+    <set data-scrub-stop="0" attributeName="cx" begin="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="20"/>
+    <set data-scrub-stop="1" attributeName="cx" begin="s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="43.75"/>
+    <set data-scrub-stop="2" attributeName="cx" begin="s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="67.5"/>
+    <set data-scrub-stop="3" attributeName="cx" begin="s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="91.25"/>
+    <set data-scrub-stop="4" attributeName="cx" begin="s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="115"/>
+    <set data-scrub-stop="5" attributeName="cx" begin="s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="138.75"/>
+    <set data-scrub-stop="6" attributeName="cx" begin="s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="162.5"/>
+    <set data-scrub-stop="7" attributeName="cx" begin="s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="186.25"/>
+    <set data-scrub-stop="8" attributeName="cx" begin="s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" end="s79ecfc_circle1_stops.mousedown" to="209.905"/>
+  </circle>
+  <rect id="s79ecfc_rect1" x="0" y="0" width="200" height="6" rx="3" fill="lightgray" transform="translate(10 64)"/>
+  <circle id="s79ecfc_circle1" cx="0" cy="0" r="8" fill="teal" transform="translate(10 67)" data-scrub-track="#s79ecfc_rect1" data-scrub-axis="x" data-scrub-begin="0" data-scrub-duration="2" data-scrub-steps="9" data-scrub-loop="">
+    <animateTransform attributeName="transform" values="0 0;200 0" additive="sum" begin="0s" dur="2s" repeatCount="indefinite" fill="freeze" type="translate"/>
+    <animateTransform data-scrub-stop="0" attributeName="transform" values="10 67" additive="replace" begin="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="1" attributeName="transform" values="35 67" additive="replace" begin="s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="2" attributeName="transform" values="60 67" additive="replace" begin="s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="3" attributeName="transform" values="85 67" additive="replace" begin="s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="4" attributeName="transform" values="110 67" additive="replace" begin="s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="5" attributeName="transform" values="135 67" additive="replace" begin="s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="6" attributeName="transform" values="160 67" additive="replace" begin="s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="7" attributeName="transform" values="185 67" additive="replace" begin="s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+    <animateTransform data-scrub-stop="8" attributeName="transform" values="209.9 67" additive="replace" begin="s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" end="s79ecfc_circle1_stops.mousedown" type="translate"/>
+  </circle>
+  <g id="s79ecfc_circle1_stops" data-scrub-stop="all">
+    <rect id="s79ecfc_circle1_stop0" x="10" y="59" width="12.5" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop1" x="22.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop2" x="47.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop3" x="72.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop4" x="97.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop5" x="122.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop6" x="147.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop7" x="172.5" y="59" width="25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_stop8" x="197.5" y="59" width="12.5" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="s79ecfc_circle1_next0" x="2" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="0" attributeName="visibility" begin="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s" end="s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next1" x="27" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="1" attributeName="visibility" begin="s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next2" x="52" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="2" attributeName="visibility" begin="s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next3" x="77" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="3" attributeName="visibility" begin="s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next4" x="102" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="4" attributeName="visibility" begin="s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next5" x="127" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="5" attributeName="visibility" begin="s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next6" x="152" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="6" attributeName="visibility" begin="s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next7" x="177" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="7" attributeName="visibility" begin="s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" to="visible"/>
+    </rect>
+    <rect id="s79ecfc_circle1_next8" x="202" y="59" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+      <set data-scrub-stop="8" attributeName="visibility" begin="s79ecfc_circle1_stop8.click+0.001s; s79ecfc_circle1_next7.click+0.001s" end="s79ecfc_circle1_stop0.click+0.001s; s79ecfc_circle1_next8.click+0.001s; s79ecfc_circle1_stop1.click+0.001s; s79ecfc_circle1_next0.click+0.001s; s79ecfc_circle1_stop2.click+0.001s; s79ecfc_circle1_next1.click+0.001s; s79ecfc_circle1_stop3.click+0.001s; s79ecfc_circle1_next2.click+0.001s; s79ecfc_circle1_stop4.click+0.001s; s79ecfc_circle1_next3.click+0.001s; s79ecfc_circle1_stop5.click+0.001s; s79ecfc_circle1_next4.click+0.001s; s79ecfc_circle1_stop6.click+0.001s; s79ecfc_circle1_next5.click+0.001s; s79ecfc_circle1_stop7.click+0.001s; s79ecfc_circle1_next6.click+0.001s" to="visible"/>
+    </rect>
+  </g>
+</svg>
+</div></figure>
+<p>Each output does what it can. Web pages and notebooks add a small fixed script (you write none) that drags the
+knob and sets the drawing’s clock; a press on the track jumps there. The plain SVG has no script: clicking the
+track jumps to the nearest stop and holds it, clicking the knob steps to the next one, and pressing shows the
+file playing on its own clock. Still images, PDF and video show the knob at rest. <code class="docutils literal notranslate"><span class="pre">target=</span></code> limits the plain
+SVG’s stops to one animated part of the drawing, since each stop holds a copy of every animated value.</p>
+</section>
 </section>
 <section id="component-parameters">
 <h2>Component parameters<a class="headerlink" href="#component-parameters" title="Link to this heading">¶</a></h2>
@@ -869,7 +957,7 @@ work as for the presets above; see <a class="reference internal" href="component
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
 </figure>
 </section>
 <section id="presets-of-your-own">
@@ -899,9 +987,9 @@ returns the motion so calls chain:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-14-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-15-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-14-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-14-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-15-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -980,7 +1068,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -993,8 +1081,8 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-17-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-18-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -1010,7 +1098,7 @@ bends more) played linearly; <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-18-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-19-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -1025,7 +1113,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-20-0.svg" />
 </figure>
 <p>Animations started by events play in <code class="docutils literal notranslate"><span class="pre">doc.snapshot</span></code> too once you say what the viewer did: <code class="docutils literal notranslate"><span class="pre">events=</span></code> lists
 <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">event,</span> <span class="pre">seconds)</span></code>, where <em>where</em> is an element, its id or a page point. A point goes to the topmost
@@ -1047,7 +1135,7 @@ so the element it leaves gets <code class="docutils literal notranslate"><span c
     <animate attributeName="opacity" begin="s5d5064_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
   </circle>
 </svg>
-</div><img alt="What the code above draws" src="../_images/guides-animation-20-1.svg" />
+</div><img alt="What the code above draws" src="../_images/guides-animation-21-1.svg" />
 </figcaption>
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
@@ -1073,7 +1161,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-22-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">step</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.ops.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -1113,9 +1201,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-22-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-22-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-22-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-23-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-23-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-23-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
@@ -1185,7 +1273,10 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 <li><a class="reference internal" href="#letters-words-lines-and-strokes">Letters, words, lines and strokes</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#started-by-a-click-or-hover">Started by a click or hover</a></li>
+<li><a class="reference internal" href="#started-by-a-click-or-hover">Started by a click or hover</a><ul>
+<li><a class="reference internal" href="#a-time-slider">A time slider</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#component-parameters">Component parameters</a></li>
 <li><a class="reference internal" href="#presets-of-your-own">Presets of your own</a></li>
 <li><a class="reference internal" href="#easing">Easing</a></li>

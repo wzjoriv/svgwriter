@@ -96,7 +96,7 @@ Outputs: true-size PDF, 300 dpi PNG and SVG · [Notebook](https://github.com/wzj
 
 A weather app concept: phone screens with drawn icons, a week of temperature range bars and a rain radar, an hourly chart with rain on a second axis, and a 3D height-field map colored by temperature with its towns pinned on it. Rain falls and drifts on a seamless loop.
 
-Outputs: animated SVG, GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
+Outputs: animated SVG, web page (drag the radar's time line), GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
 :::
 
 ::::

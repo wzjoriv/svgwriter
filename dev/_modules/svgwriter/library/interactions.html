@@ -466,16 +466,16 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.interactions</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Ready-made interactions: ``el.interact.button()``, ``el.interact.elevate()``, ``trigger.interact.reveal(tooltip)``;</span>
-<span class="sd">add your own with ``@svg.registry.interaction``.</span>
+<span class="sd">Ready-made interactions: ``el.interact.button()``, ``el.interact.elevate()``, ``trigger.interact.reveal(tooltip)``,</span>
+<span class="sd">``knob.interact.scrub(track=slider)``; add your own with ``@svg.registry.interaction``.</span>
 
-<span class="sd">Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1; still images, PDF and video</span>
-<span class="sd">show the resting state.</span>
+<span class="sd">Interactions use hover styles and event-started SMIL only, so files stay plain SVG 1.1 (a scrub adds a page script</span>
+<span class="sd">in HTML and notebook outputs); still images, PDF and video show the resting state.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._hover</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_hover_style</span> <span class="k">as</span> <span class="n">_add_hover_style</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">unit_fraction</span> <span class="k">as</span> <span class="n">_unit_fraction</span>
@@ -502,8 +502,8 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"brighten"</span><span class="p">,</span> <span class="s2">"button"</span><span class="p">,</span> <span class="s2">"elevate"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"halo"</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">,</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"lift"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"reveal"</span><span class="p">,</span> <span class="s2">"tilt"</span><span class="p">,</span> <span class="s2">"underline"</span><span class="p">,</span>
-           <span class="s2">"zoom"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"brighten"</span><span class="p">,</span> <span class="s2">"button"</span><span class="p">,</span> <span class="s2">"elevate"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"halo"</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">,</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"lift"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"reveal"</span><span class="p">,</span> <span class="s2">"scrub"</span><span class="p">,</span> <span class="s2">"tilt"</span><span class="p">,</span>
+           <span class="s2">"underline"</span><span class="p">,</span> <span class="s2">"zoom"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="hover">
@@ -851,6 +851,86 @@
 <span class="sd">    ('rotate', '-6 40 40')</span>
 <span class="sd">    """</span>
     <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="scrub">
+<a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.scrub">[docs]</a>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">scrub</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">track</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+          <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+          <span class="n">rest</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Drag the element along *track* to move through the animation, like the time slider of a player.</span>
+
+<span class="sd">    The element is the knob: it travels along *track* as the document plays, and dragging it (or pressing the</span>
+<span class="sd">    track) sets the document clock to the matching moment. Each output does what it can:</span>
+
+<span class="sd">    - HTML pages (``doc.save("page.html")``) and notebooks: a real drag, a press on the track jumps there, arrow keys</span>
+<span class="sd">      step while the knob has focus and Space plays or pauses. A fixed script in the page does it, so the drawing</span>
+<span class="sd">      itself holds no code.</span>
+<span class="sd">    - Plain SVG: without script, the file plays with the knob moving along; clicking a part of the track jumps to</span>
+<span class="sd">      that stop and holds there, clicking the knob then steps to the next stop, and while the knob is pressed the</span>
+<span class="sd">      file plays on its own clock.</span>
+<span class="sd">    - Still images, PDF and video: the knob rests at *rest* (the start by default).</span>
+
+<span class="sd">    Call it once the drawing is laid out: the track is measured where it is, and the knob moves to its resting</span>
+<span class="sd">    place on it (a knob that a layout places, such as a child of a stack, must already be there).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The knob.</span>
+<span class="sd">    track : Element</span>
+<span class="sd">        What the knob slides along, in the same drawing; its box gives the start and the end.</span>
+<span class="sd">    axis : {"x", "y"}, optional</span>
+<span class="sd">        The direction the knob travels: across or down. Defaults to "x".</span>
+<span class="sd">    target : Element, optional</span>
+<span class="sd">        Limit the plain-SVG stops to the animations of this part of the drawing (they hold a copy of each animated</span>
+<span class="sd">        value per stop), and take the track's length from them. Defaults to None, the whole document.</span>
+<span class="sd">    begin : float, optional</span>
+<span class="sd">        Seconds of the animation at the start of the track. Defaults to 0.</span>
+<span class="sd">    duration : float, optional</span>
+<span class="sd">        Seconds the track covers from *begin*. Defaults to None: up to the end of the last animation of *target*</span>
+<span class="sd">        (or of the document) when the scrub is made.</span>
+<span class="sd">    steps : int, optional</span>
+<span class="sd">        Stops the knob snaps to, both ends included (``steps=3`` stops at the start, the middle and the end).</span>
+<span class="sd">        Defaults to None: it moves freely, and the plain SVG has 9 stops.</span>
+<span class="sd">    rest : float, optional</span>
+<span class="sd">        Seconds the knob shows in still pictures, and where HTML pages open, paused. Defaults to None: stills show</span>
+<span class="sd">        the start and pages play.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If *axis* is not "x" or "y", *steps* is not a whole number of 2 or more, the knob and track are not in one</span>
+<span class="sd">        drawing, the track has no length along *axis*, nothing is animated and no *duration* is given, *rest*</span>
+<span class="sd">        is outside the track's time, the knob is a scrub already, or a layout places the knob away from its rest.</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If *track* is not an element.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    svgwriter.Document.snapshot : The drawing at one moment, as stills show it.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=200, height=60)</span>
+<span class="sd">    &gt;&gt;&gt; ball = doc.circle(20, 20, 8, fill="tomato")</span>
+<span class="sd">    &gt;&gt;&gt; _ = ball.animate.tween("cx", 20, 180, duration=2)</span>
+<span class="sd">    &gt;&gt;&gt; slider = doc.rect(20, 44, 160, 4, rx=2, fill="lightgray", id="slider")</span>
+<span class="sd">    &gt;&gt;&gt; knob = doc.circle(20, 46, 6, fill="teal", id="knob").interact.scrub(slider, steps=5)</span>
+<span class="sd">    &gt;&gt;&gt; knob.get("data-scrub-track"), knob.get("data-scrub-duration"), knob.get("data-scrub-steps")</span>
+<span class="sd">    ('#slider', '2', '5')</span>
+<span class="sd">    &gt;&gt;&gt; "setCurrentTime" in doc.export("html")</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; doc.snapshot(1, events=[((100, 46), "click", 0.5)])[0].get("cx")  # a click mid-track holds the middle stop</span>
+<span class="sd">    '100'</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._scrub</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_scrub</span>
+
+    <span class="n">add_scrub</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">track</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">rest</span><span class="o">=</span><span class="n">rest</span><span class="p">)</span></div>
+
 
 
 <span class="n">get</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>
