@@ -1,0 +1,1004 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Images and pixels" href="images.html"><link rel="prev" title="Color and themes" href="../sections/color.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Colors - svgwriter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">svgwriter</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">2.49.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">Course overview</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/01_basics/index.html">Module 1: Basics</a><input aria-label="Toggle navigation of Module 1: Basics" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/01_first_drawing/index.html">1.1 Your first drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/02_units/index.html">1.2 Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/03_transforms/index.html">1.3 Transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/04_alignment/index.html">1.4 Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/01_basics/05_project_name_badge/index.html">1.5 Project: a name badge</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_color_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/01_paint/index.html">3.1 Paint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/02_colors/index.html">3.2 Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/03_color_spaces/index.html">3.3 Color spaces and profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/04_themes/index.html">3.4 Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/05_custom_themes/index.html">3.5 Custom themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/03_color_and_style/06_project_themed_card/index.html">3.6 Project: a themed card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/04_images_and_effects/index.html">Module 4: Images and effects</a><input aria-label="Toggle navigation of Module 4: Images and effects" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/01_pixels/index.html">4.1 Pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/02_photos/index.html">4.2 Photos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/03_photo_colors/index.html">4.3 Photo colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/04_photo_editing/index.html">4.4 Photo editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/05_filters/index.html">4.5 Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/06_presets/index.html">4.6 Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/07_effects/index.html">4.7 Effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/04_images_and_effects/08_project_photo_poster/index.html">4.8 Project: a photo poster</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/05_text/index.html">Module 5: Text</a><input aria-label="Toggle navigation of Module 5: Text" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/01_typography/index.html">5.1 Typography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/02_text_blocks/index.html">5.2 Text blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/03_variable_fonts/index.html">5.3 Fonts and variable fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/04_making_fonts/index.html">5.4 Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/05_math/index.html">5.5 Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/05_text/06_project_book_cover/index.html">5.6 Project: a book cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/06_layout/index.html">Module 6: Layout</a><input aria-label="Toggle navigation of Module 6: Layout" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/01_animation/index.html">7.1 Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/02_per_frame/index.html">7.2 Per-frame animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/03_scenes/index.html">7.3 Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/04_explainer_video/index.html">7.4 Make a short explainer video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/07_motion/05_project_animated_title/index.html">7.5 Project: an animated title</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/08_3d/index.html">Module 8: 3D</a><input aria-label="Toggle navigation of Module 8: 3D" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/01_first_scene/index.html">8.1 Your first 3D scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/02_cameras_and_labels/index.html">8.2 Cameras, materials and labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/03_layout_3d/index.html">8.3 Layout in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/08_3d/04_project_podium/index.html">8.4 Project: a podium</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/09_interactivity/index.html">Module 9: Interactivity</a><input aria-label="Toggle navigation of Module 9: Interactivity" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/01_live_preview/index.html">9.1 Live preview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/02_events/index.html">9.2 Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/09_interactivity/03_widgets/index.html">9.3 Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/10_export_and_interop/index.html">Module 10: Export and interop</a><input aria-label="Toggle navigation of Module 10: Export and interop" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/01_formats/index.html">10.1 Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/02_print_sizes/index.html">10.2 Print sizes and units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/03_powerpoint/index.html">10.3 PowerPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/04_import/index.html">10.4 Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/05_batches/index.html">10.5 Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/10_export_and_interop/06_project_slide_deck/index.html">10.6 Project: a slide deck</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/11_data_graphics/index.html">Module 11: Data graphics</a><input aria-label="Toggle navigation of Module 11: Data graphics" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/01_diagrams/index.html">11.1 Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/02_charts/index.html">11.2 Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/11_data_graphics/03_maps/index.html">11.3 Maps</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/12_capstone/index.html">Module 12: Capstone</a><input aria-label="Toggle navigation of Module 12: Capstone" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/01_project_files/index.html">12.1 Project files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/02_logo/index.html">12.2 Logo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/12_capstone/03_project_brand_kit/index.html">12.3 Project: a brand kit</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Place, transform and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3d.html">3D scenes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Make a font</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" checked="" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets: controls on a drawing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="extending/drawing.html">Shapes, presets, fonts and themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extending/motion.html">Animations, events and interpolators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extending/formats.html">Formats, converters and renderers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extending/project-presets.html">Project presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extending/packages.html">Write an extension</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/formats.html">Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clipboard.html">Clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/math.html">Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/scene3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/colors.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/colors.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="colors">
+<h1>Colors<a class="headerlink" href="#colors" title="Link to this heading">¶</a></h1>
+<p>Colors are <a class="reference internal" href="../reference/color.html#svgwriter.Color" title="svgwriter.Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> values. The usual ones are sRGB, with red, green, blue and alpha as
+floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>; others keep the channels of their own space: CSS spaces such as
+OKLCH, CMYK ink and ICC profile colors (see <a class="reference internal" href="#ink-and-profile-colors">Ink and profile colors</a>).
+Anything that takes a color also takes a name, CSS text or a 3/4-tuple or array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">swatches</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">185</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">swatches</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">185</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ddd"</span><span class="p">)</span>                     <span class="c1"># something behind, so the alpha shows</span>
+<span class="n">swatches</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">swatches</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ff6347cc"</span><span class="p">)</span>
+<span class="n">swatches</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"rgba(255, 99, 71, 0.8)"</span><span class="p">)</span>
+<span class="n">swatches</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.39</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">))</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">71</span><span class="p">)</span>          <span class="c1"># 0..255 values are explicit</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">rgba</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">lighten</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"navy"</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-0-0.svg" />
+</figure>
+<p>Tuples are always <code class="docutils literal notranslate"><span class="pre">0..1</span></code>; a value above 1 raises and points to <code class="docutils literal notranslate"><span class="pre">Color.from_uint8</span></code>. SVG 1.1 has no alpha
+in colors, so a translucent <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code> or <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> also writes the matching
+<code class="docutils literal notranslate"><span class="pre">*-opacity</span></code> attribute:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)))</span>     <span class="c1"># fill="#ff0000" fill-opacity="0.5"</span>
+</pre></div>
+</div>
+<section id="named-colors">
+<h2>Named colors<a class="headerlink" href="#named-colors" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.colors</span></code> is the catalog of every CSS color name as a <code class="docutils literal notranslate"><span class="pre">Color</span></code>, so an editor completes them and they can be
+adjusted like any color: <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.rebeccapurple</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato.lighten(0.2)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.colors.list()</span></code> gives the names, <code class="docutils literal notranslate"><span class="pre">svg.colors.get(name)</span></code> looks one up from a variable (an unknown name suggests
+the closest) and <code class="docutils literal notranslate"><span class="pre">svg.colors.swatches()</span></code> is a sheet of them all. Strings keep working: <code class="docutils literal notranslate"><span class="pre">fill=&quot;tomato&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fill=svg.colors.tomato</span></code> write the same file.</p>
+</section>
+<section id="css-color-4-text">
+<h2>CSS Color 4 text<a class="headerlink" href="#css-color-4-text" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Color.from_string</span></code> (and every color argument) reads the CSS Color 4 functions and converts them to sRGB:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Syntax</p></th>
+<th class="head"><p>Channels</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rgb(255</span> <span class="pre">0</span> <span class="pre">0</span> <span class="pre">/</span> <span class="pre">50%)</span></code>, <code class="docutils literal notranslate"><span class="pre">rgba(255,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0.5)</span></code></p></td>
+<td><p>numbers are 0..255, percentages 0..100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hsl(120</span> <span class="pre">100%</span> <span class="pre">50%)</span></code>, <code class="docutils literal notranslate"><span class="pre">hsv(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">hwb(120</span> <span class="pre">20%</span> <span class="pre">30%)</span></code></p></td>
+<td><p>hue (<code class="docutils literal notranslate"><span class="pre">deg</span></code>, <code class="docutils literal notranslate"><span class="pre">rad</span></code>, <code class="docutils literal notranslate"><span class="pre">grad</span></code>, <code class="docutils literal notranslate"><span class="pre">turn</span></code>), then percentages</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lab(54.29</span> <span class="pre">80.8</span> <span class="pre">69.89)</span></code>, <code class="docutils literal notranslate"><span class="pre">lch(54.29</span> <span class="pre">106.84</span> <span class="pre">40.85)</span></code></p></td>
+<td><p>CIE Lab/LCH on a D50 white</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">oklab(0.628</span> <span class="pre">0.2249</span> <span class="pre">0.1258)</span></code>, <code class="docutils literal notranslate"><span class="pre">oklch(62.8%</span> <span class="pre">0.2577</span> <span class="pre">29.23)</span></code></p></td>
+<td><p>OKLab/OKLCH</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color(display-p3</span> <span class="pre">1</span> <span class="pre">0</span> <span class="pre">0)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">srgb</span></code>, <code class="docutils literal notranslate"><span class="pre">srgb-linear</span></code>, <code class="docutils literal notranslate"><span class="pre">display-p3</span></code>, <code class="docutils literal notranslate"><span class="pre">a98-rgb</span></code>, <code class="docutils literal notranslate"><span class="pre">rec2020</span></code>, <code class="docutils literal notranslate"><span class="pre">xyz</span></code>/<code class="docutils literal notranslate"><span class="pre">xyz-d65</span></code>, <code class="docutils literal notranslate"><span class="pre">xyz-d50</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">device-cmyk(0</span> <span class="pre">1</span> <span class="pre">1</span> <span class="pre">0)</span></code></p></td>
+<td><p>naive CMYK with no profile</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Comma and space-separated forms both work, <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">alpha</span></code> sets the opacity and <code class="docutils literal notranslate"><span class="pre">none</span></code> is a zero channel.
+For press-accurate CMYK use an ICC profile: a trailing <code class="docutils literal notranslate"><span class="pre">icc-color(...)</span></code> is kept with the color.</p>
+</section>
+<section id="wide-gamut-colors-keep-their-space">
+<h2>Wide-gamut colors keep their space<a class="headerlink" href="#wide-gamut-colors-keep-their-space" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">hex</span></code>, <code class="docutils literal notranslate"><span class="pre">rgba</span></code> and the SVG output are always sRGB, so colors outside its gamut (most of Display P3,
+Rec. 2020 and high-chroma OKLCH) are clipped there. The color itself is not: a color parsed from
+<code class="docutils literal notranslate"><span class="pre">lab()</span></code>, <code class="docutils literal notranslate"><span class="pre">lch()</span></code>, <code class="docutils literal notranslate"><span class="pre">oklab()</span></code>, <code class="docutils literal notranslate"><span class="pre">oklch()</span></code> or <code class="docutils literal notranslate"><span class="pre">color(&lt;space&gt;</span> <span class="pre">...)</span></code> keeps its space and exact channels, and
+mixing, tints, shades, differences and <code class="docutils literal notranslate"><span class="pre">to_css</span></code> start from them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">green</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"color(display-p3 0 1 0)"</span><span class="p">)</span>
+<span class="n">green</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">green</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">green</span><span class="o">.</span><span class="n">in_gamut</span>            <span class="c1"># ('#00ff00', 'display-p3', False)</span>
+<span class="n">green</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">channels</span>                        <span class="c1"># exact OKLCH channels, unclipped</span>
+<span class="n">green</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">)</span>   <span class="c1"># 'color(display-p3 0.5 1 0.5)'</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">145</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>         <span class="c1"># build one directly</span>
+</pre></div>
+</div>
+<p>Spaces are <code class="docutils literal notranslate"><span class="pre">srgb</span></code>, <code class="docutils literal notranslate"><span class="pre">srgb-linear</span></code>, <code class="docutils literal notranslate"><span class="pre">display-p3</span></code>, <code class="docutils literal notranslate"><span class="pre">a98-rgb</span></code>, <code class="docutils literal notranslate"><span class="pre">rec2020</span></code>, <code class="docutils literal notranslate"><span class="pre">xyz-d65</span></code>, <code class="docutils literal notranslate"><span class="pre">xyz-d50</span></code>, <code class="docutils literal notranslate"><span class="pre">lab</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lch</span></code>, <code class="docutils literal notranslate"><span class="pre">oklab</span></code> and <code class="docutils literal notranslate"><span class="pre">oklch</span></code>. Colors given in sRGB (names, hex, <code class="docutils literal notranslate"><span class="pre">rgb()</span></code>, <code class="docutils literal notranslate"><span class="pre">hsl()</span></code>, tuples) carry no
+<code class="docutils literal notranslate"><span class="pre">source</span></code> and behave exactly as plain sRGB values; conversions are cached.</p>
+<p><code class="docutils literal notranslate"><span class="pre">to_css(space)</span></code> writes CSS text in any of those spaces, plus <code class="docutils literal notranslate"><span class="pre">hsl</span></code> and <code class="docutils literal notranslate"><span class="pre">hwb</span></code>; the default <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> gives
+the name, hex or <code class="docutils literal notranslate"><span class="pre">rgba(...)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">c</span><span class="o">.</span><span class="n">to_css</span><span class="p">(),</span> <span class="n">c</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">)</span>
+<span class="c1"># ('tomato', 'oklch(0.696 0.196 32.321)', 'color(display-p3 0.9283 0.4286 0.3199)')</span>
+</pre></div>
+</div>
+</section>
+<section id="adjusting-colors">
+<h2>Adjusting colors<a class="headerlink" href="#adjusting-colors" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"#0f766e"</span><span class="p">)</span>
+<span class="n">c</span><span class="o">.</span><span class="n">lighten</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">darken</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>          <span class="c1"># HSL lightness</span>
+<span class="n">c</span><span class="o">.</span><span class="n">saturate</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">desaturate</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>     <span class="c1"># HSL saturation</span>
+<span class="n">c</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">complement</span><span class="p">()</span>        <span class="c1"># HSL hue</span>
+<span class="n">c</span><span class="o">.</span><span class="n">grayscale</span><span class="p">(),</span> <span class="n">c</span><span class="o">.</span><span class="n">invert</span><span class="p">()</span>              <span class="c1"># same perceived lightness; negative</span>
+<span class="n">c</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.3</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span>              <span class="c1"># mixed with white or black in OKLab</span>
+<span class="n">c</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>     <span class="c1"># mixed in OKLCH (see Mixing spaces below)</span>
+<span class="n">c</span><span class="o">.</span><span class="n">posterize</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">sepia</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>           <span class="c1"># 4 levels per channel; the CSS sepia() filter</span>
+<span class="n">c</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mf">2.2</span><span class="p">)</span>                           <span class="c1"># every channel to a power, as feFuncX type="gamma"</span>
+<span class="n">c</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span><span class="s2">"white"</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">is_dark</span>         <span class="c1"># WCAG ratio; whether white text reads better</span>
+<span class="n">c</span><span class="o">.</span><span class="n">readable</span><span class="p">()</span>                           <span class="c1"># black or white, whichever has more contrast on c</span>
+<span class="n">c</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"#0f7a70"</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"#0f7a70"</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="s2">"2000"</span><span class="p">)</span>   <span class="c1"># OKLab distance; CIEDE2000</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">lighten</span></code> and <code class="docutils literal notranslate"><span class="pre">darken</span></code> move HSL lightness: they reach pure white and black at the ends and keep the hue,
+which is what palettes expect. <code class="docutils literal notranslate"><span class="pre">tint</span></code> and <code class="docutils literal notranslate"><span class="pre">shade</span></code> mix with white or black in OKLab instead: white and
+black lie on OKLab’s neutral axis, so the OKLab hue stays exactly the same and lightness changes in
+perceptually even steps.</p>
+</section>
+<section id="mixing-spaces">
+<h2>Mixing spaces<a class="headerlink" href="#mixing-spaces" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mix</span></code> interpolates in any space CSS <code class="docutils literal notranslate"><span class="pre">color-mix()</span></code> knows, by the same names (<code class="docutils literal notranslate"><span class="pre">-</span></code> or <code class="docutils literal notranslate"><span class="pre">_</span></code>): <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> (the
+default), <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&quot;xyz-d65&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d50&quot;</span></code>, and the polar spaces <code class="docutils literal notranslate"><span class="pre">&quot;hsl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hwb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lch&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, where the hue
+travels round the color wheel. <code class="docutils literal notranslate"><span class="pre">to_css(space=)</span></code> takes the same names. The space changes the colors
+in between, not the ends:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spaces</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"srgb-linear"</span><span class="p">,</span> <span class="s2">"oklab"</span><span class="p">,</span> <span class="s2">"lab"</span><span class="p">,</span> <span class="s2">"oklch"</span><span class="p">,</span> <span class="s2">"lch"</span><span class="p">,</span> <span class="s2">"hsl"</span><span class="p">]</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">330</span><span class="p">,</span> <span class="mi">24</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">spaces</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">space</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">spaces</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">24</span> <span class="o">*</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">15</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">11</span><span class="p">):</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">step</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="n">space</span><span class="p">)</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">90</span> <span class="o">+</span> <span class="mi">22</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="mi">24</span> <span class="o">*</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-5-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> averages the channels and dips into a dull purple; <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code> mixes light as it adds
+physically, so the middle is brighter; <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code> gives perceptually even steps. Polar spaces keep the
+colors saturated because chroma, not the channels, is averaged.</p>
+<p>In a polar space, <code class="docutils literal notranslate"><span class="pre">hue=</span></code> picks which way round the wheel the hue goes, as CSS hue interpolation methods
+do: <code class="docutils literal notranslate"><span class="pre">&quot;shorter&quot;</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">&quot;longer&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;increasing&quot;</span></code> (degrees only go up) or <code class="docutils literal notranslate"><span class="pre">&quot;decreasing&quot;</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">red</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="n">red</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"hsl"</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>                   <span class="c1"># '#ff00ff': 0 to 240 degrees the short way, by 300</span>
+<span class="n">red</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"hsl"</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">"longer"</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>     <span class="c1"># '#00ff00': the long way, by 120</span>
+</pre></div>
+</div>
+<p>A gray has no hue, so mixing with white, black or a gray keeps the other color’s hue and only
+changes lightness and chroma, as in CSS.</p>
+<p><code class="docutils literal notranslate"><span class="pre">delta</span></code> is the Euclidean distance in OKLab (about 0.02 is just noticeable); <code class="docutils literal notranslate"><span class="pre">formula=&quot;2000&quot;</span></code> is the
+CIEDE2000 formula on CIE Lab, the standard in print and color science (about 1 is just noticeable).</p>
+</section>
+<section id="ink-and-profile-colors">
+<h2>Ink and profile colors<a class="headerlink" href="#ink-and-profile-colors" title="Link to this heading">¶</a></h2>
+<p>A color for print is ink, not light: <code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> holds cyan, magenta, yellow and black, <code class="docutils literal notranslate"><span class="pre">1</span></code> being
+full ink, and <code class="docutils literal notranslate"><span class="pre">profile=</span></code> holds the values of a press’s ICC profile, with the channel names the profile
+gives (a spot ink such as <code class="docutils literal notranslate"><span class="pre">&quot;PANTONE</span> <span class="pre">185</span> <span class="pre">C&quot;</span></code> included). These colors keep their ink values: they are
+converted only when you ask with <code class="docutils literal notranslate"><span class="pre">to()</span></code>, and every output that can carry ink writes them as they are.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span>
+
+<span class="n">ink</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">)</span>
+<span class="n">black</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ink</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">ink</span><span class="p">[</span><span class="s2">"k"</span><span class="p">],</span> <span class="n">ink</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>                    <span class="c1"># cmyk 0.0 and the sRGB preview</span>
+<span class="n">press</span> <span class="o">=</span> <span class="n">Profile</span><span class="p">(</span><span class="s2">"Coated CMYK"</span><span class="p">)</span>                          <span class="c1"># or open("press.icc", "rb").read()</span>
+<span class="n">proofed</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">proofed</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">proofed</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">black</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">black</span><span class="o">.</span><span class="n">lighten</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span>   <span class="c1"># tints stay on the black plate</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">ink</span><span class="p">),</span> <span class="n">ink</span><span class="o">.</span><span class="n">svg_value</span><span class="p">())</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Arithmetic (<code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code>) works on the ink values themselves and needs both sides in one space; a color
+in another space raises with a hint to convert it first.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lighten</span></code>, <code class="docutils literal notranslate"><span class="pre">darken</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code> and the other perceptual operations work in OKLab and bring the result
+back into the color’s space. A color that is black ink only stays black ink only.</p></li>
+<li><p>Equality compares the space and the values (to 9 decimals), so ink equal on screen but on different
+plates is not equal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hex</span></code>, <code class="docutils literal notranslate"><span class="pre">rgb</span></code> and the other sRGB properties are the preview: plain <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> is shown through the
+built-in “Coated CMYK” press of LittleCMS, and a profile color through its own profile.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str(color)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_css()</span></code> write the color’s own space, such as <code class="docutils literal notranslate"><span class="pre">device-cmyk(0</span> <span class="pre">0.6</span> <span class="pre">0.9</span> <span class="pre">0)</span></code>.</p></li>
+<li><p>In SVG the paint holds the sRGB fallback, so every browser draws it, and the ink goes beside it:
+<code class="docutils literal notranslate"><span class="pre">fill=&quot;#f68733&quot;</span> <span class="pre">svgwriter:fill-ink=&quot;device-cmyk(0</span> <span class="pre">0.6</span> <span class="pre">0.9</span> <span class="pre">0)&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">icc-color(name,</span> <span class="pre">...)</span></code> with the
+profile embedded once as a <code class="docutils literal notranslate"><span class="pre">&lt;color-profile&gt;</span></code>. Opening the file gives the same colors back. A color in a
+<code class="docutils literal notranslate"><span class="pre">style</span></code> keeps the fallback alone. <code class="docutils literal notranslate"><span class="pre">save(...,</span> <span class="pre">plain=True)</span></code> writes the fallback alone.</p></li>
+</ul>
+</section>
+<section id="many-colors-at-once">
+<h2>Many colors at once<a class="headerlink" href="#many-colors-at-once" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> also holds many colors: pass one argument, a list of colors or an array of channels
+<code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> in a color space (<code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">4)</span></code> with alpha last), and the result has a <code class="docutils literal notranslate"><span class="pre">shape</span></code>, the leading
+axes. Alpha is kept apart from the channels, as in images, so <code class="docutils literal notranslate"><span class="pre">alpha=0.5</span></code> stays one float. <code class="docutils literal notranslate"><span class="pre">to</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lighten</span></code>, <code class="docutils literal notranslate"><span class="pre">darken</span></code> and <code class="docutils literal notranslate"><span class="pre">mix</span></code> work on the whole array at once and give the same colors as on single
+colors; other adjustments run color by color. Single colors broadcast against arrays, and weights
+and amounts may be arrays too. Indexing down to one color gives an ordinary <code class="docutils literal notranslate"><span class="pre">Color</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">palette</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"#ffd70080"</span><span class="p">])</span>
+<span class="n">ramp</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+<span class="n">lab</span> <span class="o">=</span> <span class="n">palette</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklab"</span><span class="p">)</span>                   <span class="c1"># channels in lab.channels, shape (3, 3)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ramp</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">palette</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">lab</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">has_alpha</span><span class="p">)</span>
+<span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ramp</span><span class="p">)</span>
+<span class="n">faded</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-8-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">np.asarray(colors)</span></code> gives the channels back, with alpha last when there is alpha. <code class="docutils literal notranslate"><span class="pre">fill=</span></code> and other
+attributes take one color; batches take a color array as a per-item <code class="docutils literal notranslate"><span class="pre">fill</span></code> or <code class="docutils literal notranslate"><span class="pre">stroke</span></code>.</p>
+<p>Gradients take a 1-D color array as their stops (alpha becomes <code class="docutils literal notranslate"><span class="pre">stop-opacity</span></code>), and <code class="docutils literal notranslate"><span class="pre">at(t)</span></code>
+samples a gradient, so any gradient works as a color map:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">from_colors</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"black"</span><span class="p">,</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">]),</span> <span class="n">offsets</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span> <span class="mi">48</span><span class="p">))</span>
+<span class="n">heatmap</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>       <span class="c1"># one color per value</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-9-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-9-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-colors-9-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-9-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+</section>
+<section id="shapes-channels-and-alpha">
+<h2>Shapes, channels and alpha<a class="headerlink" href="#shapes-channels-and-alpha" title="Link to this heading">¶</a></h2>
+<p>A color array behaves like a numpy array over its leading axes: <code class="docutils literal notranslate"><span class="pre">shape</span></code>, <code class="docutils literal notranslate"><span class="pre">ndim</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">len</span></code>,
+slices, fancy and boolean indexes, <code class="docutils literal notranslate"><span class="pre">reshape</span></code>, <code class="docutils literal notranslate"><span class="pre">ravel</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code>, <code class="docutils literal notranslate"><span class="pre">swapaxes</span></code>, <code class="docutils literal notranslate"><span class="pre">squeeze</span></code>, <code class="docutils literal notranslate"><span class="pre">expand_dims</span></code>,
+<code class="docutils literal notranslate"><span class="pre">copy</span></code> and <code class="docutils literal notranslate"><span class="pre">tolist</span></code>, and the numpy functions <code class="docutils literal notranslate"><span class="pre">np.flip</span></code>, <code class="docutils literal notranslate"><span class="pre">np.rot90</span></code>, <code class="docutils literal notranslate"><span class="pre">np.concatenate</span></code>, <code class="docutils literal notranslate"><span class="pre">np.stack</span></code>,
+<code class="docutils literal notranslate"><span class="pre">np.where</span></code>, <code class="docutils literal notranslate"><span class="pre">np.tile</span></code>, <code class="docutils literal notranslate"><span class="pre">np.repeat</span></code> and <code class="docutils literal notranslate"><span class="pre">np.broadcast_to</span></code> all return colors (joined colors take the
+first one’s space). Assigning into an index converts the colors into the array’s space. <code class="docutils literal notranslate"><span class="pre">mean</span></code> averages
+weighted by alpha (hues round the circle) and <code class="docutils literal notranslate"><span class="pre">unique</span></code> lists the distinct colors.</p>
+<p>An index that reaches past the leading axes reaches the channels and gives plain numbers:
+<code class="docutils literal notranslate"><span class="pre">colors[...,</span> <span class="pre">0]</span></code> reads the first channel and <code class="docutils literal notranslate"><span class="pre">colors[...,</span> <span class="pre">0]</span> <span class="pre">*=</span> <span class="pre">1.2</span></code> edits it in place. Channels also go
+by name in the array’s space (<code class="docutils literal notranslate"><span class="pre">colors[&quot;hue&quot;]</span></code> in OKLCH, <code class="docutils literal notranslate"><span class="pre">colors[&quot;r&quot;]</span></code> in sRGB), and <code class="docutils literal notranslate"><span class="pre">colors.channels</span></code> is
+the whole <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> array. Alpha stays apart: one float shared by every color stays a float through
+every operation, <code class="docutils literal notranslate"><span class="pre">colors.alpha[mask]</span> <span class="pre">=</span> <span class="pre">0.5</span></code> spreads it into an array when needed, and <code class="docutils literal notranslate"><span class="pre">compact()</span></code> folds
+a uniform array back into one float.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>
+<span class="n">grid</span><span class="p">[</span><span class="n">grid</span><span class="p">[</span><span class="s2">"l"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">navy</span>                 <span class="c1"># replace the darkest colors</span>
+<span class="n">grid</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">*=</span> <span class="mf">1.3</span>                                        <span class="c1"># more chroma everywhere</span>
+<span class="n">mirrored</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flip</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">average</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">image.color</span></code> is bound to the image’s pixels, so the same statements edit an image in place:
+<code class="docutils literal notranslate"><span class="pre">img.color[...,</span> <span class="pre">2]</span> <span class="pre">=</span> <span class="pre">0</span></code> removes blue, and <code class="docutils literal notranslate"><span class="pre">img.color.alpha</span> <span class="pre">=</span> <span class="pre">0.5</span></code> fades it.</p>
+</section>
+<section id="arithmetic-and-compositing">
+<h2>Arithmetic and compositing<a class="headerlink" href="#arithmetic-and-compositing" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code> work channel by channel in the left color’s space; a color on the right is
+converted to that space first. Numbers apply to every channel, an array whose last axis has three
+entries applies per channel, and any other array applies per color. Alpha always comes from the left
+color. Results may leave the space’s range (a brighter-than-white sRGB color, a hue past 360);
+<code class="docutils literal notranslate"><span class="pre">clip()</span></code> clamps channels to the space’s range and wraps hues, and <code class="docutils literal notranslate"><span class="pre">to_gamut()</span></code> brings colors inside the
+sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does. <code class="docutils literal notranslate"><span class="pre">in_gamut</span></code> tells whether
+colors fit sRGB, and <code class="docutils literal notranslate"><span class="pre">in_gamut_of(gamut)</span></code> whether they fit another RGB space or a printer’s profile
+(<a class="reference internal" href="print-and-color.html#colors-the-press-cannot-print"><span class="std std-ref">Colors the press cannot print</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warmer</span> <span class="o">=</span> <span class="n">grid</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>                               <span class="c1"># rotate hues by 20 degrees</span>
+<span class="n">lighter</span> <span class="o">=</span> <span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">)</span><span class="o">.</span><span class="n">clamp</span><span class="p">()</span>
+<span class="n">vivid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"color(display-p3 0 1 0)"</span><span class="p">)</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">over</span></code> draws colors over others (source-over with alpha, and an optional <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>), <code class="docutils literal notranslate"><span class="pre">composite</span></code>
+takes any SVG <code class="docutils literal notranslate"><span class="pre">feComposite</span></code> operator (<code class="docutils literal notranslate"><span class="pre">&quot;over&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;in&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;out&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;atop&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xor&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;arithmetic&quot;</span></code>
+with <code class="docutils literal notranslate"><span class="pre">k=</span></code>), and <code class="docutils literal notranslate"><span class="pre">blend</span></code> any <code class="docutils literal notranslate"><span class="pre">feBlend</span></code> mode (<code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;multiply&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;darken&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;lighten&quot;</span></code>). They broadcast, so one color paints a whole image:
+<code class="docutils literal notranslate"><span class="pre">svg.colors.red.over(img.color,</span> <span class="pre">opacity=0.25)</span></code>. Raw arrays are not colors here; wrap them with
+<code class="docutils literal notranslate"><span class="pre">svg.Color(array,</span> <span class="pre">space=&quot;srgb&quot;)</span></code> first.</p>
+</section>
+<section id="colormaps">
+<h2>Colormaps<a class="headerlink" href="#colormaps" title="Link to this heading">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code> places colors along a line of values and blends between them, so it turns numbers into
+colors: a temperature scale, a heat map, a brand colormap. <code class="docutils literal notranslate"><span class="pre">stops=</span></code> puts each color at a value in your own units
+(evenly from 0 to 1 by default; two equal stops make a hard edge) and <code class="docutils literal notranslate"><span class="pre">space=</span></code> is the color space it blends in,
+OKLCH by default so the middle stays vivid. <code class="docutils literal notranslate"><span class="pre">colormap.at(values)</span></code> reads it at a number or a whole array (values
+past the ends take the end colors), <code class="docutils literal notranslate"><span class="pre">colormap.gradient(angle=)</span></code> draws it as a linear gradient, and
+<code class="docutils literal notranslate"><span class="pre">rescale(low,</span> <span class="pre">high)</span></code>, <code class="docutils literal notranslate"><span class="pre">between(low,</span> <span class="pre">high)</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse()</span></code> return new colormaps stretched, cut to a part or run
+backwards:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">heat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Colormap</span><span class="p">([</span><span class="s2">"#3b4cc0"</span><span class="p">,</span> <span class="s2">"#9fe0c8"</span><span class="p">,</span> <span class="s2">"#f6e27a"</span><span class="p">,</span> <span class="s2">"#d9483b"</span><span class="p">],</span> <span class="n">stops</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">([</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span><span class="o">.</span><span class="n">hex</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="n">temperatures</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">36</span><span class="p">))</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">heat</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">temperatures</span><span class="p">))</span>                      <span class="c1"># one color per value</span>
+<span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">heat</span><span class="o">.</span><span class="n">gradient</span><span class="p">())</span>      <span class="c1"># the colormap as a bar</span>
+<span class="n">today</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">heat</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">())</span>  <span class="c1"># just today's range</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-12-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-12-2.svg" />
+</figcaption>
+</figure>
+<p>The same colormap colors everything that takes one: <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(heat,</span> <span class="pre">values,</span> <span class="pre">vmin=,</span> <span class="pre">vmax=)</span></code> colors a
+<a class="reference internal" href="batches.html#colors-and-colormaps"><span class="std std-ref">batch</span></a> (stretching the colormap to <code class="docutils literal notranslate"><span class="pre">vmin..vmax</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend(heat)</span></code>
+is its gradient, <code class="docutils literal notranslate"><span class="pre">svg.charts.Scatter(...,</span> <span class="pre">colormap=heat)</span></code> colors dots and <code class="docutils literal notranslate"><span class="pre">svg.charts.ColorBar(heat)</span></code> draws its
+key beside a chart or map (<a class="reference internal" href="charts.html#color-bars"><span class="std std-ref">Color bars</span></a>).</p>
+<p>The built-in colormaps are in the catalog <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps</span></code> (<code class="docutils literal notranslate"><span class="pre">list()</span></code> names them, <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> shows them):
+perceptual and sequential ones for low to high values (<code class="docutils literal notranslate"><span class="pre">viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">plasma</span></code>, <code class="docutils literal notranslate"><span class="pre">inferno</span></code>, <code class="docutils literal notranslate"><span class="pre">magma</span></code>, <code class="docutils literal notranslate"><span class="pre">cividis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grays</span></code>, and the single-hue <code class="docutils literal notranslate"><span class="pre">blues</span></code>, <code class="docutils literal notranslate"><span class="pre">greens</span></code>, <code class="docutils literal notranslate"><span class="pre">reds</span></code>, <code class="docutils literal notranslate"><span class="pre">oranges</span></code>, <code class="docutils literal notranslate"><span class="pre">purples</span></code>), diverging ones for values either side
+of a middle (<code class="docutils literal notranslate"><span class="pre">red_blue</span></code>, <code class="docutils literal notranslate"><span class="pre">cool_warm</span></code>, <code class="docutils literal notranslate"><span class="pre">brown_teal</span></code>, <code class="docutils literal notranslate"><span class="pre">purple_green</span></code>), cyclic ones that end where they start, for
+angles and times of day (<code class="docutils literal notranslate"><span class="pre">phase</span></code>, <code class="docutils literal notranslate"><span class="pre">day_night</span></code>), and categorical ones in hard-edged bands, so categories numbered
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">..</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> take one color each (<code class="docutils literal notranslate"><span class="pre">categories</span></code>, <code class="docutils literal notranslate"><span class="pre">colorblind</span></code>, <code class="docutils literal notranslate"><span class="pre">pastel</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">change</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"red_blue"</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">5</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>       <span class="c1"># red below zero, blue above</span>
+<span class="n">kinds</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"colorblind"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>                     <span class="c1"># one color per category</span>
+</pre></div>
+</div>
+<p>Register your own under a name with <code class="docutils literal notranslate"><span class="pre">svg.registry.colormap</span></code>, and every place
+that takes a colormap takes the name; packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.colormap</span></code> entry-point group:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Colormap</span><span class="p">([</span><span class="s2">"#08306b"</span><span class="p">,</span> <span class="s2">"#6baed6"</span><span class="p">,</span> <span class="s2">"#f7fbff"</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ice"</span><span class="p">)</span>
+<span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"ice"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">colormap</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ice"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-14-0.svg" />
+</figure>
+</section>
+<section id="your-own-color-spaces-and-profiles">
+<h2>Your own color spaces and profiles<a class="headerlink" href="#your-own-color-spaces-and-profiles" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code> holds every color space by name: the CSS ones and <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> are built in, and you
+add your own by saying how its three channels convert to and from CIE XYZ with the D65 white. Both
+functions take and return numpy arrays with the channels on the last axis, so one call converts a whole
+image. The name then works wherever a space is taken: <code class="docutils literal notranslate"><span class="pre">Color(values,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">to()</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>,
+<code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.colors.convert_array</span></code> and color arrays used as gradient stops.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">YCC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.299</span><span class="p">,</span> <span class="mf">0.587</span><span class="p">,</span> <span class="mf">0.114</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.169</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.331</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.419</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.081</span><span class="p">]])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ycc_to_xyz</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">YCC</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">xyz_to_ycc</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">)</span> <span class="o">@</span> <span class="n">YCC</span><span class="o">.</span><span class="n">T</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">,</span> <span class="n">to_xyz</span><span class="o">=</span><span class="n">ycc_to_xyz</span><span class="p">,</span> <span class="n">from_xyz</span><span class="o">=</span><span class="n">xyz_to_ycc</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">),</span>
+                  <span class="n">ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)])</span>
+<span class="n">skin</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">skin</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">skin</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>                     <span class="c1"># to_css() writes oklch(...): CSS cannot name "ycc"</span>
+<span class="n">softer</span> <span class="o">=</span> <span class="n">skin</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A space can also come from a 3-channel ICC profile (RGB, Lab, …): <code class="docutils literal notranslate"><span class="pre">profile=</span></code> takes a path, the bytes,
+an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code> or a registered profile name, and LittleCMS converts it, with the channel names and
+ranges the profile gives. Ink profiles such as CMYK are not spaces; register those with
+<code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"p3-icc"</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>     <span class="c1"># or a path such as "camera.icc"</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"p3-icc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hue=</span></code> names a channel in degrees, which mixing takes round the wheel, and <code class="docutils literal notranslate"><span class="pre">css=</span></code> the CSS space
+<code class="docutils literal notranslate"><span class="pre">to_css()</span></code> writes such a color in (OKLCH unless you choose another). Built-in spaces cannot be
+replaced; the <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code> catalog browses them: <code class="docutils literal notranslate"><span class="pre">list()</span></code> shows them all and <code class="docutils literal notranslate"><span class="pre">get(name)</span></code> gives any space as an
+<code class="docutils literal notranslate"><span class="pre">svg.types.ColorSpaceDefinition</span></code> with its <code class="docutils literal notranslate"><span class="pre">to_xyz</span></code>, <code class="docutils literal notranslate"><span class="pre">from_xyz</span></code> and channel names.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code> does the same for ICC profiles, browsed as <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> are built in; <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">profile)</span></code> takes a path, the profile bytes or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, and a file is read
+the first time the name is used (a <code class="docutils literal notranslate"><span class="pre">.cube</span></code> file registers a <a class="reference internal" href="images.html#color-grading-with-luts"><span class="std std-ref">look</span></a>). The name then works for every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span>
+
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">Profile</span><span class="p">(</span><span class="s2">"Coated CMYK"</span><span class="p">))</span>      <span class="c1"># or a path such as "press.icc"</span>
+<span class="n">ink</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="s2">"press"</span><span class="p">)</span>
+<span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>
+<span class="n">pdf</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="s2">"pdf/x-4"</span><span class="p">)</span>   <span class="c1"># the press is the output intent</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-17-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-17-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.get(name)</span></code> answers with the loaded <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, so its <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">color_space</span></code>,
+<code class="docutils literal notranslate"><span class="pre">metadata</span></code> (the free-form name and value pairs of the <code class="docutils literal notranslate"><span class="pre">meta</span></code> tag) and <code class="docutils literal notranslate"><span class="pre">estimate_gamma()</span></code> are at hand, and
+<code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.swatches()</span></code> shows a card per profile with its description, space, class and gamma:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">press</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"press"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">press</span><span class="o">.</span><span class="n">description</span><span class="p">,</span> <span class="n">press</span><span class="o">.</span><span class="n">color_space</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">press</span><span class="o">.</span><span class="n">metadata</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">)</span><span class="o">.</span><span class="n">estimate_gamma</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>     <span class="c1"># 2.2</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-colors-18-0.svg" />
+</figure>
+<p>Packages ship spaces and profiles through the <code class="docutils literal notranslate"><span class="pre">svgwriter.color_space</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter.profile</span></code> entry
+points, as every <a class="reference internal" href="../development/registries.html"><span class="std std-doc">registry</span></a> does.</p>
+</section>
+<section id="color-profiles">
+<span id="color-profiles-in-a-drawing"></span><h2>Color profiles in a drawing<a class="headerlink" href="#color-profiles" title="Link to this heading">¶</a></h2>
+<p>SVG 1.1 colors are sRGB, optionally followed by an <code class="docutils literal notranslate"><span class="pre">icc-color(...)</span></code> in an ICC profile declared with
+<code class="docutils literal notranslate"><span class="pre">&lt;color-profile&gt;</span></code>. Rendering converts them through the profile; without the profile, the sRGB color
+before <code class="docutils literal notranslate"><span class="pre">icc-color</span></code> is drawn:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">ColorProfile</span><span class="p">(</span><span class="s2">"print"</span><span class="p">,</span> <span class="s2">"press.icc"</span><span class="p">,</span> <span class="n">rendering_intent</span><span class="o">=</span><span class="s2">"relative-colorimetric"</span><span class="p">))</span>
+<span class="n">ink</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-19-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-19-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">icc-color</span></code> works in <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code>, <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> and <code class="docutils literal notranslate"><span class="pre">lighting-color</span></code>. Browsers paint a
+paint value that has <code class="docutils literal notranslate"><span class="pre">icc-color</span></code> text in it black, so a saved document writes the fallback in the paint
+and the <code class="docutils literal notranslate"><span class="pre">icc-color</span></code> in <code class="docutils literal notranslate"><span class="pre">svgwriter:&lt;paint&gt;-ink</span></code>. The profile’s
+<code class="docutils literal notranslate"><span class="pre">xlink:href</span></code> may be a path (relative to the document), a <code class="docutils literal notranslate"><span class="pre">file:</span></code> URL or a <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI. Images use the
+<code class="docutils literal notranslate"><span class="pre">color-profile</span></code> property: <code class="docutils literal notranslate"><span class="pre">auto</span></code> (the default) applies the profile embedded in a PNG (<code class="docutils literal notranslate"><span class="pre">iCCP</span></code>) or JPEG
+(<code class="docutils literal notranslate"><span class="pre">APP2</span></code>), <code class="docutils literal notranslate"><span class="pre">sRGB</span></code> reads the stored values as sRGB, and a profile name or <code class="docutils literal notranslate"><span class="pre">url(#id)</span></code> assigns one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="s2">"scan.png"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">color_profile</span><span class="o">=</span><span class="s2">"print"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-20-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-20-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Pixels.decode(data,</span> <span class="pre">profile=...,</span> <span class="pre">intent=...)</span></code> does the same for raw image bytes. To tag the files you export
+with a profile (<code class="docutils literal notranslate"><span class="pre">icc=</span></code>), see <a class="reference internal" href="print-and-color.html#color-profiles"><span class="std std-ref">Print and color</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="images.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Images and pixels</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../sections/color.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Color and themes</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Colors</a><ul>
+<li><a class="reference internal" href="#named-colors">Named colors</a></li>
+<li><a class="reference internal" href="#css-color-4-text">CSS Color 4 text</a></li>
+<li><a class="reference internal" href="#wide-gamut-colors-keep-their-space">Wide-gamut colors keep their space</a></li>
+<li><a class="reference internal" href="#adjusting-colors">Adjusting colors</a></li>
+<li><a class="reference internal" href="#mixing-spaces">Mixing spaces</a></li>
+<li><a class="reference internal" href="#ink-and-profile-colors">Ink and profile colors</a></li>
+<li><a class="reference internal" href="#many-colors-at-once">Many colors at once</a></li>
+<li><a class="reference internal" href="#shapes-channels-and-alpha">Shapes, channels and alpha</a></li>
+<li><a class="reference internal" href="#arithmetic-and-compositing">Arithmetic and compositing</a></li>
+<li><a class="reference internal" href="#colormaps">Colormaps</a></li>
+<li><a class="reference internal" href="#your-own-color-spaces-and-profiles">Your own color spaces and profiles</a></li>
+<li><a class="reference internal" href="#color-profiles">Color profiles in a drawing</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
+    </body>
+</html>

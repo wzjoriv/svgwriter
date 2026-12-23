@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Print and color" href="print-and-color.html"><link rel="prev" title="Clipboard" href="clipboard.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Output and formats" href="../sections/output.html"><link rel="prev" title="Python objects in and out" href="python-objects.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Performance and batches - svgwriter</title>
+        <title>Thousands of elements: batches - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -321,45 +321,61 @@
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Place, transform and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mockups.html">Mockups</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
-<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3d.html">3D scenes</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print and color</a></li>
-<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Make a font</a></li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
-<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets: controls on a drawing</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" checked="" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="extending/drawing.html">Shapes, presets, fonts and themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/motion.html">Animations, events and interpolators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/formats.html">Formats, converters and renderers</a></li>
@@ -374,7 +390,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -475,8 +491,8 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="performance-and-batches">
-<h1>Performance and batches<a class="headerlink" href="#performance-and-batches" title="Link to this heading">¶</a></h1>
+          <section id="thousands-of-elements-batches">
+<h1>Thousands of elements: batches<a class="headerlink" href="#thousands-of-elements-batches" title="Link to this heading">¶</a></h1>
 <p>Every svgwriter element is a Python object, which is what makes it easy to edit, query and animate. A
 scatter plot of 100,000 points, a particle field or a grid of tiles does not need that per shape: the
 shapes share a kind and differ only in numbers. <code class="docutils literal notranslate"><span class="pre">svg.batch</span></code> makes them from numpy arrays in one call and
@@ -563,11 +579,11 @@ makes overlapping dots darker, as it would for separate shapes.</p>
 <p><code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> and the other color attributes take one paint, a list of colors (names, hex text or
 <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> objects such as <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>), a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array, or an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> or <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">4)</span></code> array: floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or integers in <code class="docutils literal notranslate"><span class="pre">0..255</span></code>, with alpha written as <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code> or
 <code class="docutils literal notranslate"><span class="pre">stroke-opacity</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(colormap,</span> <span class="pre">values,</span> <span class="pre">vmin=None,</span> <span class="pre">vmax=None)</span></code> turns data into such an array
-from a <a class="reference internal" href="colors-and-images.html#colormaps"><span class="std std-ref">colormap</span></a>: a built-in one by name (perceptual <code class="docutils literal notranslate"><span class="pre">viridis</span></code> or
+from a <a class="reference internal" href="colors.html#colormaps"><span class="std std-ref">colormap</span></a>: a built-in one by name (perceptual <code class="docutils literal notranslate"><span class="pre">viridis</span></code> or
 <code class="docutils literal notranslate"><span class="pre">turbo</span></code>, diverging <code class="docutils literal notranslate"><span class="pre">red_blue</span></code>, categorical <code class="docutils literal notranslate"><span class="pre">colorblind</span></code>, …; <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps.list()</span></code> lists them), a <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code>
 or a list of your own colors. A gradient or pattern applies to the whole batch: pass one, not one per
 item. For named colors and mixing whole runs of colors (<code class="docutils literal notranslate"><span class="pre">svg.colors.red.mix(&quot;blue&quot;,</span> <span class="pre">t)</span></code>), see
-<a class="reference internal" href="colors-and-images.html"><span class="std std-doc">Colors and images</span></a>:</p>
+<a class="reference internal" href="colors.html"><span class="std std-doc">Colors</span></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -696,23 +712,23 @@ a copy, so every item stays a separate shape there. Style sheet rules that selec
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="print-and-color.html">
+          <a class="next-page" href="../sections/output.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Print and color</div>
+                <div class="title">Output and formats</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="clipboard.html">
+          <a class="prev-page" href="python-objects.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Clipboard</div>
+                <div class="title">Python objects in and out</div>
                 
               </div>
             </a>
@@ -746,7 +762,7 @@ a copy, so every item stays a separate shape there. Style sheet rules that selec
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Performance and batches</a><ul>
+<li><a class="reference internal" href="#">Thousands of elements: batches</a><ul>
 <li><a class="reference internal" href="#making-batches">Making batches</a></li>
 <li><a class="reference internal" href="#colors-and-colormaps">Colors and colormaps</a></li>
 <li><a class="reference internal" href="#transforming-and-restyling">Transforming and restyling</a></li>

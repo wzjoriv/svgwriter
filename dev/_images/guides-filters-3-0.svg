@@ -1,39 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1">
-  <style type="text/css">.s633e6d_filtered-1{filter:url(#s633e6d_filter1)}.s633e6d_filtered-2{filter:url(#s633e6d_filter2)}.s633e6d_filtered-3{filter:url(#s633e6d_filter3)}</style>
-  <style id="s633e6d_svgwriter-theme" type="text/css">.s633e6d_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="s633e6d_filter1" x="-20%" y="-20%" width="200%" height="140%">
-      <feGaussianBlur stdDeviation="3" in="SourceGraphic"/>
-      <feOffset id="s633e6d_feOffset1" dx="14" dy="0" result="feOffset1-out"/>
-      <feMerge>
-        <feMergeNode in="feOffset1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.s4ff41f_filtered-1{filter:url(#s4ff41f_filter1)}.s4ff41f_filtered-2{filter:url(#s4ff41f_filter1)}</style>
+  <g>
+    <filter id="s4ff41f_filter1">
+      <feGaussianBlur stdDeviation="1"/>
     </filter>
-    <filter id="s633e6d_filter2" x="-20%" y="-20%" width="200%" height="140%">
-      <feGaussianBlur stdDeviation="3" in="SourceGraphic"/>
-      <feOffset id="s633e6d_feOffset2" dx="14" dy="0" result="feOffset2-out"/>
-      <feMerge>
-        <feMergeNode in="SourceGraphic"/>
-        <feMergeNode in="feOffset2-out"/>
-      </feMerge>
-    </filter>
-    <filter id="s633e6d_filter3" x="-50%" y="-50%" width="230%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s633e6d_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="s633e6d_feOffset3" in="feGaussianBlur1-out" dx="4" dy="4" result="feOffset3-out"/>
-      <feFlood id="s633e6d_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s633e6d_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s633e6d_feComposite1" in="feFlood1-out" in2="feOffset3-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur stdDeviation="3" in="SourceGraphic"/>
-      <feOffset id="s633e6d_feOffset4" dx="14" dy="0" result="feOffset4-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feOffset4-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect x="0" y="0" width="240" height="60" fill="#1e293b"/>
-  <circle cx="30" cy="30" r="16" fill="gold" class="s633e6d_filtered-1"/>
-  <circle cx="110" cy="30" r="16" fill="gold" class="s633e6d_filtered-2"/>
-  <circle cx="190" cy="30" r="16" fill="gold" class="s633e6d_filtered-3"/>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s4ff41f_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s4ff41f_filtered-2">Aa</text>
+  </g>
 </svg>

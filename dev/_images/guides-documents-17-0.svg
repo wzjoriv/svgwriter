@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="81" height="41" viewBox="-10.5 -40.5 81 41" version="1.1">
-  <style id="se36167_svgwriter-theme" type="text/css">.se36167_role-geo-area { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
-.se36167_role-geo-line { fill:none;stroke:#0f766e;stroke-width:1px }</style>
-  <path d="M0 0 L60 0 L60 -40 L0 -40 L0 0 Z M20 -10 L40 -10 L40 -30 L20 -30 L20 -10 Z" style="fill-rule:evenodd" class="se36167_role-geo-area" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px" fill-rule="evenodd"/>
-  <polyline points="-10,-20 70,-20" style="fill:none" class="se36167_role-geo-line" fill="none" stroke="#0f766e" stroke-width="1px"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="200" height="100" viewBox="0 0 200 100" version="1.1">
+  <sodipodi:namedview>
+    <sodipodi:guide position="20,100" orientation="1,0" inkscape:locked="false" inkscape:label="margin"/>
+    <sodipodi:guide position="0,50" orientation="0,1" inkscape:locked="false"/>
+    <sodipodi:guide position="100,50" orientation="0.707106781,0.707106781" inkscape:locked="false" inkscape:color="#ff0000"/>
+  </sodipodi:namedview>
+  <rect x="20" y="20" width="160" height="60" fill="lightsteelblue"/>
+  <line x1="20" y1="0" x2="20" y2="100" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
+  <line x1="0" y1="50" x2="200" y2="50" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
+  <line x1="50" y1="0" x2="150" y2="100" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
 </svg>

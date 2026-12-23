@@ -1,4 +1,4 @@
-# Components
+# Reusable components
 
 Subclass any element class, save, open the file again: you get your class back, not a pile of shapes.
 
@@ -56,7 +56,7 @@ Four kinds of ready-made drawing sound alike; each answers a different question.
   other layouts place many.
 
 Everything above with a name and parameters is also a **component**: `svg.paths.Star`, the layouts,
-`mockups.phone` and `icon` reopen from a saved file as themselves, as the classes and functions on this page do.
+`svg.mockups.Phone` (saved as `mockups.phone`) and `icon` reopen from a saved file as themselves, as the classes and functions on this page do.
 The interface pieces of `svg.ui` (`Button`, `Badge`, `Table`, `Card`, ...) are ready-made components drawn
 from typed parameters, in the `"ui"` category ([Interface components](ui.md)).
 

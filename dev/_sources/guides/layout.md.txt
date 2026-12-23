@@ -1,4 +1,4 @@
-# Layout
+# Layout: stacks, grids and boxes
 
 Stacks and grids place their children by size, so cards, panels, toolbars and keypads keep their spacing
 when the content or a parameter changes. `svg.VStack` lays children out top to bottom, `svg.HStack` left

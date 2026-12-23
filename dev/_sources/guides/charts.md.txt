@@ -240,7 +240,7 @@ doc.add(board).translate(16, 16)
 
 ### Color bars
 
-`svg.charts.ColorBar` is the key of a [colormap](colors-and-images.md#colormaps): a bar of its colors with tick
+`svg.charts.ColorBar` is the key of a [colormap](colors.md#colormaps): a bar of its colors with tick
 labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
 registered colormap's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the colormap's
 own stops by default); `direction="vertical"` stands it up with the labels to its right. A scatter colored by

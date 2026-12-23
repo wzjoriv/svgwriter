@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336.5469" height="115.0283" viewBox="0 0 336.5469 115.0283" version="1.1">
+  <style id="s461f43_svgwriter-theme" type="text/css">.s461f43_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+  <g transform="translate(6.5469 20.1562)">
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s461f43_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">profile (4)</text>
+    <g>
+      <g transform="translate(14.1739 37.0435) scale(0.3478)">
+        <g>
+          <rect x="0" y="0" width="160" height="40" rx="5" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+          <text x="5" y="13" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">sRGB built-in</text>
+          <text x="5" y="23" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">RGB display</text>
+          <text x="5" y="33" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">gamma 2.2</text>
+        </g>
+      </g>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s461f43_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">srgb</text>
+    </g>
+    <g>
+      <g transform="translate(98.1739 37.0435) scale(0.3478)">
+        <g>
+          <rect x="0" y="0" width="160" height="40" rx="5" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+          <text x="5" y="13" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">Display P3</text>
+          <text x="5" y="23" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">RGB display</text>
+          <text x="5" y="33" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">gamma 2.2</text>
+        </g>
+      </g>
+      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s461f43_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">display-p3</text>
+    </g>
+    <g>
+      <g transform="translate(182.1739 38.7826) scale(0.3478)">
+        <g>
+          <rect x="0" y="0" width="160" height="30" rx="5" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+          <text x="5" y="13" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">Coated CMYK</text>
+          <text x="5" y="23" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">CMYK output</text>
+        </g>
+      </g>
+      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s461f43_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">coated-cmyk</text>
+    </g>
+    <g>
+      <g transform="translate(266.1739 38.7826) scale(0.3478)">
+        <g>
+          <rect x="0" y="0" width="160" height="30" rx="5" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+          <text x="5" y="13" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">Coated CMYK</text>
+          <text x="5" y="23" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8">CMYK output</text>
+        </g>
+      </g>
+      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s461f43_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">press</text>
+    </g>
+  </g>
+</svg>
