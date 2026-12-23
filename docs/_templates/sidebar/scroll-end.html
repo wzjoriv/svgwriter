@@ -1,0 +1,16 @@
+</div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const saved = sessionStorage.getItem("svgwriter-sidebar-scroll");
+    if (saved !== null) scroller.scrollTop = Number(saved);
+    const current = scroller.querySelector(".current-page > a");
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        scroller.scrollTop += box.top - view.top - (view.height - box.height) / 2;
+      }
+    }
+  })();
+</script>
