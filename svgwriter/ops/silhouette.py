@@ -11,9 +11,9 @@ from ..model.elements import Element, GraphicsContainer, PathOperand
 from ..model.pathdata.data import PathData
 from ..model.units.lengths import Length
 from ._constants import CAPS, JOINS, SILHOUETTE_HIDDEN
-from ._skia import geometry_data, to_skia
+from ._skia import geometry_data
 from .boolean import simplify, union
-from .offset import _area, _contours, _reversed, _to_data
+from .offset import _area, _contours, _depths, _reversed, _to_data
 
 if TYPE_CHECKING:
     import skia as sk
@@ -104,11 +104,8 @@ def _turned(data: PathData, holes: bool) -> PathData:
     """*data*'s closed contours with outer edges clockwise and holes counter-clockwise; without *holes* only
     the outer edges of the outermost contours."""
     contours = [segments for segments, closed in _contours(data) if closed]
-    paths = [to_skia(_to_data(segments, True)) for segments in contours]
     turned = PathData()
-    for index, segments in enumerate(contours):
-        x, y = segments[0][0]
-        depth = sum(path.contains(x, y) for other, path in enumerate(paths) if other != index)
+    for segments, depth in zip(contours, _depths(contours), strict=True):
         if depth and not holes:
             continue
         if (_area(segments) >= 0) != (depth % 2 == 0):

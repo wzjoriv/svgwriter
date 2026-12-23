@@ -57,6 +57,7 @@ __all__ = [
     "NEW_BACKGROUND",
     "OFFSET_AREA_SAMPLES",
     "OFFSET_END_TOLERANCE",
+    "OFFSET_INSIDE_STEP",
     "OFFSET_RESOLUTION",
     "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
@@ -173,6 +174,8 @@ OFFSET_AREA_SAMPLES: Final = 9
 """Points taken on each segment to find which way a closed contour turns."""
 OFFSET_END_TOLERANCE: Final = 1e-9
 """Share of an open line's length within which a piece of stroke outline counts as nearest to an end (its cap)."""
+OFFSET_INSIDE_STEP: Final = 1e-3
+"""How far inside a contour, as a share of its size, the point that tells which contours it lies in sits."""
 OFFSET_RESOLUTION: Final = 16.0
 """Stroker resolution scale for offsets: curves are fitted this many times closer than for drawing."""
 OFFSET_STEPS_PER_DISTANCE: Final = 16

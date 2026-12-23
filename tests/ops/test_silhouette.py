@@ -86,3 +86,25 @@ def test_a_path_takes_the_outline_of_a_shape() -> None:
     copy = svg.path(merged, fill="gold")
     assert copy.bbox == merged.bbox and copy.get("fill") == "gold"
     assert str(svg.PathData(svg.rect(0, 0, 2, 2))) == "M0 0 H2 V2 H0 Z"
+
+
+def test_pieces_that_share_an_edge_are_not_holes_of_each_other() -> None:
+    steam = svg.group(*(svg.path(f"M{x} -30 q-6 -8 0 -14 q6 -6 0 -14", fill="none", stroke="black", stroke_width=4,
+                                 stroke_linecap="round") for x in (-12, 0, 12)))
+    cup = svg.group(steam, svg.circle(34, 8, 13, fill="none", stroke="black", stroke_width=8),
+                    svg.path("M-34 -22 H34 L28 40 Q27 46 20 46 H-20 Q-27 46 -28 40 Z"),
+                    svg.path("M-31.5 0 H31.5 L30 22 H-30 Z"), svg.ellipse(0, -22, 34, 6))
+    outer = silhouette(cup, holes=False)
+    assert outer.bbox.width == pytest.approx(85, abs=0.01)
+    grown = svg.path(offset(outer, 5, join="round"))
+    assert len(grown.d.subpaths()) == 1 and grown.contains(54, 8) and grown.contains(34, 8)
+
+
+def test_the_silhouette_of_lines_alone_is_their_strokes_and_says_nothing() -> None:
+    import warnings
+
+    strokes = svg.group(svg.group(*(svg.path(f"M0 {y} L10 {y}", fill="none", stroke="black", stroke_width=2)
+                                    for y in (0, 4))))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert strokes.silhouette().bbox == (0, -1, 10, 6)

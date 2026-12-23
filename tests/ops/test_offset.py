@@ -100,6 +100,26 @@ def test_open_lines_that_cross_themselves_keep_the_outside_pieces() -> None:
     assert _distances(curve, crossing).min() == pytest.approx(2, abs=TOLERANCE)
 
 
+def test_the_edges_of_one_area_merge_where_they_grow_into_each_other() -> None:
+    two = "M0 0 H10 V10 H0 Z M14 0 H24 V10 H14 Z"
+    grown = offset(two, 3)
+    assert len(grown.subpaths()) == 1 and grown.bbox == (-3, -3, 30, 16)
+    assert _distances(grown, two).min() == pytest.approx(3, abs=TOLERANCE)
+    assert len(offset(two, -1).subpaths()) == 2
+
+
+def test_a_hole_shrinks_inside_the_merged_edge() -> None:
+    ring = svg.ops.silhouette(svg.group(svg.circle(0, 0, 10, fill="none", stroke="black", stroke_width=4),
+                                        svg.circle(16, 0, 4)))
+    grown = svg.path(offset(ring, 2))
+    assert len(grown.d.subpaths()) == 2 and not grown.contains(0, 0) and grown.contains(18, 0)
+
+
+def test_edges_turned_any_which_way_are_offset_one_by_one() -> None:
+    mixed = "M0 0 H10 V10 H0 Z M14 0 V10 H24 V0 Z"
+    assert len(offset(mixed, 3).subpaths()) == 2
+
+
 def test_zero_distance_returns_the_outline_and_bad_joins_raise() -> None:
     assert str(offset("M0 0 H10 V10 H0 Z", 0)) == "M0 0 H10 V10 H0 Z"
     with pytest.raises(ValueError, match="join must be"):

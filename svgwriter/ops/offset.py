@@ -17,6 +17,7 @@ from ._constants import (
     JOINS,
     OFFSET_AREA_SAMPLES,
     OFFSET_END_TOLERANCE,
+    OFFSET_INSIDE_STEP,
     OFFSET_RESOLUTION,
     OFFSET_STEPS_PER_DISTANCE,
 )
@@ -240,7 +241,9 @@ def offset(item: Geometry, distance: float, *, join: Join = "miter",
     *distance* goes to the left as the outline is drawn (on screen, with y pointing down), a negative
     one to the right. Rectangles, circles and ellipses are drawn clockwise on screen, so a positive
     distance grows them and a negative one shrinks them. Each subpath is offset on its own and keeps
-    its direction.
+    its direction, except that closed subpaths turned as the edges of one area (outer edges one way,
+    the edges of holes the other, as :func:`silhouette` turns them) merge where they grow into each
+    other, so growing such an area gives the edge of the grown area.
 
     Where the curve folds over itself, as it does at the inside of a corner or a bend tighter than
     *distance*, the overlap is cut away, so every point of the result lies *distance* from the
@@ -292,13 +295,69 @@ def offset(item: Geometry, distance: float, *, join: Join = "miter",
     data, evenodd = geometry_data(item)
     if not distance:
         return data
+    contours = _contours(from_skia(to_skia(data)))
+    shapes = [segments for segments, closed in contours if closed]
+    outward = _outward(shapes)
     pieces: list[tuple[list[Segment], bool]] = []
-    for segments, closed in _contours(from_skia(to_skia(data))):
+    for segments, closed in contours:
         if closed:
             pieces.extend(_closed(segments, distance, join, miter_limit, evenodd))
         else:
             pieces.extend(_open(segments, distance, join, miter_limit))
+    if len(shapes) > 1 and outward is not None and (distance > 0) == outward:
+        pieces = _merged(pieces, outward)
     return sum((_to_data(segments, closed) for segments, closed in pieces), PathData())
+
+
+def _depths(shapes: list[list[Segment]]) -> list[int]:
+    """How many of the other closed contours each one lies inside, judged by a point just inside it, so that
+    contours sharing a stretch of edge do not count as nested."""
+    paths = [to_skia(_to_data(segments, True)) for segments in shapes]
+    points = [_inner_point(segments, path) for segments, path in zip(shapes, paths, strict=True)]
+    return [sum(path.contains(*points[index]) for other, path in enumerate(paths) if other != index)
+            for index in range(len(shapes))]
+
+
+def _inner_point(segments: list[Segment], path: Any) -> tuple[float, float]:
+    """A point just inside a closed contour, beside the middle of one of its segments; its first point when
+    none is found."""
+    points = np.concatenate([np.asarray(segment, dtype=float) for segment in segments])
+    step = OFFSET_INSIDE_STEP * max(float(np.ptp(points[:, 0])), float(np.ptp(points[:, 1])), 1.0)
+    for segment in segments:
+        middle, ahead = _bezier(segment, np.array([0.5, 0.5 + OFFSET_INSIDE_STEP]))
+        tx, ty = ahead - middle
+        length = math.hypot(tx, ty)
+        if not length:
+            continue
+        for side in (1.0, -1.0):
+            x, y = middle + side * step * np.array([-ty, tx]) / length
+            if path.contains(float(x), float(y)):
+                return float(x), float(y)
+    return segments[0][0]
+
+
+def _outward(shapes: list[list[Segment]]) -> bool | None:
+    """Whether the closed contours bound one area with its outer edges clockwise (True) or counter-clockwise
+    (False), each nested edge turned against the one around it; None when they are turned any other way."""
+    turns = {(_area(segments) >= 0) == (depth % 2 == 0) for segments, depth in zip(shapes, _depths(shapes),
+                                                                                      strict=True)}
+    return turns.pop() if len(turns) == 1 else None
+
+
+def _merged(pieces: list[tuple[list[Segment], bool]], outward: bool) -> list[tuple[list[Segment], bool]]:
+    """*pieces* with the closed ones merged into the edges of the area they cover together, turned as the
+    area's edges were (*outward*), when that joins any; the open pieces follow."""
+    closed = [segments for segments, is_closed in pieces if is_closed]
+    summed = sk.Path()
+    for segments in closed:
+        summed.addPath(to_skia(_to_data(segments, True)))
+    simple = sk.Simplify(summed) if len(closed) > 1 else None
+    merged = [segments for segments, is_closed in _contours(from_skia(simple)) if is_closed] if simple is not None else closed
+    if len(merged) == len(closed):
+        return pieces
+    turned = [segments if (_area(segments) >= 0) == ((depth % 2 == 0) == outward) else _reversed(segments)
+              for segments, depth in zip(merged, _depths(merged), strict=True)]
+    return [(segments, True) for segments in turned] + [piece for piece in pieces if not piece[1]]
 
 
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402
