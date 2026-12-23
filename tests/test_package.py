@@ -234,7 +234,7 @@ TOP_LEVEL = """
     group icon icons image inch interactions interpolators io latex length line linear_gradient marker markers mask
     math mm mockups ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
     rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
-    themes title tspan turn types units use video widgets
+    themes title tspan turn types ui units use video widgets
 """.split()
 """The public top-level names; a change here is a change to the API (see the naming policy)."""
 

@@ -705,3 +705,20 @@ def test_a_saved_paint_parameter_does_not_take_an_id_the_file_gives_another_defi
     saved = 'id=\\&quot;linearGradient2\\&quot;'
     assert saved in text
     _reopened_like_plain(text.replace(saved, saved.replace("2", "1")))  # saved where another drawing numbered it
+
+
+@pytest.mark.parametrize("layout", [
+    lambda: svg.VStack(svg.rect(0, 0, 9, 9), fill="card", padding=8),
+    lambda: svg.HStack(svg.rect(0, 0, 9, 9), shadow="raised"),
+    lambda: svg.Overlay(svg.rect(0, 0, 9, 9), fill="overlay"),
+])
+def test_a_layout_on_an_elevated_role_reopens_without_its_shadow_as_an_edit(layout) -> None:
+    doc = svg.Document(100, 100)
+    made = doc.add(layout())
+    text = doc.to_string()
+    assert "filter" in text and 'svgwriter:component="' in text
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        (again,) = [node for node in svg.Document.from_string(text).root if node.tag == "g"]
+    assert type(again) is type(made) and "parts" not in again.to_params()
+    assert "filter" not in again.parts.box.style

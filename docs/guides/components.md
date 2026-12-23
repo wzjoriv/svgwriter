@@ -57,6 +57,8 @@ Four kinds of ready-made drawing sound alike; each answers a different question.
 
 Everything above with a name and parameters is also a **component**: `svg.paths.Star`, the layouts,
 `mockups.phone` and `icon` reopen from a saved file as themselves, as the classes and functions on this page do.
+The interface pieces of `svg.ui` (`Button`, `Badge`, `Table`, `Card`, ...) are ready-made components drawn
+from typed parameters, in the `"ui"` category ([Interface components](ui.md)).
 
 `arrow` shows the difference in one word. `svg.paths.arrow(x1, y1, x2, y2)` is a line with a head, sized by
 its ends; `marker_end="arrow"` (or `svg.markers.arrow()`) puts a head on the end of any line and grows with

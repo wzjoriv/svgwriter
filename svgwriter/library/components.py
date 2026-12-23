@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     import svgwriter.library.mockups
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
+    import svgwriter.library.ui
     import svgwriter.model.layout
 
     class _ChartsComponents:
@@ -109,6 +110,54 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
+    class _UiComponents:
+        """The built-in components under ``ui.``."""
+
+        alert: type[svgwriter.library.ui.Alert]
+        Alert: type[svgwriter.library.ui.Alert]
+        avatar: type[svgwriter.library.ui.Avatar]
+        Avatar: type[svgwriter.library.ui.Avatar]
+        badge: type[svgwriter.library.ui.Badge]
+        Badge: type[svgwriter.library.ui.Badge]
+        breadcrumbs: type[svgwriter.library.ui.Breadcrumbs]
+        Breadcrumbs: type[svgwriter.library.ui.Breadcrumbs]
+        button: type[svgwriter.library.ui.Button]
+        Button: type[svgwriter.library.ui.Button]
+        card: type[svgwriter.library.ui.Card]
+        Card: type[svgwriter.library.ui.Card]
+        checkbox: type[svgwriter.library.ui.Checkbox]
+        Checkbox: type[svgwriter.library.ui.Checkbox]
+        divider: type[svgwriter.library.ui.Divider]
+        Divider: type[svgwriter.library.ui.Divider]
+        kbd: type[svgwriter.library.ui.Kbd]
+        Kbd: type[svgwriter.library.ui.Kbd]
+        key_value_list: type[svgwriter.library.ui.KeyValueList]
+        KeyValueList: type[svgwriter.library.ui.KeyValueList]
+        progress_bar: type[svgwriter.library.ui.ProgressBar]
+        ProgressBar: type[svgwriter.library.ui.ProgressBar]
+        progress_ring: type[svgwriter.library.ui.ProgressRing]
+        ProgressRing: type[svgwriter.library.ui.ProgressRing]
+        radio: type[svgwriter.library.ui.Radio]
+        Radio: type[svgwriter.library.ui.Radio]
+        rating: type[svgwriter.library.ui.Rating]
+        Rating: type[svgwriter.library.ui.Rating]
+        slider: type[svgwriter.library.ui.Slider]
+        Slider: type[svgwriter.library.ui.Slider]
+        stat: type[svgwriter.library.ui.Stat]
+        Stat: type[svgwriter.library.ui.Stat]
+        steps: type[svgwriter.library.ui.Steps]
+        Steps: type[svgwriter.library.ui.Steps]
+        table: type[svgwriter.library.ui.Table]
+        Table: type[svgwriter.library.ui.Table]
+        tabs: type[svgwriter.library.ui.Tabs]
+        Tabs: type[svgwriter.library.ui.Tabs]
+        timeline: type[svgwriter.library.ui.Timeline]
+        Timeline: type[svgwriter.library.ui.Timeline]
+        toggle: type[svgwriter.library.ui.Toggle]
+        Toggle: type[svgwriter.library.ui.Toggle]
+
+        def __getattr__(self, name: str) -> Any: ...
+
     arc: type[svgwriter.library.paths.Arc]
     Arc: type[svgwriter.library.paths.Arc]
     arrow: type[svgwriter.library.paths.Arrow]
@@ -153,6 +202,7 @@ if TYPE_CHECKING:
     formats: _FormatsComponents
     mockups: _MockupsComponents
     scene3d: _Scene3DComponents
+    ui: _UiComponents
 # -- end of built-in component names
 
 

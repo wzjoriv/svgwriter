@@ -123,15 +123,26 @@ def _constructor(owner: type) -> Any:
 
 
 def _finishing(init: Any) -> Any:
-    """Wrap a component's own constructor: once the outermost one returns, redraws on set start and it draws."""
+    """Wrap a component's own constructor: once the outermost one returns, redraws on set start and it draws.
+
+    Saved part edits (``parts=``) are taken here when the constructor has no ``parts`` argument of its own.
+    """
+    try:
+        takes_parts = "parts" in inspect.signature(init).parameters
+    except (TypeError, ValueError):
+        takes_parts = False
+
     @functools.wraps(init)
     def __init__(self: Drawn, *args: Any, **kwargs: Any) -> None:
         fields = self.__dict__
+        edits = None if takes_parts else kwargs.pop("parts", None)
         fields[_DEPTH] = fields.get(_DEPTH, 0) + 1
         try:
             init(self, *args, **kwargs)
         finally:
             fields[_DEPTH] -= 1
+        if edits:
+            fields[EDITS] = {name: dict(change) for name, change in edits.items()}
         if not fields[_DEPTH]:
             del fields[_DEPTH]
             fields[READY] = True

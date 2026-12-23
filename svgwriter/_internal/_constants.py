@@ -19,6 +19,7 @@ __all__ = [
     "NEAREST_RENDERING",
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
+    "UI_TONES",
     "ROLE_FILTER_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
@@ -814,6 +815,9 @@ LIST_ALL_NAMES: Final = 12
 many and says how many there are."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
+UI_TONES: Final = MappingProxyType({"neutral": "muted", "primary": "primary", "info": "secondary", "success": "success",
+                                    "warning": "warning", "error": "error"})
+"""The tones of the interface components (``svg.ui``) and the palette color of each (``ui.<tone>`` roles)."""
 ROLE_FILTER_KEY: Final = "_role_filter"
 """Marks, while a document is written, an element whose ``filter`` its role's effect set."""
 ENTRY_POINT_PREFIX: Final = "svgwriter."

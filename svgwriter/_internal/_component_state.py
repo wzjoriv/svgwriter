@@ -42,7 +42,7 @@ _TAGS = "_component_tags"
 _RECORDS = "_component_records"
 _BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.mockups",
                     "svgwriter.library.code", "svgwriter.library.fonts._emoji", "svgwriter.library.icons",
-                    "svgwriter.model.layout",
+                    "svgwriter.library.ui", "svgwriter.model.layout",
                     "svgwriter.formats.export._office._pptx_text", "svgwriter.library.scene3d.view")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
 """Python-side state of an element that a component's parameters carry with it, by name: a reader returning

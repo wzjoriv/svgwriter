@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, Protocol, TypeAlias
 
 from ._internal._presets import Event
 from ._internal._typing import AttributeType as _AttributeType
@@ -87,6 +87,9 @@ __all__ = [
     "ColorSpaceDefinition",
     "ColorSpaceName",
     "Copyable",
+    "DataFrameLike",
+    "TableRows",
+    "TimelineEvents",
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
@@ -270,6 +273,26 @@ Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
 :meth:`Document.from_object <svgwriter.Document.from_object>` reads (a matplotlib figure, a pixel array)."""
 ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux", "browser"]
 """A system with a clipboard, as clipboard formats name it."""
+
+
+class DataFrameLike(Protocol):
+    """A data frame (a pandas or polars-style table): named ``columns`` and rows from ``itertuples``."""
+
+    @property
+    def columns(self) -> Iterable[object]: ...
+
+    def itertuples(self, index: bool = ...) -> Iterable[Sequence[object]]: ...
+
+
+TableRows: TypeAlias = (
+    "Sequence[Sequence[object]] | Sequence[Mapping[str, object]] | Mapping[str, Sequence[object]] | DataFrameLike"
+)
+"""What ``svg.ui.Table`` shows: rows of cells, rows as mappings, columns by name, or a data frame."""
+TimelineEvents: TypeAlias = (
+    "Iterable[tuple[object, object] | tuple[object, object, object] | Mapping[str, object]] | Mapping[object, object]"
+)
+"""What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,
+or one mapping of dates to titles."""
 
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
