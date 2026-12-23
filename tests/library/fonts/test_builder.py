@@ -172,3 +172,17 @@ def test_woff2_needs_brotli() -> None:
             _letters().to_bytes("woff2")
     else:
         assert _letters().to_bytes("woff2")[:4] == b"wOF2"
+
+
+@pytest.mark.parametrize("file_format", ["otf", "ttf", "woff2"])
+def test_the_same_glyphs_compile_to_the_same_bytes(file_format: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    from fontTools.misc.timeTools import epoch_diff
+
+    if file_format == "woff2":
+        pytest.importorskip("brotli")
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    first = _letters().to_bytes(file_format)
+    assert _letters().to_bytes(file_format) == first
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    head = _font(_letters(), file_format)["head"]
+    assert head.created == head.modified == 1700000000 - epoch_diff

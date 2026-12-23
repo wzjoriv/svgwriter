@@ -5,11 +5,13 @@ Namespaces, defaults, unit conversion factors and shared tables.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 from types import MappingProxyType
 from typing import Final
 
 __all__ = [
     "ACCENT",
+    "BUILD_EPOCH",
     "SCRUB_AXIS",
     "SCRUB_BEGIN",
     "SCRUB_DURATION",
@@ -1068,3 +1070,5 @@ CALLOUT_SHAPE: Final = "speech"
 SHOUT_SPIKES: Final = 16
 BOX_BLUR_SIGMA: Final = 4.0
 GAUSSIAN_REACH: Final = 3
+BUILD_EPOCH: Final = datetime(1980, 1, 1, tzinfo=timezone.utc)
+"""The time stamped on reproducible files when ``SOURCE_DATE_EPOCH`` is not set: the earliest a zip entry can hold."""

@@ -7,7 +7,7 @@ import re
 import zipfile
 from typing import Any
 
-from .._stamp import build_time
+from ...._internal._stamp import build_time
 
 __all__: list[str] = []
 

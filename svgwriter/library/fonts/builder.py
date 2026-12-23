@@ -283,7 +283,8 @@ class FontBuilder:
         Returns
         -------
         bytes
-            The font file's content.
+            The font file's content. It is dated with ``SOURCE_DATE_EPOCH`` when set, else 1980-01-01, so the
+            same glyphs always give the same bytes.
 
         Examples
         --------
