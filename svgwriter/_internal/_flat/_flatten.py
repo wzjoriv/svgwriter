@@ -463,7 +463,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     texts: list[Any] = []
     text_at: list[int] = []
     refs = _layer_refs(root)
-    regions = _ClipRegions(root, view)
+    regions = _ClipRegions(root, view, PathOperand)
     clips: dict[int, PathData] = {}
     themed_once = False
     with ExitStack() as themed:
@@ -540,9 +540,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
 class _ClipRegions:
     """The clip regions of a render tree in page coordinates, worked out once per element and shared."""
 
-    def __init__(self, root: Element, view: Any) -> None:
+    def __init__(self, root: Element, view: Any, shapes: type) -> None:
         self.root = root
         self.view = view
+        self.shapes = shapes
         self.placed: dict[int, Any] = {}
         self.regions: dict[int, PathData | None] = {}
 
@@ -569,45 +570,42 @@ class _ClipRegions:
 
         if node.attributes.get("clip-path") in (None, NONE):
             return None
-        local = _group_clip(node) if _bounding_box_units(node) else clip_outline(node)
+        local = _group_clip(node) if self._bounding_box_units(node) else clip_outline(node)
         return None if local is None else local.transformed(self._placed(node))
 
     def _placed(self, node: Element) -> Any:
         """The matrix from *node*'s user space (its own transform applied) to the page."""
-        from ...model.elements import Transformable
+        from .._render._layers import ancestry
 
         if id(node) not in self.placed:
-            parent = node.parent
-            outer = self.view if parent is None or node is self.root or parent is self.root else self._placed(parent)
-            self.placed[id(node)] = outer @ node.matrix if isinstance(node, Transformable) else outer
+            self.placed[id(node)] = self.view @ ancestry(node, self.root)[0]
         return self.placed[id(node)]
 
+    def _bounding_box_units(self, node: Element) -> bool:
+        """Whether *node* is a container whose clip path is in ``objectBoundingBox`` units."""
+        from .._tree import resolve
 
-def _bounding_box_units(node: Element) -> bool:
-    from ...model.elements import PathOperand
-    from .._tree import resolve
-
-    clip = resolve(node, node.attributes.get("clip-path"))
-    return (clip is not None and not isinstance(node, PathOperand)
-            and str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox")
+        clip = resolve(node, node.attributes.get("clip-path"))
+        return (clip is not None and not isinstance(node, self.shapes)
+                and str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox")
 
 
 def _group_clip(node: Element) -> PathData | None:
     """A container's ``objectBoundingBox`` clip path, laid over the box of what it holds."""
-    from ...model.transform.matrix import Matrix
     from .._tree import resolve
 
     clip = resolve(node, node.attributes.get("clip-path"))
     box = getattr(node, "local_bbox", None)
     if clip is None or box is None:
         return None
-    return clip.outline().transformed(Matrix(box.width, 0, 0, box.height, box.x, box.y))  # type: ignore[attr-defined]
+    return clip.outline().transformed(  # type: ignore[attr-defined]
+        f"matrix({box.width!r} 0 0 {box.height!r} {box.x!r} {box.y!r})")
 
 
 def _cut(data: PathData, region: PathData) -> PathData:
-    from ...ops.boolean import BooleanOperation, combine
+    from .._providers import provider
 
-    return combine(data, region, BooleanOperation.INTERSECTION)
+    return provider("boolean").intersection(data, region)
 
 
 def _unclipped(leaf: Element) -> PathData:

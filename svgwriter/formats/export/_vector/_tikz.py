@@ -12,7 +12,6 @@ from ...._internal._constants import DEFAULT_MITER_LIMIT, PX_PER_INCH
 from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading
 from ...._internal._losses import lost
-from ...._internal._numbers import format_number
 from .._units import unit_scale
 from ._constants import (
     PX_PER_BP,
@@ -21,10 +20,9 @@ from ._constants import (
     TIKZ_CAPS,
     TIKZ_EMOJI_PIXELS,
     TIKZ_JOINS,
-    TIKZ_PRECISION,
     TIKZ_STANDALONE,
 )
-from ._tikz_text import text_node, typeset
+from ._tikz_text import text_node, tikz_number, typeset
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -34,20 +32,16 @@ if TYPE_CHECKING:
 __all__ = ["to_tikz"]
 
 
-def _n(value: float) -> str:
-    return format_number(value, TIKZ_PRECISION)
-
-
 def _path(data: PathData) -> str:
     parts = []
     for op, args in to_cubic(data):
         if op == "M":
-            parts.append(f"({_n(args[0])},{_n(args[1])})")
+            parts.append(f"({tikz_number(args[0])},{tikz_number(args[1])})")
         elif op == "L":
-            parts.append(f"-- ({_n(args[0])},{_n(args[1])})")
+            parts.append(f"-- ({tikz_number(args[0])},{tikz_number(args[1])})")
         elif op == "C":
-            parts.append(f".. controls ({_n(args[0])},{_n(args[1])}) and ({_n(args[2])},{_n(args[3])}) "
-                         f".. ({_n(args[4])},{_n(args[5])})")
+            parts.append(f".. controls ({tikz_number(args[0])},{tikz_number(args[1])}) and ({tikz_number(args[2])},{tikz_number(args[3])}) "
+                         f".. ({tikz_number(args[4])},{tikz_number(args[5])})")
         else:
             parts.append("-- cycle")
     return " ".join(parts)
@@ -63,27 +57,27 @@ def _painted(item: Item, color: Callable[[Color], str], bp: float, counts: dict[
         counts["simplified"] += not _shading_exact(item.shading)
         counts["translucent"] += any(opacity < 1 for opacity in item.shading.opacities)
         if item.fill_opacity < 1:
-            options.append(f"fill opacity={_n(item.fill_opacity)}")
+            options.append(f"fill opacity={tikz_number(item.fill_opacity)}")
     elif item.fill is not None:
         options.append(f"fill={color(item.fill)}")
         if item.fill_opacity < 1:
-            options.append(f"fill opacity={_n(item.fill_opacity)}")
+            options.append(f"fill opacity={tikz_number(item.fill_opacity)}")
         if item.evenodd:
             options.append("even odd rule")
     if item.stroke is not None and item.stroke_width > 0:
         join = TIKZ_JOINS.get(item.linejoin, "miter")
-        options += [f"draw={color(item.stroke)}", f"line width={_n(item.stroke_width / bp)}bp",
+        options += [f"draw={color(item.stroke)}", f"line width={tikz_number(item.stroke_width / bp)}bp",
                     f"line cap={TIKZ_CAPS.get(item.linecap, 'butt')}", f"line join={join}"]
         if join == "miter":
-            options.append(f"miter limit={_n(item.miter_limit if item.miter_limit >= 1 else DEFAULT_MITER_LIMIT)}")
+            options.append(f"miter limit={tikz_number(item.miter_limit if item.miter_limit >= 1 else DEFAULT_MITER_LIMIT)}")
         if item.stroke_opacity < 1:
-            options.append(f"draw opacity={_n(item.stroke_opacity)}")
+            options.append(f"draw opacity={tikz_number(item.stroke_opacity)}")
         if item.dashes:
-            pattern = " ".join(f"{'on' if i % 2 == 0 else 'off'} {_n(d / bp)}bp"
+            pattern = " ".join(f"{'on' if i % 2 == 0 else 'off'} {tikz_number(d / bp)}bp"
                                for i, d in enumerate(item.dashes * (2 if len(item.dashes) % 2 else 1)))
             options.append(f"dash pattern={pattern}")
             if item.dash_offset:
-                options.append(f"dash phase={_n(item.dash_offset / bp)}bp")
+                options.append(f"dash phase={tikz_number(item.dash_offset / bp)}bp")
     if not options:
         return None
     return f"  \\path[{', '.join(options)}] {_path(item.data)};"
@@ -129,14 +123,14 @@ def _shading_options(shading: Shading, color: Callable[[Color], str]) -> list[st
     keys = ["shading=axis", f"top color={color(first)}", f"bottom color={color(last)}"]
     if len(shading.stops) > 2:
         keys.append(f"middle color={color(shading.stops[len(shading.stops) // 2][1])}")
-    return [*keys, f"shading angle={_n(angle)}"]
+    return [*keys, f"shading angle={tikz_number(angle)}"]
 
 
 def _xcolor(color: Color) -> tuple[str, tuple[Any, ...]]:
     """The xcolor model and values of *color*: ``cmyk`` ink for ink colors, else 8-bit ``RGB``."""
     space = color.space
     if space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black")):
-        return "cmyk", tuple(_n(float(v)) for v in color._channels)
+        return "cmyk", tuple(tikz_number(float(v)) for v in color._channels)
     return "RGB", tuple(color.uint8[:3])
 
 
@@ -223,8 +217,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
                    for (model, values), name in colors.items()]
     picture = "\n".join([
         *definitions,
-        f"\\begin{{tikzpicture}}[x={_n(1 / bp)}bp, y={_n(-1 / bp)}bp]",
-        f"  \\useasboundingbox (0,0) rectangle ({_n(scene.width)},{_n(scene.height)});",
+        f"\\begin{{tikzpicture}}[x={tikz_number(1 / bp)}bp, y={tikz_number(-1 / bp)}bp]",
+        f"  \\useasboundingbox (0,0) rectangle ({tikz_number(scene.width)},{tikz_number(scene.height)});",
         *body,
         "\\end{tikzpicture}",
     ]) + "\n"

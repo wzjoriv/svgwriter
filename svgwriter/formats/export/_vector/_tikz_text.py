@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from ...._internal._flat._text_runs import TextRun
     from ....model.color.color import Color
 
-__all__ = ["text_node", "typeset"]
+__all__ = ["text_node", "tikz_number", "typeset"]
 
 
 def typeset(text: Any) -> bool:
@@ -58,6 +58,27 @@ def typeset(text: Any) -> bool:
     if not all(_latex_char(char) for char in text.text_content) or not native_text(text):
         return False
     return all(str(computed(part, "stroke", "none", [])) == "none" for part in (text, *text.iter()))
+
+
+def tikz_number(value: float) -> str:
+    """*value* written for TikZ, rounded to the precision its coordinates use.
+
+    Parameters
+    ----------
+    value : float
+        The number.
+
+    Returns
+    -------
+    str
+        The shortest form, without a trailing ``.0``.
+
+    Examples
+    --------
+    >>> tikz_number(2.0), tikz_number(0.1 + 0.2)
+    ('2', '0.3')
+    """
+    return format_number(value, TIKZ_PRECISION)
 
 
 def text_node(run: TextRun, color: Callable[[Color], str], tex_pt: float) -> str:
@@ -101,16 +122,12 @@ def text_node(run: TextRun, color: Callable[[Color], str], tex_pt: float) -> str
     if run.fill is not None:
         options.append(f"text={color(run.fill)}")
     if run.opacity < 1:
-        options.append(f"text opacity={_n(run.opacity)}")
+        options.append(f"text opacity={tikz_number(run.opacity)}")
     if abs(angle) > ANGLE_EPSILON:
-        options.append(f"rotate={_n(-angle)}")
+        options.append(f"rotate={tikz_number(-angle)}")
     named = _named_family(run.family)
     comment = f"% {TIKZ_FONT_COMMENT}{named}" if named else ""
-    return f"  \\node[{', '.join(options)}] at ({_n(matrix.e)},{_n(matrix.f)}) {{{_escape(run.text)}}};{comment}"
-
-
-def _n(value: float) -> str:
-    return format_number(value, TIKZ_PRECISION)
+    return f"  \\node[{', '.join(options)}] at ({tikz_number(matrix.e)},{tikz_number(matrix.f)}) {{{_escape(run.text)}}};{comment}"
 
 
 def _latex_char(char: str) -> bool:

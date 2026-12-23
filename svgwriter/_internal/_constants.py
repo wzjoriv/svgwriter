@@ -893,7 +893,8 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
+OPS_PROVIDERS: Final = MappingProxyType({"boolean": "svgwriter.ops.boolean", "offset": "svgwriter.ops.offset",
+                                         "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
