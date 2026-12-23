@@ -239,8 +239,8 @@ def silhouette(color: ColorLike = "foreground", **options: Any) -> Flat:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter import scene3d
-    >>> with svg.themes.dark:
-    ...     scene3d.materials.silhouette().rgb == svg.themes.dark.palette["foreground"].rgb
+    >>> with svg.themes.get("default").dark:
+    ...     scene3d.materials.silhouette().rgb == svg.themes.get("default").dark.palette["foreground"].rgb
     True
     """
     return Flat(color, **options)

@@ -140,7 +140,7 @@ def _themed_root(document: Any) -> Svg:
     from ..model.theme.sheet import STYLE_ID, applied
 
     scheme = document.color_scheme
-    if scheme == "auto" and document.theme.dark is not None:
+    if scheme == "auto":
         scheme = "light"
     with applied(document.theme, document.root, scheme):
         root = _sized_root(document)

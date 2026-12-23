@@ -558,7 +558,7 @@ draws the same picture, so a sheet of previews is one loop away:
 | Object | Picture |
 | --- | --- |
 | `Color`, `Palette` | a swatch; a chip, name and hex for every color |
-| `Theme` (`svg.themes.get("dark")`) | its palette and a sample of each role, on its own background |
+| `Theme` (`svg.themes.get("default").dark`) | its palette and a sample of each role, on its own background |
 | `Typeface`, a font `Face`, theme `Fonts` | a specimen of each face, size or weight |
 | `Ease` | the curve over time, with its name |
 | `Length`, unit factories (`svg.mm`) | a ruler of that length |
@@ -572,7 +572,7 @@ draws the same picture, so a sheet of previews is one loop away:
 
 ```python
 doc = svg.Document()
-doc.add(svg.themes.get("dark"))
+doc.add(svg.themes.get("default").dark)
 doc.fit_to_content(padding=10)
 ```
 

@@ -1,6 +1,6 @@
 # The animation's look.
 name = "{{ project_name }}"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 primary = "#38bdf8"

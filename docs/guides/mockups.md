@@ -273,14 +273,14 @@ The mockups take their colors from the theme's `frame.*` roles, so a theme resty
 
 `color_scheme="dark"` draws the mockup and its content in the dark side of the theme (see
 [Part of a drawing in another theme](themes.md#part-of-a-drawing-in-another-theme)): a dark body with light
-status text, and on the screen the content's roles take the dark theme and unstyled text draws light. On a
-`light` page that side is the built-in `dark` theme; pair your theme with `dark=` to choose it:
+status text, and on the screen the content's roles take the dark side and unstyled text draws light. On a
+`default` page that side is Default Dark; give your theme a `dark=` side to choose it:
 
 ```python
 app = svg.VStack(svg.text("Inbox", font_size=28, font_weight="bold"),
                  svg.text("3 new messages").as_role("caption"), width=360, height=760, padding=(72, 24), gap=6)
 doc = svg.Document(420, 820)
-doc.theme = svg.themes.get("light").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
+doc.theme = svg.themes.get("default").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
                                                               "surface": "#1b1d22", "primary": "#7dd3fc"}})
 doc.color_scheme = "light"                     # the page stays light; the phone shows the dark side
 doc.add(svg.mockups.Phone(app, color_scheme="dark")).translate(16, 16)

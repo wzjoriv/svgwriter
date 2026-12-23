@@ -8,6 +8,8 @@ from typing import NamedTuple
 
 from ._constants import (
     COLOR_FUNCTION_RE,
+    COMPUTED_COLORS,
+    CSS_COLOR_WORDS,
     HEX_RE,
     NAME_RE,
     NUMBER_RE,
@@ -21,7 +23,11 @@ __all__ = ["ExpressionError", "Token", "tokenize"]
 
 
 class ExpressionError(Exception):
-    """A malformed or failing theme expression; the reason, without the key path."""
+    """A malformed or failing theme expression; the reason, without the key path, and the column it points at."""
+
+    def __init__(self, message: str, column: int | None = None) -> None:
+        super().__init__(message)
+        self.column = column
 
 
 class Token(NamedTuple):
@@ -39,6 +45,20 @@ def _color_function(text: str, start: int, open_at: int) -> int:
     if close < 0 or 0 <= nested < close:
         raise ExpressionError(f"unclosed color function at column {start + 1}")
     return close + 1
+
+
+def _computed(text: str, open_at: int) -> bool:
+    """Whether the color function opening at *open_at* computes its channels (``rgb(255, 0, {palette.x})``).
+
+    It does when, up to its closing parenthesis, it holds a reference, a nested call, a name that CSS color text
+    does not use, or commas without percentages; else it is CSS color text (``rgb(255 0 0)``,
+    ``hsl(200, 40%, 50%)``), read whole.
+    """
+    close = text.find(")", open_at)
+    inner = text[open_at:close if close >= 0 else len(text)]
+    if "{" in inner or "(" in inner or ("," in inner and "%" not in inner):
+        return True
+    return any(word.lower() not in CSS_COLOR_WORDS for word in NAME_RE.findall(inner))
 
 
 def _string(text: str, start: int) -> int:
@@ -64,7 +84,8 @@ def _token(text: str, pos: int) -> tuple[Token, int]:
         return Token("reference", match.group(1), pos + 1), match.end()
     if (match := NUMBER_RE.match(text, pos)) is not None:
         return Token("number", match.group(1), pos + 1, match.group(2) or ""), match.end()
-    if (match := COLOR_FUNCTION_RE.match(text, pos)) is not None:
+    if (match := COLOR_FUNCTION_RE.match(text, pos)) is not None and not (
+            match.group().rstrip("( \t").lower() in COMPUTED_COLORS and _computed(text, match.end())):
         end = _color_function(text, pos, match.end())
         return Token("color", text[pos:end], pos + 1), end
     if (match := HEX_RE.match(text, pos)) is not None:

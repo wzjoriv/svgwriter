@@ -84,7 +84,7 @@ class Registry(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> "dark" in svg.registry.theme.list(), svg.registry.theme.group
+    >>> "paper" in svg.registry.theme.list(), svg.registry.theme.group
     (True, 'svgwriter.theme')
     """
 
@@ -105,7 +105,8 @@ class Registry(Generic[T], Pictured):
         self._plugins_loaded = False
         self._loading = False
         self.renamed: dict[str, str] = {}
-        """Former built-in names and their current ones, named by the unknown-name error."""
+        """Former built-in names and their current ones, named by the unknown-name error; a value with ``=`` is
+        the whole new spelling (``"theme='paper', color_scheme='dark'"``)."""
         self.origins: dict[str, str] = {}
         """The module that registered each built-in entry, by name."""
         self._user_origins: dict[str, str] = {}
@@ -291,7 +292,10 @@ class Registry(Generic[T], Pictured):
         "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
         if name in self.renamed and name not in self.user:
-            return f"unknown {self.kind} {name!r}; it is now {self.renamed[name]!r}"
+            now = self.renamed[name]
+            if "=" in now:
+                return f"{self.kind} {name!r} is now {now}"
+            return f"unknown {self.kind} {name!r}; it is now {now!r}"
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
@@ -361,7 +365,7 @@ class Catalog(Generic[T], Pictured):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
-    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.dark``).
+    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.default.dark``).
 
     Parameters
     ----------
@@ -371,9 +375,9 @@ class Catalog(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.themes.get("dark") is svg.themes.dark is svg.registry.theme.get("dark")
+    >>> svg.themes.get("paper") is svg.themes.paper is svg.registry.theme.get("paper")
     True
-    >>> "dark" in svg.themes, hasattr(svg.themes, "register")
+    >>> "paper" in svg.themes, hasattr(svg.themes, "register")
     (True, False)
     """
 
@@ -409,7 +413,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("dark") is svg.themes.dark
+        >>> svg.themes.get("default").dark is svg.themes.default.dark
         True
         """
         return self._registry.get(name)
@@ -446,7 +450,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> "dark" in svg.themes.list()
+        >>> "paper" in svg.themes.list()
         True
         """
         return self._registry.list()

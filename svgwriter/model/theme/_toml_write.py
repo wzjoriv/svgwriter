@@ -12,9 +12,8 @@ from typing import TYPE_CHECKING, Any, Final
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
-from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, MOTION_DEFAULTS, PATH_EFFECT_KEY
+from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, PATH_EFFECT_KEY
 from ._resolve import resolve_value
-from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from ._specs import RolePaint, is_paint_spec, role_effect, role_paint, role_path_effect
 from ._toml_read import parse_document, read_property
 from .fonts import Fonts, family_data
@@ -52,6 +51,11 @@ def _plain(value: object) -> TomlValue:
     return str(value)
 
 
+def _entry_value(entry: str | tuple[str, str]) -> str | dict[str, str]:
+    """An ``extends`` entry as the file writes it: a name, or ``{theme = ..., color_scheme = ...}``."""
+    return entry if isinstance(entry, str) else {"theme": entry[0], "color_scheme": entry[1]}
+
+
 def _same(first: object, second: object) -> bool:
     if first is second:
         return True
@@ -63,11 +67,21 @@ def _same(first: object, second: object) -> bool:
 class _Table:
     """A table of the document that is created on its first write."""
 
-    __slots__ = ("_make", "_table")
+    __slots__ = ("_key", "_make", "_parent", "_table")
 
-    def __init__(self, table: Any | None, make: Callable[[], Any]) -> None:
+    def __init__(self, table: Any | None, make: Callable[[], Any], parent: _Table | None = None, key: str = "") -> None:
         self._table = table
         self._make = make
+        self._parent = parent
+        self._key = key
+
+    def _prune(self) -> None:
+        """Drop the table from its parent once it is empty, and the parent too once that is empty."""
+        if self._table is not None and not len(self._table) and self._parent is not None \
+                and self._parent._table is not None and self._key in self._parent._table:
+            del self._parent._table[self._key]
+            self._table = None
+            self._parent._prune()
 
     def get(self, key: str) -> object:
         """The plain value the file holds for *key*, or None."""
@@ -81,7 +95,11 @@ class _Table:
         return self._table is not None
 
     def put(self, key: str, source: object, value: TomlValue, implicit: object = _MISSING) -> None:
-        """Write *value* unless the file already holds *source* or leaving the key out gives *implicit*."""
+        """Write *value* unless the file already holds *source* or leaving the key out gives *implicit*.
+
+        A key the file holds whose new value is *implicit* (what the theme it extends gives) is removed, so it follows
+        that theme again; a table left empty goes too.
+        """
         if self._table is not None and key not in self._table and key.replace("-", "_") in self._table:
             key = key.replace("-", "_")  # the file spells it path_effect
         if self._table is not None and key in self._table:
@@ -90,6 +108,10 @@ class _Table:
             except ThemeError:
                 current = _MISSING
             if _same(current, source) or _same(current, value):
+                return
+            if implicit is not _MISSING and _same(implicit, source):
+                del self._table[key]
+                self._prune()
                 return
         elif implicit is not _MISSING and _same(implicit, source):
             return
@@ -109,12 +131,13 @@ class _Table:
             self._table[key] = tomlkit.table(is_super_table=super_table)
             return self._table[key]
 
-        return _Table(found if isinstance(found, Mapping) else None, make)
+        return _Table(found if isinstance(found, Mapping) else None, make, self, key)
 
     def role(self, name: str) -> _Table:
         """The table of role *name*, whether written ``[roles.a.b]`` or ``[roles."a.b"]``."""
         found = _find(self._table, name.split(".")) if self._table is not None else None
-        return _Table(found, lambda: self.child(name)._create())
+        direct = self._table is not None and found is not None and self._table.get(name) is found
+        return _Table(found, lambda: self.child(name)._create(), self if direct else None, name)
 
     def _create(self) -> Any:
         if self._table is None:
@@ -135,7 +158,9 @@ def _find(table: Mapping[str, Any], parts: list[str]) -> Any | None:
 
 
 def _write_palette(theme: Theme, base: Theme | None, palette: _Table) -> None:
-    base_sources = base.palette.sources if base is not None else DERIVED_PALETTE
+    from ._standard import standard
+
+    base_sources = base.palette.sources if base is not None else standard().palette
     for key, source in theme.palette.sources.items():
         value = _plain(theme.palette[key] if callable(source) else source)
         palette.put(key, source, value, base_sources.get(key, _MISSING))
@@ -176,7 +201,9 @@ def _special(where: str, prop: str, raw: object) -> object:
 
 
 def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
-    base_roles = base.roles if base is not None else STANDARD_ROLES
+    from ._standard import standard
+
+    base_roles = base.roles if base is not None else standard().roles
     for name, source in theme.roles.items():
         base_source = base_roles.get(name)
         table = roles.role(name)
@@ -193,10 +220,20 @@ def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
             table.put(prop, raw, _plain(value), base_properties.get(prop, _MISSING))
 
 
+def _write_typed(theme: Theme, base: Theme | None, section: str, table: _Table) -> None:
+    """Write the ``[motion]`` or ``[dimensions]`` sources that differ from *base*'s (or the standard set's)."""
+    from ._standard import standard
+
+    def sources(of: Theme) -> Mapping[str, object]:
+        return of._motion_sources if section == "motion" else of._dimension_sources  # type: ignore[return-value]
+
+    base_sources = sources(base) if base is not None else getattr(standard(), section)
+    for key, value in sources(theme).items():
+        table.put(key, value, _plain(value) if not isinstance(value, list) else value, base_sources.get(key, _MISSING))
+
+
 def _write_motion(theme: Theme, base: Theme | None, motion: _Table) -> None:
-    base_motion = base.motion if base is not None else MOTION_DEFAULTS
-    for key, value in theme.motion.items():
-        motion.put(key, value, value, base_motion.get(key, _MISSING))
+    _write_typed(theme, base, "motion", motion)
 
 
 def theme_to_toml(theme: Theme) -> str:
@@ -207,6 +244,7 @@ def theme_to_toml(theme: Theme) -> str:
     loaded = theme._document is not None
     document = parse_document(theme._document) if loaded else tomlkit.document()
     base = theme._extends_theme
+    scheme = theme._extends_scheme
     if base is None and isinstance(theme.extends, str):
         try:
             from .theme import themes
@@ -214,34 +252,70 @@ def theme_to_toml(theme: Theme) -> str:
             base = themes.get(theme.extends)
         except KeyError:
             raise ThemeError(f"extends: unknown theme {theme.extends!r}") from None
+        if scheme is not None:
+            base = base.side(scheme)
     root = _Table(document, lambda: document)
     root.put("name", theme.name, theme.name, base.name if loaded and base is not None else _MISSING)
     if isinstance(theme.extends, tuple):
-        if not (loaded and "extends" in document and document["extends"].unwrap() == list(theme.extends)):
-            document["extends"] = list(theme.extends)
+        entries = [_entry_value(entry) for entry in theme.extends]
+        if not (loaded and "extends" in document and document["extends"].unwrap() == entries):
+            document["extends"] = entries
+    elif theme.extends is not None and scheme is not None:
+        entry = _entry_value((theme.extends, scheme))
+        if not (loaded and "extends" in document and document["extends"].unwrap() == entry):
+            table = tomlkit.inline_table()
+            table.update(entry)
+            document["extends"] = table
     elif theme.extends is not None:
         root.put("extends", theme.extends, theme.extends, DEFAULT_THEME if loaded else _MISSING)
+    if theme._label is not None:
+        root.put("label", theme._label, theme._label, base.label if base is not None and base.name == theme.name
+                 else _MISSING)
     _write_palette(theme, base, root.child("palette"))
     _write_fonts(theme, base, root.child("fonts", super_table=True))
     _write_motion(theme, base, root.child("motion"))
+    _write_typed(theme, base, "dimensions", root.child("dimensions"))
     _write_roles(theme, base, root.child("roles", super_table=True))
-    _write_dark(theme, base, root)
+    for scheme in ("dark", "light"):
+        _write_side(theme, base, root, scheme)
     return tomlkit.dumps(document)
 
 
-def _write_dark(theme: Theme, base: Theme | None, root: _Table) -> None:
-    """``dark = "name"`` for a registered dark theme, else a ``[dark]`` table of what differs from the light side."""
+def _write_side(theme: Theme, base: Theme | None, root: _Table, scheme: str) -> None:
+    """``dark = "name"`` for a side linked to a registered theme, else a ``[dark]`` table of what differs from
+    this theme (``light`` the same way); ``dark = "none"`` when the theme drops the side the one it extends has."""
     from .theme import THEMES
 
-    dark = theme.dark
-    if dark is None or (base is not None and base.dark == dark and root.get("dark") is None):
+    source = theme._dark_source if scheme == "dark" else theme._light_source
+    base_source = None if base is None else base._dark_source if scheme == "dark" else base._light_source
+    if source is None:
+        over = base
+        if over is None and theme.extends is None:
+            from .theme import themes
+
+            over = themes.get(DEFAULT_THEME)
+        over_source = None if over is None else over._dark_source if scheme == "dark" else over._light_source
+        if over_source is not None and root.get(scheme) is None:
+            root.put(scheme, "none", "none")
         return
-    if THEMES.find(dark.name, plugins=False) is dark:
-        root.put("dark", dark.name, dark.name)
+    if source == base_source and root.get(scheme) is None:
         return
-    light = theme.replace(dark="none")
-    table = root.child("dark", super_table=True)
-    _write_palette(dark, light, table.child("palette"))
-    _write_fonts(dark, light, table.child("fonts", super_table=True))
-    _write_motion(dark, light, table.child("motion"))
-    _write_roles(dark, light, table.child("roles", super_table=True))
+    link = source.get("link")
+    changes = {key: value for key, value in source.items() if key != "link"}
+    if link is not None and not changes:
+        name = link if isinstance(link, str) else link.name
+        if isinstance(link, str) or THEMES.find(name, plugins=False) is link:
+            root.put(scheme, name, name)
+            return
+    side = theme.side(scheme)
+    own = theme.replace(dark="none", light="none")
+    if isinstance(base_source, Mapping) and "link" not in base_source:
+        inherited = {key: value for key, value in base_source.items() if key != "label"}
+        own = own.replace(**{scheme: inherited}).side(scheme)
+    table = root.child(scheme, super_table=True)
+    if side.label != f"{theme.label} {scheme.title()}":
+        table.put("label", side.label, side.label)
+    _write_palette(side, own, table.child("palette"))
+    _write_fonts(side, own, table.child("fonts", super_table=True))
+    _write_motion(side, own, table.child("motion"))
+    _write_roles(side, own, table.child("roles", super_table=True))

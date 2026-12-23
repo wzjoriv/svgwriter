@@ -115,13 +115,13 @@ class Material(Pictured):
         --------
         >>> import svgwriter as svg
         >>> from svgwriter import scene3d
-        >>> with svg.themes.dark:
-        ...     scene3d.Flat("accent").rgb == svg.themes.dark.palette["accent"].rgb
+        >>> with svg.themes.default.dark:
+        ...     scene3d.Flat("accent").rgb == svg.themes.default.dark.palette["accent"].rgb
         True
         """
         color = self.color
         if isinstance(color, str):
-            palette = (active_theme() or THEMES.get("light")).palette
+            palette = (active_theme() or THEMES.get("default")).palette
             if color in palette.keys():
                 note_theme_read()
                 color = palette[color]

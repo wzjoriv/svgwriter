@@ -16,7 +16,7 @@ def themed_card(typeface: svg.Typeface, theme: svg.Theme | str) -> tuple[svg.Doc
     return doc, stack
 
 
-@pytest.mark.parametrize("theme", ["dark", svg.themes.get("paper").replace(name="brand", palette={"surface": "#123456"})])
+@pytest.mark.parametrize("theme", [svg.themes.get("default").dark, svg.themes.get("paper").replace(name="brand", palette={"surface": "#123456"})])
 def test_reopened_svg_keeps_roles_positions_fonts_and_theme(tmp_path, typeface, theme):
     doc, stack = themed_card(typeface, theme)
     placed = [child.bbox for child in stack.children]
@@ -29,14 +29,14 @@ def test_reopened_svg_keeps_roles_positions_fonts_and_theme(tmp_path, typeface, 
         assert tuple(child.bbox) == pytest.approx(tuple(box), abs=0.01)
     assert back.to_string() == doc.to_string()
     assert "@font-face" in back.to_string() and typeface.name in back.to_string()
-    assert back.theme == svg.Theme.of(theme) if theme == "dark" else back.theme.name == "document"
+    assert back.theme == theme if theme.name == "default" else back.theme.name == "document"
 
 
 def test_reopening_with_a_theme_restyles(tmp_path, typeface):
-    doc, _ = themed_card(typeface, "dark")
+    doc, _ = themed_card(typeface, svg.themes.get("default").dark)
     doc.save(tmp_path / "card.svg")
-    light = svg.Document.open(tmp_path / "card.svg", theme="light")
-    assert light.theme.name == "light"
-    assert svg.themes.get("light").palette.surface.hex in light.to_string()
+    light = svg.Document.open(tmp_path / "card.svg", theme="default")
+    assert light.theme.name == "default"
+    assert svg.themes.get("default").palette.surface.hex in light.to_string()
     with pytest.raises(TypeError, match="svg has no read option .palette. .svg read options: strictness, plain, theme"):
         svg.Document.open(tmp_path / "card.svg", palette="x")

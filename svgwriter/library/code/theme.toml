@@ -1,0 +1,89 @@
+# Theme keys of code blocks: the token roles and the block's dimensions.
+# Built in: the default theme includes this file. Theme files override any key.
+
+[dimensions.code]
+padding = "{dimensions.padding}"
+radius = "={dimensions.radius} - 2"
+line_height = 1.5
+gutter_gap = 1.5
+
+[schema.dimensions.code]
+padding = {kind = "length", min = 0, note = "Space around the code inside a block's background"}
+radius = {kind = "length", min = 0, note = "Corner radius of a block's background"}
+line_height = {kind = "number", above = 0, note = "Distance between baselines, in font sizes"}
+gutter_gap = {kind = "number", min = 0, note = "Room between the line numbers and the code, in character widths"}
+
+[roles."code.gutter"]
+fill = "{palette.muted}"
+stroke = "none"
+
+[roles."code.highlight"]
+fill = "=alpha({palette.primary}, 0.12)"
+stroke = "none"
+
+[roles."code.background"]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles."code.keyword"]
+fill = "=mix({palette.primary}, {palette.foreground}, 0.2)"
+stroke = "none"
+
+[roles."code.string"]
+fill = "=mix({palette.success}, {palette.foreground}, 0.35)"
+stroke = "none"
+
+[roles."code.comment"]
+fill = "{palette.muted}"
+stroke = "none"
+font-style = "italic"
+
+[roles."code.number"]
+fill = "=mix({palette.warning}, {palette.foreground}, 0.4)"
+stroke = "none"
+
+[roles."code.constant"]
+fill = "=mix({palette.warning}, {palette.foreground}, 0.4)"
+stroke = "none"
+
+[roles."code.function"]
+fill = "=mix({palette.secondary}, {palette.foreground}, 0.3)"
+stroke = "none"
+
+[roles."code.type"]
+fill = "=mix({palette.accent}, {palette.foreground}, 0.6)"
+stroke = "none"
+
+[roles."code.decorator"]
+fill = "=mix({palette.accent}, {palette.foreground}, 0.6)"
+stroke = "none"
+
+[roles."code.operator"]
+fill = "{palette.foreground}"
+stroke = "none"
+
+[roles."code.punctuation"]
+fill = "{palette.muted}"
+stroke = "none"
+
+[roles."code.inserted"]
+fill = "=mix({palette.success}, {palette.foreground}, 0.35)"
+stroke = "none"
+
+[roles."code.deleted"]
+fill = "=mix({palette.error}, {palette.foreground}, 0.45)"
+stroke = "none"
+
+[roles."code.error"]
+fill = "=mix({palette.error}, {palette.foreground}, 0.45)"
+stroke = "none"
+
+[roles."code.prompt"]
+fill = "=mix({palette.success}, {palette.foreground}, 0.35)"
+stroke = "none"
+font-weight = "{fonts.weights.bold}"
+
+[roles."code.output"]
+fill = "{palette.muted}"
+stroke = "none"

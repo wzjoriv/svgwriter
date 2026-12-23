@@ -35,14 +35,14 @@ def test_build_runs_once_with_class_size() -> None:
 
 def test_theme_class_attribute_themes_the_built_document() -> None:
     class Night(Scene):
-        theme = "dark"
+        theme = svg.themes.get("default").dark
         width, height = 40, 30
 
         def build(self, doc: svg.Document) -> None:
             self.title = doc.text("Hi", x=4, y=20).as_role("title")
 
     night = Night()
-    assert night.document.theme.name == "dark"
+    assert night.document.theme.label == "Default Dark"
     view_box = night.document.root.get("viewBox")
     assert view_box is not None and view_box.width == 40
     with svg.themes.get("paper"):

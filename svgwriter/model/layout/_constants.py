@@ -23,17 +23,13 @@ __all__ = [
     "GRID_ALIGN",
     "GEOMETRY",
     "IMPLICIT_TRACK",
-    "LINE_HEIGHT",
     "MEASURES",
     "OVERFLOW_TOLERANCE",
     "OVERFLOW_NEED",
     "OVERFLOW_WARNED",
     "BOX_ALIGN",
-    "CALLOUT_PADDING",
-    "CALLOUT_RADIUS",
     "CALLOUT_TAIL",
     "CALLOUT_TAIL_OFFSET",
-    "CALLOUT_TARGET_GAP",
     "CASCADE_OFFSET",
     "DEBUG_CLASS",
     "DEBUG_COLORS",
@@ -116,21 +112,13 @@ BOX_ALIGN: Final = "center"
 CALLOUT_TAIL: Final = "bottom-left"
 """Default point of a callout's box its tail starts from."""
 CALLOUT_TAIL_OFFSET: Final = (16, 14)
-CALLOUT_TARGET_GAP: Final = 4
-"""Space between a callout's tail tip and the element it points at."""
 """Default place of a callout's tail tip from that point, right and down."""
-CALLOUT_PADDING: Final = 8
-"""Default space between a callout's outline and its content."""
-CALLOUT_RADIUS: Final = 8
-"""Default corner radius of a callout's box."""
 
 CASCADE_OFFSET: Final = (8, 8)
 """Default step from one child of a cascade to the next, right and down."""
 SEED_RANGE: Final = 2**32
 """Seeds a cascade picks for itself (to keep its random angles across arrangements) lie below this."""
 
-LINE_HEIGHT: Final = 1.2
-"""Default distance between the baselines of wrapped lines, as a multiple of the font size."""
 ELLIPSIS: Final = "…"
 """Default mark ending text cut short by ``max_lines``."""
 TEXT_ALIGN: Final = START

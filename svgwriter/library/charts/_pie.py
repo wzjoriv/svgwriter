@@ -12,10 +12,10 @@ import numpy as np
 from ..._internal._component import component
 from ...model.elements.core import Element
 from ...model.elements.shapes import Path
-from ._constants import CHART_HEIGHT, CHART_WIDTH, DONUT_HOLE, PIE_LABEL_GAP
+from ._constants import CHART_HEIGHT, CHART_WIDTH
 from ._data import Table, series_table
 from ._plot import Chart, paint, value_text
-from ._style import font_size, highlighted, text, text_width
+from ._style import dimension, font_size, highlighted, text, text_width
 
 __all__ = ["Donut", "Pie"]
 
@@ -139,12 +139,14 @@ class Pie(Chart):
         size = font_size("chart.tick")
         cx, cy = self.width / 2, self.height / 2
         room_x, room_y = cx - 2, cy - 2
+        label_gap = dimension("pie.label_gap")
         if self.names:
             widest = max(text_width(name, "chart.tick") for name in table.categories)
-            room_x -= widest + PIE_LABEL_GAP
-            room_y -= size + PIE_LABEL_GAP
+            room_x -= widest + label_gap
+            room_y -= size + label_gap
         outer = max(min(room_x, room_y), 8.0)
-        inner = outer * min(max(float(self.hole), 0.0), 0.95)
+        hole = dimension("donut.hole") if self.hole is None else float(self.hole)
+        inner = outer * min(max(hole, 0.0), 0.95)
         picked = highlighted(self.highlight, table.categories, type(self).__name__)
         angle = math.radians(self.start)
         slices: list[Element] = []
@@ -159,7 +161,7 @@ class Pie(Chart):
             middle = angle + sweep / 2
             dx, dy = math.sin(middle), -math.cos(middle)
             if self.names:
-                reach = outer + PIE_LABEL_GAP
+                reach = outer + label_gap
                 anchor = "middle" if abs(dx) < 0.25 else ("start" if dx > 0 else "end")
                 labels.append(text(name, cx + reach * dx, cy + reach * dy + size * 0.35 * (1 - abs(dy))
                                    + (size * 0.7 if dy > 0.75 else 0), "chart.tick", anchor))
@@ -182,7 +184,8 @@ class Donut(Pie):
     data, labels, width, height, highlight, values, names, start, format, caption, colors
         As for :class:`Pie`.
     hole : float, optional
-        Radius of the hole as a share of the radius. Defaults to 0.6.
+        Radius of the hole as a share of the radius. Defaults to None, the theme's ``chart.donut.hole``
+        dimension (0.6 in ``default``).
 
     Examples
     --------
@@ -192,4 +195,4 @@ class Donut(Pie):
     '70%'
     """
 
-    hole: float = DONUT_HOLE
+    hole: float | None = None

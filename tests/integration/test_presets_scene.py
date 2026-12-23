@@ -39,7 +39,7 @@ def scene(badge):
         duration = 1.0
 
         def build(self, doc: svg.Document) -> None:
-            doc.theme = "dark"
+            doc.theme = svg.themes.get("default").dark
             label = svg.text("Hi", font_size=12).as_role("text")
             self.card = svg.HStack(badge(0, 0, 10), label, gap=6, padding=8, fill="surface")
             doc += self.card
@@ -52,7 +52,7 @@ def scene(badge):
 def test_presets_meet_in_one_scene(presets):
     card = scene(presets)
     doc = card.document
-    assert (float(doc.root.get("width")), doc.theme.name) == (320, "dark")
+    assert (float(doc.root.get("width")), doc.theme.label) == (320, "Default Dark")
     assert card.card[0].classes == ["role-accent"]
     assert card.snapshot(0.5).export("png")[:4] == b"\x89PNG"
 
@@ -63,7 +63,7 @@ def test_baking_keeps_layout_roles_and_motion(presets):
         warnings.simplefilter("error")
         baked = card.bake()
     text = baked.to_string()
-    assert baked.theme.name == "dark"
+    assert baked.theme.label == "Default Dark"
     assert all(f".role-{role}" in text for role in ("surface", "accent", "text"))
     assert "<animateTransform" in text and 'attributeName="opacity"' in text
     group = baked.snapshot(1.0).root.find(svg.Group)

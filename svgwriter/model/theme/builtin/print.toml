@@ -1,0 +1,38 @@
+name = "print"
+label = "Print"
+extends = "default"
+dark = "default"
+
+[palette]
+background = "#ffffff"
+foreground = "#222222"
+surface = "#f8f8f8"
+primary = "#004b8d"
+secondary = "#e85d04"
+accent = "#004b8d"
+success = "#2e7d32"
+warning = "#b45309"
+error = "#b71c1c"
+border = "#bbbbbb"
+muted = "#5f5f5f"
+link = "#004b8d"
+shadow = "#00000000"
+
+[fonts]
+family = "Georgia, 'Times New Roman', serif"
+
+[fonts.scale]
+base = 13.0
+ratio = 1.2
+
+[roles.card]
+rx = 0
+effect = "none"
+
+[roles.raised]
+rx = 0
+effect = "none"
+
+[roles.overlay]
+rx = 0
+effect = "none"

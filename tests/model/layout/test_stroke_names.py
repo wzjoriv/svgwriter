@@ -6,7 +6,7 @@ import svgwriter as svg
 def test_stroke_takes_a_palette_name() -> None:
     card = svg.VStack(svg.rect(0, 0, 5, 5), stroke="border")
     assert card.box is not None
-    assert card.box.stroke == svg.themes.get("light").palette.border
+    assert card.box.stroke == svg.themes.get("default").palette.border
 
 
 def test_stroke_takes_a_role_name() -> None:

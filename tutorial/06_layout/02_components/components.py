@@ -53,7 +53,7 @@ dial
 # Use it like any shape: put a few in a row, add the row to a document and save the file.
 
 # %%
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 row = svg.HStack(*(Dial(value, color=color) for value, color in ((0.25, "#f43f5e"), (0.6, "#f59e0b"),
                                                                  (0.9, "#10b981"))),
                  gap=10, padding=10, fill="#f8fafc")
@@ -98,7 +98,7 @@ def tag(text: str, color: str = "#6366f1") -> dict[str, svg.Element]:
 
 shipped = tag("Shipped", color="#10b981")
 shipped.parts.pill.stroke = "#065f46"
-tags = svg.Document(theme="light")
+tags = svg.Document(theme="default")
 tags.add(svg.HStack(tag("Draft"), shipped, gap=20, padding=6))
 tags.save("02_tags.svg")
 print(open("02_tags.svg", encoding="utf-8").read().count('"tutorial.tag"'), "tags saved with their arguments")
@@ -139,7 +139,7 @@ class Swatch:
 u, v = np.mgrid[0:64, 0:64] / 63
 heat = np.dstack([u, v, 1 - u * v])
 
-board = svg.Document(theme="light")
+board = svg.Document(theme="default")
 picture = board.add(heat)
 picture.scale(1.5)
 board.add(svg.HStack(Thermometer(28), Swatch(), picture, dials[2].clone(), gap=20, padding=12,

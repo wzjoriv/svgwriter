@@ -51,14 +51,14 @@ class ThemeFiles:
         >>> import svgwriter as svg, tempfile, pathlib
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "night.toml"
-        ...     svg.themes.get("dark").replace(name="night").save(path)
+        ...     svg.themes.get("default").dark.replace(name="night").save(path)
         ...     svg.Theme.open(path).name
         'night'
 
         ``extends`` naming a sibling file:
 
         >>> with tempfile.TemporaryDirectory() as folder:
-        ...     svg.themes.get("dark").replace(name="night").save(pathlib.Path(folder) / "night.toml")
+        ...     svg.themes.get("default").dark.replace(name="night").save(pathlib.Path(folder) / "night.toml")
         ...     _ = (pathlib.Path(folder) / "dim.toml").write_text('extends = "night.toml"\\n[palette]\\nprimary = "#336699"\\n')
         ...     dim = svg.Theme.open(pathlib.Path(folder) / "dim.toml")
         >>> dim.name, dim.palette["primary"].hex, dim.extends
@@ -68,6 +68,9 @@ class ThemeFiles:
 
     def save(self, path: PathLike) -> None:
         """Write the theme as TOML (see :meth:`to_toml`).
+
+        The file is written whole or not at all: the text goes to a temporary file beside it, which then replaces
+        it, so an error or a crash midway leaves the old file as it was.
 
         Parameters
         ----------
@@ -79,19 +82,30 @@ class ThemeFiles:
         >>> import svgwriter as svg, tempfile, pathlib
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "night.toml"
-        ...     svg.themes.get("dark").replace(name="night").save(path)
+        ...     svg.themes.get("default").dark.replace(name="night").save(path)
         ...     print(path.read_text(encoding="utf-8"))
         name = "night"
-        extends = "dark"
+        extends = {theme = "default", color_scheme = "dark"}
         <BLANKLINE>
         """
-        Path(os.fspath(path)).write_text(self.to_toml(), encoding="utf-8")
+        import tempfile
+
+        target = Path(os.fspath(path))
+        text = self.to_toml()
+        handle, temporary = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
+        try:
+            with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
+                stream.write(text)
+            os.replace(temporary, target)
+        except BaseException:
+            Path(temporary).unlink(missing_ok=True)
+            raise
 
     @classmethod
     def from_toml(cls, text: str) -> Theme:
         """Build a theme from TOML text.
 
-        The file is a variant of ``extends`` (a registered name, default ``"light"``) with
+        The file is a variant of ``extends`` (a registered name, default ``"default"``) with
         ``name``, ``[palette]``, ``[fonts]`` (with ``[fonts.sizes]``, ``[fonts.weights]`` and the ``[fonts.scale]`` type scale) and
         ``[roles.<name>]`` tables. Values are text, numbers, color arrays (``[r, g, b]`` or
         ``[r, g, b, a]``: all floats from 0 to 1 or all integers from 0 to 255), ``{palette.name}``
@@ -120,7 +134,7 @@ class ThemeFiles:
         >>> import svgwriter as svg
         >>> theme = svg.Theme.from_toml('''
         ... name = "night"
-        ... extends = "dark"
+        ... extends = {theme = "default", color_scheme = "dark"}
         ... [palette]
         ... primary = "#ff8800"
         ... accent = "{palette.primary}"
@@ -151,8 +165,8 @@ class ThemeFiles:
         as Python functions are written as what they resolve to. A theme read from a file is
         written into that file's text: unchanged entries, comments and layout stay as they were,
         and only edited or new keys change. :meth:`~svgwriter.Theme.replace` on a registered theme
-        records it as ``extends``; a theme built directly with ``Theme(...)`` is written in full,
-        over ``light``.
+        records it as ``extends`` (a side of one as ``extends = {theme = "paper", color_scheme = "dark"}``); a theme
+        built directly with ``Theme(...)`` is written in full, over ``default``.
 
         Examples
         --------

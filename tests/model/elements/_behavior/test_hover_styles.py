@@ -38,7 +38,7 @@ def test_hover_theme_references_follow_the_document_theme():
     doc = svg.Document(10, 10)
     doc.circle(5, 5, 2, id="h").interact.hover(fill="{palette.accent}", stroke="={palette.primary}")
     assert "#h:hover { fill:#fbbf24 !important;stroke:#0f766e !important }" in doc.to_string()
-    doc.theme = "dark"
+    doc.theme = svg.themes.get("default").dark
     text = doc.to_string()
     assert "{palette" not in text and "fill:#fbbf24" not in text
 

@@ -1,6 +1,6 @@
 # The deck's look: every slide takes its colors and fonts from here.
 name = "{{ project_name }}"
-extends = "light"
+extends = "default"
 
 [palette]
 background = "#f5f4f0"
@@ -24,6 +24,13 @@ font-size = "{fonts.sizes.caption}"
 font-weight = "{fonts.weights.bold}"
 letter-spacing = 4
 
+[roles."eyebrow.inverse"]       # an eyebrow on a dark slide: the accent while it reads on the primary color
+fill = "=if(contrast({palette.accent}, {palette.primary}) >= 3, {palette.accent}, {palette.on_primary})"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.bold}"
+letter-spacing = 4
+
 [roles.hero]
 fill = "{palette.foreground}"
 font-family = "{fonts.family}"
@@ -33,6 +40,12 @@ letter-spacing = -8
 
 [roles.number]
 fill = "{palette.accent}"
+font-family = "{fonts.family}"
+font-size = 36
+font-weight = "{fonts.weights.bold}"
+
+[roles."number.inverse"]
+fill = "=if(contrast({palette.accent}, {palette.primary}) >= 3, {palette.accent}, {palette.on_primary})"
 font-family = "{fonts.family}"
 font-size = 36
 font-weight = "{fonts.weights.bold}"

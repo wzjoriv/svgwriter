@@ -60,13 +60,13 @@ outputs = [Grow]
 class TestPresets:
     def test_theme_file_is_applied(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "themed")
-        (project.root / "theme.toml").write_text('extends = "dark"\n[palette]\nprimary = "#123456"\n', encoding="utf-8")
+        (project.root / "theme.toml").write_text('extends = "dracula"\n[palette]\nprimary = "#123456"\n', encoding="utf-8")
         text = project.build(["svg"])[0].read_text(encoding="utf-8")
         assert "#123456" in text.lower()
 
     def test_theme_applies_to_scenes_made_on_import(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "swept")
-        (project.root / "theme.toml").write_text('extends = "dark"\n[roles.felt]\nfill = "#123456"\n', encoding="utf-8")
+        (project.root / "theme.toml").write_text('extends = "dracula"\n[roles.felt]\nfill = "#123456"\n', encoding="utf-8")
         (project.root / "main.py").write_text(
             "import svgwriter as svg\n"
             "def page(doc, size=10):\n    doc.rect(0, 0, size, size).as_role('felt')\n"
@@ -77,7 +77,7 @@ class TestPresets:
 
     def test_custom_palette_colors_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "custom")
-        (project.root / "theme.toml").write_text('extends = "light"\n[palette]\nbar_track = "#123456"\n',
+        (project.root / "theme.toml").write_text('extends = "default"\n[palette]\nbar_track = "#123456"\n',
                                                  encoding="utf-8")
         (project.root / "main.py").write_text(
             "import svgwriter as svg\n"

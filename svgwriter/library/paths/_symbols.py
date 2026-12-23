@@ -15,7 +15,6 @@ from ...model.units.lengths import Length
 from ..registry import shape
 from ._callouts import Outline, outline_data
 from ._constants import (
-    CALLOUT_RADIUS,
     CROSS_THICKNESS_RATIO,
     HEART_CURVES,
     HEART_MIDLINE,
@@ -126,7 +125,7 @@ def callout(
     *,
     tail: tuple[float, float],
     shape: str | Outline = CALLOUT_SHAPE,
-    corner_radius: float = CALLOUT_RADIUS,
+    corner_radius: float | None = None,
     **kwargs: Any,
 ) -> Path:
     """Build a speech bubble whose tail points at *tail*.
@@ -148,7 +147,8 @@ def callout(
         ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.
         Defaults to ``"speech"``.
     corner_radius : float, optional
-        Radius of the body's corners, for the outlines that round them. Defaults to 8.0.
+        Radius of the body's corners, for the outlines that round them. Defaults to None, the theme's
+        ``callout.radius`` dimension (8 in ``default``).
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.
 
@@ -175,6 +175,10 @@ def callout(
     >>> str(callout(0, 0, 100, 40, tail=(20, 70), shape="thought").d).count("Z")
     4
     """
+    if corner_radius is None:
+        from ...model.theme.theme import Theme
+
+        corner_radius = float(Theme.current().dimensions["callout.radius"])
     return Path(outline_data(shape, BBox(x, y, width, height), (tail[0], tail[1]), corner_radius), **kwargs)
 
 

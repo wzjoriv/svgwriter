@@ -297,7 +297,7 @@ class TestCombinedLooks:
         assert {child.get("attributeName") for child in lamp.children} == {"x", "pointsAtX"}
 
     def test_colors_follow_the_theme(self) -> None:
-        with svg.themes.get("dark"):
+        with svg.themes.get("default").dark:
             accent = svg.Theme.current().palette.primary
             poster = svg.rect(0, 0, 80, 40).effect.retro_print()
         assert poster.stroke.hex == accent.hex != svg.Theme.current().palette.primary.hex
