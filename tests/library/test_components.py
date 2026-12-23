@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import warnings
 from collections.abc import Iterator
 from importlib import metadata
@@ -374,7 +375,8 @@ def test_every_builtin_follows_the_editing_model(name: str) -> None:
     holder = svg.Document(400, 400)
     holder.add(flat)
     plain_text = holder.to_string()
-    assert "svgwriter:" not in plain_text
+    assert "svgwriter:" not in re.sub(r'svgwriter:(?:theme|color-scheme)="[^"]*"', "", plain_text), \
+        f"{name}: plain output keeps component data (only theme scope attributes may stay)"
     assert plain_text == svg.Document.from_string(doc.to_string(), plain=True).to_string(), \
         f"{name}: plain copy draws differently"
 

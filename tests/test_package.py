@@ -223,7 +223,7 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 
 
 TOP_LEVEL = """
-    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath Color
+    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
     Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Overlay PageSize Path PathData Pattern
     Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
