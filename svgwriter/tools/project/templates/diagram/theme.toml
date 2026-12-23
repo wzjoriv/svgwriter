@@ -9,7 +9,7 @@ border = "#0f766e"
 on_primary = "=readable({palette.primary})"
 
 [fonts]
-family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"
 
 [fonts.sizes]
 text = 18
