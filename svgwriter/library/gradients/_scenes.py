@@ -11,7 +11,18 @@ from ...model.color.color import Color, as_color
 from ...model.color.colormap import Colormap
 from ...model.elements import LinearGradient, RadialGradient, Stop
 from ..registry import gradient
-from ._constants import AURORA, FIRE, FOREST, GLASS_BANDS, NEON, PASTEL_CHROMA, PASTEL_LIGHTNESS, SKY, SPACE, SUNRISE
+from ._constants import (
+    AURORA,
+    FIRE,
+    FOREST,
+    GLASS_BANDS,
+    NEON,
+    PASTEL_CHROMA,
+    PASTEL_LIGHTNESS,
+    SKY,
+    SPACE,
+    SUNRISE,
+)
 from ._stops import linear
 
 if TYPE_CHECKING:

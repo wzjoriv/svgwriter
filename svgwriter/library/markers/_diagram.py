@@ -19,9 +19,9 @@ from ..registry import marker
 from ._constants import (
     BOX,
     CROW_FOOT_LENGTH,
+    DIAGRAM_SIZE,
     FALLBACK_INK,
     INSIDE_ROLE,
-    DIAGRAM_SIZE,
     MARKER_SIZE,
     OUTLINE_SHARE,
     REF_DIGITS,
