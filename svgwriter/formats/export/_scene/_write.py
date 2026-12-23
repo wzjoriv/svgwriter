@@ -17,6 +17,7 @@ from ....model.attributes.connectors import drawn_ids, head_kind, marker_length
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale, every_text
 from .._nodes import Outline, centered_on, connector_labels, is_wire, outline_of, wire_ends, wire_of
 from ._constants import (
+    ARROWHEAD_KEYS,
     ARROWHEADS,
     ASCENT,
     CURVE_SAMPLES,
@@ -33,6 +34,7 @@ from ._constants import (
     ROUND_FRACTION,
     ROUNDNESS_ADAPTIVE,
     ROUNDNESS_PROPORTIONAL,
+    SCENE_SHAPES,
     SCENE_TYPE,
     SOURCE,
     TRANSPARENT,
@@ -45,10 +47,6 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
 
 __all__ = ["to_excalidraw"]
-
-_SHAPES = {"rect": "rectangle", "ellipse": "ellipse", "diamond": "diamond"}
-_ENDS = {"marker-start": "startArrowhead", "marker-end": "endArrowhead"}
-
 
 def to_excalidraw(document: Document, *, seed: int = 0, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> str:
     """An Excalidraw scene of native elements, editable in Excalidraw as if drawn there.
@@ -207,9 +205,9 @@ class _Writer:
         from ...._internal._flat._flatten import polylines
 
         found = outline_of(item)
-        if found.box is not None and found.kind in _SHAPES and _fits(found):
+        if found.box is not None and found.kind in SCENE_SHAPES and _fits(found):
             x, y, w, h = found.box
-            element = {**_common(item.link), **_paints(item), "type": _SHAPES[found.kind], "x": x, "y": y,
+            element = {**_common(item.link), **_paints(item), "type": SCENE_SHAPES[found.kind], "x": x, "y": y,
                        "width": w, "height": h}
             if found.radius:
                 element["roundness"] = {"type": ROUNDNESS_ADAPTIVE, "value": found.radius}
@@ -259,16 +257,16 @@ class _Writer:
         if (id(arrow), name) in self.heads:
             return
         self.heads.add((id(arrow), name))
-        if name not in _ENDS:
+        if name not in ARROWHEAD_KEYS:
             lost("marker in the middle of a line dropped", "markers in the middle of lines dropped")
             return
         found = _head(marker, name)
         if found is None:
             lost("marker drawn as an Excalidraw arrowhead", "markers drawn as Excalidraw arrowheads")
-        arrow[_ENDS[name]] = found or "arrow"
+        arrow[ARROWHEAD_KEYS[name]] = found or "arrow"
         size = marker_length(marker, "markerHeight", MARKER_DEFAULT_SIZE) * max(float(arrow["strokeWidth"]), 0.5)
         custom = arrow.setdefault("customData", {}).setdefault(CUSTOM_KEY, {})
-        custom[f"{_ENDS[name]}Size"] = round(size, 4)
+        custom[f"{ARROWHEAD_KEYS[name]}Size"] = round(size, 4)
 
     def text(self, run: TextRun, container: dict[str, Any] | None = None) -> dict[str, Any]:
         """One text run as a ``text`` element, turned about its center like the run; bound to *container*."""
@@ -358,7 +356,7 @@ def _holed(lines: list[tuple[list[Point], bool]]) -> bool:
 def _marked(item: Item) -> bool:
     """Whether *item* is one open run of segments carrying a start or end marker, so it is an arrow."""
     source = item.source
-    if source is None or not any(source.get(name) for name in _ENDS):
+    if source is None or not any(source.get(name) for name in ARROWHEAD_KEYS):
         return False
     from ...._internal._flat._flatten import polylines
 
@@ -389,7 +387,7 @@ def _head(marker: Element, name: str) -> str | None:
 
 def _labels(shape: dict[str, Any], run: TextRun) -> bool:
     """Whether *run* is centered on the native shape *shape* drawn just before it, so it is that shape's label."""
-    if shape.get("type") not in _SHAPES.values() or _bound_text(shape):
+    if shape.get("type") not in SCENE_SHAPES.values() or _bound_text(shape):
         return False
     return centered_on(run, (shape["x"], shape["y"], shape["width"], shape["height"]), LABEL_TOLERANCE)
 

@@ -11,7 +11,13 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overlo
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
-from ...._internal._constants import CONNECTOR_LABEL, DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
+from ...._internal._constants import (
+    CONNECTOR_LABEL,
+    DEFAULT_PRECISION,
+    FOLLOWERS,
+    HOVER_STYLE,
+    ISOLATED_LAYERS,
+)
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError

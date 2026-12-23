@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     from ....types import TextAnchor
 
 __all__ = [
+    "ARROWHEAD_KEYS",
+    "SCENE_SHAPES",
     "ANCHORS", "ARROWHEADS", "ARROWHEAD_SIZE", "ASCENT", "CLIPBOARD_TYPE", "CURVE_SAMPLES", "CUSTOM_KEY", "DASHED",
     "DOTTED", "EXPORT_FAMILIES", "EXPORT_TOLERANCE", "FONTS", "FRAME_TYPES", "GENERATED_ID", "GENERATED_PREFIX",
     "GROUP_PREFIX", "LABEL_TOLERANCE", "LINE_HEIGHT", "MARKERS", "OPACITY_SCALE", "PAGE_KEY", "ROUNDNESS_ADAPTIVE",
@@ -67,3 +69,8 @@ MARKERS: Final[dict[str, tuple[str, dict[str, Any]]]] = {
 """The :mod:`svgwriter.markers` marker (name and options) drawing each Excalidraw arrowhead."""
 ARROWHEADS: Final = {"triangle": "triangle", "arrow": "arrow", "diamond": "diamond", "oval": "circle"}
 """The Excalidraw arrowhead of each line end a marker is recognized as (see ``head_kind``)."""
+
+SCENE_SHAPES: Final = {"rect": "rectangle", "ellipse": "ellipse", "diamond": "diamond"}
+"""The Excalidraw element type of each outline drawn natively."""
+ARROWHEAD_KEYS: Final = {"marker-start": "startArrowhead", "marker-end": "endArrowhead"}
+"""The Excalidraw arrowhead field of each marker property."""

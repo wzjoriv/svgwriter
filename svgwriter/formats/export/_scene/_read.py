@@ -92,9 +92,9 @@ def read_excalidraw(text: str) -> Document:
     if not isinstance(scene, dict) or scene.get("type") not in (SCENE_TYPE, CLIPBOARD_TYPE):
         raise ValueError("not an Excalidraw scene (missing type: excalidraw)")
     page = scene.get(PAGE_KEY)
-    sized = isinstance(page, dict) and all(isinstance(page.get(k), (int, float)) and page[k] > 0
-                                           for k in ("width", "height"))
-    doc = Document(page["width"], page["height"]) if sized else Document()
+    size = [page.get(k) for k in ("width", "height")] if isinstance(page, dict) else []
+    sized = len(size) == 2 and all(isinstance(v, (int, float)) and v > 0 for v in size)
+    doc = Document(size[0], size[1]) if sized else Document()
     _Reader(doc, scene.get("files") or {}).read([item for item in scene.get("elements", []) if not item.get("isDeleted")])
     return doc if sized else doc.fit_to_content(padding=10)
 

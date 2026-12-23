@@ -126,7 +126,7 @@ class Connector(Path):
         super().__init__(**kwargs)
         self._refs: list[Any] = [None, None]
         self._ports = [_port_name(start), _port_name(end)]
-        self.__dict__[CONNECTOR_LABEL] = None
+        vars(self)[CONNECTOR_LABEL] = None
         self._set_kind(kind)
         self._attach(0, source, target)
         self._attach(1, target, source)
@@ -296,7 +296,7 @@ class Connector(Path):
         old = self.__dict__.get(CONNECTOR_LABEL)
         if old is not None and old.parent is not None:
             old.parent.remove(old)
-        self.__dict__[CONNECTOR_LABEL] = Text(value) if isinstance(value, str) else value
+        vars(self)[CONNECTOR_LABEL] = Text(value) if isinstance(value, str) else value
         self._place_label()
 
     @property

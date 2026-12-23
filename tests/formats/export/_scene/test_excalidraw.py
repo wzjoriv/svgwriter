@@ -107,15 +107,19 @@ class TestBindings:
         doc = _read(FLOW)
         frame = doc.get_element_by_id("Fr4m3xYz")
         assert frame is not None and frame.label == "Login flow" and frame.get("clip-path") is not None
-        assert doc.get_element_by_id("B0xA_1").parent is frame
+        box = doc.get_element_by_id("B0xA_1")
+        assert box is not None and box.parent is frame
 
     def test_curves_crow_feet_and_embeds(self) -> None:
         with pytest.warns(ExportLossWarning, match=r"reading excalidraw: 1 Excalidraw embed drawn as its box"):
             doc = svg.Document.open(FLOW)
-        assert "C" in str(doc.get_element_by_id("Curvy_1").get("d"))
-        crow = doc.get_element_by_id("Crow_1")
-        assert len(crow.get("marker-end").element) == 3 and crow.get("marker-start").element[0].tag == "rect"
-        assert doc.get_element_by_id("Emb_1").parent.tag == "a"
+        curvy, crow, embed = (doc.get_element_by_id(name) for name in ("Curvy_1", "Crow_1", "Emb_1"))
+        assert curvy is not None and crow is not None and embed is not None and embed.parent is not None
+        assert "C" in str(curvy.get("d"))
+        end, start = crow.get("marker-end"), crow.get("marker-start")
+        assert end is not None and start is not None
+        assert len(end.element) == 3 and start.element[0].tag == "rect"
+        assert embed.parent.tag == "a"
 
 
 class TestNativeExport:
