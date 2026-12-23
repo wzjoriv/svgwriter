@@ -293,6 +293,44 @@ class Convertible(Transformable):
 
         return spaced_box(cached_box(self, "visual", self._visual_bbox), self.parent)  # type: ignore[no-any-return]
 
+    @property
+    def layout_bbox(self) -> BBox | None:
+        """The box a parent layout measures this element by, in parent coordinates.
+
+        Stacks, grids and the other layouts place and space each child by this box. It is
+        :attr:`visual_bbox` unless the element says otherwise: a layout with a set size or a :attr:`box`
+        is held to that box on those axes, so its children's shadows paint outside it without moving its
+        neighbors, and a chart part takes the room its marks and labels need. An element class sets its
+        own by overriding ``_layout_bbox()``, which returns the box in parent coordinates or None.
+
+        Returns
+        -------
+        BBox or None
+            The box, or None when nothing is measured.
+
+        See Also
+        --------
+        visual_bbox : The box of what is painted.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 40, 20)
+        >>> card.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
+        >>> card.layout_bbox == card.visual_bbox
+        True
+        >>> held = svg.VStack(card, width=40, height=20)
+        >>> held.layout_bbox, held.visual_bbox
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), BBox(x=0.0, y=0.0, width=45.0, height=25.0))
+        """
+        from ...._internal._boxes import cached_box
+
+        return spaced_box(cached_box(self, "layout", self._layout_bbox), self.parent)  # type: ignore[no-any-return]
+
+    def _layout_bbox(self) -> BBox | None:
+        """Compute :attr:`layout_bbox`: :attr:`visual_bbox`, unless a class overrides this."""
+        return self.visual_bbox
+
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
         from ...._internal._tree import settle_parent
