@@ -7,6 +7,8 @@ copy
     Put a drawing (or text) on the clipboard in every format that fits.
 paste
     The clipboard as a :class:`Clip`: every format on offer, raw, read when first used.
+paste_async
+    :func:`paste`, awaited: how the browser pastes.
 clear
     Empty the clipboard.
 
@@ -31,8 +33,9 @@ Notes
 Windows needs nothing extra; macOS needs the ``[clipboard]`` extra (pyobjc); Linux uses ``wl-copy`` and
 ``wl-paste`` (Wayland) or ``xclip`` (X11), whichever the session has. Without a display (a server,
 ``SVGWRITER_HEADLESS`` set) every call raises :class:`~svgwriter.errors.ClipboardError` at once. In Pyodide the
-page's ``navigator.clipboard`` is the clipboard: copying works from a click or key press, and pasting, which has
-to wait on the page, works where Pyodide can wait (JavaScript Promise Integration).
+page's ``navigator.clipboard`` is the clipboard: copying works from a click or key press, and pasting waits on the
+page, so ``await paste_async()`` there (``paste()`` works only where Pyodide can wait, with JavaScript Promise
+Integration); the browser may ask the user to allow it first.
 
 Examples
 --------
@@ -49,16 +52,17 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ..._internal._registry import Catalog
-    from ._api import clear, copy, paste
+    from ._api import clear, copy, paste, paste_async
     from ._clip import Clip, ClipItem
     from ._format import ClipboardFormat, ClipboardFormats
 
     known: Catalog[ClipboardFormat]
 
-__all__ = ["Clip", "ClipItem", "ClipboardFormat", "ClipboardFormats", "clear", "copy", "known", "paste"]
+__all__ = ["Clip", "ClipItem", "ClipboardFormat", "ClipboardFormats", "clear", "copy", "known", "paste",
+           "paste_async"]
 
-_LAZY = {"clear": "_api", "copy": "_api", "paste": "_api", "Clip": "_clip", "ClipItem": "_clip",
-         "ClipboardFormat": "_format", "ClipboardFormats": "_format"}
+_LAZY = {"clear": "_api", "copy": "_api", "paste": "_api", "paste_async": "_api", "Clip": "_clip",
+         "ClipItem": "_clip", "ClipboardFormat": "_format", "ClipboardFormats": "_format"}
 
 
 def __getattr__(name: str) -> Any:

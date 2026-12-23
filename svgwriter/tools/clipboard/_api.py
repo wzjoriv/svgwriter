@@ -15,7 +15,7 @@ from ._format import CLIPBOARD_FORMATS, ClipboardFormat
 if TYPE_CHECKING:
     from ...types import Copyable
 
-__all__ = ["clear", "copy", "paste"]
+__all__ = ["clear", "copy", "paste", "paste_async"]
 
 
 def _source(item: Any) -> Any:
@@ -147,6 +147,10 @@ def _written(entry: ClipboardFormat, source: Any, *, strict: bool) -> bytes | No
 def paste() -> Clip:
     """The clipboard now: every format on offer, raw, read when first used.
 
+    In the browser the page hands the clipboard out only asynchronously, so there this works only where Pyodide can
+    wait on the page (code run with ``pyodide.runPythonAsync`` in a browser with JavaScript Promise Integration);
+    elsewhere use :func:`paste_async`.
+
     Returns
     -------
     Clip
@@ -156,11 +160,13 @@ def paste() -> Clip:
     Raises
     ------
     ClipboardError
-        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program).
+        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program), the browser
+        refuses, or this is a browser where synchronous Python cannot wait (the message names :func:`paste_async`).
 
     See Also
     --------
     copy : Put a drawing on the clipboard.
+    paste_async : The same, awaited, for the browser.
 
     Examples
     --------
@@ -171,23 +177,53 @@ def paste() -> Clip:
     ...     svg.clipboard.paste().to(str)
     'hello'
     """
+    return _clip(_backends.current())
+
+
+async def paste_async() -> Clip:
+    """:func:`paste`, awaited: the way to paste in the browser, where the page answers asynchronously.
+
+    In the browser it awaits ``navigator.clipboard.read()`` and reads every format on offer before returning,
+    so the :class:`Clip` it gives reads and converts without waiting again. The browser may ask the user to allow
+    pasting first (Chromium shows a permission prompt, Firefox and Safari a "Paste" button); the call waits for
+    the answer. On Windows, macOS and Linux it returns what :func:`paste` does.
+
+    Returns
+    -------
+    Clip
+        The formats (empty when the clipboard is), as :func:`paste` returns them.
+
+    Raises
+    ------
+    ClipboardError
+        If there is no clipboard (no display, a Web Worker, a page not served over HTTPS), or the user or the
+        browser refuses pasting.
+
+    See Also
+    --------
+    paste : The synchronous version.
+    copy : Put a drawing on the clipboard.
+
+    Examples
+    --------
+    >>> import asyncio
+    >>> import svgwriter as svg
+    >>> from svgwriter.tools.clipboard._backends import MemoryBackend, using
+    >>> with using(MemoryBackend()):
+    ...     _ = svg.clipboard.copy("hello")
+    ...     clip = asyncio.run(svg.clipboard.paste_async())
+    ...     clip.to(str)
+    'hello'
+
+    In a Pyodide page, from a click handler or any coroutine:
+
+    >>> async def on_paste():
+    ...     clip = await svg.clipboard.paste_async()
+    ...     return clip.to(svg.Document)
+    """
     backend = _backends.current()
-    known: dict[str, tuple[int, ClipboardFormat]] = {}
-    for entry in sorted(CLIPBOARD_FORMATS.ranked(), key=lambda entry: entry.opt_in):
-        for preference, name in enumerate(entry.names(backend.platform)):
-            known.setdefault(name, (preference, entry))
-    best: dict[str, tuple[int, str, ClipboardFormat]] = {}
-    unknown: list[tuple[str, str, None]] = []
-    for name in _unique(backend.names()):
-        if name in known:
-            preference, entry = known[name]
-            if entry.mime not in best or preference < best[entry.mime][0]:
-                best[entry.mime] = (preference, name, entry)
-        else:
-            unknown.append((name, name, None))
-    ranked = [entry.mime for entry in CLIPBOARD_FORMATS.ranked()]
-    entries = [(mime, name, entry) for mime, (_, name, entry) in sorted(best.items(), key=lambda kv: ranked.index(kv[0]))]
-    return Clip(backend, [*entries, *unknown])
+    await backend.read_ahead()
+    return _clip(backend)
 
 
 def _unique(names: Iterable[str]) -> list[str]:
@@ -213,3 +249,23 @@ def clear() -> None:
     0
     """
     _backends.current().clear()
+
+
+def _clip(backend: _backends.Backend) -> Clip:
+    """The clipboard *backend* holds now, each name under the richest format it belongs to."""
+    known: dict[str, tuple[int, ClipboardFormat]] = {}
+    for entry in sorted(CLIPBOARD_FORMATS.ranked(), key=lambda entry: entry.opt_in):
+        for preference, name in enumerate(entry.names(backend.platform)):
+            known.setdefault(name, (preference, entry))
+    best: dict[str, tuple[int, str, ClipboardFormat]] = {}
+    unknown: list[tuple[str, str, None]] = []
+    for name in _unique(backend.names()):
+        if name in known:
+            preference, entry = known[name]
+            if entry.mime not in best or preference < best[entry.mime][0]:
+                best[entry.mime] = (preference, name, entry)
+        else:
+            unknown.append((name, name, None))
+    ranked = [entry.mime for entry in CLIPBOARD_FORMATS.ranked()]
+    entries = [(mime, name, entry) for mime, (_, name, entry) in sorted(best.items(), key=lambda kv: ranked.index(kv[0]))]
+    return Clip(backend, [*entries, *unknown])

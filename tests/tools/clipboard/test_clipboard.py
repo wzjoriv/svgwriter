@@ -1,5 +1,6 @@
 """svg.clipboard against an in-memory clipboard: copying, pasting, conversion and the format registry."""
 
+import asyncio
 import io
 import json
 import os
@@ -151,6 +152,22 @@ def test_paste_reads_lazily_and_once(board):
     assert clip.as_dict() == {"image/png": len(_png()), "text/plain": 2}
 
 
+def test_paste_async_gives_what_paste_gives(board):
+    board.data = {"Chromium internal": b"x", "CF_UNICODETEXT": b"hi", "PNG": _png()}
+    clip = asyncio.run(svg.clipboard.paste_async())
+    assert list(clip) == list(svg.clipboard.paste()) == ["image/png", "text/plain", "Chromium internal"]
+    assert board.reads == [] and clip.to(str) == "hi"
+
+
+def test_paste_async_inside_a_running_event_loop(board):
+    board.data = {"CF_UNICODETEXT": b"hi"}
+
+    async def main():
+        return (await svg.clipboard.paste_async())["text/plain"]
+
+    assert asyncio.run(main()) == b"hi"
+
+
 def test_empty_clipboard_pastes_an_empty_clip(board):
     clip = svg.clipboard.paste()
     assert not clip and clip.formats == [] and clip.as_dict() == {}
@@ -271,7 +288,8 @@ def test_previews(item):
 
 def test_headless_raises_without_waiting(monkeypatch):
     monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
-    for call in (svg.clipboard.paste, svg.clipboard.clear, lambda: svg.clipboard.copy("x")):
+    for call in (svg.clipboard.paste, svg.clipboard.clear, lambda: svg.clipboard.copy("x"),
+                 lambda: asyncio.run(svg.clipboard.paste_async())):
         with pytest.raises(ClipboardError, match="no display"):
             call()
 
