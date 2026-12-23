@@ -30,6 +30,7 @@ from ._window import Chrome, WindowShell, check_chrome, check_radius, title_bar
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import TextAnchor
 
 __all__ = ["editor"]
 
@@ -45,7 +46,7 @@ def _icon(name: str, size: float, x: float, y: float, part: str) -> Group:
 
 
 def _label(words: str, x: float, middle: float, part: str, size: float = WINDOW_TEXT,
-           anchor: str | None = None) -> Text:
+           anchor: TextAnchor | None = None) -> Text:
     """A line of interface text centered on height *middle*."""
     return Text(words, x=x, y=middle + size * 0.35, font_size=size, text_anchor=anchor).as_role(role(part))
 

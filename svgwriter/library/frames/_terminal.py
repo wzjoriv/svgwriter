@@ -25,8 +25,8 @@ def _screen(text: str, prompt: str, cursor: bool, size: float | None) -> Group:
     from ...ops._text_ops import text_width
 
     pad, spacing = TERMINAL["padding"], TERMINAL["line_height"]
-    block = CodeBlock(text, language=None, prompt=prompt, padding=pad, line_height=spacing, background=False,
-                      **({} if size is None else {"font_size": size}))
+    sized: dict[str, Any] = {} if size is None else {"font_size": size}
+    block = CodeBlock(text, language=None, prompt=prompt, padding=pad, line_height=spacing, background=False, **sized)
     shown = Group(block)
     lines = block.lines
     if cursor and lines:

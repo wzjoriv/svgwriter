@@ -21,7 +21,9 @@ def highlighted_lines(highlight: int | Collection[int] | None) -> frozenset[int]
     """The line numbers *highlight* names: one number, several, or None for none."""
     if highlight is None:
         return frozenset()
-    if isinstance(highlight, int) and not isinstance(highlight, bool):
+    if isinstance(highlight, bool):
+        raise TypeError(f"highlight takes a line number or several, got {highlight!r}")
+    if isinstance(highlight, int):
         return frozenset({highlight})
     return frozenset(int(number) for number in highlight)
 
