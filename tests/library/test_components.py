@@ -64,7 +64,8 @@ class TestFunctionComponents:
 
         made = dot()
         made.add(svg.rect(0, 0, 1, 1))
-        assert "svgwriter:" not in one(made).to_string()
+        with pytest.warns(svg.errors.ComponentWarning, match="dot was edited after it was drawn"):
+            assert "svgwriter:" not in one(made).to_string()
 
     def test_must_return_an_element(self) -> None:
         @svg.component("test.wrong")
@@ -540,3 +541,90 @@ class TestRenamedParameters:
             svg.charts.ColorBar(dark=True)
         assert "did you mean" not in str(caught.value)
 
+
+def _bar() -> tuple[svg.Document, Any]:
+    bar = svg.charts.Bar([3, 5, 2], labels=["a", "b", "c"])
+    return one(bar), bar
+
+
+def _component_warnings(run: Any) -> list[str]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        run()
+    return [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+
+
+class TestEditedDrawings:
+    def test_saving_a_deep_edit_warns_and_keeps_the_edit(self) -> None:
+        doc, bar = _bar()
+        bar.parts.series[1].fill = "green"
+        texts: list[str] = []
+        caught = _component_warnings(lambda: texts.append(doc.to_string()))
+        assert len(caught) == 1 and caught[0].startswith("Bar was edited after it was drawn")
+        assert ".parts" in caught[0] and ".plain()" in caught[0] and "plain Group" in caught[0]
+        opened, notes = reopen_text(texts[0])
+        group = opened.root.children[-1]
+        assert type(group) is svg.Group and not notes
+        assert "green" in group.to_string()
+
+    def test_redrawing_after_a_deep_edit_warns_once(self) -> None:
+        _, bar = _bar()
+        bar.parts.series[1].fill = "green"
+
+        def change() -> None:
+            bar.data = [4, 4, 4]
+
+        caught = _component_warnings(change)
+        assert len(caught) == 1 and "drawing it again replaces those edits" in caught[0]
+        assert "green" not in bar.to_string()
+        assert not _component_warnings(lambda: setattr(bar, "data", [1, 2, 3]))
+
+    def test_a_layout_component_warns_for_edited_children_only(self) -> None:
+        @svg.component("test.card")
+        class Card(svg.VStack):
+            title: str = "x"
+
+            def draw(self) -> list[svg.Element]:
+                return [svg.rect(0, 0, 10, 10), svg.text(self.title), svg.group(svg.circle(0, 0, 3))]
+
+        card = Card()
+        doc = one(card)
+
+        def retitle() -> None:
+            doc.to_string()
+            card.title = "longer title"
+            doc.to_string()
+            card.title = "y"
+
+        assert not _component_warnings(retitle)
+        card[1].fill = "red"
+        assert len(_component_warnings(lambda: setattr(card, "title", "z"))) == 1
+
+    def test_part_edits_and_untouched_components_stay_quiet(self) -> None:
+        doc, bar = _bar()
+
+        def edit() -> None:
+            doc.to_string()
+            bar.parts.series.opacity = 0.5
+            bar.parts.x_axis.opacity = 0.3
+            doc.to_string()
+            bar.data = [2, 2, 2]
+            doc.to_string()
+            bar.clone().data = [1, 1, 1]
+
+        assert not _component_warnings(edit)
+        opened, notes = reopen_text(doc.to_string())
+        assert type(opened.root.children[-1]) is svg.charts.Bar and not notes
+
+    def test_a_copy_of_an_edited_component_still_warns(self) -> None:
+        _, bar = _bar()
+        bar.parts.series[0].fill = "green"
+        copy = bar.clone()
+        assert len(_component_warnings(lambda: setattr(copy, "data", [1, 1, 1]))) == 1
+
+
+def reopen_text(text: str) -> tuple[svg.Document, list[str]]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        opened = svg.Document.from_string(text)
+    return opened, [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]

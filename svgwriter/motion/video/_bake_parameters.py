@@ -8,7 +8,7 @@ import warnings
 from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._animation._parameters import PLAYERS, Timeline, same
-from ..._internal._parts import _BASE, PARTS, capture
+from ..._internal._parts import _BASE, PARTS, capture, remember
 from ...model.elements.animation import AnimationElement
 from ._bake import _Baker
 from ._bake_record import Tape
@@ -68,6 +68,7 @@ def _install(component: Element, tape: Tape, kept: list[Element], drawn: dict[st
     component.__dict__[PARTS] = {name: tape.baked.get((top, name), part)
                                  for name, part in component.__dict__.get(PARTS, {}).items()}
     component.__dict__[_BASE] = drawn
+    remember(component)
 
 
 def bake_parameters(component: Element, timeline: Timeline) -> list[Element]:

@@ -183,6 +183,10 @@ class FunctionComponent(Generic[P, R], Pictured):
         if not isinstance(made, Element):
             raise TypeError(f"component {self.name!r} returned {type(made).__name__}, not an element")
         made.__dict__[MADE_BY] = (self, args, dict(kwargs))
+        if made.children:
+            from ._parts import remember
+
+            remember(made)
         return cast("R", made)
 
     def __svgwriter__(self) -> Any:

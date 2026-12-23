@@ -41,7 +41,7 @@ from ._typing import P, dataclass_transform
 
 __all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "RENAMED_PARAMETERS", "ComponentRegistry", "Preview", "FunctionComponent",
            "constructor_signature",
-           "Maker", "component", "component_class", "declare", "describe_component", "find_maker", "keeps_constructor",
+           "Maker", "component", "component_class", "core_class", "declare", "describe_component", "find_maker", "keeps_constructor",
            "listed", "maker_of", "recorded", "record_calls", "renamed_parameters", "saved_name", "to_plain"]
 
 
@@ -285,7 +285,7 @@ def keeps_constructor(element: object) -> bool:
     return False
 
 
-def _core(cls: type) -> type:
+def core_class(cls: type) -> type:
     """The SVG element class *cls* builds on (``Group`` for a layout, ``Path`` for a star)."""
     from ..model.elements.core import Element
 
@@ -306,7 +306,7 @@ def to_plain(element: Any) -> Any:
         node.__dict__.pop(MADE_BY, None)
         if getattr(node, "compact", False) is True and callable(getattr(node, "expand", None)):
             node.expand()
-        core = _core(type(node))
+        core = core_class(type(node))
         if core is type(node):
             continue
         fields = {key: value for key, value in node.__dict__.items() if key != CALL}
