@@ -1,4 +1,4 @@
-# Rendering
+# Render to pixels
 
 svgwriter renders with skia and returns numpy arrays.
 

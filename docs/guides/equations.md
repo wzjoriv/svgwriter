@@ -77,4 +77,4 @@ with its source (or the MathML `alttext`), so screen readers announce it as one 
 
 PowerPoint and Word exports write equations from any of the three notations as native, editable Office
 equations, with the label as the shape's alt text; see
-[Diagrams and Office files](diagrams-and-office.md#office-files).
+[Equations in Office files](office.md#equations).

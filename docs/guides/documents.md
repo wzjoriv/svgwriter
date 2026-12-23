@@ -1,4 +1,8 @@
-# Documents
+# Build and edit documents
+
+A document is the page you draw on: build it from shapes and groups, find and change what is in it, reorder, link and
+connect its elements, and read or write it as SVG text. Showing a drawing while you work is in
+{doc}`show`; saving to other formats is in {doc}`export`.
 
 ## Building
 
@@ -53,16 +57,21 @@ with doc.defaults(fill="tomato", **look):
 doc.rect(150, 10, 30, 30, **look)                   # the same dict works in any builder call
 ```
 
-## Access
+## Finding elements
+
+Index a document for its top-level content, give an id for any element, and search the whole tree by tag
+or class with `find` (the first match) and `find_all` (every match, in document order). Groups and other
+containers have the same methods for what is inside them.
 
 ```python
 doc.rect(150, 68, 40, 24, fill="tomato", id="logo")
 print(doc[0].tag, doc[-1].tag, len(doc))    # top-level content
 print(doc["logo"])                          # any element by id
 print("logo" in doc)
+print(doc.find(svg.Circle).cx, len(doc.find_all("rect")))   # the first circle; every rect
 for element in doc:
     print(element.tag)
-for element in doc.root.iter("circle"):     # the whole tree
+for element in doc.root.iter("circle"):     # walk the whole tree
     print(element.cx)
 ```
 
@@ -170,170 +179,51 @@ its viewport, as its parent sees it). The canvas itself is `root.width`, `root.h
 print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke
 ```
 
-## Python objects
+## Documents inside documents
 
-Files and bytes are formats (`doc.save`, `doc.export`, `svg.Document.open`); live Python objects go
-through converters, in both directions.
-
-### In from Python objects
-
-`doc.add(obj)` and `svg.Document.from_object(obj)` take objects from other libraries. Anything with
-`_repr_svg_` (diagrams, formulas) or a matplotlib-style `savefig` becomes a `<g>` holding its `<svg>`, so
-it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](diagrams-and-office.md#graphs)); PIL
-images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
-protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing; shapely
-and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)).
-`from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
+A document has one outermost `<svg>`, its root. SVG allows further `<svg>` elements inside as their
+own viewports, and `doc.add(other)` uses that: it adds a copy of the other document's `<svg>` (its size
+and `viewBox` kept) inside a `<g>`, so the whole drawing moves and scales as one piece:
 
 ```python
-import numpy as np
-
-pixels = np.zeros((20, 40, 4))
-pixels[..., 0] = pixels[..., 3] = 1               # a red strip
-strip = svg.Document.from_object(pixels)
-print(strip.root.width, strip.root.height)        # 40.0 20.0
+icon = svg.Document(24, 24)
+icon.circle(12, 12, 10, fill="teal")
+sheet = svg.Document(200, 100)
+sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change sheet
 ```
 
-### Out to Python objects
+Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
 
-`doc.to_object(name, **options)` goes the other way:
+## Attributes
 
-| Call | Gives |
-| --- | --- |
-| `doc.to_object("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
-| `doc.to_object("matplotlib")` | a new `Figure` sized to the document, the drawing on it as vector artists (needs matplotlib) |
-| `doc.to_object("pil")` | a `PIL.Image` in RGBA (needs pillow) |
-| `doc.to_object("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
-| `doc.to_object("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
-
-### Drawing onto targets
-
-`doc.draw_on(target, **options)` draws onto something you already have. The converter that accepts the
-target does the drawing, so every target goes through the one method:
-
-| Target | What happens |
-| --- | --- |
-| `skia.Canvas` | drawn at the canvas's current matrix and clip (a raster surface, a PDF page, a picture recorder) |
-| matplotlib `Axes` | real artists in data coordinates; returns them |
-| matplotlib `Figure` | the same over the whole figure, in figure fractions (0 to 1) |
+Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
+custom attributes go through `attributes={...}`, `data_*` keywords or `el.set(name, value)`.
 
 ```python
-import skia
-
-surface = skia.Surface(80, 40)
-canvas = surface.getCanvas()
-canvas.scale(2, 2)
-strip.draw_on(canvas)
-picture = strip.to_object("skia")                        # the same drawing, recorded
+r = svg.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")
+r.stroke_linejoin = "round"
+print(r.stroke_linejoin, r.width, r.computed("fill", "black"))
 ```
 
-On matplotlib axes, shapes become `PathPatch` artists with their fill, stroke, opacity, dashes, caps and
-joins, text becomes `Text` with its font family, size, weight and anchor, and pictures become images, so a
-saved PDF or SVG figure stays vector. `extent=(left, right, bottom, top)` places the page in data units,
-like `imshow`; it defaults to the axes' current limits. `keep_aspect=True` (the default) keeps the page's
-proportions on screen and centers it in the extent; `zorder=` stacks it among the plot's artists:
+Presentation attributes (`fill`, `stroke`, `opacity`, ...) can live as attributes or inside the `style`
+attribute. `el.inline_style()` moves them into `style`, and `el.expand_style()` moves them back out into
+attributes; both return the element, so they chain. Use them to match what another tool expects, or to
+make a file's styling uniform before saving.
 
 ```python
-import matplotlib.pyplot as plt
-
-badge = svg.Document(120, 60)
-badge.rect(0, 0, 120, 60, rx=10, fill="teal", opacity=0.8)
-badge.text("peak", x=60, y=38, font_size=24, fill="white", text_anchor="middle")
-
-fig, ax = plt.subplots()
-ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
-artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
-fig.savefig("plot.pdf")                           # the badge stays vector
+r.inline_style()
+print(r.has("fill"), r.style["fill"])         # False teal
+r.expand_style()
+print(r.get("fill"))                          # teal
 ```
 
-`doc.to_object("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
-`210 * svg.mm` stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
-in figure fractions, with no axes (`fig.axes` is empty). It takes `keep_aspect=`, `zorder=`, `fallback=` and `dpi=` like `draw_on`:
+## Parsing and writing
 
 ```python
-fig = badge.to_object("matplotlib")
-fig.savefig("badge.pdf")                          # vector
+text = doc.to_string()
+back = svg.Document.from_string(text)
+doc.save("figure.svg", pretty=True, precision=3)
 ```
-
-Gradient fills become a small image clipped to their shape, and elements with filters or masks become a
-picture of how they look (`fallback="drop"` keeps them as plain shapes, `dpi=` sets the picture's
-resolution). Text is drawn above the shapes with matplotlib's fonts. Anything matplotlib cannot show is
-named in one `ExportLossWarning`.
-
-Add a converter of your own by decorating a `svg.formats.Converter` subclass with `@svg.registry.converter` (see
-[Formats, converters and renderers](extending/formats.md); `svg.converters.list()` lists them,
-`svg.registry.converter.unregister(name)` removes one, and packages ship them through the `svgwriter.converter`
-entry-point group (see [Write an extension](extending/packages.md))); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
-adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to_object("pil")` makes a picture
-of just that element.
-
-### Your own classes
-
-Give any class a `__svgwriter__(self)` method that returns an element, a document or anything else
-`add` accepts, and `doc.add(obj)` and `group.add(obj)` draw it. A neural network, a graph or a circuit
-can describe its own picture this way:
-
-```python
-class Network:
-    def __init__(self, layers):
-        self.layers = layers
-
-    def __svgwriter__(self):
-        picture = svg.group()
-        for column, size in enumerate(self.layers):
-            for row in range(size):
-                picture.circle(20 + 60 * column, 20 + 25 * row, 8, fill="teal")
-        return picture
-
-doc = svg.Document(200, 150)
-doc.add(Network([3, 5, 2]))
-```
-
-The IPython display protocol works the same way for a class that already has `_repr_svg_`:
-
-```python
-class Badge:
-    def _repr_svg_(self):
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="9" fill="tomato"/></svg>'
-
-doc.add(Badge()).translate(150, 10).scale(0.5)
-```
-
-### matplotlib, both ways
-
-`doc.to_object("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
-(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
-figures and drawings move both ways.
-
-### Maps and geometry
-
-`doc.add(geom)` draws a shapely (or geopandas, or any `__geo_interface__`) geometry with its coordinates
-kept: points become small circles, line strings polylines, a polygon one path with its holes (filled
-even-odd), and the `Multi` types and collections groups. Map y points up and SVG y points down, so y is
-negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `scale=` enlarges a map in
-degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
-element id and its properties as `data-*` attributes (`name` also as the label). The colors are the theme's
-`geo.area`, `geo.line` and `geo.point` roles; colors set on the drawn elements win over them.
-
-`doc.to_object("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
-applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.
-`svg.geo.geometry(doc)` gives the same as a GeoJSON mapping without shapely.
-
-```python
-from shapely.geometry import LineString, Polygon
-
-field = Polygon([(0, 0), (60, 0), (60, 40), (0, 40)], [[(20, 10), (40, 10), (40, 30), (20, 30)]])
-road = LineString([(-10, 20), (70, 20)])
-doc = svg.Document.from_object(field)
-doc.add(road)
-doc.fit_to_content()
-print(doc.to_object("shapely").geom_type)                # GeometryCollection
-print(svg.geo.draw(field, scale=2).tag)           # path
-```
-
-Files go through the `geojson` and `wkt` formats ([Export](export.md)), which need no shapely:
-`svg.Document.open("parks.geojson")` draws each Feature as one element, and `doc.save("parks.geojson")`
-writes each top-level element as a Feature.
 
 ## Layers
 
@@ -461,148 +351,4 @@ updates the same `A`, and `el.unlink()` puts the element back.
 button = doc.rect(10, 80, 60, 15, fill="gold").link("https://example.com", target="_blank")
 target.link("https://example.org")
 button.unlink()
-```
-
-## Attributes
-
-Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
-custom attributes go through `attributes={...}`, `data_*` keywords or `el.set(name, value)`.
-
-```python
-r = svg.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")
-r.stroke_linejoin = "round"
-print(r.stroke_linejoin, r.width, r.computed("fill", "black"))
-```
-
-Presentation attributes (`fill`, `stroke`, `opacity`, ...) can live as attributes or inside the `style`
-attribute. `el.inline_style()` moves them into `style`, and `el.expand_style()` moves them back out into
-attributes; both return the element, so they chain. Use them to match what another tool expects, or to
-make a file's styling uniform before saving.
-
-```python
-r.inline_style()
-print(r.has("fill"), r.style["fill"])         # False teal
-r.expand_style()
-print(r.get("fill"))                          # teal
-```
-
-## Parsing and writing
-
-```python
-text = doc.to_string()
-back = svg.Document.from_string(text)
-doc.save("figure.svg", pretty=True, precision=3)
-```
-
-## Documents inside documents
-
-A document has one outermost `<svg>`, its root. SVG allows further `<svg>` elements inside as their
-own viewports, and `doc.add(other)` uses that: it adds a copy of the other document's `<svg>` (its size
-and `viewBox` kept) inside a `<g>`, so the whole drawing moves and scales as one piece:
-
-```python
-icon = svg.Document(24, 24)
-icon.circle(12, 12, 10, fill="teal")
-sheet = svg.Document(200, 100)
-sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change sheet
-```
-
-Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
-
-## Showing a drawing
-
-`doc.show()` shows a document now, and `element.show()` any element, component, chart or preset alone in a
-page fitted to it. `svg.show(a, b, c)` puts several side by side.
-
-```python
-import svgwriter as svg
-
-doc = svg.Document(200, 120)
-doc.circle(100, 60, 40, fill="teal")
-doc.show()                                   # a notebook cell's output, or the live tab of a script
-
-for radius in (10, 20, 30):
-    svg.circle(0, 0, radius, fill="tomato").show()   # one picture per loop step
-
-svg.show(doc, svg.charts.Bar([3, 1, 2]))     # side by side
-```
-
-Where the picture goes depends on where the code runs:
-
-- **in a notebook** (Jupyter, VS Code, Colab) it appears in the cell's output, also from the middle of a
-  cell or inside a loop;
-- **in a script** the first call opens one browser tab served from `127.0.0.1:8765`, and later calls
-  update that tab in place. Earlier pictures stay in a strip above the drawing to step back through. Run the
-  script again and the open tab picks up the new run instead of a second tab opening; when the script ends
-  the tab keeps its last picture. Two scripts running at once take the next free port and get a tab each;
-- **without a browser or display** (a server, a container) the address is printed, or the picture is saved
-  to a temporary file and its path printed. `show()` never stops a script for want of a screen.
-
-`seconds=` shows one moment of an animation as a still (`doc.show(seconds=1.5)`), the frame
-`doc.snapshot(1.5)` draws. `window=True` opens a desktop window with the picture as PNG instead of the browser;
-it needs Tk (`python3-tk` on Debian and Ubuntu, `python-tk` on Homebrew) and blocks until the window is
-closed. `viewer=` takes any function to hand the shown document to, as tests do:
-
-```python
-shown = []
-doc.show(viewer=shown.append)
-```
-
-`show()` shows a drawing; `element.animate.appear(at=2)` makes an element appear two seconds into its
-animation. For controls beside the picture, see {doc}`widgets`.
-
-## Seeing objects in notebooks
-
-In Jupyter, documents display as SVG (`_repr_svg_`) and PNG (`_repr_png_`). Every svgwriter object shows a picture when it is the last line of a notebook cell, and `doc.add(obj)`
-draws the same picture, so a sheet of previews is one loop away:
-
-| Object | Picture |
-| --- | --- |
-| `Color`, `Palette` | a swatch; a chip, name and hex for every color |
-| `Theme` (`svg.themes.get("default").dark`) | its palette and a sample of each role, on its own background |
-| `Typeface`, a font `Face`, theme `Fonts` | a specimen of each face, size or weight |
-| `Ease` | the curve over time, with its name |
-| `Length`, unit factories (`svg.mm`) | a ruler of that length |
-| `Angle`, unit factories (`svg.deg`) | an arc through the angle |
-| `Point`, `BBox`, `ViewBox`, `PageSize` | a labeled dot; a dashed box; the page to scale |
-| `Matrix`, `Transform`, `Rotate` and the other operations, a `decompose()` result | a grid before and after |
-| `PathData`, a path command, `CenterArc` | the outline |
-| filters, gradients, patterns, markers | a sample shape using them |
-| `Scene` | the baked animation (or the drawing) |
-| registries and catalogs (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |
-
-```python
-doc = svg.Document()
-doc.add(svg.themes.get("default").dark)
-doc.fit_to_content(padding=10)
-```
-
-```python
-sheet = svg.Document()
-for x, ease in enumerate(["linear", "ease-in", "ease-out", (0.3, -0.5, 0.7, 1.5)]):
-    sheet.add(svg.Ease(ease)).translate(150 * x, 0)
-sheet.fit_to_content(padding=10)
-```
-
-The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
-viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
-it all (CSS styles, references, keywords, settings) or that live in a drawing already (`el.animate`,
-characters of a text).
-
-## Graphs
-
-networkx, igraph and rustworkx graphs draw themselves with `doc.add(G)`; see [Graphs](diagrams-and-office.md#graphs).
-
-## Seeing the geometry
-
-`doc.wireframe()` (and `el.wireframe()`) returns a copy drawn as thin outlines: no fills, filters,
-masks or opacity, images as their box, text at its real size. `bounds=True` adds each shape's bounding
-box, dashed, which helps when something lands in the wrong place; `stroke=` and `stroke_width=` set the
-outline. The original is not changed.
-
-```python
-doc = svg.Document(width=200, height=80)
-doc.rect(10, 10, 80, 60, rx=8, fill="teal", filter=svg.filters.drop_shadow())
-doc.circle(140, 40, 25, fill="gold").rotate(20)
-wire = doc.wireframe(bounds=True)        # the original is unchanged
 ```

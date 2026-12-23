@@ -1,4 +1,4 @@
-# Making fonts
+# Make a font
 
 `svg.FontBuilder` turns drawings into a font: letters from paths, strokes or text outlines, icons on
 private-use code points, color glyphs from colored drawings, kerning pairs, and files in OpenType (`.otf`), TrueType (`.ttf`) and web formats

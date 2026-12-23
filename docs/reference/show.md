@@ -1,7 +1,7 @@
 # Show
 
 Look at drawings now: `doc.show()`, `element.show()` and `svg.show(a, b, ...)` show inline in a notebook and
-in one live browser tab from a script. The guide is {doc}`../guides/documents` (Showing a drawing).
+in one live browser tab from a script. The guide is {doc}`../guides/show`.
 
 ```{eval-rst}
 .. autosummary::

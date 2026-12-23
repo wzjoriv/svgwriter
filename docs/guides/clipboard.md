@@ -1,4 +1,4 @@
-# Clipboard
+# Copy and paste through the clipboard
 
 `svg.clipboard.copy(drawing)` puts a drawing on the system clipboard so you can paste it straight into
 PowerPoint, Word, Inkscape, a browser or a chat; `svg.clipboard.paste()` reads back whatever another

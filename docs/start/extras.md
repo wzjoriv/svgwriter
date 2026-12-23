@@ -192,7 +192,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **office**: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml ({doc}`../guides/diagrams-and-office`).
+- **office**: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml ({doc}`../guides/diagrams`).
 
   ::::{tab-set}
   :sync-group: installer

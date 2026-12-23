@@ -1,4 +1,4 @@
-# Mockups
+# Device and window mockups
 
 `svg.mockups` draws a device or a window around a drawing, for app mockups, screenshots in a landing page,
 slides that show a product and code in a talk:
