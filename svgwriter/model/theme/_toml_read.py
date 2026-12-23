@@ -22,6 +22,8 @@ from ._constants import (
     MAX_MAGNITUDE,
     PACKAGE_KEYS,
     PAINT_SPEC_PROPERTIES,
+    REMOVED_THEMES,
+    SCHEMES,
     SIDE_KEYS,
     THEME_FILE_SUFFIX,
 )
@@ -171,19 +173,39 @@ def load_theme_file(path: Path, chain: tuple[Path, ...] = (), current: Theme | N
         raise ThemeError(message if message.startswith(("extends: cycle", f"{path}")) else f"{path}: {message}") from None
 
 
-def _entry(name: str, folder: Path | None, chain: tuple[Path, ...], current: Theme | None) -> Theme:
-    """Layer the ``extends`` entry *name* (a registered theme, or a ``.toml`` file relative to *folder*) over *current*."""
+def _removed(name: str) -> str:
+    """How an ``extends`` entry names the theme removed name *name* became."""
+    parts = dict(part.strip().split("=") for part in REMOVED_THEMES[name].split(","))
+    theme = parts["theme"].strip("'")
+    if "color_scheme" not in parts:
+        return f'"{theme}"'
+    return f'{{theme = "{theme}", color_scheme = "{parts["color_scheme"].strip(chr(39))}"}}'
+
+
+
+def _entry(entry: str | tuple[str, str], folder: Path | None, chain: tuple[Path, ...], current: Theme | None) -> Theme:
+    """Layer the ``extends`` entry (a registered theme, a ``.toml`` file relative to *folder*, or a theme name and
+    the side of it to take) over *current*."""
     from .theme import themes
 
+    name, scheme = (entry, None) if isinstance(entry, str) else entry
     if name.lower().endswith(THEME_FILE_SUFFIX):
         if folder is None:
             raise ThemeError(f"extends: {name!r} is a file; read the theme with Theme.open so it resolves against "
                              "the theme file's folder")
-        return load_theme_file(folder / name, chain, current)
-    try:
-        found = themes.get(name)
-    except KeyError:
-        raise ThemeError(f"extends: unknown theme {name!r}{suggest(name, themes.list())}") from None
+        found = load_theme_file(folder / name, chain, current if scheme is None else None)
+        if scheme is None:
+            return found
+        found = found.side(scheme)
+    else:
+        if name in REMOVED_THEMES:
+            raise ThemeError(f"extends: theme {name!r} is now {REMOVED_THEMES[name]}; write extends = {_removed(name)}")
+        try:
+            found = themes.get(name)
+        except KeyError:
+            raise ThemeError(f"extends: unknown theme {name!r}{suggest(name, themes.list())}") from None
+        if scheme is not None:
+            found = found.side(scheme)
     if current is None:
         return found
     return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles,
@@ -191,16 +213,30 @@ def _entry(name: str, folder: Path | None, chain: tuple[Path, ...], current: The
                            dark=found._dark_source or "none", light=found._light_source or "none")
 
 
-def _extends(data: Mapping[str, Any]) -> tuple[str, ...] | None:
-    """The ``extends`` entry as names: None when absent, one name or a list of them."""
+def _extends_entry(value: object) -> str | tuple[str, str]:
+    """One ``extends`` entry: a name, or a table ``{theme = "default", color_scheme = "dark"}`` for one side."""
+    if not isinstance(value, Mapping):
+        return _text("extends", value)
+    unknown = sorted(set(value) - {"theme", "color_scheme"})
+    if unknown or "theme" not in value:
+        raise ThemeError('extends: a table names a theme and the side to take, as {theme = "default", '
+                         f'color_scheme = "dark"}}; got {dict(value)!r}')
+    scheme = _text("extends.color_scheme", value.get("color_scheme", "light"))
+    if scheme not in SCHEMES:
+        raise ThemeError(f"extends.color_scheme: expected 'light' or 'dark', got {scheme!r}{suggest(scheme, SCHEMES)}")
+    return (_text("extends.theme", value["theme"]), scheme)
+
+
+def _extends(data: Mapping[str, Any]) -> tuple[str | tuple[str, str], ...] | None:
+    """The ``extends`` entry as entries: None when absent, one entry or a list of them."""
     if "extends" not in data:
         return None
     value = data["extends"]
     if isinstance(value, (list, tuple)):
         if not value:
             raise ThemeError("extends: expected a theme name or a non-empty list of them")
-        return tuple(_text("extends", item) for item in value)
-    return (_text("extends", value),)
+        return tuple(_extends_entry(item) for item in value)
+    return (_extends_entry(value),)
 
 
 def theme_from_toml(text: str, folder: Path | None = None, chain: tuple[Path, ...] = (),
@@ -221,7 +257,7 @@ def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: 
     if unknown:
         raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}"
                          f"{suggest(unknown[0], sorted(FILE_KEYS)) if len(unknown) == 1 else ''}")
-    names: tuple[str, ...] = _extends(data) or ()
+    names: tuple[str | tuple[str, str], ...] = _extends(data) or ()
     listed = isinstance(data.get("extends"), (list, tuple))
     if "extends" not in data and current is None:
         names = (DEFAULT_THEME,)
@@ -238,9 +274,11 @@ def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: 
     theme = base.replace(name=_text("name", data.get("name", base.name)), **changes)
     if current is not None:
         return theme
-    is_file = any(n.lower().endswith(THEME_FILE_SUFFIX) for n in names)
-    shown: str | tuple[str, ...] = names if listed or len(names) != 1 else names[0]
-    return theme._from_file(shown, text, base if is_file or listed else None)
+    is_file = any((n if isinstance(n, str) else n[0]).lower().endswith(THEME_FILE_SUFFIX) for n in names)
+    if listed or len(names) != 1:
+        return theme._from_file(names, text, base)  # type: ignore[arg-type]
+    name, scheme = (names[0], None) if isinstance(names[0], str) else names[0]
+    return theme._from_file(name, text, base if is_file else None, scheme)
 
 
 def _typed_value(where: str, value: object) -> object:

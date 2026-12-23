@@ -69,7 +69,7 @@ A theme of your own: the light theme with a deep tomato red (dark enough for whi
 OKLCH and a serif font.
 
 ```python
-tomato = svg.themes.get("light").replace(
+tomato = svg.themes.get("default").replace(
     name="tomato",
     palette={
         "primary": svg.colors.tomato.shade(0.25).hex,

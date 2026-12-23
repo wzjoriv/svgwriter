@@ -101,7 +101,7 @@ class TestRegistry:
                                     (svg.Project.presets, svg.registry.project_preset)):
             assert catalog.list() == registry.list() and not hasattr(catalog, "register")
             assert catalog.get(catalog.list()[0]) is registry.get(registry.list()[0])
-        assert svg.themes.dark is svg.themes.get("dark") and "dark" in dir(svg.themes)
+        assert svg.themes.default.dark is svg.themes.get("default").dark and "dark" in dir(svg.themes)
         with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'dark'"):
             svg.themes.drak  # noqa: B018
         assert not hasattr(svg.formats, "register") and not hasattr(svg.formats, "unregister")

@@ -1,7 +1,7 @@
 # The kit's light look: white alphas, warm gray modifiers in a pale aluminum case. The accent keys take the
 # accent swatch; `theme-dark.toml` restyles the same roles and `theme-retro.toml` extends this file.
 name = "keyboard-kit"
-extends = "light"
+extends = "default"
 
 [palette]
 case = "#e4e5e8"           # the case body

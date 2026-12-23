@@ -119,7 +119,7 @@ def test_a_dark_code_block_takes_its_roles_from_the_dark_theme() -> None:
     block = doc.add(svg.CodeBlock("x = 'a'", color_scheme="dark"))  # pyright: ignore[reportCallIssue]  # element attributes on class components are not typed yet (TODO)
     assert block.color_scheme == "dark"
     out = doc.to_string()
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     assert f".theme-dark.theme-dark.role-code-background {{ fill:{dark.palette.surface.hex}" in out
     assert ".theme-dark.theme-dark.role-code-string {" in out
     opened = [node for node in svg.Document.from_string(out).root.iter() if isinstance(node, svg.CodeBlock)]

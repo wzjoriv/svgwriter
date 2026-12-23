@@ -69,7 +69,7 @@ def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, str
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.sheet import used_roles
     >>> g = svg.group(svg.circle(0, 0, 1).as_role("dot"), svg.rect(0, 0, 1, 1).as_role("box"))
-    >>> used_roles(svg.themes.get("light"), g)
+    >>> used_roles(svg.themes.get("default"), g)
     ['box', 'dot']
     """
     by_class = {Theme.class_name(role): role for role in theme.roles if role_state(role) is None}
@@ -117,9 +117,9 @@ def themed_properties(theme: Theme, where: str, properties: dict[str, str]) -> d
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.sheet import themed_properties
-    >>> themed_properties(svg.themes.get("light"), "hover", {"fill": "{palette.accent}"})
+    >>> themed_properties(svg.themes.get("default"), "hover", {"fill": "{palette.accent}"})
     {'fill': '#fbbf24'}
-    >>> themed_properties(svg.themes.get("light"), "hover", {"fill": "foreground", "stroke": "outline"})
+    >>> themed_properties(svg.themes.get("default"), "hover", {"fill": "foreground", "stroke": "outline"})
     {'fill': '#1f2933', 'stroke': '#bcbfc2'}
     """
     properties = {name: _named_paint(theme, name, value) for name, value in properties.items()}
@@ -437,7 +437,7 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
 def sheet_theme(root: Element) -> Theme | None:
     """The theme that wrote the theme sheet of a parsed tree, so reopening a file keeps its look.
 
-    A registered theme that writes exactly that sheet is returned; otherwise the current theme
+    A registered theme (or one side of it) that writes exactly that sheet is returned; otherwise the current theme
     with the sheet's role styles, named ``"document"``.
 
     Parameters
@@ -454,10 +454,10 @@ def sheet_theme(root: Element) -> Theme | None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.sheet import sheet_theme
-    >>> doc = svg.Document(10, 10, theme="dark")
+    >>> doc = svg.Document(10, 10, color_scheme="dark")
     >>> _ = doc.circle(5, 5, 2).as_role("dot")
-    >>> sheet_theme(svg.io.parse(doc.to_string())).name
-    'dark'
+    >>> sheet_theme(svg.io.parse(doc.to_string())).label
+    'Default Dark'
     >>> sheet_theme(svg.Svg()) is None
     True
     """
@@ -469,9 +469,10 @@ def sheet_theme(root: Element) -> Theme | None:
         return None
     css = sheet.css
     for name in themes.list():
-        theme = themes.get(name)
-        if sheet_css(theme, used_roles(theme, root, strict=False)) == css:
-            return theme
+        family = themes.get(name)
+        for theme in (family, family.side("light" if family.is_dark else "dark")):
+            if sheet_css(theme, used_roles(theme, root, strict=False)) == css:
+                return theme
     prefix = "." + ROLE_CLASS_PREFIX
     roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):
              {key: value for key, value, _ in rule.declarations}
@@ -496,7 +497,7 @@ def release_role_filters(root: Element) -> None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.sheet import release_role_filters
-    >>> doc = svg.Document(60, 40, theme="noir")
+    >>> doc = svg.Document(60, 40, theme="paper", color_scheme="dark")
     >>> _ = doc.text("Hi", x=5, y=30).as_role("title")
     >>> root = svg.io.parse(doc.to_string())
     >>> release_role_filters(root)

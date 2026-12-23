@@ -59,7 +59,7 @@ THEMES: Final[Registry[Theme]] = Registry("theme", _builtin_themes)
 THEMES.renamed.update(REMOVED_THEMES)
 """The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
 themes: Final[Catalog[Theme]] = Catalog(THEMES)
-"""Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""
+"""Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.default.dark``."""
 _NONE: Final = "none"
 _UNSET: Final = object()
 _LINK: Final = "link"
@@ -80,7 +80,7 @@ def active_theme() -> Theme | None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.theme import active_theme
-    >>> with svg.themes.dark as dark:
+    >>> with svg.themes.default.dark as dark:
     ...     active_theme() is dark
     True
     """
@@ -136,7 +136,7 @@ class ResolvedRole(Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> theme = svg.themes.get("light").replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
+    >>> theme = svg.themes.get("default").replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
     >>> found = theme.resolve("badge.icon")
     >>> found.chain, dict(found.origins)
     (('badge', 'badge.icon'), {'stroke': 'badge', 'fill': 'badge.icon'})
@@ -304,7 +304,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     """
 
     __slots__ = ("_class_rules", "_dark", "_dark_source", "_dimension_sources", "_dimensions", "_document", "_effects",
-                 "_extends", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
+                 "_extends", "_extends_scheme", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
                  "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
@@ -366,6 +366,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_paints", paints)
         object.__setattr__(self, "_origins", origins)
         object.__setattr__(self, "_extends", None)
+        object.__setattr__(self, "_extends_scheme", None)
         object.__setattr__(self, "_extends_theme", None)
         object.__setattr__(self, "_document", None)
         object.__setattr__(self, "_class_rules", None)
@@ -399,8 +400,10 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(side, "_light" if scheme == "dark" else "_dark", self)
         return side
 
-    def _from_file(self, extends: str | tuple[str, ...] | None, document: str | None, base: Theme | None = None) -> Theme:
+    def _from_file(self, extends: str | tuple[str, ...] | None, document: str | None, base: Theme | None = None,
+                   scheme: str | None = None) -> Theme:
         object.__setattr__(self, "_extends", extends)
+        object.__setattr__(self, "_extends_scheme", scheme)
         object.__setattr__(self, "_extends_theme", base)
         object.__setattr__(self, "_document", document)
         return self
@@ -641,8 +644,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("dark").svg_value()
-        'dark'
+        >>> svg.themes.get("paper").svg_value()
+        'paper'
         """
         return self._name
 
@@ -673,7 +676,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> soft = svg.themes.get("light").replace(roles={"box": {"effect": {"name": "drop_shadow", "blur": 3}}})
+        >>> soft = svg.themes.get("default").replace(roles={"box": {"effect": {"name": "drop_shadow", "blur": 3}}})
         >>> dict(soft.effect("box")), soft.effect("line")
         ({'name': 'drop_shadow', 'blur': 3}, None)
         """
@@ -704,7 +707,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> import svgwriter as svg
         >>> dict(svg.themes.get("sketch").path_effect("box"))
         {'name': 'roughen', 'segment': 8, 'deviation': 1.0}
-        >>> svg.themes.get("light").path_effect("box") is None
+        >>> svg.themes.get("default").path_effect("box") is None
         True
         """
         self.style(role)
@@ -732,7 +735,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.themes.get("light").style("line"))
+        >>> str(svg.themes.get("default").style("line"))
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
         if role not in self._styles:
@@ -766,7 +769,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> man = svg.themes.get("light").replace(roles={
+        >>> man = svg.themes.get("default").replace(roles={
         ...     "man": {"stroke": "black", "stroke-width": 2, "head": {"fill": "tan", "smile": {"stroke": "red"}}}})
         >>> found = man.resolve("man.head.smile")
         >>> str(found.style)
@@ -885,7 +888,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("light").replace(roles={"card": {"rx": "6"}}).attributes("card")
+        >>> svg.themes.get("default").replace(roles={"card": {"rx": "6"}}).attributes("card")
         {'rx': '6'}
         """
         return {name: value for name, value in self.style(role).items() if name in ROLE_ATTRIBUTES}
@@ -977,15 +980,23 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
                         dimensions=_unset(self._dimension_sources, flat_table(dimensions or {}, "dimensions"),
                                           parent._dimension_sources if parent is not None else standard().dimensions),
                         label=label if label is not None else None if renamed else self._label)
-        if THEMES.find(self._name, plugins=False) is self:
+        registered = THEMES.find(self._name, plugins=False)
+        if registered is self:
             return variant._from_file(self._name, None)
-        return variant._from_file(self._extends, self._document, self._extends_theme)
+        if registered is not None and registered.is_dark != self.is_dark and registered.side(self._scheme) is self:
+            return variant._from_file(self._name, None, scheme=self._scheme)
+        return variant._from_file(self._extends, self._document, self._extends_theme, self._extends_scheme)
+
+    @property
+    def _scheme(self) -> str:
+        return "dark" if self.is_dark else "light"
 
     def _parent(self) -> Theme | None:
         """The theme this one extends, whose values an unset key takes back: None for a theme over the standard set."""
         if self._extends_theme is not None:
             return self._extends_theme
-        return themes.find(self._extends) if isinstance(self._extends, str) else None
+        found = themes.find(self._extends) if isinstance(self._extends, str) else None
+        return found.side(self._extends_scheme) if found is not None and self._extends_scheme is not None else found
 
     @staticmethod
     def current() -> Theme:

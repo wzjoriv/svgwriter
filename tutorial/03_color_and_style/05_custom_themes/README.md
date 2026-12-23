@@ -56,7 +56,7 @@ and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the 
 the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
 
 ```python
-brand = svg.themes.get("dark").replace(
+brand = svg.themes.get("default").dark.replace(
     name="brand",
     palette={
         "primary": "#f472b6",
@@ -99,7 +99,7 @@ rewrites the values you changed.
 ```python
 NIGHT = """# Night: sky blue on the dark theme
 name = "night"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 primary = "#38bdf8"   # sky
@@ -123,7 +123,7 @@ card(dusk)
 ```text
 # Night: sky blue on the dark theme
 name = "dusk"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 primary = "#a78bfa"   # sky

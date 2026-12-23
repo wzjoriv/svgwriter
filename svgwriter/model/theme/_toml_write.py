@@ -51,6 +51,11 @@ def _plain(value: object) -> TomlValue:
     return str(value)
 
 
+def _entry_value(entry: str | tuple[str, str]) -> str | dict[str, str]:
+    """An ``extends`` entry as the file writes it: a name, or ``{theme = ..., color_scheme = ...}``."""
+    return entry if isinstance(entry, str) else {"theme": entry[0], "color_scheme": entry[1]}
+
+
 def _same(first: object, second: object) -> bool:
     if first is second:
         return True
@@ -239,6 +244,7 @@ def theme_to_toml(theme: Theme) -> str:
     loaded = theme._document is not None
     document = parse_document(theme._document) if loaded else tomlkit.document()
     base = theme._extends_theme
+    scheme = theme._extends_scheme
     if base is None and isinstance(theme.extends, str):
         try:
             from .theme import themes
@@ -246,11 +252,20 @@ def theme_to_toml(theme: Theme) -> str:
             base = themes.get(theme.extends)
         except KeyError:
             raise ThemeError(f"extends: unknown theme {theme.extends!r}") from None
+        if scheme is not None:
+            base = base.side(scheme)
     root = _Table(document, lambda: document)
     root.put("name", theme.name, theme.name, base.name if loaded and base is not None else _MISSING)
     if isinstance(theme.extends, tuple):
-        if not (loaded and "extends" in document and document["extends"].unwrap() == list(theme.extends)):
-            document["extends"] = list(theme.extends)
+        entries = [_entry_value(entry) for entry in theme.extends]
+        if not (loaded and "extends" in document and document["extends"].unwrap() == entries):
+            document["extends"] = entries
+    elif theme.extends is not None and scheme is not None:
+        entry = _entry_value((theme.extends, scheme))
+        if not (loaded and "extends" in document and document["extends"].unwrap() == entry):
+            table = tomlkit.inline_table()
+            table.update(entry)
+            document["extends"] = table
     elif theme.extends is not None:
         root.put("extends", theme.extends, theme.extends, DEFAULT_THEME if loaded else _MISSING)
     if theme._label is not None:

@@ -8,8 +8,8 @@ import pytest
 
 import svgwriter as svg
 
-LIGHT = svg.themes.get("light")
-DARK = svg.themes.get("dark")
+LIGHT = svg.themes.get("default")
+DARK = svg.themes.get("default").dark
 SOFT = {"tile": {"fill": "{palette.surface}", "effect": {"name": "drop_shadow", "blur": 3}}}
 
 
@@ -140,7 +140,7 @@ def test_state_sheet_reopens() -> None:
 
 
 def test_hover_interactions_resolve_theme_values() -> None:
-    doc = svg.Document(60, 30, theme="dark")
+    doc = svg.Document(60, 30, color_scheme="dark")
     doc.rect(0, 0, 20, 20, id="a").interact.hover(fill="{palette.accent}")
     doc.rect(30, 0, 20, 20, id="b").interact.highlight(stroke="{palette.primary}")
     out = doc.to_string()

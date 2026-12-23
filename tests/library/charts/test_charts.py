@@ -130,7 +130,7 @@ def test_a_theme_restyles_a_chart_through_its_roles() -> None:
     doc = svg.Document(400, 260)
     doc.add(svg.charts.Bar(SERIES, labels=LABELS))
     light = doc.to_string()
-    doc.theme = svg.themes.get("dark")
+    doc.theme = svg.themes.get("default").dark
     dark = doc.to_string()
     assert ".role-chart-series-1" in light and "#0f766e" in light
     assert "#99f6e4" in dark

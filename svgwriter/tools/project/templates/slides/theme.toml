@@ -1,6 +1,6 @@
 # The deck's look: every slide takes its colors and fonts from here.
 name = "{{ project_name }}"
-extends = "light"
+extends = "default"
 
 [palette]
 background = "#f5f4f0"

@@ -14,13 +14,13 @@ def test_interpolate_between_themed_elements_switches_roles_halfway():
     early, late = svg.ops.interpolate(a, b, 0.25), svg.ops.interpolate(a, b, 0.75)
     assert (early.classes, late.classes) == (["role-shape"], ["role-accent"])
     assert early.get("width") == pytest.approx(12.5)
-    doc = svg.Document(50, 20, theme="dark")
+    doc = svg.Document(50, 20, color_scheme="dark")
     doc += late
     assert ".role-accent" in doc.to_string()
 
 
 def test_morph_between_themed_shapes_keeps_the_role():
-    doc = svg.Document(60, 20, theme="dark")
+    doc = svg.Document(60, 20, color_scheme="dark")
     square = doc.add(svg.rect(0, 0, 10, 10).as_role("shape").to_path())
     start = str(square.get("d"))
     square.animate.morph(svg.circle(30, 5, 5).to_path(), 2)

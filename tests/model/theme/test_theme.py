@@ -100,16 +100,16 @@ class TestTheme:
 
     def test_immutable(self) -> None:
         with pytest.raises(AttributeError, match="immutable"):
-            svg.themes.get("light").name = "x"  # type: ignore[misc]
+            svg.themes.get("default").name = "x"  # type: ignore[misc]
 
     def test_derived_entries_follow_foreground(self) -> None:
-        light = svg.themes.get("light")
+        light = svg.themes.get("default")
         red = light.replace(palette={"foreground": "#ff0000"})
         assert red.palette.border != light.palette.border
         assert red.style("text")["fill"].hex == "#ff0000"
 
     def test_role_property_merge_and_function_roles(self) -> None:
-        theme = svg.themes.get("light").replace(roles={
+        theme = svg.themes.get("default").replace(roles={
             "box": {"stroke-dasharray": "4 2"},
             "badge": lambda t: {"fill": t.palette.accent, "stroke": "{palette.border}"},
             "note": {"font": lambda t: f"{t.fonts.sizes['caption']}px serif"},
@@ -136,10 +136,10 @@ class TestTheme:
     ])
     def test_role_errors(self, roles: dict[str, object], message: str) -> None:
         with pytest.raises(ThemeError, match=message):
-            svg.themes.get("light").replace(roles=roles)  # type: ignore[arg-type]
+            svg.themes.get("default").replace(roles=roles)  # type: ignore[arg-type]
 
     def test_css_and_unknown_role(self) -> None:
-        theme = svg.themes.get("light")
+        theme = svg.themes.get("default")
         assert len(theme.to_css()) == len(theme.roles)
         assert [s for s, _ in theme.to_css(["dot", "box"])] == [".role-box", ".role-dot"]
         with pytest.raises(ThemeError, match="no role"):
@@ -148,24 +148,24 @@ class TestTheme:
             theme.style("nope")
 
     def test_of_and_equality(self) -> None:
-        dark = svg.themes.get("dark")
+        dark = svg.themes.get("default").dark
         assert svg.Theme.of(dark) is dark and svg.Theme.of("dark") is dark
         with pytest.raises(TypeError):
             svg.Theme.of(3)  # type: ignore[arg-type]
         with pytest.raises(KeyError):
             svg.themes.get("nope")
-        assert dark == dark.replace() and dark != svg.themes.get("light") and dark != "dark"
+        assert dark == dark.replace() and dark != svg.themes.get("default") and dark != "dark"
         assert repr(dark) == "Theme('dark')"
 
     def test_custom_theme_from_scratch(self) -> None:
-        palette = dict(svg.themes.get("light").palette.sources)
+        palette = dict(svg.themes.get("default").palette.sources)
         theme = svg.Theme("site", palette, Fonts(family="Georgia"), roles={"hero": {"fill": "{palette.primary}"}})
         assert theme.style("text")["font-family"] == "Georgia" and "hero" in theme.roles
 
 
 class TestContext:
     def test_nested_blocks(self) -> None:
-        dark, paper = svg.themes.get("dark"), svg.themes.get("paper")
+        dark, paper = svg.themes.get("default").dark, svg.themes.get("paper")
         with dark:
             with paper:
                 assert svg.Theme.current() is paper and svg.Document().theme is paper
@@ -176,7 +176,7 @@ class TestContext:
 
     def test_threads_are_independent(self) -> None:
         seen: list[str] = []
-        with svg.themes.get("dark"):
+        with svg.themes.get("default").dark:
             worker = threading.Thread(target=lambda: seen.append(svg.Theme.current().name))
             worker.start()
             worker.join()
@@ -185,7 +185,7 @@ class TestContext:
 
 class TestRobustness:
     def test_mapping_merges_over_a_function_role(self) -> None:
-        theme = svg.themes.get("light").replace(roles={"box": lambda th: {"fill": th.palette.accent}})
+        theme = svg.themes.get("default").replace(roles={"box": lambda th: {"fill": th.palette.accent}})
         merged = theme.replace(roles={"box": {"stroke": "blue"}})
         assert str(merged.style("box")) == "fill:#fbbf24;stroke:blue"
         assert callable(merged.roles["box"])
@@ -193,12 +193,12 @@ class TestRobustness:
 
     def test_unknown_role_suggests_close_names(self) -> None:
         with pytest.raises(ThemeError, match="no role 'boxx'; did you mean 'box'"):
-            svg.themes.get("light").style("boxx")
+            svg.themes.get("default").style("boxx")
         with pytest.raises(ThemeError, match="did you mean 'box'"):
-            svg.themes.get("light").to_css(["boxx"])
+            svg.themes.get("default").to_css(["boxx"])
 
     def test_out_of_order_exit_raises_and_keeps_the_stack(self) -> None:
-        outer, inner = svg.themes.get("dark"), svg.themes.get("mono")
+        outer, inner = svg.themes.get("default").dark, svg.themes.get("mono")
         outer.__enter__()
         inner.__enter__()
         try:
@@ -212,25 +212,25 @@ class TestRobustness:
 
     def test_exit_without_enter_raises(self) -> None:
         with pytest.raises(ThemeError, match="not active"):
-            svg.themes.get("dark").__exit__(None, None, None)
+            svg.themes.get("default").dark.__exit__(None, None, None)
 
 
 class TestTypeScale:
     def test_headings_follow_the_scale(self) -> None:
-        theme = svg.themes.get("light")
+        theme = svg.themes.get("default")
         sizes = [float(theme.style(f"heading.{level}")["font-size"].rstrip("px")) for level in range(1, 7)]
         assert sizes == sorted(sizes, reverse=True)
         assert sizes[4] == 14 and sizes[0] == pytest.approx(14 * 1.25 ** 4, abs=1e-3)
         assert theme.style("body")["font-size"] == "14px" and theme.style("footnote")["font-size"] == "11.2px"
 
     def test_text_roles(self) -> None:
-        theme = svg.themes.get("light")
+        theme = svg.themes.get("default")
         assert theme.style("quote")["font-style"] == "italic" and theme.style("quote")["fill"] == theme.palette.muted
         assert theme.style("link")["text-decoration"] == "underline"
         assert theme.style("heading.3")["font-weight"] == 700 and theme.style("list")["fill"] == theme.palette.foreground
 
     def test_replacing_the_scale_resizes_and_roles_override(self) -> None:
-        theme = svg.themes.get("light").replace(fonts={"scale": {"base": 10, "ratio": 2}},
+        theme = svg.themes.get("default").replace(fonts={"scale": {"base": 10, "ratio": 2}},
                                                roles={"heading.2": {"font-size": 99}})
         assert theme.fonts.scale == {"base": 10, "ratio": 2}
         assert theme.style("heading.1")["font-size"] == "160px" and theme.style("heading.2")["font-size"] == "99px"
@@ -257,11 +257,11 @@ class TestTypeScale:
 
     @pytest.mark.parametrize("name", ["heading.1", "level.2.b", "a.1_x"])
     def test_number_segments_in_role_names(self, name: str) -> None:
-        theme = svg.themes.get("light").replace(roles={name: {"fill": "red"}})
+        theme = svg.themes.get("default").replace(roles={name: {"fill": "red"}})
         assert theme.style(name)["fill"] == "red"
         assert svg.Theme.class_name(name) == "role-" + name.replace(".", "-")
 
     @pytest.mark.parametrize("name", ["1heading", "heading..1", "heading.", "Heading.1"])
     def test_role_names_still_start_with_a_letter(self, name: str) -> None:
         with pytest.raises(ThemeError, match="invalid role name"):
-            svg.themes.get("light").replace(roles={name: {}})
+            svg.themes.get("default").replace(roles={name: {}})

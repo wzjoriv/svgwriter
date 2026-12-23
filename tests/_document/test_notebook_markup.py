@@ -55,7 +55,7 @@ def _without_css(markup: str) -> str:
 
 
 def test_theme_and_inline_styles_survive_viewers_that_strip_css():
-    doc = svg.Document(width=60, height=30, theme="dark")
+    doc = svg.Document(width=60, height=30, color_scheme="dark")
     doc.rect(0, 0, 60, 30).as_role("background")
     doc.text("Hi", x=5, y=20, style="fill:red;font-size:12px").as_role("title")
     markup = doc._repr_svg_()

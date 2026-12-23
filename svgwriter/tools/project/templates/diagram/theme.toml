@@ -1,6 +1,6 @@
 # The diagram's look: boxes use the `box` role, arrows `arrow.line` and `arrow.head`, labels `text`.
 name = "{{ project_name }}"
-extends = "light"
+extends = "default"
 
 [palette]
 primary = "#0f766e"

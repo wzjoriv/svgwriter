@@ -7,7 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
-CALM = svg.themes.get("light").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.5})
+CALM = svg.themes.get("default").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.5})
 
 
 def test_defaults_are_unchanged_without_motion() -> None:
@@ -68,11 +68,11 @@ def test_replace_merges_motion() -> None:
 ])
 def test_bad_motion_is_reported(motion: dict, message: str) -> None:
     with pytest.raises(ThemeError, match=message):
-        svg.themes.get("light").replace(motion=motion)
+        svg.themes.get("default").replace(motion=motion)
 
 
 def test_motion_round_trips_through_toml() -> None:
     text = CALM.replace(name="calm").to_toml()
     assert "[motion]" in text and 'easing = "ease-out"' in text
     assert svg.Theme.from_toml(text).motion == CALM.motion
-    assert "[motion]" not in svg.themes.get("dark").replace(name="night").to_toml()
+    assert "[motion]" not in svg.themes.get("default").dark.replace(name="night").to_toml()

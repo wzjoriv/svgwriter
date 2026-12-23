@@ -7,7 +7,7 @@ decides how each role looks. Changing the theme restyles the whole drawing.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(240, 100, theme="dark")
+doc = svg.Document(240, 100, color_scheme="dark")
 doc.rect(0, 0, 240, 100).as_role("background")
 doc.text("Results", x=16, y=34).as_role("title")
 doc.rect(16, 50, 90, 34, rx=6).as_role("box")
@@ -122,7 +122,7 @@ Change the scale and every heading follows; a role entry still wins for one leve
 ```python
 import svgwriter as svg
 
-big = svg.themes.get("light").replace(fonts={"scale": {"base": 12, "ratio": 1.5}},
+big = svg.themes.get("default").replace(fonts={"scale": {"base": 12, "ratio": 1.5}},
                                      roles={"heading.1": {"fill": "{palette.primary}"}})
 doc = svg.Document(360, 140, theme=big)
 doc.heading("Bold claim", level=1, x=12, y=62)
@@ -154,7 +154,7 @@ the name, and may be references (`"{palette.primary}"`) that resolve against the
 ```python
 import svgwriter as svg
 
-bold = svg.themes.get("light").replace(roles={
+bold = svg.themes.get("default").replace(roles={
     "title": {"effect": {"name": "long_shadow", "length": 4}},
     "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
@@ -205,7 +205,7 @@ card = svg.VStack(
     gap=6, padding=16, shadow="card",
 )
 menu = svg.VStack(svg.text("Open"), svg.text("Save"), gap=6, padding=12, shadow="overlay")
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += svg.HStack(card, menu, gap=24, padding=16)
 doc.theme = "brutalist"                                 # hard offset shadows instead
 ```
@@ -228,7 +228,7 @@ option get one each, so equal shapes do not wobble alike.
 ```python
 import svgwriter as svg
 
-wobbly = svg.themes.get("light").replace(roles={
+wobbly = svg.themes.get("default").replace(roles={
     "box": {"path_effect": {"name": "roughen", "segment": 8, "deviation": 1.5}},
     "line": {"path_effect": "roughen", "stroke-linecap": "round"},
 })
@@ -279,7 +279,7 @@ document is written:
 ```python
 import svgwriter as svg
 
-banner = svg.themes.get("dark").replace(roles={
+banner = svg.themes.get("default").dark.replace(roles={
     "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
     "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
 })
@@ -303,7 +303,7 @@ when it is written. A gradient made outside any `with theme:` block is dark in a
 import svgwriter as svg
 
 paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
-doc = svg.Document(200, 80, theme="dark")
+doc = svg.Document(200, 80, color_scheme="dark")
 doc.rect(0, 0, 200, 80).as_role("background")
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
 ```
@@ -322,7 +322,7 @@ way, and so do theme files (`[roles.man.head]`).
 ```python
 import svgwriter as svg
 
-people = svg.themes.get("light").replace(roles={
+people = svg.themes.get("default").replace(roles={
     "man": {
         "stroke": "{palette.foreground}", "stroke-width": 2, "fill": "none",
         "head": {"fill": "{palette.surface}", "smile": {"stroke": "{palette.error}", "fill": "none"}},
@@ -353,7 +353,7 @@ Viewers that are not interactive (images, PDF, video, office formats) show the r
 ```python
 import svgwriter as svg
 
-ui = svg.themes.get("light").replace(roles={
+ui = svg.themes.get("default").replace(roles={
     "button": {
         "fill": "{palette.primary}", "rx": "6",
         "hover": {"fill": "=lighten({palette.primary}, 0.1)"},
@@ -383,7 +383,7 @@ is the element's document theme, else a `with theme:` block's; values a preset i
 ```python
 import svgwriter as svg
 
-snappy = svg.themes.get("light").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.1})
+snappy = svg.themes.get("default").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.1})
 doc = svg.Document(200, 60, theme=snappy)
 row = doc.group(*(svg.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
 row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
@@ -443,7 +443,7 @@ follow their sources:
 ```python
 import svgwriter as svg
 
-brand = svg.themes.get("light").replace(
+brand = svg.themes.get("default").replace(
     name="brand",
     palette={"primary": "#7c3aed", "border": lambda p: p.primary.mix(p.background, 0.6)},
     fonts={"family": "Georgia, serif", "sizes": {"title": 28}},
@@ -575,7 +575,7 @@ Derived values follow their sources: replacing `primary` changes everything comp
 ```python
 import svgwriter as svg
 
-brand = svg.themes.get("light").replace(
+brand = svg.themes.get("default").replace(
     palette={
         "primary": "#7c3aed",
         "on_primary": "=readable({palette.primary})",
@@ -745,7 +745,7 @@ name does: `Document(theme="brand")`, `svg.themes.get("brand")`, `svg.themes.lis
 `replace=True`.
 
 ```python
-brand = svg.themes.get("light").replace(name="brand", palette={"primary": "#ff6600"})
+brand = svg.themes.get("default").replace(name="brand", palette={"primary": "#ff6600"})
 svg.registry.theme(brand)
 doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")
@@ -765,7 +765,7 @@ A package ships themes through the `svgwriter.theme` entry-point group (see
 
 ```toml
 name = "night"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 primary = "#38bdf8"
@@ -813,7 +813,7 @@ text = "#f9fafb"
 ```
 
 `save` writes what differs from the theme it `extends`: a variant made with `replace` on a registered theme
-extends that theme, so `svg.themes.get("dark").replace(name="night").save(path)` writes two lines. References
+extends that theme, so `svg.themes.get("default").dark.replace(name="night").save(path)` writes two lines. References
 and expressions are written as given, so they stay live; only values given as Python functions are written
 as the colors and numbers they produce (a role given as a function is written as the properties it returns,
 which a reader merges over the extended role). A theme read from a file remembers the file: saving it, or a
@@ -825,7 +825,7 @@ import svgwriter as svg
 
 night = svg.Theme.from_toml("""
 # Night, for slides
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 primary = "#38bdf8"   # sky blue

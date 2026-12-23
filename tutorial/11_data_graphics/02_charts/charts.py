@@ -1,6 +1,6 @@
 """# Charts
 
-You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme
+You will build: a small dashboard of native charts with a title and a legend, restyled in the dark side of its theme
 (edited through the charts' parameters and named parts), and a matplotlib figure dropped into a drawing.
 
 Run it from this folder with ``python charts.py``, or open ``charts.ipynb``. The matplotlib cell is skipped
@@ -70,10 +70,10 @@ doc.add(svg.Overlay(board, padding=(16, 20), fill="background"))
 doc
 
 # %% [markdown]
-# Colors come from the document's theme, so one line switches the whole board to dark.
+# Colors come from the document's theme, so one line switches the whole board to the theme's dark side.
 
 # %%
-doc.theme = svg.themes.get("dark")
+doc.theme = svg.themes.get("default").dark
 doc
 
 # %% [markdown]

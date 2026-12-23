@@ -1,5 +1,5 @@
 name = "hero-banner"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 background = "#1a1033"

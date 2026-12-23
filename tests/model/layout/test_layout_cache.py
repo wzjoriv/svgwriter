@@ -118,7 +118,7 @@ def test_a_theme_switch_lays_out_again(arranged):
     grid, keys = keyboard(4)
     _ = [key.bbox for key in keys]
     arranged.clear()
-    with svg.themes.dark:
+    with svg.themes.default.dark:
         _ = keys[0].bbox
         assert within(arranged, grid)
         arranged.clear()
@@ -129,7 +129,7 @@ def test_a_theme_switch_lays_out_again(arranged):
 
 
 def big_titles():
-    return svg.themes.get("light").replace(name="big", fonts=svg.Theme.current().fonts.replace(sizes={"title": 200}))
+    return svg.themes.get("default").replace(name="big", fonts=svg.Theme.current().fonts.replace(sizes={"title": 200}))
 
 
 def test_a_role_font_size_follows_the_active_theme():

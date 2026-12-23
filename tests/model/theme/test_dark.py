@@ -5,7 +5,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 PAIRED = LIGHT.replace(dark="dark")
 DARK_BG = "#111827"
 
@@ -18,7 +18,7 @@ def _document(theme: svg.Theme = PAIRED) -> svg.Document:
 
 
 def test_pairing_forms() -> None:
-    assert PAIRED.dark is svg.themes.get("dark") and LIGHT.dark is None
+    assert PAIRED.dark is svg.themes.get("default").dark and LIGHT.dark is None
     soft = svg.themes.get("paper").replace(dark={"palette": {"background": "#2b2620"}})
     assert soft.dark.palette.background.hex == "#2b2620" and soft.dark.dark is None
     assert soft.replace(palette={"primary": "red"}).dark.palette.primary.hex == "#ff0000"

@@ -250,7 +250,7 @@ status text, and on the screen the content's roles take the dark theme and unsty
 app = svg.VStack(svg.text("Inbox", font_size=28, font_weight="bold"),
                  svg.text("3 new messages").as_role("caption"), width=360, height=760, padding=(72, 24), gap=6)
 doc = svg.Document(420, 820)
-doc.theme = svg.themes.get("light").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
+doc.theme = svg.themes.get("default").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
                                                               "surface": "#1b1d22", "primary": "#7dd3fc"}})
 doc.color_scheme = "light"                     # the page stays light; the phone shows the dark side
 doc.add(svg.frames.phone(app, color_scheme="dark")).translate(16, 16)

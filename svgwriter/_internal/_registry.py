@@ -338,7 +338,7 @@ class Catalog(Generic[T], Pictured):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
     Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
-    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.dark``).
+    under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.default.dark``).
 
     Parameters
     ----------
@@ -348,7 +348,7 @@ class Catalog(Generic[T], Pictured):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.themes.get("dark") is svg.themes.dark is svg.registry.theme.get("dark")
+    >>> svg.themes.get("default").dark is svg.themes.default.dark is svg.registry.theme.get("dark")
     True
     >>> "dark" in svg.themes, hasattr(svg.themes, "register")
     (True, False)
@@ -386,7 +386,7 @@ class Catalog(Generic[T], Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.themes.get("dark") is svg.themes.dark
+        >>> svg.themes.get("default").dark is svg.themes.default.dark
         True
         """
         return self._registry.get(name)

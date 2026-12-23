@@ -49,7 +49,7 @@ font-size = "{fonts.sizes.title}"
 
 
 def test_quoted_keys_written() -> None:
-    text = svg.themes.get("light").replace(roles={"arrow.tip": {"fill": "red"}}).to_toml()
+    text = svg.themes.get("default").replace(roles={"arrow.tip": {"fill": "red"}}).to_toml()
     assert text == 'name = "light"\nextends = "light"\n\n[roles."arrow.tip"]\nfill = "red"\n'
 
 
@@ -81,7 +81,7 @@ def test_errors(text: str, message: str) -> None:
 
 NIGHT = """# Night: a darker brand theme
 name = "night"  # shown in menus
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 # brand colors
@@ -124,7 +124,7 @@ def test_name_and_extends_kept() -> None:
 
 
 def test_references_kept_and_functions_resolved() -> None:
-    theme = svg.themes.get("dark").replace(
+    theme = svg.themes.get("default").dark.replace(
         name="night", palette={"accent": "{palette.primary}", "glow": lambda p: p.primary.with_alpha(0.5)},
         roles={"badge": {"fill": "{palette.glow}", "stroke-width": lambda t: t.fonts.sizes["caption"] / 5}})
     text = theme.to_toml()
@@ -134,7 +134,7 @@ def test_references_kept_and_functions_resolved() -> None:
 
 
 def test_variant_of_registered_variant_extends_it() -> None:
-    svg.registry.theme.register(svg.themes.get("light").replace(name="brand-test", palette={"primary": "navy"}))
+    svg.registry.theme.register(svg.themes.get("default").replace(name="brand-test", palette={"primary": "navy"}))
     try:
         variant = svg.themes.get("brand-test").replace(name="brand-2")
         assert svg.themes.get("brand-test").extends == "light" and variant.extends == "brand-test"
@@ -151,7 +151,7 @@ def test_unregistered_theme_written_in_full() -> None:
 
 
 def test_missing_base_and_file_errors(tmp_path: Path) -> None:
-    svg.registry.theme.register(svg.themes.get("light").replace(name="gone-test"))
+    svg.registry.theme.register(svg.themes.get("default").replace(name="gone-test"))
     variant = svg.themes.get("gone-test").replace(name="child")
     svg.registry.theme.unregister("gone-test")
     with pytest.raises(ThemeError, match="extends: unknown theme 'gone-test'"):
@@ -236,7 +236,7 @@ def test_extends_list_applies_in_order_later_wins(tmp_path: Path) -> None:
     (tmp_path / "top.toml").write_text('name = "mix"\nextends = ["dark", "roles.toml"]\n[palette]\naccent = "#00ff00"\n',
                                        encoding="utf-8")
     theme = svg.Theme.open(tmp_path / "top.toml")
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     assert theme.extends == ("dark", "roles.toml")
     assert theme.palette["background"] == dark.palette["background"]
     assert theme.palette["primary"].hex == "#123456" and theme.palette["accent"].hex == "#00ff00"

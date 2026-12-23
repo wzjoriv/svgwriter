@@ -34,7 +34,7 @@ def test_every_builtin_has_the_elevation_roles(name: str) -> None:
 
 
 def test_elevation_levels_rise() -> None:
-    light = svg.themes.get("light")
+    light = svg.themes.get("default")
     assert [light.effect(role) for role in ELEVATION] == [{"name": "elevation", "level": level} for level in (1, 2, 3)]
     offsets = [[child.get("dy") for child in svg.filters.elevation(level) if child.tag == "feOffset"]
                for level in (1, 3)]
@@ -69,7 +69,7 @@ def test_a_theme_swap_replaces_and_removes_role_effects() -> None:
 
 def test_a_layout_background_floats_on_its_role() -> None:
     stack = svg.VStack(svg.text("Storage"), svg.text("42 GB"), padding=12, shadow='raised')
-    doc = svg.Document(theme="light")
+    doc = svg.Document(theme="default")
     doc += stack
     out = doc.to_string()
     assert len(_filtered(out, "rect")) == 1 and 'stdDeviation="5"' in out
@@ -90,7 +90,7 @@ def test_a_path_effect_redraws_a_layout_background_at_its_final_size() -> None:
 
 
 def test_role_effects_round_trip_through_toml() -> None:
-    theme = svg.themes.get("light").replace(name="fx", roles={
+    theme = svg.themes.get("default").replace(name="fx", roles={
         "title": {"effect": {"name": "long_shadow", "length": 4}},
         "card": {"effect": {"name": "elevation", "level": 2}},
         "accent": {"effect": "none"},
@@ -130,8 +130,8 @@ def test_a_component_with_role_effects_reopens_after_notebook_display(theme: str
 
 
 def test_the_swatch_sheet_shows_role_effects() -> None:
-    doc = svg.Document(theme="light")
-    doc.add(svg.themes.get("noir"))
+    doc = svg.Document(theme="default")
+    doc.add(svg.themes.get("paper").dark)
     out = doc.to_string()
     assert out.count("<filter") >= 4
     assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep noir's color

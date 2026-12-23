@@ -2,10 +2,10 @@
 Theme scopes: elements that show their subtree in another theme, or in one side of the theme in effect
 (``el.theme``, ``el.color_scheme``), resolved while a document is written.
 
-Each distinct look a tree's scopes show gets a class (``theme-dark``). While the tree is written, every element
-of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each role
-(``.theme-dark.theme-dark.role-box``), repeated so they outrank the document's own role rules; the nearest scope
-wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,
+Each distinct look a tree's scopes show gets a class (``theme-default-dark``). While the tree is written, every
+element of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each
+role (``.theme-default-dark.theme-default-dark.role-box``), repeated so they outrank the document's own role rules;
+the nearest scope wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,
 the scope's ink for the unstyled content inside it.
 """
 

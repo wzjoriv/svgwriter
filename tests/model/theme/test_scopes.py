@@ -14,8 +14,8 @@ from svgwriter._internal._pictured import notebook_markup
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme.scopes import SCOPE_MARKER, find_scopes
 
-DARK = svg.themes.get("dark")
-LIGHT = svg.themes.get("light")
+DARK = svg.themes.get("default").dark
+LIGHT = svg.themes.get("default")
 
 
 def card(**scope: object) -> svg.Group:

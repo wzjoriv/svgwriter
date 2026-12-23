@@ -40,10 +40,10 @@ class Theming:
         >>> import svgwriter as svg
         >>> doc = svg.Document(10, 10)
         >>> doc.theme.name
-        'light'
-        >>> doc.theme = "dark"
+        'default'
+        >>> doc.theme = "paper"
         >>> doc.theme.name
-        'dark'
+        'paper'
         """
         return self._theme
 

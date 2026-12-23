@@ -184,7 +184,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         Examples
         --------
         >>> import svgwriter as svg
-        >>> doc = svg.Document(60, 40, theme="dark")
+        >>> doc = svg.Document(60, 40, color_scheme="dark")
         >>> _ = doc.circle(20, 20, 10, fill=doc.linear_gradient())
         >>> twin = doc.clone()
         >>> twin.to_string() == doc.to_string(), twin.theme is doc.theme

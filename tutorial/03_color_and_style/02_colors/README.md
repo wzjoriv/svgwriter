@@ -92,7 +92,7 @@ A theme has a palette too. `doc.theme.palette` names the colors by job (`primary
 `on_primary` for ink on the primary color), so drawings can use the theme's colors by role.
 
 ```python
-palette = svg.themes.get("light").palette
+palette = svg.themes.get("default").palette
 print(palette.primary, palette.on_primary, palette.background)
 ```
 

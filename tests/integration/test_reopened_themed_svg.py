@@ -37,6 +37,6 @@ def test_reopening_with_a_theme_restyles(tmp_path, typeface):
     doc.save(tmp_path / "card.svg")
     light = svg.Document.open(tmp_path / "card.svg", theme="light")
     assert light.theme.name == "light"
-    assert svg.themes.get("light").palette.surface.hex in light.to_string()
+    assert svg.themes.get("default").palette.surface.hex in light.to_string()
     with pytest.raises(TypeError, match="svg has no read option .palette. .svg read options: strictness, plain, theme"):
         svg.Document.open(tmp_path / "card.svg", palette="x")

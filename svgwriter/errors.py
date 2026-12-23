@@ -8,10 +8,10 @@ Examples
 --------
 >>> import svgwriter as svg
 >>> try:
-...     svg.themes.get("drak")
+...     svg.themes.get("papr")
 ... except svg.errors.UnknownNameError as error:
 ...     print(type(error).__module__, error)
-svgwriter.errors unknown theme 'drak'; did you mean 'dark'? (svg.registry.theme adds one)
+svgwriter.errors unknown theme 'papr'; did you mean 'paper'? (svg.registry.theme adds one)
 """
 
 from __future__ import annotations

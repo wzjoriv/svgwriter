@@ -110,7 +110,7 @@ def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: 
                          fill="surface", corner_radius=10)
     card = svg.VStack(display, keypad, gap=12, padding=padding, align="stretch", width=width,
                       fill="background", corner_radius=20)
-    doc = svg.Document(theme="dark")
+    doc = svg.Document(color_scheme="dark")
     doc += card
     return doc
 
