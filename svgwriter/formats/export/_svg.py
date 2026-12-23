@@ -157,7 +157,7 @@ def read_svg(data: bytes, **options: Any) -> Document:
     return Document.from_string(data, **options)
 
 
-class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
+class SvgFormat(Format, name="svg", mime="image/svg+xml", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
                 interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP,
                 write_options=SERIALIZE_OPTIONS, read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, **options: Any) -> str:

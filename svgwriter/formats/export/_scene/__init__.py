@@ -74,7 +74,7 @@ def read_excalidraw(data: bytes) -> Document:
 
 
 class ExcalidrawFormat(
-    Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
+    Format, name="excalidraw", mime="application/vnd.excalidraw+json", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
     links=True, priority=PRIORITY_MARKUP,
     write_options=("svgwriter.formats.export._scene._excalidraw:to_excalidraw",),
 ):

@@ -186,7 +186,7 @@ def read_d2(data: bytes, *, timeout: float | None = None) -> Document:
         return svg_document(target.read_bytes())
 
 
-class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
+class DotFormat(Format, name="dot", mime="text/vnd.graphviz", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
     def read(self, data: bytes, *, engine: str = DOT, timeout: float | None = None) -> Document:
         """A Graphviz graph laid out and drawn by Graphviz, as a document."""
         return read_dot(data, engine=engine, timeout=timeout)
@@ -200,7 +200,7 @@ class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORIT
         return DOT_RE.match(code) is not None
 
 
-class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
+class MermaidFormat(Format, name="mermaid", mime="text/vnd.mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
     def read(self, data: bytes, *, theme: str = "default", timeout: float | None = None) -> Document:
         """A Mermaid diagram drawn by the Mermaid CLI, as a document."""
         return read_mermaid(data, theme=theme, timeout=timeout)
@@ -219,7 +219,7 @@ class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), pri
         return "{" not in lines[0]
 
 
-class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"), priority=PRIORITY_DIAGRAM):
+class PlantumlFormat(Format, name="plantuml", mime="text/x-plantuml", extensions=(".puml", ".plantuml"), priority=PRIORITY_DIAGRAM):
     def read(self, data: bytes, *, timeout: float | None = None) -> Document:
         """A PlantUML diagram drawn by PlantUML (``plantuml -tsvg -pipe``), as a document."""
         return read_plantuml(data, timeout=timeout)
@@ -231,7 +231,7 @@ class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"),
         return bool(lines) and PLANTUML_RE.match(lines[0]) is not None
 
 
-class D2Format(Format, name="d2", extensions=(".d2",), priority=PRIORITY_WEAK):
+class D2Format(Format, name="d2", mime="text/x-d2", extensions=(".d2",), priority=PRIORITY_WEAK):
     def read(self, data: bytes, *, timeout: float | None = None) -> Document:
         """A D2 diagram drawn by D2, as a document."""
         return read_d2(data, timeout=timeout)

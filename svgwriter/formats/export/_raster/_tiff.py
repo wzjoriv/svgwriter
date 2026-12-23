@@ -114,7 +114,7 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
     return read(data, page=page)
 
 
-class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY, multipage=True,
+class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY, multipage=True,
                  limits=RASTER_LIMITS):
     """TIFF: lossless RGBA or CMYK pages, with their resolution, name and description."""
 

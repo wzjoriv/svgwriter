@@ -23,7 +23,11 @@ SOURCES = {
     "d2": b"x -> y: hello\ny: {\n  shape: circle\n}\n",
     "markdown": b"# Title\n\nSome *text* and a list:\n\n- one\n",
     "pgm": b"P2\n# comment\n2 1\n255\n0 255\n",
+    "mp4": b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2",
+    "webm": b"\x1aE\xdf\xa3\x9fB\x86\x81\x01",
 }
+# Hand-written samples read by a format of another name.
+SOURCE_READER = {"pgm": "pnm", "mp4": "video", "webm": "video"}
 
 
 def _drawing() -> svg.Document:
@@ -41,12 +45,12 @@ def samples() -> dict[str, tuple[str, bytes]]:
         for writer, reader in READER_OF.items():
             out = _drawing().export(writer)
             found[writer] = (reader, out if isinstance(out, bytes) else out.encode())
-    found.update({name: ("pnm" if name == "pgm" else name, data) for name, data in SOURCES.items()})
+    found.update({name: (SOURCE_READER.get(name, name), data) for name, data in SOURCES.items()})
     return found
 
 
 def test_every_readable_format_recognizes_something() -> None:
-    covered = set(READER_OF.values()) | set(SOURCES) - {"pgm"}
+    covered = set(READER_OF.values()) | {SOURCE_READER.get(name, name) for name in SOURCES}
     assert set(svg.formats.readers()) - covered == {"text"}
 
 
@@ -184,3 +188,29 @@ def test_unrecognized_file_without_extension_raises(tmp_path) -> None:
     path.write_bytes(b"nothing to see")
     with pytest.raises(UnknownNameError, match="cannot tell the format"):
         svg.Document.open(path)
+
+
+@pytest.mark.parametrize("name", sorted(set(READER_OF.values()) - {"wkt"} | {"video", "markdown", "text"}))
+def test_each_format_is_found_by_its_mime_type(name: str) -> None:
+    fmt = svg.formats.get(name)
+    assert fmt.mime is not None and fmt.mimes[0] == fmt.mime
+    assert all(svg.formats.get(mime=each) is fmt for each in fmt.mimes)
+    assert svg.formats.get(mime=fmt.mime.upper() + "; charset=utf-8") is fmt
+
+
+def test_mime_lookup_names_close_types_and_wants_one_key() -> None:
+    assert svg.formats.find(mime="image/x-unknown") is None
+    with pytest.raises(UnknownNameError, match="image/png"):
+        svg.formats.get(mime="image/pnh")
+    with pytest.raises(TypeError, match="not both"):
+        svg.formats.get("png", mime="image/png")
+    with pytest.raises(ValueError, match="type/subtype"):
+        type("Bad", (svg.formats.Format,), {}, name="_bad_mime", mime="png")
+
+
+def test_detect_weighs_content_then_mime_then_extension(samples: dict[str, tuple[str, bytes]]) -> None:
+    png = samples["png"][1]
+    assert svg.formats.detect(png, name="a.svg", mime="image/jpeg").name == "png"
+    assert svg.formats.detect(b"plain words", mime="text/markdown", name="a.txt").name == "markdown"
+    assert svg.formats.detect(b"plain words", name="notes.md").name == "markdown"
+    assert svg.formats.detect(b"plain words", mime="application/x-unknown", name="notes.md").name == "markdown"

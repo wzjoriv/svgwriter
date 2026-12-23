@@ -289,7 +289,7 @@ def read_docx(data: bytes) -> Document:
     return read(data)
 
 
-class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
+class PptxFormat(Format, name="pptx", mime="application/vnd.openxmlformats-officedocument.presentationml.presentation", extensions=(".pptx",), multipage=True, page_option="slide",
                  animated=True, links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """A PowerPoint deck with one slide per drawing, as editable shapes."""
@@ -304,7 +304,7 @@ class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, pag
         return PPTX_PART in zip_names(data)
 
 
-class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
+class DocxFormat(Format, name="docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", extensions=(".docx",), priority=PRIORITY_BINARY):
     def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """A Word document holding the drawing as native, editable Word shapes at its natural size."""
         return docx(document, fallback=fallback, dpi=dpi)
@@ -318,7 +318,7 @@ class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_B
         return DOCX_PART in zip_names(data)
 
 
-class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):
+class XlsxFormat(Format, name="xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", extensions=(".xlsx",)):
     def write(self, document: Document) -> bytes:
         """An Excel workbook with the drawing as a picture anchored at cell A1."""
         return xlsx(document)

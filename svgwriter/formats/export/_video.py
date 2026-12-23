@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 __all__ = ["VideoFormat"]
 
 
-class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m4v"), animated=True, timed=True,
+class VideoFormat(Format, name="video", mime="video/mp4", mimes=("video/webm", "video/quicktime", "video/x-m4v"), extensions=(".mp4", ".webm", ".mov", ".m4v"), animated=True, timed=True,
                   priority=PRIORITY_BINARY,
                   extension_options={".mp4": {"container": "mp4"}, ".webm": {"container": "webm"},
                                      ".mov": {"container": "mov"}, ".m4v": {"container": "m4v"}}):
