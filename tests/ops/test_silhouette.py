@@ -9,6 +9,12 @@ import svgwriter as svg
 from svgwriter.ops import offset, silhouette
 
 
+def _box(item: svg.PathData | svg.Element) -> svg.BBox:
+    found = item.bbox
+    assert found is not None
+    return found
+
+
 def _sticker() -> svg.Group:
     """Two overlapping discs with a stroked smile and a hole punched through the left one."""
     left = svg.circle(0, 0, 20, fill="orange") - svg.circle(0, 0, 6)
@@ -22,7 +28,7 @@ def _covered(data: svg.PathData, points: list[tuple[float, float]]) -> list[bool
 
 def test_fills_and_strokes_merge_into_what_is_painted() -> None:
     shape = silhouette(_sticker())
-    box = shape.bbox
+    box = _box(shape)
     assert (box.x, box.y, box.x + box.width) == pytest.approx((-20, -20, 45))
     assert box.y + box.height == pytest.approx(37.5, abs=0.5)
     assert _covered(shape, [(0, 0), (30, 0), (0, 35), (-30, 0)]) == [False, True, True, False]
@@ -33,8 +39,8 @@ def test_an_offset_grows_the_whole_silhouette_whatever_way_the_shapes_were_drawn
     for item in (_sticker(), counter, svg.circle(0, 0, 10) | svg.circle(12, 0, 10)):
         shape = silhouette(item)
         grown, shrunk = offset(shape, 3), offset(shape, -3)
-        assert grown.bbox.width == pytest.approx(shape.bbox.width + 6, abs=0.05)
-        assert shrunk.bbox.width == pytest.approx(shape.bbox.width - 6, abs=0.05)
+        assert _box(grown).width == pytest.approx(_box(shape).width + 6, abs=0.05)
+        assert _box(shrunk).width == pytest.approx(_box(shape).width - 6, abs=0.05)
 
 
 def test_holes_run_the_other_way_and_shrink_as_the_area_grows() -> None:
@@ -57,8 +63,8 @@ def test_without_holes_only_the_outer_edges_stay() -> None:
 def test_hidden_and_unpainted_shapes_and_group_transforms() -> None:
     group = svg.group(svg.rect(0, 0, 10, 10), svg.rect(100, 0, 10, 10, display="none"),
                       svg.rect(200, 0, 10, 10, visibility="hidden"), svg.rect(300, 0, 10, 10, fill="none"))
-    assert silhouette(group).bbox.width == pytest.approx(10)
-    assert silhouette(svg.group(group).translate(5, 0)).bbox.x == pytest.approx(5)
+    assert _box(silhouette(group)).width == pytest.approx(10)
+    assert _box(silhouette(svg.group(group).translate(5, 0))).x == pytest.approx(5)
     assert len(silhouette(svg.group())) == 0
 
 
@@ -67,18 +73,18 @@ def test_path_data_and_the_element_method() -> None:
     face = svg.circle(0, 0, 10, fill="gold", stroke="black", stroke_width=2)
     path = face.silhouette()
     assert path.get("fill") == "gold" and path.get("stroke") is None
-    assert path.bbox.width == pytest.approx(22)
+    assert _box(path).width == pytest.approx(22)
     cut = face.silhouette(holes=False).offset(4, join="round")
-    assert cut.bbox.width == pytest.approx(30, abs=0.05)
+    assert _box(cut).width == pytest.approx(30, abs=0.05)
 
 
 def test_text_paints_its_glyphs() -> None:
     word = svg.text("O", x=0, y=50, font_size=60, font_family="DejaVu Sans")
     shape, solid = silhouette(word), silhouette(word, holes=False)
-    middle = word.bbox.center
+    middle = _box(word).center
     assert not svg.ops.contains(shape, middle.x, middle.y)
     assert svg.ops.contains(solid, middle.x, middle.y)
-    assert np.isclose(solid.bbox.width, shape.bbox.width)
+    assert np.isclose(_box(solid).width, _box(shape).width)
 
 
 def test_a_path_takes_the_outline_of_a_shape() -> None:
@@ -95,7 +101,7 @@ def test_pieces_that_share_an_edge_are_not_holes_of_each_other() -> None:
                     svg.path("M-34 -22 H34 L28 40 Q27 46 20 46 H-20 Q-27 46 -28 40 Z"),
                     svg.path("M-31.5 0 H31.5 L30 22 H-30 Z"), svg.ellipse(0, -22, 34, 6))
     outer = silhouette(cup, holes=False)
-    assert outer.bbox.width == pytest.approx(85, abs=0.01)
+    assert _box(outer).width == pytest.approx(85, abs=0.01)
     grown = svg.path(offset(outer, 5, join="round"))
     assert len(grown.d.subpaths()) == 1 and grown.contains(54, 8) and grown.contains(34, 8)
 

@@ -6,6 +6,12 @@ import svgwriter as svg
 from svgwriter.ops import intersection, union
 
 
+def _box(item: svg.PathData | svg.Element) -> svg.BBox:
+    found = item.bbox
+    assert found is not None
+    return found
+
+
 @pytest.fixture
 def squares():
     return svg.path("M0 0 H10 V10 H0 Z"), svg.path("M5 0 H15 V10 H5 Z")
@@ -61,10 +67,10 @@ class TestTouchingCurves:
     @pytest.mark.parametrize("order", [1, -1])
     def test_a_union_of_curves_that_only_touch_keeps_both(self, wisp_and_rim, order):
         merged = union(*wisp_and_rim[::order])
-        assert merged.bbox.width == pytest.approx(68) and merged.bbox.height == pytest.approx(44, abs=0.01)
+        assert _box(merged).width == pytest.approx(68) and _box(merged).height == pytest.approx(44, abs=0.01)
         assert svg.path(merged).contains(30, -22) and svg.path(merged).contains(0, -44)
 
     def test_the_operator_and_combine_keep_both_too(self, wisp_and_rim):
         wisp, rim = wisp_and_rim
-        assert (rim | svg.path(wisp)).d.bbox.width == pytest.approx(68)
-        assert svg.ops.combine(wisp, rim, svg.ops.BooleanOperation.UNION).bbox.width == pytest.approx(68)
+        assert _box((rim | svg.path(wisp)).d).width == pytest.approx(68)
+        assert _box(svg.ops.combine(wisp, rim, svg.ops.BooleanOperation.UNION)).width == pytest.approx(68)

@@ -134,14 +134,16 @@ TIGER = "\U0001f42f"
 
 @pytest.mark.parametrize("families", [["sans-serif", "Test Colors"], "sans-serif, 'Test Colors'",
                                       "Arial, 'Test Colors', serif"])
-def test_a_later_family_of_the_list_draws_the_characters_the_first_lacks(families: object) -> None:
+def test_a_later_family_of_the_list_draws_the_characters_the_first_lacks(families: str | list[str]) -> None:
     fb = _builder()
     fb.glyph(TIGER, _flag())
     face = fb.typeface()
     doc = svg.Document(220, 100)
     text = doc.text(f"x{TIGER}", x=0, y=80, font_size=100, font_family=families)
     assert "Test Colors" in str(text.get("font-family"))
-    left = text.bbox.x + 0.5 * svg.text("x", font_size=100, font_family="sans-serif").bbox.width
+    text_box, x_box = text.bbox, svg.text("x", font_size=100, font_family="sans-serif").bbox
+    assert text_box is not None and x_box is not None
+    left = text_box.x + 0.5 * x_box.width
     reds = (doc.rasterize()[..., :3] == RED).all(axis=-1)
     assert reds[:, int(left) + 5:].any(), face.name
 

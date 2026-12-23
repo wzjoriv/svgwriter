@@ -356,7 +356,8 @@ class TestNumpy:
     def test_color_array(self) -> None:
         np = pytest.importorskip("numpy")
         assert np.allclose(np.asarray(svg.Color(1, 0.5, 0)), [1, 0.5, 0])
-        assert svg.Rect(0, 0, 1, 1, fill=np.array([0, 0, 1.0])).get("fill").hex == "#0000ff"
+        painted = svg.Rect(0, 0, 1, 1, fill=np.array([0, 0, 1.0])).get("fill")
+        assert painted is not None and painted.hex == "#0000ff"
 
 
 class TestNamedPoints:
@@ -409,7 +410,8 @@ class TestNamedPoints:
         card = page.add(svg.rect(0, 0, 40, 20)).align(page, "bottom_right")
         assert card.bbox == pytest.approx((108, 190, 40, 20))
         assert svg.rect(0, 0, 4, 4).align(svg.ViewBox(10, 10, 20, 20), "center").bbox == pytest.approx((18, 18, 4, 4))
-        assert svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox.top_center == (50, 25)
+        top = svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox
+        assert top is not None and top.top_center == (50, 25)
         with pytest.raises(TypeError, match="needs a document with a size"):
             svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
 

@@ -266,7 +266,9 @@ def test_a_chat_thread_puts_received_messages_at_the_start_and_sent_ones_at_the_
     sticker = svg.ui.ChatBubble(svg.rect(5, 5, 90, 60, fill="gold"), side="end", variant="ghost")
     thread = svg.VStack(asked, answered, sticker, gap=8)
     thread.settle()
-    assert [box(message).width for message in thread.children] == [320, 320, 320]
+    messages = [message for message in thread.children if isinstance(message, svg.Element)]
+    assert len(messages) == len(thread.children) == 3
+    assert [box(message).width for message in messages] == [320, 320, 320]
     assert box(asked.parts.bubble).x == 0 and box(answered.parts.bubble).right == pytest.approx(320)
     assert len(asked.parts.content) == 2 and box(asked.parts.bubble).width <= 320 * 0.78 + 0.01
     assert asked.parts.content[0].classes == ["role-ui-neutral-ink"]

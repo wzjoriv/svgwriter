@@ -74,7 +74,8 @@ def test_the_font_is_the_builder_and_its_page_is_the_cheatsheet(tmp_path: Path) 
 
     _project(tmp_path).build(["otf", "svg"])
     font = TTFont(tmp_path / "output" / "pack-font.otf")
-    assert font["name"].getDebugName(1) == "Project Dots" and 0xE000 in font.getBestCmap()
+    cmap = font.getBestCmap()
+    assert font["name"].getDebugName(1) == "Project Dots" and cmap is not None and 0xE000 in cmap
     assert "U+E000" in (tmp_path / "output" / "pack-font.svg").read_text(encoding="utf-8")
 
 
