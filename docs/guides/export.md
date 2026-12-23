@@ -20,7 +20,7 @@ print(svg.formats.writers(), svg.formats.readers())
 
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
-| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below) |
+| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
@@ -254,6 +254,56 @@ pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, w
 `"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.
+
+## Cutting machines
+
+Craft cutters (Cricut, Silhouette, Brother ScanNCut) import SVG through their apps, which want a plain file
+at its real size. Put each piece's cut line on a layer with `operation="cut"` (pen lines on one with
+`operation="draw"`), then save with `cutter=`:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(100 * svg.mm, 60 * svg.mm)
+with doc.layer("Art"):
+    badge = doc.circle(30, 30, 18, fill="white")
+    face = doc.circle(30, 28, 11, fill="tomato", stroke="navy", stroke_width=0.8)
+    doc.text("Hi", font_size=4, font_weight="bold", fill="navy").below(face, gap=1)
+with doc.layer("Cut", operation="cut"):
+    doc.add(badge.copy().update(fill="none", stroke="magenta"))
+
+doc.save("badge-print.svg", cutter="print-then-cut")   # art grouped with its cut line, for print then cut
+doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, for cutting vinyl or card
+```
+
+The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
+PDF writes the cut layer as a layer of its own, the way print shops take a `CutContour` layer.
+
+What the cutter file holds:
+
+- **Real size.** `width` and `height` are in millimeters for a metric document and in inches otherwise
+  (96 user units per inch, as drawn), so Cricut Design Space and Silhouette Studio import it at the size
+  you drew instead of guessing pixels per inch.
+- **Plain filled paths only.** Text is outlined, strokes become filled outlines of the same width,
+  patterns their tiles, clipping is worked into the shapes, and a gradient becomes its average color
+  (reported): cutter apps take no fonts, CSS classes, gradients, patterns or clip paths.
+- **`"print-then-cut"`** writes one group per piece, `id="piece-1"`, `"piece-2"`, ...: its cut path first,
+  filled white (`id="cut-1"`, ...), then the art printed on it. A cut line inside another (a hole) belongs
+  to the same piece. Art belongs to the smallest piece whose box holds it; art that reaches past its cut
+  line is trimmed to it, and art on no piece (a sheet's title) is left out, each reported. In Cricut
+  Design Space select a piece's group and choose Flatten: the piece becomes one printable image whose
+  outline, the white cut path, is the cut. Design Space prints pieces up to 9.25 x 6.75 in; larger ones
+  are reported.
+- **`"cut-only"`** keeps the cut lines alone, closed ones filled black (even-odd, so holes show) and open
+  ones stroked, then the draw lines in a group `id="draw"`. A document without a cut layer cuts every
+  shape's outline.
+- **Effects.** Print-then-cut art with a filter or mask is drawn as a picture at `dpi=` (300 by default)
+  so it prints as it looks; Cricut Design Space refuses SVG files with pictures, so the export reports each
+  one, and `fallback="drop"` keeps the shapes without the effect instead.
+- Animation, hovers and links are left out and reported, as in any still format.
+
+Registration marks are the cutter app's job: it adds them when it prints the page. The same options go to
+`doc.to_string(cutter=...)` and `svg.io.SerializeOptions(cutter=...)`.
 
 ## Text stays text
 

@@ -94,6 +94,7 @@ __all__ = [
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
+    "Cutter",
     "Drawable",
     "EaseLike",
     "EaseName",
@@ -119,6 +120,7 @@ __all__ = [
     "HueMethod",
     "InterpolatorFunction",
     "Join",
+    "LayerOperation",
     "LayoutLength",
     "SizingMode",
     "LengthAdjust",
@@ -195,6 +197,11 @@ HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
+LayerOperation: TypeAlias = Literal["cut", "draw"]
+"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""
+Cutter: TypeAlias = Literal["print-then-cut", "cut-only"]
+"""The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut
+lines, or the cut lines alone."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"

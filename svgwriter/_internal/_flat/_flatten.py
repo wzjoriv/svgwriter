@@ -51,6 +51,8 @@ class LayerRef:
         Whether the layer and every layer around it are visible.
     locked : bool
         Whether the layer or a layer around it is locked.
+    operation : {"cut", "draw"} or None
+        The operation of the innermost layer around the item that has one (``svg.Layer(operation=)``).
 
     See Also
     --------
@@ -63,12 +65,13 @@ class LayerRef:
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), label="Cut", locked=True))
     >>> flatten(doc).items[0].layer
-    LayerRef(name='Cut', visible=True, locked=True)
+    LayerRef(name='Cut', visible=True, locked=True, operation=None)
     """
 
     name: str
     visible: bool = True
     locked: bool = False
+    operation: str | None = None
 
 
 @dataclass
@@ -296,6 +299,7 @@ def _layer_refs(root: Element) -> dict[int, LayerRef]:
             name=f"{outer.name}{LAYER_SEPARATOR}{own}" if outer else own,
             visible=element.visible and (outer is None or outer.visible),
             locked=element.locked or (outer is not None and outer.locked),
+            operation=element.operation or (outer.operation if outer else None),
         )
     return refs
 
