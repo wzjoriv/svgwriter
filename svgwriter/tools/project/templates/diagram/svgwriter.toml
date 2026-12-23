@@ -9,4 +9,4 @@ theme = "theme.toml"
 formats = ["svg", "png", "pdf"]
 
 # `svgwriter preview` settings go in a [preview] table: see the projects guide,
-# https://wzjoriv.github.io/svgwriter/guides/projects.html
+# https://wzjoriv.github.io/svgwriter/stable/guides/projects.html

@@ -76,9 +76,13 @@ class _Failure(Exception):
 
 
 def _column(source_line: str, offset: int | None) -> int | None:
-    """1-based character column from a 0-based UTF-8 byte *offset* into *source_line*."""
+    """1-based character column from a 0-based UTF-8 byte *offset* into *source_line*.
+
+    Without an offset (Python 3.10 tracebacks have none) the column is the line's first character.
+    """
     if offset is None:
-        return None
+        stripped = source_line.lstrip()
+        return len(source_line) - len(stripped) + 1 if stripped else None
     return len(source_line.encode("utf-8")[:offset].decode("utf-8", errors="ignore")) + 1
 
 

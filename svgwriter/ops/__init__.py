@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     from ._path_effects import dash, roughen, stamp, taper
     from ._render import encode, rasterize
     from ._skia import from_skia, to_skia
+    from ._strokes import dotted, scallop, sketch, wiggle, zigzag
     from ._text_ops import text_outline, text_width
     from .along import PathFrame, distribute, frame_at, frame_at_length, sample, sample_frames
     from .boolean import BooleanOperation, combine, difference, intersection, simplify, union, xor
@@ -46,6 +47,7 @@ if TYPE_CHECKING:
     )
     from .offset import offset
     from .parallel import rasterize_many
+    from .silhouette import silhouette
     from .smooth import smooth
     from .typeface import Face, FaceMetrics
     from .wireframe import wireframe
@@ -66,6 +68,7 @@ __all__ = [
     "dash",
     "difference",
     "distribute",
+    "dotted",
     "encode",
     "exact_bbox",
     "frame_at",
@@ -83,7 +86,9 @@ __all__ = [
     "round_corners",
     "sample",
     "sample_frames",
+    "scallop",
     "simplify",
+    "sketch",
     "smooth",
     "stamp",
     "stroked",
@@ -92,12 +97,15 @@ __all__ = [
     "taper",
     "settle",
     "settled",
+    "silhouette",
     "text_outline",
     "text_width",
     "to_skia",
     "union",
     "wireframe",
+    "wiggle",
     "xor",
+    "zigzag",
 ]
 
 _LAZY = {
@@ -105,6 +113,11 @@ _LAZY = {
     "roughen": "_path_effects",
     "stamp": "_path_effects",
     "taper": "_path_effects",
+    "dotted": "_strokes",
+    "scallop": "_strokes",
+    "sketch": "_strokes",
+    "wiggle": "_strokes",
+    "zigzag": "_strokes",
     "encode": "_render",
     "rasterize": "_render",
     "from_skia": "_skia",
@@ -143,6 +156,7 @@ _LAZY = {
     "tangent_at": "measure",
     "tangent_at_length": "measure",
     "offset": "offset",
+    "silhouette": "silhouette",
     "rasterize_many": "parallel",
     "smooth": "smooth",
     "Face": "typeface",

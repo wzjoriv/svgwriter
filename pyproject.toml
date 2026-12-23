@@ -86,6 +86,12 @@ widget = [
 cli = [
     "questionary>=2.0",
 ]
+code = [
+    "pygments>=2.12",
+]
+video = [
+    "av>=12",
+]
 clipboard = [
     "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
 ]
@@ -95,7 +101,7 @@ notebook = [
     "ipykernel>=6",
 ]
 test = [
-    "pysvgwriter[office,plot,graph,geo,math,widget,cli,3d]",
+    "pysvgwriter[office,plot,graph,geo,math,fonts,widget,cli,3d,code,video]",
     "pytest>=7",
     "ezdxf>=1.0",
     "pillow>=10",
@@ -110,7 +116,7 @@ docs = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.8.3,!=1.24.*,!=1.25.0",
+    "stubpy>=1.34.7",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
@@ -137,6 +143,9 @@ svgwriter = [
     "tools/project/templates/**/*",
     "tools/**/assets/*",
     "_internal/_typography/fonts/*",
+    "model/theme/builtin/*.toml",
+    "library/*/theme.toml",
+    "model/layout/theme.toml",
 ]
 
 [tool.pytest.ini_options]
@@ -145,6 +154,7 @@ addopts = "--strict-markers"
 markers = [
     "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
     "ffmpeg: needs the ffmpeg program; skipped without it (select with -m ffmpeg)",
+    "tool(*names): runs the named external programs (dot, d2, mmdc, plantuml, inkscape, latex, dvisvgm) for real; skipped without them (select with -m tool)",
     "pure: passes without skia and uharfbuzz, as in Pyodide (run with -p tests._no_native -m pure)",
     "xdist_group(name): run these tests on one pytest-xdist worker under --dist loadgroup (also registered by pytest-xdist)",
 ]
@@ -215,6 +225,7 @@ targets = ["svgwriter"]
 output = "."
 
 [tool.stubpy]
+cache = true
 prune = true
 
 [tool.devkit.version]
@@ -290,5 +301,5 @@ outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "tutorial.12_capstone.02_logo.logo:logo"
-variants = { dark = { theme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { theme = "dark", stride = true } }
+variants = { dark = { color_scheme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { color_scheme = "dark", stride = true } }
 output = "docs/_static/logo"

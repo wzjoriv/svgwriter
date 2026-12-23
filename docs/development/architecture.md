@@ -22,7 +22,7 @@ subpackage can then be reorganized without breaking another. `tests/test_boundar
 
 **Lazy imports.** `import svgwriter` loads the element model and the document only. Heavy namespaces
 (`svg.ops`, `svg.charts`, `svg.geo`, `svg.graphs`, `svg.math`, `svg.path_effects`, `svg.scene3d`,
-`svg.video`, `svg.clipboard`, `svg.widgets`, `svg.icons`, `svg.frames`) and a few names (`svg.Project`, `svg.video.Scene`,
+`svg.video`, `svg.clipboard`, `svg.widgets`, `svg.icons`, `svg.mockups`, `svg.ui`) and a few names (`svg.Project`, `svg.video.Scene`,
 `svg.Typeface`, `svg.latex`) are imported on first use through the module `__getattr__` in
 `svgwriter/__init__.py` (`_LAZY`); `svg.scene3d` does the same for its own modules. A new heavy namespace
 goes there, not in a top-level import.
@@ -80,7 +80,9 @@ restylable. Preset shapes carry a role, with attributes the caller passed explic
 
 ## Rendering
 
-Rendering uses skia (a required dependency, as is numpy). `svg.ops.rasterize` and `el.rasterize()` return
+Rendering goes through a drawing backend (`_internal/_backend`): skia, a required dependency everywhere but
+Pyodide, or CanvasKit in the browser, where skia-python has no build; both speak skia-python's names, so the
+drawing code is one. `svg.ops.rasterize` and `el.rasterize()` return
 float32 straight-alpha RGBA arrays in 0 to 1, and `svg.ops.encode` writes PNG, JPEG or WebP. skia's SVG
 loader draws no text or images and ignores `<style>`, so the render copy bakes CSS into attributes,
 replaces each `<text>` with outline paths and paints embedded images itself in paint order.

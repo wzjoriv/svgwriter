@@ -115,7 +115,7 @@ def test_a_layout_box_is_kept_once_arranged(monkeypatch):
 def test_a_theme_switch_measures_again():
     label = svg.VStack(svg.text("Title").as_role("title"))
     before = label.bbox
-    big = svg.themes.get("light").replace(name="big", fonts=svg.Theme.current().fonts.replace(sizes={"title": 200}))
+    big = svg.themes.get("default").replace(name="big", fonts=svg.Theme.current().fonts.replace(sizes={"title": 200}))
     with big:
         assert label.bbox == label.clone().bbox
         _ = label.bbox  # the clone moved the generation, so this read arranges again

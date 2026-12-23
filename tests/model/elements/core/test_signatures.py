@@ -73,3 +73,36 @@ def test_listed_keywords_keep_their_conversions() -> None:
     assert str(text) == '<text x="1 2" letter-spacing="2" text-decoration="underline" class="a b">Hi</text>'
     use = svg.Use("#a", 1, 2, fill="red")
     assert list(use.attributes.items()) == [("x", 1), ("y", 2), ("xlink:href", "#a"), ("fill", "red")]
+
+
+def _typed_stand_ins(cls: type) -> dict[str, str]:
+    """The ``name = _wrapper(module.function)`` stand-ins in *cls*'s ``if TYPE_CHECKING:`` block, by name."""
+    import ast
+    import textwrap
+
+    found = {}
+    for node in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(cls)))):
+        if isinstance(node, ast.If) and getattr(node.test, "id", None) == "TYPE_CHECKING":
+            for line in node.body:
+                match line:
+                    case ast.Assign(targets=[ast.Name(id=alias)], value=ast.Call(args=[ast.Attribute(attr=wrapped)])):
+                        found[alias] = wrapped
+    return found
+
+
+@pytest.mark.parametrize(("kind", "owner"), [
+    ("effect", "svgwriter.model.elements._accessors:_EffectNames"),
+    ("interaction", "svgwriter.model.elements._accessors:Interactions"),
+    ("animation", "svgwriter.model.elements._motion:Motion"),
+])
+def test_every_built_in_preset_is_typed_for_editors(kind: str, owner: str) -> None:
+    import importlib
+
+    module, name = owner.split(":")
+    cls = getattr(importlib.import_module(module), name)
+    typed = _typed_stand_ins(cls)
+    assert all(alias == wrapped for alias, wrapped in typed.items())
+    untyped = [preset for preset in getattr(svg.registry, kind).list()
+               if preset not in typed and not callable(cls.__dict__.get(preset)) and not any(
+                   preset in vars(base) for base in cls.__mro__[1:] if base is not object)]
+    assert untyped == []

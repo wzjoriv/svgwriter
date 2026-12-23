@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         Direction,
         Display,
         DominantBaseline,
+        FontFamilyLike,
         FontKerning,
         FontStretch,
         FontStyle,
@@ -72,7 +73,7 @@ __all__ = ["Image"]
 
 
 class Image(
-    GraphicsElement, XLinkAttributes, Positioned, tag="image", category=Category.GRAPHICS, content=ContentModel.ELEMENTS
+    GraphicsElement, XLinkAttributes, Positioned, tag="image", category=Category.GRAPHICS, content_model=ContentModel.ELEMENTS
 ):
     """``<image>``: embedded pixels (numpy) or a linked file.
 
@@ -176,7 +177,7 @@ class Image(
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,

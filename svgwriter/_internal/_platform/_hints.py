@@ -12,12 +12,13 @@ from ._constants import (
     PYODIDE,
     PYODIDE_UNAVAILABLE,
     PYTHON_CAPABILITIES,
+    SUDO,
     SYSTEM_FONTS,
     TOOL_CAPABILITIES,
 )
 from ._system import System, system
 
-__all__ = ["install_hint", "system_packages_hint"]
+__all__ = ["install_hint", "layouts_hint", "system_packages_hint"]
 
 
 def install_hint(name: str, on: System | None = None) -> str:
@@ -52,7 +53,7 @@ def install_hint(name: str, on: System | None = None) -> str:
     """
     on = on or system()
     if on.os == PYODIDE and name in PYODIDE_UNAVAILABLE:
-        return f"{BROWSER_UNAVAILABLE} yet; documents still build and serialize to SVG without it"
+        return f"{BROWSER_UNAVAILABLE}; drawing goes through CanvasKit there, fetched on first use"
     if name in PYTHON_CAPABILITIES:
         return f"pip install {PYTHON_CAPABILITIES[name]['pip']}"
     spec = TOOL_CAPABILITIES[name]
@@ -71,12 +72,43 @@ def install_hint(name: str, on: System | None = None) -> str:
 def _command(on: System, packages: str) -> str:
     """The install command; the running machine's own root user needs no ``sudo`` (containers often lack it)."""
     command = COMMANDS[on.manager or ""].format(packages)
-    return command.removeprefix("sudo ") if on is system() and _is_root() else command
+    return command.removeprefix(SUDO) if on is system() and _is_root() else command
 
 
 def _is_root() -> bool:
     geteuid = getattr(os, "geteuid", None)
     return geteuid is not None and geteuid() == 0
+
+
+def layouts_hint(on: System | None = None) -> str:
+    """How to add Graphviz's layout engines (``neato``, ``fdp``, ``circo``, ...) when only ``dot`` is there.
+
+    Parameters
+    ----------
+    on : System, optional
+        The target system. Defaults to the running one.
+
+    Returns
+    -------
+    str
+        The package to install where a distribution ships the engines apart from Graphviz, then the
+        command that registers Graphviz's plugins.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._platform import System, layouts_hint
+    >>> layouts_hint(System("linux", "ubuntu", "Ubuntu 26.04", "apt", None))
+    'install them with: sudo apt install libgvplugin-neato-layout8, then run `sudo dot -c`'
+    >>> layouts_hint(System("windows", None, "Windows 11", "winget", None))
+    'reinstall Graphviz with all its plugins, then run `dot -c` as administrator'
+    """
+    on = on or system()
+    spec = TOOL_CAPABILITIES["graphviz"]
+    package = spec["layouts"].get(on.manager or "")
+    if package is None:
+        return f"reinstall Graphviz with all its plugins, then run `{spec['register']}` as administrator"
+    register = spec["register"] if on is system() and _is_root() else f"{SUDO}{spec['register']}"
+    return f"install them with: {_command(on, package)}, then run `{register}`"
 
 
 def system_packages_hint(on: System | None = None) -> str | None:

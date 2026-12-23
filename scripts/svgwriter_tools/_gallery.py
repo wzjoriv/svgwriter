@@ -69,6 +69,9 @@ GALLERY = {
     "filter_gallery": Picture("04_images_and_effects/06_presets", "06_filter_gallery.svg"),
     "marker_catalog": Picture("04_images_and_effects/06_presets", "06_markers.svg", background="white"),
     "photo_poster": Picture("04_images_and_effects/02_photos", "02_poster.svg"),
+    "podium_3d": Picture("08_3d/04_project_podium", "04_podium.gif"),
+    "chart_dashboard": Picture("11_data_graphics/02_charts", "02_dashboard.svg", background="white", padding=8),
+    "logo": Picture("12_capstone/02_logo", "02_logo-stride.svg", padding=16),
 }
 
 
@@ -112,9 +115,9 @@ DEMO_GALLERY = {
     "solar-system-lesson": DemoPicture("solar-system-lesson", "gif", "solar-system-lesson-Orbits3D.gif",
                                        {"fps": 8, "scale": 0.375}),
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 8, "scale": 0.4}),
-    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}, (
-        DemoVariant({"theme": "night"}, scale=0.8), DemoVariant(), DemoVariant({"theme": "mint"}, scale=0.8))),
+    "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}),
     "weather-app": DemoPicture("weather-app", "gif", "weather-app.gif", {"fps": 8, "scale": 0.35}),
+    "sticker-pack": DemoPicture("sticker-pack", "png", "sticker-pack-showcase.png", {"scale": 0.75}),
 }
 
 

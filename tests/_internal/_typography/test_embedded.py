@@ -18,14 +18,14 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox
        '<text x="0" y="90" font-family="{family}" font-size="100" fill="#ff0000">A</text></svg>')
 
 
-def _block_font() -> bytes:
+def _block_font(file_format: str = "otf") -> bytes:
     builder = svg.FontBuilder(family=FAMILY)
     builder.glyph("A", svg.rect(0, -900, 1000, 1000), advance=1000)
-    return builder.to_bytes("otf")
+    return builder.to_bytes(file_format)
 
 
-def _data_url() -> str:
-    return "data:font/otf;base64," + base64.b64encode(_block_font()).decode("ascii")
+def _data_url(file_format: str = "otf") -> str:
+    return f"data:font/{file_format};base64," + base64.b64encode(_block_font(file_format)).decode("ascii")
 
 
 def _red(path: Path) -> float:
@@ -44,6 +44,32 @@ def test_data_url_face_draws_its_glyphs(tmp_path: Path) -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         assert _red(path) > 0.85
+
+
+@pytest.mark.parametrize("file_format", ["woff", "woff2"])
+def test_web_font_faces_draw_their_glyphs(tmp_path: Path, file_format: str) -> None:
+    if file_format == "woff2":
+        pytest.importorskip("brotli")
+    path = tmp_path / f"{file_format}.svg"
+    path.write_text(SVG.format(family=FAMILY, src=_data_url(file_format)), encoding="utf-8")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert _red(path) > 0.85
+
+
+def test_woff2_without_brotli_says_how_to_add_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._typography import _embedded
+
+    woff2 = pytest.importorskip("fontTools.ttLib.woff2")
+    pytest.importorskip("brotli")
+    source = _data_url("woff2")
+    monkeypatch.setattr(woff2, "haveBrotli", False)
+    _embedded._load.cache_clear()
+    path = tmp_path / "woff2.svg"
+    path.write_text(SVG.format(family=FAMILY, src=source), encoding="utf-8")
+    with pytest.warns(UserWarning, match=r"pysvgwriter\[fonts\]"):
+        assert _red(path) < 0.85
+    _embedded._load.cache_clear()
 
 
 def test_relative_file_face_resolves_against_the_document(tmp_path: Path) -> None:
@@ -104,3 +130,21 @@ def test_laying_out_a_document_reads_its_faces_once(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(_embedded, "_faces", lambda root: calls.append(root) or read(root))
     svg.ops.settle(doc.root)
     assert len([root for root in calls if root is doc.root]) == 1
+
+
+def test_faces_are_read_again_only_after_the_tree_changes(monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._typography import _embedded
+
+    doc = svg.Document(200, 200)
+    stack = doc.add(svg.VStack(svg.text("one"), svg.text("two")))
+    calls = []
+    read = _embedded._read_faces
+    monkeypatch.setattr(_embedded, "_read_faces", lambda root: calls.append(root) or read(root))
+    for _ in range(5):
+        stack.bbox  # noqa: B018
+    assert len(calls) == 1
+    doc.add_style(f'@font-face {{ font-family: "{FAMILY}"; src: url({_data_url()}) }}')
+    stack.bbox  # noqa: B018
+    assert len(calls) == 2
+    with document_fonts(doc.root):
+        assert FAMILY.lower() in document_faces().families

@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
     EventPlace = Element | str | PointLike | None
 
-__all__ = ["add_values", "blend", "is_timed", "snapshot"]
+__all__ = ["add_values", "blend", "is_timed", "snapshot", "state_at"]
 
 
 def _values(animation: Element, base: Any) -> list[str]:
@@ -276,6 +276,12 @@ def _fired(events: Iterable[tuple[EventPlace, EventLike, float]], original: Elem
         else:
             x, y = where
             path = hit(root, float(x), float(y))
+            if token == MOUSE_OUT:
+                if pointer and pointer[0] is not path[0]:
+                    found.append(Fired(pointer, MOUSE_OUT, float(moment)))
+                found.append(Fired(path, MOUSE_OUT, float(moment)))
+                pointer = ()
+                continue
             if path[0] is not (pointer[0] if pointer else None):
                 # The pointer moved onto another element: the old one sees it leave, the new one enter.
                 if pointer:
@@ -315,7 +321,7 @@ def snapshot(document: Document, time: float,
     and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases
     (``other.end + 1s``) and event bases (``button.click``), which start at the matching *events*: each is
     ``(element, id or page point, event, seconds)``; a point goes to the topmost element there that takes
-    pointer events. An event reaches its element, the ancestors and what a ``<use>`` shows. An
+    pointer events, and a ``mouseout`` at a point is the pointer leaving the page there. An event reaches its element, the ancestors and what a ``<use>`` shows. An
     element under the pointer (a ``mouseover`` not yet followed by a ``mouseout``) takes its hover style.
     ``indefinite`` and events that do not happen never occur, so animations waiting only on them stay idle.
 
@@ -364,6 +370,33 @@ def snapshot(document: Document, time: float,
         if play is not None:
             play(node, time)
     return copy
+
+
+def state_at(target: Element, animations: Iterable[Element], time: float) -> tuple[dict[str, str], Matrix | None]:
+    """What *animations* (all of *target*, in document order) make *target* at *time*: attribute values and transform.
+
+    The values are those of each attribute an ``<animate>``, ``<set>`` or ``<animateColor>`` changes; the matrix is
+    the whole transform (the element's own, the ``<animateTransform>`` values and any ``<animateMotion>``), or None
+    when no animation moves *target*. *target* is left as it was.
+    """
+    animations = list(animations)
+    names = {str(animation.get("attributeName", "")) for animation in animations
+             if animation.tag not in ("animateTransform", "animateMotion")}
+    moves = any(animation.tag in ("animateTransform", "animateMotion") for animation in animations)
+    kept = {name: target.get(name) for name in (*names, "transform")}
+    motions: dict[int, tuple[Element, Matrix]] = {}
+    for animation in animations:
+        interval = timing(animation, time)
+        progress = interval.progress(time)
+        if progress is not None:
+            _apply(animation, target, progress, motions, iteration(interval, time))
+    values = {name: str(target.get(name)) for name in sorted(names) if target.get(name) is not None}
+    matrix = target.matrix if moves else None  # type: ignore[attr-defined]
+    if matrix is not None and id(target) in motions:
+        matrix = motions[id(target)][1] @ matrix
+    for name, value in kept.items():
+        target.set(name, value)
+    return values, matrix
 
 
 def is_timed(document: Document) -> bool:

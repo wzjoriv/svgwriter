@@ -131,7 +131,7 @@ class TestFiles:
 
     def test_frames_in_order_share_one_decode(self, folder, monkeypatch):
         footage = svg.video.Footage(folder / "ramp.mp4")
-        source = footage._source
+        source = footage._source.opened()
         calls = []
         decode = source._decode
         monkeypatch.setattr(source, "_decode", lambda index: calls.append(index) or decode(index))

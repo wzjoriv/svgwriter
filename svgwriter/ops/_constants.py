@@ -23,9 +23,15 @@ __all__ = [
     "CONCEALED",
     "CONIC_SUBDIVISION",
     "CONVOLVE_ORDER",
+    "CSS_FILTER_FUNCTION_RE",
+    "CSS_FILTER_PRESETS",
+    "CSS_FILTER_WRAPPED",
+    "CSS_SHADOW_SIGMA",
     "CORNER_TOLERANCE",
     "COVERAGE_WHITE",
     "DASH_INTERVALS",
+    "DOT_RADIUS",
+    "DOT_SPACING",
     "DEFAULT_FAMILY",
     "DEFAULT_FONT_SIZE",
     "DEFAULT_STROKE_WIDTH",
@@ -35,7 +41,6 @@ __all__ = [
     "ENABLE_BACKGROUND",
     "ENGINE_PRIMITIVES",
     "EVENODD",
-    "FAMILY_IDENTIFIER",
     "FILL_PAINT",
     "FILTER_REGION_DEFAULT",
     "FORMATS",
@@ -57,22 +62,31 @@ __all__ = [
     "NEW_BACKGROUND",
     "OFFSET_AREA_SAMPLES",
     "OFFSET_END_TOLERANCE",
+    "OFFSET_INSIDE_STEP",
     "OFFSET_RESOLUTION",
     "OFFSET_STEPS_PER_DISTANCE",
     "OPACITY",
     "OPEN_BOOLEAN_WARNING",
+    "UNION_TOLERANCE",
     "PAINT_INPUTS",
     "PICTURE_BOUNDS",
     "PIXEL_EPSILON",
     "POSITION_TOLERANCE",
     "ROUGHEN_DEVIATION",
+    "SCALLOP_SIZE",
+    "SILHOUETTE_HIDDEN",
+    "SKETCH_DEVIATION",
+    "SKETCH_PASSES",
+    "SKETCH_SEGMENT",
     "ROUGHEN_FIT",
     "ROUGHEN_SEGMENT",
     "SEARCHABLE_ALPHA",
     "SERIAL_LIMIT",
     "SOURCE_ALPHA",
     "SPOT_CUTOFF",
+    "STAMP_SAMPLE",
     "STAMP_SPACING",
+    "ROUND_CORNERS_SAMPLE",
     "STAMP_STYLES",
     "SRGB_ONLY_PRIMITIVES",
     "STANDARD_INPUTS",
@@ -80,6 +94,11 @@ __all__ = [
     "SMOOTH_TENSION",
     "TAPER_SAMPLES",
     "TAPER_WIDTHS",
+    "WAVE_SAMPLES",
+    "WIGGLE_AMPLITUDE",
+    "WIGGLE_WAVELENGTH",
+    "ZIGZAG_AMPLITUDE",
+    "ZIGZAG_WAVELENGTH",
     "TRANSFER_CHANNELS",
     "TRANSFER_SHADER",
     "TURBULENCE",
@@ -160,6 +179,8 @@ OFFSET_AREA_SAMPLES: Final = 9
 """Points taken on each segment to find which way a closed contour turns."""
 OFFSET_END_TOLERANCE: Final = 1e-9
 """Share of an open line's length within which a piece of stroke outline counts as nearest to an end (its cap)."""
+OFFSET_INSIDE_STEP: Final = 1e-3
+"""How far inside a contour, as a share of its size, the point that tells which contours it lies in sits."""
 OFFSET_RESOLUTION: Final = 16.0
 """Stroker resolution scale for offsets: curves are fitted this many times closer than for drawing."""
 OFFSET_STEPS_PER_DISTANCE: Final = 16
@@ -171,8 +192,12 @@ OPEN_BOOLEAN_WARNING: Final = (
     "the {name} is empty: boolean operations combine filled areas, and an open path (no Z) "
     "such as a line encloses none; close it with Z, or call .stroked() to turn the line into an area"
 )
+UNION_TOLERANCE: Final = 1e-4
+"""How far, as a share of the operands' size, a union may fall short of their bounds before it is redone."""
 CAPS: Final = {"butt": "kButt_Cap", "round": "kRound_Cap", "square": "kSquare_Cap"}
 JOINS: Final = {"miter": "kMiter_Join", "round": "kRound_Join", "bevel": "kBevel_Join"}
+SILHOUETTE_HIDDEN: Final = frozenset({"hidden", "collapse"})
+"""``visibility`` values that leave a shape out of a silhouette."""
 
 SERIAL_LIMIT: Final = 2
 CHANNEL_SCALE: Final = 255.0
@@ -198,7 +223,6 @@ SVGDOM_FEATURE: Final = "svgdom"
 
 DEFAULT_FAMILY: Final = "sans-serif"
 GLYPH_CACHE: Final = 8192
-FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
 
 WIREFRAME_COLOR: Final = "#0ea5e9"
 """Outline color of a wireframe."""
@@ -228,6 +252,39 @@ ROUGHEN_DEVIATION: Final = 1.5
 ROUGHEN_FIT: Final = (8.0, 24.0)
 """Fractions of an outline's size that cap ``roughen``'s piece and wobble: at most 1/8 and 1/24 of it."""
 STAMP_SPACING: Final = 10.0
+STAMP_SAMPLE: Final = {"shape": "M-3 -3 L3 0 L-3 3 Z"}
+"""Preview arguments of ``stamp``: small arrowheads along the outline."""
+ROUND_CORNERS_SAMPLE: Final = {"radius": 8}
+"""Preview arguments of ``round_corners``, which needs a radius."""
 """Default distance between ``stamp`` copies, in CSS pixels."""
+WIGGLE_WAVELENGTH: Final = 12.0
+WIGGLE_AMPLITUDE: Final = 2.0
+"""Default ``wiggle`` wave length and swing, in CSS pixels."""
+ZIGZAG_WAVELENGTH: Final = 8.0
+ZIGZAG_AMPLITUDE: Final = 3.0
+"""Default ``zigzag`` length of a zig and zag, and reach to each side, in CSS pixels."""
+WAVE_SAMPLES: Final = 16
+"""Points a ``wiggle`` takes along each wave."""
+SCALLOP_SIZE: Final = 8.0
+"""Default width of a ``scallop``, in CSS pixels."""
+SKETCH_PASSES: Final = 2
+SKETCH_SEGMENT: Final = 10.0
+SKETCH_DEVIATION: Final = 1.5
+"""Default ``sketch`` strokes, their piece length and largest wobble, in CSS pixels."""
+DOT_SPACING: Final = 6.0
+DOT_RADIUS: Final = 1.5
+"""Default ``dotted`` spacing and dot radius, in CSS pixels."""
 MARKUP_PARSER: Final = "svgwriter.formats.io.parser"
 """The module whose ``parse`` reads SVG markup into elements (the drawings of OpenType ``SVG `` glyphs)."""
+CSS_FILTER_FUNCTION_RE: Final = re.compile(r"\s*([a-zA-Z-]+)\(((?:[^()]|\([^()]*\))*)\)\s*")
+"""One function of a CSS ``filter`` list (``blur(2px)``, ``drop-shadow(1px 2px rgba(0, 0, 0, .5))``)."""
+CSS_FILTER_PRESETS: Final = {
+    "blur": ("blur", "0"), "brightness": ("brightness", "1"), "contrast": ("contrast", "1"),
+    "drop-shadow": ("drop_shadow", ""), "grayscale": ("grayscale", "1"), "hue-rotate": ("hue_rotate", "0deg"),
+    "invert": ("invert", "1"), "opacity": ("opacity", "1"), "saturate": ("saturate", "1"), "sepia": ("sepia", "1"),
+}
+"""Each CSS filter function: the filter preset with its meaning and the argument an empty call takes."""
+CSS_SHADOW_SIGMA: Final = 0.5
+"""The Gaussian standard deviation per unit of a CSS ``drop-shadow()`` blur radius, as for ``box-shadow``."""
+CSS_FILTER_WRAPPED: Final = ("transform", "clip-path", "mask", "opacity")
+"""Properties that act outside the whole filter list, so they move to the outermost group when the list nests."""

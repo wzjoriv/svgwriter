@@ -224,7 +224,8 @@ class ClipboardFormats(Registry[ClipboardFormat]):
 
 
 def _builtins() -> None:
-    from . import _builtin  # noqa: F401 - registers the built-in formats
+    # Import to register clipboard formats
+    from . import _builtin  # noqa: F401
 
 
 CLIPBOARD_FORMATS: Final = ClipboardFormats("clipboard_format", _builtins)

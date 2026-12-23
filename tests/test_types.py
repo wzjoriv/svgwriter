@@ -17,9 +17,9 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AlphaLike", "Anchor", "GroundShadow", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
+    "AlphaLike", "Anchor", "GroundShadow", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "DataFrameLike", "TableRows", "TimelineEvents",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
-    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
+    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontFamilyLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
@@ -27,7 +27,7 @@ ALIASES = {
     "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
     "TextAnchor", "DominantBaseline", "AlignmentBaseline", "Display", "Visibility", "Overflow", "PointerEvents", "Direction", "UnicodeBidi",
     "WritingMode", "FontVariant", "FontStretch", "ColorInterpolation", "RenderingHint", "ImageRendering", "ShapeRendering", "TextRendering", "Cursor",
-    "FormatName", "RendererName",
+    "FormatName", "RendererName", "VideoBackendName", "VideoBackendLike",
 }
 
 ANY_ALLOWED = {
@@ -384,10 +384,11 @@ def test_editor_sweep(tmp_path):
     assert not problems, "\n".join(problems)
 
 
-def test_format_and_renderer_names_match_their_registries():
+def test_format_renderer_and_video_backend_names_match_their_registries():
     names = typing.get_args(typing.get_args(svg.types.FormatName)[0])
     assert set(names) == set(svg.formats.list())
     assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)
+    assert set(typing.get_args(typing.get_args(svg.types.VideoBackendName)[0])) == set(svg.registry.video_backend.list())
 
 
 @pytest.mark.parametrize("preset", ["filters.drop_shadow", "markers.arrow", "patterns.dots", "gradients.sunset"])

@@ -14,13 +14,16 @@ from ...._internal._frames import convert, convert_edge, space_of, spaced, space
 from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
+from ...attributes.viewbox import ViewBox
 from ...pathdata.data import BBox, point_name
 from ...transform.matrix import Point
+from ...units.lengths import Length
 from ._constants import BASELINE, BASELINE_POINTS, ORIGIN
 from ._points import Points
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
+    from ....document import Document
     from ....types import Pivot, PointLike
     from ...transform.matrix import Matrix
     from ..core import Element
@@ -29,7 +32,9 @@ __all__ = ["Placement"]
 
 
 def _target_point(target: Any, name: str) -> Point:
-    """The named point of an element's bounds or a box, or a plain point as given."""
+    """The named point of an element's bounds, a box or a document's page, or a plain point as given."""
+    if isinstance(target, ViewBox) or _is_document(target):
+        target = _area(target)
     if isinstance(target, BBox):
         return target.point(name)
     if isinstance(target, Points):
@@ -38,7 +43,8 @@ def _target_point(target: Any, name: str) -> Point:
         x, y = target
         return Point(float(x), float(y))
     except (TypeError, ValueError):
-        raise TypeError(f"align() takes an element, a BBox or an (x, y) point, not {type(target).__name__}") from None
+        raise TypeError(f"align() takes an element, a document, a BBox or an (x, y) point, not "
+                        f"{type(target).__name__}") from None
 
 
 if TYPE_CHECKING:
@@ -252,14 +258,15 @@ class Placement(Points, _Host):
             return
         self._move_to((x, y), self._named_point(at))
 
-    def align(self, target: Element | BBox | PointLike, at: str = "center", *, to: str | None = None,
-              offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self:
+    def align(self, target: Element | Document | BBox | ViewBox | PointLike, at: str = "center", *,
+              to: str | None = None, offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self:
         """Move the element so its point *at* meets the point *to* of *target*.
 
         Parameters
         ----------
-        target : Element, BBox or (float, float)
-            What to align with; an element's :attr:`bbox` are used.
+        target : Element, Document, BBox, ViewBox or (float, float)
+            What to align with: an element's :attr:`bbox`, a document's page (its ``viewBox``, or its width
+            and height), a box, or a point.
         at : str, optional
             Named point of this element's bounds. Defaults to ``"center"``.
         to : str, optional
@@ -310,6 +317,8 @@ class Placement(Points, _Host):
         >>> _ = base.translate(0, 30)
         >>> note.bbox.y
         40.0
+        >>> svg.rect(0, 0, 10, 10).align(doc, "center").bbox
+        BBox(x=45.0, y=45.0, width=10.0, height=10.0)
         """
         held = (weakref.ref(target), at, to, offset) if keep and isinstance(target, Points) else None
         if self._keep(keep, None if held is None else ("align", *held)):
@@ -318,6 +327,8 @@ class Placement(Points, _Host):
         return self
 
     def _align_to(self, target: Any, at: str, to: str | None, offset: Any) -> Any:
+        if isinstance(target, ViewBox) or _is_document(target):
+            target = _area(target)
         if isinstance(target, (BBox, Points)):
             goal = _target_point(target, to or at)
             if isinstance(target, Points) and target.parent is not self.parent:
@@ -393,6 +404,7 @@ class Placement(Points, _Host):
         """
         from ...._internal._frames import space_matrix
 
+        _settle_ancestors(self)
         return space_matrix(self)  # type: ignore[arg-type]
 
     def to_page(self, point: PointLike) -> Point:
@@ -434,6 +446,7 @@ class Placement(Points, _Host):
         top = top_space(self)  # type: ignore[arg-type]
         if space_of(point) is not None:
             return spaced(convert(point, top), top)  # type: ignore[no-any-return]
+        _settle_ancestors(self)
         return spaced(space_matrix(self).map(float(point[0]), float(point[1])), top)  # type: ignore[arg-type]
 
     def from_page(self, point: PointLike) -> Point:
@@ -476,6 +489,7 @@ class Placement(Points, _Host):
 
         if space_of(point) is not None:
             return spaced(convert(point, self), self)  # type: ignore[arg-type, no-any-return]
+        _settle_ancestors(self)
         return spaced(space_matrix(self).inverse().map(float(point[0]), float(point[1])), self)  # type: ignore[arg-type]
 
     def _named_point(self, name: str) -> Point:
@@ -525,3 +539,35 @@ class Placement(Points, _Host):
         # a projective map keeps convex shapes convex, so the projected corners enclose the projected element
         m = space if space is not None and not space.is_affine else self.matrix
         return BBox.from_points(m.map(*p) for p in corners)
+
+
+def _is_document(target: Any) -> bool:
+    """Whether *target* is a document: it has a root ``<svg>`` and measures its content."""
+    return hasattr(target, "root") and hasattr(target, "content_bbox")
+
+
+def _area(target: Any) -> BBox:
+    """A ``viewBox`` as a box, or the page of a document in its user units: its ``viewBox``, or its width
+    and height."""
+    if isinstance(target, ViewBox):
+        return BBox(target.min_x, target.min_y, target.width, target.height)
+    box = target.root.get("viewBox")
+    if box is not None:
+        return BBox(box.min_x, box.min_y, box.width, box.height)
+    width, height = target.size
+    if width is None or height is None:
+        raise TypeError("align() needs a document with a size to align on its page")
+    return BBox(0.0, 0.0, *(side.to_user_units() if isinstance(side, Length) else float(side)
+                            for side in (width, height)))
+
+
+def _settle_ancestors(element: Any) -> None:
+    """Let every layout group above *element* place its children, outermost first, so its page position is
+    current."""
+    chain = []
+    node = element
+    while node is not None:
+        chain.append(node)
+        node = node.parent
+    for node in reversed(chain):
+        settle_parent(node)

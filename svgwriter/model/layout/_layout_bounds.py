@@ -51,7 +51,7 @@ class LayoutBounds(LayoutArranging):
         with self._held():
             return self._painted_box((False, False))
 
-    def _layout_box(self) -> BBox | None:
+    def _layout_bbox(self) -> BBox | None:
         """The box a parent layout gives this layout: :attr:`visual_bbox`, held to the layout's own
         box on the axes its box or fixed size bounds, so children's effects paint outside."""
         with self._held():

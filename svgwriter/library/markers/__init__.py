@@ -19,15 +19,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import MARKERS, browsing, catalog
+
+# Import to register markers
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ...model.elements import Marker
+    from ._diagram import cross, crow_foot, harpoon, hollow_arrow, hollow_diamond, ring, swept_arrow
     from ._library import arrow, bar, diamond, dot, open_arrow, square
 
-__all__ = ["get", "list", "swatches", "arrow", "bar", "diamond", "dot", "open_arrow", "square"]
+__all__ = ["get", "list", "swatches", "arrow", "bar", "cross", "crow_foot", "diamond", "dot", "harpoon", "hollow_arrow",
+           "hollow_diamond", "open_arrow", "ring", "square", "swept_arrow"]
 
 MARKERS.seal()
 __getattr__, __dir__ = catalog(MARKERS, __name__)

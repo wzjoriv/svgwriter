@@ -117,7 +117,7 @@ def _check(path: Path) -> None:
 @pytest.mark.parametrize("name", NAMES)
 def test_demo_builds(name: str, built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
     project, written = built(name)
-    expected = set(project.config.formats)
+    expected = set(project.config.output_formats)
     assert {path.suffix.lstrip(".") for path in written} == expected
     for path in written:
         _check(path)
@@ -192,9 +192,9 @@ def test_animal_card_has_controls_flat_cards_a_sweep_and_a_table(
 
 def test_light_outputs_are_committed() -> None:
     """Each demo keeps its SVG, PDF, PNG and PPTX outputs in output/ so readers can open them."""
-    light = {"svg", "pdf", "png", "pptx"}
+    light = {"svg", "pdf", "png", "pptx", "otf", "ttf", "woff", "woff2"}
     for name in NAMES:
-        formats = set(svg.Project.load(DEMOS / name).config.formats) & light
+        formats = set(svg.Project.load(DEMOS / name).config.output_formats) & light
         present = {path.suffix[1:] for path in (DEMOS / name / "output").glob("*")}
         assert formats <= present, f"{name}: run `python scripts/dev.py svgwriter demo-outputs build`"
 

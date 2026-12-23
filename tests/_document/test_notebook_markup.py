@@ -1,4 +1,5 @@
 import re
+import warnings
 
 import numpy as np
 
@@ -37,12 +38,12 @@ def test_markup_without_ids_is_only_made_ascii():
 
 
 def test_theme_role_classes_are_scoped_per_drawing():
-    def themed(name: str) -> str:
+    def themed(name: str | svg.Theme) -> str:
         doc = svg.Document(width=60, height=30, theme=name)
         doc.text("Hi", x=5, y=20).as_role("title")
         return doc._repr_svg_()
 
-    dark, light = themed("dark"), themed("light")
+    dark, light = themed(svg.themes.get("default").dark), themed("default")
     classes = [set(re.findall(r'class="([^"]+)"', markup)) for markup in (dark, light)]
     assert not classes[0] & classes[1]
     for markup, names in zip((dark, light), classes, strict=True):
@@ -55,7 +56,7 @@ def _without_css(markup: str) -> str:
 
 
 def test_theme_and_inline_styles_survive_viewers_that_strip_css():
-    doc = svg.Document(width=60, height=30, theme="dark")
+    doc = svg.Document(width=60, height=30, color_scheme="dark")
     doc.rect(0, 0, 60, 30).as_role("background")
     doc.text("Hi", x=5, y=20, style="fill:red;font-size:12px").as_role("title")
     markup = doc._repr_svg_()
@@ -132,3 +133,11 @@ def test_event_timing_ids_have_no_hyphen():
     markup = doc._repr_svg_()
     begins = re.findall(r'begin="([^"]*)"', markup)
     assert begins and all("-" not in value.split(".")[0] for value in begins)
+
+
+def test_components_with_styles_show_without_warnings() -> None:
+    doc = svg.Document(400, 100)
+    doc.add(svg.ui.ChatBubble("Hello there", time="9:41"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert "Hello there" in doc._repr_svg_()

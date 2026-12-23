@@ -11,12 +11,15 @@ from typing import Any
 
 import click
 
+from ..._internal._constants import SAMPLE_FRAME, STROKED_ROLES
+from ..._internal._previews import shape_sample
 from ...document import Document
 from ...formats.io.options import SerializeOptions
 from ...formats.io.parser import Strictness, parse_file
 from ...library import registry
 from ...model.elements.core import Category, Element
-from ._constants import CANVAS_MARGIN, DEFAULT_CANVAS, DRAW_LAYOUTS, SIZE_COLUMN, STROKE_WIDTH
+from ...model.transform.matrix import Matrix
+from ._constants import DEFAULT_CANVAS, SIZE_COLUMN, STROKE_WIDTH
 
 __all__ = ["PRECISION", "add_basic_commands", "emit", "output_options"]
 
@@ -99,15 +102,12 @@ def draw(shape: str, size: float, fill: str, stroke: str | None, output: str | N
     except KeyError as error:
         raise click.BadParameter(error.args[0], param_hint="SHAPE") from None
     doc = Document(size, size)
-    center, radius = size / 2, size * CANVAS_MARGIN
-    layout = DRAW_LAYOUTS.get(shape)
-    if layout is None:
-        drawn = factory(center, center, radius, fill=fill, stroke=stroke)
-    else:
-        lead, options = layout(center, radius)
-        line = options.pop("line", False)
-        stroked = {"stroke": fill, "stroke_width": STROKE_WIDTH} if line else {"fill": fill, "stroke": stroke}
-        drawn = factory(*lead, **options, **stroked)
+    scale = size / SAMPLE_FRAME
+    line = getattr(factory, "__svgwriter_role__", None) in STROKED_ROLES
+    paint = ({"fill": "none", "stroke": fill, "stroke_width": STROKE_WIDTH / scale} if line
+             else {"fill": fill, "stroke": stroke, **({"stroke_width": 1 / scale} if stroke else {})})
+    drawn = shape_sample(factory, **paint)
+    drawn.matrix = Matrix.scale(scale)
     doc += drawn
     emit(doc.root, output, compact, precision)
 

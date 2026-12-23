@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, TypeAlias
+from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, Protocol, TypeAlias
 
 from ._internal._presets import Event
 from ._internal._typing import AttributeType as _AttributeType
@@ -69,8 +69,9 @@ if TYPE_CHECKING:
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
     from .model.theme import Palette, Theme
-    from .motion.video import RGBAArray
+    from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
+    from .ops.typeface import Typeface
 
 __all__ = [
     "AlphaLike",
@@ -87,6 +88,9 @@ __all__ = [
     "ColorSpaceDefinition",
     "ColorSpaceName",
     "Copyable",
+    "DataFrameLike",
+    "TableRows",
+    "TimelineEvents",
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
@@ -101,6 +105,7 @@ __all__ = [
     "Fillet",
     "FilterInput",
     "FilterLike",
+    "FontFamilyLike",
     "FontKerning",
     "FontStyle",
     "FontSource",
@@ -153,6 +158,8 @@ __all__ = [
     "TurnDirection",
     "CoordinateUnits",
     "Update",
+    "VideoBackendLike",
+    "VideoBackendName",
     "ViewBoxLike",
     "Visibility3D",
     "TextAnchor",
@@ -190,8 +197,8 @@ GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
-PathDataLike: TypeAlias = _PathData | str | Iterable[_PathCommand]
-"""A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""
+PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
+"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""
 TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str
 """A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
 ViewBoxLike: TypeAlias = _ViewBox | tuple[float, float, float, float] | str
@@ -269,6 +276,26 @@ Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
 ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux", "browser"]
 """A system with a clipboard, as clipboard formats name it."""
 
+
+class DataFrameLike(Protocol):
+    """A data frame (a pandas or polars-style table): named ``columns`` and rows from ``itertuples``."""
+
+    @property
+    def columns(self) -> Iterable[object]: ...
+
+    def itertuples(self, index: bool = ...) -> Iterable[Sequence[object]]: ...
+
+
+TableRows: TypeAlias = (
+    "Sequence[Sequence[object]] | Sequence[Mapping[str, object]] | Mapping[str, Sequence[object]] | DataFrameLike"
+)
+"""What ``svg.ui.Table`` shows: rows of cells, rows as mappings, columns by name, or a data frame."""
+TimelineEvents: TypeAlias = (
+    "Iterable[tuple[object, object] | tuple[object, object, object] | Mapping[str, object]] | Mapping[object, object]"
+)
+"""What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,
+or one mapping of dates to titles."""
+
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
@@ -341,6 +368,9 @@ Cursor: TypeAlias = Literal[
 FontVariantLigatures: TypeAlias = LigatureKeyword | Sequence[LigatureKeyword]
 """``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),
 ``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""
+FontFamilyLike: TypeAlias = "str | Typeface | Sequence[str | Typeface]"
+"""A ``font_family``: a family name or CSS list (``"Inter, sans-serif"``), a :class:`~svgwriter.Typeface`, or a list of
+them; text falls back through the list for characters a family lacks."""
 FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
 FontVariations: TypeAlias = Mapping[str, float] | str
@@ -383,6 +413,10 @@ Renderer: TypeAlias = "Callable[[Document, float], FrameData]"
 """A frame renderer: draws a document at a time in seconds."""
 RendererName: TypeAlias = Literal["raster"] | str
 """A renderer by its name in ``svg.registry.renderer``: the built-in ``"raster"`` or one registered later."""
+VideoBackendName: TypeAlias = Literal["ffmpeg", "pyav", "webcodecs", "builtin"] | str
+"""A video backend by its name in ``svg.registry.video_backend``: a built-in one or one registered later."""
+VideoBackendLike: TypeAlias = "VideoBackend | VideoBackendName"
+"""What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""
 FormatName: TypeAlias = Literal[
     "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
     "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",
@@ -396,7 +430,7 @@ AttributeType: TypeAlias = _AttributeType
 EventName: TypeAlias = Literal[
     "click", "hover", "enter", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
     "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",
-    "SVGLoad",
+    "SVGLoad", "double_click", "dblclick", "mouseenter", "mouseleave",
 ]
 """A built-in event name from ``svg.registry.event``."""
 EventLike: TypeAlias = "EventName | Event | str"

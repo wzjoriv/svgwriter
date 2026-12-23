@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
     import svgwriter
+    import svgwriter.library.code
     import svgwriter.library.components
     import svgwriter.library.paths
     import svgwriter.model.layout
@@ -90,16 +91,22 @@ class AddedPaths(_Adding):
         Arrow: type[svgwriter.library.paths.Arrow]
         arrow = staticmethod(svgwriter.library.paths.arrow)
         callout = staticmethod(svgwriter.library.paths.callout)
+        cloud = staticmethod(svgwriter.library.paths.cloud)
         Cross: type[svgwriter.library.paths.Cross]
         cross = staticmethod(svgwriter.library.paths.cross)
+        cylinder = staticmethod(svgwriter.library.paths.cylinder)
         dashed_line = staticmethod(svgwriter.library.paths.dashed_line)
+        decision = staticmethod(svgwriter.library.paths.decision)
         dot = staticmethod(svgwriter.library.paths.dot)
         Gear: type[svgwriter.library.paths.Gear]
         gear = staticmethod(svgwriter.library.paths.gear)
         grid = staticmethod(svgwriter.library.paths.grid)
         Heart: type[svgwriter.library.paths.Heart]
         heart = staticmethod(svgwriter.library.paths.heart)
+        page = staticmethod(svgwriter.library.paths.page)
+        parallelogram = staticmethod(svgwriter.library.paths.parallelogram)
         regular_polygon = staticmethod(svgwriter.library.paths.regular_polygon)
+        ribbon = staticmethod(svgwriter.library.paths.ribbon)
 
         @staticmethod
         def polygon(cx: float, cy: float, radius: float, sides: int = ..., **kwargs: Any) -> Polygon: ...
@@ -107,6 +114,7 @@ class AddedPaths(_Adding):
         RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
         rounded_rect = staticmethod(svgwriter.library.paths.rounded_rect)
         RoundedRect: type[svgwriter.library.paths.RoundedRect]
+        seal = staticmethod(svgwriter.library.paths.seal)
         Spiral: type[svgwriter.library.paths.Spiral]
         spiral = staticmethod(svgwriter.library.paths.spiral)
         Star: type[svgwriter.library.paths.Star]
@@ -191,6 +199,8 @@ class AddedComponents(_Adding):
         Callout: type[svgwriter.model.layout.Callout]
         cascade: type[svgwriter.model.layout.Cascade]
         Cascade: type[svgwriter.model.layout.Cascade]
+        code_block: type[svgwriter.library.code.CodeBlock]
+        CodeBlock: type[svgwriter.library.code.CodeBlock]
         cross: type[svgwriter.library.paths.Cross]
         Cross: type[svgwriter.library.paths.Cross]
         emoji: svgwriter.library.components.FunctionComponent[..., Any]
@@ -223,8 +233,9 @@ class AddedComponents(_Adding):
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
         formats: svgwriter.library.components._FormatsComponents
-        frames: svgwriter.library.components._FramesComponents
+        mockups: svgwriter.library.components._MockupsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
+        ui: svgwriter.library.components._UiComponents
     # -- end of built-in component names
 
     def __init__(self, owner: _Owner, prefix: str = "") -> None:

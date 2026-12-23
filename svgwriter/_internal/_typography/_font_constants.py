@@ -8,6 +8,8 @@ import re
 from typing import Final
 
 __all__ = [
+    "FACES_KEPT",
+    "FAMILY_IDENTIFIER",
     "AXIS_OPTICAL",
     "AXIS_SLANT",
     "AXIS_WEIGHT",
@@ -26,6 +28,7 @@ __all__ = [
     "COLLECTION_OFFSETS_AT",
     "COLLECTION_TAG",
     "DATA_URI",
+    "WEB_FONT_TAGS",
     "ENGLISH_US",
     "FACE_DESCRIPTOR",
     "FACE_RULE",
@@ -74,6 +77,8 @@ MATCH_WEIGHT_HIGH: Final = 500
 NORMAL_STRETCH: Final = 100.0
 WIDTH_PERCENT: Final = {1: 50.0, 2: 62.5, 3: 75.0, 4: 87.5, 5: 100.0, 6: 112.5, 7: 125.0, 8: 150.0, 9: 200.0}
 STYLES: Final = ("normal", "italic", "oblique")
+FACES_KEPT: Final = "_document_faces"
+"""The root attribute holding its read ``@font-face`` faces with the tree generation they were read at."""
 STYLE_ORDER: Final = {
     "normal": ("normal", "oblique", "italic"),
     "italic": ("italic", "oblique", "normal"),
@@ -138,6 +143,8 @@ COLLECTION_OFFSETS_AT: Final = 12
 """Byte offset of the per-face table-directory offsets in a ``.ttc`` header."""
 DATA_URI: Final = "data:"
 BASE64_MARKER: Final = ";base64"
+WEB_FONT_TAGS: Final = {b"wOFF": "fonttools", b"wOF2": "brotli"}
+"""The signature of each web font format skia cannot read, and the capability that unpacks it (fontTools; brotli too for WOFF2)."""
 SUGGESTIONS: Final = 3
 FACE_RULE: Final = re.compile(r"@font-face\s*\{([^}]*)\}", re.IGNORECASE)
 """An ``@font-face`` block of a style sheet; group 1 is its declarations."""
@@ -153,3 +160,5 @@ BIDI_EUROPEAN_NUMBER: Final = "EN"
 BIDI_ARABIC_NUMBER: Final = "AN"
 BIDI_SPACING_MARK: Final = "NSM"
 """Unicode bidirectional classes (``unicodedata.bidirectional``) the bidi resolution tells apart."""
+FAMILY_IDENTIFIER: Final = re.compile(r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*")
+"""A family name CSS reads without quotes: identifiers separated by single spaces."""

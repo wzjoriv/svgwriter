@@ -1,4 +1,4 @@
-# Layout
+# Layout: stacks, grids and boxes
 
 Stacks and grids place their children by size, so cards, panels, toolbars and keypads keep their spacing
 when the content or a parameter changes. `svg.VStack` lays children out top to bottom, `svg.HStack` left
@@ -15,7 +15,7 @@ card = svg.VStack(
     svg.rect(width=0, height=8, rx=4).as_role("accent"),
     gap=8, padding=16, align="stretch", fill="surface", corner_radius=12,
 )
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += card
 print(card.bbox)
 ```
@@ -211,7 +211,7 @@ shelf = svg.HStack(
     tag("Oat milk", 3, 99, "$0.06 / fl oz", "SALE", "#fef08a", "#dc2626", 3),
     gap=18, padding=24, fill="#f5f5f4",
 )
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += shelf
 ```
 
@@ -231,7 +231,7 @@ cards = [svg.rect(0, 0, 50, 70, rx=5, fill="white", stroke=suit, stroke_width=2)
 hand = svg.Cascade(*cards, offset=(18, 2), rotate=(-6, 6), seed=7, padding=10, fill="#166534", corner_radius=8)
 parcels = svg.Cascade(*(svg.rect(0, 0, 60 - 8 * i, 30, rx=2, fill="#d6a46b", stroke="#7c4a1e")
                         for i in range(4)), offset=(0, -26), rotate=(-4, 4), seed=2)
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
 ```
 
@@ -241,7 +241,8 @@ doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
 one path. A string becomes a `TextBlock`, which wraps when the callout has a `width` or `max_width`; any
 other elements are layered like a `Overlay`. The bubble fits the content and is drawn again when the content,
 the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom-left"`,
-`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down. For the bare outline at
+`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down; or `tail=(x, y)` puts the
+tip at a point measured from the box's top-left corner, as `svg.paths.callout` takes it. For the bare outline at
 a fixed size, `svg.paths.callout()` draws the same shape.
 
 ```python
@@ -251,7 +252,7 @@ ask = svg.Callout("Where does this go?", stroke="#334155", font_size=13)
 answer = svg.Callout("Into the layout: the bubble follows its text, however long it gets.",
                      width=180, tail="right", tail_offset=(16, 0), fill="#dbeafe", shadow="card")
 answer.parts.bubble.stroke = "#1d4ed8"     # the bubble is a part: edits survive every redraw
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 ```
 
@@ -260,7 +261,9 @@ doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 ```
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
-`"thought"` (a cloud and a trail of circles) and `"shout"` (a jagged burst). The bubble is always one path
+`"thought"` (a cloud and a trail of circles), `"shout"` (a jagged burst), `"oval"` (an ellipse),
+`"pointer"` (a needle of a tail, for labels), `"tag"` (the side toward the tail narrows to a point) and
+`"wavy"` (a wavy edge). The bubble is always one path
 and the `bubble` part. `svg.paths.callout(x, y, width, height, tail=..., shape=...)` draws the same outline
 at a fixed size, from the same geometry.
 
@@ -277,15 +280,15 @@ element with an outline, or path data for the padded content `box` (a `BBox`) an
 Pass one as `shape=`, or register it, and the name works in both `svg.Callout` and `svg.paths.callout`:
 
 ```python
-@svg.registry.callout.register(name="tag")
-def tag(box, tail, radius):
+@svg.registry.callout.register(name="sticker")
+def sticker(box, tail, radius):
     return svg.paths.callout(box.x, box.y, box.width, box.height, tail=tail, corner_radius=box.height / 2)
 
 
-svg.Callout("Sale", shape="tag", fill="#fde68a")
+svg.Callout("Sale", shape="sticker", fill="#fde68a")
 ```
 
-`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("tag")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
+`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("sticker")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Your own layout
 
@@ -333,14 +336,14 @@ card = svg.VStack(svg.text("Inbox", font_size=14), svg.text("3 new", font_size=1
                   padding=12, gap=4, fill="white", stroke="#d4d4d8", stroke_width=1, corner_radius=10)
 menu = svg.VStack(svg.text("Open"), svg.text("Save"), padding=10, gap=6, shadow="overlay")
 logo = svg.Overlay(svg.paths.star(0, 0, 14, 6), padding=6, fill="white", corner_radius=4)   # one child, boxed
-doc = svg.Document(theme="light")
+doc = svg.Document(theme="default")
 doc += svg.HStack(card, menu, logo, gap=20, padding=20)
 print(card.box.rx)
 ```
 
 A `Overlay` with one child is the plain box around it: the rect fits the child plus `padding` and fits
 again whenever the child changes. The shadow tokens are the theme's `card`, `raised` and `overlay`
-[elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `light`, solid
+[elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `default`, solid
 offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: color the
 children themselves, and give a `TextBlock` its text color with `text_fill=`.
 

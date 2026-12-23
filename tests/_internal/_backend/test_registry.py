@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import sys
 import types
 from collections.abc import Iterator
@@ -102,10 +103,9 @@ def test_without_skia_in_the_browser_canvaskit_is_tried(browser: types.SimpleNam
 
     from .skia_adapter import SkiaAdapter
 
-    assert not BACKENDS.get("canvaskit").usable()
+    assert BACKENDS.get("canvaskit").usable()
     install(SkiaAdapter())
     try:
-        assert BACKENDS.get("canvaskit").usable()
         assert active("path geometry").__name__ == "canvaskit"
     finally:
         install(None)
@@ -129,6 +129,64 @@ def test_in_the_browser_canvaskit_on_the_page_is_attached(browser: types.SimpleN
     finally:
         _canvaskit.install(None)
         select(None)
+
+
+@pytest.fixture
+def unloaded(pyodide: object, monkeypatch: pytest.MonkeyPatch) -> Iterator[list[str]]:
+    """Pyodide without skia or CanvasKit, whose loader installs the skia stand-in; yields the loads made."""
+    from svgwriter._internal._backend import _canvaskit
+
+    from .skia_adapter import SkiaAdapter
+
+    loads: list[str] = []
+
+    async def load(url: str | None = None) -> None:
+        loads.append(url or _canvaskit.CANVASKIT_URL)
+        _canvaskit.install(SkiaAdapter())
+
+    monkeypatch.setitem(sys.modules, "skia", None)
+    monkeypatch.setattr(_canvaskit, "load", load)
+    yield loads
+    _canvaskit.install(None)
+    select(None)
+
+
+def test_drawing_in_the_browser_fetches_canvaskit_where_python_can_wait(pyodide, unloaded: list[str]) -> None:
+    pyodide.promise_integration = True
+    assert active("raster output").__name__ == "canvaskit"
+    assert len(unloaded) == 1 and len(pyodide.waited) == 1
+    active("raster output")
+    assert len(unloaded) == 1
+
+
+def test_where_python_cannot_wait_the_error_names_the_asynchronous_save(pyodide, unloaded: list[str]) -> None:
+    with pytest.raises(ImportError, match=r"^raster output in the browser draws through CanvasKit, and fetching it "
+                                          r"waits on the browser.*use await doc\.save_async\(path\)"):
+        active("raster output")
+    assert unloaded == []
+
+
+def test_asynchronous_saves_fetch_canvaskit_first(pyodide, unloaded: list[str], tmp_path) -> None:
+    import svgwriter as svg
+
+    doc = svg.Document(8, 6)
+    doc.rect(0, 0, 8, 6, fill="teal")
+    asyncio.run(doc.save_async(tmp_path / "a.svg"))
+    assert unloaded == []
+    target = asyncio.run(doc.save_async(tmp_path / "a.png"))
+    assert target.read_bytes()[:4] == b"\x89PNG" and len(unloaded) == 1 and not pyodide.waited
+    asyncio.run(doc.save_async(tmp_path / "b.png"))
+    assert len(unloaded) == 1
+
+
+def test_load_if_needed_does_nothing_outside_the_browser(monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._backend import _canvaskit
+
+    async def load(url: str | None = None) -> None:
+        pytest.fail("fetched CanvasKit outside the browser")
+
+    monkeypatch.setattr(_canvaskit, "load", load)
+    asyncio.run(_canvaskit.load_if_needed())
 
 
 def test_without_skia_elsewhere_the_error_names_the_install(monkeypatch: pytest.MonkeyPatch) -> None:

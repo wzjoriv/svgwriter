@@ -61,6 +61,13 @@ TOOL_TIMEOUT: Final = 10
 PLATFORMS: Final = ("windows", "macos", "linux", "browser")
 """The systems a clipboard format names itself for; in the browser its name is its MIME type."""
 
+BROWSER_FFI_MODULE: Final = "pyodide.ffi"
+BROWSER_TEXT: Final = "text/plain"
+BROWSER_WRITABLE: Final = frozenset({BROWSER_TEXT, "text/html", "image/png"})
+"""The types every browser with ``ClipboardItem`` writes; others are asked with ``ClipboardItem.supports``."""
+PASTE_INSTEAD: Final = "await svg.clipboard.paste_async()"
+"""What to call where synchronous pasting cannot wait on the page."""
+
 RANK_SVG: Final = 100
 RANK_INKSCAPE: Final = 95
 RANK_OFFICE: Final = 90

@@ -1,6 +1,6 @@
 # Moonlit night: violet hills, a near-black castle and pines, pale ink and a warm gold for the prompt and the choice.
 name = "game-title-screen"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 background = "#05060f"

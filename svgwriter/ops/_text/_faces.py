@@ -20,9 +20,9 @@ from ..._internal._typography._font_constants import (
     STANDALONE_SUFFIXES,
 )
 from ..._internal._typography._font_match import FaceStyle, FontStyle, Range, axis_tag, layout_font
-from ..._internal._typography._font_names import face_count
+from ..._internal._typography._font_names import css_family, face_count
 from ..._internal._typography._sfnt import font_format, sfnt_bytes
-from .._constants import DEFAULT_FONT_SIZE, FAMILY_IDENTIFIER
+from .._constants import DEFAULT_FONT_SIZE
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -32,14 +32,6 @@ else:
     sk = lazy_backend(globals(), "measuring text")
 
 __all__ = ["Face", "FaceMetrics", "css_family"]
-
-
-def css_family(name: str) -> str:
-    """A family name as CSS writes it: bare when it is a plain identifier, single-quoted otherwise."""
-    if FAMILY_IDENTIFIER.fullmatch(name):
-        return name
-    escaped = name.replace("\\", "\\\\").replace("'", "\\'")
-    return f"'{escaped}'"
 
 
 def _span(value: Range, unit: str = "") -> str:

@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from .._internal._backend import lazy_backend
 from ..model.pathdata.commands import ClosePath
 from ..model.pathdata.data import PathData
-from ._constants import OPEN_BOOLEAN_WARNING
+from ._constants import OPEN_BOOLEAN_WARNING, UNION_TOLERANCE
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
@@ -93,8 +93,11 @@ def combine(first: Geometry, second: Geometry, operation: BooleanOperation) -> P
     """
     a_data, a_evenodd = geometry_data(first)
     b_data, b_evenodd = geometry_data(second)
-    result = sk.Op(filled_path(a_data, a_evenodd), filled_path(b_data, b_evenodd),
-                     getattr(sk.PathOp, operation.value))
+    a_path, b_path = filled_path(a_data, a_evenodd), filled_path(b_data, b_evenodd)
+    if operation is BooleanOperation.UNION:
+        result = _united(a_path, b_path)
+    else:
+        result = sk.Op(a_path, b_path, getattr(sk.PathOp, operation.value))
     if result is None:
         raise ValueError(f"skia could not compute the {operation.name.lower()} of these outlines")
     return _checked(from_skia(result), [a_data, b_data], operation.name.lower())
@@ -144,7 +147,7 @@ def union(first: Geometry, *others: Geometry) -> PathData:
         operands.append(data)
         paths.append(filled_path(data, evenodd))
     while len(paths) > 1:
-        merged = [sk.Op(a, b, sk.PathOp.kUnion_PathOp) for a, b in zip(paths[::2], paths[1::2], strict=False)]
+        merged = [_united(a, b) for a, b in zip(paths[::2], paths[1::2], strict=False)]
         if any(path is None for path in merged):
             raise ValueError("skia could not compute the union of these outlines")
         paths = merged + paths[len(merged) * 2:]
@@ -269,6 +272,39 @@ def simplify(item: Geometry) -> PathData:
     if result is None:
         raise ValueError("skia could not simplify this outline")
     return from_skia(result)
+
+
+def _united(first: sk.Path, second: sk.Path) -> sk.Path | None:
+    """The union of two skia paths, or None when skia cannot compute it.
+
+    Where two curves only touch, skia's path operation can return part of the answer without an error. A
+    union spans the bounds of both operands, so a result that falls short of them is computed again as the
+    simplified sum of the operands turned to the nonzero rule, and that is kept when it spans them.
+    """
+    result = sk.Op(first, second, sk.PathOp.kUnion_PathOp)
+    if result is not None and _spans(result, first, second):
+        return result
+    summed = sk.Path()
+    for path in (first, second):
+        summed.addPath(sk.AsWinding(path) or path)
+    summed.setFillType(sk.PathFillType.kWinding)
+    retry = sk.Simplify(summed)
+    if retry is not None and (result is None or _spans(retry, first, second)):
+        return retry
+    return result
+
+
+def _spans(result: sk.Path, first: sk.Path, second: sk.Path) -> bool:
+    """Whether *result* reaches the bounds of *first* and *second* together."""
+    bounds = [path.computeTightBounds() for path in (result, first, second)]
+    left = min(box.left() for box in bounds[1:])
+    top = min(box.top() for box in bounds[1:])
+    right = max(box.right() for box in bounds[1:])
+    bottom = max(box.bottom() for box in bounds[1:])
+    tolerance = UNION_TOLERANCE * max(right - left, bottom - top, 1.0)
+    box = bounds[0]
+    return (box.left() <= left + tolerance and box.top() <= top + tolerance and box.right() >= right - tolerance
+            and box.bottom() >= bottom - tolerance)
 
 
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402

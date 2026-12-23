@@ -5,7 +5,8 @@ An element whose class is a component (see ``svgwriter._internal._component``) i
 draws plus four attributes in the svgwriter namespace: ``svgwriter:component`` (the saved class name),
 ``svgwriter:bases`` (its component ancestors, nearest first), ``svgwriter:params`` (the constructor arguments as
 JSON) and ``svgwriter:hash`` (a fingerprint of the plain content). Saving rebuilds the object from the
-parameters first and records nothing when the rebuilt object draws differently; opening rebuilds it only
+parameters first and records nothing when the rebuilt object draws differently (with a warning when its
+drawing was edited after it was drawn, other than through ``parts``); opening rebuilds it only
 when the fingerprint still matches and the rebuilt object draws exactly what the file shows. Every other
 case opens the plain SVG, so the drawing never changes.
 """
@@ -33,6 +34,7 @@ from ..._internal._component import (
     FunctionComponent,
     Maker,
     constructor_signature,
+    core_class,
     current_parameters,
     find_maker,
     maker_of,
@@ -46,6 +48,7 @@ from ..._internal._constants import (
     DEFAULT_PRECISION,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
+    RESHAPED_KEY,
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
     SCOPE_ATTRIBUTES,
@@ -54,15 +57,16 @@ from ..._internal._constants import (
     SVG_NS,
     URL_REFERENCE_RE,
 )
-from ..._internal._errors import ComponentWarning
+from ..._internal._errors import ComponentWarning, UnknownNameError
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
+from ..._internal._losses import outside_stacklevel
 from ..._internal._numbers import format_number
-from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, saved_edits
+from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, edited, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
-from ...model.color.ramp import Ramp
+from ...model.color.colormap import Colormap
 from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
@@ -165,8 +169,14 @@ def _released(node: Element) -> Element:
     """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
     copy = node.clone()
     for element in copy.iter():
-        if "filter" in element.attributes and any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
+        if not any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
+            continue
+        if "filter" in element.attributes:
             del element.attributes["filter"]
+        style = element.style
+        if "filter" in style:
+            del style["filter"]
+            element.style = style
     return copy
 
 
@@ -203,10 +213,14 @@ def _styled(node: ET.Element, classes: list[str]) -> set[str]:
     return {part.partition(":")[0].strip() for part in declared.split(";") if ":" in part}
 
 
-def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None) -> None:
+def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None,
+               reshaped: frozenset[str] = frozenset()) -> None:
+    classes, filtered = _classes(node)
+    if reshaped and not root and reshaped.intersection(classes):
+        out.append("<reshaped class=" + " ".join(classes) + ">")
+        return
     out.append("<" + split_name(node.tag)[1])
     attributes = []
-    classes, filtered = _classes(node)
     styled = set() if root else _styled(node, classes)
     for key, value in node.attrib.items():
         namespace, local = split_name(key)
@@ -216,6 +230,10 @@ def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numb
             if not classes:
                 continue
             value = " ".join(classes)
+        elif local == "style" and not root and _has_role(classes):
+            value = ";".join(part for part in value.split(";") if part.partition(":")[0].strip() != "filter")
+            if not value.strip():
+                continue
         elif local in styled and local in PRESENTATION_ATTRIBUTES:
             continue
         elif not corners and local in _ROLE_CORNERS and not root and _has_role(classes):
@@ -229,7 +247,7 @@ def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numb
     if _text(node.text):
         out.append('"' + _text(node.text))
     for child in node:
-        _canonical(child, out, False, corners, numbers)
+        _canonical(child, out, False, corners, numbers, reshaped)
         if _text(child.tail):
             out.append('"' + _text(child.tail))
     out.append(">")
@@ -246,20 +264,22 @@ def canonical(node: ET.Element, *, corners: bool = True) -> str:
     return "\x1f".join(out)
 
 
-def _shape(node: ET.Element) -> tuple[str, list[float]]:
+def _shape(node: ET.Element, reshaped: frozenset[str] = frozenset()) -> tuple[str, list[float]]:
     out: list[str] = []
     numbers: list[float] = []
-    _canonical(node, out, True, False, numbers)
+    _canonical(node, out, True, False, numbers, reshaped)
     return "\x1f".join(out), numbers
 
 
-def _matches(drawn: ET.Element, saved: ET.Element) -> bool:
+def _matches(drawn: ET.Element, saved: ET.Element, reshaped: frozenset[str] = frozenset()) -> bool:
     """Whether a rebuilt component draws *saved*, corner radii aside, with every number within the tolerance.
 
     Rounding both sides to fixed decimals would split two values that straddle a rounding boundary (one saved
-    at four decimals, the redraw at full precision), so numbers are compared by distance instead.
+    at four decimals, the redraw at full precision), so numbers are compared by distance instead. Shapes with a
+    class in *reshaped* (roles a theme path effect redraws as it writes) are compared by their classes alone:
+    the saved one is the theme's redrawing of the shape the component draws.
     """
-    (form, numbers), (expected, wanted) = _shape(drawn), _shape(saved)
+    (form, numbers), (expected, wanted) = _shape(drawn, reshaped), _shape(saved, reshaped)
     return form == expected and all(abs(a - b) <= COMPONENT_TOLERANCE for a, b in zip(numbers, wanted, strict=True))
 
 
@@ -352,8 +372,8 @@ class _Encoder:
             return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
         if isinstance(value, Length):
             return {"$length": [value.value, value.unit.value]}
-        if isinstance(value, Ramp):
-            return {"$ramp": [self.encode(color, depth + 1) for color in value.colors], "stops": list(value.stops),
+        if isinstance(value, Colormap):
+            return {"$colormap": [self.encode(color, depth + 1) for color in value.colors], "stops": list(value.stops),
                     "space": value.space, "name": value.name}
         raise _Unsupported(_describe(value))
 
@@ -426,13 +446,13 @@ class _Decoder:
             from ...model.units import length
 
             return length(float(body[0]), str(body[1]))
-        if tag == "$ramp" and isinstance(body, list):
+        if tag in ("$colormap", "$ramp") and isinstance(body, list):
             try:
                 space = {"space": str(value["space"])} if "space" in value else {}
-                return Ramp([self.decode(color, depth + 1) for color in body], value.get("stops"),
+                return Colormap([self.decode(color, depth + 1) for color in body], value.get("stops"),
                             name=value.get("name"), **space)
             except (TypeError, ValueError) as error:
-                raise _Damaged(f"a ramp is not valid: {error}") from None
+                raise _Damaged(f"a colormap is not valid: {error}") from None
         raise _Damaged(f"unknown value {tag!r}")
 
 
@@ -613,7 +633,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             else:
                 rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
                 _adopt(rebuilt, element)
-                verified = _matches(_drawn(rebuilt, precision, element.parent), written)
+                reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
+                verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
@@ -622,6 +643,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         finally:
             set_generation(marker)  # the rebuilt copies are thrown away; the tree itself did not change
         if not verified and not any(id(parent) in component_ids for parent in _parents(element)):
+            if edited(element):
+                notes.add(_edited_note(_label(cls), core_class(type(element)).__name__))
             continue
         names = COMPONENTS.lineage(cls)
         data: list[tuple[str, str]] = [("component", names[0])]
@@ -639,12 +662,18 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     return kept
 
 
+def _edited_note(label: str, core: str) -> str:
+    return (f"{label} was edited after it was drawn (a drawn child changed), so it no longer matches its "
+            f"parameters; it was saved as plain SVG with the edits kept and opens as a plain {core}. Edit its "
+            "named parts through .parts to keep it a component, or save .plain() to make it plain on purpose.")
+
+
 def warn_notes(notes: set[str] | Counter[str]) -> None:
     """Emit each collected note once as a :class:`ComponentWarning` (with a count when several)."""
     counts = notes if isinstance(notes, Counter) else Counter(notes)
     for message, count in sorted(counts.items()):
         suffix = f" ({count} objects)" if count > 1 else ""
-        warnings.warn(message + suffix, ComponentWarning, stacklevel=4)
+        warnings.warn(message + suffix, ComponentWarning, stacklevel=outside_stacklevel())
 
 
 def _version(uri: str) -> int | None:
@@ -729,7 +758,8 @@ class _Reopened:
         self.rebuilt, self.verified, self.note = rebuilt, verified, note
 
 
-def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str]) -> _Reopened:
+def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict[str, str],
+             reshaped: frozenset[str] = frozenset()) -> _Reopened:
     plain = f"a plain {type(element).__name__}"
     if version is None or version > COMPONENT_VERSION:
         return _Reopened(None, False, "This file was saved by a newer svgwriter; its components open as plain "
@@ -754,11 +784,15 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     if not candidates:
         return _Reopened(None, False, _missing(names[0], plain))
     first: _Reopened | None = None
+    gone: str | None = None
     for name, cls in candidates:
         try:
             rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
-            same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node)
+            same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node, reshaped)
+        except UnknownNameError as error:
+            gone = gone or str(error)
+            continue
         except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
             continue
         note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None
@@ -766,6 +800,9 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
             return _Reopened(rebuilt, True, note)
         if first is None:
             first = _Reopened(rebuilt, False, note)
+    if gone is not None and first is None:
+        return _Reopened(None, False, f"{label} names something this program does not have ({gone}); it opened as "
+                                      f"{plain}, exactly as drawn.")
     differs = (f"{label} draws differently in this program than when it was saved; it opened as {plain}, "
                "exactly as drawn.")
     return _Reopened(first.rebuilt if first else None, False, differs)
@@ -854,12 +891,17 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
     component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
     references = _References(root)
+    reshaped: frozenset[str] | None = None
     for element, node in reversed(found):
         _strip(element, prefixes)
         if plain:
             continue
+        if reshaped is None:
+            from ...model.theme.sheet import reshaped_classes, sheet_theme
+
+            reshaped = reshaped_classes(sheet_theme(root))
         version, data = _read(node)
-        outcome = _rebuild(element, node, version, data)
+        outcome = _rebuild(element, node, version, data, reshaped)
         inner = pending.pop(id(element), [])
         outer = next((id(parent) for parent in _parents(element) if id(parent) in component_ids), None)
         if outcome.rebuilt is not None and outcome.verified:

@@ -9,7 +9,7 @@ import operator
 from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
-from ...._internal._constants import COLOR_GLYPH_PROVIDER
+from ...._internal._constants import COLOR_GLYPH_PROVIDER, ISOLATION_HIDE
 from ...._internal._typography._settled import settled_value
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...transform.matrix import Point
@@ -247,7 +247,7 @@ class TextAccess(_Host):
 
         return cached_box(cast("Element", self), "local_visible", lambda: visible_bbox(self))  # type: ignore[arg-type]
 
-    def _run_style(self, source: Element) -> dict[str, object]:
+    def _run_style(self, source: Element, *, authored: bool = False) -> dict[str, object]:
         """Presentation attributes that apply to glyphs coming from *source*.
 
         The text's own presentation attributes come first, then those of each
@@ -257,6 +257,9 @@ class TextAccess(_Host):
         ----------
         source : Element
             The text itself or a descendant run.
+        authored : bool, optional
+            Leave out the ``visibility`` of spans that only hide characters shown by an isolated copy
+            (:meth:`isolate`), for a new element standing on its own. Defaults to False.
 
         Returns
         -------
@@ -279,15 +282,17 @@ class TextAccess(_Host):
         style = {k: v for k, v in self.attributes.items()
                  if k in RUN_PROPERTIES and k not in self.geometry_attributes and k != "clip-path"}
         for element in reversed(chain):
+            internal = authored and element.__dict__.get(ISOLATION_HIDE)
             style.update((k, v) for k, v in element.attributes.items()
-                         if k in RUN_PROPERTIES and k not in self.geometry_attributes)
+                         if k in RUN_PROPERTIES and k not in self.geometry_attributes
+                         and not (internal and k == "visibility"))
         return style
 
-    def _styled_path(self, data: PathData, source: Element | None = None) -> Path:
+    def _styled_path(self, data: PathData, source: Element | None = None, *, authored: bool = False) -> Path:
         from ..shapes import Path
 
         path = Path(data)
-        path.attributes.update(self._run_style(source if source is not None else self))
+        path.attributes.update(self._run_style(source if source is not None else self, authored=authored))
         return path
 
     def run_outlines(self) -> list[Path]:

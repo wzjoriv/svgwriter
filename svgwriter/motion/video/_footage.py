@@ -13,14 +13,16 @@ from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
 
+from ..._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keywords
+from ._backends import VideoBackend
 from ._constants import FOOTAGE_EMBED_LIMIT, FOOTAGE_MEDIA_TYPES
 from ._frames import to_frame
-from ._sources import ArraySource, FileSource, Source, rgba_stack
+from ._sources import ArraySource, BackendSource, Source, rgba_stack
 from ._write import write_frames
 
 if TYPE_CHECKING:
     from ...model.elements.structure import Image
-    from ...types import PathLike
+    from ...types import PathLike, VideoBackendLike
     from ._element import Video
 
 __all__ = ["Footage"]
@@ -29,16 +31,20 @@ __all__ = ["Footage"]
 class Footage:
     """Video frames, read on demand: ``footage[i]`` is frame *i* as an :class:`~svgwriter.Image`.
 
-    A file is described by ffmpeg the first time its size or length is needed, and frames are decoded
-    only when asked for, so long videos cost nothing until used. Slices and :meth:`trim` are views
+    A file is described by its video backend the first time its size or length is needed, and frames are
+    decoded only when asked for, so long videos cost nothing until used. Slices and :meth:`trim` are views
     that share the frames; nothing is copied or decoded.
 
     Parameters
     ----------
     path : str or os.PathLike
-        Any video ffmpeg can read (mp4, webm, mov, gif, ...).
-    ffmpeg : str, optional
-        The ffmpeg executable. Defaults to None (``SVGWRITER_FFMPEG``, else ``ffmpeg`` on ``PATH``).
+        A video file (mp4, webm, mov, gif, ... with ffmpeg or PyAV; mp4, m4v, mov and webm through the
+        browser's WebCodecs).
+    decoder : str or VideoBackend, optional
+        The video backend that reads it, by name or configured
+        (``svg.video.backends.ffmpeg.configure(executable=...)``). Defaults to None: the session setting
+        (``svg.video.backends.use``), else the first of ffmpeg, PyAV and the page's WebCodecs that runs here
+        and reads the extension, chosen on first use.
 
     Attributes
     ----------
@@ -50,7 +56,8 @@ class Footage:
     FileNotFoundError
         If there is no file at *path*.
     FFmpegNotFoundError
-        On first use of a file's frames or size, when ffmpeg is not installed.
+        On first use of a file's frames or size, when no backend here reads it (ffmpeg, PyAV or, in the
+        browser, WebCodecs).
     FFmpegError
         If the file has no video stream ffmpeg can read.
 
@@ -58,11 +65,15 @@ class Footage:
     --------
     svgwriter.Video : Places footage in a drawing.
     svgwriter.Document.to_video : Footage of an animated drawing.
+    svgwriter.video.backends : The video backends, and the session setting.
 
     Notes
     -----
     ``doc.add(footage)`` adds a :class:`~svgwriter.Video` that plays it with the document;
     ``doc.video(footage, x, y, ...)`` places one with its size and playback switches.
+
+    In the browser frames are decoded by the page asynchronously: ``footage = await footage.load_async()``
+    decodes them all first, after which every frame reads at once.
 
     Examples
     --------
@@ -79,23 +90,25 @@ class Footage:
     >>> clip = svg.video.Footage("talk.mp4")  # doctest: +SKIP
     """
 
-    def __init__(self, path: PathLike, *, ffmpeg: str | None = None) -> None:
+    @renamed_keywords("Footage", FFMPEG_DECODER)
+    def __init__(self, path: PathLike, *, decoder: VideoBackendLike | None = None) -> None:
         self.path: Path | None = Path(path)
         if not self.path.is_file():
             raise FileNotFoundError(f"no video file at {str(self.path)!r}")
-        self._source: Source = FileSource(self.path, ffmpeg)
+        self._source: Source = BackendSource(self.path, decoder)
         self._indices: range | None = None
-        self._ffmpeg = ffmpeg
+        self._decoder = decoder
 
     @classmethod
-    def _view(cls, source: Source, indices: range | None, path: Path | None, ffmpeg: str | None) -> Footage:
+    def _view(cls, source: Source, indices: range | None, path: Path | None,
+              decoder: VideoBackendLike | None) -> Footage:
         footage = cls.__new__(cls)
-        footage.path, footage._source, footage._indices, footage._ffmpeg = path, source, indices, ffmpeg
+        footage.path, footage._source, footage._indices, footage._decoder = path, source, indices, decoder
         return footage
 
     @classmethod
-    def _unprobed(cls, path: Path, ffmpeg: str | None) -> Footage:
-        return cls._view(FileSource(path, ffmpeg), None, path, ffmpeg)
+    def _unprobed(cls, path: Path, decoder: VideoBackendLike | None) -> Footage:
+        return cls._view(BackendSource(path, decoder), None, path, decoder)
 
     @classmethod
     def from_array(cls, frames: np.ndarray | Sequence[Any], *, fps: float) -> Footage:
@@ -186,7 +199,7 @@ class Footage:
     def __getitem__(self, key: int | slice) -> Image | Footage:
         """``footage[i]`` is frame *i* as an image; ``footage[a:b:step]`` is a view."""
         if isinstance(key, slice):
-            return self._view(self._source, self._range[key], self.path, self._ffmpeg)
+            return self._view(self._source, self._range[key], self.path, self._decoder)
         from ...model.elements.structure import Image
 
         return Image(self._array(key))
@@ -269,7 +282,8 @@ class Footage:
     def _whole_file(self) -> bool:
         return self.path is not None and (self._indices is None or self._indices == range(self._source.count))
 
-    def save(self, path: PathLike, *, ffmpeg: str | None = None) -> Path:
+    @renamed_keywords("Footage.save", FFMPEG_ENCODER)
+    def save(self, path: PathLike, *, encoder: VideoBackendLike | None = None) -> Path:
         """Write the footage to *path*; the extension picks the format.
 
         A whole file saved under its own extension is copied as it is; anything else is decoded and
@@ -280,8 +294,10 @@ class Footage:
         path : str or os.PathLike
             ``.mp4``, ``.webm``, ``.mov``, ``.m4v``, ``.gif``, ``.apng``, anything else ffmpeg writes, or
             ``.png`` for numbered frames (``intro.png`` becomes ``intro_0000.png``, ...).
-        ffmpeg : str, optional
-            The ffmpeg executable. Defaults to the one the footage was opened with.
+        encoder : str or VideoBackend, optional
+            The video backend that writes it, by name or configured. Defaults to None: the backend the footage
+            was opened with when that is a configured one writing the extension, else the session setting,
+            else the first that runs here and writes it (GIF, APNG and PNG frames need nothing installed).
 
         Returns
         -------
@@ -291,7 +307,7 @@ class Footage:
         Raises
         ------
         FFmpegNotFoundError
-            When encoding needs ffmpeg and it is missing (``.gif``, ``.apng`` and ``.png`` frames work without it).
+            When nothing here writes the extension (``.gif``, ``.apng`` and ``.png`` frames always work).
         FFmpegError
             When ffmpeg fails.
 
@@ -307,8 +323,44 @@ class Footage:
             if target.resolve() != self.path.resolve():
                 shutil.copyfile(self.path, target)
             return target
+        if encoder is None and isinstance(self._decoder, VideoBackend):
+            from ._backends import writing
+
+            encoder = self._decoder if self._decoder.supports(writing(target.suffix)) else None
         return write_frames(lambda: (to_frame(index, index / self.fps, array) for index, array in enumerate(self._arrays())),
-                            target, self.fps, ffmpeg=ffmpeg or self._ffmpeg)
+                            target, self.fps, encoder=encoder)
+
+    async def load_async(self) -> Footage:
+        """Decode every frame now, awaiting the decoder, and return the footage held in memory.
+
+        In the browser the page's WebCodecs decodes asynchronously, so this is how footage is read there without
+        JavaScript Promise Integration; elsewhere the frames are decoded on a worker thread. The footage keeps
+        its file when it is the whole of it, so saving it under its own extension still copies the file.
+
+        Returns
+        -------
+        Footage
+            The same frames, at the same rate, read at once from now on.
+
+        Examples
+        --------
+        >>> import asyncio
+        >>> import numpy as np
+        >>> import svgwriter as svg
+        >>> footage = svg.video.Footage.from_array(np.zeros((6, 2, 2)), fps=3)
+        >>> len(asyncio.run(footage[::2].load_async()))
+        3
+        """
+        frames = self._range
+        if not frames:
+            raise ValueError("the footage has no frames to load")
+        if frames.step == 1:
+            arrays = await self._source.frames_async(frames.start, len(frames))
+        else:
+            arrays = [array for index in frames for array in await self._source.frames_async(index, 1)]
+        whole = self._whole_file()
+        return self._view(ArraySource(np.stack(arrays), self.fps), None, self.path if whole else None,
+                          self._decoder if whole else None)
 
     def __svgwriter__(self) -> Video:
         """A :class:`~svgwriter.Video` playing this footage, for ``doc.add(footage)``."""

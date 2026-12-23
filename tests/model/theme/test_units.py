@@ -6,7 +6,7 @@ import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme.sheet import page_lengths
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 
 
 @pytest.mark.parametrize(("expression", "expected"), [

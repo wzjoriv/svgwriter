@@ -69,8 +69,15 @@ def default_ink(root: Element, theme: Theme) -> Generator[None, None, None]:
     if not candidates:
         yield
         return
-    drawn = {Theme.class_name(role) for role, style in theme._styles.items()
-             if "stroke" in style and role_state(role) is None}
+    by_class = {Theme.class_name(role): role for role in theme._styles if role_state(role) is None}
+    stroked: dict[str, bool] = {}
+
+    def draws(name: str) -> bool:
+        if name not in stroked:
+            role = by_class.get(name)
+            stroked[name] = role is not None and "stroke" in theme._styles[role]
+        return stroked[name]
+
     rules = rule_set(rules_of(root))
     added: list[tuple[Element, object, object]] = []
     for element in candidates:
@@ -79,7 +86,7 @@ def default_ink(root: Element, theme: Theme) -> Generator[None, None, None]:
         node: Element | None = element
         skip = False
         while node is not None:
-            if node.tag in _SKIPPED or drawn.intersection(str(node.attributes.get("class", "")).split()):
+            if node.tag in _SKIPPED or any(draws(name) for name in str(node.attributes.get("class", "")).split()):
                 skip = True
                 break
             node = node.parent

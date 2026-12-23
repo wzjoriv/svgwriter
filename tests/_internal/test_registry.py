@@ -32,6 +32,20 @@ class TestRegistry:
         assert "knob" in widgets and len(widgets) == 3 and "count" in repr(widgets)
         assert widgets.unregister("count") is len and "count" not in widgets
 
+    def test_built_ins_remember_the_module_that_registered_them(self) -> None:
+        widgets: Registry[object] = Registry("widget")
+        widgets._add_builtin("knob", 3.5)
+        assert widgets.origins == {"knob": __name__}
+        with pytest.raises(ValueError, match=rf"widget 'knob' is already registered by {__name__} \(built in\)"):
+            widgets.register(2.5, name="knob")
+        widgets.register(1.5, name="dial")
+        widgets.seal()
+        assert widgets.origins["dial"] == __name__
+
+    def test_library_data_entries_name_their_module(self) -> None:
+        with pytest.raises(ValueError, match=r"size 'a4' is already registered by svgwriter\.model\.units\.sizes \(built in\)"):
+            svg.registry.size("a4", 1, 1)
+
     def test_taken_names_and_replacements(self) -> None:
         widgets: Registry[object] = Registry("widget")
         widgets._add_builtin("knob", print)
@@ -101,9 +115,9 @@ class TestRegistry:
                                     (svg.Project.presets, svg.registry.project_preset)):
             assert catalog.list() == registry.list() and not hasattr(catalog, "register")
             assert catalog.get(catalog.list()[0]) is registry.get(registry.list()[0])
-        assert svg.themes.dark is svg.themes.get("dark") and "dark" in dir(svg.themes)
-        with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'dark'"):
-            svg.themes.drak  # noqa: B018
+        assert svg.themes.paper is svg.themes.get("paper") and "paper" in dir(svg.themes)
+        with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'paper'"):
+            svg.themes.papr  # noqa: B018
         assert not hasattr(svg.formats, "register") and not hasattr(svg.formats, "unregister")
 
 
@@ -114,7 +128,7 @@ def test_top_level_typos_suggest() -> None:
 
 def _kinds() -> dict[str, Registry[object]]:
     """Every registry under ``svg.registry`` by kind."""
-    return {name: getattr(svg.registry, name) for name in svg.registry.__all__ if name.islower()}
+    return {name: getattr(svg.registry, name) for name in svg.registry.list()}
 
 
 def _registries() -> list[Registry[object]]:
@@ -141,8 +155,8 @@ def test_every_access_style_raises_the_same_error() -> None:
         assert str(raised.value) == expected
     with pytest.raises(AttributeError, match="did you mean 'glow'"):
         svg.filters.glowy  # noqa: B018
-    with pytest.raises(KeyError, match="unknown theme 'drak'; did you mean 'dark'"):
-        svg.themes.get("drak")
+    with pytest.raises(KeyError, match="unknown theme 'papr'; did you mean 'paper'"):
+        svg.themes.get("papr")
     assert not hasattr(element.effect, "neonn") and getattr(svg.filters, "glowy", None) is None
 
 

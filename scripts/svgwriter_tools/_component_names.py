@@ -112,7 +112,20 @@ def _replaced(path: Path, text: str) -> str:
     pattern = re.compile(r"[ \t]*" + re.escape(BEGIN) + ".*?" + re.escape(END), re.S)
     if not pattern.search(text):
         raise RuntimeError(f"{path} has no generated block; add the two marker lines first")
-    return pattern.sub(lambda _: made, text)
+    text = pattern.sub(lambda _: made, text)
+    return text if path == TARGET else _with_imports(text, _modules(made.splitlines()))
+
+
+def _with_imports(text: str, modules: list[str]) -> str:
+    """*text* with an ``import`` under its first ``if TYPE_CHECKING:`` for each module the view block names."""
+    anchor = "if TYPE_CHECKING:\n    import svgwriter\n"
+    if anchor not in text:
+        raise RuntimeError(f"{VIEW} needs '{anchor.strip()}' at module level for the names it types")
+    head, _, rest = text.partition(anchor)
+    listed = re.match(r"(?:    import svgwriter\.[\w.]+\n)*", rest)
+    present = re.findall(r"import (\S+)", listed.group()) if listed else []
+    lines = "".join(f"    import {name}\n" for name in sorted(set(present) | set(modules)))
+    return head + anchor + lines + rest[listed.end() if listed else 0:]
 
 
 def write() -> list[Path]:

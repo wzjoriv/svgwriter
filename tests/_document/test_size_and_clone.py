@@ -34,7 +34,7 @@ def test_units_and_auto_size():
 
 
 def test_clone_is_deep():
-    doc = svg.Document(60, 40, theme="dark")
+    doc = svg.Document(60, 40, color_scheme="dark")
     doc.circle(20, 20, 10, fill=doc.linear_gradient()).as_role("accent")
     twin = doc.clone()
     assert twin.to_string() == doc.to_string() and twin.theme is doc.theme

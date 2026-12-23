@@ -18,12 +18,11 @@ class TestPresets:
         assert builder.dot(3, 4).get("r") == 2 and builder.dot(3, 4).classes == ["role-dot"]
 
     def test_presets_follow_the_document_theme(self) -> None:
-        for name in ("light", "dark"):
-            doc = svg.Document(20, 20, theme=name)
+        for theme in (svg.themes.get("default"), svg.themes.get("default").dark):
+            doc = svg.Document(20, 20, theme=theme)
             doc += [svg.rect(1, 1, 18, 18).as_role("outline"), builder.dashed_line(0, 10, 20, 10), builder.dot(10, 10)]
             doc += builder.star(10, 10, 5, stroke="red")
             text = doc.to_string()
-            theme = svg.themes.get(name)
             for role in ("outline", "line", "dot", "shape"):
                 assert str(theme.to_css([role])) in text
 

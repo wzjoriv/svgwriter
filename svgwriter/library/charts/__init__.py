@@ -5,7 +5,7 @@ layers of several kinds on shared axes (``Plot``), annotations and small multipl
 Every chart is a component (:func:`svgwriter.component`): setting a parameter (``chart.data = new``) draws it
 again, and a saved file opens as the chart. Colors, text and grid lines come from theme roles
 (``chart.series.1`` ... ``chart.series.8``, ``chart.axis``, ``chart.grid``, ``chart.tick``), so
-``doc.theme = svg.themes.get("dark")`` restyles a chart. Charts take a plain ``width`` and ``height`` and
+``doc.theme = svg.themes.get("default").dark`` restyles a chart. Charts take a plain ``width`` and ``height`` and
 compose with the layouts::
 
     svg.VStack(svg.charts.Title("Sales"), svg.HStack(chart, chart.legend()))
@@ -58,7 +58,7 @@ for _cls, _preview in (
                             height=140)),
         (Axis, {"domain": (0, 100), "size": 200}),
         (Legend, {"names": ["North", "South", "East"]}),
-        (ColorBar, {"ramp": "viridis", "domain": (0, 100), "size": 180}),
+        (ColorBar, {"colormap": "viridis", "domain": (0, 100), "size": 180}),
         (Title, {"title": "Revenue", "subtitle": "2026, by quarter"})):
     _describe_component(_cls, category="charts", preview=_preview)
 _COMPONENTS.seal()

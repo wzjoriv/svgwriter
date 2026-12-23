@@ -5,7 +5,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.errors import ThemeError
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 
 
 def _role(**properties: object) -> svg.Theme:

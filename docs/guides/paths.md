@@ -28,7 +28,9 @@ A line, polyline or open path that nothing strokes (no `stroke` on it or a group
 Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,
 `ellipse`, `rect` (with `rx`/`ry`), `line`, `polygon`, `polyline` and every shape of `svg.paths` (`star`,
 `regular_polygon`, `gear`, `arrow`, `heart`, `callout`, `cross`, `grid`, `spiral`, `wave`). Shapes you register
-with `@svg.registry.shape` (plugins included) become path methods too, under their registered name. `svg.registry.shape.list()` lists them, `unregister(name)` removes one, and packages ship shapes through the `svgwriter.shape` entry-point group (see [Write an extension](extending/packages.md)).
+with `@svg.registry.shape` (plugins included) become path methods too, under their registered name. A shape that
+isn't drawn from a center and a size takes `sample={...}`, the keyword arguments that draw it inside a 100-unit
+square, for its preview and `svgwriter draw` (`@svg.registry.shape(sample={"x": 10, "y": 25, "width": 80, "height": 50})`). `svg.registry.shape.list()` lists them, `unregister(name)` removes one, and packages ship shapes through the `svgwriter.shape` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 badges = svg.path(fill="gold", stroke="black").star(0, 0, 10).circle(30, 0, 6).heart(60, 0, 20)
@@ -86,11 +88,12 @@ print(moved.tag)
 
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
 `star` and `regular_polygon` (optionally with rounded corners), `rounded_rect` (one radius or one per
-corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
+corner), `gear`, `heart`, `cloud`, `seal` (a badge with a scalloped edge), `ribbon` (a banner), `parallelogram`, the flowchart
+`page`, `cylinder` and `decision`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.tips = 7`) and the shape redraws, and a saved file opens as the class
-again ([components](components.md)). Each shape is also an icon in the `shapes.` set (`svg.icon("shapes.heart")`), drawn by the same function ([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
+again ([components](components.md)). Each shape is also an icon in the `shapes.` set (`svg.icon("shapes.heart")`), drawn by the same function ([Shapes, icons, mockups and components](components.md#shapes-icons-mockups-and-components)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
 (and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,
@@ -269,6 +272,27 @@ To turn an element yourself, `rotate(frame.angle, about=frame.point)` turns it a
 `rotate` turns about the element's anchor unless `about=` names another point, so SVG's `rotate(a cx cy)` is
 `rotate(a, about=(cx, cy))`.
 
+### Around a whole drawing
+
+`silhouette()` is the area an element paints: for a group, every fill and every stroke in it (each stroke as
+the area it covers, with its caps and joins) merged into one outline, hidden shapes left out. Its outer edges
+run clockwise and the edges of its holes counter-clockwise, whatever way the shapes were drawn, so `offset`
+grows the whole drawing with a positive distance. `holes=False` keeps only the outer edges. Together they
+draw the white border and the cut line of a die-cut sticker:
+
+```python
+face = svg.group(svg.circle(0, 0, 40, fill="#f59e0b"),
+                 svg.path("M-16 10 Q0 26 16 10", fill="none", stroke="#422006", stroke_width=6,
+                          stroke_linecap="round"),
+                 svg.circle(-14, -10, 6, fill="#422006"), svg.circle(14, -10, 6, fill="#422006"))
+outline = face.silhouette(holes=False)
+border = outline.offset(10, join="round").update(fill="white")          # the white edge around the art
+cut = outline.offset(14, join="round").update(fill="none", stroke="magenta")   # where the blade runs
+sticker = svg.group(cut, border, face)
+```
+
+`svg.ops.silhouette(item, holes=)` is the same outline as path data.
+
 ## Corners
 
 `corners()` lists the sharp vertices: their number (segment end points counted in drawing order),
@@ -328,6 +352,20 @@ as it looks here:
   or one function of the position 0..1), filled with the element's stroke paint.
 - `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
 
+Five more redraw the outline in another line style, each a preset, an `svg.ops` function and, but for
+`wiggle` (an animation is called that), an element method: `el.path_effect.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
+into straight zigzags; `scallop(size, inward=)` turns it into a row of half-circle bumps (a cloud, a stamp's
+edge); `sketch(passes, deviation, seed=)` draws it over a few times by an unsteady hand; and
+`dotted(spacing, radius)` puts round dots along it, filled with the stroke paint. A closed outline takes a
+whole number of waves, scallops or dots, so the pattern meets itself:
+
+```python
+cards = svg.Document(width=420, height=80)
+for index, name in enumerate(["wiggle", "zigzag", "scallop", "sketch", "dotted"]):
+    card = svg.rect(12 + index * 82, 15, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
+    cards.add(card.path_effect(name))
+```
+
 ```python
 doc = svg.Document(width=420, height=150)
 doc.add(svg.rect(20, 20, 110, 70, rx=10, fill="#fde68a", stroke="#92400e", stroke_width=2).roughen(seed=2))
@@ -345,7 +383,8 @@ holding the element like any other length; an effect applied before the element 
 redone in page units when it does. The defaults are CSS pixels, so they keep their size on such a page.
 
 Add your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the
-result is an outline to fill). `svg.path_effects.list()` lists them, `svg.registry.path_effect.unregister(name)` removes one, and packages ship them through the `svgwriter.path_effect` entry-point group (see [Write an extension](extending/packages.md)).
+result is an outline to fill; `sample={"radius": 8}` gives the arguments its preview uses when it needs some).
+`svg.path_effects.list()` lists them, `svg.registry.path_effect.unregister(name)` removes one, and packages ship them through the `svgwriter.path_effect` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").taper(0, 14, 0)

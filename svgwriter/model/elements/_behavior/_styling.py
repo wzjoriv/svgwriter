@@ -204,7 +204,7 @@ class StyleMethods(_Host):
         >>> box.fill = "gold"            # set after the role: still wins
         >>> box.style["fill"]
         'gold'
-        >>> doc = svg.Document(10, 10, theme="dark")
+        >>> doc = svg.Document(10, 10, color_scheme="dark")
         >>> doc += box
         >>> ".role-box" in doc.to_string()
         True
@@ -236,10 +236,10 @@ class StyleMethods(_Host):
         >>> import svgwriter as svg
         >>> doc = svg.Document(200, 60)
         >>> card = doc.group(svg.rect(0, 0, 200, 60).as_role("background"), svg.text("Night", x=10, y=36))
-        >>> card.theme = "dark"
+        >>> card.theme = "dracula"
         >>> card.theme.name
-        'dark'
-        >>> ".theme-dark.theme-dark.role-background { fill:#111827" in doc.to_string()
+        'dracula'
+        >>> ".theme-dracula.theme-dracula.role-background { fill:#282a36" in doc.to_string()
         True
         """
         from ...theme.scopes import element_theme
@@ -258,8 +258,8 @@ class StyleMethods(_Host):
 
         ``"auto"`` (the default) follows what is around it: the enclosing scope, else the document's
         :attr:`~svgwriter.Document.color_scheme`. A side is :meth:`Theme.side <svgwriter.Theme.side>`: a theme's
-        paired :attr:`~svgwriter.Theme.dark` theme, the theme itself when it already is that side, else its
-        built-in counterpart (``light`` and ``dark``, ``paper`` and ``noir``, ...). Together with :attr:`theme`,
+        :attr:`~svgwriter.Theme.dark` (or :attr:`~svgwriter.Theme.light`) side, the theme itself when it already is
+        that side, else ``default``'s side (``paper`` shows Noir, ``dracula`` Alucard). Together with :attr:`theme`,
         the theme comes from the nearest scope that sets one and the side from the nearest that sets one.
 
         Examples
@@ -269,7 +269,7 @@ class StyleMethods(_Host):
         >>> panel = doc.group(svg.rect(0, 0, 200, 60).as_role("surface"), color_scheme="dark")
         >>> panel.color_scheme
         'dark'
-        >>> ".theme-dark.theme-dark.role-surface { fill:#1f2937" in doc.to_string()
+        >>> ".theme-default-dark.theme-default-dark.role-surface { fill:#1f2937" in doc.to_string()
         True
         """
         from ...._internal._constants import SCOPE_SCHEME_KEY
@@ -281,6 +281,36 @@ class StyleMethods(_Host):
         from ...theme.scopes import set_scheme
 
         set_scheme(self, value)
+
+    @property
+    def shown_theme(self) -> Theme:
+        """The theme side this element is drawn in, after every scope around it and the document.
+
+        The theme comes from the nearest element (this one included) that sets :attr:`theme`, else the
+        document's :attr:`~svgwriter.Document.theme`, else the theme in effect (:meth:`Theme.current
+        <svgwriter.Theme.current>`); the side from the nearest :attr:`color_scheme`, else the document's. A
+        side that follows the viewer (``"auto"``) gives the light side, as images and PDF show it.
+
+        See Also
+        --------
+        theme : The theme this element sets for its subtree, or None.
+        color_scheme : The side this element sets for its subtree.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 60, theme="paper")
+        >>> panel = doc.group(color_scheme="dark")
+        >>> label = panel.add(svg.text("Night", x=10, y=36))
+        >>> label.theme is None, label.shown_theme.label, doc.root.shown_theme.label
+        (True, 'Noir', 'Paper')
+        >>> panel.theme = "dracula"
+        >>> label.shown_theme.label
+        'Dracula'
+        """
+        from ...theme.scopes import drawn_side
+
+        return drawn_side(self)
 
     @property
     def style(self) -> Style:

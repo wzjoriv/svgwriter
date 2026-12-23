@@ -16,7 +16,7 @@ BLOCKED_RUN = """
 import tests._no_native
 import svgwriter as svg
 
-doc = svg.Document(120, 60, theme="dark")
+doc = svg.Document(120, 60, color_scheme="dark")
 doc.add(svg.HStack(svg.rect(0, 0, 20, 10).as_role("box"), svg.circle(0, 0, 5), gap=4))
 doc.text("Hello", x=10, y=50)
 assert "<text" in doc.to_string() and doc._repr_svg_()

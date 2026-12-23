@@ -9,6 +9,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
+from ..._internal._constants import ROLE_FILTER_KEY
+from ..._internal._parts import SAME, unscoped
 from ..elements import Group, Path, Rect
 from ..elements.core import Element
 from ._constants import VISUAL
@@ -76,7 +78,7 @@ class Layout(LayoutBounds):
         bottom left). Defaults to None (square corners, or the shadow role's radius).
     shadow : {"card", "raised", "overlay"}, optional
         Elevation of the box: the theme's shadow token of that level, from the role of the same name
-        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
+        (soft shadows on ``default``, solid offset ones on ``brutalist``, none on ``print``). Without a
         `fill`, the box also takes that role's panel look. Defaults to None.
     sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
@@ -236,13 +238,19 @@ class Layout(LayoutBounds):
         return dict(fresh.attributes)
 
     def _part_edits(self) -> dict[str, dict[str, Any]]:
-        """How the layout's parts differ from how it styles them (sizes and positions left out), as data."""
+        """How the layout's parts differ from how it styles them (sizes, positions and the filters a theme's
+        elevation gives them while a document is written left out), as data."""
         edits: dict[str, dict[str, Any]] = {}
         for name, part in self._layout_parts().items():
             drawn = self._part_baseline(name)
-            change = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
-                      for key, value in part.attributes.items()
-                      if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value}
+            change: dict[str, Any] = {}
+            themed = part.__dict__.get(ROLE_FILTER_KEY)
+            for key, value in part.attributes.items():
+                if themed and key == "filter":
+                    continue
+                kept = unscoped(key, value, drawn)
+                if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value and kept is not SAME:
+                    change[key] = kept if kept is None or isinstance(kept, (str, int, float)) else str(kept)
             change.update({key: None for key in drawn if key not in part.attributes and key not in PART_GEOMETRY})
             if change:
                 edits[name] = change

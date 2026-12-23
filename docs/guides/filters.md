@@ -1,6 +1,70 @@
 # Filters
 
-Ready-made filters and the animated effects that keep text as text are in the [Presets guide](presets.md).
+Blur, shadows, glows, lighting and photo looks: use a ready-made filter ([Ready-made filters](#ready-made-filters)),
+chain and tune them, or build your own from SVG filter primitives. Effects that combine a filter with paint and
+animation are in the [Presets guide](presets.md#effects).
+
+## Ready-made filters
+
+`svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
+keyword options; patterns, gradients, markers and effects sit beside them in the [Presets guide](presets.md). Every
+filter is also an effect of the same name: `el.effect.glow(4)` sets `el.filter = svg.filters.glow(4)` (see
+[Filters and effects](presets.md#filters-and-effects)).
+The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
+text on it ([4.6 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/06_presets/presets.py) builds it):
+
+```{svg-figure} filter_gallery
+:alt: Every filter on the same sample
+```
+
+| Group | Filters |
+|---|---|
+| Color, as in CSS `filter` | `grayscale`, `sepia`, `saturate`, `hue_rotate`, `brightness`, `contrast`, `invert`, `opacity` |
+| Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `halftone`, `scanlines`, `vignette`, `noise`, `grain`, `paper`, `duotone`, `tint` |
+| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `cartoon`, `frosted`, `neon`, `watercolor`, `vintage`, `night_vision`, `thermal` (any `colors=` list makes a gradient map), `xray` |
+| Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
+| Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss`, `engrave` (pressed in), `bloom`, `soft_focus` |
+| Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `inner_glow`, `outline`, `goo` |
+| Motion | `glitch` (animated, `animate=False` keeps it still) |
+
+The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
+less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
+keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
+
+Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
+Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
+you pass a color, so they restyle with the document theme. `bevel`, `relief`, `point_light` and
+`spot_light` are lighting presets; `duotone` maps brightness onto two colors; `grain` and `noise` mix seeded
+noise into the shape.
+
+The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
+values: `grayscale`, `sepia` and `invert` a fraction where 1 is the full effect, `saturate`, `brightness`,
+`contrast` and `opacity` a factor where 1 changes nothing, `hue_rotate` an angle in degrees (or an
+`svg.Angle`, or text such as `"0.5turn"`). Where the CSS default would change nothing, the preset's default
+is a visible amount instead (`saturate(2)`, `brightness(1.5)`, `hue_rotate(90)`, ...).
+
+```python
+import svgwriter as svg
+
+photo = svg.Document(240, 60)
+for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
+                              svg.filters.vintage()]):
+    photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
+```
+
+They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain()` is an old print and
+`svg.filters.noir().strength(0.5)` keeps half the color. A few have limits worth knowing:
+
+- `mosaic` samples one point per cell (SVG has no averaging primitive), so details between samples can
+  drop out; cells start at the element's top left corner, as do the dots of `halftone` and the lines of
+  `scanlines`.
+- `point_light`, `spot_light`, `vignette` and `vintage` place their light and shading in fractions of the element's
+  box, so they fit any element; the noise-based filters (`noise`, `grain`, `paper`, `night_vision`, `wave`,
+  `ripple`, `displace`, `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
+- `sharpen`, `sketch` and `cartoon` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
+  little with zoom.
+
+## Build a filter from primitives
 
 A filter is a small graph of `fe*` primitives. Each primitive reads an input (`in_=`, and `in2=` for
 the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
@@ -136,70 +200,6 @@ pictured.rect(170, 10, 60, 40, fill="gold", filter=(backdrop + dot) >> svg.filte
 
 Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 `<defs>`: PNG/PDF export and Chromium draw it, Firefox does not.
-
-## Filters and effects
-
-A filter is a building block: one `<filter>`, set as `el.filter`. An effect is a look that may combine
-several things at once, such as a gradient or pattern fill, a stroke, a filter built from filter presets and an
-animation, applied with `el.effect.<name>()`. Every filter also works as an effect of the same name that
-just sets it, so the two lines below make the same picture:
-
-```python
-building = svg.Document(200, 60)
-building.circle(40, 30, 20, fill="#0ea5e9").effect.glow(4)              # filter as an effect
-building.circle(110, 30, 20, fill="#0ea5e9", filter=svg.filters.glow(4))  # the same filter, set directly
-building.circle(170, 30, 20, fill="#0ea5e9").effect.sticker()            # an effect: stroke + shadow + lift
-```
-
-This holds for plugin filters and ones you register later with `@svg.registry.filter`. Where an effect and a
-filter share a name, the effect builds on the filter and wins in `el.effect`: `el.effect.neon()` paints a
-tube, adds the `neon` filter sized to the element and flickers, while `svg.filters.neon()` is only the glow.
-The effects are in the [Presets guide](presets.md#effects).
-
-## Ready-made filters
-
-`svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
-keyword options; patterns, gradients, markers and effects sit beside them in the [Presets guide](presets.md).
-The gallery shows each one on the same sample, a small landscape standing in for a photo with a shape and
-text on it ([4.6 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/06_presets/presets.py) builds it):
-
-```{svg-figure} filter_gallery
-:alt: Every filter on the same sample
-```
-
-| Group | Filters |
-|---|---|
-| Color, as in CSS `filter` | `grayscale`, `sepia`, `saturate`, `hue_rotate`, `brightness`, `contrast`, `invert`, `opacity` |
-| Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `vignette`, `noise`, `grain`, `duotone` |
-| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor`, `vintage` |
-| Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
-| Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
-| Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
-| Motion | `glitch` (animated, `animate=False` keeps it still) |
-
-The color filters follow the CSS functions of the same names, computed in sRGB like CSS, and take the same
-values: `grayscale`, `sepia` and `invert` a fraction where 1 is the full effect, `saturate`, `brightness`,
-`contrast` and `opacity` a factor where 1 changes nothing, `hue_rotate` an angle in degrees (or an
-`svg.Angle`, or text such as `"0.5turn"`). Where the CSS default would change nothing, the preset's default
-is a visible amount instead (`saturate(2)`, `brightness(1.5)`, `hue_rotate(90)`, ...).
-
-```python
-photo = svg.Document(240, 60)
-for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
-                              svg.filters.vintage()]):
-    photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
-```
-
-They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain()` is an old print and
-`svg.filters.noir().strength(0.5)` keeps half the color. A few have limits worth knowing:
-
-- `mosaic` samples one point per cell (SVG has no averaging primitive), so details between samples can
-  drop out; cells start at the element's top left corner.
-- `point_light`, `spot_light`, `vignette` and `vintage` place their light and shading in fractions of the element's
-  box, so they fit any element; the noise-based filters (`noise`, `grain`, `wave`, `ripple`, `displace`,
-  `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
-- `sharpen` and `sketch` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
-  little with zoom.
 
 ## Your own filter
 

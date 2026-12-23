@@ -41,3 +41,30 @@ def test_edge_labels_show_weights_and_unknown_objects_are_refused():
         svg.graphs.draw({"a": ["b"]})
     with pytest.raises(ValueError, match="no position for node"):
         svg.graphs.draw(graph, layout={"a": (0, 0)})
+
+
+@pytest.mark.parametrize("family", svg.themes.list())
+@pytest.mark.parametrize("side", ["light", "dark"])
+def test_graphs_take_their_colors_and_label_font_from_the_theme_roles(family, side):
+    theme = svg.themes.get(family).side(side)
+    with theme:
+        edges, nodes = svg.graphs.draw(nx.DiGraph([("a", "b")]), edge_labels=True)
+    assert "role-graph-edge" in edges.classes and "role-graph-node" in nodes.classes
+    assert [e.classes for e in edges if e.tag == "polygon"] == [["role-graph-arrow"]]
+    label = next(t for t in nodes if t.tag == "text")
+    circle = next(c for c in nodes if c.tag == "circle")
+    assert label.classes == ["role-graph-label"]
+    size = float(str(theme.style("graph.label")["font-size"]).removesuffix("px"))
+    assert float(str(label.get("y"))) - float(str(circle.get("cy"))) == pytest.approx(0.35 * size)
+    for role in ("graph.node", "graph.edge", "graph.arrow", "graph.label", "graph.edge.label"):
+        assert role in theme.roles
+
+
+def test_given_graph_colors_win_over_the_theme():
+    graph = nx.DiGraph([("a", "b"), ("b", "c")])
+    graph.edges["b", "c"]["stroke"] = "red"
+    edges, nodes = svg.graphs.draw(graph, node_fill="gold", edge_stroke="navy", edge_width=3)
+    assert [str(nodes.style["fill"]), str(edges.style["stroke"]), float(edges.style["stroke-width"])] == ["gold", "navy", 3]
+    arrows = [e for e in edges if e.tag == "polygon"]
+    assert [str(arrow.style["fill"]) for arrow in arrows] == ["navy", "red"]
+    assert all(circle.get("fill") is None for circle in nodes if circle.tag == "circle")

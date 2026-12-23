@@ -1,0 +1,92 @@
+# The pack's look: a soft lilac sheet, the cast's own colors, white sticker borders, and the chat app's teal.
+name = "sticker-pack"
+extends = "default"
+
+[palette]
+background = "#f3effa"
+foreground = "#2b2340"
+muted = "#6f6787"
+primary = "#14866d"
+on_primary = "#ffffff"     # words on the sent bubbles and the send button
+secondary = "#7c5cd6"
+accent = "#ff7a59"
+surface = "#ffffff"
+border = "#ddd5ec"
+ink = "#2b2340"            # every character's eyes, mouths and outlines
+blush = "#ff8fa3"
+shine = "#ffffff"
+tiger = "#ff9a2e"
+tiger_light = "#ffd8a8"
+stripe = "#3b2a1e"
+cloud = "#f4f8ff"
+cloud_shade = "#c9dcf5"
+coffee = "#f7e7cf"
+sleeve = "#b9774a"
+steam = "#c7bdd8"
+heart = "#ff5f87"
+star = "#ffc93c"
+moon = "#fff0a8"
+night = "#5b4bb7"
+ghost = "#f7f2ff"
+ghost_shade = "#d8cdf2"
+cactus = "#5cbf6a"
+cactus_dark = "#3e9b52"
+pot = "#e07a4f"
+flower = "#ff6fb1"
+border_white = "#ffffff"   # the sticker's white edge
+cut = "#ec008c"            # the cut line as drawn on screen; the print file uses magenta ink
+shadow = "#2b2340"
+screen = "#f7f5fb"         # the chat screen behind the messages
+
+[fonts]
+family = "'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif"   # the pack's font draws the emoji
+
+[roles."sheet.title"]
+font-family = "{fonts.family}"
+fill = "{palette.foreground}"
+
+[roles."sheet.note"]
+font-family = "{fonts.family}"
+fill = "{palette.muted}"
+
+[roles."sheet.emoji"]       # text whose emoji the pack's font draws: the theme's fonts, the pack's last
+fill = "{palette.foreground}"
+font-family = "{fonts.family}"
+
+[roles.panel]
+fill = "{palette.surface}"
+
+[roles.sticker_border]
+fill = "{palette.border_white}"
+
+[roles.cut_line]
+fill = "none"
+stroke = "{palette.cut}"
+stroke-width = 1.5
+stroke-dasharray = "6 4"
+
+[roles.screen]
+fill = "{palette.screen}"
+
+[roles.app_bar]
+fill = "{palette.surface}"
+
+[roles."chat.name"]
+font-family = "{fonts.family}"
+fill = "{palette.foreground}"
+
+[roles."chat.muted"]
+font-family = "{fonts.family}"
+fill = "{palette.muted}"
+
+[roles."chat.icon"]
+color = "{palette.muted}"
+stroke = "{palette.muted}"
+
+[roles."chat.back"]
+color = "{palette.primary}"
+stroke = "{palette.primary}"
+
+[roles."chat.send"]
+color = "{palette.surface}"
+stroke = "{palette.surface}"

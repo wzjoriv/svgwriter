@@ -62,14 +62,14 @@ class TestCatalogs:
 
     def test_user_presets_join_their_catalog(self) -> None:
         @svg.registry.pattern
-        def bricks(size: float = 4) -> svg.Pattern:
+        def tiles(size: float = 4) -> svg.Pattern:
             return svg.Pattern(svg.rect(0, 0, size, size / 2), width=size, height=size)
 
         try:
-            assert svg.patterns.bricks is bricks and "bricks" in dir(svg.patterns)
+            assert svg.patterns.tiles is tiles and "tiles" in dir(svg.patterns)
         finally:
-            svg.registry.pattern.unregister("bricks")
-        assert "bricks" not in dir(svg.patterns)
+            svg.registry.pattern.unregister("tiles")
+        assert "tiles" not in dir(svg.patterns)
 
     def test_replacing_a_builtin_answers_with_the_replacement(self) -> None:
         @svg.registry.filter(name="blur", replace=True)

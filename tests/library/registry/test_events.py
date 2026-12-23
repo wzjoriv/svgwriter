@@ -49,6 +49,23 @@ def test_built_in_events_and_their_svg_tokens():
     assert svg.registry.event is EVENTS
 
 
+@pytest.mark.parametrize(("name", "token"), [("double_click", "dblclick"), ("dblclick", "dblclick"),
+                                           ("mouseenter", "mouseenter"), ("mouseleave", "mouseleave")])
+def test_dom_events_write_their_token_and_play_when_fired(name, token):
+    doc, key = _keyed(name)
+    assert EVENTS.get(name).svg_event == token and f'begin="key.{token}+0.25s"' in str(doc)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        doc.export("svg")
+    assert not _losses(caught)
+
+    def opacity(events):
+        frame = doc.snapshot(1.5, events=events)
+        return float(next(node for node in frame.root.iter() if node.get("id") == "key").get("opacity", 1))
+
+    assert opacity([]) == 1 and opacity([((30, 30), token, 0.5)]) == 0
+
+
 def test_the_begin_keeps_the_event_name_and_writes_the_token():
     doc, key = _keyed("enter")
     begin = key.children[-1].get("begin")

@@ -26,7 +26,6 @@ from ._constants import (
     PRIVATE_USE_START,
 )
 from ._glyphs import base_records, char_name, font_format, icon_name, place
-from ._outline import painted_outline
 from ._sheet import cheatsheet, icon_css
 
 if TYPE_CHECKING:
@@ -135,7 +134,7 @@ class FontBuilder:
         Raises
         ------
         ValueError
-            If *char* is not one character, or an empty glyph has no *advance*.
+            If *char* is not one character, an icon already draws it, or an empty glyph has no *advance*.
 
         Examples
         --------
@@ -147,14 +146,19 @@ class FontBuilder:
         """
         if len(char) != 1:
             raise ValueError(f"glyph() takes one character, got {char!r}")
-        self._add(char_name(char), ord(char), shape, advance, left, right, baseline, scale, color)
+        self._add(char_name(char), self._claimed(char_name(char), char), shape, advance, left, right, baseline, scale,
+                  color)
 
-    def icon(self, name: str, shape: Element, *, size: float | None = None, color: bool | None = None) -> str:
-        """Add an icon on the next free private-use code point (U+E000 upward, in call order).
+    def icon(self, name: str, shape: Element, *, char: str | None = None, size: float | None = None,
+             color: bool | None = None) -> str:
+        """Add an icon: a drawing fitted to the em, on *char* or the next free private-use code point.
 
         The drawing is scaled to fit the em (ascent plus descent, or *size*)
-        and centered in a square advance. Adding a name again replaces its
-        drawing and keeps its code point.
+        and centered in a square advance. Without *char* it takes the next free
+        private-use code point (U+E000 upward, in call order); with it, that
+        character, so an emoji such as ``"\\U0001f42f"`` shows the drawing. Adding a
+        name again replaces its drawing and keeps its code point unless *char*
+        names another.
 
         Parameters
         ----------
@@ -162,6 +166,8 @@ class FontBuilder:
             The icon's name: its glyph name and CSS class suffix.
         shape : Element
             The drawing, in any coordinates.
+        char : str, optional
+            The character the icon draws. Defaults to None, a private-use code point.
         size : float, optional
             The icon's box in font units. Defaults to None, ascent plus descent.
         color : bool, optional
@@ -173,17 +179,26 @@ class FontBuilder:
         str
             The character that shows the icon.
 
+        Raises
+        ------
+        ValueError
+            If *char* is not one character, or another glyph or icon already draws it.
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> fb = svg.FontBuilder()
         >>> hex(ord(fb.icon("home", svg.rect(0, 0, 24, 24))))
         '0xe000'
+        >>> fb.icon("tiger", svg.circle(0, 0, 12, fill="orange"), char="\\U0001f42f") == "\\U0001f42f"
+        True
         """
+        from ...ops.silhouette import silhouette
+
         glyph_name = icon_name(name)
-        codepoint = self._codepoint(glyph_name)
+        codepoint = self._codepoint(glyph_name) if char is None else self._claimed(glyph_name, char)
         box = size if size is not None else self.info.ascent + self.info.descent
-        bounds = painted_outline(shape).bbox
+        bounds = silhouette(shape).bbox
         extent = max(bounds.width, bounds.height) if bounds else 0
         fit = box / extent if extent else 1.0
         middle = (self.info.ascent - self.info.descent) / 2
@@ -268,7 +283,8 @@ class FontBuilder:
         Returns
         -------
         bytes
-            The font file's content.
+            The font file's content. It is dated with ``SOURCE_DATE_EPOCH`` when set, else 1980-01-01, so the
+            same glyphs always give the same bytes.
 
         Examples
         --------
@@ -376,7 +392,7 @@ class FontBuilder:
         return target
 
     def cheatsheet(self, columns: int | None = None) -> Document:
-        """A document showing every glyph with its name and code point.
+        """A document showing every glyph with its name and code point, color glyphs in their colors.
 
         Parameters
         ----------
@@ -405,8 +421,20 @@ class FontBuilder:
         taken = {record.codepoint for record in self._glyphs.values()}
         return next(code for code in range(PRIVATE_USE_START, PRIVATE_USE_END + 1) if code not in taken)
 
+    def _claimed(self, glyph_name: str, char: str) -> int:
+        if len(char) != 1:
+            raise ValueError(f"an icon draws one character, got char={char!r}")
+        holder = next((name for name, record in self._glyphs.items() if record.codepoint == ord(char)), glyph_name)
+        if holder != glyph_name:
+            owner = next((icon for icon, name in self._icons.items() if name == holder), char)
+            raise ValueError(f"{char!r} is already drawn by the icon {owner!r}" if owner != char
+                             else f"{char!r} is already drawn by another glyph")
+        return ord(char)
+
     def _name(self, glyph: str) -> str:
-        name = self._icons.get(glyph) or (char_name(glyph) if len(glyph) == 1 else glyph)
+        drawn = (next((name for name, record in self._glyphs.items() if record.codepoint == ord(glyph)), None)
+                 if len(glyph) == 1 else None)
+        name = self._icons.get(glyph) or drawn or (char_name(glyph) if len(glyph) == 1 else glyph)
         if name not in self._glyphs:
             raise KeyError(f"no glyph {glyph!r}; add it with glyph() or icon() first")
         return name

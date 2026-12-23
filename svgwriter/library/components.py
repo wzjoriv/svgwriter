@@ -31,9 +31,12 @@ if TYPE_CHECKING:
 if TYPE_CHECKING:
     import svgwriter
     import svgwriter.library.charts
+    import svgwriter.library.code
     import svgwriter.library.components
+    import svgwriter.library.mockups
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
+    import svgwriter.library.ui
     import svgwriter.model.layout
 
     class _ChartsComponents:
@@ -80,11 +83,23 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
-    class _FramesComponents:
-        """The built-in components under ``frames.``."""
+    class _MockupsComponents:
+        """The built-in components under ``mockups.``."""
 
-        browser: svgwriter.library.components.FunctionComponent[..., Any]
-        phone: svgwriter.library.components.FunctionComponent[..., Any]
+        browser: type[svgwriter.library.mockups.Browser]
+        Browser: type[svgwriter.library.mockups.Browser]
+        editor: type[svgwriter.library.mockups.Editor]
+        Editor: type[svgwriter.library.mockups.Editor]
+        laptop: type[svgwriter.library.mockups.Laptop]
+        Laptop: type[svgwriter.library.mockups.Laptop]
+        phone: type[svgwriter.library.mockups.Phone]
+        Phone: type[svgwriter.library.mockups.Phone]
+        tablet: type[svgwriter.library.mockups.Tablet]
+        Tablet: type[svgwriter.library.mockups.Tablet]
+        terminal: type[svgwriter.library.mockups.Terminal]
+        Terminal: type[svgwriter.library.mockups.Terminal]
+        window: type[svgwriter.library.mockups.Window]
+        Window: type[svgwriter.library.mockups.Window]
 
         def __getattr__(self, name: str) -> Any: ...
 
@@ -92,6 +107,56 @@ if TYPE_CHECKING:
         """The built-in components under ``scene3d.``."""
 
         view: type[svgwriter.library.scene3d.view.View3D]
+
+        def __getattr__(self, name: str) -> Any: ...
+
+    class _UiComponents:
+        """The built-in components under ``ui.``."""
+
+        alert: type[svgwriter.library.ui.Alert]
+        Alert: type[svgwriter.library.ui.Alert]
+        avatar: type[svgwriter.library.ui.Avatar]
+        Avatar: type[svgwriter.library.ui.Avatar]
+        badge: type[svgwriter.library.ui.Badge]
+        Badge: type[svgwriter.library.ui.Badge]
+        breadcrumbs: type[svgwriter.library.ui.Breadcrumbs]
+        Breadcrumbs: type[svgwriter.library.ui.Breadcrumbs]
+        button: type[svgwriter.library.ui.Button]
+        Button: type[svgwriter.library.ui.Button]
+        card: type[svgwriter.library.ui.Card]
+        Card: type[svgwriter.library.ui.Card]
+        chat_bubble: type[svgwriter.library.ui.ChatBubble]
+        ChatBubble: type[svgwriter.library.ui.ChatBubble]
+        checkbox: type[svgwriter.library.ui.Checkbox]
+        Checkbox: type[svgwriter.library.ui.Checkbox]
+        divider: type[svgwriter.library.ui.Divider]
+        Divider: type[svgwriter.library.ui.Divider]
+        kbd: type[svgwriter.library.ui.Kbd]
+        Kbd: type[svgwriter.library.ui.Kbd]
+        key_value_list: type[svgwriter.library.ui.KeyValueList]
+        KeyValueList: type[svgwriter.library.ui.KeyValueList]
+        progress_bar: type[svgwriter.library.ui.ProgressBar]
+        ProgressBar: type[svgwriter.library.ui.ProgressBar]
+        progress_ring: type[svgwriter.library.ui.ProgressRing]
+        ProgressRing: type[svgwriter.library.ui.ProgressRing]
+        radio: type[svgwriter.library.ui.Radio]
+        Radio: type[svgwriter.library.ui.Radio]
+        rating: type[svgwriter.library.ui.Rating]
+        Rating: type[svgwriter.library.ui.Rating]
+        slider: type[svgwriter.library.ui.Slider]
+        Slider: type[svgwriter.library.ui.Slider]
+        stat: type[svgwriter.library.ui.Stat]
+        Stat: type[svgwriter.library.ui.Stat]
+        steps: type[svgwriter.library.ui.Steps]
+        Steps: type[svgwriter.library.ui.Steps]
+        table: type[svgwriter.library.ui.Table]
+        Table: type[svgwriter.library.ui.Table]
+        tabs: type[svgwriter.library.ui.Tabs]
+        Tabs: type[svgwriter.library.ui.Tabs]
+        timeline: type[svgwriter.library.ui.Timeline]
+        Timeline: type[svgwriter.library.ui.Timeline]
+        toggle: type[svgwriter.library.ui.Toggle]
+        Toggle: type[svgwriter.library.ui.Toggle]
 
         def __getattr__(self, name: str) -> Any: ...
 
@@ -103,6 +168,8 @@ if TYPE_CHECKING:
     Callout: type[svgwriter.model.layout.Callout]
     cascade: type[svgwriter.model.layout.Cascade]
     Cascade: type[svgwriter.model.layout.Cascade]
+    code_block: type[svgwriter.library.code.CodeBlock]
+    CodeBlock: type[svgwriter.library.code.CodeBlock]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
     emoji: svgwriter.library.components.FunctionComponent[..., Any]
@@ -135,8 +202,9 @@ if TYPE_CHECKING:
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
     formats: _FormatsComponents
-    frames: _FramesComponents
+    mockups: _MockupsComponents
     scene3d: _Scene3DComponents
+    ui: _UiComponents
 # -- end of built-in component names
 
 
@@ -149,13 +217,16 @@ get: Callable[[str], type | FunctionComponent[..., Any]]
 _all, get, _sheet = browsing(COMPONENTS, __name__)
 
 
-def list(category: str | None = None) -> builtins.list[str]:  # noqa: A001
-    """Every component name, built-in and registered, alphabetically; or those of one category.
+def list(category: str | None = None, *, tag: str | None = None) -> builtins.list[str]:  # noqa: A001
+    """Every component name, built-in and registered, alphabetically; or those of one category or tag.
 
     Parameters
     ----------
     category : str, optional
         Only the components that declared this category (``"shapes"``). Defaults to None, all of them.
+    tag : str, optional
+        Only the components that declared this tag, a finer group within a category (``"device"`` among the
+        ``"mockups"``). Defaults to None, any.
 
     Returns
     -------
@@ -167,11 +238,15 @@ def list(category: str | None = None) -> builtins.list[str]:  # noqa: A001
     >>> import svgwriter as svg
     >>> "vstack" in svg.components.list("layout"), "vstack" in svg.components.list("shapes")
     (True, False)
+    >>> svg.components.list("mockups", tag="device")
+    ['mockups.laptop', 'mockups.phone', 'mockups.tablet']
     """
     names = _all()
-    if category is None:
-        return names
-    return [name for name in names if (COMPONENTS.category_of(name) or _UNSORTED) == category]
+    if category is not None:
+        names = [name for name in names if (COMPONENTS.category_of(name) or _UNSORTED) == category]
+    if tag is not None:
+        names = [name for name in names if tag in COMPONENTS.tags_of(name)]
+    return names
 
 
 def categories() -> builtins.list[str]:

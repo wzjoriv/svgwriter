@@ -164,7 +164,7 @@ class LiveProject:
 
     def build(self, values: Mapping[str, Any], formats: Sequence[str] | None = None) -> list[Path]:
         """Write the output files with *values*: *formats*, or those of ``[outputs]``."""
-        chosen = formats if formats is not None else self.config.formats
+        chosen = formats if formats is not None else self.config.output_formats
         if self.notebook:
             from ._project import Project
 

@@ -5,11 +5,22 @@ Namespaces, defaults, unit conversion factors and shared tables.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 from types import MappingProxyType
 from typing import Final
 
 __all__ = [
     "ACCENT",
+    "BUILD_EPOCH",
+    "SCRUB_AXIS",
+    "SCRUB_BEGIN",
+    "SCRUB_DURATION",
+    "SCRUB_LOOP",
+    "SCRUB_REST",
+    "SCRUB_SCRIPT",
+    "SCRUB_STEPS",
+    "SCRUB_STOP",
+    "SCRUB_TRACK",
     "ACTIVATE",
     "SHOUT_SPIKES",
     "CALLOUT_SHAPE",
@@ -19,13 +30,16 @@ __all__ = [
     "NEAREST_RENDERING",
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
+    "UI_TONES",
     "ROLE_FILTER_KEY",
+    "RESHAPED_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
     "DEFINITION_KEY",
     "MARKER_STROKES",
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
+    "ISOLATION_HIDE",
     "PART_LAYER",
     "INLINE_STYLE",
     "ROLE_CLASS_PREFIX",
@@ -38,6 +52,10 @@ __all__ = [
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
     "FONT_LIBRARY",
+    "LAZY_GRADIENTS",
+    "LAZY_MARKERS",
+    "LAZY_PATTERNS",
+    "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -165,6 +183,7 @@ __all__ = [
     "INTERPOLATOR_LIBRARY",
     "INTERVAL_LIMIT",
     "JOIN_TOLERANCE",
+    "KEY_TIME_DIGITS",
     "KNOWN_NAMESPACES",
     "LABEL_SIZE",
     "LATEX",
@@ -249,6 +268,7 @@ __all__ = [
     "PERCENT",
     "PICTURE_BOX",
     "PLACED_MARKER",
+    "PLAY_BACK_HOLD",
     "PLAY_HOOK",
     "PRESS_DEPTH",
     "PREVIEW_FONT",
@@ -280,7 +300,10 @@ __all__ = [
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
+    "SAMPLE_FRAME",
+    "SAMPLE_REACH",
     "SAMPLE_SIZE",
+    "STROKED_ROLES",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "SERVER_ATTRIBUTES",
@@ -291,7 +314,24 @@ __all__ = [
     "SHEET_COLUMNS",
     "SHEET_LIMIT",
     "SHEET_SAMPLE",
+    "SHEET_TEXT",
     "SIDES",
+    "DRIFT_DISTANCE",
+    "HEARTBEAT_SCALE",
+    "JELLO_ANGLE",
+    "JELLO_STEPS",
+    "LEVITATE_HEIGHT",
+    "LEVITATE_PERIOD",
+    "LEVITATE_SAMPLES",
+    "POP_OVERSHOOT",
+    "RUBBER_AMOUNT",
+    "RUBBER_STEPS",
+    "SLIDE_DISTANCE",
+    "SWING_ANGLE",
+    "SWING_STEPS",
+    "WOBBLE_ANGLE",
+    "WOBBLE_STEPS",
+    "ZOOM_SCALE",
     "SPECIMEN_FACES",
     "SPECIMEN_TEXT",
     "SPREAD_PERIODS_MAX",
@@ -320,6 +360,7 @@ __all__ = [
     "TIMELINE_ROWS",
     "TIMELINE_WIDTH",
     "TIMEOUT_SECONDS",
+    "TIMEOUT_VARIABLE",
     "TIME_SCALE",
     "TRANSFORM_3D_DATA",
     "TRANSFORM_ANIMATIONS",
@@ -467,9 +508,17 @@ SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
 SHEET_LIMIT: Final = 36
+SHEET_TEXT: Final = "text"
+"""Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
 SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0
+SAMPLE_FRAME: Final = 100.0
+"""Side of the square a shape's registered sample draws it in, from the origin."""
+SAMPLE_REACH: Final = 0.4
+"""Size of a shape without a sample, as a share of that square: ``shape(50, 50, 40)``."""
+STROKED_ROLES: Final = frozenset({"line", "grid", "arrow.line"})
+"""Shape roles drawn as lines: their previews and ``svgwriter draw`` stroke them instead of filling."""
 PAGE_PREVIEW: Final = 120.0
 PICTURE_BOX: Final = 120.0
 HIGHLIGHT: Final = "#ffd166"
@@ -655,6 +704,38 @@ WRITE_LAG: Final = 0.35
 SIDES: Final = {"left": (-1.0, 0.0), "right": (1.0, 0.0), "top": (0.0, -1.0), "bottom": (0.0, 1.0)}
 
 FULL_TURN: Final = 360.0
+SLIDE_DISTANCE: Final = 100.0
+"""How far ``slide_in`` arrives from and ``slide_out`` leaves to, in user units."""
+DRIFT_DISTANCE: Final = 24.0
+"""How far ``drift_in`` and ``drift_out`` glide while they fade, in user units."""
+ZOOM_SCALE: Final = 0.5
+"""The size ``zoom_in`` starts from and ``zoom_out`` ends at, as a factor."""
+POP_OVERSHOOT: Final = 1.15
+"""How far past full size ``pop_in`` and ``pop_out`` swell, as a factor."""
+HEARTBEAT_SCALE: Final = 1.15
+"""How far each of the two beats of ``heartbeat`` swells, as a factor."""
+WOBBLE_ANGLE: Final = 12.0
+"""The first and widest turn of ``wobble``, in degrees."""
+WOBBLE_STEPS: Final = (0.0, -1.0, 0.8, -0.6, 0.4, -0.2, 0.0)
+"""The turns of ``wobble`` as fractions of its angle: shrinking swings either way."""
+SWING_ANGLE: Final = 15.0
+"""The first and widest swing of ``swing``, in degrees."""
+SWING_STEPS: Final = (0.0, 1.0, -2 / 3, 1 / 3, -1 / 6, 0.0)
+"""The swings of ``swing`` as fractions of its angle, like a pendulum coming to rest."""
+JELLO_ANGLE: Final = 12.0
+"""The first and widest skew of ``jello``, in degrees."""
+JELLO_STEPS: Final = (0.0, -1.0, 0.5, -0.25, 0.125, -0.0625, 0.0)
+"""The skews of ``jello`` as fractions of its angle, each half the last."""
+RUBBER_AMOUNT: Final = 0.25
+"""How much ``rubber_band`` stretches one way and squeezes the other at first, as a fraction of the size."""
+RUBBER_STEPS: Final = (0.0, 1.0, -1.0, 0.6, -0.2, 0.2, 0.0)
+"""The stretches of ``rubber_band`` as fractions of its amount: wider and flatter, then taller, settling."""
+LEVITATE_HEIGHT: Final = 6.0
+"""How high ``levitate`` floats above where the element rests, in user units."""
+LEVITATE_SAMPLES: Final = 12
+"""Keyframes of one ``levitate`` rise and fall, sampled from a sine so the float eases at both ends."""
+LEVITATE_PERIOD: Final = 3.0
+"""The default length of one ``levitate`` float, as a multiple of the theme's motion duration."""
 
 EASE_CURVES: Final = {"linear": (0.0, 0.0, 1.0, 1.0), "ease": (0.25, 0.1, 0.25, 1.0),
                       "ease-in": (0.42, 0.0, 1.0, 1.0), "ease-out": (0.0, 0.0, 0.58, 1.0),
@@ -673,6 +754,9 @@ MERMAID: Final = "mmdc"
 LATEX: Final = "latex"
 DVISVGM: Final = "dvisvgm"
 TIMEOUT_SECONDS: Final = 60
+"""Seconds an external diagram or math tool may run before it is stopped, unless set otherwise."""
+TIMEOUT_VARIABLE: Final = "SVGWRITER_TOOL_TIMEOUT"
+"""Environment variable with the seconds external tools may run, for every call that does not pass ``timeout=``."""
 ENGINES: Final = ("auto", "tex", "ziamath", "mathtext")
 LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n"
                          r"\usepackage{{amsmath,amssymb}}" "\n"
@@ -743,11 +827,17 @@ MEMBER_HINTS: Final = {"text": "text_content"}
 METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
 """Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
-"""A registry with at most this many names lists them all in its unknown-name message."""
+"""A registry with at most this many names lists them all in its unknown-name message; a larger one lists this
+many and says how many there are."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
 """Theme elevation roles (a layout's ``shadow=``) and the ``elevation`` filter level each floats at."""
+UI_TONES: Final = MappingProxyType({"neutral": "muted", "primary": "primary", "info": "secondary", "success": "success",
+                                    "warning": "warning", "error": "error"})
+"""The tones of the interface components (``svg.ui``) and the palette color of each (``ui.<tone>`` roles)."""
 ROLE_FILTER_KEY: Final = "_role_filter"
 """Marks, while a document is written, an element whose ``filter`` its role's effect set."""
+RESHAPED_KEY: Final = "_role_reshaped"
+"""Holds on the root, while a document is written, the role classes whose shapes a role path effect redrew."""
 ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
@@ -757,11 +847,20 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
-"""The ops module behind each element method that the model layer reaches by name (DESIGN/structure.md rule 5)."""
+OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
+                                         "css_filters": "svgwriter.ops._filters._css_functions"})
+"""The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
+LAZY_PATTERNS: Final = ("svgwriter.library.patterns._tiling", "svgwriter.library.patterns._textures")
+"""The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
+LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
+"""The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
+LAZY_MARKERS: Final = ("svgwriter.library.markers._diagram",)
+"""The modules registering the built-in markers that load on the first lookup, not with ``svg.markers``."""
+LAZY_SHAPES: Final = ("svgwriter.library.paths._figures",)
+"""The modules registering the built-in shapes that load on the first lookup, not with ``svg.paths``."""
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
 """The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,
@@ -794,6 +893,8 @@ DEFINITION_KEY: Final = "_definition_key"
 LINK_WRAPPER: Final = "_link_wrapper"
 """Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
+ISOLATION_HIDE: Final = "_isolation_hide"
+"""Set on a ``visibility="hidden"`` span that hides characters shown by their isolated copy, not by the author."""
 PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
@@ -805,18 +906,127 @@ HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""
 BUILTIN_EVENTS: Final = {
     "click": "click", "hover": "mouseover", "enter": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
-    "focus": "focusin", "blur": "focusout",
+    "focus": "focusin", "blur": "focusout", "double_click": "dblclick",
     **{name: name for name in ("mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout",
-                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad")},
+                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad", "dblclick",
+                               "mouseenter", "mouseleave")},
 }
-"""The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
+"""The built-in entries of ``svg.registry.event``: each name and the event (SMIL ``begin`` token) it starts on.
+
+All are SVG 1.1 events except ``dblclick``, ``mouseenter`` and ``mouseleave``, DOM events that browsers start SMIL
+on too; ``mouseenter`` and ``mouseleave``, unlike ``mouseover`` and ``mouseout``, ignore the pointer moving between
+an element's children."""
 BUILTIN_EVENT_BACKS: Final = {"hover": "mouseout"}
 """The built-in events that play back: each name and the SVG 1.1 event that reverses its animations."""
+KEY_TIME_DIGITS: Final = 10
+"""Decimals of a key time written for a hold, whose first keyframes sit far below 1."""
+PLAY_BACK_HOLD: Final = 3600.0
+"""Seconds an additive animation played back on an event keeps its end value while waiting for that event,
+so a hover-started move holds until the pointer leaves."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 INLINE_STYLE: Final = "display:inline-block;max-width:100%;overflow:auto;line-height:0"
+SCRUB_TRACK: Final = "data-scrub-track"
+"""Marks a scrub knob (``el.interact.scrub``): ``#id`` of its track. The other ``data-scrub-*`` attributes hold
+the rest of its settings, so copies, notebook outputs (which rename ids) and reopened files keep the scrub."""
+SCRUB_AXIS: Final = "data-scrub-axis"
+"""``x`` or ``y``: the direction a scrub knob travels along its track."""
+SCRUB_BEGIN: Final = "data-scrub-begin"
+"""Seconds of the document clock at the start of a scrub track."""
+SCRUB_DURATION: Final = "data-scrub-duration"
+"""Seconds of the document clock a scrub track covers, from its start."""
+SCRUB_STEPS: Final = "data-scrub-steps"
+"""How many stops a scrub knob snaps to, both ends included; absent for a knob that moves freely."""
+SCRUB_REST: Final = "data-scrub-rest"
+"""Seconds an HTML page holds a scrub at when it opens; absent when the page plays from the start."""
+SCRUB_LOOP: Final = "data-scrub-loop"
+"""Present when what a scrub drives repeats, so the page reads the playing time modulo the track."""
+SCRUB_STOP: Final = "data-scrub-stop"
+"""Marks the script-free stand-in of a scrub (track segments, knob targets, sampled ``<set>`` elements): the
+page script removes them and drives the clock itself."""
+SCRUB_SCRIPT: Final = """<script>
+(() => {
+  for (const knob of document.querySelectorAll("[data-scrub-track]")) {
+    if (knob.hasAttribute("data-scrub-ready")) continue;
+    let root = knob.ownerSVGElement;
+    while (root && root.ownerSVGElement) root = root.ownerSVGElement;
+    if (!root || !root.setCurrentTime) continue;
+    const track = root.querySelector(`[id="${CSS.escape(knob.getAttribute("data-scrub-track").slice(1))}"]`);
+    if (!track) continue;
+    knob.setAttribute("data-scrub-ready", "");
+    for (const node of root.querySelectorAll("[data-scrub-stop]")) node.remove();
+    const vertical = knob.getAttribute("data-scrub-axis") === "y";
+    const begin = parseFloat(knob.getAttribute("data-scrub-begin"));
+    const duration = parseFloat(knob.getAttribute("data-scrub-duration"));
+    const steps = parseInt(knob.getAttribute("data-scrub-steps") || "0", 10);
+    const loop = knob.hasAttribute("data-scrub-loop");
+    const stride = steps > 1 ? 1 / (steps - 1) : 0.05;
+    let share = 0, grip = 0, held = null;
+    const snap = value => {
+      const clamped = Math.min(Math.max(value, 0), 1);
+      return steps > 1 ? Math.round(clamped * (steps - 1)) / (steps - 1) : clamped;
+    };
+    const seek = value => {
+      share = snap(value);
+      root.pauseAnimations();
+      root.setCurrentTime(begin + Math.min(share * duration, duration * (1 - 1e-6)));
+      knob.setAttribute("aria-valuenow", (share * duration).toFixed(3));
+    };
+    const now = () => {
+      if (root.animationsPaused()) return share;
+      const elapsed = Math.max(root.getCurrentTime() - begin, 0);
+      return loop ? (elapsed % duration) / duration : Math.min(elapsed / duration, 1);
+    };
+    const at = event => {
+      const box = track.getBoundingClientRect();
+      return vertical ? (event.clientY - box.top) / box.height : (event.clientX - box.left) / box.width;
+    };
+    const press = (element, offset) => event => {
+      event.preventDefault();
+      event.stopPropagation();
+      held = element;
+      element.setPointerCapture(event.pointerId);
+      grip = offset ? at(event) - now() : 0;
+      knob.focus();
+      seek(at(event) - grip);
+    };
+    const move = event => { if (held) seek(at(event) - grip); };
+    const release = () => { held = null; };
+    knob.addEventListener("pointerdown", press(knob, true));
+    track.addEventListener("pointerdown", press(track, false));
+    for (const element of [knob, track]) {
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerup", release);
+      element.addEventListener("pointercancel", release);
+      element.style.touchAction = "none";
+    }
+    knob.style.cursor = "grab";
+    track.style.cursor = "pointer";
+    knob.setAttribute("tabindex", "0");
+    knob.setAttribute("role", "slider");
+    knob.setAttribute("aria-valuemin", "0");
+    knob.setAttribute("aria-valuemax", String(duration));
+    knob.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
+    knob.addEventListener("keydown", event => {
+      const keys = {ArrowRight: stride, ArrowUp: stride, ArrowLeft: -stride, ArrowDown: -stride};
+      if (event.key in keys) seek(now() + keys[event.key]);
+      else if (event.key === "Home") seek(0);
+      else if (event.key === "End") seek(1);
+      else if (event.key === " " || event.key === "Enter") {
+        if (root.animationsPaused()) root.unpauseAnimations();
+        else root.pauseAnimations();
+      } else return;
+      event.preventDefault();
+    });
+    if (knob.hasAttribute("data-scrub-rest")) seek((parseFloat(knob.getAttribute("data-scrub-rest")) - begin) / duration);
+  }
+})();
+</script>
+"""
+"""The page script of scrubs: drag the knob or press the track to set the document clock, arrow keys to step,
+Space to play or pause. It reads the ``data-scrub-*`` attributes, so one fixed script serves every scrub."""
 ROLE_CLASS_PREFIX: Final = "role-"
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)((?:role|theme)-[\w-]+)")
 """A theme role class (``role-title``) or theme scope class (``theme-dark``) in a ``class`` attribute or a CSS
@@ -865,3 +1075,5 @@ CALLOUT_SHAPE: Final = "speech"
 SHOUT_SPIKES: Final = 16
 BOX_BLUR_SIGMA: Final = 4.0
 GAUSSIAN_REACH: Final = 3
+BUILD_EPOCH: Final = datetime(1980, 1, 1, tzinfo=timezone.utc)
+"""The time stamped on reproducible files when ``SOURCE_DATE_EPOCH`` is not set: the earliest a zip entry can hold."""

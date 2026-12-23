@@ -14,10 +14,10 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
 
-from ._constants import ANIMATION_TAGS, HOVER_STYLE
+from ._constants import ANIMATION_TAGS, HOVER_STYLE, SCRUB_STOP
 from ._errors import ExportLossWarning
 
-__all__ = ["count_animations", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
+__all__ = ["count_animations", "outside_stacklevel", "count_hovers", "count_links", "expecting", "lost", "reported", "reporting",
            "unexpressed_events"]
 
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -161,8 +161,9 @@ def _elements(document: Any) -> Generator[Any, None, None]:
 
 
 def count_animations(document: Any) -> int:
-    """How many SMIL animation elements *document* (or a list of documents) holds."""
-    return sum(1 for element in _elements(document) if getattr(element, "tag", None) in ANIMATION_TAGS)
+    """How many SMIL animation elements *document* (or a list of documents) holds, not counting the stops of scrubs."""
+    return sum(1 for element in _elements(document)
+               if getattr(element, "tag", None) in ANIMATION_TAGS and SCRUB_STOP not in element.attributes)
 
 
 def count_links(document: Any) -> int:
@@ -186,10 +187,10 @@ def unexpressed_events(document: Any) -> list[str]:
 
 
 def _warn(losses: _Losses) -> None:
-    warnings.warn(losses.message(), ExportLossWarning, stacklevel=_outside())
+    warnings.warn(losses.message(), ExportLossWarning, stacklevel=outside_stacklevel())
 
 
-def _outside() -> int:
+def outside_stacklevel() -> int:
     """The ``stacklevel`` of the first caller outside svgwriter, so the warning points at the user's line."""
     frame = sys._getframe(2)
     level = 2

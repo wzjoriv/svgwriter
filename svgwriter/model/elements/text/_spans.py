@@ -34,6 +34,7 @@ if TYPE_CHECKING:
         Direction,
         Display,
         DominantBaseline,
+        FontFamilyLike,
         FontKerning,
         FontStretch,
         FontStyle,
@@ -63,7 +64,7 @@ if TYPE_CHECKING:
 __all__ = ["TRef", "TSpan"]
 
 
-class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, _TextPositioning, tag="tspan", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
+class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, _TextPositioning, tag="tspan", category=Category.TEXT_CONTENT, content_model=ContentModel.MIXED):
     """``<tspan>``: a sub-run of text with its own position or style.
 
     Parameters
@@ -123,7 +124,7 @@ class TSpan(PresentationAttributes, ConditionalAttributes, CoreAttributes, _Text
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,
@@ -284,7 +285,7 @@ class TRef(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreA
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,

@@ -35,14 +35,14 @@ def test_build_runs_once_with_class_size() -> None:
 
 def test_theme_class_attribute_themes_the_built_document() -> None:
     class Night(Scene):
-        theme = "dark"
+        theme = svg.themes.get("default").dark
         width, height = 40, 30
 
         def build(self, doc: svg.Document) -> None:
             self.title = doc.text("Hi", x=4, y=20).as_role("title")
 
     night = Night()
-    assert night.document.theme.name == "dark"
+    assert night.document.theme.label == "Default Dark"
     view_box = night.document.root.get("viewBox")
     assert view_box is not None and view_box.width == 40
     with svg.themes.get("paper"):
@@ -83,7 +83,7 @@ def test_notebook_display_is_the_animated_svg() -> None:
 def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     with pytest.raises(FFmpegNotFoundError):
-        Orbit().save(ffmpeg="no-such-ffmpeg-xyz")
+        Orbit().save(encoder=svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz"))
     if shutil.which("ffmpeg"):
         assert Orbit().save() == Path("Orbit.mp4") and (tmp_path / "Orbit.mp4").stat().st_size > 0
         assert Orbit().save("frames.png", renderer="raster").name == "frames_%04d.png"

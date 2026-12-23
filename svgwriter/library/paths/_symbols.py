@@ -15,7 +15,6 @@ from ...model.units.lengths import Length
 from ..registry import shape
 from ._callouts import Outline, outline_data
 from ._constants import (
-    CALLOUT_RADIUS,
     CROSS_THICKNESS_RATIO,
     HEART_CURVES,
     HEART_MIDLINE,
@@ -117,7 +116,7 @@ def callout(
     corner_radius: NumbersLike = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 15, "width": 80, "height": 40, "tail": (25, 85)})
 def callout(
     x: float,
     y: float,
@@ -126,7 +125,7 @@ def callout(
     *,
     tail: tuple[float, float],
     shape: str | Outline = CALLOUT_SHAPE,
-    corner_radius: float = CALLOUT_RADIUS,
+    corner_radius: float | None = None,
     **kwargs: Any,
 ) -> Path:
     """Build a speech bubble whose tail points at *tail*.
@@ -142,11 +141,14 @@ def callout(
     shape : str or callable, optional
         The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),
         ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),
-        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function
+        ``"shout"`` (a jagged burst), ``"oval"`` (an ellipse), ``"pointer"`` (a needle of a tail),
+        ``"tag"`` (the side toward the tail narrows to a point), ``"wavy"`` (a wavy edge), another name in
+        ``svg.registry.callout``, or a function
         ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.
         Defaults to ``"speech"``.
     corner_radius : float, optional
-        Radius of the body's corners, for the outlines that round them. Defaults to 8.0.
+        Radius of the body's corners, for the outlines that round them. Defaults to None, the theme's
+        ``callout.radius`` dimension (8 in ``default``).
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.
 
@@ -173,6 +175,10 @@ def callout(
     >>> str(callout(0, 0, 100, 40, tail=(20, 70), shape="thought").d).count("Z")
     4
     """
+    if corner_radius is None:
+        from ...model.theme.theme import Theme
+
+        corner_radius = float(Theme.current().dimensions["callout.radius"])
     return Path(outline_data(shape, BBox(x, y, width, height), (tail[0], tail[1]), corner_radius), **kwargs)
 
 
@@ -294,7 +300,7 @@ def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float
     return top_left * factor, top_right * factor, bottom_right * factor, bottom_left * factor
 
 
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 25, "width": 80, "height": 50, "corner_radius": 12})
 def rounded_rect(x: float, y: float, width: float, height: float, *,
                  corner_radius: RadiusLike = 0, **kwargs: Any) -> Path:
     """Build a rectangle with round corners, each corner its own radius if you like.

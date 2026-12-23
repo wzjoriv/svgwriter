@@ -42,7 +42,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
-| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams-and-office.md#drawio)) |
+| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
 | HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
@@ -56,10 +56,10 @@ print(svg.formats.writers(), svg.formats.readers())
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | — | ✓ | drawn by `d2` |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs ffmpeg: `doc.save("x.mp4")` and `to_video()` render the animation, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
-work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
+work from a flattened copy of the drawing; [Diagrams and Office files](#pictures-where-an-effect-has-no-shape)
 says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
 
 Options are checked before anything is written or read. A misspelled name raises `TypeError` with the
@@ -176,13 +176,46 @@ shapes; rasters give one `<image>` (the first frame of an animation). Reading a 
 again in the same format gives the same drawing.
 
 PowerPoint keeps SMIL as slide effects; the table of what carries over is under
-[Slide effects](diagrams-and-office.md#slide-effects).
+[Slide effects](office.md#slide-effects).
 
 PowerPoint and Word place pictures by their bounding box, so a rotated or skewed image comes out upright, and
 group opacity is multiplied into each shape's own transparency. A radial gradient becomes a
 PowerPoint path gradient centered on the gradient's center, which matches circles and differs on
 ellipses. Excalidraw writes every outline as a `line` element, with Excalidraw's own dash pattern;
 its elements have no holes, so the inside of a ring or of a letter such as "o" comes out filled.
+
+## Pictures where an effect has no shape
+
+TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats work from a flattened copy of the
+drawing: transforms, clipping, patterns and markers are worked into the shapes themselves. Masks and
+filters cannot be. PowerPoint, Word, Excalidraw, draw.io and EPS draw an element with a filter or mask as a
+picture of how it looks, placed over the element's painted area (a drop shadow's picture is larger than
+its shape); everything else stays editable. `save(..., fallback="drop")` keeps those elements as shapes
+without the effect instead, exactly as before, and `dpi=` sets the pictures' resolution (192 by default).
+Text stays editable text, so a filter on text (a neon glow) is dropped.
+
+- **Excalidraw** embeds each picture as an image element with its file.
+- **draw.io** embeds each picture as an image cell.
+- **EPS** writes it as a masked image (PostScript level 3). PostScript has no transparency, so pixels
+  under half opaque, such as most of a soft shadow, are left out, and what lies beneath shows through.
+- **TikZ**, **DXF**, **HPGL** and **G-code** cannot hold pictures, so they keep the shapes without the
+  effect and the report says so: `dxf: 1 filter dropped; 1 mask dropped (this format cannot hold
+  pictures to draw them)`.
+- **PDF** draws filters and masks itself, as pixels where needed, so it needs no fallback.
+
+`el.to_image(scale=...)` turns any element into a picture by hand.
+
+Each export says what it changed in one `svg.errors.ExportLossWarning`, grouped and counted: pictures,
+dropped text effects, animations PowerPoint can't play and hover interactions (shown in their resting
+state), for example `pptx: 1 element with filters or masks drawn as an image (fallback='drop' keeps it as
+shapes); 2 hover interactions dropped (resting state)`.
+
+```python
+card = svg.Document(width=200, height=100)
+card.rect(10, 10, 80, 50, rx=8, fill="teal", filter=svg.filters.drop_shadow())
+# card.save("card.pptx")                   # the shadowed card becomes a picture
+# card.save("card.pptx", fallback="drop")  # an editable card without its shadow
+```
 
 ## CAD, plotters and machines
 
@@ -320,12 +353,14 @@ through the `svgwriter.size` entry-point group (see [Write an extension](extendi
 
 | Kind | Names |
 |---|---|
-| Paper (mm) | `a0` to `a6` |
-| Paper (in) | `letter`, `legal`, `tabloid`, `business-card` |
-| Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-720p`, `video-1080p`, `youtube-thumbnail` |
-| Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image` |
-| Devices (px) | `phone` (360 x 760), `desktop` (1280 x 800), the default screens of `svg.frames.phone` and `svg.frames.browser` |
-| Icons (px) | `favicon`, `apple-touch-icon`, `icon` |
+| Paper (mm) | `a0` to `a7`, `b4`, `b5`, `business-card-eu`, `envelope-dl`, `envelope-c5` |
+| Paper (in) | `letter`, `legal`, `tabloid`, `executive`, `half-letter`, `business-card`, `postcard`, `envelope-10` |
+| Photos and posters (in) | `photo-4x6`, `photo-5x7`, `photo-8x10`, `poster-18x24`, `poster-24x36` |
+| Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-480p`, `video-720p`, `video-1080p`, `video-1440p`, `video-4k`, `youtube-thumbnail` |
+| Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image`, `youtube-banner`, `facebook-cover`, `x-post`, `x-header`, `linkedin-post`, `linkedin-banner`, `pinterest-pin` |
+| Web ads (px) | `ad-leaderboard` (728 x 90), `ad-rectangle` (300 x 250), `ad-skyscraper` (160 x 600), `ad-mobile-banner` (320 x 50) |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
+| Icons (px) | `favicon` (32), `apple-touch-icon` (180), `android-icon` (192), `icon` (512), `app-store-icon` (1024) |
 
 `svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names
 (`size = "instagram-story"`), and [project files](projects.md) use them for `size`.
@@ -356,8 +391,53 @@ the page option is `None` (`page=None` for PDF, `slide=None` for PowerPoint); `D
 one page and `Document.open_all` reads every page, or wraps a single-page file in a list of one.
 
 Physical sizes, `dpi=` and `units_per_inch=` are in [Print and color](print-and-color.md);
-diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) and Office files are in
-[Diagrams and Office files](diagrams-and-office.md).
+diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) are in [Diagrams and graphs](diagrams.md), and
+PowerPoint, Word and Excel files in [PowerPoint, Word and Excel](office.md).
+
+## HTML pages
+
+`doc.save("page.html")` writes a standalone page with the drawing inline. The SVG stays static;
+interaction is attached by the page, by element id:
+
+```python
+# doc.save("page.html", title="Demo", css="#logo:hover { opacity: 0.7 }",
+#          handlers={"logo": {"click": "this.style.fill = 'red'"}})
+```
+
+Opening an HTML file reads its first inline `<svg>`.
+
+## Logos and app icons
+
+Keep a logo as a Python function with variants and generate every asset from it. Output is deterministic,
+so regenerating and comparing bytes tells whether checked-in assets are stale.
+
+```python
+import svgwriter as svg
+
+def logo(theme: svg.Theme | str = "default", color_scheme: str | None = None) -> svg.Document:
+    chosen = svg.Theme.of(theme)
+    palette = (chosen if color_scheme is None else chosen.side(color_scheme)).palette
+    doc = svg.Document(root=svg.Svg(view_box=(-50, -50, 100, 100)))
+    doc.rect(-50, -50, 100, 100, rx=22, fill=palette.primary)
+    doc.path(fill="none", stroke=palette.on_primary, stroke_width=12).move_to(-22, 18).line_to(0, -24).line_to(22, 18)
+    return doc
+
+light = logo()
+for size in (16, 32, 64, 256):
+    light.save(f"logo-{size}.png", pixels=size, padding=4)
+light.save("favicon.ico", sizes=(16, 32, 48))
+light.save("logo.icns")
+logo(color_scheme="dark").save("logo-dark.svg")
+```
+
+Variants are themes and their sides ([Themes](themes.md)): `logo(color_scheme="dark")`, `logo("mono")`, or any
+`svg.themes.get("default").replace(palette={...})`. `tutorial/12_capstone/02_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
+asset set.
+
+As a project, `svgwriter new brand --preset logo` starts the same idea: `logo(doc)` draws the mark once, and
+`svgwriter build` writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon `.ico`, the macOS
+`.icns` and a web app manifest colored from `theme.toml` (see [Projects](projects.md#presets)).
+`svgwriter new set --preset icons` does the same for an icon set: one SVG per icon and a sprite.
 
 ## Your own formats
 
@@ -417,15 +497,3 @@ svg.registry.format.unregister("dots")
 
 `svg.formats.get("png").option_names()` lists a format's write options (`option_names("read")` its read
 options). Reading a write-only format (`.xlsx`) or writing a read-only one (`.md`, `.dot`) says so by name.
-
-## HTML pages
-
-`doc.save("page.html")` writes a standalone page with the drawing inline. The SVG stays static;
-interaction is attached by the page, by element id:
-
-```python
-# doc.save("page.html", title="Demo", css="#logo:hover { opacity: 0.7 }",
-#          handlers={"logo": {"click": "this.style.fill = 'red'"}})
-```
-
-Opening an HTML file reads its first inline `<svg>`.

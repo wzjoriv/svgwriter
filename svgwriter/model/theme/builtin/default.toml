@@ -1,0 +1,341 @@
+# The default theme, and the standard set every theme starts from: it declares every key, and the component
+# fragments it includes declare theirs. A theme file holds only what it changes over the theme it extends.
+# The other built-in themes are files beside this one, in the same format.
+
+name = "default"
+label = "Default"
+include = ["library/charts/theme.toml", "library/mockups/theme.toml", "library/code/theme.toml", "library/ui/theme.toml",
+           "library/graphs/theme.toml", "library/geo/theme.toml", "model/layout/theme.toml"]
+
+[palette]
+background = "#ffffff"
+foreground = "#1f2933"
+surface = "#f4f6f8"
+primary = "#0f766e"
+secondary = "#4f46e5"
+accent = "#fbbf24"
+success = "#15803d"
+warning = "#b45309"
+error = "#b91c1c"
+border = "=mix({palette.foreground}, {palette.background}, 0.7)"
+muted = "=mix({palette.foreground}, {palette.background}, 0.25)"
+shadow = "=alpha({palette.foreground}, 0.2)"
+on_primary = "=readable({palette.primary}, {palette.background}, {palette.foreground})"
+link = "{palette.secondary}"
+series_1 = "{palette.primary}"
+series_2 = "{palette.secondary}"
+series_3 = "{palette.accent}"
+series_4 = "{palette.error}"
+series_5 = "{palette.success}"
+series_6 = "{palette.warning}"
+series_7 = "=mix({palette.primary}, {palette.background}, 0.45)"
+series_8 = "=mix({palette.secondary}, {palette.background}, 0.45)"
+
+[fonts]
+family = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
+monospace = "Consolas, Menlo, 'DejaVu Sans Mono', monospace"
+
+[fonts.sizes]
+text = 14.0
+title = 24.0
+subtitle = 18.0
+caption = 11.0
+
+[fonts.weights]
+regular = 400
+bold = 700
+
+[fonts.scale]
+base = 14.0
+ratio = 1.25
+
+[motion]
+duration = 1.0
+easing = "linear"
+stagger = 0.2
+
+# Base sizes the component dimensions refer to; change one to change everything built on it.
+[dimensions]
+radius = 8
+padding = 12
+gap = 8
+line_height = 1.2
+
+[roles.card]
+fill = "{palette.surface}"
+stroke = "=mix({palette.border}, {palette.surface}, 0.4)"
+stroke-width = 1.0
+rx = "{dimensions.radius}"
+effect = {name = "elevation", level = 1}
+
+[roles.raised]
+fill = "{palette.surface}"
+stroke = "=mix({palette.border}, {palette.surface}, 0.4)"
+stroke-width = 1.0
+rx = "{dimensions.radius}"
+effect = {name = "elevation", level = 2}
+
+[roles.overlay]
+fill = "{palette.background}"
+stroke = "=mix({palette.border}, {palette.background}, 0.4)"
+stroke-width = 1.0
+rx = "{dimensions.radius}"
+effect = {name = "elevation", level = 3}
+
+[roles.background]
+fill = "{palette.background}"
+stroke = "none"
+
+[roles.surface]
+fill = "{palette.surface}"
+stroke = "none"
+
+[roles.box]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles.shape]
+fill = "{palette.primary}"
+stroke = "none"
+
+[roles.accent]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles.shadow]
+fill = "{palette.shadow}"
+stroke = "none"
+
+[roles.outline]
+fill = "none"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles.line]
+fill = "none"
+stroke = "{palette.primary}"
+stroke-width = 2.0
+
+[roles.grid]
+fill = "none"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles.dot]
+fill = "{palette.accent}"
+stroke = "{palette.primary}"
+stroke-width = 1.0
+
+[roles.pattern]
+fill = "{palette.primary}"
+stroke = "none"
+
+[roles."filter.shadow"]
+flood-color = "{palette.shadow}"
+
+[roles."filter.ink"]
+flood-color = "{palette.foreground}"
+
+[roles.ink]
+stroke = "{palette.foreground}"
+
+[roles.scope]
+fill = "{palette.foreground}"
+color = "{palette.foreground}"
+
+[roles."arrow.line"]
+fill = "none"
+stroke = "{palette.foreground}"
+stroke-width = 2.0
+
+[roles."arrow.head"]
+fill = "{palette.foreground}"
+stroke = "none"
+
+[roles.text]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.text}"
+font-weight = "{fonts.weights.regular}"
+
+[roles.title]
+fill = "{palette.primary}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.title}"
+font-weight = "{fonts.weights.bold}"
+
+[roles.subtitle]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.subtitle}"
+font-weight = "{fonts.weights.regular}"
+
+[roles.caption]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.caption}"
+font-weight = "{fonts.weights.regular}"
+
+[roles.code]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.monospace}"
+font-size = "{fonts.sizes.text}"
+font-weight = "{fonts.weights.regular}"
+
+[roles.label]
+fill = "{palette.on_primary}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.sizes.text}"
+font-weight = "{fonts.weights.bold}"
+
+[roles.body]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.scale.base}"
+font-weight = "{fonts.weights.regular}"
+
+[roles."heading.1"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} * {fonts.scale.ratio} * {fonts.scale.ratio} * {fonts.scale.ratio} * {fonts.scale.ratio}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."heading.2"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} * {fonts.scale.ratio} * {fonts.scale.ratio} * {fonts.scale.ratio}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."heading.3"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} * {fonts.scale.ratio} * {fonts.scale.ratio}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."heading.4"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} * {fonts.scale.ratio}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."heading.5"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.scale.base}"
+font-weight = "{fonts.weights.bold}"
+
+[roles."heading.6"]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} / ({fonts.scale.ratio})"
+font-weight = "{fonts.weights.bold}"
+
+[roles.quote]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.scale.base}"
+font-weight = "{fonts.weights.regular}"
+font-style = "italic"
+
+[roles.list]
+fill = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.scale.base}"
+font-weight = "{fonts.weights.regular}"
+
+[roles.link]
+fill = "{palette.link}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "{fonts.scale.base}"
+font-weight = "{fonts.weights.regular}"
+text-decoration = "underline"
+
+[roles.footnote]
+fill = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+font-size = "={fonts.scale.base} / ({fonts.scale.ratio})"
+font-weight = "{fonts.weights.regular}"
+
+[roles.success]
+fill = "{palette.success}"
+stroke = "none"
+
+[roles.warning]
+fill = "{palette.warning}"
+stroke = "none"
+
+[roles.error]
+fill = "{palette.error}"
+stroke = "none"
+
+[dark]
+label = "Default Dark"
+
+[dark.palette]
+background = "#111827"
+foreground = "#e5e7eb"
+surface = "#1f2937"
+primary = "#99f6e4"
+secondary = "#a5b4fc"
+accent = "#b45309"
+success = "#4ade80"
+warning = "#fbbf24"
+error = "#f87171"
+on_primary = "#042f2e"
+shadow = "#00000099"
+
+[dark.roles.accent]
+effect = {name = "glow", radius = 3, color = "{palette.accent}", opacity = 0.45}
+
+[schema.palette]
+background = {kind = "color", core = true, note = "Page ground; most roles derive from it and foreground"}
+foreground = {kind = "color", core = true, note = "Text and lines"}
+surface = {kind = "color", core = true, note = "Raised areas: boxes, cards, code blocks"}
+primary = {kind = "color", core = true, note = "Brand color: shapes, lines, titles, the first chart series"}
+secondary = {kind = "color", core = true, note = "Second brand color and links"}
+accent = {kind = "color", core = true, note = "Highlights and dots"}
+success = {kind = "color", core = true, note = "Status: success"}
+warning = {kind = "color", core = true, note = "Status: warning"}
+error = {kind = "color", core = true, note = "Status: error"}
+border = {kind = "color", note = "Outlines and grids, between foreground and background"}
+muted = {kind = "color", note = "Secondary text: captions, axes, gutters"}
+shadow = {kind = "color", note = "Shadow color of elevated roles"}
+on_primary = {kind = "color", note = "Text on primary: the more readable of background and foreground"}
+link = {kind = "color", note = "Links"}
+series_1 = {kind = "color", note = "Chart series colors; later series reuse them in turn"}
+series_2 = {kind = "color", note = "Chart series 2"}
+series_3 = {kind = "color", note = "Chart series 3"}
+series_4 = {kind = "color", note = "Chart series 4"}
+series_5 = {kind = "color", note = "Chart series 5"}
+series_6 = {kind = "color", note = "Chart series 6"}
+series_7 = {kind = "color", note = "Chart series 7, a tint of primary"}
+series_8 = {kind = "color", note = "Chart series 8, a tint of secondary"}
+
+[schema.motion]
+duration = {kind = "duration", above = 0, note = "Seconds an animation preset takes when the call gives none"}
+easing = {kind = "choice", choices = ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"], note = "Timing curve of animation presets"}
+stagger = {kind = "duration", min = 0, note = "Seconds between the starts of staggered animations"}
+
+[schema.dimensions]
+radius = {kind = "length", min = 0, core = true, note = "Corner radius of cards and callouts; code blocks round 2 less"}
+padding = {kind = "length", min = 0, core = true, note = "Space inside code blocks"}
+gap = {kind = "length", min = 0, core = true, note = "Space between parts: axis titles, legend entries"}
+line_height = {kind = "number", above = 0, core = true, note = "Distance between the baselines of text block lines, in font sizes"}

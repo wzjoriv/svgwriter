@@ -17,17 +17,24 @@ doc.save("badge.png", scale=3)
 ```
 
 New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`tutorial/index`; {doc}`development/key-ideas` explains the ideas the API is built on.
-Looking for something specific:
+The guides are grouped by task: {doc}`sections/drawing`, {doc}`sections/text`, {doc}`sections/color`,
+{doc}`sections/layout`, {doc}`sections/motion`, {doc}`sections/data`, {doc}`sections/output` and
+{doc}`guides/extending/index`. Looking for something specific:
 
-- reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
-- bar, line, pie and other charts: {doc}`guides/charts` (`svg.charts`)
+- adding, finding, reordering and removing elements (`doc.find`, `el.remove()`): {doc}`guides/documents`
+- lines that follow the shapes they join (`doc.line(a, b)`): [Connectors](guides/documents.md#connectors)
+- seeing a drawing while you work (`doc.show()`): {doc}`guides/show`
 - millimeters, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
-- adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`
-- lines that follow the shapes they join (`doc.line(a, b)`): {doc}`guides/documents`
-- icons (`svg.icon`), device frames (`svg.frames`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
-  {doc}`guides/frames`, {doc}`guides/3d`
-- shapes, icons, frames, layouts and components side by side:
-  [Shapes, icons, frames and components](guides/components.md#shapes-icons-frames-and-components)
+- a dark version of a drawing, or one card in another theme (`color_scheme="dark"`): {doc}`guides/themes`
+- reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
+- buttons, badges, switches, progress bars, tables and other interface pieces (`svg.ui`): {doc}`guides/ui`
+- icons (`svg.icon`), device and window mockups (`svg.mockups`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
+  {doc}`guides/mockups`, {doc}`guides/3d`
+- shapes, icons, mockups, layouts and components side by side:
+  [Shapes, icons, mockups and components](guides/components.md#shapes-icons-mockups-and-components)
+- bar, line, pie and other charts: {doc}`guides/charts` (`svg.charts`); graphs and maps: {doc}`guides/diagrams`,
+  [Maps and geometry](guides/python-objects.md#maps-and-geometry)
+- PowerPoint slides and Word documents: {doc}`guides/office`; files for a print shop: {doc}`guides/print-and-color`
 - every class and function: {doc}`reference/index`; the command line: {doc}`development/cli`;
   everything you can register: {doc}`development/registries`
 
@@ -55,8 +62,12 @@ tutorial/*/index
 :maxdepth: 2
 
 sections/drawing
-sections/output
+sections/text
+sections/color
+sections/layout
 sections/motion
+sections/data
+sections/output
 guides/extending/index
 ```
 

@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
 import re
+import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -17,14 +19,17 @@ from typing import TYPE_CHECKING, Any
 
 from .._backend import lazy_backend
 from .._constants import FONT_CACHE
+from .._generation import generation
 from ._font_constants import (
     BASE64_MARKER,
     DATA_URI,
     FACE_DESCRIPTOR,
     FACE_RULE,
     FACE_SOURCE,
+    FACES_KEPT,
     FILE_URL,
     STYLES,
+    WEB_FONT_TAGS,
 )
 from ._font_match import FaceStyle, describe
 
@@ -48,9 +53,9 @@ class DocumentFaces:
 
 NO_FACES: DocumentFaces = DocumentFaces()
 DOCUMENT_FACES: ContextVar[DocumentFaces | None] = ContextVar("svgwriter_document_faces", default=None)
+"""The faces of the document being drawn; None outside :func:`document_fonts`."""
 FACES_ROOT: ContextVar[Element | None] = ContextVar("svgwriter_document_faces_root", default=None)
 """The root whose faces are in effect, so a nested block for it does not read its style sheets again."""
-"""The faces of the document being drawn; None outside :func:`document_fonts`."""
 
 
 def document_faces() -> DocumentFaces:
@@ -127,6 +132,8 @@ def _read(address: str, folder: str | None) -> bytes | None:
 def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     """The skia typeface and content digest of a font address, or None when it cannot be read."""
     blob = _read(address, folder)
+    if blob and blob[:4] in WEB_FONT_TAGS:
+        blob = _unpacked(blob)
     if not blob:
         return None
     typeface = sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(blob))
@@ -135,7 +142,37 @@ def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     return typeface, hashlib.blake2b(blob, digest_size=16).hexdigest()
 
 
+def _unpacked(blob: bytes) -> bytes | None:
+    """The OpenType font inside a WOFF or WOFF2 file, which skia cannot read; None (with a warning) without fontTools."""
+    from .._platform import missing
+
+    try:
+        from fontTools.ttLib import TTFont
+
+        font = TTFont(io.BytesIO(blob))
+        font.flavor = None
+        unpacked = io.BytesIO()
+        font.save(unpacked)
+    except ImportError:
+        warnings.warn(str(missing(WEB_FONT_TAGS[blob[:4]], "reading WOFF and WOFF2 fonts")), stacklevel=2)
+        return None
+    except Exception:
+        return None
+    return unpacked.getvalue()
+
+
 def _faces(root: Element) -> DocumentFaces:
+    """The faces of *root*'s style sheets, read again only once the tree has changed."""
+    marker = generation()
+    kept = root.__dict__.get(FACES_KEPT)
+    if kept is not None and kept[0] is marker:
+        return kept[1]
+    faces = _read_faces(root)
+    root.__dict__[FACES_KEPT] = (marker, faces)
+    return faces
+
+
+def _read_faces(root: Element) -> DocumentFaces:
     from ...model.elements.structure import StyleTag
 
     source = root.__dict__.get("_source_path")

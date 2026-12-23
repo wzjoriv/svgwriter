@@ -11,14 +11,15 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 import numpy as np
 
 from ..._internal._component_behavior import redraw
+from ..._internal._roles import themed_role
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ...model.pathdata import BBox
 from ._constants import PLACED, PLOT
 from ._data import is_pandas, plain, times_of, values_of
-from ._frame import Axes, Frame
 from ._parts import Legend
-from ._style import box, role, series_role
+from ._plot_area import Axes, PlotArea
+from ._style import box, series_role
 
 if TYPE_CHECKING:
     from ...model.color import Color
@@ -51,9 +52,9 @@ builtin_format = format
 def paint(element: Element, index: int, kind: str, highlight: set[int] | None, colors: Sequence[Any] | None,
           *, edge: bool = False, start: int = 0) -> Element:
     """Give series *index* its theme role (color slot ``start + index``), or its color from *colors* when given."""
-    role(element, series_role(index, kind, highlight) if highlight else series_role(start + index, kind))
+    themed_role(element, series_role(index, kind, highlight) if highlight else series_role(start + index, kind))
     if edge:
-        role(element, "chart.edge")
+        themed_role(element, "chart.edge")
     if colors:
         color: Color | Any = colors[index % len(colors)]
         element.set("stroke" if kind == "line" else "fill", color)
@@ -61,10 +62,10 @@ def paint(element: Element, index: int, kind: str, highlight: set[int] | None, c
 
 
 class PlotLayer(Group):
-    """What a plot draws from: the axes a layer wants and its marks on a fitted frame.
+    """What a plot draws from: the axes a layer wants and its marks on a fitted area.
 
     Charts with axes and annotations are layers; :class:`~svgwriter.charts.Plot` merges the axes of its
-    layers and draws each on the shared frame.
+    layers and draws each on the shared area.
 
     Examples
     --------
@@ -129,11 +130,11 @@ class PlotLayer(Group):
             return None
         return cast("PlotLayer", plot)
 
-    def _place(self, plot: PlotLayer, frame: Frame, start: int) -> None:
-        """Join *plot* and draw only the marks on its *frame*, the first series in color slot *start*."""
+    def _place(self, plot: PlotLayer, area: PlotArea, start: int) -> None:
+        """Join *plot* and draw only the marks on its *area*, the first series in color slot *start*."""
         fields = cast("dict[str, Any]", self.__dict__)
         fields[PLOT] = weakref.ref(plot)
-        fields[PLACED] = (frame, start)
+        fields[PLACED] = (area, start)
         try:
             self.redraw()
         finally:
@@ -147,7 +148,7 @@ class PlotLayer(Group):
         self.redraw()
 
     def _placed(self) -> list[Element] | None:
-        """The marks on the plot's frame while a plot draws the layer, else None."""
+        """The marks on the plot's area while a plot draws the layer, else None."""
         placed = cast("dict[str, Any]", self.__dict__).get(PLACED)
         return None if placed is None else self._marks(*placed)
 
@@ -168,8 +169,8 @@ class PlotLayer(Group):
         """Space the marks need above and right of the plot area (value labels)."""
         return 0.0, 0.0
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
-        """The marks on *frame*, the first series in color slot *start*."""
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
+        """The marks on *area*, the first series in color slot *start*."""
         raise NotImplementedError
 
     def series_names(self) -> list[str]:
@@ -219,7 +220,7 @@ class Chart(PlotLayer):
             return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
         return {"series": Group(*drawn)}
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         """The box a layout gives the chart: its plain size."""
         return box(self, float(self.width), float(self.height))
 
@@ -278,8 +279,8 @@ class Chart(PlotLayer):
         x, y = self._axes()
         assert x is not None and y is not None
         top, room = self._room()
-        frame = Frame.fit(float(self.width), float(self.height), x, y, top=top, room=room)
-        return frame.axes(x, y) + self._marks(frame, 0)
+        area = PlotArea.fit(float(self.width), float(self.height), x, y, top=top, room=room)
+        return area.axes(x, y) + self._marks(area, 0)
 
 
 def nan_range(values: np.ndarray, *, include_zero: bool = False) -> tuple[float, float]:

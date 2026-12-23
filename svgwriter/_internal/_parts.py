@@ -11,15 +11,22 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any, cast
 
-__all__ = ["EDITS", "OWN_PARTS", "PARTS", "Parts", "adopt", "apply_edits", "assembled", "capture", "fill", "part_map",
-           "saved_edits"]
+from ._constants import ANIMATION_TAGS
+from ._generation import attributes_stamp, generation
+
+__all__ = ["BASE", "DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "SAME", "Parts", "adopt", "apply_edits",
+           "assembled", "capture", "edited", "fill", "part_map", "remember", "saved_edits", "unscoped"]
 
 PARTS = "_component_parts"
 """Instance field: the named parts drawn last, by name."""
 EDITS = "_component_part_edits"
 """Instance field: each edited part's changed attributes (a removed one maps to None)."""
-_BASE = "_component_part_base"
+BASE = "_component_part_base"
 """Instance field: each named part's attributes as drawn, to tell the edits apart."""
+DRAWN = "_component_drawn"
+"""Instance field: the generation and fingerprint of the drawn content, taken after each draw (see :func:`remember`)."""
+EDITED = "edited"
+"""The :data:`DRAWN` value of a copy of a component whose drawing had been edited."""
 OWN_PARTS = "_own_parts"
 """Method an element may define to make its parts its own children before they are read or edited (an icon
 turning its linked clone into an unlinked one)."""
@@ -46,7 +53,7 @@ def part_map(element: Any) -> dict[str, Any]:
 def capture(element: Any) -> None:
     """Record how each named part differs from how it was drawn."""
     edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
-    base: dict[str, dict[str, Any]] = element.__dict__.get(_BASE, {})
+    base: dict[str, dict[str, Any]] = element.__dict__.get(BASE, {})
     for name, part in element.__dict__.get(PARTS, {}).items():
         if name not in base:
             continue
@@ -84,7 +91,7 @@ def adopt(element: Any, named: Mapping[str, Any]) -> None:
     """Make *named* (children already in *element*) its named parts, as drawn, and apply its edits to them."""
     edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
     element.__dict__[PARTS] = dict(named)
-    element.__dict__[_BASE] = {name: dict(part.attributes) for name, part in named.items()}
+    element.__dict__[BASE] = {name: dict(part.attributes) for name, part in named.items()}
     for name, change in edits.items():
         part = named.get(name)
         if part is None:
@@ -95,6 +102,65 @@ def adopt(element: Any, named: Mapping[str, Any]) -> None:
             else:
                 part.set(key, value)
 
+
+def _fingerprint(element: Any) -> list[Any]:
+    """Each drawn node of *element* with its attribute stamp, and its text, in a fixed order.
+
+    A named part stands for itself only (its own edits are kept as part edits); a layout's children keep
+    their attributes but the transform the layout places them with, and its box is left out, as are
+    animations (parameter animations add them to drawn parts and keep them across redraws).
+    """
+    named = {id(part) for part in element.__dict__.get(PARTS, {}).values()}
+    found: list[Any] = []
+    pending = [element]
+    while pending:
+        node = pending.pop()
+        frame = getattr(node, "_is_frame", None)
+        for child in node.children:
+            if isinstance(child, str):
+                found.append(child)
+                continue
+            if child.tag in ANIMATION_TAGS or frame is not None and frame(child):
+                continue
+            found.append(child)
+            if id(child) in named:
+                found.append(None)
+            elif frame is not None:
+                found.append({key: value for key, value in child.attributes.items() if key != "transform"})
+            else:
+                found.append(attributes_stamp(child.attributes))
+            pending.append(child)
+    return found
+
+
+def _same(before: Any, now: Any) -> bool:
+    if before is now:
+        return True
+    if isinstance(before, str) or isinstance(before, dict) and isinstance(now, dict) and before.keys() == now.keys():
+        try:
+            return bool(before == now)
+        except (TypeError, ValueError):  # values such as arrays that don't compare as one truth value
+            return False
+    return False
+
+
+def remember(element: Any) -> None:
+    """Take the fingerprint of *element*'s drawn content, so :func:`edited` can tell it was changed since."""
+    element.__dict__[DRAWN] = (generation(), _fingerprint(element))
+
+
+def edited(element: Any) -> bool:
+    """Whether *element*'s drawn content changed since its last draw (named parts' own attributes aside)."""
+    taken = element.__dict__.get(DRAWN)
+    if taken is None:
+        return False
+    if isinstance(taken, str):
+        return True
+    marker, before = taken
+    if marker is generation():
+        return False
+    now = _fingerprint(element)
+    return len(now) != len(before) or not all(_same(old, new) for old, new in zip(before, now, strict=True))
 
 def apply_edits(element: Any, edits: Mapping[str, Mapping[str, Any]]) -> None:
     """Apply saved part edits to *element*'s named parts, keeping them as its edits."""
@@ -136,14 +202,35 @@ def _assembly() -> type:
 _ASSEMBLY: type | None = None
 
 
+def unscoped(key: str, value: Any, drawn: Mapping[str, Any]) -> Any:
+    """*value* of attribute *key* without the theme scope classes writing adds (``theme-dark``), or :data:`SAME`
+    when only those classes made it differ from the *drawn* attributes."""
+    from ._constants import SCOPE_CLASS_PREFIX
+
+    if key != "class" or not isinstance(value, str) or SCOPE_CLASS_PREFIX not in value:
+        return value
+    kept = " ".join(name for name in value.split() if not name.startswith(SCOPE_CLASS_PREFIX))
+    return SAME if kept == str(drawn.get("class") or "") else kept or None
+
+
+SAME: Any = object()
+"""What :func:`unscoped` returns for a value that is the drawn one once the scope classes are left out."""
+
+
 def saved_edits(element: Any) -> dict[str, Any]:
-    """The part edits as data (attribute values written as SVG text), for saving."""
+    """The part edits as data (attribute values written as SVG text), for saving.
+
+    Theme scope classes a document adds to role elements while it is written are not edits.
+    """
     capture(element)
+    base: dict[str, dict[str, Any]] = element.__dict__.get(BASE, {})
     out: dict[str, Any] = {}
     for name, change in element.__dict__.get(EDITS, {}).items():
-        out[name] = {
-            key: value if value is None or isinstance(value, (str, int, float)) else str(value)
-            for key, value in change.items()}
+        kept = {key: unscoped(key, value, base.get(name, {})) for key, value in change.items()}
+        kept = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
+                for key, value in kept.items() if value is not SAME}
+        if kept:
+            out[name] = kept
     return out
 
 
@@ -226,7 +313,7 @@ class Parts:
         """
         owner = self._owner
         edits = owner.__dict__.setdefault(EDITS, {})
-        owner.__dict__[_BASE] = {}
+        owner.__dict__[BASE] = {}
         if name is None:
             edits.clear()
         else:

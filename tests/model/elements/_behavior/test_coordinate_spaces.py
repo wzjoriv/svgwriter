@@ -260,8 +260,11 @@ def test_same_space_paths_and_relative_offsets_write_the_given_numbers() -> None
     assert str(path.d) == "M5 5 L10 10 l5 5"
 
 
-def test_view_box_in_svg_spelling_is_kept() -> None:
-    assert svg.Svg(viewBox="0 0 5 5").view_box == svg.Svg(view_box="0 0 5 5").view_box
+def test_view_box_in_svg_spelling_names_the_parameter() -> None:
+    with pytest.raises(TypeError) as raised:
+        svg.Svg(viewBox="0 0 10 10")
+    assert str(raised.value) == "Svg() got viewBox='0 0 10 10'; use view_box='0 0 10 10'"
+    assert svg.Svg(view_box="0 0 10 10").view_box == svg.ViewBox(0, 0, 10, 10)
 
 
 def test_place_takes_a_point_and_converts_its_space() -> None:

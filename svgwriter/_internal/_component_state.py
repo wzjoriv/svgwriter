@@ -9,9 +9,10 @@ import importlib
 import inspect
 import weakref
 from collections.abc import Callable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Final, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
+from ._keywords import Rename, renamed_keyword
 from ._pictured import Pictured
 from ._typing import P
 
@@ -24,7 +25,8 @@ else:
     def dataclass_transform(**_: Any) -> Any:
         return lambda function: function
 
-__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "Preview", "FunctionComponent", "Maker", "record_calls"]
+__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker", "Rename",
+           "guard_renamed", "record_calls", "renamed_keyword", "renamed_parameters"]
 
 R = TypeVar("R", bound="Element")
 C = TypeVar("C", bound=type)
@@ -36,9 +38,11 @@ MADE_BY = "_component_made_by"
 _NAME = "_component_name"
 _CATEGORY = "_component_category"
 _PREVIEW = "_component_preview"
+_TAGS = "_component_tags"
 _RECORDS = "_component_records"
-_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.frames",
-                    "svgwriter.library.fonts._emoji", "svgwriter.library.icons", "svgwriter.model.layout",
+_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.mockups",
+                    "svgwriter.library.code", "svgwriter.library.fonts._emoji", "svgwriter.library.icons",
+                    "svgwriter.library.ui", "svgwriter.model.layout",
                     "svgwriter.formats.export._office._pptx_text", "svgwriter.library.scene3d.view")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
 """Python-side state of an element that a component's parameters carry with it, by name: a reader returning
@@ -52,6 +56,76 @@ _SAVED: weakref.WeakValueDictionary[str, type] = weakref.WeakValueDictionary()
 def _internal(cls: type) -> bool:
     return cls.__module__ == "svgwriter" or cls.__module__.startswith("svgwriter.")
 
+
+
+def _log_scale(log: Any) -> str:
+    return "log" if log else "linear"
+
+
+def _dark_scheme(dark: Any) -> str:
+    return "dark" if dark else "light"
+
+
+def _camera_shape(notch: Any) -> str | None:
+    return "island" if notch else None
+
+
+
+RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
+    "Layout": {"radius": "corner_radius", "measure": "sizing"},
+    "Star": {"sides": "points"},
+    "RegularPolygon": {"r": "radius"},
+    "RoundedRect": {"radius": "corner_radius"},
+    "Bar": {"horizontal": ("direction", lambda on: "horizontal" if on else "vertical"),
+            "log": ("value_scale", _log_scale)},
+    "Line": {"log": ("value_scale", _log_scale)},
+    "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Axis": {"log": ("scale", _log_scale)},
+    "ColorBar": {"ramp": "colormap"},
+    "CodeBlock": {"dark": ("color_scheme", _dark_scheme)},
+    "Mockup": {"screen": "size", "radius": "corner_radius", "dark": ("color_scheme", _dark_scheme)},
+    "Phone": {"notch": ("shape", _camera_shape)},
+    "Browser": {"url": "address"},
+}
+"""Parameter names of earlier versions, per class or function name in svgwriter (subclasses included), with
+their current names. Saved files read them as the current ones; a call with one raises a TypeError naming it.
+
+A ``(name, convert)`` pair also converts the value."""
+_GUARDS = "_component_renamed_guards"
+
+
+def renamed_parameters(maker: Any) -> dict[str, Rename]:
+    """The parameter names of earlier versions *maker* (a class or function component) knows, old to new."""
+    target = getattr(maker, "function", maker)
+    renames: dict[str, Rename] = {}
+    for item in getattr(target, "__mro__", (target,)):
+        if _internal(item):
+            renames.update(RENAMED_PARAMETERS.get(item.__qualname__, {}))
+    return renames
+
+
+def guard_renamed(cls: type) -> None:
+    """Make *cls* reject the parameter names of earlier versions it knows with an error naming the current ones.
+
+    The check runs only when the call has keywords, and only for classes with renamed parameters.
+    """
+    renames = renamed_parameters(cls)
+    if not renames:
+        return
+    olds = frozenset(renames)
+    init = cls.__dict__.get("__init__") or cls.__init__
+    if olds <= getattr(init, _GUARDS, frozenset()):
+        return
+
+    @functools.wraps(init)
+    def __init__(self: Any, *args: Any, **kwargs: Any) -> None:
+        if kwargs and not olds.isdisjoint(kwargs):
+            raise renamed_keyword(type(self).__name__, renames, kwargs)
+        init(self, *args, **kwargs)
+
+    setattr(__init__, _GUARDS, olds)
+    type.__setattr__(cls, "__init__", __init__ if "__init__" in cls.__dict__ else mark_inherited(__init__))
 
 def _load_builtins() -> None:
     for module in _BUILTIN_MODULES:
@@ -92,11 +166,15 @@ class FunctionComponent(Generic[P, R], Pictured):
         self.function = function
         self.name = name
         self.category: str | None = None
+        self.tags: tuple[str, ...] = ()
         self.preview: Any = None
+        self._renamed = renamed_parameters(function)
 
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R:
         from ..model.elements.core import Element
 
+        if self._renamed and kwargs and not self._renamed.keys().isdisjoint(kwargs):
+            raise renamed_keyword(self.__name__, self._renamed, kwargs)
         made = self.function(*args, **kwargs)
         if isinstance(made, Mapping):
             from ._parts import assembled
@@ -105,6 +183,10 @@ class FunctionComponent(Generic[P, R], Pictured):
         if not isinstance(made, Element):
             raise TypeError(f"component {self.name!r} returned {type(made).__name__}, not an element")
         made.__dict__[MADE_BY] = (self, args, dict(kwargs))
+        if made.children:
+            from ._parts import remember
+
+            remember(made)
         return cast("R", made)
 
     def __svgwriter__(self) -> Any:

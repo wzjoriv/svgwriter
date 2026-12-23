@@ -49,8 +49,10 @@ def _bare_import(check: str) -> str:
     return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
 
 
-IMPORT_BUDGET = 400
-"""Ceiling on the modules ``import svgwriter`` loads (about 365 today: no numpy, text, animation, layout or themes), so heavy imports do not creep back in."""
+IMPORT_BUDGET = 360
+"""Ceiling on the non-standard-library modules ``import svgwriter`` loads (334 today: no numpy, text, animation,
+layout or themes), so heavy imports do not creep back in. Standard-library modules are left out: which of them the
+interpreter loads at startup changes between Python versions."""
 
 
 def test_bare_import_skips_heavy_modules() -> None:
@@ -78,8 +80,9 @@ def test_lazy_tags_name_every_lazy_class() -> None:
 
 
 def test_import_budget() -> None:
-    count = int(_bare_import("print(len(set(sys.modules) - before))"))
-    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} modules (budget {IMPORT_BUDGET})"
+    count = int(_bare_import("print(len([name for name in set(sys.modules) - before "
+                             "if name.partition('.')[0] not in sys.stdlib_module_names]))"))
+    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} non-stdlib modules (budget {IMPORT_BUDGET})"
 
 
 def test_lazy_names_listed_and_resolved() -> None:
@@ -144,7 +147,7 @@ class TestCli:
         out = capsys.readouterr().out
         assert "shape: circle ellipse line path polygon polyline rect" in out
 
-    @pytest.mark.parametrize("shape", ["star", "gear", "polygon", "arrow", "regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"])
+    @pytest.mark.parametrize("shape", svg.registry.shape.list())
     def test_draw(self, shape: str, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["draw", shape, "--size", "100"]) == 0
         wellformed(capsys.readouterr().out)
@@ -223,18 +226,18 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 
 
 TOP_LEVEL = """
-    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath Color
+    A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
     Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Overlay PageSize Path PathData Pattern
     Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
     Svg Symbol TSpan Text TextBlock TextPath Theme Title Transform Typeface Unit Use VStack Video ViewBox a
     angle animate animate_motion animate_transform animations batch callouts capabilities charts circle
     clip_path clipboard cm colors component components control controls converters defs deg desc drawing
-    effects elements ellipse em errors events explore filter filters fonts formats frames geo gradients graphs
+    effects elements ellipse em errors events explore filter filters fonts formats geo gradients graphs
     group icon icons image inch interactions interpolators io latex length line linear_gradient marker markers mask
-    math mm ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
+    math mm mockups ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
     rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
-    themes title tspan turn types units use video widgets
+    themes title tspan turn types ui units use video widgets
 """.split()
 """The public top-level names; a change here is a change to the API (see the naming policy)."""
 
@@ -253,3 +256,12 @@ def test_top_level_names_are_the_snapshot():
 def test_former_top_level_names_name_their_new_home(old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
         getattr(svg, old)
+
+
+@pytest.mark.parametrize(("module", "old", "new"), [
+    ("colors", "Ramp", "svg.colors.Colormap"), ("colors", "ramps", "svg.colors.colormaps"),
+    ("registry", "ramp", "svg.registry.colormap"),
+])
+def test_former_ramp_names_name_the_colormap(module, old, new):
+    with pytest.raises(AttributeError, match=re.escape(new)):
+        getattr(getattr(svg, module), old)

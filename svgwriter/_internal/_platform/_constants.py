@@ -9,6 +9,7 @@ from typing import Final
 __all__ = [
     "APK",
     "APT",
+    "BACKEND_MODULES",
     "BREW",
     "BROWSER_CLIPBOARD",
     "BROWSER_PLATFORM",
@@ -32,12 +33,14 @@ __all__ = [
     "NIX",
     "OS_RELEASE",
     "PACMAN",
+    "PUBLIC_REGISTRY",
     "PYODIDE",
     "DISPLAY_VARIABLES",
     "HEADLESS_VARIABLE",
     "TERMINAL_SHELL",
     "PYODIDE_UNAVAILABLE",
     "PYTHON_CAPABILITIES",
+    "SUDO",
     "SUMMARY_FAMILY",
     "SUMMARY_GENERICS",
     "SYSTEM_FONTS",
@@ -108,6 +111,9 @@ UNSUPPORTED_DISTROS: Final = {"alpine": "skia-python ships no musllinux wheels, 
 
 MANAGER_OF: Final = {WINDOWS: WINGET, MACOS: BREW}
 
+SUDO: Final = "sudo "
+"""How the install commands of a non-root user begin."""
+
 COMMANDS: Final = {
     APT: "sudo apt install {}",
     DNF: "sudo dnf install {}",
@@ -150,6 +156,8 @@ TOOL_CAPABILITIES: Final = {
         "tools": ("dot",), "version": ("-V",), "purpose": "Graphviz DOT diagrams",
         "packages": {APT: "graphviz", DNF: "graphviz", PACMAN: "graphviz", ZYPPER: "graphviz", APK: "graphviz",
                      NIX: "nixpkgs#graphviz", BREW: "graphviz", WINGET: "Graphviz.Graphviz"},
+        "layouts": {APT: "libgvplugin-neato-layout8"},
+        "register": "dot -c",
         "url": "https://graphviz.org/download/",
     },
     "plantuml": {
@@ -177,7 +185,11 @@ TOOL_CAPABILITIES: Final = {
         "url": "https://github.com/bugaevc/wl-clipboard",
     },
 }
-"""External programs: executables (each ``SVGWRITER_<NAME>`` overrides PATH), version flag and packages."""
+"""External programs: executables (each ``SVGWRITER_<NAME>`` overrides PATH), version flag and packages.
+
+Graphviz also names the package holding its layout engines other than ``dot`` where a distribution ships
+them apart (Ubuntu 26.04: ``layouts``), and the command that registers installed plugins (``register``).
+"""
 
 PYTHON_CAPABILITIES: Final = {
     "skia": {"module": "skia", "distribution": "skia-python", "purpose": "geometry, text and rendering",
@@ -185,7 +197,7 @@ PYTHON_CAPABILITIES: Final = {
     "harfbuzz": {"module": "uharfbuzz", "distribution": "uharfbuzz", "purpose": "text shaping", "pip": "uharfbuzz"},
     "lcms2": {"module": "lcms2", "distribution": "python-lcms2", "purpose": "ICC color profiles",
               "pip": "python-lcms2"},
-    "fonttools": {"module": "fontTools", "distribution": "fonttools", "purpose": "building and subsetting fonts",
+    "fonttools": {"module": "fontTools", "distribution": "fonttools", "purpose": "building, subsetting and reading web fonts",
                   "pip": "'pysvgwriter[fonts]'"},
     "brotli": {"module": "brotli", "distribution": "brotli", "purpose": "woff2 fonts", "pip": "'pysvgwriter[fonts]'"},
     "ipywidgets": {"module": "ipywidgets", "distribution": "ipywidgets", "purpose": "svg.explore in notebooks",
@@ -203,11 +215,20 @@ PYTHON_CAPABILITIES: Final = {
                  "pip": "'pysvgwriter[notebook]'"},
     "questionary": {"module": "questionary", "distribution": "questionary", "purpose": "arrow-key prompts",
                     "pip": "'pysvgwriter[cli]'"},
+    "pygments": {"module": "pygments", "distribution": "pygments", "purpose": "highlighted code (svg.CodeBlock)",
+                 "pip": "'pysvgwriter[code]'"},
+    "pyav": {"module": "av", "distribution": "av", "purpose": "video files without the ffmpeg program",
+              "pip": "'pysvgwriter[video]'"},
 }
 """Python libraries: import name, distribution (for the version), purpose and what to pip install."""
 
+BACKEND_MODULES: Final = ("svgwriter._internal._backend._registry", "svgwriter.motion.video._backends")
+"""The modules defining each built-in capability's backends, imported before ``svgwriter doctor`` lists them."""
+PUBLIC_REGISTRY: Final = "svg.registry."
+"""How the ``adds`` of a public registry begins; ``svgwriter doctor`` names only those."""
+
 PYODIDE_UNAVAILABLE: Final = frozenset({"skia"})
-"""Python libraries with no Pyodide wheel; without them a document still builds and serializes to SVG."""
+"""Python libraries with no Pyodide wheel; skia's place there is taken by CanvasKit."""
 
 SYSTEM_FONTS: Final = {
     APT: "libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji",

@@ -356,7 +356,8 @@ class TestNumpy:
     def test_color_array(self) -> None:
         np = pytest.importorskip("numpy")
         assert np.allclose(np.asarray(svg.Color(1, 0.5, 0)), [1, 0.5, 0])
-        assert svg.Rect(0, 0, 1, 1, fill=np.array([0, 0, 1.0])).get("fill").hex == "#0000ff"
+        painted = svg.Rect(0, 0, 1, 1, fill=np.array([0, 0, 1.0])).get("fill")
+        assert painted is not None and painted.hex == "#0000ff"
 
 
 class TestNamedPoints:
@@ -403,6 +404,25 @@ class TestNamedPoints:
         g = svg.group(svg.rect(0, 0, 2, 2), svg.rect(4, 4, 2, 2))
         g.align((10, 10), "center")
         assert g.bbox is not None and g.bbox.center == pytest.approx((10, 10))
+
+    def test_align_on_a_documents_page_or_a_view_box(self):
+        page = svg.Document(size="a5")
+        card = page.add(svg.rect(0, 0, 40, 20)).align(page, "bottom_right")
+        assert card.bbox == pytest.approx((108, 190, 40, 20))
+        assert svg.rect(0, 0, 4, 4).align(svg.ViewBox(10, 10, 20, 20), "center").bbox == pytest.approx((18, 18, 4, 4))
+        top = svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox
+        assert top is not None and top.top_center == (50, 25)
+        with pytest.raises(TypeError, match="needs a document with a size"):
+            svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
+
+    def test_page_position_inside_nested_layouts_is_settled_first(self):
+        doc = svg.Document(200, 200)
+        inner = svg.rect(0, 0, 10, 10)
+        holder = svg.Group(inner)
+        doc.add(svg.VStack(svg.rect(0, 0, 10, 10), svg.HStack(svg.rect(0, 0, 3, 3), holder, gap=2), gap=5, padding=7))
+        assert inner.page_matrix.map(0, 0) == pytest.approx((12, 22))
+        assert inner.to_page((0, 0)) == pytest.approx((12, 22))
+        assert inner.from_page((12, 22)) == pytest.approx((0, 0))
 
     def test_align_rejects_unknown_targets(self):
         with pytest.raises(TypeError, match="align"):

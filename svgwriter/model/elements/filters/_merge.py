@@ -29,6 +29,7 @@ if TYPE_CHECKING:
         Direction,
         Display,
         DominantBaseline,
+        FontFamilyLike,
         FontKerning,
         FontStretch,
         FontStyle,
@@ -59,7 +60,7 @@ if TYPE_CHECKING:
 __all__ = ["FeMerge", "FeMergeNode"]
 
 
-class FeMergeNode(CoreAttributes, tag="feMergeNode", content=ContentModel.ELEMENTS):
+class FeMergeNode(CoreAttributes, tag="feMergeNode", content_model=ContentModel.ELEMENTS):
     """``<feMergeNode>``: one layer of ``feMerge``.
 
     Parameters
@@ -155,7 +156,7 @@ class FeMerge(FilterPrimitive, Container[FeMergeNode], tag="feMerge"):
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,

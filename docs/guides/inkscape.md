@@ -130,7 +130,7 @@ from svgwriter.tools import host
 
 doc = host.load(b'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"><rect id="box" width="40" height="20"/></svg>')
 host.run_code('doc["box"].rotate(10)\ndoc.circle(70, 25, 10, fill="gold")', doc, host.selected(doc, ["box"]))
-host.apply_theme(doc, "dark", role="accent", selection=host.selected(doc, ["box"]))
+host.apply_theme(doc, "paper", role="accent", selection=host.selected(doc, ["box"]), color_scheme="dark")
 host.save(doc, "from-host.png", options="dpi=192")
 ```
 
@@ -162,8 +162,8 @@ The `plugins/inkscape` folder of the repository (also attached to each release a
 - **Save with svgwriter** saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
   TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
   Excalidraw.
-- **Apply svgwriter Theme** styles objects that carry svgwriter roles with a built-in theme or a
-  `theme.toml`, and can give the selection a role first.
+- **Apply svgwriter Theme** styles objects that carry svgwriter roles with a built-in theme (its light or dark
+  side, or following the viewer) or a `theme.toml`, and can give the selection a role first.
 - **Insert svgwriter Icon** adds one of the built-in icons ({doc}`icons`) in a chosen size and color,
   centered on the selection or the page.
 

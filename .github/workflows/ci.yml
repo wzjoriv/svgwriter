@@ -10,8 +10,13 @@ name: Tests
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
 # Pyodide: uharfbuzz and python-lcms2 publish Pyodide 314 wheels and skia-python is left out there, so the
 # core job also runs the tests marked pure with skia and uharfbuzz import-blocked, as in the browser.
+# The pyodide job installs the wheel built from the checkout in real Pyodide in headless Chromium (drawing,
+# CanvasKit rasterizing, WebCodecs video, the clipboard), weekly, by hand, or when a maintainer adds the
+# `pyodide-tests` label to a pull request; it needs the network for Pyodide and CanvasKit from jsDelivr.
 # ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a
 # maintainer adds the `ffmpeg-tests` label to a pull request; no other job installs ffmpeg, so they skip there.
+# tools: the tests marked tool run Graphviz, D2, the Mermaid CLI, PlantUML, Inkscape and TeX for real (other jobs
+# skip them), weekly, by hand, or when a maintainer adds the `tools-tests` label to a pull request.
 
 on:
   pull_request:
@@ -244,3 +249,100 @@ jobs:
         run: uv pip install -e ".[test]" pytest-xdist
       - name: ffmpeg tests
         run: pytest -q -p no:cacheprovider -n auto --dist loadgroup -m ffmpeg
+
+  pyodide:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'pyodide-tests'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: System libraries for skia
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
+      - name: Install
+        run: uv pip install -e ".[test]" playwright
+      - name: Chromium
+        run: playwright install chromium --with-deps
+      - name: svgwriter in Pyodide in Chromium
+        env:
+          SVGWRITER_PYODIDE_TESTS: "1"
+        run: pytest -q -p no:cacheprovider -rs tests/integration/test_pyodide_browser.py
+
+  tools:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'tools-tests'))
+    runs-on: ubuntu-latest
+    env:
+      D2_VERSION: "0.12.0"
+      PLANTUML_VERSION: "1.2026.10"
+      MERMAID_CLI_VERSION: "12.2.0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Downloaded programs and the browser of the Mermaid CLI
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/svgwriter-tools
+            ~/.cache/puppeteer
+            ~/.npm
+          key: tools-d2-${{ env.D2_VERSION }}-plantuml-${{ env.PLANTUML_VERSION }}-mmdc-${{ env.MERMAID_CLI_VERSION }}
+      - name: System libraries for skia, Graphviz, Inkscape, TeX, Java and a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libfontconfig1 fonts-dejavu-core \
+            fonts-noto-color-emoji graphviz inkscape texlive-latex-extra dvisvgm default-jre-headless xvfb xauth
+          # Ubuntu 26.04 ships Graphviz's neato, fdp, sfdp, circo and twopi layouts as a separate plugin package
+          if apt-cache show libgvplugin-neato-layout8 > /dev/null 2>&1; then
+            sudo apt-get install -y -qq --no-install-recommends libgvplugin-neato-layout8
+          fi
+          sudo dot -c
+      - name: D2 and PlantUML (pinned releases)
+        run: |
+          tools="$HOME/.cache/svgwriter-tools"
+          mkdir -p "$tools" "$HOME/.local/bin"
+          if [ ! -x "$tools/d2-v$D2_VERSION/bin/d2" ]; then
+            curl -fsSL "https://github.com/terrastruct/d2/releases/download/v$D2_VERSION/d2-v$D2_VERSION-linux-amd64.tar.gz" | tar -xz -C "$tools"
+          fi
+          if [ ! -f "$tools/plantuml-$PLANTUML_VERSION.jar" ]; then
+            curl -fsSL -o "$tools/plantuml-$PLANTUML_VERSION.jar" "https://github.com/plantuml/plantuml/releases/download/v$PLANTUML_VERSION/plantuml-$PLANTUML_VERSION.jar"
+          fi
+          ln -sf "$tools/d2-v$D2_VERSION/bin/d2" "$HOME/.local/bin/d2"
+          printf '#!/bin/sh\nexec java -Djava.awt.headless=true -jar "%s" "$@"\n' "$tools/plantuml-$PLANTUML_VERSION.jar" > "$HOME/.local/bin/plantuml"
+          chmod +x "$HOME/.local/bin/plantuml"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Mermaid CLI (pinned) with its headless Chrome
+        run: |
+          npm install -g "@mermaid-js/mermaid-cli@$MERMAID_CLI_VERSION"
+          # Ubuntu 24.04 blocks the unprivileged user namespaces Chrome's sandbox needs
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install
+        run: uv pip install -e ".[test]" pytest-xdist
+      - name: Every program is found
+        run: |
+          svgwriter doctor
+          for engine in dot neato fdp sfdp circo twopi; do echo 'graph { a -- b }' | "$engine" -Tsvg > /dev/null; done
+          python -c "import svgwriter as svg; c = svg.capabilities(); gone = [n for n in ('graphviz', 'd2', 'mermaid', 'plantuml', 'inkscape', 'latex', 'brotli', 'pyav') if not c[n].available]; assert not gone, gone"
+      - name: Real-program tests
+        run: xvfb-run -a pytest -q -p no:cacheprovider -n auto --dist loadgroup -m tool -rs

@@ -72,7 +72,7 @@ chips
 # `on_primary` for ink on the primary color), so drawings can use the theme's colors by role.
 
 # %%
-palette = svg.themes.get("light").palette
+palette = svg.themes.get("default").palette
 print(palette.primary, palette.on_primary, palette.background)
 
 # %% [markdown]

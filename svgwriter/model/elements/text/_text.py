@@ -36,6 +36,7 @@ if TYPE_CHECKING:
         Direction,
         Display,
         DominantBaseline,
+        FontFamilyLike,
         FontKerning,
         FontStretch,
         FontStyle,
@@ -113,7 +114,7 @@ class TextDecoration(enum.Flag):
         return " ".join(words) or "none"
 
 
-class Text(BaselinePoints, TextAccess, PathOperand, GraphicsElement, _TextLength, _TextPositioning, tag="text", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
+class Text(BaselinePoints, TextAccess, PathOperand, GraphicsElement, _TextLength, _TextPositioning, tag="text", category=Category.TEXT_CONTENT, content_model=ContentModel.MIXED):
     """``<text>``: a run of graphics text, laid out with the installed fonts.
 
     The element holds character data and nested ``tspan``, ``tref``, ``textPath``
@@ -195,7 +196,7 @@ class Text(BaselinePoints, TextAccess, PathOperand, GraphicsElement, _TextLength
         clip_path: str | Element | None = None,
         mask: str | Element | None = None,
         filter: str | Element | None = None,
-        font_family: str | Typeface | None = None,
+        font_family: FontFamilyLike | None = None,
         font_size: LengthLike | None = None,
         font_weight: str | int | None = None,
         text_anchor: TextAnchor | None = None,

@@ -9,7 +9,7 @@ from svgwriter.errors import ThemeError
 
 pytestmark = pytest.mark.pure
 
-LIGHT = svg.themes.get("light")
+LIGHT = svg.themes.get("default")
 
 
 def test_effect_by_name_or_table() -> None:
@@ -72,7 +72,7 @@ def test_equality_sees_effects_and_motion() -> None:
 
 TOML = '''# brand
 name = "brand"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [motion]
 duration = 0.5   # snappy

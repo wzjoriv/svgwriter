@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
+from ..._internal._keywords import FFMPEG_ENCODER, renamed_keywords
 from ..._internal._numbers import clamp01, is_real
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
@@ -27,7 +28,7 @@ from ._infer import accepts, controls_of, is_color
 from ._numbers import NumberInput, RangeSlider, Slider
 
 if TYPE_CHECKING:
-    from ...types import EaseLike, PathLike, Renderer
+    from ...types import EaseLike, PathLike, Renderer, VideoBackendLike
 
 __all__ = ["Sweep", "sweep"]
 
@@ -74,8 +75,8 @@ def _track(spec: Any, declared: Control | None) -> Track | None:
 class Sweep(Scene):
     """A drawing function called with parameters that change over time; :func:`sweep` makes one.
 
-    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and
-    PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's
+    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF here, MP4 through a video backend, and bakes SVG,
+    HTML and PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's
     drawing, so elements that keep their place change attributes smoothly in the baked SVG.
 
     Parameters
@@ -194,9 +195,10 @@ class Sweep(Scene):
         settle(drawn)
         morph(self.document.root, drawn, attributes=self._sized)
 
+    @renamed_keywords("Sweep.save", FFMPEG_ENCODER)
     def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
-             renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
-        """Save the sweep; ``.gif`` is encoded here, frame by frame, without ffmpeg.
+             renderer: Renderer | str | None = None, encoder: VideoBackendLike | None = None) -> Path:
+        """Save the sweep; ``.gif`` is encoded here, frame by frame, with no video backend.
 
         Parameters
         ----------
@@ -209,8 +211,8 @@ class Sweep(Scene):
             Overrides the sweep's duration.
         renderer : callable or str, optional
             The renderer for video formats.
-        ffmpeg : str, optional
-            The ffmpeg executable for video formats.
+        encoder : str or VideoBackend, optional
+            The video backend for video formats, as for :meth:`Scene.save <svgwriter.video.Scene.save>`.
 
         Returns
         -------
@@ -225,7 +227,7 @@ class Sweep(Scene):
         """
         target = Path(path) if path is not None else None
         if target is None or target.suffix.lower() != GIF_SUFFIX:
-            return super().save(path, fps=fps, duration=duration, renderer=renderer, ffmpeg=ffmpeg)
+            return super().save(path, fps=fps, duration=duration, renderer=renderer, encoder=encoder)
         rate, length = fps or self.fps, duration or self.duration
         frames = []
         for seconds in frame_times(rate, length):  # type: ignore[arg-type]

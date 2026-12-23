@@ -1,6 +1,7 @@
 """
 The CanvasKit backend in the browser: skia-python's geometry, paint, pixel and text names over CanvasKit, loaded
-once with :func:`load`.
+once with :func:`load`, which the first drawing in the browser calls itself where it can wait (JavaScript Promise
+Integration) and the asynchronous saves await (:func:`load_if_needed`).
 
 Paths, paints and pixels are kept in Python and handed to CanvasKit to compute (booleans, bounds, measuring,
 stroking), draw, encode and decode through an :class:`Adapter`, so a stand-in adapter runs the same code without a
@@ -12,6 +13,7 @@ they are not supported through CanvasKit yet.
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import sys
 from typing import Any, Final
 
@@ -29,6 +31,7 @@ __all__ = [
     "canvaskit_loaded",
     "install",
     "load",
+    "load_if_needed",
 ]
 
 BROWSER_PLATFORM: Final = "emscripten"
@@ -38,6 +41,9 @@ CANVASKIT_URL: Final = f"https://cdn.jsdelivr.net/npm/canvaskit-wasm@{CANVASKIT_
 """Where :func:`load` fetches CanvasKit from: the ``full`` build, which also encodes JPEG and WebP."""
 CANVASKIT_SCRIPT: Final = "canvaskit.js"
 SCRIPT_RESULT: Final = "\nreturn CanvasKitInit;"
+LOAD_INSTEAD: Final = ("await doc.save_async(path) (or another asynchronous save), which fetches it first; drawing "
+                       "works synchronously from then on")
+"""What to do where synchronous drawing cannot fetch CanvasKit itself."""
 
 
 def attach(canvaskit: Any) -> None:
@@ -78,9 +84,18 @@ def canvaskit_loaded() -> bool:
 
 
 def _load(action: str) -> Any:
-    """The namespace over the attached CanvasKit, or the "needs skia" error naming *action*."""
+    """The namespace over the attached CanvasKit, fetching it in the browser where synchronous code can wait.
+
+    Raises ImportError naming *action* when CanvasKit is not there: outside the browser the "needs skia" error, in
+    a browser where Python cannot wait the asynchronous call that fetches it.
+    """
     if not installed() and (found := _browser_canvaskit()) is not None:
         attach(found)
+    if not installed() and sys.platform == BROWSER_PLATFORM:
+        from ..._platform import wait
+
+        wait(load, f"{action} in the browser draws through {CANVASKIT_TITLE}, and fetching it", LOAD_INSTEAD,
+             ImportError)
     if not installed():
         from ..._platform import missing
 
@@ -88,6 +103,11 @@ def _load(action: str) -> Any:
     from ._namespace import CanvasKitNamespace
 
     return CanvasKitNamespace(action)
+
+
+def _usable() -> bool:
+    """Whether automatic selection may try CanvasKit: in the browser, where it is fetched on first use."""
+    return sys.platform == BROWSER_PLATFORM
 
 
 async def load(url: str | None = None) -> None:
@@ -123,6 +143,24 @@ async def load(url: str | None = None) -> None:
         locate.destroy()
 
 
+async def load_if_needed() -> None:
+    """In the browser, :func:`load` CanvasKit unless it is attached or on the page; elsewhere nothing.
+
+    The asynchronous saves await this before drawing, so they work in a browser where synchronous Python cannot
+    wait for the fetch.
+
+    Examples
+    --------
+    >>> import asyncio
+    >>> from svgwriter._internal._backend._canvaskit import load_if_needed
+    >>> asyncio.run(load_if_needed())
+    """
+    if canvaskit_loaded():
+        return
+    if sys.platform == BROWSER_PLATFORM and importlib.util.find_spec("skia") is None:
+        await load()
+
+
 CANVASKIT_FEATURES: Final = frozenset({"jpeg", "webp"})
 """What the full CanvasKit build can do beyond the shared names: encode JPEG and WebP."""
-CANVASKIT: Final = Backend("canvaskit", _load, canvaskit_loaded, CANVASKIT_FEATURES, CANVASKIT_TITLE)
+CANVASKIT: Final = Backend("canvaskit", _load, _usable, CANVASKIT_FEATURES, CANVASKIT_TITLE)

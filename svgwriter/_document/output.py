@@ -10,6 +10,7 @@ from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 from .._internal._constants import DEFAULT_FPS
+from .._internal._keywords import FFMPEG_ENCODER, renamed_keywords
 from .._internal._lazy import lazy_numpy
 from .._internal._pictured import inline_html, notebook_markup
 from ..model.elements.core import Element
@@ -27,24 +28,21 @@ if TYPE_CHECKING:
     from ..model.color import Color
     from ..model.elements.structure import Image, Svg
     from ..motion.video import Footage
-    from ..types import ColorLike, EventLike, FormatName, PathLike, PointLike, Renderer, RendererName
+    from ..types import (
+        ColorLike,
+        EventLike,
+        FormatName,
+        PathLike,
+        PointLike,
+        Renderer,
+        RendererName,
+        VideoBackendLike,
+    )
 else:
     np = lazy_numpy(globals())
 
 
 E = TypeVar("E", bound=Element)
-
-
-def _plain_svg(target: str | os.PathLike[str]) -> bool:
-    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
-    path = FilePath(target)
-    if path.suffix.lower() != SVG_SUFFIX:
-        return False
-    if len(path.suffixes) == 1:
-        return True
-    from ..formats import writer
-
-    return writer(path).name == "svg"
 
 
 class Output:
@@ -410,7 +408,7 @@ class Output:
         width, height = page.root.get("width"), page.root.get("height")
         result = Document(width, height) if width is not None and height is not None else Document(*page_size(page))
         page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
-        result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
+        result.add(Image(pixels, 0, 0, page_width, page_height, preserve_aspect_ratio="none"))
         return result
 
     def out_of_gamut(self, icc: IccLike) -> list[tuple[Element, str, Color]]:
@@ -912,8 +910,9 @@ class Output:
         """:meth:`save`, without blocking the event loop: the same formats and options.
 
         Outside the browser the file is written on a worker thread. In the browser, where Python has no threads,
-        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
-        encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
+        drawing runs in place: CanvasKit is fetched first when nothing draws yet, and a video (``.mp4``, ``.m4v``,
+        ``.mov``, ``.webm``) awaits the page's WebCodecs encoder, which synchronous :meth:`save` can only wait for
+        through JavaScript Promise Integration.
 
         Parameters
         ----------
@@ -949,14 +948,21 @@ class Output:
         from ..motion.video._rendering import save_video_async, web_video
 
         if format is not None or not _plain_svg(target):
+            if in_browser():
+                from .._internal._backend._canvaskit import load_if_needed
+
+                await load_if_needed()
             exporter = writer(format or target)
             chosen = {**exporter.options_for(format or target), **options}
-            if exporter.timed and web_video(chosen.get("container", "mp4"), chosen.get("ffmpeg")):
-                return await save_video_async(cast("Document", self), target, **chosen)
+            if exporter.timed:
+                exporter.check_options(options)
+                if web_video(chosen.get("container", "mp4"), chosen.get("encoder")):
+                    return await save_video_async(cast("Document", self), target, **chosen)
         if in_browser():
             return self.save(target, format=format, **options)  # type: ignore[return-value]
         return await asyncio.to_thread(self.save, target, format=format, **options)  # type: ignore[return-value]
 
+    @renamed_keywords("Document.to_video", FFMPEG_ENCODER)
     def to_video(
         self,
         *,
@@ -964,7 +970,7 @@ class Output:
         duration: float | None = None,
         renderer: Renderer | RendererName = "raster",
         format: str = "mp4",
-        ffmpeg: str | None = None,
+        encoder: VideoBackendLike | None = None,
         cache: bool = True,
     ) -> Footage:
         """Render the document's SMIL animation frame by frame into a video, kept in the video cache.
@@ -982,8 +988,11 @@ class Output:
             ``"module:function"``. Defaults to ``"raster"``.
         format : str, optional
             ``"mp4"``, ``"webm"``, ``"mov"``, ``"m4v"``, ``"gif"`` or ``"apng"``. Defaults to ``"mp4"``.
-        ffmpeg : str, optional
-            The ffmpeg executable. Defaults to ``SVGWRITER_FFMPEG``, else ``ffmpeg`` on ``PATH``.
+        encoder : str or VideoBackend, optional
+            The video backend that writes it, by name (``"ffmpeg"``, ``"pyav"``, ``"webcodecs"``,
+            ``"builtin"``) or configured (``svg.video.backends.ffmpeg.configure(executable=...)``). Defaults
+            to None: the session setting (``svg.video.backends.use``), else the first of those that runs here
+            and writes the format.
         cache : bool, optional
             Keep the video in the cache, and reuse it when the document and settings are unchanged.
             Defaults to True.
@@ -996,8 +1005,8 @@ class Output:
         Raises
         ------
         FFmpegNotFoundError
-            Before rendering anything, when ffmpeg is missing (a GIF or APNG is made without it, and in the
-            browser the page's WebCodecs encoder makes the other formats).
+            Before rendering anything, when nothing here writes the format (a GIF or APNG is always made, and
+            in the browser the page's WebCodecs encoder makes the other formats).
         FFmpegError
             When ffmpeg fails.
         ValueError
@@ -1020,4 +1029,16 @@ class Output:
         from ..motion.video._rendering import render_video
 
         return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
-                            ffmpeg=ffmpeg, cache=cache)
+                            encoder=encoder, cache=cache)
+
+
+def _plain_svg(target: str | os.PathLike[str]) -> bool:
+    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
+    path = FilePath(target)
+    if path.suffix.lower() != SVG_SUFFIX:
+        return False
+    if len(path.suffixes) == 1:
+        return True
+    from ..formats import writer
+
+    return writer(path).name == "svg"

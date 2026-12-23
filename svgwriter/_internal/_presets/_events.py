@@ -41,8 +41,10 @@ class EventPresets(Registry[Event]):
     """Events that start animations, by name: ``el.animate.on(name)`` takes any registered one.
 
     The built-in ones are ``click``, ``hover`` (plays back when the pointer leaves), ``enter`` (plays once
-    when the pointer arrives), ``leave``, ``press``, ``release``, ``focus`` and ``blur``,
-    and the SVG 1.1 event names as written (``mousemove``, ``activate``, ``load``, ...). Register one with
+    when the pointer arrives), ``leave``, ``press``, ``release``, ``focus``, ``blur`` and ``double_click``,
+    the SVG 1.1 event names as written (``mousemove``, ``activate``, ``load``, ...), and the DOM events
+    ``dblclick``, ``mouseenter`` and ``mouseleave``, which browsers start SMIL on too (``mouseenter`` and
+    ``mouseleave`` ignore the pointer moving between the children of a group). Register one with
     a call, ``svg.registry.event(name, svg_event=None, replace=False)``, where *svg_event* is the SVG 1.1 event it
     starts on in SVG and HTML (the SMIL ``begin`` token). Each format maps the events it supports: SVG and
     HTML write the token, PowerPoint turns events starting on ``click``, ``mousedown`` or ``mouseup`` into

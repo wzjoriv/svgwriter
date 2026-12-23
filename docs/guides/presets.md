@@ -1,4 +1,4 @@
-# Presets
+# Presets: patterns, gradients, markers and effects
 
 svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
 markers and effects. Each catalog is a module of functions that build an ordinary element, so the
@@ -40,6 +40,10 @@ Patterns are in user units, so stripes keep their spacing on any shape. Without 
 the theme role `pattern` (the palette's primary color) and follow the document theme; `role=` picks
 another role and `background=` fills behind. `noise` is seeded: equal seeds give equal tiles.
 
+The catalog holds plain repeats (`stripes`, `dots`, `grid`, `checker`, `hatch`, `crosshatch`, `crosses`,
+`triangles`, `zigzag`, `waves`, `scales`), tilings (`bricks`, `honeycomb`, `herringbone`, `argyle`, `plaid`) and
+textures (`noise`, `grain`, `paper`, `marble`, `wood`, `clouds`, `turbulence`).
+
 ## Gradients
 
 ```python
@@ -56,11 +60,14 @@ bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient i
 :alt: Every built-in gradient
 ```
 
+Besides `blend`, `mesh` and `theme`, the catalog has ready looks: `sunset`, `sunrise`, `sky`, `aurora`, `ocean`,
+`forest`, `fire`, `neon`, `pastel`, `metallic`, `glass`, `iridescent` and `radial`.
+
 A blend between distant colors in sRGB, the space SVG interpolates in, turns gray in the middle. The
 gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
 `angle=` sets the direction (0 left to right, 90 top to bottom). Gradients are in bounding-box units and
 stretch to the shape; `mesh` layers a radial blend from each corner. Stop colors are numbers, so theme
-defaults come from the current theme when the gradient is built (`with svg.themes.get("dark"):`).
+defaults come from the current theme when the gradient is built (`with svg.themes.get("default").dark:`).
 
 ## Filters
 
@@ -80,16 +87,8 @@ blobs.filter = svg.filters.goo()                 # the circles melt together
 :alt: Every built-in filter
 ```
 
-The leading arguments are the main amounts (`glow(4)`, `drop_shadow(2, 3)`, `long_shadow(45, 24)`); the
-less obvious options (`color`, `opacity`, `blur`, `seed`, `frequency`, `wavelength`, `role`, ...) are
-keyword-only, so `svg.filters.glow(4, color="gold")` works and `glow(4, "gold")` raises.
-
-Filter regions are enlarged so blurs and shadows are not clipped, and colors are computed in sRGB.
-Shadows and outlines take their `flood-color` from the theme roles `filter.shadow` and `filter.ink` unless
-you pass a color, so they restyle with the document theme. `bevel`, `relief`, `point_light` and
-`spot_light` are lighting presets; `duotone` maps brightness onto two colors; `grain` and `noise` mix seeded
-noise into the shape. The CSS color functions (`grayscale`, `sepia`, `hue_rotate`, ...), photo looks,
-distortions and the gallery of every filter on one sample are in the [Filters guide](filters.md#ready-made-filters).
+Every filter, its options and the gallery of each one on the same sample are in
+[Ready-made filters](filters.md#ready-made-filters).
 
 ```{svg-figure} goo
 :alt: Gooey blobs
@@ -108,6 +107,9 @@ A marker can be given by its preset name (`marker_end="arrow"`; an unknown name 
 ```{svg-figure} marker_catalog
 :alt: Every built-in marker
 ```
+
+The catalog: `arrow`, `open_arrow`, `hollow_arrow`, `swept_arrow` and `harpoon` heads, `dot`, `ring`, `square`,
+`diamond`, `hollow_diamond`, `bar` and `cross` ends, and `crow_foot` for the "many" end of a diagram link.
 
 Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
 (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
@@ -167,7 +169,10 @@ Where both exist (`neon`), the effect builds on the filter of that name, adds it
 
 `glass`, `embossed_metal`, `sticker`, `retro_print` and `spotlight_sweep` show what combining buys: each sets paint, a
 stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
-theme roles (`tint=`, `base=`, `ink=`, `color=` override them).
+theme roles (`tint=`, `base=`, `ink=`, `color=` override them). `hologram` (drifting iridescent foil with scan
+lines), `crt` (an old screen's fringes, glow, scan lines and flicker on the element's own colors),
+`paper_cutout` (fibrous colored paper lifted on a fluttering shadow) and `rainbow` (scrolling bands of color)
+are built the same way.
 
 ```python
 looks = svg.Document(640, 120)
@@ -199,7 +204,7 @@ warning naming them.
 
 Add your own with the kind's registry decorator (`@svg.registry.pattern`, `.gradient`, `.marker`, `.filter`,
 `.effect`); it joins the catalog under its function's name, or under `name=`. The function takes keyword
-options with defaults, and the catalog calls it: `svg.patterns.bricks()` below runs your `bricks()`. Each catalog
+options with defaults, and the catalog calls it: `svg.patterns.pavers()` below runs your `pavers()`. Each catalog
 (`svg.patterns`, `svg.gradients`, `svg.markers`, `svg.filters`, `svg.effects`) lists what is there with
 `list()`, and `svg.registry.<kind>.unregister(name)` removes an entry again. A taken name raises `ValueError`
 unless you pass `replace=True`. The design is in {doc}`Registries <../development/registries>`, and a package
@@ -210,15 +215,15 @@ and `svgwriter.effect` entry-point groups (see [Write an extension](extending/pa
 
 ```python
 @svg.registry.pattern
-def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
+def pavers(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
 wall = svg.Document(120, 60)
-wall.rect(10, 10, 100, 40, fill=svg.patterns.bricks(color="slategray"))
-print("bricks" in svg.patterns.list())
-svg.registry.pattern.unregister("bricks")
+wall.rect(10, 10, 100, 40, fill=svg.patterns.pavers(color="slategray"))
+print("pavers" in svg.patterns.list())
+svg.registry.pattern.unregister("pavers")
 ```
 
 ### Your own effect
@@ -259,15 +264,15 @@ svg.registry.gradient.unregister("dusk")
 
 ```python
 @svg.registry.marker
-def ring(*, color: str = "black") -> svg.Marker:
+def target(*, color: str = "black") -> svg.Marker:
     return svg.Marker(svg.circle(3, 3, 2, fill="white", stroke=color), ref_x=3, ref_y=3,
                       marker_width=6, marker_height=6, marker_units="strokeWidth")
 
 
 link = svg.Document(120, 40)
-link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.ring(color="crimson"))
-print("ring" in svg.markers.list())
-svg.registry.marker.unregister("ring")
+link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.target(color="crimson"))
+print("target" in svg.markers.list())
+svg.registry.marker.unregister("target")
 ```
 
 Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).

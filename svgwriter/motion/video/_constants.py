@@ -13,8 +13,25 @@ if TYPE_CHECKING:
     from ..._internal._typing import TransformKind
 
 __all__ = [
+    "ALPHA_DECODERS",
+    "ALPHA_MODE",
+    "ALPHA_MODE_RE",
+    "ANY_SUFFIX",
     "APNG_SUFFIX",
+    "ASYNC_LOAD",
     "ASYNC_SAVE",
+    "BUILTIN_VIDEO",
+    "FFMPEG_TITLE",
+    "PYAV",
+    "PYAV_ALPHA_FORMAT",
+    "PYAV_CODECS",
+    "PYAV_MODULE",
+    "PYAV_PIXEL_FORMAT",
+    "VIDEO_BACKEND_KIND",
+    "VIDEO_BACKEND_ORDER",
+    "VIDEO_READ",
+    "VIDEO_WRITE",
+    "WEBCODECS",
     "AVC_LEVELS",
     "AVC_PROFILES",
     "ENCODE_QUEUE_LIMIT",
@@ -52,6 +69,8 @@ __all__ = [
     "DURATION_RE",
     "EVEN_PAD",
     "FFMPEG",
+    "FFMPEG_SUFFIXES",
+    "OPAQUE",
     "FOOTAGE_EMBED_LIMIT",
     "FOOTAGE_MEDIA_TYPES",
     "FPS_RE",
@@ -83,6 +102,7 @@ __all__ = [
     "PROBE_TIMEOUT",
     "STALL_TIMEOUT",
     "STDERR_TAIL",
+    "STREAM_CODEC_RE",
     "STREAM_RE",
     "TIMECOUNT_RE",
     "TIME_SCALE",
@@ -92,6 +112,8 @@ __all__ = [
 ]
 
 FFMPEG: Final = "ffmpeg"
+FFMPEG_SUFFIXES: Final = frozenset({".mp4", ".m4v", ".mov", ".webm", ".mkv", ".avi", ".gif", ".apng", ".png"})
+"""The suffixes the ffmpeg backend names; it takes any other too, after the backends that name it."""
 STDERR_TAIL: Final = 2000
 CACHE_FOLDER: Final = "video"
 CACHE_ENV: Final = "SVGWRITER_VIDEO_CACHE"
@@ -128,9 +150,18 @@ RGBA_DTYPE: Final = "uint8"
 
 CHANNELS: Final = 4
 CHANNEL_MAX: Final = 255.0
-STREAM_RE: Final = re.compile(r"Stream #\S+.*?Video:.*?(\d{2,5})x(\d{2,5})")
+OPAQUE: Final = 255
+"""The alpha of an opaque uint8 pixel."""
+STREAM_RE: Final = re.compile(r"Stream #\S+.*?Video:.*?(?<![\w.])(\d{1,5})x(\d{1,5})\b")
+"""The first video stream and its size; the size is a whole word, so a codec tag (``0x31637661``) is not one."""
 FPS_RE: Final = re.compile(r"(\d+(?:\.\d+)?) (?:fps|tbr)")
 DURATION_RE: Final = re.compile(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)")
+STREAM_CODEC_RE: Final = re.compile(r"Video: (\w+)")
+ALPHA_MODE_RE: Final = re.compile(r"^\s*alpha_mode\s*:\s*1\s*$", re.MULTILINE)
+"""The metadata line of a WebM/Matroska VP8 or VP9 stream whose frames carry an alpha channel."""
+ALPHA_MODE: Final = "alpha_mode"
+ALPHA_DECODERS: Final = {"vp9": "libvpx-vp9", "vp8": "libvpx"}
+"""The decoders that read the alpha channel of VP9 and VP8 streams; FFmpeg's own ones drop it."""
 DEFAULT_SOURCE_FPS: Final = 25.0
 FOOTAGE_EMBED_LIMIT: Final = 8 << 20
 """Largest file, in bytes, a notebook embeds to play footage inline."""
@@ -193,6 +224,33 @@ QUEUE_PAUSE: Final = 0.001
 """Seconds to yield to the page while the encoder catches up."""
 ASYNC_SAVE: Final = "await doc.save_async(path) or await scene.save_async(path)"
 """The asynchronous calls that save video in the browser without JavaScript Promise Integration."""
+ASYNC_LOAD: Final = "footage = await footage.load_async() first"
+"""The asynchronous call that reads footage frames in the browser without JavaScript Promise Integration."""
+VIDEO_BACKEND_KIND: Final = "video_backend"
+"""The registry kind of the video backends: ``svg.registry.video_backend``, entry points ``svgwriter.video_backend``."""
+BUILTIN_VIDEO: Final = "builtin"
+PYAV: Final = "pyav"
+WEBCODECS: Final = "webcodecs"
+FFMPEG_TITLE: Final = "the ffmpeg program"
+VIDEO_BACKEND_ORDER: Final = (FFMPEG, PYAV, WEBCODECS, BUILTIN_VIDEO)
+"""The video backends tried, best first, when neither the call nor the session chooses one."""
+VIDEO_WRITE: Final = "write"
+VIDEO_READ: Final = "read"
+"""The two things a video backend may do, as the first word of a need (``"write .mp4"``, ``"read .webm"``)."""
+ANY_SUFFIX: Final = "*"
+"""In a backend's ``writes`` or ``reads``: every file suffix."""
+PYAV_MODULE: Final = "av"
+PYAV_CODECS: Final = {
+    ".mp4": ("libx264", "h264", "libopenh264", "mpeg4"),
+    ".m4v": ("libx264", "h264", "libopenh264", "mpeg4"),
+    ".mov": ("libx264", "h264", "libopenh264", "mpeg4"),
+    ".mkv": ("libx264", "h264", "libopenh264", "libvpx-vp9", "mpeg4"),
+    ".webm": ("libvpx-vp9", "libvpx"),
+}
+"""The encoders PyAV tries for each suffix it writes, best first: the first its FFmpeg build has is used."""
+PYAV_PIXEL_FORMAT: Final = "yuv420p"
+PYAV_ALPHA_FORMAT: Final = "yuva420p"
+"""The pixel format of VP9 frames that keep transparency."""
 FRAME_PATTERN: Final = "{stem}_%04d{suffix}"
 WIGGLE_ANGLE: Final = 6.0
 WIGGLE_PERIOD: Final = 0.5

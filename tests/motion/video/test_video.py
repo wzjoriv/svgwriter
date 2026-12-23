@@ -152,7 +152,8 @@ class TestFFmpegMissing:
             return solid_png(document, seconds)
 
         with pytest.raises(svg.errors.FFmpegNotFoundError, match="Nothing was rendered"):
-            _doc().to_video(fps=10, duration=1, renderer=renderer, ffmpeg="definitely-not-ffmpeg-xyz")
+            _doc().to_video(fps=10, duration=1, renderer=renderer,
+                            encoder=svg.video.backends.ffmpeg.configure(executable="definitely-not-ffmpeg-xyz"))
         assert calls == []
 
     def test_output_arguments(self) -> None:
@@ -313,9 +314,15 @@ class TestAnimateCommand:
         assert main(["animate", str(script), "-o", "x.gif"]) == 1
         assert "2 scenes" in capsys.readouterr().err
 
-    def test_missing_ffmpeg(self, script: Path, capsys: pytest.CaptureFixture[str]) -> None:
-        code = main(["animate", str(script), "Grow", "--ffmpeg", "no-such-ffmpeg-xyz"])
+    def test_missing_ffmpeg(self, script: Path, capsys: pytest.CaptureFixture[str],
+                            monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("SVGWRITER_FFMPEG", "no-such-ffmpeg-xyz")
+        code = main(["animate", str(script), "Grow", "--encoder", "ffmpeg"])
         assert code == 1 and "was not found" in capsys.readouterr().err
+
+    def test_the_old_ffmpeg_option_names_the_new_one(self, script: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        assert main(["animate", str(script), "Grow", "--ffmpeg", "/opt/ffmpeg"]) == 2
+        assert "--ffmpeg is now --encoder ffmpeg with SVGWRITER_FFMPEG=/opt/ffmpeg set" in capsys.readouterr().err
 
     @needs_ffmpeg
     def test_animate_every_scene(self, script: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
@@ -384,8 +391,7 @@ def test_gif_without_ffmpeg_uses_the_built_in_encoder(tmp_path, monkeypatch) -> 
     assert out.read_bytes()[:6] == b"GIF89a"
 
 
-def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+def test_other_formats_still_need_ffmpeg(bare) -> None:
     with pytest.raises(svg.errors.FFmpegNotFoundError):
         svg.Document(20, 10).to_video(fps=4, duration=0.5)
     with pytest.raises(ValueError, match="not one of"):

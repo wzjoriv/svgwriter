@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "measuring text")
 
-__all__ = ["cluster_font", "color_font", "font_for", "font_key", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
+__all__ = ["cluster_font", "color_font", "family_list", "font_for", "font_key", "font_size", "font_weight", "registered_face", "resolve_font", "weight_value"]
 
 
 def font_weight(value: object) -> int:
@@ -123,26 +123,45 @@ def _family_font(font_family: str, size: float, weight: FontWeight, italic: bool
     The first family of the list that is registered or installed draws, as in CSS; a registered family wins
     over an installed one of the same name.
     """
-    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
-    families = [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
-    typeface = None
+    families = family_list(font_family)
     for family in families or [DEFAULT_FAMILY]:
-        face = registered_face(family, weight_value(weight), italic)
-        if face is not None:
-            return layout_font(face, size)
-        for concrete in generic_candidates(family):
-            match = sk.Typeface(concrete, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
-            if match.getFamilyName().lower() == concrete.lower():
-                return layout_font(match, size)
-        candidate = sk.Typeface(family, sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
-        if family.lower() in GENERIC_FAMILIES or candidate.getFamilyName().lower() == family.lower():
-            typeface = candidate
-            break
-    if typeface is None:
-        typeface = sk.Typeface(families[-1], sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
-        warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
-                      stacklevel=4)
+        typeface = _listed_face(family, weight_value(weight), italic)
+        if typeface is not None:
+            return layout_font(typeface, size)
+    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
+    typeface = sk.Typeface(families[-1], sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant))
+    warnings.warn(f"font {font_family!r} not found{_font_hint(families)}; using {typeface.getFamilyName()!r}",
+                  stacklevel=4)
     return layout_font(typeface, size)
+
+
+def family_list(font_family: str) -> list[str]:
+    """The family names of a CSS ``font-family`` list, unquoted, in order.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._fonts import family_list
+    >>> family_list("Inter, 'Segoe UI', sans-serif")
+    ['Inter', 'Segoe UI', 'sans-serif']
+    """
+    return [name.strip().strip("'\"") for name in font_family.split(",") if name.strip()]
+
+
+def _listed_face(family: str, weight: int, italic: bool) -> Any:
+    """The typeface one family of a list names, registered or installed (a generic family always), else None."""
+    face = registered_face(family, weight, italic)
+    if face is not None:
+        return face
+    slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
+    style = sk.FontStyle(weight, NORMAL_WIDTH, slant)
+    for concrete in generic_candidates(family):
+        match = sk.Typeface(concrete, style)
+        if match.getFamilyName().lower() == concrete.lower():
+            return match
+    candidate = sk.Typeface(family, style)
+    if family.lower() in GENERIC_FAMILIES or candidate.getFamilyName().lower() == family.lower():
+        return candidate
+    return None
 
 
 def _font_hint(families: list[str]) -> str:
@@ -166,10 +185,11 @@ def font_for(char: str, font_family: str, size: float, weight: FontWeight = "nor
 @lru_cache(maxsize=GLYPH_CACHE)
 def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
              language: str | None = None, axes: Axes = (), scope: tuple[str, ...] = ()) -> Any:
-    """The font for *char*: the requested family when it has the glyph, else a system font that does.
+    """The font for *char*: the first family of the list that has the glyph, else a system font that does.
 
-    Like a browser, layout falls back per character, so Devanagari, Bengali,
-    CJK and other scripts render even when the chosen family lacks them.
+    Like a browser, layout falls back per character, first through the later families of the list (so a
+    registered emoji or symbol font listed after a text font draws its characters), then to a system font,
+    so Devanagari, Bengali, CJK and other scripts render even when the chosen families lack them.
 
     Parameters
     ----------
@@ -206,6 +226,10 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     font = resolve_font(font_family, size, weight, italic, axes)
     if not char or font.unicharToGlyph(ord(char[0])):
         return font
+    for family in family_list(font_family)[1:]:
+        face = _listed_face(family, weight_value(weight), italic)
+        if face is not None and sk.Font(face).unicharToGlyph(ord(char[0])):
+            return varied(layout_font(face, size), axes)
     slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
     style = sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant)
     if scans_fallback():

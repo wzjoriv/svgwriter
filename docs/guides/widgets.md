@@ -1,4 +1,4 @@
-# Widgets
+# Widgets: controls on a drawing
 
 A drawing function with parameters becomes adjustable: `svg.explore` puts sliders, buttons and color
 pickers beside the drawing, in a notebook or in a script's browser tab, `element.explore()` does the same

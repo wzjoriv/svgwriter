@@ -1,5 +1,5 @@
 """
-Color columns: color lists and RGB(A) arrays as hex text per item, and colors for data from a ramp.
+Color columns: color lists and RGB(A) arrays as hex text per item, and colors for data from a colormap.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
 from ..color.color import Color, as_color
-from ..color.ramp import RampLike, as_ramp
+from ..color.colormap import ColormapLike, as_colormap
 from ._constants import CHANNEL_MAX, RGB, RGBA
 
 if TYPE_CHECKING:
@@ -22,21 +22,21 @@ else:
 __all__ = ["colormap", "hex_column", "is_color_column", "rgba_of"]
 
 
-def colormap(ramp: RampLike, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
-    """Colors for *values* from a ramp, as an ``(..., 3)`` RGB array in ``0..1``.
+def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
+    """Colors for *values* from a colormap, as an ``(..., 3)`` RGB array in ``0..1``.
 
     Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
 
     Parameters
     ----------
-    ramp : Ramp or str or sequence of color
-        A :class:`~svgwriter.colors.Ramp`, a registered one by name (``"viridis"``, ``"plasma"``, ``"inferno"``,
-        ``"magma"``, ``"cividis"``, ``"turbo"``, ``"grays"`` or your own; ``svg.colors.ramps.list()`` lists
-        them), or two or more colors blended in OKLCH (a brand ramp, a temperature scale).
+    colormap : Colormap or str or sequence of color
+        A :class:`~svgwriter.colors.Colormap`, a registered one by name (perceptual ``"viridis"`` or ``"turbo"``,
+        diverging ``"red_blue"``, categorical ``"colorblind"``, ... or your own; ``svg.colors.colormaps.list()``
+        lists them), or two or more colors blended in OKLCH (a brand colormap, a temperature scale).
     values : array_like
         The data to color, any shape.
     vmin, vmax : float, optional
-        Values mapped to the ends of the ramp; values outside are clipped. Default to the smallest
+        Values mapped to the ends of the colormap; values outside are clipped. Default to the smallest
         and largest of *values*.
 
     Returns
@@ -47,12 +47,12 @@ def colormap(ramp: RampLike, values: Any, *, vmin: float | None = None, vmax: fl
     Raises
     ------
     ValueError
-        If *ramp* names no registered ramp, or has fewer than two colors.
+        If *colormap* names no registered colormap, or has fewer than two colors.
 
     See Also
     --------
-    svgwriter.colors.Ramp : Colors at values of your own units; ``ramp.at(values)`` reads it unscaled.
-    svgwriter.colors.ramps : The registered ramps.
+    svgwriter.colors.Colormap : Colors at values of your own units; ``colormap.at(values)`` reads it unscaled.
+    svgwriter.colors.colormaps : The registered colormaps.
 
     Examples
     --------
@@ -68,7 +68,7 @@ def colormap(ramp: RampLike, values: Any, *, vmin: float | None = None, vmax: fl
     data = np.asarray(values, dtype=float)
     low = float(np.min(data)) if vmin is None else float(vmin)
     high = float(np.max(data)) if vmax is None else float(vmax)
-    source = as_ramp(ramp)
+    source = as_colormap(colormap)
     if high <= low:
         return np.broadcast_to(source.at(source.domain[0]).rgb, (*data.shape, RGB)).copy()
     return np.asarray(source.rescale(low, high).at(data.reshape(-1)).rgb).reshape(*data.shape, RGB)

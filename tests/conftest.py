@@ -186,11 +186,24 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
     quiet.close()
 
 
-def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
-    """Skip ``ffmpeg`` tests without the program; keep each file on one worker under ``--dist loadgroup``.
+def missing_tools(names: tuple[str, ...]) -> str | None:
+    """Why a test needing the programs *names* cannot run here, or None when svgwriter finds them all."""
+    from svgwriter._internal._platform import capability_of, find_executable, install_hint
 
-    Module-scoped fixtures (demo builds, preset catalogs) are expensive, so tests without an explicit
-    ``xdist_group`` join a group named after their module, which makes ``loadgroup`` as safe as ``loadfile``.
+    absent = [name for name in names if not find_executable(name)]
+    if not absent:
+        return None
+    hints = dict.fromkeys(install_hint(capability_of(name)) for name in absent)
+    return f"needs {', '.join(absent)} (on PATH or SVGWRITER_<NAME>): {'; '.join(hints)}"
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    """Skip ``ffmpeg`` and ``tool`` tests without their programs; keep each file on one worker under ``--dist loadgroup``.
+
+    ``@pytest.mark.tool("dot")`` names the programs a test runs for real; the skip reason says how to
+    install the missing ones. Module-scoped fixtures (demo builds, preset catalogs) are expensive, so tests
+    without an explicit ``xdist_group`` join a group named after their module, which makes ``loadgroup``
+    as safe as ``loadfile``.
     """
     import shutil
 
@@ -198,5 +211,10 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     for item in items:
         if missing and item.get_closest_marker("ffmpeg"):
             item.add_marker(pytest.mark.skip(reason="ffmpeg is not on PATH"))
+        for marker in item.iter_markers("tool"):
+            reason = missing_tools(marker.args)
+            if reason is not None:
+                item.add_marker(pytest.mark.skip(reason=reason))
+                break
         if item.get_closest_marker("xdist_group") is None:
             item.add_marker(pytest.mark.xdist_group(item.nodeid.split("::", 1)[0]))

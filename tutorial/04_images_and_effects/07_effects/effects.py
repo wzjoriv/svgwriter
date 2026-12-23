@@ -51,12 +51,14 @@ shapes.save("07_shapes.svg")
 shapes
 
 # %% [markdown]
-# Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print` and
-# `spotlight_sweep` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
+# Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print`,
+# `spotlight_sweep`, `hologram`, `crt`, `paper_cutout` and `rainbow` each set a gradient or pattern, a stroke, a
+# filter made of filter presets and a small animation.
 # Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
 
 # %%
-LOOKS = (None, "glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep")
+LOOKS = (None, "glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep", "hologram", "crt",
+         "paper_cutout", "rainbow")
 
 
 def sample(look: str | None) -> svg.VStack:
@@ -69,7 +71,7 @@ def sample(look: str | None) -> svg.VStack:
     return svg.VStack(card, label, gap=14, align="center", sizing="geometry")
 
 
-grid = svg.Grid(*(sample(look) for look in LOOKS), columns=3, gap=20, padding=20, sizing="geometry",
+grid = svg.Grid(*(sample(look) for look in LOOKS), columns=4, gap=20, padding=20, sizing="geometry",
                 fill=svg.gradients.blend("#1e1b4b", "#4c1d95", "#0e7490", angle=20))
 looks = svg.Document(grid.bbox.width, grid.bbox.height)  # the grid's size: glows may spill, the page does not grow
 looks += grid

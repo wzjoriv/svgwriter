@@ -172,7 +172,7 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     data = with_output_intent(data, target)
     if standard is None:
         return data
-    from .._stamp import build_time
+    from ...._internal._stamp import build_time
     from ._pdf_x import with_standard
 
     return with_standard(data, standard, title=title, author=author,

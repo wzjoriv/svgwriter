@@ -107,16 +107,16 @@ def test_primitives_are_registered_and_check_sizes() -> None:
 
 
 def test_a_registered_material_is_used_by_name() -> None:
-    @svg.registry.material(name="chalk")
-    def chalk() -> scene3d.Material:
+    @svg.registry.material(name="snow")
+    def snow() -> scene3d.Material:
         return scene3d.Flat("white")
 
     try:
-        assert scene3d.box(material="chalk").material.rgb == (1.0, 1.0, 1.0)
+        assert scene3d.box(material="snow").material.rgb == (1.0, 1.0, 1.0)
     finally:
-        svg.registry.material.unregister("chalk")
+        svg.registry.material.unregister("snow")
     with pytest.raises(svg.errors.UnknownNameError):
-        scene3d.box(material="chalky")
+        scene3d.box(material="snowy")
 
 
 def test_mesh_checks_its_arrays_and_bakes_transforms() -> None:
@@ -164,38 +164,38 @@ def test_lambert_lights_faces_turned_to_the_key_light() -> None:
 
 def test_theme_palette_names_follow_the_active_theme() -> None:
     material = scene3d.Flat("accent")
-    with svg.themes.dark:
-        assert material.rgb == svg.themes.dark.palette["accent"].rgb
-    assert material.rgb == svg.themes.light.palette["accent"].rgb
+    with svg.themes.default.dark:
+        assert material.rgb == svg.themes.default.dark.palette["accent"].rgb
+    assert material.rgb == svg.themes.default.palette["accent"].rgb
 
 
 def test_palette_names_follow_the_document_theme_when_written() -> None:
-    dark, light = svg.themes.dark.palette["accent"].hex, svg.themes.light.palette["accent"].hex
-    doc = svg.Document(100, 100, theme="dark")
+    dark, light = svg.themes.default.dark.palette["accent"].hex, svg.themes.default.palette["accent"].hex
+    doc = svg.Document(100, 100, color_scheme="dark")
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _orbit(), width=100, height=100))
     view.translate(5, 0)
     written = doc.to_string()
     assert "translate" in written and light.lower() not in written.lower()
     assert view.faces and doc.to_string() == written
-    flat = svg.Document(100, 100, theme="dark")
+    flat = svg.Document(100, 100, color_scheme="dark")
     flat.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
     assert dark.lower() in flat.to_string().lower()
 
 
 def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
     class Night(svg.video.Scene):
-        width, height, theme = 100, 100, "dark"
+        width, height, theme = 100, 100, svg.themes.get("default").dark
 
         def build(self, doc: svg.Document) -> None:
             doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
 
     written = Night().document.to_string().lower()
-    assert svg.themes.dark.palette["accent"].hex.lower() in written
-    assert svg.themes.light.palette["accent"].hex.lower() not in written
+    assert svg.themes.default.dark.palette["accent"].hex.lower() in written
+    assert svg.themes.default.palette["accent"].hex.lower() not in written
 
 
 def test_a_palette_name_only_the_document_theme_has_is_read_when_written() -> None:
-    brand = svg.themes.get("light").replace(name="brand", palette={"brand": "#123456"})
+    brand = svg.themes.get("default").replace(name="brand", palette={"brand": "#123456"})
     doc = svg.Document(100, 100, theme=brand)
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("brand")), _orbit(), width=100, height=100))
     assert "#123456" in doc.to_string().lower()

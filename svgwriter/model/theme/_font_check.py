@@ -26,7 +26,11 @@ _CHECKED: set[str] = set()
 
 @lru_cache(maxsize=1)
 def _installed() -> dict[str, str] | None:
-    """Installed font families by lower-case name; None without skia (in Pyodide), which finds them."""
+    """Installed font families by lower-case name; None in the browser, which has none, and without skia."""
+    from ..._internal._platform import in_browser
+
+    if in_browser():
+        return None
     try:
         manager = sk.FontMgr.RefDefault()
     except ImportError:

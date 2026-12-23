@@ -2,10 +2,10 @@
 Theme scopes: elements that show their subtree in another theme, or in one side of the theme in effect
 (``el.theme``, ``el.color_scheme``), resolved while a document is written.
 
-Each distinct look a tree's scopes show gets a class (``theme-dark``). While the tree is written, every element
-of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each role
-(``.theme-dark.theme-dark.role-box``), repeated so they outrank the document's own role rules; the nearest scope
-wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,
+Each distinct look a tree's scopes show gets a class (``theme-default-dark``). While the tree is written, every
+element of a scope that carries a role takes that class, and the theme sheet adds rules that combine it with each
+role (``.theme-default-dark.theme-default-dark.role-box``), repeated so they outrank the document's own role rules;
+the nearest scope wins because an element takes only its nearest scope's class. A scope's element also takes the ``scope`` role,
 the scope's ink for the unstyled content inside it.
 """
 
@@ -20,7 +20,14 @@ from typing import TYPE_CHECKING
 
 from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
 from ...errors import ThemeError
-from ._constants import COLOR_SCHEMES, SCOPE_CLASS_PREFIX, SCOPE_ROLE, SCOPE_SPECIFICITY
+from ._constants import (
+    COLOR_SCHEMES,
+    DOCUMENT_SCHEME_KEY,
+    DOCUMENT_THEME_KEY,
+    SCOPE_CLASS_PREFIX,
+    SCOPE_ROLE,
+    SCOPE_SPECIFICITY,
+)
 from ._validate import suggest
 from .theme import Theme, role_state, themes
 
@@ -53,7 +60,7 @@ class Scope:
     theme : Theme
         The theme the scope shows.
     paired : bool
-        Whether it follows the viewer: the theme's :attr:`~Theme.dark` side under ``prefers-color-scheme``.
+        Whether it follows the viewer: the theme's dark side under ``prefers-color-scheme`` (``"auto"``).
     name : str
         The class its elements take while the tree is written.
     roots : list of Element
@@ -112,7 +119,7 @@ def set_theme(element: Element, value: Theme | str | None) -> None:
 
 
 def set_scheme(element: Element, value: str | None) -> None:
-    """Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is in effect."""
+    """Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is around it."""
     if value is None or value == COLOR_SCHEMES[0]:
         element.attributes.pop(SCOPE_SCHEME_KEY, None)
         return
@@ -123,15 +130,48 @@ def set_scheme(element: Element, value: str | None) -> None:
     note_scope()
 
 
-def shown_theme(theme: Theme, scheme: str) -> tuple[Theme, bool]:
-    """The theme *scheme* shows of *theme*, and whether it follows the viewer (``"auto"`` with a dark pairing)."""
+def shown_theme(theme: Theme, scheme: str | None) -> tuple[Theme, bool]:
+    """The theme *scheme* shows of *theme*, and whether it follows the viewer.
+
+    None shows the theme as it is; ``"auto"`` its light side, with the dark side following the viewer; ``"light"``
+    and ``"dark"`` that side.
+    """
+    if scheme is None:
+        return theme, False
     if scheme == COLOR_SCHEMES[0]:
-        return theme, theme.dark is not None
+        light = theme.side("light")
+        return light, light.side("dark") is not light
     return theme.side(scheme), False
 
 
+def drawn_side(element: Element) -> Theme:
+    """The theme side *element* is drawn in: the nearest scope's theme and side, else the document's, else the
+    theme in effect; ``"auto"`` gives the light side.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.scopes import drawn_side
+    >>> drawn_side(svg.group(svg.rect(0, 0, 1, 1), color_scheme="dark")[0]).label
+    'Default Dark'
+    """
+    theme: Theme | None = None
+    side: str | None = None
+    node: Element | None = element
+    while node is not None and (theme is None or side is None):
+        attributes = node.attributes
+        if theme is None and SCOPE_THEME_KEY in attributes:
+            theme = element_theme(node)
+        if side is None and attributes.get(SCOPE_SCHEME_KEY):
+            side = str(attributes[SCOPE_SCHEME_KEY])
+        node = node.parent
+    root = element.root.__dict__
+    document: Theme = root.get(DOCUMENT_THEME_KEY) or Theme.current() if theme is None else theme
+    return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
+
+
 def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:
-    base = SCOPE_CLASS_PREFIX + (_UNSAFE_RE.sub("-", theme.name).strip("-").lower() or "theme")
+    base = SCOPE_CLASS_PREFIX + (_UNSAFE_RE.sub("-", theme.label).strip("-").lower() or "theme")
     if paired:
         base += "-auto"
     name, count = base, 1
@@ -142,7 +182,7 @@ def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:
     return name
 
 
-def find_scopes(theme: Theme, scheme: str, root: Element) -> list[Scope]:
+def find_scopes(theme: Theme, scheme: str | None, root: Element) -> list[Scope]:
     """The scopes under *root* of a document showing *theme* in *scheme*, outermost first.
 
     An element opens a scope when it has its own theme or color scheme; what it leaves unset comes from around
@@ -152,8 +192,8 @@ def find_scopes(theme: Theme, scheme: str, root: Element) -> list[Scope]:
     ----------
     theme : Theme
         The document's theme.
-    scheme : {"auto", "light", "dark"}
-        The document's color scheme.
+    scheme : {"auto", "light", "dark"} or None
+        The document's color scheme; None shows the theme as it is.
     root : Element
         The tree.
 
@@ -167,8 +207,8 @@ def find_scopes(theme: Theme, scheme: str, root: Element) -> list[Scope]:
     >>> import svgwriter as svg
     >>> from svgwriter.model.theme.scopes import find_scopes
     >>> root = svg.Svg(svg.group(svg.rect(0, 0, 1, 1).as_role("box"), color_scheme="dark"))
-    >>> [(scope.name, scope.theme.name, len(scope.members)) for scope in find_scopes(svg.themes.light, "auto", root)]
-    [('theme-dark', 'dark', 2)]
+    >>> [(scope.name, scope.theme.label, len(scope.members)) for scope in find_scopes(svg.themes.default, None, root)]
+    [('theme-default-dark', 'Default Dark', 2)]
     """
     from ..elements.core import Element
 
@@ -179,7 +219,7 @@ def find_scopes(theme: Theme, scheme: str, root: Element) -> list[Scope]:
     document = (id(shown), paired)
     scopes: dict[tuple[int, bool], Scope] = {}
     taken: set[str] = set()
-    stack: list[tuple[Element, Theme, str, Scope | None]] = [(root, theme, scheme, None)]
+    stack: list[tuple[Element, Theme, str | None, Scope | None]] = [(root, theme, scheme, None)]
     while stack:
         element, current, side, scope = stack.pop()
         attributes = element.attributes

@@ -33,6 +33,7 @@ SKIPPED = {
     "Format": "a file format description; nothing to draw",
     "LiveTab": "the browser tab show() updates; it displays drawings rather than being one",
     "BrowserBackend": "the explore panel in a browser tab; nothing to draw",
+    "VideoBackend": "a video encoder and decoder protocol; nothing to draw",
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",
@@ -107,7 +108,7 @@ def test_skip_list_names_real_classes_without_previews():
 
 
 def _objects() -> dict[str, object]:
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     words = svg.text("Hello world", x=0, y=20)
     dot = svg.circle(10, 10, 5)
     dot.animate.fade_in(1).pulse(begin=1)
@@ -235,7 +236,7 @@ def test_registry_sheet_is_limited_and_names_the_rest():
 
 
 def test_theme_sheet_uses_the_theme_colors():
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     markup = dark._repr_svg_().lower()
     assert dark.palette.background.hex.lower() in markup and dark.palette.primary.hex.lower() in markup
 

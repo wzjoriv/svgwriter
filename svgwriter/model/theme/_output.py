@@ -10,7 +10,8 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, cast
 
-from ._constants import ROLE_FILTER_KEY
+from ..._internal._constants import RESHAPED_KEY
+from ._constants import LAYOUT_FRAME_PARTS, ROLE_FILTER_KEY
 from ._recipes import Held, apply_held, defs_of, hold, quiet, retheme
 from ._specs import paint_id
 from .theme import Theme, role_state
@@ -120,7 +121,9 @@ def _apply_path_effects(effects: tuple[dict[str, Found], dict[int, dict[str, Fou
     """Swap each shape carrying a role with a path effect for the ``<path>`` the effect draws from it.
 
     The path keeps the shape's id and children (titles, animations). Shapes without a ``seed`` option get one
-    each, in document order, so equal shapes do not wobble alike.
+    each, in document order, so equal shapes do not wobble alike. A layout's box or border stays its box or
+    border, and the root records the classes redrawn (``RESHAPED_KEY``), which saving components compares
+    without their geometry.
     """
     import inspect
 
@@ -129,12 +132,14 @@ def _apply_path_effects(effects: tuple[dict[str, Found], dict[int, dict[str, Fou
     document, members = effects
     targets = [element for element in root.iter()
                if isinstance(element, Shape) and element.parent is not None and element.attributes.get("class")]
+    reshaped: set[str] = set()
     for count, element in enumerate(targets):
         table = members.get(id(element), document)
         found = next((table[name] for name in str(element.attributes["class"]).split() if name in table), None)
         if found is None:
             continue
         theme, role, effect = found
+        reshaped.add(Theme.class_name(role))
         effect = cast("RolePathEffect", effect)
         where = f"roles.{role}.path-effect"
         if "seed" not in effect.options and _takes_seed(effect.name, inspect):
@@ -142,6 +147,8 @@ def _apply_path_effects(effects: tuple[dict[str, Found], dict[int, dict[str, Fou
         drawn = effect.apply(element, theme, where)
         if element.id:
             drawn.attributes["id"] = element.id
+        if ROLE_FILTER_KEY in element.__dict__:
+            drawn.__dict__[ROLE_FILTER_KEY] = element.__dict__[ROLE_FILTER_KEY]
         parent = element.parent
         assert parent is not None
         hold(parent, held)
@@ -155,7 +162,13 @@ def _apply_path_effects(effects: tuple[dict[str, Found], dict[int, dict[str, Fou
         parent.children = [drawn if child is element else child for child in parent.children]
         drawn.parent = parent
         element.parent = None
+        _replace_frame(parent, element, drawn, held)
         _replace_member(scopes, element, drawn)
+    if reshaped:
+        before = root.__dict__.get(RESHAPED_KEY)
+        root.__dict__[RESHAPED_KEY] = frozenset(reshaped | (before or set()))
+        held.append(lambda: root.__dict__.__setitem__(RESHAPED_KEY, before) if before is not None
+                    else root.__dict__.pop(RESHAPED_KEY, None))
 
 
 def _takes_seed(name: str, inspect: Any) -> bool:
@@ -165,6 +178,14 @@ def _takes_seed(name: str, inspect: Any) -> bool:
         return "seed" in inspect.signature(PATH_EFFECTS.get(name)).parameters
     except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
         return False
+
+
+def _replace_frame(parent: Element, old: Element, new: Element, held: Held) -> None:
+    """Make *new* the layout *parent*'s box or border when *old* was, for the block, so it is not taken for content."""
+    for name in LAYOUT_FRAME_PARTS:
+        if parent.__dict__.get(name) is old:
+            parent.__dict__[name] = new
+            held.append(lambda name=name: parent.__dict__.__setitem__(name, old))
 
 
 def _replace_member(scopes: Sequence[Scope], old: Element, new: Element) -> None:

@@ -1,4 +1,4 @@
-# Clipboard
+# Copy and paste through the clipboard
 
 `svg.clipboard.copy(drawing)` puts a drawing on the system clipboard so you can paste it straight into
 PowerPoint, Word, Inkscape, a browser or a chat; `svg.clipboard.paste()` reads back whatever another
@@ -100,9 +100,28 @@ again. `svg.clipboard.clear()` empties the clipboard.
 | Windows | nothing |
 | macOS | the `clipboard` extra (`pip install "pysvgwriter[clipboard]"`, pyobjc) |
 | Linux | `wl-clipboard` (Wayland) or `xclip` (X11), found at runtime |
+| Browser (Pyodide) | a page served over HTTPS or from `localhost`; paste with `await svg.clipboard.paste_async()` |
 
 Without a display (a server, a container, `SVGWRITER_HEADLESS` set) every call raises
 `svg.errors.ClipboardError` at once rather than waiting.
+
+### In the browser
+
+In a Pyodide page the clipboard is the page's own (`navigator.clipboard`). Browsers let a page copy only
+while it handles a click or key press, so call `copy` from one; it writes PNG, HTML and text, and SVG where
+the browser takes it. Pasting waits for the page, so await it:
+
+```python
+clip = await svg.clipboard.paste_async()
+drawing = clip.to(svg.Document)
+```
+
+The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a "Paste"
+button in Firefox and Safari); `paste_async` waits for the answer and raises `svg.errors.ClipboardError` if
+pasting is refused. It reads every format at once, so the `Clip` it returns reads and converts without
+waiting again. The plain `paste()` works only where Pyodide can wait synchronously (code run with
+`pyodide.runPythonAsync` in a browser with JavaScript Promise Integration) and otherwise raises, naming
+`paste_async`. A Web Worker has no clipboard, nor does a page served over plain HTTP from another host.
 
 ## Formats of your own
 

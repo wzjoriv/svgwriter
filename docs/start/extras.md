@@ -4,8 +4,8 @@ The core of svgwriter installs with everything it needs. Extras add the librarie
 install several at once with a comma, `"pysvgwriter[office,plot]"`. A feature whose extra is missing raises an
 error naming the command that adds it, and `svgwriter doctor` lists what is installed ({doc}`installation`).
 
-svgwriter itself does not run in Pyodide (in the browser) yet, as skia-python has no Pyodide build. Extras
-marked **Not in Pyodide** need something the browser cannot provide, so they will not work there even then.
+svgwriter runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
+with micropip). Extras marked **Not in Pyodide** need something the browser cannot provide.
 
 
 - **3d**: 3D worlds drawn as vector SVG ({doc}`../guides/3d`), with numpy and pillow.
@@ -29,7 +29,8 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   ::::
 
 - **clipboard**: `svg.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
-  **Not in Pyodide**: no system clipboard yet.
+  In Pyodide the page's clipboard needs nothing extra: copy from a click or key press, and paste with
+  `await svg.clipboard.paste_async()`, which the browser may ask the user to allow.
 
   ::::{tab-set}
   :sync-group: installer
@@ -70,7 +71,27 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, and WOFF2 through brotli.
+- **code**: syntax highlighting for `svg.CodeBlock` and the editor mockup ({doc}`../guides/mockups`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[code]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[code]"
+  ```
+  :::
+  ::::
+
+- **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, WOFF2 through brotli, and drawing documents whose `@font-face` rules embed WOFF or WOFF2 fonts (as D2 diagrams do).
 
   ::::{tab-set}
   :sync-group: installer
@@ -172,7 +193,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **office**: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml ({doc}`../guides/diagrams-and-office`).
+- **office**: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml ({doc}`../guides/diagrams`).
 
   ::::{tab-set}
   :sync-group: installer
@@ -192,7 +213,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`) and matplotlib's mathtext for `svg.latex`.
+- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`), matplotlib's mathtext for `svg.latex`, and [ziaplot](https://ziaplot.readthedocs.io/) plots as editable elements (`doc.add(plot)`).
 
   ::::{tab-set}
   :sync-group: installer
@@ -208,6 +229,27 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
 
   ```console
   $ uv add "pysvgwriter[plot]"
+  ```
+  :::
+  ::::
+
+- **video**: MP4, WebM, MOV and MKV video written and read in Python through [PyAV](https://pyav.basswood-io.com/), for machines without the ffmpeg program ({doc}`../guides/scenes-and-video`). With ffmpeg installed the extra is not needed.
+  **Not in Pyodide**: PyAV has no build there.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[video]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[video]"
   ```
   :::
   ::::

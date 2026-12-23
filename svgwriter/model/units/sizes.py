@@ -140,24 +140,57 @@ class SizeCatalog(Catalog[PageSize]):
     a4: PageSize
     a5: PageSize
     a6: PageSize
+    a7: PageSize
+    b4: PageSize
+    b5: PageSize
     letter: PageSize
     legal: PageSize
     tabloid: PageSize
+    executive: PageSize
+    half_letter: PageSize
     business_card: PageSize
+    business_card_eu: PageSize
+    postcard: PageSize
+    photo_4x6: PageSize
+    photo_5x7: PageSize
+    photo_8x10: PageSize
+    poster_18x24: PageSize
+    poster_24x36: PageSize
+    envelope_dl: PageSize
+    envelope_c5: PageSize
+    envelope_10: PageSize
     slide_16_9: PageSize
     slide_4_3: PageSize
+    video_480p: PageSize
     video_720p: PageSize
     video_1080p: PageSize
+    video_1440p: PageSize
+    video_4k: PageSize
     instagram_post: PageSize
     instagram_portrait: PageSize
     instagram_story: PageSize
     og_image: PageSize
     youtube_thumbnail: PageSize
+    youtube_banner: PageSize
+    facebook_cover: PageSize
+    x_post: PageSize
+    x_header: PageSize
+    linkedin_post: PageSize
+    linkedin_banner: PageSize
+    pinterest_pin: PageSize
+    ad_leaderboard: PageSize
+    ad_rectangle: PageSize
+    ad_skyscraper: PageSize
+    ad_mobile_banner: PageSize
     favicon: PageSize
     apple_touch_icon: PageSize
+    android_icon: PageSize
+    app_store_icon: PageSize
     icon: PageSize
     phone: PageSize
     desktop: PageSize
+    tablet: PageSize
+    laptop: PageSize
 
     def __init__(self) -> None:
         super().__init__(SIZES)

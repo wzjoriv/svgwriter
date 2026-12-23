@@ -51,7 +51,7 @@ def test_add_and_from_object_draw_geometries() -> None:
 
 def test_a_polygon_with_a_hole_is_one_even_odd_path() -> None:
     path = svg.geo.draw(DONUT)
-    assert path.attributes["fill-rule"] == "evenodd"
+    assert path.style["fill-rule"] == "evenodd"
     assert str(path.attributes["d"]).count("M") == 2
     out = svg.Document.from_object(path).to_object("shapely")
     assert len(out.interiors) == 1 and out.area == pytest.approx(96)
@@ -119,3 +119,20 @@ def test_shapely_out_names_the_extra_when_missing(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setitem(sys.modules, "shapely.geometry", None)
     with pytest.raises(ImportError, match=r"pysvgwriter\[geo\]"):
         svg.Document(4, 4).to_object("shapely")
+
+
+@pytest.mark.parametrize("family", svg.themes.list())
+@pytest.mark.parametrize("side", ["light", "dark"])
+def test_geometries_take_their_colors_from_the_theme_roles(family, side):
+    theme = svg.themes.get(family).side(side)
+    collection = {"type": "GeometryCollection", "geometries": [
+        {"type": "Polygon", "coordinates": [[[0, 0], [4, 0], [4, 4], [0, 0]]]},
+        {"type": "LineString", "coordinates": [[0, 0], [5, 5]]}, {"type": "Point", "coordinates": [1, 1]}]}
+    with theme:
+        drawn = svg.geo.draw(collection)
+        doc = svg.Document(10, 10)
+        doc.add(drawn)
+        out = doc.to_string()
+    assert [child.classes[-1] for child in drawn] == ["role-geo-area", "role-geo-line", "role-geo-point"]
+    assert svg.Color(theme.style("geo.area")["fill"]).hex in out
+    assert theme.style("geo.line")["fill"] == "none" and "fill" in theme.style("geo.point")
