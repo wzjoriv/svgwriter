@@ -30,6 +30,13 @@ def test_every_shape_round_trips(name: str) -> None:
     assert back.to_string() == text
 
 
+def test_rounded_rect_with_per_corner_radii_round_trips() -> None:
+    shape = SHAPES.get("rounded_rect")(0, 0, 80, 40, corner_radius=(8, 8, 0, 0))
+    text, back = reopened(shape)
+    assert type(back["it"]) is type(shape)
+    assert back.to_string() == text
+
+
 BUILT_IN_COMPONENTS = [name for name in COMPONENTS.list() if not name.startswith("test.")]
 """Components svgwriter ships; ``test.*`` ones that other test modules register at import are left out."""
 
