@@ -76,7 +76,7 @@ order:
 | Backend | Writes | Reads | Runs when |
 |---------|--------|-------|-----------|
 | `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`SVGWRITER_FFMPEG`, else `PATH`) |
-| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install av`) |
+| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install "pysvgwriter[video]"`) |
 | `webcodecs` | `.mp4`, `.m4v`, `.mov`, `.webm` | the same | in the browser (Pyodide), through the page's `VideoEncoder` and `VideoDecoder` |
 | `builtin` | `.gif`, `.apng`, PNG frames | nothing | always |
 

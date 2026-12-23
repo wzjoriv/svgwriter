@@ -26,6 +26,7 @@ class FakeStream:
         self.width = self.height = 0
         self.pix_fmt = ""
         self.pictures: list[np.ndarray] = []
+        self.codec_context = self
 
     def encode(self, frame: Any = None) -> list[Any]:
         if frame is None:
@@ -57,9 +58,10 @@ class FakeContainer:
         if mode == "r":
             pictures = np.load(io.BytesIO(Path(path).read_bytes()))
             self.pictures = pictures
-            stream = types.SimpleNamespace(width=pictures.shape[2], height=pictures.shape[1],
-                                           average_rate=Fraction(FPS), guessed_rate=None, frames=0,
-                                           duration=len(pictures) * 10, time_base=Fraction(1, 10 * FPS))
+            context = types.SimpleNamespace(name="h264", width=pictures.shape[2], height=pictures.shape[1])
+            stream = types.SimpleNamespace(average_rate=Fraction(FPS), guessed_rate=None, frames=0,
+                                           duration=len(pictures) * 10, time_base=Fraction(1, 10 * FPS),
+                                           metadata={}, codec_context=context)
             self.streams.video.append(stream)
 
     def __enter__(self) -> FakeContainer:
@@ -169,5 +171,5 @@ class TestReading:
     def test_without_pyav(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         monkeypatch.setitem(sys.modules, "av", None)
         (tmp_path / "clip.mkv").write_bytes(b"")
-        with pytest.raises(ImportError, match="pip install av"):
+        with pytest.raises(ImportError, match=r"pip install 'pysvgwriter\[video\]'"):
             len(svg.video.Footage(tmp_path / "clip.mkv", decoder="pyav"))

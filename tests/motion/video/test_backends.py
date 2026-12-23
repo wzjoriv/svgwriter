@@ -13,7 +13,6 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.errors import FFmpegNotFoundError
-from svgwriter.motion.video import _pyav
 from svgwriter.motion.video._backends import VIDEO_BACKENDS, decoder_for, encoder_for, encoder_waits
 from svgwriter.motion.video._ffmpeg import FFmpegVideo
 from svgwriter.motion.video._frames import Frame
@@ -23,13 +22,6 @@ from svgwriter.tools.cli._doctor import doctor_report
 FPS = 4
 MISSING = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz")
 NEW_SPELLING = "(ffmpeg='x') is now encoder=svg.video.backends.ffmpeg.configure(executable='x')"
-
-
-@pytest.fixture
-def bare(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """No ffmpeg program and no PyAV: only the built-in writers run."""
-    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
-    monkeypatch.setattr(_pyav.PyAVVideo, "usable", lambda self, need=None: False)
 
 
 def _doc() -> svg.Document:
