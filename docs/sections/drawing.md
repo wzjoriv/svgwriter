@@ -10,7 +10,7 @@ Shapes, paths, text, color and how to arrange them.
 - {doc}`/guides/filters`: blur, shadows, lighting and custom filters
 - {doc}`/guides/presets`: ready-made patterns, gradients, filters and effects
 - {doc}`/guides/icons`: about 300 icons in 19 sets, from interface and media to travel and weather, in the current color, placed as symbols
-- {doc}`/guides/frames`: phones, tablets, laptops, browsers, app windows, code editors and terminals around a drawing, and highlighted code blocks, for mockups
+- {doc}`/guides/mockups`: phones, tablets, laptops, browsers, app windows, code editors and terminals around a drawing, and highlighted code blocks, for mockups
 - {doc}`/guides/units`: millimeters, inches, percentages and angles
 - {doc}`/guides/layout`: stacks, grids, boxes, callouts and pins
 - {doc}`/guides/components`: your own reusable pieces that reopen as themselves
@@ -29,7 +29,7 @@ Shapes, paths, text, color and how to arrange them.
 /guides/filters
 /guides/presets
 /guides/icons
-/guides/frames
+/guides/mockups
 /guides/units
 /guides/layout
 /guides/components

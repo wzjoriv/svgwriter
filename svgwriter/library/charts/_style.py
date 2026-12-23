@@ -4,10 +4,10 @@ Theme roles for chart marks and text: role names by series, role-styled elements
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, TypeVar
 
-from ..._internal._roles import with_role
+from ..._internal._roles import themed_role
 from ...model.elements.core import Element
 from ...model.elements.text import Text
 from ...model.pathdata import BBox
@@ -17,18 +17,12 @@ from ._constants import SERIES, TEXT_MIDDLE
 if TYPE_CHECKING:
     from ...types import TextAnchor
 
-__all__ = ["box", "font_size", "highlighted", "role", "series_role", "text", "text_width"]
+__all__ = ["box", "font_size", "highlighted", "series_role", "text", "text_width"]
 
 E = TypeVar("E", bound=Element)
 
 SIZES = {"chart.title": "subtitle"}
 """Theme font size of each text role; the others use ``caption``."""
-
-
-def role(element: E, name: str, given: Iterable[str] = ()) -> E:
-    """Mark *element* with theme role *name*, writing the current theme's look as fallback attributes."""
-    style = Theme.current().style(name)
-    return with_role(element, name, given, dict(style.items()))
 
 
 def series_role(index: int, kind: str = "series", highlight: set[int] | None = None) -> str:
@@ -86,4 +80,4 @@ def text(content: str, x: float, y: float, role_name: str, anchor: TextAnchor = 
     element = Text(content, x=x, y=y, text_anchor=None if anchor == "start" else anchor)
     if rotate:
         element.rotate(rotate, about=(x, y))
-    return role(element, role_name)
+    return themed_role(element, role_name)

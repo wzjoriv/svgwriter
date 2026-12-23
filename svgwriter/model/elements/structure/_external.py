@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 __all__ = ["ColorProfile", "StyleTag", "View"]
 
 
-class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
+class StyleTag(CoreAttributes, tag="style", content_model=ContentModel.TEXT):
     """``<style>``: an embedded style sheet.
 
     Parameters
@@ -104,7 +104,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
         self.text_content = value.to_css() if isinstance(value, StyleSheet) else value
 
 
-class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view", content=ContentModel.EMPTY):
+class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view", content_model=ContentModel.EMPTY):
     """``<view>``: a named view into the document.
 
     Parameters
@@ -164,7 +164,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
         self._assign(view_target=view_target, zoom_and_pan=zoom_and_pan)
 
 
-class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content=ContentModel.ELEMENTS):
+class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content_model=ContentModel.ELEMENTS):
     """``<color-profile>``: an ICC profile referenced by ``icc-color``.
 
     Parameters

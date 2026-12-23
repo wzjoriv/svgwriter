@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._roles import themed_role
 from ...model import batch
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Path, Polygon, Rect
@@ -28,11 +29,11 @@ from ._constants import (
     VALUE_ROOM,
 )
 from ._data import Table, series_table, times_of, values_of
-from ._frame import Axes, Frame, locate
 from ._parts import label_step
 from ._plot import Chart, nan_range, paint, value_text
+from ._plot_area import Axes, PlotArea, locate
 from ._scale import BandScale, Scale, seconds
-from ._style import font_size, highlighted, role, text, text_width
+from ._style import font_size, highlighted, text, text_width
 
 __all__ = ["Area", "Bar", "Line", "bars", "value_axes"]
 
@@ -190,11 +191,11 @@ class Bar(Chart):
         _, _, ends, _, _ = self._levels()
         return 0.0, max(text_width(value_text(v, self.format), "chart.value") for v in ends.max(axis=0)) + 6
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         table, starts, ends, _, _ = self._levels()
         values = table.values
         count = len(table.names)
-        value_scale, band = (frame.x, frame.y) if self._horizontal else (frame.y, frame.x)
+        value_scale, band = (area.x, area.y) if self._horizontal else (area.y, area.x)
         if not isinstance(band, BandScale):
             raise ValueError("Bar needs a category axis; it can't share a plot with numeric x values")
         if self._log:
@@ -212,10 +213,10 @@ class Bar(Chart):
             b = value_scale.map(ends[index][shown])
             across = centers[shown] + offset - thickness / 2
             if self._horizontal:
-                rects = (frame.left + np.minimum(a, b), frame.top + across, np.abs(b - a),
+                rects = (area.left + np.minimum(a, b), area.top + across, np.abs(b - a),
                          np.full(a.shape, thickness))
             else:
-                rects = (frame.left + across, frame.top + np.minimum(a, b), np.full(a.shape, thickness),
+                rects = (area.left + across, area.top + np.minimum(a, b), np.full(a.shape, thickness),
                          np.abs(b - a))
             if count == 1 and picked:
                 for state in (False, True):
@@ -227,16 +228,16 @@ class Bar(Chart):
                 marks += bars(*rects, index, picked or None, self.colors, radius, edge=self.stacked, start=start)
         zero = float(value_scale.map(0.0 if not self._log else value_scale.low))  # type: ignore[attr-defined]
         if self._horizontal:
-            marks.append(role(LineShape(frame.left + zero, frame.top, frame.left + zero, frame.top + frame.height),
+            marks.append(themed_role(LineShape(area.left + zero, area.top, area.left + zero, area.top + area.height),
                               "chart.axis"))
         else:
-            marks.append(role(LineShape(frame.left, frame.top + zero, frame.left + frame.width, frame.top + zero),
+            marks.append(themed_role(LineShape(area.left, area.top + zero, area.left + area.width, area.top + zero),
                               "chart.axis"))
         if self.values:
-            marks += self._value_labels(table, frame, value_scale, centers, starts, ends, slot, count)
+            marks += self._value_labels(table, area, value_scale, centers, starts, ends, slot, count)
         return marks
 
-    def _value_labels(self, table: Table, frame: Frame, scale: Scale, centers: np.ndarray, starts: np.ndarray,
+    def _value_labels(self, table: Table, area: PlotArea, scale: Scale, centers: np.ndarray, starts: np.ndarray,
                       ends: np.ndarray, slot: float, count: int) -> list[Element]:
         size = font_size("chart.value")
         if self.stacked:
@@ -252,12 +253,12 @@ class Bar(Chart):
             words = value_text(value, self.format)
             at = float(scale.map(end))
             if self._horizontal:
-                x = frame.left + at + (4 if value >= 0 else -4)
-                labels.append(text(words, x, frame.top + across, "chart.value", "start" if value >= 0 else "end",
+                x = area.left + at + (4 if value >= 0 else -4)
+                labels.append(text(words, x, area.top + across, "chart.value", "start" if value >= 0 else "end",
                                    middle=True))
             else:
-                y = frame.top + at + (-4 if value >= 0 else size + 2)
-                labels.append(text(words, frame.left + across, y, "chart.value", "middle"))
+                y = area.top + at + (-4 if value >= 0 else size + 2)
+                labels.append(text(words, area.left + across, y, "chart.value", "middle"))
         return labels
 
 
@@ -381,20 +382,20 @@ class Line(Chart):
     def _room(self) -> tuple[float, float]:
         return (font_size("chart.value") * VALUE_ROOM if self.values else 0.0), 0.0
 
-    def _marks(self, frame: Frame, start: int) -> list[Element]:
+    def _marks(self, area: PlotArea, start: int) -> list[Element]:
         table = self._table()
         bases, tops, _ = self._levels(table)
         given = self._positions(table)
-        xs = frame.left + (locate(frame.x, table.categories) if given is None else frame.x.map(given))
+        xs = area.left + (locate(area.x, table.categories) if given is None else area.x.map(given))
         picked = highlighted(self.highlight, table.names, type(self).__name__)
         smooth = _choice(self.curve, ("linear", "smooth"), "curve") == "smooth"
         order = sorted(range(len(table.names)), key=lambda index: index in picked)
         layers: list[list[Element]] = [[], [], []]
         for index in order:
-            ys = frame.top + frame.y.map(tops[index])
+            ys = area.top + area.y.map(tops[index])
             shown = np.isfinite(tops[index])
             if self._area:
-                floor = frame.top + frame.y.map(bases[index])
+                floor = area.top + area.y.map(bases[index])
                 outline = [(float(a), float(b)) for a, b in
                            (*zip(xs, ys, strict=True), *reversed(list(zip(xs, floor, strict=True))))]
                 shape = Path(_smooth_area(outline)) if smooth else Polygon(outline)

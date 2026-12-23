@@ -37,8 +37,9 @@ MADE_BY = "_component_made_by"
 _NAME = "_component_name"
 _CATEGORY = "_component_category"
 _PREVIEW = "_component_preview"
+_TAGS = "_component_tags"
 _RECORDS = "_component_records"
-_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.frames",
+_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.mockups",
                     "svgwriter.library.code", "svgwriter.library.fonts._emoji", "svgwriter.library.icons",
                     "svgwriter.model.layout",
                     "svgwriter.formats.export._office._pptx_text", "svgwriter.library.scene3d.view")
@@ -60,6 +61,14 @@ def _log_scale(log: Any) -> str:
     return "log" if log else "linear"
 
 
+def _dark_scheme(dark: Any) -> str:
+    return "dark" if dark else "light"
+
+
+def _camera_shape(notch: Any) -> str | None:
+    return "island" if notch else None
+
+
 Rename: TypeAlias = "str | tuple[str, Callable[[Any], Any]]"
 """A parameter's current name, or the name and a function converting a value given under the old one."""
 
@@ -75,7 +84,10 @@ RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
     "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
     "Axis": {"log": ("scale", _log_scale)},
     "ColorBar": {"ramp": "colormap"},
-    "CodeBlock": {"dark": ("color_scheme", lambda on: "dark" if on else "light")},
+    "CodeBlock": {"dark": ("color_scheme", _dark_scheme)},
+    "Mockup": {"screen": "size", "radius": "corner_radius", "dark": ("color_scheme", _dark_scheme)},
+    "Phone": {"notch": ("shape", _camera_shape)},
+    "Browser": {"url": "address"},
 }
 """Parameter names of earlier versions, per class or function name in svgwriter (subclasses included), with
 their current names. Saved files read them as the current ones; a call with one raises a TypeError naming it.
@@ -169,6 +181,7 @@ class FunctionComponent(Generic[P, R], Pictured):
         self.function = function
         self.name = name
         self.category: str | None = None
+        self.tags: tuple[str, ...] = ()
         self.preview: Any = None
         self._renamed = renamed_parameters(function)
 

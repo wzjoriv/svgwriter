@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 __all__ = ["UnknownElement"]
 
 
-class UnknownElement(Element, content=ContentModel.MIXED):
+class UnknownElement(Element, content_model=ContentModel.MIXED):
     """An element without a dedicated class (foreign or unsupported).
 
     Parameters

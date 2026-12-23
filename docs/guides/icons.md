@@ -3,7 +3,7 @@
 `svg.icon(name)` places one of about three hundred built-in icons, from interface controls, media and devices
 to travel, weather, health and the `svg.paths` shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
 icons from every set sit together and take their color from wherever they are placed. How icons differ from
-shapes, frames and layouts is in [Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components).
+shapes, mockups and layouts is in [Shapes, icons, mockups and components](components.md#shapes-icons-mockups-and-components).
 
 ```python
 import svgwriter as svg
