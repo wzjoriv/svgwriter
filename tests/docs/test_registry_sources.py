@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _load():
     spec = importlib.util.spec_from_file_location("_registry_sources_test", ROOT / "docs" / "_ext" / "registry_sources.py")
+    assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
