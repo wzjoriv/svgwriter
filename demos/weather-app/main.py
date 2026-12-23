@@ -12,7 +12,7 @@ falls under the big icon and the radar's rain cells drift, on a seamless loop.
 import csv
 
 from animations import drift, fall
-from components import forecast, hourly_chart, phone, radar, terrain, today
+from components import forecast, hourly_chart, phone, radar, scrubber, terrain, today
 
 import svgwriter as svg
 
@@ -120,7 +120,9 @@ class WeatherApp(svg.video.Scene):
 # %% [markdown]
 # The controls: the place on the screens, how fast the rain falls and drifts, and whether it moves at all. The
 # function bakes the scene into an animated document, so `svgwriter preview` shows the form and plays the result,
-# and `svg.explore` does the same in a notebook.
+# and `svg.explore` does the same in a notebook. Then the radar's time line becomes a scrub
+# (`knob.interact.scrub(track)`): in the web page and the notebook the knob drags along the bar and snaps to the
+# quarter hours, moving the rain with it; the plain SVG jumps to a quarter hour clicked on the bar.
 
 # %%
 @svg.widgets.controls(
@@ -129,8 +131,11 @@ class WeatherApp(svg.video.Scene):
     rain=svg.widgets.Toggle(label="moving rain"),
 )
 def weather_app(doc: svg.Document, *, place: str = PLACE, speed: float = 1.0, rain: bool = True) -> svg.Document:
-    """The sheet for these controls, baked into an animated document."""
-    return WeatherApp(place, speed, rain).bake()
+    """The sheet for these controls, baked into an animated document, with the radar's time line as a scrub."""
+    scene = WeatherApp(place, speed, rain)
+    sheet = scene.bake()
+    scrubber(sheet, scene.duration)
+    return sheet
 
 
 # %%
