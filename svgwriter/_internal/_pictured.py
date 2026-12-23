@@ -247,7 +247,9 @@ def _sanitizer_safe(markup: str, prefix: str) -> str:
             attributes["values"] = f"{attributes.pop('from')};{attributes.pop('to')}"
     if sheet:
         root.insert(0, StyleTag("".join(sheet)))
-    return root.to_string(xml_declaration=False)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", ComponentWarning)  # the styles were moved here, not edited by the user
+        return root.to_string(xml_declaration=False)
 
 
 def _paint_fallback(element: Any, reference: str, rules: list) -> str | None:
