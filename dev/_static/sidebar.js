@@ -1,8 +1,41 @@
-// Open the Drawing guides in the sidebar on every page, so newcomers see the guide list without a click.
-document.addEventListener("DOMContentLoaded", () => {
-  for (const link of document.querySelectorAll(".sidebar-tree a.reference")) {
-    if (!/sections\/drawing\.html$/.test(link.getAttribute("href") || "")) continue;
-    const box = link.parentElement.querySelector(":scope > input.toctree-checkbox");
-    if (box) box.checked = true;
+// Keeps the left sidebar where it was when a page link is followed, instead of jumping back to the top,
+// and lets the browser fetch a docs page while the pointer rests on its link.
+(() => {
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "*/_downloads/*" } }] },
+                   eagerness: "moderate" }],
+    });
+    document.head.appendChild(rules);
   }
-});
+
+  const KEY = "svgwriter-sidebar-scroll";
+
+  function restore() {
+    const scroller = document.querySelector(".sidebar-scroll");
+    if (!scroller) return;
+    const saved = sessionStorage.getItem(KEY);
+    if (saved !== null) {
+      scroller.scrollTop = Number(saved);
+    }
+    const current = scroller.querySelector(".current-page > a, li.current > a.current");
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        current.scrollIntoView({ block: "center" });
+      }
+    }
+    const save = () => sessionStorage.setItem(KEY, String(scroller.scrollTop));
+    scroller.addEventListener("scroll", save, { passive: true });
+    window.addEventListener("pagehide", save);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restore);
+  } else {
+    restore();
+  }
+})();
