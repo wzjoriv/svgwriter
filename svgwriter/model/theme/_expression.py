@@ -12,8 +12,8 @@ from collections.abc import Callable, Mapping
 
 from ...errors import ThemeError
 from ..color.color import Color
-from ._cycles import CycleError
 from ._constants import ABSOLUTE_UNITS, COMPARISONS, CONDITIONAL, EXPRESSION_MARK, LENGTH_UNIT, UNIT_DIGITS
+from ._cycles import CycleError
 from ._functions import FUNCTIONS, Value, current, kind
 from ._lexer import ExpressionError
 from ._parser import Binary, Call, Literal, Node, Reference, Unary, check_magnitude, parse

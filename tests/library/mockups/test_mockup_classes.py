@@ -131,7 +131,7 @@ def test_a_dark_scope_is_not_saved_as_part_edits() -> None:
     doc.add(svg.mockups.Phone(color_scheme="dark"))
     doc.add(svg.VStack(svg.rect(0, 0, 10, 10), fill="surface", color_scheme="dark"))
     out = doc.to_string()
-    assert "theme-dark" in out and "parts" not in out
+    assert "theme-default-dark" in out and "parts" not in out
 
 
 def test_frames_files_open_as_mockups() -> None:

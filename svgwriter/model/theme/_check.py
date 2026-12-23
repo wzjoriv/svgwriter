@@ -129,7 +129,15 @@ def check_file(path: PathLike) -> list[Problem]:
     """Every problem of the theme file at *path*; see :meth:`Theme.check <svgwriter.Theme.check>`."""
     from ._resolve import resolve_role
     from ._standard import flat_table, standard
-    from ._toml_read import _fonts, _typed_value, parse_document, read_roles, read_value, side_changes, theme_from_data
+    from ._toml_read import (
+        _fonts,
+        _typed_value,
+        parse_document,
+        read_roles,
+        read_value,
+        side_changes,
+        theme_from_data,
+    )
 
     file = Path(os.fspath(path))
     try:

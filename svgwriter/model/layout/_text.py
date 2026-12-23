@@ -12,8 +12,8 @@ from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._typography._variations import run_axes
 from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
-from ..transform.matrix import Point
 from ..theme.theme import Theme
+from ..transform.matrix import Point
 from ._constants import CENTER, ELLIPSIS, END, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
 from ._layout import Layout
 from ._lengths import edges, user_scale

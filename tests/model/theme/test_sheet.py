@@ -7,7 +7,6 @@ import svgwriter as svg
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme.sheet import STYLE_ID
 
-
 DARK = svg.themes.get("default").dark
 SIDES = {"default": svg.themes.get("default"), "default-dark": DARK, "paper": svg.themes.get("paper"),
          "noir": svg.themes.get("paper").dark, "print": svg.themes.get("print"), "mono": svg.themes.get("mono"),

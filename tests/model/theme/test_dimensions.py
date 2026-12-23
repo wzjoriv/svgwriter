@@ -184,13 +184,13 @@ class TestBuiltinFiles:
         assert DEFAULT.fonts.to_dict() == Fonts().to_dict()
 
     @pytest.mark.parametrize(("name", "dark", "light"), [
-        ("default", "Default Dark", None), ("paper", "Noir", None), ("dracula", None, "Alucard"),
-        ("one", "One Dark", None), ("print", "Default Dark", None),
+        ("default", "Default Dark", "Default"), ("paper", "Noir", "Paper"), ("dracula", "Dracula", "Alucard"),
+        ("one", "One Dark", "One Light"), ("print", "Default Dark", "Print"),
     ])
-    def test_side_labels(self, name: str, dark: str | None, light: str | None) -> None:
+    def test_side_labels(self, name: str, dark: str, light: str) -> None:
         theme = svg.themes.get(name)
-        assert (theme.dark and theme.dark.label) == dark
-        assert (theme.light and theme.light.label) == light
+        assert (theme.dark.label, theme.light.label) == (dark, light)
+        assert theme.side("dark") is theme.dark and theme.side("light") is theme.light
 
     @pytest.mark.parametrize("name", svg.themes.list())
     def test_every_family_has_a_label_and_both_sides(self, name: str) -> None:

@@ -11,7 +11,15 @@ from types import MappingProxyType
 from typing import Final, TypeAlias
 
 from ..color.color import Color, parse_color
-from ._constants import CHANNEL_MAX, CONDITIONAL, DEGREES, MAX_ARGUMENTS, MAX_MAGNITUDE, MAX_ROUND_DIGITS, PLAIN_FUNCTIONS
+from ._constants import (
+    CHANNEL_MAX,
+    CONDITIONAL,
+    DEGREES,
+    MAX_ARGUMENTS,
+    MAX_MAGNITUDE,
+    MAX_ROUND_DIGITS,
+    PLAIN_FUNCTIONS,
+)
 from ._lexer import ExpressionError
 
 __all__ = ["FUNCTIONS", "PLAIN_FUNCTIONS", "RENAMED", "Function", "Value", "arity", "current", "kind"]
