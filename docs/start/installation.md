@@ -52,7 +52,8 @@ the install commands and what works in the browser:
 | `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
 | `widget` | notebook panels (`svg.explore`) |
 
-To have every optional feature, install the `full` extra, which holds all of the above:
+To have every optional feature, install the `full` extra, which holds all of the above except the `opengl` and
+`open3d` renderers (add those for your machine):
 
 ::::{tab-set}
 :sync-group: installer
