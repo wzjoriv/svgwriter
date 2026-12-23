@@ -25,7 +25,7 @@ from ._support import Partial, adapter, unsupported
 from ._tables import Axis, FaceTables, read_tables, tag_name, tag_number
 from ._values import Rect
 
-__all__ = ["NO_FONTS", "Font", "FontArguments", "FontMetrics", "FontMgr", "FontStyle", "FontStyleSet", "Typeface"]
+__all__ = ["NO_FONTS", "Font", "FontArguments", "FontHinting", "FontMetrics", "FontMgr", "FontStyle", "FontStyleSet", "Typeface"]
 
 NO_FONTS: Final = ("no fonts are registered, and the browser has none installed: register a font file with "
                    "svg.registry.font(data) or fetch one with await svg.fonts.fetch(url)")
@@ -43,6 +43,15 @@ FIRST_ID: Final = 1 << 40
 """Typeface ids start here, apart from skia's, as caches keyed by them may outlive a switch of backend."""
 
 _ids = itertools.count(FIRST_ID)
+
+
+class FontHinting(enum.IntEnum):
+    """How much glyph outlines are fitted to the pixel grid; CanvasKit fonts here always draw unhinted."""
+
+    kNone = 0
+    kSlight = 1
+    kNormal = 2
+    kFull = 3
 
 
 class FontStyle(Partial):
@@ -467,6 +476,9 @@ class Font(Partial):
 
     def setLinearMetrics(self, linear: bool) -> None:
         """Accepted for skia's interface: CanvasKit fonts here always measure with linear (unhinted) advances."""
+
+    def setHinting(self, hinting: object) -> None:
+        """Accepted for skia's interface: CanvasKit fonts here always draw unhinted."""
 
     def isEmbolden(self) -> bool:
         """Always False: CanvasKit fonts here are never emboldened."""

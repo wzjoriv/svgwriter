@@ -4,12 +4,21 @@ Tree rewrites that make a copy drawable by skia's SVG renderer, and the document
 
 from __future__ import annotations
 
+import importlib
 import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from .._color._profiles import resolve_profiles
-from .._constants import CONTAINERS, NO_DECORATION, NONE, PRIMITIVE_PREFIX, TEXT_EFFECTS, VISIBILITY
+from .._constants import (
+    COLOR_GLYPH_PROVIDER,
+    CONTAINERS,
+    NO_DECORATION,
+    NONE,
+    PRIMITIVE_PREFIX,
+    TEXT_EFFECTS,
+    VISIBILITY,
+)
 from .._generation import frozen_rules
 from .._tree import replace_in_parent
 from ._conditions import apply_conditions
@@ -201,7 +210,7 @@ def outlined(text: Text, boxes: list[GlyphBox] | None = None) -> Element:
     """
     from ...model.elements.structure import Group
 
-    runs = text._run_outlines(text.glyph_boxes() if boxes is None else boxes)
+    runs = text._run_outlines(text.glyph_boxes() if boxes is None else boxes, color_glyphs=False)
     group = Group(*runs, id=text.id, transform=text.matrix)
     for name in ("clip-path", "mask", "filter", "opacity", "display", "visibility"):
         if text.has(name):
@@ -224,7 +233,8 @@ def expand_batches(root: Element, *, keep_shapes: bool = False) -> None:
 
 
 def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None = None,
-                    color_glyphs: bool = False, compact_batches: bool = False, pad_spreads: bool = False) -> Element:
+                    color_glyphs: bool = False, color_layers: bool = False, compact_batches: bool = False,
+                    pad_spreads: bool = False) -> Element:
     """A copy of *root* with every ``<text>`` replaced by its glyph outlines.
 
     Skia's SVG renderer draws no text, so text is drawn as paths. Styles are resolved,
@@ -240,6 +250,10 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     color_glyphs : bool, optional
         Follow each outlined, rendered text that has color glyphs (emoji, which have no outline)
         with a copy kept as ``<text>``, from which a canvas draws just those glyphs. Defaults to False.
+    color_layers : bool, optional
+        Follow each text that has color glyphs with a ``<g>`` of their layers as shapes (paths, gradients,
+        images of bitmap glyphs), for outputs that keep only outlines; see
+        ``svgwriter.ops._text._emoji_layers.emoji_layers``. Defaults to False.
     compact_batches : bool, optional
         Leave compact batches of shapes as they are (their markup draws the same) instead of
         expanding them into elements; text batches always expand. Defaults to False.
@@ -270,6 +284,8 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     fixed_layouts(copy)
     drop_foreign(copy)
     resolve_styles(copy)
+    if color_layers:
+        copy = importlib.import_module(COLOR_GLYPH_PROVIDER).emoji_layers(copy)
     apply_conditions(copy)
     expand_uses(copy)
     resolve_profiles(copy)

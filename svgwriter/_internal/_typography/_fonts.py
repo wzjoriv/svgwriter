@@ -31,6 +31,7 @@ from .._constants import (
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
 from ._embedded import document_faces
+from ._emoji_font import fallback_emoji
 from ._font_match import FaceStyle, instance, layout_font, match_rank, static_font
 from ._variations import Axes, varied
 
@@ -215,7 +216,7 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
         match = sk.FontMgr.RefDefault().matchFamilyStyleCharacter(family, style, hints, ord(char[0]))
         name = match.getFamilyName() if match is not None else None
     if name is None:
-        return font
+        return fallback_emoji(char, size) or font
     return varied(layout_font(sk.Typeface(name, style), size), axes)
 
 
@@ -242,7 +243,8 @@ def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight
 
     A cluster that asks for emoji presentation (variation selector 16, keycap, ZWJ or skin tone) is
     drawn from the color emoji font when that font has its first character, so ``"1\ufe0f\u20e3"``
-    is a keycap rather than a digit.
+    is a keycap rather than a digit. Without an installed color emoji font, the downloaded open-license
+    one (``svg.fonts.emoji_font()``) draws it when it is in the cache.
 
     Parameters
     ----------
@@ -278,7 +280,7 @@ def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight
     emoji = font_for(EMOJI_PROBE, font_family, size, weight, italic, language, axes)
     if color_font(emoji.getTypeface()) and emoji.unicharToGlyph(ord(cluster[0])):
         return emoji
-    return font
+    return fallback_emoji(cluster, size) or font
 
 
 resolve_font.cache_clear = _resolve_font.cache_clear  # type: ignore[attr-defined]

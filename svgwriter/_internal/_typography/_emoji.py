@@ -26,7 +26,41 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "measuring text")
 
-__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "render_color_glyphs"]
+__all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "may_draw_color",
+           "pixel_cells", "render_color_glyphs"]
+
+
+def may_draw_color(text: Any) -> bool:
+    """Whether *text* can hold color glyphs: it has characters beyond ASCII or one of its runs uses a color font.
+
+    A quick test before laying the text out: plain ASCII in ordinary fonts never draws emoji.
+
+    Parameters
+    ----------
+    text : Text
+        A text element.
+
+    Returns
+    -------
+    bool
+        False when the text surely draws no color glyph.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._typography._emoji import may_draw_color
+    >>> may_draw_color(svg.Text("plain")), may_draw_color(svg.Text("\U0001f600"))
+    (False, True)
+    """
+    from ._fonts import color_font, font_key, resolve_font
+
+    if not text.characters.isascii():
+        return True
+    for node in {id(e): e for e in [text, *text.iter()]}.values():
+        family, size, weight, italic = font_key(node, [])[:4]
+        if color_font(resolve_font(family, size, weight, italic).getTypeface()):
+            return True
+    return False
 
 
 def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: Sequence[tuple[float, float]],
@@ -153,7 +187,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
         root = document.root
         rules = rules_of(root)
         for text in [e for e in drawable_order(root) if isinstance(e, Text)]:
-            if text.characters.isascii() or _hidden(text, root):
+            if not may_draw_color(text) or _hidden(text, root):
                 continue
             placement, opacity = ancestry(text, root)
             for box in text.glyph_boxes():
@@ -199,7 +233,7 @@ def color_glyph_images(document: Document, pixels_per_em: float = EMOJI_PIXELS_P
 
 
 def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
-    """Each emoji of *document* as filled pixel cells, for vector formats that cannot embed images (TikZ).
+    """Each emoji of *document* as filled pixel cells, for vector formats that cannot embed images.
 
     Colors and opacities are rounded to ``EMOJI_CELL_LEVELS`` steps so neighboring pixels merge:
     each row's runs of one color become one rectangle, and each color one path.
@@ -223,13 +257,38 @@ def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
     >>> color_glyph_cells(svg.Document(10, 10), 24)
     []
     """
+    return pixel_cells(color_glyph_images(document, pixels_per_em))
+
+
+def pixel_cells(pictures: list[tuple[Pixels, Matrix]]) -> list[Item]:
+    """Pixels placed on the page as one filled path per rounded color.
+
+    Parameters
+    ----------
+    pictures : list of (Pixels, Matrix)
+        Images with the matrix from their grid to the page, like :func:`color_glyph_images` gives.
+
+    Returns
+    -------
+    list of Item
+        One filled path per color (rounded to ``EMOJI_CELL_LEVELS`` steps), in page coordinates.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import Matrix, Pixels
+    >>> from svgwriter._internal._typography._emoji import pixel_cells
+    >>> red = Pixels.from_array(np.tile(np.array([1.0, 0.0, 0.0, 1.0], np.float32), (2, 3, 1)))
+    >>> [len(item.data) for item in pixel_cells([(red, Matrix())])]
+    [10]
+    """
     from ...model.color.color import Color
     from .._flat._flatten import Item
     from .._pathbuilder import PathBuilder
 
     items: list[Item] = []
     step = EMOJI_CELL_LEVELS - 1
-    for pixels, matrix in color_glyph_images(document, pixels_per_em):
+    for pixels, matrix in pictures:
         levels = np.rint(pixels.rgba() * step).astype(int)
         cells: dict[tuple[int, ...], list[tuple[float, float]]] = {}
         for row, line in enumerate(levels):

@@ -1,7 +1,7 @@
 # Making fonts
 
 `svg.FontBuilder` turns drawings into a font: letters from paths, strokes or text outlines, icons on
-private-use code points, kerning pairs, and files in OpenType (`.otf`), TrueType (`.ttf`) and web formats
+private-use code points, color glyphs from colored drawings, kerning pairs, and files in OpenType (`.otf`), TrueType (`.ttf`) and web formats
 (`.woff`, `.woff2`). Compiling needs the `fonts` extra:
 
 ::::{tab-set}
@@ -112,7 +112,28 @@ so `<i class="icon-rocket"></i>` shows the rocket; `prefix=` changes `icon`. `to
 `tutorial/05_text/04_making_fonts/fonts.py` in the repository builds a small handwritten alphabet and a four-icon font with its
 stylesheet and cheatsheet.
 
+## Color glyphs
+
+A drawing that uses a gradient or more than one color becomes a color glyph: each filled or stroked shape is
+a layer with its own paint, written as `COLR` and `CPAL` tables. Solid colors give a version 0 table, which
+every color-font renderer reads; linear and radial gradients need version 1.
+
+```python
+badge = svg.FontBuilder(family="Badges")
+sun = svg.RadialGradient(svg.Stop(0, "#fde68a"), svg.Stop(1, "#f97316"))
+disc = svg.circle(0, 0, 10, fill=sun)
+badge.icon("sun", svg.group(disc, svg.circle(0, 0, 4, fill="#fff7ed")))
+badge.glyph("A", svg.text("A", font_size=900, fill="navy"), color=True)   # one color, kept on purpose
+badges = badge.typeface()
+svg.fonts.emoji(badge.icons["sun"], size=96, font=badges)                # the layers back as shapes
+```
+
+`color=None` (the default) decides from the drawing; `color=True` keeps even a one-color drawing in its
+color, and `color=False` makes a plain glyph that takes the text's color. Each color glyph also keeps the
+union of its layers as its plain outline, for programs that read no color tables. Opacity is kept per
+layer; gradient spread methods are kept, `gradientTransform` and object-bounding-box units are baked in.
+
 ## Limits
 
-Glyphs are single outlines without hinting, color layers or variable axes; kerning is pair kerning
-(no classes or contextual features).
+Glyphs have no hinting or variable axes; color glyphs use one palette and no sweep gradients or blend
+modes; kerning is pair kerning (no classes or contextual features).

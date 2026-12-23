@@ -21,7 +21,7 @@ PIXEL_NAMES: Final = frozenset({
     "Codec", "ColorSpace", "Data", "Image", "ImageInfo", "Surface", "kPremul_AlphaType", "kRGBA_8888_ColorType",
     "kRGBA_F16_ColorType", "kUnknown_ColorType", "kUnpremul_AlphaType",
 })
-TEXT_NAMES: Final = frozenset({"Font", "FontArguments", "FontMgr", "FontStyle", "RSXform", "TextBlob", "TextBlobBuilder", "Typeface"})
+TEXT_NAMES: Final = frozenset({"Font", "FontArguments", "FontHinting", "FontMgr", "FontStyle", "RSXform", "TextBlob", "TextBlobBuilder", "Typeface"})
 OUTPUT_NAMES: Final = frozenset({"DynamicMemoryWStream", "MemoryStream", "PDF", "SVGCanvas", "SVGDOM"})
 """Streams and the vector outputs (PDF, SVG canvas, SVG DOM) only some backends have; see ``Backend.features``."""
 NAMES: Final = GEOMETRY_NAMES | PAINT_NAMES | PIXEL_NAMES | TEXT_NAMES | OUTPUT_NAMES

@@ -7,6 +7,7 @@ from __future__ import annotations
 from ...model.elements import Element
 from ...model.pathdata import PathData
 from ...model.transform import Matrix
+from ._color import drawing_layers
 from ._compile import FontInfo, GlyphRecord
 from ._constants import FONT_FORMATS, NOTDEF, NOTDEF_INSET, NOTDEF_WIDTH, PRIVATE_USE_END, SPACE, SPACE_WIDTH
 from ._outline import painted_outline
@@ -95,8 +96,8 @@ def icon_name(name: str) -> str:
 
 
 def place(name: str, codepoint: int, shape: Element | None, advance: float | None, left: float, right: float,
-          baseline: float, scale: float) -> GlyphRecord:
-    """A glyph record: the drawing's painted outline in y-up font units, left edge at *left*.
+          baseline: float, scale: float, color: bool | None = None) -> GlyphRecord:
+    """A glyph record: the drawing's painted outline in y-up font units, left edge at *left*, with color layers.
 
     Parameters
     ----------
@@ -114,6 +115,9 @@ def place(name: str, codepoint: int, shape: Element | None, advance: float | Non
         The drawing y that becomes the baseline.
     scale : float
         Font units per drawing unit.
+    color : bool, optional
+        Make color layers: True always, False never, None when the drawing uses a gradient or several
+        colors. Defaults to None.
 
     Returns
     -------
@@ -138,8 +142,10 @@ def place(name: str, codepoint: int, shape: Element | None, advance: float | Non
         if advance is None:
             raise ValueError(f"glyph {name!r} has no outline; give it an advance")
         return GlyphRecord(name, codepoint, outline, round(advance))
-    outline = outline @ Matrix(scale, 0, 0, -scale, left - bounds.x * scale, baseline * scale)
-    return GlyphRecord(name, codepoint, outline, round(bounds.width * scale + left + right if advance is None else advance))
+    placement = Matrix(scale, 0, 0, -scale, left - bounds.x * scale, baseline * scale)
+    layers = tuple(layer.placed(placement) for layer in drawing_layers(shape, color)) if shape is not None else ()
+    return GlyphRecord(name, codepoint, outline @ placement,
+                       round(bounds.width * scale + left + right if advance is None else advance), layers)
 
 
 def base_records(info: FontInfo, names: set[str]) -> list[GlyphRecord]:

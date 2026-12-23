@@ -268,6 +268,15 @@ __all__ = [
     "RENDER_LANGUAGE",
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
+    "SUGGESTIONS",
+    "MEMBER_HINTS",
+    "METHOD_HINTS",
+    "LIST_ALL_NAMES",
+    "ENTRY_POINT_PREFIX",
+    "INTERPOLATOR_LIBRARY",
+    "FILTER_LIBRARY",
+    "PATH_EFFECT_LIBRARY",
+    "COLOR_GLYPH_PROVIDER",
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
@@ -754,6 +763,9 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
+COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
+"""The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,
+imported when a text with emoji is drawn so."""
 MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
