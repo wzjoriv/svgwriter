@@ -1,16 +1,17 @@
 """
 Renderers: how a :class:`~svgwriter.scene3d.View3D` turns its world into SVG.
 
-Built in: ``"vector"`` (one path per visible face, sorted back to front: sharp and editable).
-``View3D(renderer=None)`` picks vector up to ``max_vector_faces`` faces and ``"raster"`` above. Add your own with
+Built in: ``"vector"`` (one path per visible face, sorted back to front: sharp and editable) and
+``"raster"`` (a depth-buffered picture of the faces as one image, with labels drawn on top as paths, in numpy).
+``View3D(renderer=None)`` picks vector up to ``max_vector_faces`` faces and raster above. Add your own with
 ``@svg.registry.renderer3d``: a function taking a :class:`RenderJob` and returning a :class:`RenderResult`.
 The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
 
 Examples
 --------
 >>> from svgwriter import scene3d
->>> scene3d.renderers.list()
-['vector']
+>>> {"raster", "vector"} <= set(scene3d.renderers.list())
+True
 """
 
 from __future__ import annotations
@@ -138,7 +139,15 @@ def _vector(job: RenderJob) -> RenderResult:
     return render_vector(job)
 
 
+def _raster(job: RenderJob) -> RenderResult:
+    """Faces as one depth-buffered picture at the view's dpi, labels on top as paths (``renderer="raster"``)."""
+    from ._raster import render_raster
+
+    return render_raster(job)
+
+
 RENDERERS3D.register(_vector, name="vector")
+RENDERERS3D.register(_raster, name="raster")
 
 
 from ...._internal._presets import browsing as _browsing  # noqa: E402

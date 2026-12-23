@@ -25,7 +25,7 @@ def _outline(job: scene3d.renderers.RenderJob) -> scene3d.renderers.RenderResult
 
 
 def test_built_in_renderers_are_registered() -> None:
-    assert "vector" in svg.registry.renderer3d.list()
+    assert {"vector", "raster"} <= set(svg.registry.renderer3d.list())
     assert scene3d.renderers.list() == sorted(svg.registry.renderer3d.list())
     assert svg.registry.renderer3d.group == "svgwriter.renderer3d"
     assert "renderer3d" in svg.registry.list("platform")
@@ -75,12 +75,25 @@ def test_the_job_carries_the_view_options() -> None:
 
 
 def test_unknown_and_wrong_renderers_raise() -> None:
-    with pytest.raises(svg.errors.UnknownNameError, match="'vector'"):
+    with pytest.raises(svg.errors.UnknownNameError, match="did you mean 'raster'|'raster'"):
         scene3d.View3D(scene3d.box(), _camera(), renderer="rastr")
     with pytest.raises(TypeError, match="renderer"):
         scene3d.View3D(scene3d.box(), _camera(), renderer=3)  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="dpi"):
         scene3d.View3D(scene3d.box(), _camera(), dpi=0)
+
+
+def test_many_faces_switch_to_raster_with_one_warning() -> None:
+    ball = scene3d.sphere(segments=32, rings=16)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        view = scene3d.View3D(ball, _camera(), width=60, height=40, max_vector_faces=100)
+    assert view.renderer == "raster"
+    assert [child.tag for child in view] == ["image"]
+    losses = [w for w in caught if w.category is svg.errors.ExportLossWarning]
+    assert len(losses) == 1
+    assert str(losses[0].message) == 'View3D: 512 faces, drawn as raster; pass renderer="vector" to keep paths'
+    assert losses[0].filename == __file__
 
 
 def test_naming_a_renderer_never_warns() -> None:
@@ -94,16 +107,16 @@ def test_naming_a_renderer_never_warns() -> None:
 def test_the_choice_is_saved_only_when_given() -> None:
     plain = scene3d.View3D(scene3d.box(), _camera(), width=80, height=60)
     assert "renderer" not in _params(plain) and "dpi" not in _params(plain)
-    chosen = scene3d.View3D(scene3d.box(), _camera(), width=80, height=60, renderer="vector", dpi=96,
+    chosen = scene3d.View3D(scene3d.box(), _camera(), width=80, height=60, renderer="raster", dpi=96,
                             max_vector_faces=10)
     params = _params(chosen)
-    assert (params["renderer"], params["dpi"], params["max_vector_faces"]) == ("vector", 96.0, 10)
+    assert (params["renderer"], params["dpi"], params["max_vector_faces"]) == ("raster", 96.0, 10)
     again = scene3d.View3D.from_params(params)
-    assert again.renderer == "vector" and again.to_string() == chosen.to_string()
+    assert again.renderer == "raster" and again.to_string() == chosen.to_string()
     doc = svg.Document(80, 60)
     doc.add(chosen)
     opened = svg.Document.from_string(doc.to_string())[0]
-    assert isinstance(opened, scene3d.View3D) and opened.renderer == "vector"
+    assert isinstance(opened, scene3d.View3D) and opened.renderer == "raster"
 
 
 def test_a_themed_custom_renderer_draws_again_under_the_document_theme() -> None:
@@ -121,3 +134,10 @@ def test_a_themed_custom_renderer_draws_again_under_the_document_theme() -> None
         assert written.count("<rect") == 2
     finally:
         svg.registry.renderer3d.unregister("zz-tinted")
+
+
+def test_the_catalog_sheet_draws_each_renderer() -> None:
+    from svgwriter.library.scene3d.view import renderer_preview
+
+    assert [child.tag for child in renderer_preview("raster")] == ["image"]
+    assert renderer_preview("vector").faces
