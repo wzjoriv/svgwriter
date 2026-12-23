@@ -213,6 +213,52 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :::
   ::::
 
+- **open3d**: the `"open3d"` renderer for 3D views (`View3D(renderer="open3d")`, {doc}`../guides/3d`): the raster
+  renderer's picture with the nearest faces found by [Open3D](https://www.open3d.org/)'s ray casting, on the
+  processor. A large download; the built-in raster renderer draws the same picture with numpy alone.
+  **Not in Pyodide**: no Open3D build for the browser.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[open3d]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[open3d]"
+  ```
+  :::
+  ::::
+
+- **opengl**: the `"opengl"` renderer for 3D views (`View3D(renderer="opengl")`, {doc}`../guides/3d`): the raster
+  renderer's picture with the depth buffer on the graphics card, through [ModernGL](https://moderngl.readthedocs.io/)
+  and an offscreen OpenGL 3.3 context (a graphics driver, or EGL on a headless Linux machine).
+  **Not in Pyodide**: no OpenGL in the browser's Python.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[opengl]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[opengl]"
+  ```
+  :::
+  ::::
+
 - **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`), matplotlib's mathtext for `svg.latex`, and [ziaplot](https://ziaplot.readthedocs.io/) plots as editable elements (`doc.add(plot)`).
 
   ::::{tab-set}

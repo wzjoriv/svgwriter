@@ -3,6 +3,9 @@ Renderers: how a :class:`~svgwriter.scene3d.View3D` turns its world into SVG.
 
 Built in: ``"vector"`` (one path per visible face, sorted back to front: sharp and editable) and
 ``"raster"`` (a depth-buffered picture of the faces as one image, with labels drawn on top as paths, in numpy).
+With their extras installed, ``"opengl"`` (``pysvgwriter[opengl]``: the same picture, the depth buffer on the
+graphics card) and ``"open3d"`` (``pysvgwriter[open3d]``: the nearest faces found by Open3D's ray casting) join
+them.
 ``View3D(renderer=None)`` picks vector up to ``max_vector_faces`` faces and raster above. Add your own with
 ``@svg.registry.renderer3d``: a function taking a :class:`RenderJob` and returning a :class:`RenderResult`.
 The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
@@ -132,6 +135,13 @@ class RenderResult:
     repaint: Callable[[View3D], None] | None = None
 
 
+def _installed(package: str) -> bool:
+    """Whether *package* can be imported, without importing it."""
+    import importlib.util
+
+    return importlib.util.find_spec(package) is not None
+
+
 def _vector(job: RenderJob) -> RenderResult:
     """Faces as SVG paths, back to front: sharp, editable and exact for any scene (``renderer="vector"``)."""
     from ._vector import render_vector
@@ -146,8 +156,28 @@ def _raster(job: RenderJob) -> RenderResult:
     return render_raster(job)
 
 
+def _opengl(job: RenderJob) -> RenderResult:
+    """The raster renderer's picture with the depth buffer on the graphics card (``renderer="opengl"``, the
+    ``[opengl]`` extra)."""
+    from ._opengl import render_opengl
+
+    return render_opengl(job)
+
+
+def _open3d(job: RenderJob) -> RenderResult:
+    """The raster renderer's picture with the nearest faces found by Open3D's ray casting (``renderer="open3d"``,
+    the ``[open3d]`` extra)."""
+    from ._open3d import render_open3d
+
+    return render_open3d(job)
+
+
 RENDERERS3D.register(_vector, name="vector")
 RENDERERS3D.register(_raster, name="raster")
+if _installed("moderngl"):
+    RENDERERS3D.register(_opengl, name="opengl")
+if _installed("open3d"):
+    RENDERERS3D.register(_open3d, name="open3d")
 
 
 from ...._internal._presets import browsing as _browsing  # noqa: E402
