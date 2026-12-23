@@ -1,4 +1,4 @@
-# Performance and batches
+# Thousands of elements: batches
 
 Every svgwriter element is a Python object, which is what makes it easy to edit, query and animate. A
 scatter plot of 100,000 points, a particle field or a grid of tiles does not need that per shape: the

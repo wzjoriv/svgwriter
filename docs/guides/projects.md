@@ -1,4 +1,4 @@
-# Projects
+# Projects: a folder per design
 
 A project is a folder for one design: the code that draws it, its theme, its assets and the files it
 builds. `svgwriter new` starts one from a preset, `svgwriter build` writes every output, and
