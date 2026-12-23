@@ -123,7 +123,7 @@ class ComponentRegistry(Registry[Maker]):
         if isinstance(item, type):
             type.__setattr__(item, _NAME, name)
             if importing_library(item) and self._load_builtins is not None:
-                self.user[name] = self._prepare(name, item)  # a library class, sealed as built in with its package
+                self._add_builtin(name, self._prepare(name, item))
                 return item
         current = self.find(name, plugins=False)
         same = current is not None and _qualified(current) == _qualified(item)
