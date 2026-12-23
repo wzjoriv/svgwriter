@@ -13,6 +13,18 @@ if TYPE_CHECKING:
     from ..._internal._typing import TransformKind
 
 __all__ = [
+    "APNG_SUFFIX",
+    "ASYNC_SAVE",
+    "AVC_LEVELS",
+    "AVC_PROFILES",
+    "ENCODE_QUEUE_LIMIT",
+    "KEY_FRAME_SECONDS",
+    "MACROBLOCK",
+    "QUEUE_PAUSE",
+    "VIDEO_BITS_PER_PIXEL",
+    "VP9_LEVELS",
+    "WEB_CODECS",
+    "WEB_VIDEO_CONTAINERS",
     "BAKE_DIGITS",
     "GIF_SUFFIX",
     "BAKE_DISCRETE",
@@ -148,7 +160,39 @@ VIDEO_DIGITS: Final = 6
 VIDEO_FORMATS: Final = (".mp4", ".m4v", ".mov", ".webm", ".gif", ".apng")
 """Containers ``to_video()`` writes."""
 GIF_SUFFIX: Final = ".gif"
-"""Animations saved under this suffix use the built-in encoder when ffmpeg is missing."""
+APNG_SUFFIX: Final = ".apng"
+"""Animations saved under these suffixes use the built-in encoders when ffmpeg is missing."""
+WEB_VIDEO_CONTAINERS: Final = {".mp4": "mp4", ".m4v": "m4v", ".mov": "mov", ".webm": "webm"}
+"""Video files the browser's WebCodecs encoder writes when ffmpeg is missing, and their container family."""
+WEB_CODECS: Final = {"webm": ("vp9", "vp8"), "mp4": ("avc", "vp9"), "m4v": ("avc",), "mov": ("avc",)}
+"""The codecs tried for each container, best first."""
+AVC_PROFILES: Final = ("6400", "4D00", "42E0")
+"""H.264 High, Main and Constrained Baseline, as the profile and constraint bytes of a codec string."""
+AVC_LEVELS: Final = (
+    (10, 99, 1485), (11, 396, 3000), (12, 396, 6000), (13, 396, 11880), (20, 396, 11880), (21, 792, 19800),
+    (22, 1620, 20250), (30, 1620, 40500), (31, 3600, 108000), (32, 5120, 216000), (40, 8192, 245760),
+    (41, 8192, 245760), (42, 8704, 522240), (50, 22080, 589824), (51, 36864, 983040), (52, 36864, 2073600),
+    (60, 139264, 4177920), (61, 139264, 8355840), (62, 139264, 16711680),
+)
+"""H.264 levels: ``level_idc``, then the most macroblocks a frame and a second."""
+VP9_LEVELS: Final = (
+    (10, 36864, 829440), (11, 73728, 2764800), (20, 122880, 4608000), (21, 245760, 9216000),
+    (30, 552960, 20736000), (31, 983040, 36864000), (40, 2228224, 83558400), (41, 2228224, 160432128),
+    (50, 8912896, 311951360), (51, 8912896, 588251136), (52, 8912896, 1176502272), (60, 35651584, 1176502272),
+    (61, 35651584, 2353004544), (62, 35651584, 4706009088),
+)
+"""VP9 levels: the level as two digits, then the most luma samples a picture and a second."""
+MACROBLOCK: Final = 16
+KEY_FRAME_SECONDS: Final = 2.0
+"""Seconds between the key frames asked of the browser's encoder, so players can seek."""
+VIDEO_BITS_PER_PIXEL: Final = 0.1
+"""The bit rate asked of the browser's encoder, per pixel of every frame."""
+ENCODE_QUEUE_LIMIT: Final = 8
+"""Frames the browser's encoder may hold before rendering waits for it to catch up."""
+QUEUE_PAUSE: Final = 0.001
+"""Seconds to yield to the page while the encoder catches up."""
+ASYNC_SAVE: Final = "await doc.save_async(path) or await scene.save_async(path)"
+"""The asynchronous calls that save video in the browser without JavaScript Promise Integration."""
 FRAME_PATTERN: Final = "{stem}_%04d{suffix}"
 WIGGLE_ANGLE: Final = 6.0
 WIGGLE_PERIOD: Final = 0.5

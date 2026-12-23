@@ -39,7 +39,9 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
 
     A drawing goes on as SVG, Office drawing data (editable shapes in PowerPoint and Word, on Windows),
     PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a ``str`` as text. The Linux clipboard
-    programs hold one format per copy, so there the richest one goes on.
+    programs hold one format per copy, so there the richest one goes on. In the browser (Pyodide on a page) the
+    page's clipboard takes the types it supports, PNG, HTML and text everywhere; call it from a click or key
+    press, as browsers allow copying only then.
 
     Parameters
     ----------
@@ -78,9 +80,9 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
     """
     backend = _backends.current()
     chosen = None if formats is None else [CLIPBOARD_FORMATS.get(mime) for mime in formats]
-    entries = [entry for entry in CLIPBOARD_FORMATS.ranked() if entry.offered_on(backend.platform)]
+    entries = [entry for entry in CLIPBOARD_FORMATS.ranked() if _writable(entry, backend)]
     if chosen is not None:
-        missing = [entry.mime for entry in chosen if not entry.offered_on(backend.platform)]
+        missing = [entry.mime for entry in chosen if not _writable(entry, backend)]
         if missing:
             raise ClipboardError(f"{', '.join(missing)} can't be written on {backend.platform}")
         entries = sorted(chosen, key=lambda entry: -entry.rank)
@@ -99,6 +101,11 @@ def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
         raise ClipboardError(f"no clipboard format fits {type(obj).__name__}")
     backend.write(items)
     return written
+
+
+def _writable(entry: ClipboardFormat, backend: _backends.Backend) -> bool:
+    """Whether copying writes *entry* through *backend*: offered on its system, under a name it takes."""
+    return entry.offered_on(backend.platform) and any(backend.accepts(name) for name in entry.names(backend.platform))
 
 
 def _written(entry: ClipboardFormat, source: Any, *, strict: bool) -> bytes | None:

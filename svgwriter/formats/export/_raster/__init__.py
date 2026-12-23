@@ -358,7 +358,8 @@ def _image_document(pixels: Any) -> Document:
     return document
 
 
-class PngFormat(Format, name="png", extensions=(".png",), limits=RASTER_LIMITS):
+class PngFormat(Format, name="png", extensions=(".png", ".apng"), extension_options={".apng": {"animate": True}},
+                limits=RASTER_LIMITS):
     write = staticmethod(_raster("png"))
 
 

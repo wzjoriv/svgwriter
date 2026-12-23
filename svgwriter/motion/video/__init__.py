@@ -1,5 +1,8 @@
 """Video: drawings rendered into video files through ffmpeg, and video files read back as footage.
 
+In the browser, where ffmpeg cannot run, GIF and APNG are written by the built-in encoders and MP4 and WebM by
+the page's WebCodecs encoder (``await doc.save_async("x.webm")``, ``await scene.save_async(...)``).
+
 ``doc.to_video()`` and ``scene.to_video()`` render frame by frame and return a :class:`Footage`, kept in a
 cache by content so the same video is never rendered twice (:func:`clear_cache` empties it);
 ``doc.save("x.mp4")`` saves one directly. A *renderer* is any callable ``renderer(document, seconds)``
