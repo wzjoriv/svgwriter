@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import pytest
 
@@ -10,6 +12,7 @@ from .skia_adapter import SkiaAdapter
 
 MEAN_LIMIT = 0.5
 MAX_LIMIT = 8
+DIAGNOSED_PIXELS = 5
 
 
 def _scene() -> svg.Document:
@@ -33,13 +36,45 @@ def _premultiplied(pixels: np.ndarray) -> np.ndarray:
     return np.concatenate([pixels[..., :3] * pixels[..., 3:], pixels[..., 3:]], axis=-1) * 255
 
 
-def test_drawing_through_canvaskit_matches_skias_own_renderer(canvaskit: object) -> None:
-    ours = _scene().rasterize()
+def _alone(index: int) -> svg.Document:
+    """The scene with only its *index*-th drawn top-level element (definitions kept)."""
+    doc = _scene()
+    drawn = [child for child in doc.root if child.tag != "defs"]
+    for other in drawn[:index] + drawn[index + 1:]:
+        doc.root.remove(other)
+    return doc
+
+
+def _both(make: Callable[[], svg.Document]) -> tuple[np.ndarray, np.ndarray]:
+    """*make()* rasterized through CanvasKit and through skia, premultiplied in 0..255."""
+    select("canvaskit")
+    ours = _premultiplied(make().rasterize())
     select("skia")
-    theirs = _scene().rasterize()
-    gap = np.abs(_premultiplied(ours) - _premultiplied(theirs))
+    return ours, _premultiplied(make().rasterize())
+
+
+def _diagnosis(ours: np.ndarray, theirs: np.ndarray) -> str:
+    """Where the two renderings differ most, and which elements of the scene draw there."""
+    gap = np.abs(ours - theirs).max(axis=-1)
+    tags = [child.tag for child in _scene().root if child.tag != "defs"]
+    alone = [_both(lambda index=index: _alone(index)) for index in range(len(tags))]
+    lines = [f"mean {np.abs(ours - theirs).mean():.5f}, max {gap.max():.1f}; max per element alone: " + ", ".join(
+        f"{index}:{tag} {np.abs(a - b).max():.1f}" for index, (tag, (a, b)) in enumerate(zip(tags, alone, strict=True)))]
+    for flat in np.argsort(gap, axis=None)[::-1][:DIAGNOSED_PIXELS]:
+        row, column = np.unravel_index(flat, gap.shape)
+        covering = [f"{index}:{tag}" for index, (tag, (a, b)) in enumerate(zip(tags, alone, strict=True))
+                    if a[row, column, 3] > 0 or b[row, column, 3] > 0]
+        lines.append(f"pixel (x={column}, y={row}) gap {gap[row, column]:.1f}: canvaskit "
+                     f"{ours[row, column].round(1).tolist()}, skia {theirs[row, column].round(1).tolist()}, "
+                     f"drawn by {covering}")
+    return "\n".join(lines)
+
+
+def test_drawing_through_canvaskit_matches_skias_own_renderer(canvaskit: object) -> None:
+    ours, theirs = _both(_scene)
+    gap = np.abs(ours - theirs)
     assert ours.shape == theirs.shape
-    assert gap.mean() < MEAN_LIMIT and gap.max() < MAX_LIMIT
+    assert gap.mean() < MEAN_LIMIT and gap.max() < MAX_LIMIT, _diagnosis(ours, theirs)
 
 
 def test_canvaskit_has_no_svg_renderer_but_encodes_jpeg_and_webp(canvaskit: object) -> None:
