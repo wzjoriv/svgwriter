@@ -228,6 +228,7 @@ class AddedComponents(_Adding):
         formats: svgwriter.library.components._FormatsComponents
         mockups: svgwriter.library.components._MockupsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
+        ui: svgwriter.library.components._UiComponents
     # -- end of built-in component names
 
     def __init__(self, owner: _Owner, prefix: str = "") -> None:

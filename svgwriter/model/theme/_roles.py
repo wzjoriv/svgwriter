@@ -32,6 +32,12 @@ from ._constants import (
     SERIES_TINT,
     SHADOW_ALPHA,
     THIN_LINE_WIDTH,
+    UI_ON_CONTRAST,
+    UI_TONE_INK,
+    UI_TONE_SOFT,
+    UI_TONES,
+    UI_TRACK_MIX,
+    UI_ZEBRA_ALPHA,
 )
 
 if TYPE_CHECKING:
@@ -141,6 +147,45 @@ def _code_roles() -> dict[str, dict[str, object]]:
     return roles
 
 
+def _ui_roles() -> dict[str, dict[str, object]]:
+    """The roles of the interface components (``ui.text``, ``ui.success.soft``, ...).
+
+    Text roles set the color and the family, so each component sets its own size and weight. Every tone has a
+    full fill, the text on it, a soft fill, text in the tone and an outline.
+    """
+    def ink(color: str) -> dict[str, object]:
+        return {"fill": color, "color": color, "stroke": "none", "font-family": "{fonts.family}"}
+
+    track = f"=mix({{palette.foreground}}, {{palette.background}}, {UI_TRACK_MIX})"
+    roles: dict[str, dict[str, object]] = {
+        "ui.text": ink("{palette.foreground}"),
+        "ui.muted": ink("{palette.muted}"),
+        "ui.track": {**_fill(track), "color": track},
+        "ui.control": _fill("{palette.border}"),
+        "ui.knob": _fill("{palette.background}"),
+        "ui.field": {"fill": "{palette.background}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},
+        "ui.line": _stroke("{palette.border}", THIN_LINE_WIDTH),
+        "ui.stripe": _fill(f"=alpha({{palette.foreground}}, {UI_ZEBRA_ALPHA})"),
+        "ui.key": {"fill": "{palette.surface}", "stroke": "{palette.border}", "stroke-width": THIN_LINE_WIDTH},
+        "ui.key.edge": _fill("{palette.border}"),
+        "ui.star": _fill("{palette.accent}"),
+        "ui.star.empty": _fill(track),
+    }
+    for tone, base in UI_TONES.items():
+        color = f"{{palette.{base}}}"
+        mix = UI_TONE_INK[tone]
+        own = ("{palette.on_primary}" if tone == "primary"
+               else f"readable({color}, {{palette.background}}, {{palette.foreground}})")
+        on = f"=if(contrast({own}, {color}) >= {UI_ON_CONTRAST}, {own}, readable({color}, #ffffff, #000000))"
+        roles[f"ui.{tone}"] = {**_fill(color), "color": color}
+        roles[f"ui.{tone}.on"] = ink(on)
+        roles[f"ui.{tone}.soft"] = _fill(f"=mix({color}, {{palette.background}}, {UI_TONE_SOFT})")
+        roles[f"ui.{tone}.ink"] = ink("{palette.foreground}" if mix >= 1
+                                      else f"=mix({color}, {{palette.foreground}}, {mix})")
+        roles[f"ui.{tone}.edge"] = _stroke(color, THIN_LINE_WIDTH)
+    return roles
+
+
 STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     **{role: _elevated(role) for role in ELEVATION_ROLES},
     "background": _fill("{palette.background}"),
@@ -203,4 +248,5 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
     **_frame_roles(),
     **_window_roles(),
     **_code_roles(),
+    **_ui_roles(),
 }

@@ -86,6 +86,8 @@ class TestTheme:
                 continue
             if role in ("label", "chart.inside"):
                 grounds = (p.primary,)
+            elif role.startswith("ui.") and role.endswith(".on"):
+                grounds = (theme.style(role.removesuffix(".on"))["fill"],)
             else:
                 grounds = (p.background, p.surface)
             large = "font-size" in style and float(str(style["font-size"]).removesuffix("px")) >= LARGE_TEXT_PX

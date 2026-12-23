@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE
+from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE, UI_TONES
 
 __all__ = [
     "CODE_HIGHLIGHT_ALPHA",
@@ -113,6 +113,12 @@ __all__ = [
     "THIN_LINE_WIDTH",
     "TYPE_SCALE",
     "UNIT_DIGITS",
+    "UI_ON_CONTRAST",
+    "UI_TONES",
+    "UI_TONE_INK",
+    "UI_TONE_SOFT",
+    "UI_TRACK_MIX",
+    "UI_ZEBRA_ALPHA",
     "UNSAFE_VALUE_RE",
 ]
 
@@ -272,6 +278,18 @@ toward the foreground so it reads at WCAG AA on the background and the surface o
 and its style (``"italic"`` or a weight)."""
 CODE_HIGHLIGHT_ALPHA: Final = 0.12
 """Opacity of the primary color behind a highlighted line of code (``code.highlight``)."""
+UI_TONE_INK: Final = {"neutral": 1.0, "primary": 0.3, "info": 0.3, "success": 0.45, "warning": 0.45, "error": 0.45}
+"""How far the text color of each interface tone (``ui.<tone>.ink``) blends the tone toward the foreground, so it
+reads at WCAG AA on the background, the surface and the tone's soft fill of every built-in theme."""
+UI_TONE_SOFT: Final = 0.88
+"""How far the soft fill of an interface tone (``ui.<tone>.soft``) blends the tone into the background."""
+UI_TRACK_MIX: Final = 0.85
+"""How far the empty track of a progress bar or slider (``ui.track``) blends the foreground into the background."""
+UI_ZEBRA_ALPHA: Final = 0.045
+"""Opacity of the foreground over every other table row (``ui.stripe``), so the stripes show on any fill."""
+UI_ON_CONTRAST: Final = 4.5
+"""The contrast text on a full tone fill (``ui.<tone>.on``) keeps: below it with the theme's own colors, black or
+white, whichever reads better (WCAG AA for body text)."""
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
 """How far an elevated role's outline fades into its fill: the shadow does most of the separating."""

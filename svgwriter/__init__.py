@@ -26,9 +26,9 @@ model
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
-    Ready-made content: ``paths``, ``charts``, ``mockups``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
-    ``markers``, ``colors``, ``math``, ``space``, ``effects``, ``interactions``, ``registry`` and ``fonts``
-    (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
+    Ready-made content: ``paths``, ``charts``, ``mockups``, ``ui``, ``graphs``, ``geo``, ``patterns``, ``gradients``,
+    ``filters``, ``markers``, ``colors``, ``math``, ``space``, ``effects``, ``interactions``, ``registry`` and
+    ``fonts`` (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
     Files: ``export`` (format registry by name or extension), ``io``
     (writers and the parser) and ``inkscape`` (Inkscape-only settings).
@@ -138,7 +138,7 @@ if TYPE_CHECKING:
     from . import formats, ops, types
     from ._aliases import *  # noqa: F403
     from ._internal._platform import capabilities
-    from .library import charts, geo, graphs, icons, math, mockups, path_effects, scene3d
+    from .library import charts, geo, graphs, icons, math, mockups, path_effects, scene3d, ui
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.code import CodeBlock
     from .library.icons import icon
@@ -175,6 +175,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "icon": ("library.icons", "icon"),
     "math": ("library.math", None),
     "mockups": ("library.mockups", None),
+    "ui": ("library.ui", None),
     "path_effects": ("library.path_effects", None),
     "scene3d": ("library.scene3d", None),
     "video": ("motion.video", None),
@@ -409,6 +410,7 @@ __all__ = [
     "sizes",
     "themes",
     "types",
+    "ui",
     "units",
     "video",
     "widgets",
