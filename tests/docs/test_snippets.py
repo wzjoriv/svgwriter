@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import ast
+import asyncio
+import inspect
 import re
 import warnings
 from pathlib import Path
@@ -10,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BLOCK = re.compile(r"```python\n(.*?)```", re.S)
 OPTIONAL_EXTRA = "pip install pysvgwriter["
 """Error text of a feature whose optional extra is missing; such blocks are skipped, not failed."""
+BROWSER_ONLY = frozenset({"micropip", "js", "pyodide"})
+"""Modules only a Pyodide page has; blocks importing them are skipped here (tests/integration/test_pyodide_browser.py
+runs them in a browser)."""
 GENERATED = ("_build", "tutorial")
 """Docs folders that are not guide pages: the build output and the course pages copied from ``tutorial/``."""
 PAGES = sorted(
@@ -36,8 +42,14 @@ def test_python_blocks_run(page: Path, tmp_path, monkeypatch) -> None:
         skipped: list[str] = []
         for index, block in enumerate(blocks):
             try:
-                exec(compile(block, f"{page.name}[{index}]", "exec"), namespace)
+                code = compile(block, f"{page.name}[{index}]", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+                result = eval(code, namespace)
+                if inspect.iscoroutine(result):
+                    asyncio.run(result)
             except ImportError as exc:
+                if exc.name in BROWSER_ONLY:
+                    skipped.append(f"block {index}: runs only in the browser ({exc.name})")
+                    continue
                 if OPTIONAL_EXTRA not in str(exc):
                     raise AssertionError(f"block {index} of {page.name} failed: {exc!r}\n{block}") from exc
                 skipped.append(f"block {index}: {exc}")

@@ -30,7 +30,7 @@ from ...color import standard_name
 from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
-from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, XML_NAME_RE
+from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, SWITCH_ATTRIBUTES, XML_NAME_RE
 
 _set_item = dict.__setitem__
 
@@ -43,67 +43,10 @@ __all__ = ["AttributeAccess"]
 _MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
 
 
-def _marker_preset(text: str) -> Any:
-    """The marker a preset name stands for (``marker_end="arrow"``); other values (``url(#id)``, ``none``) as given.
-
-    Raises
-    ------
-    UnknownNameError
-        If *text* is neither a reference, a keyword nor a registered marker; the message suggests names.
-    """
-    word = text.strip()
-    if not word or word.startswith("url(") or word.lower() in {"none", "inherit", "initial", "unset"}:
-        return text
-    from ...._internal._presets import MARKERS
-
-    found = MARKERS.find(word)
-    if found is None:
-        raise MARKERS._missing(word)
-    preset = found()
-    object.__setattr__(preset, FOLLOWS_STROKE, True)
-    return preset
-
-
 FOLLOWS_STROKE = "_follows_stroke"
 """Set on a marker built from a preset name: written in the stroke color of each shape using it."""
 STROKE_VARIANTS = "_stroke_markers"
 """On a document root: the colored copies of stroke-following markers, by (marker, color)."""
-
-
-def _stroke_color(element: Element) -> Color | None:
-    """*element*'s own plain stroke color, or None (no stroke, ``none``, a gradient, a theme role)."""
-    stroke = element.style.get("stroke", element.attributes.get("stroke"))
-    if stroke is None:
-        return None
-    try:
-        return stroke if isinstance(stroke, Color) else as_color(standard_name(str(stroke)))
-    except (TypeError, ValueError):
-        return None
-
-
-def _colored(marker: Element, color: Color) -> Element:
-    """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``; one made
-    from an element takes *color* as its ``color``, so what it paints in ``currentColor`` follows the line."""
-    from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
-    from ...theme.theme import Theme
-    from ._element_markers import FOLLOWS_COLOR
-
-    copy = marker.clone()
-    copy.attributes.pop("id", None)
-    if getattr(marker, FOLLOWS_COLOR, False):
-        object.__setattr__(copy, FOLLOWS_COLOR, True)
-        copy.set("color", color)
-        return copy
-    themed = Theme.class_name(ROLE)
-    for shape in copy.iter():
-        if not isinstance(shape, str) and themed in shape.classes:
-            others = [name for name in shape.classes if name != themed]
-            if others:
-                shape.attributes["class"] = " ".join(others)
-            else:
-                shape.attributes.pop("class")
-            shape.fill = color
-    return copy
 
 
 def follow_strokes(root: Element) -> None:
@@ -158,6 +101,63 @@ def follow_strokes(root: Element) -> None:
     for marker in list(defs.children):
         if getattr(marker, FOLLOWS_STROKE, False) and id(marker) not in used:
             defs.remove(marker)
+
+
+def _marker_preset(text: str) -> Any:
+    """The marker a preset name stands for (``marker_end="arrow"``); other values (``url(#id)``, ``none``) as given.
+
+    Raises
+    ------
+    UnknownNameError
+        If *text* is neither a reference, a keyword nor a registered marker; the message suggests names.
+    """
+    word = text.strip()
+    if not word or word.startswith("url(") or word.lower() in {"none", "inherit", "initial", "unset"}:
+        return text
+    from ...._internal._presets import MARKERS
+
+    found = MARKERS.find(word)
+    if found is None:
+        raise MARKERS._missing(word)
+    preset = found()
+    object.__setattr__(preset, FOLLOWS_STROKE, True)
+    return preset
+
+
+def _stroke_color(element: Element) -> Color | None:
+    """*element*'s own plain stroke color, or None (no stroke, ``none``, a gradient, a theme role)."""
+    stroke = element.style.get("stroke", element.attributes.get("stroke"))
+    if stroke is None:
+        return None
+    try:
+        return stroke if isinstance(stroke, Color) else as_color(standard_name(str(stroke)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _colored(marker: Element, color: Color) -> Element:
+    """A copy of *marker* whose theme-inked shapes are painted *color*, as ``svg.markers.arrow(color=...)``; one made
+    from an element takes *color* as its ``color``, so what it paints in ``currentColor`` follows the line."""
+    from ...._internal._constants import ARROW_HEAD_ROLE as ROLE
+    from ...theme.theme import Theme
+    from ._element_markers import FOLLOWS_COLOR
+
+    copy = marker.clone()
+    copy.attributes.pop("id", None)
+    if getattr(marker, FOLLOWS_COLOR, False):
+        object.__setattr__(copy, FOLLOWS_COLOR, True)
+        copy.set("color", color)
+        return copy
+    themed = Theme.class_name(ROLE)
+    for shape in copy.iter():
+        if not isinstance(shape, str) and themed in shape.classes:
+            others = [name for name in shape.classes if name != themed]
+            if others:
+                shape.attributes["class"] = " ".join(others)
+            else:
+                shape.attributes.pop("class")
+            shape.fill = color
+    return copy
 
 
 def _check_paint(key: str, text: str) -> None:
@@ -384,6 +384,8 @@ class AttributeAccess(_Host):
             from ...._internal._typography._shaping import ligature_css
 
             value = ligature_css(value)
+        if isinstance(value, bool) and key in SWITCH_ATTRIBUTES:
+            value = SWITCH_ATTRIBUTES[key][not value]
         check_dimension(key, value)
         if isinstance(value, str) and key in choices():
             value = normalize_choice(self.tag, key, value)
@@ -573,15 +575,15 @@ class AttributeAccess(_Host):
         self.attributes.pop(svg_name(name), None)
 
 
+ROLE_OVERRIDABLE = PRESENTATION_ATTRIBUTES - {"visibility", "display"}
+"""Properties an element's own value keeps over its role; showing and hiding (often animated) stay attributes."""
+
+
 def _is_typeface(value: object) -> bool:
     """Whether *value* is a :class:`~svgwriter.Typeface`, which ``font=`` sets as the family."""
     from ....ops.typeface import Typeface
 
     return isinstance(value, Typeface)
-
-
-ROLE_OVERRIDABLE = PRESENTATION_ATTRIBUTES - {"visibility", "display"}
-"""Properties an element's own value keeps over its role; showing and hiding (often animated) stay attributes."""
 
 
 def _has_role(classes: object) -> bool:

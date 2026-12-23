@@ -43,3 +43,11 @@ class Backend:
     def sequence(self) -> int | None:
         """A number that changes whenever the clipboard does, or None when the system has none."""
         return None
+
+    async def read_ahead(self) -> None:
+        """Wait for whatever :meth:`names` and :meth:`read` would wait on, so they answer at once afterward.
+
+        A system clipboard answers synchronously, so this does nothing by default; the browser's reads every
+        format here, as the page hands them out only asynchronously.
+        """
+        return None

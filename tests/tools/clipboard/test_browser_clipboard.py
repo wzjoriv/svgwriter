@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import types
 from typing import Any
 
@@ -59,6 +60,7 @@ class Clipboard:
     def __init__(self) -> None:
         self.items: list[ClipboardItem] = []
         self.refuse: Exception | None = None
+        self.reads = 0
 
     def write(self, items: list[ClipboardItem]) -> Promise:
         if self.refuse is None:
@@ -71,6 +73,7 @@ class Clipboard:
         return Promise(error=self.refuse)
 
     def read(self) -> Promise:
+        self.reads += 1
         return Promise(list(self.items), self.refuse)
 
 
@@ -132,11 +135,35 @@ def test_a_refusal_is_raised_only_where_pyodide_can_wait(page: Clipboard, pyodid
 
 def test_paste_waits_on_the_page(page: Clipboard, pyodide: Any) -> None:
     svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "text/plain"])
-    with pytest.raises(ClipboardError, match="pasting in the browser waits on the browser.*navigator.clipboard.read"):
+    with pytest.raises(ClipboardError, match="pasting in the browser waits on the browser.*"
+                                             "use await svg.clipboard.paste_async\\(\\)"):
         svg.clipboard.paste()
+    assert page.reads == 0
     pyodide.promise_integration = True
     clip = svg.clipboard.paste()
     assert clip["text/plain"].startswith(b"<?xml") and clip.to(svg.Document).root.width == 20
+    assert page.reads == 1 and len(pyodide.waited) == 1
+
+
+def test_paste_async_needs_no_promise_integration(page: Clipboard, pyodide: Any) -> None:
+    svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "image/png", "text/plain"])
+    clip = asyncio.run(svg.clipboard.paste_async())
+    assert list(clip) == ["image/svg+xml", "image/png", "text/plain"] and not pyodide.waited
+    assert clip.to(svg.Document).root.width == 20 and clip.to(svg.Image).shape == (10, 20)
+    assert clip.as_dict()["image/png"] == len(page.items[0].blobs["image/png"].data) and page.reads == 1
+
+
+def test_paste_async_of_an_empty_clipboard(page: Clipboard, pyodide: Any) -> None:
+    assert len(asyncio.run(svg.clipboard.paste_async())) == 0
+
+
+def test_paste_async_reports_a_refusal(page: Clipboard, pyodide: Any) -> None:
+    page.refuse = RuntimeError("NotAllowedError: Read permission denied.")
+    with pytest.raises(ClipboardError, match="refused pasting: NotAllowedError"):
+        asyncio.run(svg.clipboard.paste_async())
+    pyodide.promise_integration = True
+    with pytest.raises(ClipboardError, match="refused pasting: NotAllowedError"):
+        svg.clipboard.paste()
 
 
 def test_clear(page: Clipboard, pyodide: Any) -> None:

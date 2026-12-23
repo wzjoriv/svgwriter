@@ -36,7 +36,7 @@ if TYPE_CHECKING:
 __all__ = ["read_d2", "read_dot", "read_mermaid", "read_plantuml"]
 
 
-def read_dot(data: bytes, *, engine: str = DOT) -> Document:
+def read_dot(data: bytes, *, engine: str = DOT, timeout: float | None = None) -> Document:
     """A Graphviz graph laid out and drawn by Graphviz, as a document.
 
     Parameters
@@ -46,6 +46,8 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
     engine : str, optional
         Graphviz layout program (``dot``, ``neato``, ``fdp``, ``circo``, ...).
         Defaults to ``"dot"``.
+    timeout : float, optional
+        Seconds the tool may run. Defaults to None: ``SVGWRITER_TOOL_TIMEOUT``, else 60.
 
     Returns
     -------
@@ -56,7 +58,7 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
     ------
     DiagramToolError
         If Graphviz is not installed, lacks the *engine* (the message lists the engines it has and how to
-        add the others) or rejects the graph.
+        add the others), rejects the graph, or runs past the timeout.
 
     Notes
     -----
@@ -72,7 +74,7 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
     if engine != DOT:
         executable = str(Path(executable).with_name(Path(executable).name.replace(DOT, engine, 1)))
     try:
-        return svg_document(run_tool([executable, "-Tsvg"], data))
+        return svg_document(run_tool([executable, "-Tsvg"], data, timeout=timeout))
     except DiagramToolError as error:
         lacking = GRAPHVIZ_ENGINES_RE.search(str(error))
         if lacking is None:
@@ -82,7 +84,7 @@ def read_dot(data: bytes, *, engine: str = DOT) -> Document:
                                f"{layouts_hint()}") from error
 
 
-def read_mermaid(data: bytes, *, theme: str = "default") -> Document:
+def read_mermaid(data: bytes, *, theme: str = "default", timeout: float | None = None) -> Document:
     """A Mermaid diagram drawn by the Mermaid CLI, as a document.
 
     Parameters
@@ -91,6 +93,8 @@ def read_mermaid(data: bytes, *, theme: str = "default") -> Document:
         Mermaid source.
     theme : str, optional
         Mermaid theme (``default``, ``neutral``, ``dark``, ``forest``). Defaults to ``"default"``.
+    timeout : float, optional
+        Seconds the tool may run. Defaults to None: ``SVGWRITER_TOOL_TIMEOUT``, else 60.
 
     Returns
     -------
@@ -100,7 +104,7 @@ def read_mermaid(data: bytes, *, theme: str = "default") -> Document:
     Raises
     ------
     DiagramToolError
-        If ``mmdc`` is not installed or rejects the diagram.
+        If ``mmdc`` is not installed, rejects the diagram, or runs past the timeout.
 
     Notes
     -----
@@ -112,7 +116,7 @@ def read_mermaid(data: bytes, *, theme: str = "default") -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> # doc = svg.Document.open("flow.mmd"); doc.save("flow.png")
+    >>> # doc = svg.Document.open("flow.mmd", timeout=180); doc.save("flow.png")
     """
     if not find_executable(MERMAID):
         from ._mermaid import flowchart_document
@@ -126,17 +130,20 @@ def read_mermaid(data: bytes, *, theme: str = "default") -> Document:
         source, target, config = (Path(folder) / name for name in ("in.mmd", "out.svg", "config.json"))
         source.write_bytes(data)
         config.write_text(json.dumps(MERMAID_CONFIG), encoding="utf-8")
-        run_tool([executable, "-i", str(source), "-o", str(target), "-t", theme, "-c", str(config), "-q"])
+        run_tool([executable, "-i", str(source), "-o", str(target), "-t", theme, "-c", str(config), "-q"],
+                 timeout=timeout)
         return svg_document(target.read_bytes())
 
 
-def read_plantuml(data: bytes) -> Document:
+def read_plantuml(data: bytes, *, timeout: float | None = None) -> Document:
     """A PlantUML diagram drawn by PlantUML (``plantuml -tsvg -pipe``), as a document.
 
     Parameters
     ----------
     data : bytes
         PlantUML source.
+    timeout : float, optional
+        Seconds the tool may run. Defaults to None: ``SVGWRITER_TOOL_TIMEOUT``, else 60.
 
     Returns
     -------
@@ -146,18 +153,20 @@ def read_plantuml(data: bytes) -> Document:
     Raises
     ------
     DiagramToolError
-        If ``plantuml`` is missing or rejects the diagram.
+        If ``plantuml`` is missing, rejects the diagram, or runs past the timeout.
     """
-    return svg_document(run_tool([find_tool("plantuml"), "-tsvg", "-pipe"], data))
+    return svg_document(run_tool([find_tool("plantuml"), "-tsvg", "-pipe"], data, timeout=timeout))
 
 
-def read_d2(data: bytes) -> Document:
+def read_d2(data: bytes, *, timeout: float | None = None) -> Document:
     """A D2 diagram drawn by D2, as a document.
 
     Parameters
     ----------
     data : bytes
         D2 source.
+    timeout : float, optional
+        Seconds the tool may run. Defaults to None: ``SVGWRITER_TOOL_TIMEOUT``, else 60.
 
     Returns
     -------
@@ -167,20 +176,20 @@ def read_d2(data: bytes) -> Document:
     Raises
     ------
     DiagramToolError
-        If ``d2`` is missing or rejects the diagram.
+        If ``d2`` is missing, rejects the diagram, or runs past the timeout.
     """
     executable = find_tool("d2")
     with tempfile.TemporaryDirectory() as folder:
         source, target = Path(folder) / "in.d2", Path(folder) / "out.svg"
         source.write_bytes(data)
-        run_tool([executable, str(source), str(target)])
+        run_tool([executable, str(source), str(target)], timeout=timeout)
         return svg_document(target.read_bytes())
 
 
 class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
-    def read(self, data: bytes, *, engine: str = DOT) -> Document:
+    def read(self, data: bytes, *, engine: str = DOT, timeout: float | None = None) -> Document:
         """A Graphviz graph laid out and drawn by Graphviz, as a document."""
-        return read_dot(data, engine=engine)
+        return read_dot(data, engine=engine, timeout=timeout)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``graph`` or ``digraph`` header opening a brace, after comments."""
@@ -192,9 +201,9 @@ class DotFormat(Format, name="dot", extensions=(".dot", ".gv"), priority=PRIORIT
 
 
 class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
-    def read(self, data: bytes, *, theme: str = "default") -> Document:
+    def read(self, data: bytes, *, theme: str = "default", timeout: float | None = None) -> Document:
         """A Mermaid diagram drawn by the Mermaid CLI, as a document."""
-        return read_mermaid(data, theme=theme)
+        return read_mermaid(data, theme=theme, timeout=timeout)
 
     def recognizes(self, data: bytes) -> bool:
         """A diagram keyword (``flowchart``, ``sequenceDiagram``, ...) as the first word, after front matter."""
@@ -211,9 +220,9 @@ class MermaidFormat(Format, name="mermaid", extensions=(".mmd", ".mermaid"), pri
 
 
 class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"), priority=PRIORITY_DIAGRAM):
-    def read(self, data: bytes) -> Document:
+    def read(self, data: bytes, *, timeout: float | None = None) -> Document:
         """A PlantUML diagram drawn by PlantUML (``plantuml -tsvg -pipe``), as a document."""
-        return read_plantuml(data)
+        return read_plantuml(data, timeout=timeout)
 
     def recognizes(self, data: bytes) -> bool:
         """An ``@startuml`` (or other ``@start...``) first line."""
@@ -223,9 +232,9 @@ class PlantumlFormat(Format, name="plantuml", extensions=(".puml", ".plantuml"),
 
 
 class D2Format(Format, name="d2", extensions=(".d2",), priority=PRIORITY_WEAK):
-    def read(self, data: bytes) -> Document:
+    def read(self, data: bytes, *, timeout: float | None = None) -> Document:
         """A D2 diagram drawn by D2, as a document."""
-        return read_d2(data)
+        return read_d2(data, timeout=timeout)
 
     def recognizes(self, data: bytes) -> bool:
         """Only shape and connection lines (``a -> b: label``), with at least one connection; a weak heuristic."""

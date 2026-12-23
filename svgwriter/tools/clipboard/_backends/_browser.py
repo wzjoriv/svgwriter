@@ -3,25 +3,21 @@ The page's clipboard in Pyodide, through the asynchronous Clipboard API (``navig
 
 Copying starts the write at once, so it runs inside the click or key press the browser requires; when Pyodide can
 wait on the page (JavaScript Promise Integration), it also waits, so a refusal raises here. Pasting has to wait
-for the page, so it works only where Pyodide can.
+for the page: :func:`~svgwriter.tools.clipboard.paste_async` awaits it anywhere, and ``paste()`` works only where
+Pyodide can wait. Either way the whole clipboard is read at once, since the page hands its formats out only
+asynchronously.
 """
 
 from __future__ import annotations
 
-from typing import Any, Final
+from typing import Any
 
 from ...._internal._errors import ClipboardError
 from ...._internal._platform import can_wait, defined, javascript, page_clipboard, wait
+from .._constants import BROWSER_FFI_MODULE, BROWSER_TEXT, BROWSER_WRITABLE, PASTE_INSTEAD
 from ._base import Backend
 
 __all__ = ["BrowserBackend"]
-
-FFI_MODULE: Final = "pyodide.ffi"
-TEXT: Final = "text/plain"
-WRITABLE: Final = frozenset({TEXT, "text/html", "image/png"})
-"""The types every browser with ``ClipboardItem`` writes; others are asked with ``ClipboardItem.supports``."""
-PASTE_INSTEAD: Final = ("navigator.clipboard.read() in JavaScript, and open what it gives with "
-                        "svg.Document.from_string or svg.Image")
 
 
 class BrowserBackend(Backend):
@@ -50,8 +46,8 @@ class BrowserBackend(Backend):
             raise ClipboardError("no clipboard here: this page has no navigator.clipboard (a Web Worker or Node "
                                  "has none, and a page needs HTTPS or localhost)")
         self.scope = scope if scope is not None else javascript()
-        self.ffi = importlib.import_module(FFI_MODULE)
-        self._items: list[Any] | None = None
+        self.ffi = importlib.import_module(BROWSER_FFI_MODULE)
+        self._data: dict[str, bytes] | None = None
 
     def _object(self, value: dict[str, Any]) -> Any:
         return self.ffi.to_js(value, dict_converter=self.scope.Object.fromEntries)
@@ -63,9 +59,9 @@ class BrowserBackend(Backend):
     def accepts(self, name: str) -> bool:
         item = self._item_class()
         if item is None:
-            return name == TEXT
+            return name == BROWSER_TEXT
         supports = getattr(item, "supports", None)
-        return bool(supports(name)) if supports is not None and defined(supports) else name in WRITABLE
+        return bool(supports(name)) if supports is not None and defined(supports) else name in BROWSER_WRITABLE
 
     def _settle(self, promise: Any, action: str) -> None:
         """Wait for *promise* where Pyodide can, raising ClipboardError when the page refuses."""
@@ -84,42 +80,40 @@ class BrowserBackend(Backend):
             return []
         item = self._item_class()
         if item is None:
-            text = next(data for name, data in kept if name == TEXT)
+            text = next(data for name, data in kept if name == BROWSER_TEXT)
             self._settle(self.clipboard.writeText(text.decode("utf-8")), "copying")
-            return [TEXT]
+            return [BROWSER_TEXT]
         blobs = {name: self.scope.Blob.new(self.ffi.to_js([data]), self._object({"type": name}))
                  for name, data in kept}
         self._settle(self.clipboard.write(self.ffi.to_js([item.new(self._object(blobs))])), "copying")
-        self._items = None
+        self._data = None
         return list(blobs)
 
     def clear(self) -> None:
         self._settle(self.clipboard.writeText(""), "clearing the clipboard")
-        self._items = None
+        self._data = None
 
-    def _read_items(self) -> list[Any]:
-        if self._items is None:
-            async def read() -> list[Any]:
-                return list(await self.clipboard.read())
+    async def read_ahead(self) -> None:
+        try:
+            data: dict[str, bytes] = {}
+            for item in await self.clipboard.read():
+                for kind in item.types:
+                    name = str(kind)
+                    if name not in data:
+                        blob = await item.getType(name)
+                        data[name] = bytes((await blob.arrayBuffer()).to_bytes())
+        except Exception as error:
+            raise ClipboardError(f"the browser refused pasting: {error}") from error
+        self._data = data
 
-            try:
-                self._items = wait(read, "pasting in the browser", PASTE_INSTEAD, ClipboardError)
-            except ClipboardError:
-                raise
-            except Exception as error:
-                raise ClipboardError(f"the browser refused pasting: {error}") from error
-        return self._items
+    def _pasted(self) -> dict[str, bytes]:
+        if self._data is None:
+            wait(self.read_ahead, "pasting in the browser", PASTE_INSTEAD, ClipboardError)
+        assert self._data is not None
+        return self._data
 
     def names(self) -> list[str]:
-        return [str(kind) for item in self._read_items() for kind in item.types]
+        return list(self._pasted())
 
     def read(self, name: str) -> bytes | None:
-        found = next((item for item in self._read_items() if name in [str(kind) for kind in item.types]), None)
-        if found is None:
-            return None
-
-        async def data() -> bytes:
-            blob = await found.getType(name)
-            return bytes((await blob.arrayBuffer()).to_bytes())
-
-        return wait(data, "pasting in the browser", PASTE_INSTEAD, ClipboardError)
+        return self._pasted().get(name)

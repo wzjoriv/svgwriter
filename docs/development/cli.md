@@ -260,8 +260,8 @@ a1                   594mm x 841mm
 
 ## `svgwriter doctor`
 
-`svgwriter doctor` checks the optional libraries (skia, harfbuzz, lcms2, fontTools, ipywidgets,
-matplotlib, ...) and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
+`svgwriter doctor` checks the libraries svgwriter uses, the core ones (skia, harfbuzz, lcms2) and the
+optional ones (fontTools, ipywidgets, matplotlib, ...), and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
 D2, Inkscape, and the Linux clipboard programs `wl-clipboard` and `xclip`), and prints one line for each:
 its version when present, otherwise what it is for and the command that installs it on this OS and Linux
 distribution (`apt`, `dnf`, `pacman`, `zypper`, `apk`, `nix`, `brew` or `winget`; derivatives such as Linux
@@ -289,6 +289,7 @@ to a record with `available`, `version`, `path`, `purpose` and `hint`; it is che
 
 Each program can also be named by an environment variable, `SVGWRITER_<NAME>` (`SVGWRITER_FFMPEG`,
 `SVGWRITER_DOT`, `SVGWRITER_MMDC`, `SVGWRITER_LATEX`, `SVGWRITER_DVISVGM`, ...), which wins over `PATH`.
+`SVGWRITER_TOOL_TIMEOUT` sets the seconds the diagram and math tools may run (default 60).
 
 ```{eval-rst}
 .. autodata:: svgwriter.tools.cli.app

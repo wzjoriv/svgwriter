@@ -228,7 +228,7 @@ PUBLIC_REGISTRY: Final = "svg.registry."
 """How the ``adds`` of a public registry begins; ``svgwriter doctor`` names only those."""
 
 PYODIDE_UNAVAILABLE: Final = frozenset({"skia"})
-"""Python libraries with no Pyodide wheel; without them a document still builds and serializes to SVG."""
+"""Python libraries with no Pyodide wheel; skia's place there is taken by CanvasKit."""
 
 SYSTEM_FONTS: Final = {
     APT: "libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji",

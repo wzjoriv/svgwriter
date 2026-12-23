@@ -360,6 +360,7 @@ __all__ = [
     "TIMELINE_ROWS",
     "TIMELINE_WIDTH",
     "TIMEOUT_SECONDS",
+    "TIMEOUT_VARIABLE",
     "TIME_SCALE",
     "TRANSFORM_3D_DATA",
     "TRANSFORM_ANIMATIONS",
@@ -753,6 +754,9 @@ MERMAID: Final = "mmdc"
 LATEX: Final = "latex"
 DVISVGM: Final = "dvisvgm"
 TIMEOUT_SECONDS: Final = 60
+"""Seconds an external diagram or math tool may run before it is stopped, unless set otherwise."""
+TIMEOUT_VARIABLE: Final = "SVGWRITER_TOOL_TIMEOUT"
+"""Environment variable with the seconds external tools may run, for every call that does not pass ``timeout=``."""
 ENGINES: Final = ("auto", "tex", "ziamath", "mathtext")
 LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n"
                          r"\usepackage{{amsmath,amssymb}}" "\n"

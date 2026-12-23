@@ -188,11 +188,16 @@ class FitToViewBox(Element):
         >>> s = svg.symbol(view_box="0 0 4 2")
         >>> s.view_box.height
         2.0
+        >>> _ = s.set("viewBox", (0, 0, 8, 4))
+        >>> s.view_box.width
+        8
         """
         raw = self.attributes.get("viewBox")
         if raw is None or isinstance(raw, ViewBox):
             return raw
-        return ViewBox.from_string(str(raw))
+        if isinstance(raw, str):
+            return ViewBox.from_string(raw)
+        return ViewBox(*raw)
 
     @view_box.setter
     def view_box(self, value: ViewBoxLike | None) -> None:

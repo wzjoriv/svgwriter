@@ -45,18 +45,6 @@ else:
 E = TypeVar("E", bound=Element)
 
 
-def _plain_svg(target: str | os.PathLike[str]) -> bool:
-    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
-    path = FilePath(target)
-    if path.suffix.lower() != SVG_SUFFIX:
-        return False
-    if len(path.suffixes) == 1:
-        return True
-    from ..formats import writer
-
-    return writer(path).name == "svg"
-
-
 class Output:
     """Serialization, rendering, saving and loading; mixed into :class:`~svgwriter.Document`."""
 
@@ -420,7 +408,7 @@ class Output:
         width, height = page.root.get("width"), page.root.get("height")
         result = Document(width, height) if width is not None and height is not None else Document(*page_size(page))
         page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
-        result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
+        result.add(Image(pixels, 0, 0, page_width, page_height, preserve_aspect_ratio="none"))
         return result
 
     def out_of_gamut(self, icc: IccLike) -> list[tuple[Element, str, Color]]:
@@ -922,8 +910,9 @@ class Output:
         """:meth:`save`, without blocking the event loop: the same formats and options.
 
         Outside the browser the file is written on a worker thread. In the browser, where Python has no threads,
-        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
-        encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
+        drawing runs in place: CanvasKit is fetched first when nothing draws yet, and a video (``.mp4``, ``.m4v``,
+        ``.mov``, ``.webm``) awaits the page's WebCodecs encoder, which synchronous :meth:`save` can only wait for
+        through JavaScript Promise Integration.
 
         Parameters
         ----------
@@ -959,6 +948,10 @@ class Output:
         from ..motion.video._rendering import save_video_async, web_video
 
         if format is not None or not _plain_svg(target):
+            if in_browser():
+                from .._internal._backend._canvaskit import load_if_needed
+
+                await load_if_needed()
             exporter = writer(format or target)
             chosen = {**exporter.options_for(format or target), **options}
             if exporter.timed:
@@ -1037,3 +1030,15 @@ class Output:
 
         return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
                             encoder=encoder, cache=cache)
+
+
+def _plain_svg(target: str | os.PathLike[str]) -> bool:
+    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
+    path = FilePath(target)
+    if path.suffix.lower() != SVG_SUFFIX:
+        return False
+    if len(path.suffixes) == 1:
+        return True
+    from ..formats import writer
+
+    return writer(path).name == "svg"
