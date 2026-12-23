@@ -28,7 +28,6 @@ from ...model.elements import (
     TransferType,
     TurbulenceType,
 )
-from ..filters._parts import region
 from ..registry import pattern
 from ._constants import (
     CLOUDS,
@@ -53,6 +52,11 @@ __all__ = ["clouds", "grain", "marble", "paper", "turbulence", "wood"]
 
 NoiseKind = Literal["fractal", "turbulence"]
 RED_TO_ALPHA = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0)
+
+
+def _tile_filter(*primitives: Any) -> Filter:
+    """A filter of *primitives* covering exactly the tile, computed in sRGB."""
+    return Filter(*primitives, x="0%", y="0%", width="100%", height="100%", color_interpolation_filters="sRGB")
 
 
 def _frequency(size: float, scale: float | tuple[float, float]) -> tuple[float, float]:
@@ -81,7 +85,7 @@ def _mask(size: float, scale: float | tuple[float, float], octaves: int, kind: N
         TransferType.LINEAR, slope=slope, intercept=intercept)
     transfer = FeComponentTransfer(alpha=shaped, in_=alpha)
     kept = FeComposite(CompositeOperator.IN, in_=StandardInput.SOURCE_GRAPHIC, in2=transfer)
-    return region(noise, alpha, transfer, kept, margin="0%", extent="100%")
+    return _tile_filter(noise, alpha, transfer, kept)
 
 
 def _layer(paint: Rect, mask: Filter) -> Rect:
@@ -149,7 +153,7 @@ def turbulence(*, scale: float = TURBULENCE_SCALE, octaves: int = 3, kind: Noise
     noise = _noise(size, scale, octaves, kind, seed)
     opaque = FeColorMatrix(ColorMatrixType.MATRIX, [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
                            in_=noise)
-    paint = Rect(0, 0, size, size, fill="black", filter=region(noise, opaque, margin="0%", extent="100%"))
+    paint = Rect(0, 0, size, size, fill="black", filter=_tile_filter(noise, opaque))
     return tile(size, size, [paint], background=background, **kwargs)
 
 
