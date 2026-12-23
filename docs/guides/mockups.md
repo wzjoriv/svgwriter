@@ -288,8 +288,8 @@ doc.add(svg.mockups.Phone(app, color_scheme="dark")).translate(16, 16)
 
 `color_scheme="light"` keeps a mockup light on a dark page.
 
-The status bar draws its signal, network and battery from the icon catalog (`ui.signal`, `ui.wifi`,
-`ui.battery`), and the toolbar its buttons and lock ({doc}`icons`).
+The status bar draws its signal, network and battery from the icon catalog (`devices.signal`, `devices.wifi`,
+`devices.battery`), and the toolbar its buttons and lock ({doc}`icons`).
 
 ## Saving and your own mockups
 

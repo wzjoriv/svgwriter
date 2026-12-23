@@ -7,14 +7,17 @@ sun behind a cloud keeps a clean gap, and :func:`path_data` writes what is left 
 
 from __future__ import annotations
 
+import itertools
 import math
+import re
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 
 from ._constants import GAP, SAMPLES
 
-__all__ = ["Arc", "Cloud", "Segment", "Straight", "arrowhead", "circle", "circle_points", "crescent", "crossings", "inside_polygon",
-           "near_polygon", "number", "path_data", "polygon", "polyline", "reverse", "rotated", "subtract", "trim"]
+__all__ = ["Arc", "Cloud", "Cubic", "Segment", "Straight", "arrowhead", "box", "circle", "circle_points", "crescent", "crossings",
+           "inside_polygon", "near_polygon", "near_polyline", "number", "path_data", "polygon", "polyline", "reverse", "rotated",
+           "subtract", "transformed", "trim"]
 
 Hidden = Callable[[float, float], bool]
 """Whether a front shape covers the point ``(x, y)``."""
@@ -76,7 +79,47 @@ class Arc:
         return f"A{number(self.r)} {number(self.r)} 0 {large} {sweep} {number(x)} {number(y)}"
 
 
-Segment = Straight | Arc
+@dataclass(frozen=True)
+class Cubic:
+    """A cubic Bézier curve from ``(x0, y0)`` to ``(x3, y3)`` with control points ``(x1, y1)`` and ``(x2, y2)``."""
+
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    x2: float
+    y2: float
+    x3: float
+    y3: float
+
+    def at(self, t: float) -> tuple[float, float]:
+        u = 1 - t
+        a, b, c, d = u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t
+        return (a * self.x0 + b * self.x1 + c * self.x2 + d * self.x3,
+                a * self.y0 + b * self.y1 + c * self.y2 + d * self.y3)
+
+    def part(self, t0: float, t1: float) -> Cubic:
+        head = self._split(t1)[0] if t1 < 1 else self
+        if t0 <= 0:
+            return head
+        return head._split(t0 / t1)[1] if t1 > 0 else head
+
+    def _split(self, t: float) -> tuple[Cubic, Cubic]:
+        """The curve cut in two at *t* (de Casteljau)."""
+        def mix(p: tuple[float, float], q: tuple[float, float]) -> tuple[float, float]:
+            return p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+
+        p0, p1, p2, p3 = (self.x0, self.y0), (self.x1, self.y1), (self.x2, self.y2), (self.x3, self.y3)
+        a, b, c = mix(p0, p1), mix(p1, p2), mix(p2, p3)
+        d, e = mix(a, b), mix(b, c)
+        f = mix(d, e)
+        return Cubic(*p0, *a, *d, *f), Cubic(*f, *e, *c, *p3)
+
+    def command(self) -> str:
+        return "C" + " ".join(number(value) for value in (self.x1, self.y1, self.x2, self.y2, self.x3, self.y3))
+
+
+Segment = Straight | Arc | Cubic
 
 
 def path_data(segments: Iterable[Segment], *, closed: bool = False) -> str:
@@ -214,6 +257,8 @@ def reverse(segments: Sequence[Segment]) -> list[Segment]:
     for segment in reversed(segments):
         if isinstance(segment, Arc):
             flipped.append(Arc(segment.cx, segment.cy, segment.r, segment.end, segment.start))
+        elif isinstance(segment, Cubic):
+            flipped.append(Cubic(segment.x3, segment.y3, segment.x2, segment.y2, segment.x1, segment.y1, segment.x0, segment.y0))
         else:
             flipped.append(Straight(segment.x1, segment.y1, segment.x0, segment.y0))
     return flipped
@@ -302,3 +347,37 @@ def arrowhead(x: float, y: float, heading: float, length: float = 4.5) -> str:
     """Open path data for an arrowhead with its tip at ``(x, y)``, pointing along *heading* radians."""
     arms = [(x - length * math.cos(heading + turn), y - length * math.sin(heading + turn)) for turn in (-math.pi / 4, math.pi / 4)]
     return polyline([arms[0], (x, y), arms[1]])
+
+
+def box(x: float, y: float, width: float, height: float, radius: float = 2.0) -> list[Segment]:
+    """A rectangle with round corners of *radius*, clockwise from the end of its top left corner."""
+    right, bottom = x + width, y + height
+    quarter = math.pi / 2
+    return [Straight(x + radius, y, right - radius, y), Arc(right - radius, y + radius, radius, -quarter, 0.0),
+            Straight(right, y + radius, right, bottom - radius), Arc(right - radius, bottom - radius, radius, 0.0, quarter),
+            Straight(right - radius, bottom, x + radius, bottom), Arc(x + radius, bottom - radius, radius, quarter, math.pi),
+            Straight(x, bottom - radius, x, y + radius), Arc(x + radius, y + radius, radius, math.pi, 3 * quarter)]
+
+
+def near_polyline(points: Sequence[tuple[float, float]], distance: float) -> Hidden:
+    """The test of whether a point lies within *distance* of the open line through *points*."""
+    def near(x: float, y: float) -> bool:
+        for (ax, ay), (bx, by) in itertools.pairwise(points):
+            length = (bx - ax) ** 2 + (by - ay) ** 2
+            t = max(0.0, min(1.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length)) if length else 0.0
+            if math.dist((x, y), (ax + t * (bx - ax), ay + t * (by - ay))) <= distance:
+                return True
+        return False
+
+    return near
+
+
+_NUMBER = re.compile(r"-?\d+\.\d+")
+
+
+def transformed(data: str, transform: str) -> str:
+    """Path data *data* moved by the SVG *transform* (``"rotate(45 12 12)"``), written with two decimals at most."""
+    from ...model.pathdata.data import PathData
+
+    moved = str(PathData(data).transformed(transform))
+    return _NUMBER.sub(lambda found: number(float(found.group())), moved)

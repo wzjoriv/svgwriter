@@ -28,7 +28,7 @@ def parts(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.delitem(sys.modules, "components", raising=False)
     yield importlib.import_module("components")
     for name in [name for name in sys.modules if name == "components" or name.startswith("components.")]:
-        monkeypatch.delitem(sys.modules, name, raising=False)
+        del sys.modules[name]
 
 
 @pytest.mark.parametrize("slug", SLUGS)

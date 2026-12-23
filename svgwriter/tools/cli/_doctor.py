@@ -11,7 +11,15 @@ from typing import Any
 import click
 
 from ..._internal import _platform
-from ._constants import DOCTOR_COLUMNS, DOCTOR_FEW_FAMILIES, DOCTOR_MARKS, JSON_INDENT
+from ..._internal._platform._backends import backend_kinds
+from ._constants import (
+    DOCTOR_BACKEND_IN_USE,
+    DOCTOR_BACKEND_MISSING,
+    DOCTOR_COLUMNS,
+    DOCTOR_FEW_FAMILIES,
+    DOCTOR_MARKS,
+    JSON_INDENT,
+)
 
 __all__ = ["add_doctor_command", "doctor_report"]
 
@@ -23,14 +31,14 @@ def doctor_report() -> dict[str, Any]:
     -------
     dict of str to Any
         ``python``, ``system`` (OS, distribution, package manager, support), ``system_packages``
-        (the Linux command for skia's libraries and baseline fonts, else None), ``capabilities`` and
-        ``fonts``.
+        (the Linux command for skia's libraries and baseline fonts, else None), ``capabilities``, ``backends``
+        (each capability's platform backends, which one is chosen and which is in use) and ``fonts``.
 
     Examples
     --------
     >>> from svgwriter.tools.cli._doctor import doctor_report
     >>> sorted(doctor_report())
-    ['capabilities', 'fonts', 'python', 'system', 'system_packages']
+    ['backends', 'capabilities', 'fonts', 'python', 'system', 'system_packages']
     """
     from ... import __version__
 
@@ -41,8 +49,19 @@ def doctor_report() -> dict[str, Any]:
                    "unsupported": found.unsupported},
         "system_packages": _platform.system_packages_hint(found),
         "capabilities": _platform.capabilities(refresh=True).to_dict(),
+        "backends": [kind.report() for kind in backend_kinds()],
         "fonts": _platform.font_summary().to_dict(),
     }
+
+
+def _backend_line(kind: dict[str, Any]) -> str:
+    """One capability's backends in automatic order: the one in use marked, those that cannot run here noted."""
+    names = [f"{entry['name']} ({DOCTOR_BACKEND_IN_USE})" if entry["name"] == kind["active"]
+             else entry["name"] if entry["ready"] else f"{entry['name']} ({DOCTOR_BACKEND_MISSING})"
+             for entry in kind["backends"]]
+    notes = [note for note in (kind["registry"], f"chosen: {kind['chosen']}" if kind["chosen"] else None) if note]
+    shown = f" ({'; '.join(notes)})" if notes else ""
+    return f"{kind['capability']} backends{shown}: {', '.join(names)}"
 
 
 def _table(report: dict[str, Any]) -> list[str]:
@@ -58,6 +77,7 @@ def _table(report: dict[str, Any]) -> list[str]:
         else:
             detail = f"missing ({entry['purpose']}): {entry['hint']}"
         lines.append(f"  {DOCTOR_MARKS[entry['available']]} {entry['name']:<{name_width}} {detail}".rstrip())
+    lines.extend(_backend_line(kind) for kind in report["backends"])
     resolved = ", ".join(f"{generic} -> {family or 'none'}" for generic, family in fonts["resolved"].items())
     lines.append(f"fonts: {fonts['families']} families; {resolved}")
     if report["system_packages"] and (fonts["families"] < DOCTOR_FEW_FAMILIES or not fonts["resolved"]["emoji"]):
