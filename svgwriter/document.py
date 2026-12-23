@@ -110,7 +110,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     >>> doc.root[-1].tag
     'rect'
     >>> page = Document(size="a4")
-    >>> page.root.get("width"), page.root.get("viewBox").width
+    >>> page.root.get("width"), page.view_box.width
     (Length(value=210.0, unit=<Unit.MM: 'mm'>), 210.0)
     """
 

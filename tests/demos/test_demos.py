@@ -251,6 +251,17 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
     monkeypatch.delitem(sys.modules, "components", raising=False)
 
 
+@pytest.mark.slow
+@pytest.mark.parametrize("gap", [0, 6])
+def test_keyboard_kit_caps_fit_their_cells_at_any_key_gap(tmp_path: Path, gap: float) -> None:
+    project = _quick_copy("keyboard-kit", tmp_path)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", svg.errors.LayoutOverflowWarning)
+        for layout in KEYBOARD_LAYOUTS:
+            project.build(["svg"], values={"layout": layout, "gap": gap, "shot": False})
+    assert [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning] == []
+
+
 @pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)
 def test_links_leave_the_embedded_picture(path: Path) -> None:
     """Every link names a target, so a click in a picture shown inside a docs page opens the whole page."""

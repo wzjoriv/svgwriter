@@ -19,9 +19,9 @@ Controls (`svgwriter preview` shows them as a form): the color `theme` (a `Theme
 
 Open the notebook, [beach-cleanup-poster.ipynb](beach-cleanup-poster.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
-```
-svgwriter preview    # the poster as PDF, PNG and SVG
-svgwriter build      # output/beach-cleanup-poster.pdf (A4), .png (300 dpi) and .svg
+```console
+$ svgwriter preview    # the poster as PDF, PNG and SVG
+$ svgwriter build      # output/beach-cleanup-poster.pdf (A4), .png (300 dpi) and .svg
 ```
 
 The faces are the installed `serif` and `sans-serif` families. To use a font of your own, drop its OFL

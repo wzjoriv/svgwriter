@@ -15,7 +15,7 @@ and more.
 
 ## Quick start
 
-`pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit), then draw a badge:
+`pip install pysvgwriter` (Python 3.10+; brings skia-python, numpy, uharfbuzz and tomlkit; `pip install "pysvgwriter[full]"` adds every optional feature), then draw a badge:
 
 ```python
 import svgwriter as svg
