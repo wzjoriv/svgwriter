@@ -102,3 +102,12 @@ def test_generated_ids_skip_ids_set_by_hand_between_adds():
     loose.remove()
     assert doc.root.get_element_by_id("x") is None
     assert doc.add(svg.rect(0, 0, 1, 1, id="x")).id == "x"
+
+
+def test_a_copied_document_keeps_its_ids_when_its_elements_take_new_references():
+    doc = svg.Document(60, 60)
+    doc.rect(10, 10, 40, 40, id="card")
+    copy = svg.Document(root=doc.root.clone())
+    card = copy.root.get_element_by_id("card")
+    card.filter = svg.filters.glow(3)
+    assert card.id == "card" and copy.root.get_element_by_id("card") is card
