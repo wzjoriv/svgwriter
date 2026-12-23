@@ -2,7 +2,8 @@
 Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
 
 Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to
-the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
+the light), and finishes made of them: :func:`clay`, :func:`plastic`, :func:`paper`, :func:`chalk`,
+:func:`rubber`, :func:`slate`, :func:`glass`, :func:`ghost` and :func:`silhouette`. Add your own with ``@svg.registry.material``; meshes take a material object or a registered
 name (``material="flat"``). The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
 """
 
@@ -25,7 +26,8 @@ if TYPE_CHECKING:
 
     from ....types import ColorLike
 
-__all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
+__all__ = ["Flat", "Lambert", "Material", "chalk", "clay", "get", "ghost", "glass", "list", "paper", "plastic", "rubber",
+           "silhouette", "slate", "swatches"]
 
 _UNKNOWN: ContextVar[set[str] | None] = ContextVar("svgwriter_scene3d_unknown_colors", default=None)
 
@@ -252,6 +254,7 @@ def as_material(value: Material | str | None) -> Material:
 
 
 from ...._internal._presets import browsing as _browsing  # noqa: E402
+from ._finishes import chalk, clay, ghost, glass, paper, plastic, rubber, silhouette, slate  # noqa: E402
 
 get: Callable[[str], Callable[..., Material]]
 list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001

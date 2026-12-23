@@ -75,8 +75,8 @@ The Guide column links to the section that shows each registry in use.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`, `surface`, `prism`, `extrude`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | [Meshes](../guides/3d.md#meshes) |
-| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | [Materials](../guides/3d.md#materials) |
+| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`, `surface`, `prism`, `extrude`, `text`, `cylinder`, `cone`, `pyramid`, `torus`, `capsule`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | [Meshes](../guides/3d.md#meshes) |
+| `svg.registry.material` | a material class (`flat`, `lambert`), or a function returning a material (`clay`, `plastic`, `glass`...) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | [Materials](../guides/3d.md#materials) |
 
 **Motion**: what moves, what starts it, and how values blend.
 
