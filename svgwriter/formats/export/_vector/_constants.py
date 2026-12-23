@@ -45,6 +45,7 @@ __all__ = [
     "BF_RANGE_RE",
     "BLACK",
     "BOUNDS_RE",
+    "DSC_TITLE_RE",
     "BRACKETS",
     "BRACKET_RE",
     "CAP_NAMES",
@@ -101,7 +102,6 @@ __all__ = [
     "INNER_SEP",
     "JOIN_NAMES",
     "LATEX_SPECIALS",
-    "LEVEL_LINE",
     "LINE_SPREAD",
     "LINE_WIDTHS",
     "LINK_SLACK",
@@ -210,6 +210,7 @@ __all__ = [
     "TIKZ_EMOJI_PIXELS",
     "TIKZ_FONT_PRECISION",
     "TIKZ_JOINS",
+    "LATEX_TEXT",
     "TIKZ_PRECISION",
     "TIKZ_STANDALONE",
     "SIDE_SHADING_ANGLE",
@@ -226,7 +227,6 @@ EPS_PRECISION: Final = 3
 EPS_CAPS: Final = {"butt": 0, "round": 1, "square": 2}
 EPS_JOINS: Final = {"miter": 0, "round": 1, "bevel": 2}
 BASE_LEVEL: Final = 2
-LEVEL_LINE: Final = 4
 EPS_CHANNEL_MAX: Final = 255
 HEX_LINE: Final = 120
 SHADING_LEVEL: Final = 3
@@ -287,6 +287,8 @@ PS_TOKEN_RE: Final = re.compile(
     rb"|(?P<open>\{)|(?P<close>\})"
     rb"|(?P<name>[\[\]]|[^" + DELIMITERS + rb"]+)"
     rb"|(?P<other>.)", re.S)
+DSC_TITLE_RE: Final = re.compile(rb"^%%Title:[ \t]*(.*?)[ \t]*\r?$", re.M)
+"""The ``%%Title`` comment: plain ASCII, or a PostScript string of UTF-8 bytes in octal escapes."""
 BOUNDS_RE: Final = {name: re.compile(rb"^%%" + name + rb":\s*([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)",
                                       re.M) for name in (b"HiResBoundingBox", b"BoundingBox")}
 COMPONENTS: Final = {"DeviceRGB": 3, "DeviceGray": 1, "DeviceCMYK": 4, "CalRGB": 3, "CalGray": 1}
@@ -421,10 +423,19 @@ SIDE_SHADING_ANGLE: Final = 90.0
 TIKZ_GRID_STEP: Final = "1cm"
 HELP_LINES_COLOR: Final = "gray!50"
 GRID_EPSILON: Final = 1e-6
-TIKZ_STANDALONE: Final = "\\documentclass[tikz]{standalone}\n\\usepackage[T1]{fontenc}\n\\usepackage{times}\n"
+TIKZ_STANDALONE: Final = (
+    "\\documentclass[tikz]{standalone}\n\\usepackage{iftex}\n\\ifPDFTeX\n\\usepackage[T1]{fontenc}\n\\usepackage{times}\n"
+    "\\else\n\\usepackage{fontspec}\n\\setmainfont{TeX Gyre Termes}\n\\setsansfont{TeX Gyre Heros}\n"
+    "\\setmonofont{TeX Gyre Cursor}\n\\fi\n")
+"""The preamble of a standalone picture: Times, Helvetica and Courier, as T1 fonts or, in LuaTeX and XeTeX,
+their TeX Gyre OpenType versions."""
 ANGLE_EPSILON: Final = 1e-6
 TIKZ_CAPS: Final = {"butt": "butt", "round": "round", "square": "rect"}
 TIKZ_JOINS: Final = {"miter": "miter", "round": "round", "bevel": "bevel"}
+LATEX_TEXT: Final = ((0x20, 0x7E), (0xA0, 0x125), (0x128, 0x137), (0x139, 0x13E), (0x141, 0x148), (0x14A, 0x165),
+                     (0x168, 0x17E), (0x2013, 0x2014), (0x2018, 0x201E), (0x2020, 0x2022),
+                     (0x2026, 0x2026), (0x2030, 0x2030), (0x2039, 0x203A), (0x20AC, 0x20AC), (0x2122, 0x2122))
+"""Code point ranges LaTeX typesets with its default UTF-8 input, T1 fonts and text symbols, in every engine."""
 LATEX_SPECIALS: Final = {
     "\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "#": r"\#", "$": r"\$", "%": r"\%", "&": r"\&",
     "_": r"\_", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
@@ -459,7 +470,7 @@ XCOLOR: Final = {
     "pink": (1.0, 0.75, 0.75), "purple": (0.75, 0.0, 0.25), "teal": (0.0, 0.5, 0.5), "violet": (0.5, 0.0, 0.5),
 }
 COMMAND_PAINTS: Final = {"draw": (False, True), "fill": (True, False), "filldraw": (True, True),
-                         "path": (False, False), "useasboundingbox": (False, False)}
+                         "path": (False, False), "clip": (False, False), "useasboundingbox": (False, False)}
 RGB_SCALE: Final = 255.0
 PERCENT: Final = 100.0
 FULL_TURN: Final = 2 * math.pi
@@ -486,7 +497,7 @@ NODE_POSITIONS: Final = {"midway": 0.5, "near start": 0.25, "near end": 0.75, "v
                          "very near end": 0.875, "at start": 0.0, "at end": 1.0}
 MARKUP_RE: Final = re.compile(r"\\[A-Za-z]+\*?\{([^{}]*)\}")
 SPACE_RE: Final = re.compile(r"\s+")
-EVENT_RE: Final = re.compile(r"\\(?:(begin|end)\s*\{scope\}|(filldraw|draw|fill|path|useasboundingbox|node|coordinate)"
+EVENT_RE: Final = re.compile(r"\\(?:(begin|end)\s*\{scope\}|(filldraw|draw|fill|path|clip|useasboundingbox|node|coordinate)"
                               r"(?![A-Za-z]))")
 NODE_COMMANDS: Final = ("node", "coordinate")
 FOREACH_RE: Final = re.compile(r"\\foreach\s+(\\[A-Za-z]+(?:\s*/\s*\\[A-Za-z]+)*)\s+in\s*")

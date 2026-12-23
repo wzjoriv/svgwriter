@@ -23,7 +23,7 @@ from ._constants import (
 from ._tikz_syntax import _options
 
 if TYPE_CHECKING:
-    from ._reading import RGB
+    from ._reading import Paint
     from ._tikz_syntax import Pair, Point
 
 __all__: list[str] = []
@@ -53,7 +53,7 @@ class _Place:
 class _Context:
     """What a picture shares between its commands: colors, styles and the nodes named so far."""
 
-    colors: dict[str, RGB]
+    colors: dict[str, Paint]
     styles: dict[str, list[Pair]]
     places: dict[str, _Place] = field(default_factory=dict)
 

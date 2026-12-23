@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Final
 
-from ....model.color.color import as_color
+from ....model.color.color import Color, as_color
 from ._constants import (
     BLACK,
     COLORLET_RE,
@@ -26,29 +26,37 @@ from ._constants import (
     TIKZ_CAP_NAMES,
     XCOLOR,
 )
-from ._reading import Shape, cmyk_to_rgb
+from ._reading import Shape, cmyk_color
 from ._tikz_syntax import _measure
 
 if TYPE_CHECKING:
-    from ._reading import RGB
+    from ._reading import RGB, Paint
     from ._tikz_syntax import Pair
 
 __all__ = ["COLOR_MODELS", "OPTIONS"]
 
 
-def _mix(expression: str, colors: dict[str, RGB]) -> RGB:
-    """An xcolor expression such as ``red``, ``red!30`` or ``red!30!blue``."""
+def _mix(expression: str, colors: dict[str, Paint]) -> Paint:
+    """An xcolor expression such as ``red``, ``red!30`` or ``red!30!blue``; a named ink color alone stays ink."""
     parts = [part.strip() for part in expression.split("!")]
     color = _named(parts[0], colors)
     for i in range(1, len(parts), 2):
         share = float(parts[i]) / PERCENT
         other = _named(parts[i + 1], colors) if i + 1 < len(parts) else XCOLOR["white"]
-        r, g, b = (share * a + (1 - share) * b for a, b in zip(color, other, strict=True))
+        r, g, b = (share * a + (1 - share) * b for a, b in zip(_rgb(color), _rgb(other), strict=True))
         color = (r, g, b)
     return color
 
 
-def _named(name: str, colors: dict[str, RGB]) -> RGB:
+def _rgb(paint: Paint) -> RGB:
+    """*paint* as an RGB triple; an ink color gives the sRGB color it shows as."""
+    if isinstance(paint, Color):
+        red, green, blue = paint.rgb
+        return (red, green, blue)
+    return paint
+
+
+def _named(name: str, colors: dict[str, Paint]) -> Paint:
     """A color by name: defined, xcolor base, then SVG keyword."""
     if name in colors:
         return colors[name]
@@ -62,24 +70,26 @@ def _values(spec: str) -> list[float]:
     return [float(v) for v in spec.split(",")]
 
 
-COLOR_MODELS: Final[dict[str, Callable[[str], tuple[float, ...]]]] = {
+COLOR_MODELS: Final[dict[str, Callable[[str], tuple[float, ...] | Color]]] = {
     "RGB": lambda spec: tuple(c / RGB_SCALE for c in _values(spec)),
     "rgb": lambda spec: tuple(_values(spec)),
     "gray": lambda spec: (_values(spec)[0],) * 3,
-    "cmyk": lambda spec: cmyk_to_rgb(*_values(spec)),
+    "cmyk": lambda spec: cmyk_color(*_values(spec)),
     "HTML": lambda spec: as_color("#" + spec).rgb,
 }
 
 
-def _definitions(text: str) -> dict[str, RGB]:
+def _definitions(text: str) -> dict[str, Paint]:
     """Colors from ``\\definecolor`` (``RGB``, ``rgb``, ``HTML``, ``gray``, ``cmyk``) and ``\\colorlet``."""
-    colors: dict[str, RGB] = {}
+    colors: dict[str, Paint] = {}
     for name, model, spec in DEFINECOLOR_RE.findall(text):
         try:
             color = COLOR_MODELS[model.strip()](spec.strip())
         except (KeyError, IndexError, TypeError, ValueError):
             continue
-        if len(color) == len(BLACK):
+        if isinstance(color, Color):
+            colors[name.strip()] = color
+        elif len(color) == len(BLACK):
             colors[name.strip()] = (color[0], color[1], color[2])
     for name, expression in COLORLET_RE.findall(text):
         try:
@@ -95,11 +105,11 @@ class _Style:
 
     fill: bool
     draw: bool
-    colors: dict[str, RGB]
-    color: RGB = BLACK
-    text_color: RGB | None = None
-    fill_color: RGB | None = None
-    draw_color: RGB | None = None
+    colors: dict[str, Paint]
+    color: Paint = BLACK
+    text_color: Paint | None = None
+    fill_color: Paint | None = None
+    draw_color: Paint | None = None
     fill_opacity: float = 1.0
     draw_opacity: float = 1.0
     line_width: float = DEFAULT_LINE_WIDTH
@@ -109,8 +119,9 @@ class _Style:
     evenodd: bool = False
     dashes: tuple[float, ...] = field(default=())
     dash_offset: float = 0.0
-    shades: dict[str, RGB] = field(default_factory=dict)
+    shades: dict[str, Paint] = field(default_factory=dict)
     shading_angle: float = 0.0
+    blend: str = "normal"
 
     def shade(self, key: str, value: str | None, angle: float | None = None) -> None:
         """A shading color (``top color``, ``inner color``, ...), which also turns the fill on."""
@@ -133,10 +144,11 @@ class _Style:
                      stroke=(self.draw_color or self.color) if self.draw else None,
                      fill_opacity=self.fill_opacity, stroke_opacity=self.draw_opacity, evenodd=self.evenodd,
                      stroke_width=self.line_width, linecap=self.linecap, linejoin=self.linejoin,
-                     miter_limit=self.miter_limit, dashes=self.dashes, dash_offset=self.dash_offset)
+                     miter_limit=self.miter_limit, dashes=self.dashes, dash_offset=self.dash_offset,
+                     blend=self.blend)
 
 
-def _shading(shades: dict[str, RGB], angle: float) -> tuple[Any, RGB]:
+def _shading(shades: dict[str, Paint], angle: float) -> tuple[Any, RGB]:
     """A TikZ shading as an SVG gradient over the shape's box, with its average color as the solid stand-in."""
     from ....model.elements.paint import LinearGradient, RadialGradient, Stop
     from ._reading import _svg_paint
@@ -150,7 +162,7 @@ def _shading(shades: dict[str, RGB], angle: float) -> tuple[Any, RGB]:
         dx, dy = math.sin(math.radians(angle)) / 2, math.cos(math.radians(angle)) / 2
         gradient = LinearGradient(*(Stop(i / (len(colors) - 1), _svg_paint(c)) for i, c in enumerate(colors)),
                                   x1=0.5 - dx, y1=0.5 - dy, x2=0.5 + dx, y2=0.5 + dy)
-    mean = tuple(sum(channel) / len(colors) for channel in zip(*colors, strict=True))
+    mean = tuple(sum(channel) / len(colors) for channel in zip(*map(_rgb, colors), strict=True))
     return gradient, (mean[0], mean[1], mean[2])
 
 
@@ -190,13 +202,14 @@ OPTIONS: Final[dict[str, Callable[[_Style, str | None], None]]] = {
     "left color": lambda s, v: s.shade("top", v, SIDE_SHADING_ANGLE),
     "right color": lambda s, v: s.shade("bottom", v, SIDE_SHADING_ANGLE),
     "shading angle": lambda s, v: setattr(s, "shading_angle", float(v or 0)),
+    "blend mode": lambda s, v: setattr(s, "blend", (v or "normal").strip().replace(" ", "-")),
     "help lines": _help_lines,
     **{name: lambda s, v, w=width: setattr(s, "line_width", w) for name, width in LINE_WIDTHS.items()},
     **{name: lambda s, v, d=dashes: setattr(s, "dashes", d) for name, dashes in DASHES.items()},
 }
 
 
-def _style(command: str, options: list[Pair], colors: dict[str, RGB]) -> _Style:
+def _style(command: str, options: list[Pair], colors: dict[str, Paint]) -> _Style:
     """The style of a command: its implied paints, then each option in order."""
     fill, draw = COMMAND_PAINTS[command]
     style = _Style(fill=fill, draw=draw, colors=colors)
