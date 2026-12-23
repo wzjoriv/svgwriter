@@ -567,10 +567,10 @@ attributes in Python spelling: <code class="docutils literal notranslate"><span 
 <h2>Start a project<a class="headerlink" href="#start-a-project" title="Link to this heading">¶</a></h2>
 <p>For a design with its own theme, components and outputs, start a project folder from a preset and let
 the command line build it:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">svgwriter new my-poster --preset poster      # or: blank, slides, animation (--notebook for main.ipynb)</span>
-<span class="go">cd my-poster</span>
-<span class="go">svgwriter preview                            # a browser page that reloads on every save</span>
-<span class="go">svgwriter build                              # PDF, SVG and PNG into output/</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster<span class="w">      </span><span class="c1"># or: blank, slides, animation (--notebook for main.ipynb)</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>my-poster
+<span class="gp">$ </span>svgwriter<span class="w"> </span>preview<span class="w">                            </span><span class="c1"># a browser page that reloads on every save</span>
+<span class="gp">$ </span>svgwriter<span class="w"> </span>build<span class="w">                              </span><span class="c1"># PDF, SVG and PNG into output/</span>
 </pre></div>
 </div>
 <p>Named sizes work in any document: <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;a4&quot;)</span></code> draws in millimeters. See

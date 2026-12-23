@@ -496,11 +496,11 @@
 <p>A project is a folder for one design: the code that draws it, its theme, its assets and the files it
 builds. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> starts one from a preset, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> writes every output, and
 <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows them on a live browser page that redraws as you move its controls or save a file.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">svgwriter new my-poster --preset poster</span>
-<span class="go">cd my-poster</span>
-<span class="go">svgwriter preview      # live page: redraws on every control change and save (Ctrl+C stops)</span>
-<span class="go">svgwriter build        # writes every output listed in svgwriter.toml into output/</span>
-<span class="go">svgwriter presets      # the presets, one line each</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>my-poster
+<span class="gp">$ </span>svgwriter<span class="w"> </span>preview<span class="w">      </span><span class="c1"># live page: redraws on every control change and save (Ctrl+C stops)</span>
+<span class="gp">$ </span>svgwriter<span class="w"> </span>build<span class="w">        </span><span class="c1"># writes every output listed in svgwriter.toml into output/</span>
+<span class="gp">$ </span>svgwriter<span class="w"> </span>presets<span class="w">      </span><span class="c1"># the presets, one line each</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--help</span></code> lists every preset with a line on what it starts. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code>
@@ -515,8 +515,8 @@ input that is not a terminal never prompts, so scripts stay non-interactive.</p>
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-0">
 Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">svgwriter new my-poster --preset poster --theme dracula --size a3</span>
-<span class="go">svgwriter new my-deck --preset slides --notebook --size 1920,1080</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster<span class="w"> </span>--theme<span class="w"> </span>dracula<span class="w"> </span>--size<span class="w"> </span>a3
+<span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-deck<span class="w"> </span>--preset<span class="w"> </span>slides<span class="w"> </span>--notebook<span class="w"> </span>--size<span class="w"> </span><span class="m">1920</span>,1080
 </pre></div>
 </div>
 </div>
