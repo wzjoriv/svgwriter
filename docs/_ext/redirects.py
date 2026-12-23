@@ -87,7 +87,7 @@ def _write(app: Any, exception: Exception | None) -> None:
         )
         path = Path(app.outdir) / uri
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(page, encoding="utf-8")
+        path.write_bytes(page.encode("utf-8"))
 
 
 def setup(app: Any) -> dict[str, Any]:
