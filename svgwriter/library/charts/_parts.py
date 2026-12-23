@@ -15,20 +15,13 @@ from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Line, Rect
 from ...model.pathdata import BBox
 from ._constants import (
-    AXIS_GAP,
     COLORBAR_SIZE,
-    COLORBAR_THICKNESS,
-    LABEL_GAP,
-    LEGEND_GAP,
     LEGEND_LINE,
-    LEGEND_SWATCH,
     TICK_CLEARANCE,
-    TICK_ROTATION,
     TICKS,
-    TITLE_GAP,
 )
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import box, font_size, highlighted, series_role, text, text_width
+from ._style import box, dimension, font_size, highlighted, series_role, text, text_width
 
 __all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "label_step",
            "rotated_reach"]
@@ -54,7 +47,7 @@ def rotated_reach(scale: Scale) -> float:
     """How far left of the axis start the first slanted category label reaches (0 when labels are level)."""
     if not _rotated(scale, "bottom"):
         return 0.0
-    first = text_width(scale.labels[0], "chart.tick") * math.cos(math.radians(TICK_ROTATION))
+    first = text_width(scale.labels[0], "chart.tick") * math.cos(math.radians(dimension("axis.tick_rotation")))
     return first - float(scale.map([0.0])[0]) + 2
 
 
@@ -88,7 +81,7 @@ def _every(scale: Scale, side: str, rotated: bool, every: int | None = None) -> 
     if side in ("left", "right"):
         need = size * TICK_CLEARANCE
     elif rotated:
-        need = size * TICK_CLEARANCE / math.sin(math.radians(abs(TICK_ROTATION)))
+        need = size * TICK_CLEARANCE / math.sin(math.radians(abs(dimension("axis.tick_rotation"))))
     else:
         need = max(text_width(label, "chart.tick") for label in scale.labels) + size
     return max(1, math.ceil(need / spacing))
@@ -96,18 +89,18 @@ def _every(scale: Scale, side: str, rotated: bool, every: int | None = None) -> 
 
 def axis_space(scale: Scale, side: str, label: str | None = None) -> float:
     """Room the tick labels and title of an axis on *side* take beyond the axis line."""
-    size = font_size("chart.tick")
+    size, gap = font_size("chart.tick"), dimension("axis.gap")
     if side in ("left", "right"):
         widest = max((text_width(text_, "chart.tick") for text_ in scale.labels), default=0.0)
-        space = AXIS_GAP + widest
+        space = gap + widest
     elif _rotated(scale, side):
         widest = max(text_width(text_, "chart.tick") for text_ in scale.labels)
-        angle = math.radians(abs(TICK_ROTATION))
-        space = AXIS_GAP + widest * math.sin(angle) + size * math.cos(angle)
+        angle = math.radians(abs(dimension("axis.tick_rotation")))
+        space = gap + widest * math.sin(angle) + size * math.cos(angle)
     else:
-        space = AXIS_GAP + size
+        space = gap + size
     if label:
-        space += LABEL_GAP + font_size("chart.label")
+        space += dimension("axis.label_gap") + font_size("chart.label")
     return space
 
 
@@ -130,20 +123,20 @@ def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, labe
             marks.append(themed_role(mark, "chart.grid"))
     if line:
         marks.append(themed_role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
-    size = font_size("chart.tick")
+    size, gap, rotation = font_size("chart.tick"), dimension("axis.gap"), dimension("axis.tick_rotation")
     rotated = _rotated(scale, side)
     every = _every(scale, side, rotated, every)
     for index, (p, words) in enumerate(zip(positions, scale.labels, strict=True)):
         if index % every:
             continue
         if horizontal and rotated:
-            y = outward * AXIS_GAP + (size * 0.7 if outward > 0 else 0)
-            marks.append(text(words, p, y, "chart.tick", "end", rotate=TICK_ROTATION))
+            y = outward * gap + (size * 0.7 if outward > 0 else 0)
+            marks.append(text(words, p, y, "chart.tick", "end", rotate=rotation))
         elif horizontal:
-            y = AXIS_GAP + size * 0.8 if outward > 0 else -AXIS_GAP
+            y = gap + size * 0.8 if outward > 0 else -gap
             marks.append(text(words, p, y, "chart.tick", "middle"))
         else:
-            marks.append(text(words, outward * AXIS_GAP, p, "chart.tick", "start" if outward > 0 else "end",
+            marks.append(text(words, outward * gap, p, "chart.tick", "start" if outward > 0 else "end",
                               middle=True))
     if label:
         offset = axis_space(scale, side, label) - font_size("chart.label") * 0.2
@@ -251,14 +244,15 @@ class Axis(Group):
 
 
 def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> Element:
-    half = LEGEND_SWATCH / 2
+    swatch = dimension("legend.swatch")
+    half = swatch / 2
     if shape == "line":
-        return themed_role(Line(x, y, x + LEGEND_SWATCH * LEGEND_LINE, y), series_role(index, "line", highlight))
+        return themed_role(Line(x, y, x + swatch * LEGEND_LINE, y), series_role(index, "line", highlight))
     if shape == "dot":
         return themed_role(Circle(x + half, y, half), series_role(index, "series", highlight))
     if shape != "square":
         raise ValueError(f"unknown legend swatch {shape!r}: use 'square', 'line' or 'dot'")
-    return themed_role(Rect(x, y - half, LEGEND_SWATCH, LEGEND_SWATCH, rx=2), series_role(index, "series", highlight))
+    return themed_role(Rect(x, y - half, swatch, swatch, rx=dimension("legend.swatch_radius")), series_role(index, "series", highlight))
 
 
 @component("charts.legend")
@@ -310,7 +304,7 @@ class Legend(Group):
         return slots
 
     def _room(self, shape: str) -> float:
-        return LEGEND_SWATCH * (LEGEND_LINE if shape == "line" else 1.0) + 6
+        return dimension("legend.swatch") * (LEGEND_LINE if shape == "line" else 1.0) + dimension("legend.swatch_gap")
 
     def _entries(self) -> list[tuple[str, float, float]]:
         names = [str(name) for name in self.names]
@@ -321,10 +315,10 @@ class Legend(Group):
             return [(name, 0.0, index * step) for index, name in enumerate(names)]
         if self.direction != "horizontal":
             raise ValueError(f"unknown legend direction {self.direction!r}: use 'vertical' or 'horizontal'")
-        entries, x = [], 0.0
+        entries, x, gap = [], 0.0, dimension("legend.gap")
         for name, shape in zip(names, self._shapes(len(names)), strict=True):
             entries.append((name, x, 0.0))
-            x += self._room(shape) + text_width(name, "chart.legend") + LEGEND_GAP
+            x += self._room(shape) + text_width(name, "chart.legend") + gap
         return entries
 
     def draw(self) -> list[Element]:
@@ -347,7 +341,7 @@ class Legend(Group):
         marks: list[Element] = []
         entries = zip(self._entries(), self._shapes(len(names)), self._slots(len(names)), strict=True)
         for index, ((name, x, y), shape, slot) in enumerate(entries):
-            middle = y + LEGEND_SWATCH / 2
+            middle = y + dimension("legend.swatch") / 2
             state = ({slot} if index in chosen else {-1}) if chosen and index in among else set()
             marks.append(_swatch(shape, slot, x, middle, state))
             marks.append(text(name, x + self._room(shape), middle, "chart.legend", middle=True))
@@ -358,7 +352,7 @@ class Legend(Group):
         shapes = self._shapes(len(entries))
         width = max(x + self._room(shape) + text_width(name, "chart.legend")
                     for (name, x, _), shape in zip(entries, shapes, strict=True))
-        height = entries[-1][2] + max(LEGEND_SWATCH, font_size("chart.legend") * 1.2)
+        height = entries[-1][2] + max(dimension("legend.swatch"), font_size("chart.legend") * 1.2)
         return box(self, width, height)
 
 
@@ -410,11 +404,14 @@ class ColorBar(Group):
     colormap: Any = "viridis"
     domain: Any = None
     size: float = COLORBAR_SIZE
-    thickness: float = COLORBAR_THICKNESS
+    thickness: float | None = None
     direction: Literal["horizontal", "vertical"] = "horizontal"
     ticks: int = TICKS
     format: str | None = None
     label: str | None = None
+
+    def _thickness(self) -> float:
+        return dimension("colorbar.thickness") if self.thickness is None else float(self.thickness)
 
     def _scale(self) -> tuple[Scale, str]:
         if self.direction not in ("horizontal", "vertical"):
@@ -439,18 +436,18 @@ class ColorBar(Group):
         2
         """
         scale, side = self._scale()
-        size, thickness = float(self.size), float(self.thickness)
+        size, thickness, radius = float(self.size), self._thickness(), dimension("legend.swatch_radius")
         horizontal = side == "bottom"
         paint = as_colormap(self.colormap).gradient(angle=0.0 if horizontal else -90.0)
-        bar = Rect(0, 0, size, thickness, rx=2, fill=paint) if horizontal else Rect(0, 0, thickness, size, rx=2,
-                                                                                     fill=paint)
+        bar = Rect(0, 0, size, thickness, rx=radius, fill=paint) if horizontal else Rect(0, 0, thickness, size,
+                                                                                         rx=radius, fill=paint)
         labels = Group(*draw_axis(scale, side, size, label=self.label, line=False))
         labels.translate(0, thickness) if horizontal else labels.translate(thickness, 0)
         return [bar, labels]
 
     def _layout_bbox(self) -> BBox:
         scale, side = self._scale()
-        across = float(self.thickness) + axis_space(scale, side, self.label)
+        across = self._thickness() + axis_space(scale, side, self.label)
         if side == "bottom":
             return box(self, float(self.size), across)
         return box(self, across, float(self.size))
@@ -488,7 +485,7 @@ class Title(Group):
         size = font_size("chart.title")
         lines = [(str(self.title), "chart.title", size * 0.85)]
         if self.subtitle:
-            lines.append((str(self.subtitle), "chart.subtitle", size + TITLE_GAP + font_size("chart.subtitle") * 0.8))
+            lines.append((str(self.subtitle), "chart.subtitle", size + dimension("title.gap") + font_size("chart.subtitle") * 0.8))
         return lines
 
     def _width(self) -> float:

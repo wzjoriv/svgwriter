@@ -10,8 +10,8 @@ import svgwriter as svg
 from svgwriter.library.ui._constants import TONES
 from svgwriter.library.ui._labels import key_names
 
-THEMES = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracula", "alucard", "one-dark",
-          "one-light", "sketch")
+THEMES = [(name, scheme) for name in ("default", "paper", "print", "mono", "brutalist", "dracula", "one", "sketch")
+          for scheme in ("light", "dark")]
 AA_TEXT = 4.5
 
 
@@ -126,9 +126,9 @@ def test_values_are_clamped_and_animate() -> None:
     assert "<animate" in doc.to_string()
 
 
-@pytest.mark.parametrize("name", THEMES)
-def test_every_theme_draws_them_with_its_roles(name: str) -> None:
-    doc = svg.Document(2000, 2000, theme=name)
+@pytest.mark.parametrize(("name", "scheme"), THEMES)
+def test_every_theme_draws_them_with_its_roles(name: str, scheme: str) -> None:
+    doc = svg.Document(2000, 2000, theme=name, color_scheme=scheme)
     for element in made():
         doc.add(element)
     css = doc.to_string()
@@ -136,9 +136,9 @@ def test_every_theme_draws_them_with_its_roles(name: str) -> None:
         assert f".role-{role}" in css, role
 
 
-@pytest.mark.parametrize("name", THEMES)
-def test_tone_text_reads_on_the_page_and_on_its_tint(name: str) -> None:
-    theme = svg.themes.get(name)
+@pytest.mark.parametrize(("name", "scheme"), THEMES)
+def test_tone_text_reads_on_the_page_and_on_its_tint(name: str, scheme: str) -> None:
+    theme = getattr(svg.themes.get(name), scheme)
     grounds = (theme.palette.background, theme.palette.surface)
     for tone in TONES:
         ink = svg.Color(theme.style(f"ui.{tone}.ink")["fill"])
@@ -149,10 +149,10 @@ def test_tone_text_reads_on_the_page_and_on_its_tint(name: str) -> None:
 
 
 def test_a_dark_component_on_a_light_page_takes_the_dark_side() -> None:
-    doc = svg.Document(200, 60, theme="light")
+    doc = svg.Document(200, 60, theme="default", color_scheme="light")
     doc.add(svg.ui.Button("Dark", color_scheme="dark"))
     css = doc.to_string()
-    dark = svg.Color(svg.themes.get("dark").style("ui.primary")["fill"]).hex
+    dark = svg.Color(svg.themes.get("default").dark.style("ui.primary")["fill"]).hex
     assert dark in css.lower()
 
 

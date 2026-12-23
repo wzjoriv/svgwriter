@@ -1,12 +1,14 @@
 """
 Built-in interpolators: how ``svg.ops.interpolate``, tweens, morphs and batch blends mix numbers, transforms, path
-data, arrays, batches, elements, sequences and colors; add your own with ``@svg.registry.interpolator``.
+data, arrays, batches, elements, sequences, colors, lengths and mappings; add your own with
+``@svg.registry.interpolator``.
 
 They are tried in that order, after any of your own; the first whose ``kind`` matches both values blends them.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -16,7 +18,8 @@ from ..._internal._numbers import clamp01
 from ..._internal._presets import INTERPOLATORS
 from ...model.color.color import Color, as_color
 from ...model.pathdata.data import PathData
-from ...model.transform.matrix import Matrix, Point
+from ...model.transform.matrix import Matrix
+from ...model.units.lengths import Length
 from ...ops.interpolate import interpolate
 from ._constants import DISCRETE_SWITCH, GEOMETRY_SKIP
 from ._morph import blend_outlines
@@ -25,7 +28,7 @@ if TYPE_CHECKING:
     from ...model.batch import Batch
     from ...model.elements.core import Element
 
-__all__ = ["array", "batch", "color", "element", "matrix", "number", "path", "sequence"]
+__all__ = ["array", "batch", "color", "element", "length", "mapping", "matrix", "number", "path", "sequence"]
 
 
 def _is_number(value: object) -> bool:
@@ -50,6 +53,25 @@ def _is_element(value: object) -> bool:
     from ...model.elements.core import Element
 
     return isinstance(value, Element)
+
+
+def _as_length(value: object) -> Length | None:
+    if isinstance(value, Length):
+        return value
+    if isinstance(value, str):
+        try:
+            return Length.from_string(value)
+        except ValueError:
+            return None
+    return None
+
+
+def _is_length(value: object) -> bool:
+    return _as_length(value) is not None
+
+
+def _is_mapping(value: object) -> bool:
+    return isinstance(value, Mapping)
 
 
 def _is_color(value: object) -> bool:
@@ -250,7 +272,7 @@ def element(a: Element, b: Element, t: float) -> Element:
 
 @INTERPOLATORS(kind=_is_sequence)
 def sequence(a: Any, b: Any, t: float) -> Any:
-    """Points and nested numeric tuples or lists item by item; different lengths switch halfway.
+    """Points, boxes and nested numeric tuples or lists item by item; different lengths switch halfway.
 
     Parameters
     ----------
@@ -266,14 +288,19 @@ def sequence(a: Any, b: Any, t: float) -> Any:
 
     Examples
     --------
+    >>> import svgwriter as svg
     >>> from svgwriter.library.interpolators import sequence
     >>> sequence((0, 0), (10, 20), 0.5)
     (5.0, 10.0)
+    >>> sequence(svg.BBox(0, 0, 10, 10), svg.BBox(10, 0, 30, 10), 0.5)
+    BBox(x=5.0, y=0.0, width=20.0, height=10.0)
     """
     if len(a) != len(b):
         return a if t < DISCRETE_SWITCH else b
     values = [interpolate(x, y, t) for x, y in zip(a, b, strict=True)]
-    return Point(*values) if isinstance(a, Point) else type(a)(values) if isinstance(a, tuple) else values
+    if hasattr(a, "_fields"):
+        return type(a)(*values)
+    return type(a)(values) if isinstance(a, tuple) else values
 
 
 @INTERPOLATORS(kind=_is_color)
@@ -310,9 +337,82 @@ def color(a: Any, b: Any, t: float) -> Color:
     return Color(*(clamp01(number(x, y, t)) for x, y in zip(first.rgba, second.rgba, strict=True)))
 
 
+@INTERPOLATORS(kind=_is_length)
+def length(a: Any, b: Any, t: float) -> Any:
+    """Lengths with units (``"10px"``, ``"50%"``, ``svg.Length``) in their unit.
+
+    Absolute units (``px``, ``in``, ``cm``, ``mm``, ``pt``, ``pc``) of different kinds blend in pixels;
+    other mixed units (``"2em"`` and ``"50%"``) switch halfway.
+
+    Parameters
+    ----------
+    a, b : str or Length
+        Start and end.
+    t : float
+        Fraction of the way.
+
+    Returns
+    -------
+    str or Length
+        The blend, of *a*'s type: a string such as ``"15px"`` for strings.
+
+    Examples
+    --------
+    >>> from svgwriter.library.interpolators import length
+    >>> length("10px", "20px", 0.5), length("0%", "100%", 0.25)
+    ('15px', '25%')
+    >>> length("1in", "0px", 0.5)
+    '48px'
+    >>> length("2em", "50%", 0.4)
+    '2em'
+    """
+    first, second = _as_length(a), _as_length(b)
+    assert first is not None and second is not None
+    if first.unit == second.unit:
+        mixed = Length(number(first.value, second.value, t), first.unit)
+    elif first.absolute and second.absolute:
+        mixed = Length(number(first.to_user_units(), second.to_user_units(), t), "px")
+    else:
+        return a if t < DISCRETE_SWITCH else b
+    return mixed.svg_value() if isinstance(a, str) else mixed
+
+
+@INTERPOLATORS(kind=_is_mapping)
+def mapping(a: Mapping[str, Any], b: Mapping[str, Any], t: float) -> dict[str, Any]:
+    """Dictionaries (styles, CSS variables, options) key by key, each value blended as the attribute of that name.
+
+    Values that do not blend, and keys only one side has, switch halfway.
+
+    Parameters
+    ----------
+    a, b : mapping
+        Start and end.
+    t : float
+        Fraction of the way.
+
+    Returns
+    -------
+    dict
+        The blend, keys in the order of *a* then those only *b* has.
+
+    Examples
+    --------
+    >>> from svgwriter.library.interpolators import mapping
+    >>> mixed = mapping({"opacity": 0, "fill": "red"}, {"opacity": 1, "fill": "blue", "stroke": "black"}, 0.5)
+    >>> mixed["opacity"], mixed["fill"].hex, mixed["stroke"]
+    (0.5, '#800080', 'black')
+    """
+    blended = {}
+    for key in [*a, *(key for key in b if key not in a)]:
+        value = _attribute(key, a.get(key), b.get(key), t)
+        if value is not None:
+            blended[key] = value
+    return blended
+
+
 def _attribute(name: str, a: object, b: object, t: float) -> Any:
     """Blend two values of attribute *name*, switching at ``t = 0.5`` when they do not blend."""
-    blend = INTERPOLATORS.match(a, b, name)
+    blend = None if a is None or b is None else INTERPOLATORS.match(a, b, name)
     if blend is None:
         return a if t < DISCRETE_SWITCH else b
     return blend(a, b, t)

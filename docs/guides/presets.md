@@ -60,7 +60,7 @@ A blend between distant colors in sRGB, the space SVG interpolates in, turns gra
 gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
 `angle=` sets the direction (0 left to right, 90 top to bottom). Gradients are in bounding-box units and
 stretch to the shape; `mesh` layers a radial blend from each corner. Stop colors are numbers, so theme
-defaults come from the current theme when the gradient is built (`with svg.themes.get("dark"):`).
+defaults come from the current theme when the gradient is built (`with svg.themes.get("default").dark:`).
 
 ## Filters
 
@@ -199,7 +199,7 @@ warning naming them.
 
 Add your own with the kind's registry decorator (`@svg.registry.pattern`, `.gradient`, `.marker`, `.filter`,
 `.effect`); it joins the catalog under its function's name, or under `name=`. The function takes keyword
-options with defaults, and the catalog calls it: `svg.patterns.bricks()` below runs your `bricks()`. Each catalog
+options with defaults, and the catalog calls it: `svg.patterns.pavers()` below runs your `pavers()`. Each catalog
 (`svg.patterns`, `svg.gradients`, `svg.markers`, `svg.filters`, `svg.effects`) lists what is there with
 `list()`, and `svg.registry.<kind>.unregister(name)` removes an entry again. A taken name raises `ValueError`
 unless you pass `replace=True`. The design is in {doc}`Registries <../development/registries>`, and a package
@@ -210,15 +210,15 @@ and `svgwriter.effect` entry-point groups (see [Write an extension](extending/pa
 
 ```python
 @svg.registry.pattern
-def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
+def pavers(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
 wall = svg.Document(120, 60)
-wall.rect(10, 10, 100, 40, fill=svg.patterns.bricks(color="slategray"))
-print("bricks" in svg.patterns.list())
-svg.registry.pattern.unregister("bricks")
+wall.rect(10, 10, 100, 40, fill=svg.patterns.pavers(color="slategray"))
+print("pavers" in svg.patterns.list())
+svg.registry.pattern.unregister("pavers")
 ```
 
 ### Your own effect
@@ -259,15 +259,15 @@ svg.registry.gradient.unregister("dusk")
 
 ```python
 @svg.registry.marker
-def ring(*, color: str = "black") -> svg.Marker:
+def target(*, color: str = "black") -> svg.Marker:
     return svg.Marker(svg.circle(3, 3, 2, fill="white", stroke=color), ref_x=3, ref_y=3,
                       marker_width=6, marker_height=6, marker_units="strokeWidth")
 
 
 link = svg.Document(120, 40)
-link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.ring(color="crimson"))
-print("ring" in svg.markers.list())
-svg.registry.marker.unregister("ring")
+link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.target(color="crimson"))
+print("target" in svg.markers.list())
+svg.registry.marker.unregister("target")
 ```
 
 Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).

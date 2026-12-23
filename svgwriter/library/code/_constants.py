@@ -8,11 +8,7 @@ from typing import Final
 
 __all__ = [
     "BASELINE",
-    "CODE_PADDING",
-    "CODE_RADIUS",
     "EXTRA",
-    "GUTTER_GAP",
-    "LINE_HEIGHT",
     "PLAIN_LANGUAGES",
     "TAB_SIZE",
     "TOKEN_ROLES",
@@ -36,14 +32,6 @@ PLAIN_LANGUAGES: Final = frozenset({"text", "plain", "none"})
 EXTRA: Final = "pip install 'pysvgwriter[code]'"
 """The install command for the highlighter."""
 
-CODE_PADDING: Final = 12.0
-"""Space around the code inside a block's background, in user units."""
-CODE_RADIUS: Final = 6.0
-"""Corner radius of a block's background."""
-LINE_HEIGHT: Final = 1.5
-"""Distance between baselines as a multiple of the font size."""
-GUTTER_GAP: Final = 1.5
-"""Room between the line numbers and the code, in character widths."""
 TAB_SIZE: Final = 4
 """Columns a tab advances to the next multiple of."""
 BASELINE: Final = 0.35

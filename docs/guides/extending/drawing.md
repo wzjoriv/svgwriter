@@ -16,7 +16,7 @@ svg.registry.size("poster-50x70", "50cm", "70cm")
 
 
 @svg.registry.pattern
-def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
+def pavers(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
@@ -28,13 +28,13 @@ def glow(element: svg.Element, *, color: str = "gold") -> None:
 
 print(svg.Document(size="poster-50x70").root.get("width"))   # the size, by name
 doc = svg.Document(100, 60)
-badge = doc.add(svg.registry.shape.get("badge")(30, 30, 25, fill=svg.patterns.bricks()))
+badge = doc.add(svg.registry.shape.get("badge")(30, 30, 25, fill=svg.patterns.pavers()))
 badge.interact.glow(color="orange")
 
 [brand] = svg.registry.font(svg.Typeface("serif").faces[0].data, name="Brand Serif")
 doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
 
-for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "bricks"),
+for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "pavers"),
                    ("interaction", "glow"), ("font", "Brand Serif")]:
     getattr(svg.registry, kind).unregister(name)
 ```
@@ -67,7 +67,7 @@ print(len(svg.Element.registered(svg.elements.Category.SHAPE)))
 A theme registers as an object, under its own name; {doc}`../themes` covers building one.
 
 ```python
-brand = svg.themes.get("light").replace(name="brand", palette={"primary": "#ff6600"})
+brand = svg.themes.get("default").replace(name="brand", palette={"primary": "#ff6600"})
 svg.registry.theme(brand)
 doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")          # the brand's primary color, by role

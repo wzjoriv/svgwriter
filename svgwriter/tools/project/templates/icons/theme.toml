@@ -1,6 +1,6 @@
 # The icons' look: one role, `icon`, styles every stroke. It extends a built-in theme, so only changes go here.
 name = "{{ project_name }}"
-extends = "light"
+extends = "default"
 
 [palette]
 foreground = "#1f2937"

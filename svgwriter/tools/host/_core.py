@@ -255,8 +255,8 @@ def save(doc: Document, target: str | Path, *, format: str | None = None, option
     return path
 
 
-def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str | None = None,
-                selection: Iterable[Element] = ()) -> Theme:
+def apply_theme(doc: Document, theme: str | Path | Theme = "default", *, role: str | None = None,
+                selection: Iterable[Element] = (), color_scheme: str | None = None) -> Theme:
     """Style a drawing with a theme; optionally give the selection a role first.
 
     Parameters
@@ -264,11 +264,14 @@ def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str
     doc : Document
         The drawing; elements with roles (``role-*`` classes) take the theme's colors and fonts.
     theme : str, Path or Theme, optional
-        A built-in theme name, a ``theme.toml`` path or a theme. Defaults to ``"light"``.
+        A built-in theme name, a ``theme.toml`` path or a theme. Defaults to ``"default"``.
     role : str, optional
         A role for every element of `selection`. Defaults to None.
     selection : iterable of Element, optional
         The elements to give `role`. Defaults to none.
+    color_scheme : {"light", "dark", "auto"}, optional
+        The side of the theme the drawing shows, as :attr:`Document.color_scheme
+        <svgwriter.Document.color_scheme>`; ``"auto"`` follows the viewer. Defaults to None, the theme as it is.
 
     Returns
     -------
@@ -284,10 +287,12 @@ def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str
     --------
     >>> from svgwriter.tools import host
     >>> doc = host.load(b'<svg xmlns="http://www.w3.org/2000/svg"><rect id="a"/></svg>')
-    >>> host.apply_theme(doc, "dark", role="accent", selection=host.selected(doc, ["a"])).name
-    'dark'
+    >>> host.apply_theme(doc, "dracula", role="accent", selection=host.selected(doc, ["a"])).name
+    'dracula'
     >>> doc["a"].get("class")
     'role-accent'
+    >>> host.apply_theme(doc, "paper", color_scheme="dark").side("dark").label
+    'Noir'
     """
     from ...model.theme import Theme
 
@@ -303,6 +308,10 @@ def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str
             raise HostError(f"theme {chosen.name!r} has no role {role!r}; it has {', '.join(chosen.roles)}")
         for element in selection:
             element.as_role(role)
+    try:
+        doc.color_scheme = color_scheme
+    except ValueError as error:
+        raise HostError(str(error)) from error
     doc.theme = chosen
     return chosen
 

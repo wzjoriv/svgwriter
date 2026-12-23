@@ -30,6 +30,7 @@ scene3d
 presets
 registry
 theme
+theme-keys
 video
 show
 widgets

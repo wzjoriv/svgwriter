@@ -1,7 +1,7 @@
 """# Project: a themed card
 
-You will build: a recipe card drawn once with roles and theme colors, then shown in the light theme, the dark
-theme and a tomato theme of your own, side by side.
+You will build: a recipe card drawn once with roles and theme colors, then shown in the default theme, its dark
+side and a tomato theme of your own, side by side.
 
 Run it from this folder with ``python themed_card.py``, or open ``themed_card.ipynb``.
 
@@ -24,7 +24,7 @@ WIDTH, HEIGHT = 260, 320
 STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("Simmer", "20 minutes, then salt")]
 
 
-def recipe(theme: svg.Theme | str = "light") -> svg.Document:
+def recipe(theme: svg.Theme | str = "default") -> svg.Document:
     """A recipe card colored only by *theme*."""
     doc = svg.Document(WIDTH, HEIGHT, theme=theme)
     palette = doc.theme.palette
@@ -55,17 +55,18 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
 recipe()
 
 # %% [markdown]
-# The same card in the dark theme. Nothing in `recipe` changed.
+# The same card in the dark side of `default`: `theme.dark` is that side as a theme of its own, so the colors
+# `recipe` reads from `doc.theme.palette` are the dark ones. Nothing in `recipe` changed.
 
 # %%
-recipe("dark")
+recipe(svg.themes.get("default").dark)
 
 # %% [markdown]
-# A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
+# A theme of your own: `default` with a deep tomato red (dark enough for white ink), an accent mixed in
 # OKLCH and a serif font.
 
 # %%
-tomato = svg.themes.get("light").replace(
+tomato = svg.themes.get("default").replace(
     name="tomato",
     palette={
         "primary": svg.colors.tomato.shade(0.25).hex,
@@ -85,7 +86,7 @@ recipe(tomato)
 # %%
 GAP = 16
 sheet = svg.Document()
-THEMES = ["light", "dark", tomato]
+THEMES = [svg.themes.get("default"), svg.themes.get("default").dark, tomato]
 sheet += svg.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, fill="#e2e8f0")
 sheet
 
@@ -97,5 +98,5 @@ sheet
 sheet.save("06_themed_cards.svg")
 for theme in THEMES:
     card = recipe(theme)
-    card.save(f"06_card_{card.theme.name}.svg")
+    card.save(f"06_card_{card.theme.label.lower().replace(' ', '-')}.svg")
 tomato.save("06_tomato.toml")

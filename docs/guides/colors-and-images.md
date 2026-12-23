@@ -282,8 +282,19 @@ The same colormap colors everything that takes one: `svg.batch.colormap(heat, va
 is its gradient, `svg.charts.Scatter(..., colormap=heat)` colors dots and `svg.charts.ColorBar(heat)` draws its
 key beside a chart or map ([Color bars](charts.md#color-bars)).
 
-The built-in colormaps are in the catalog `svg.colors.colormaps` (`svg.colors.colormaps.viridis`, `turbo`,
-`grays`, ...; `list()` names them). Register your own under a name with `svg.registry.colormap`, and every place
+The built-in colormaps are in the catalog `svg.colors.colormaps` (`list()` names them, `swatches()` shows them):
+perceptual and sequential ones for low to high values (`viridis`, `plasma`, `inferno`, `magma`, `cividis`, `turbo`,
+`grays`, and the single-hue `blues`, `greens`, `reds`, `oranges`, `purples`), diverging ones for values either side
+of a middle (`red_blue`, `cool_warm`, `brown_teal`, `purple_green`), cyclic ones that end where they start, for
+angles and times of day (`phase`, `day_night`), and categorical ones in hard-edged bands, so categories numbered
+`0 .. n - 1` take one color each (`categories`, `colorblind`, `pastel`):
+
+```python
+change = svg.batch.colormap("red_blue", [-3, 0, 5], vmin=-5, vmax=5)       # red below zero, blue above
+kinds = svg.batch.colormap("colorblind", [0, 1, 2, 1])                     # one color per category
+```
+
+Register your own under a name with `svg.registry.colormap`, and every place
 that takes a colormap takes the name; packages ship them through the `svgwriter.colormap` entry-point group:
 
 ```python

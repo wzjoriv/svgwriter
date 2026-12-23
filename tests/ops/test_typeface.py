@@ -166,7 +166,7 @@ def test_embed_fonts_writes_only_the_used_faces(family):
 def test_embed_fonts_sees_theme_roles(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwRole")
     doc = svg.Document(100, 40)
-    doc.theme = svg.themes.get("light").replace(fonts={"family": typeface})
+    doc.theme = svg.themes.get("default").replace(fonts={"family": typeface})
     doc.text("A", x=0, y=30).as_role("title")
     assert [face.weight[0] for face in doc.used_faces(typeface)] == [BOLD]
 

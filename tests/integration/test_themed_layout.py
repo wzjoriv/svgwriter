@@ -38,7 +38,7 @@ def test_text_without_a_font_size_stacks_at_the_default_size():
     assert b_box.y > a_box.y + a_box.height
 
 
-@pytest.mark.parametrize("theme", ["dark", "print"])
+@pytest.mark.parametrize("theme", [svg.themes.get("default").dark, svg.themes.get("print")])
 def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
     bar = stack[2]
@@ -46,11 +46,11 @@ def test_theme_switch_restyles_without_moving_shapes(theme):
     assert before is not None
     doc.theme = theme
     text = doc.to_string()
-    assert svg.themes.get(theme).palette.surface.hex in text
+    assert theme.palette.surface.hex in text
     assert bar.bbox.x == before.x
 
 
-@pytest.mark.parametrize("theme", ["dark", "print"])
+@pytest.mark.parametrize("theme", [svg.themes.get("default").dark, svg.themes.get("print")])
 def test_exports_place_the_laid_out_shapes_alike(theme):
     pptx = pytest.importorskip("pptx")
     doc = svg.Document(200, 100, theme=theme)
@@ -69,7 +69,7 @@ def test_exports_place_the_laid_out_shapes_alike(theme):
 
     pixels = doc.rasterize()
     background = pixels[0, 0]
-    success = svg.themes.get(theme).palette.success
+    success = theme.palette.success
     assert tuple(pixels[40, 45, :3]) == pytest.approx(success.rgb, abs=1 / 255)
     assert tuple(pixels[25, 10]) == pytest.approx(tuple(background), abs=1e-6)
 

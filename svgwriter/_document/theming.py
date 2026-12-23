@@ -40,10 +40,10 @@ class Theming:
         >>> import svgwriter as svg
         >>> doc = svg.Document(10, 10)
         >>> doc.theme.name
-        'light'
-        >>> doc.theme = "dark"
+        'default'
+        >>> doc.theme = "paper"
         >>> doc.theme.name
-        'dark'
+        'paper'
         """
         return self._theme
 
@@ -57,30 +57,32 @@ class Theming:
         set_document_theme(self.root, self._theme)  # type: ignore[attr-defined]
 
     @property
-    def color_scheme(self) -> str:
+    def color_scheme(self) -> str | None:
         """Which side of the theme (see :meth:`Theme.side <svgwriter.Theme.side>`) the output shows.
 
-        ``"auto"`` (the default) shows the theme; a theme paired with a :attr:`~svgwriter.Theme.dark` one lets
-        SVG and HTML follow the viewer's light or dark setting, while formats with one look (PNG, PDF, Office,
-        ...) show the light side. ``"light"`` or ``"dark"`` shows that side everywhere: the paired theme, or for
-        a theme without a pairing its counterpart (``light`` and ``dark``, ``paper`` and ``noir``, ...).
-        Elements choose for their own content with :attr:`Element.color_scheme <svgwriter.Element.color_scheme>`.
+        None (the default) shows the theme as it is: ``default`` light, ``dracula`` dark. ``"light"`` or
+        ``"dark"`` shows that side everywhere (``theme="paper", color_scheme="dark"`` is Noir). ``"auto"`` lets SVG
+        and HTML follow the viewer's light or dark setting (and the notebook's own theme in VS Code and
+        JupyterLab), while formats with one look (PNG, PDF, Office, ...) show the light side. Elements choose for
+        their own content with :attr:`Element.color_scheme <svgwriter.Element.color_scheme>`.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> doc = svg.Document(20, 20, theme=svg.themes.get("light").replace(dark="dark"))
+        >>> doc = svg.Document(20, 20, theme="default", color_scheme="auto")
         >>> _ = doc.circle(10, 10, 5).as_role("shape")
         >>> "prefers-color-scheme" in doc.to_string()
         True
         >>> doc.color_scheme = "dark"
         >>> "prefers-color-scheme" in doc.to_string(), "#99f6e4" in doc.to_string()
         (False, True)
+        >>> svg.Document(20, 20).color_scheme is None
+        True
         """
-        return self.__dict__.get("_color_scheme", "auto")  # type: ignore[no-any-return]
+        return self.__dict__.get("_color_scheme")  # type: ignore[no-any-return]
 
     @color_scheme.setter
-    def color_scheme(self, value: str) -> None:
+    def color_scheme(self, value: str | None) -> None:
         from ..model.theme.sheet import check_color_scheme
 
         self.__dict__["_color_scheme"] = check_color_scheme(value)
@@ -94,7 +96,8 @@ class Theming:
             refresh_shared(self.root)
             follow_strokes(self.root)
             scheme = self.color_scheme
-            shown = self._theme if scheme == "auto" else self._theme.side(scheme)
+            shown = (self._theme if scheme is None else self._theme.side("light") if scheme == "auto"
+                     else self._theme.side(scheme))
             if shown is not self._theme:
                 set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
             try:

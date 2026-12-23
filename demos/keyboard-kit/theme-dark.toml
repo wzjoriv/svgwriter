@@ -1,6 +1,6 @@
 # The kit's dark look: charcoal caps with light legends in a graphite case.
 name = "keyboard-kit-dark"
-extends = "dark"
+extends = {theme = "default", color_scheme = "dark"}
 
 [palette]
 case = "#2a2c31"           # the case body

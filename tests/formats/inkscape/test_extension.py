@@ -142,7 +142,7 @@ class TestExport:
 
 class TestTheme:
     def test_role_and_theme(self) -> None:
-        result = run("svgwriter_theme.py", "--theme=dark", "--role=accent", "--id=box")
+        result = run("svgwriter_theme.py", "--theme=default", "--color-scheme=dark", "--role=accent", "--id=box")
         assert result.returncode == 0, result.stderr
         assert element(result.stdout, "box").get("class") == "role-accent"
         assert b".role-accent" in result.stdout

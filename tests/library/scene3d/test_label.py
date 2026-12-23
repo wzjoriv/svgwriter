@@ -60,10 +60,10 @@ def test_a_label_in_front_paints_over_and_follows_the_theme() -> None:
     world = scene3d.World()
     world.add(scene3d.box(material=scene3d.Flat("#0000ff")))
     world.add(scene3d.Label3D("x", size=0.4)).translate(0, 0, 1)
-    doc = svg.Document(SIZE, SIZE, theme="dark")
+    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
     view = doc.add(scene3d.View3D(world, _camera(0), width=SIZE, height=SIZE))
-    light = svg.themes.light.palette["foreground"].hex.lower()
-    dark = svg.themes.dark.palette["foreground"].hex.lower()
+    light = svg.themes.default.palette["foreground"].hex.lower()
+    dark = svg.themes.default.dark.palette["foreground"].hex.lower()
     assert str(view.faces[-1].fill).lower() == light
     written = doc.to_string().lower()
     assert dark in written and f'fill="{light}"' not in written

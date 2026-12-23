@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 import numpy as np
 
 from .._internal._pictured import Pictured
+from .._internal._presets import PATH_EFFECTS
 from ..model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, PathCommand, QuadTo
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Point
 from ..model.units.angles import Angle
-from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON
+from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON, ROUND_CORNERS_SAMPLE
 from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
@@ -319,6 +320,9 @@ def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, 
             commands.append(ClosePath())
         offset += count
     return PathData(commands)
+
+
+PATH_EFFECTS(round_corners, sample=ROUND_CORNERS_SAMPLE)
 
 
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402

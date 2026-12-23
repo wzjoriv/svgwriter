@@ -16,13 +16,9 @@ from ...model.elements.shapes import Circle, Path, Polygon, Rect
 from ...model.elements.shapes import Line as LineShape
 from ._constants import (
     AREA_OPACITY,
-    BAR_GAP,
-    BAR_RADIUS,
     BATCH_FROM,
     CHART_HEIGHT,
     CHART_WIDTH,
-    GROUP_GAP,
-    LINE_MARKER,
     STACKED_AREA_OPACITY,
     TICKS,
     VALUE_HEADROOM,
@@ -33,7 +29,7 @@ from ._parts import label_step
 from ._plot import Chart, nan_range, paint, value_text
 from ._plot_area import Axes, PlotArea, locate
 from ._scale import BandScale, Scale, seconds
-from ._style import font_size, highlighted, text, text_width
+from ._style import dimension, font_size, highlighted, text, text_width
 
 __all__ = ["Area", "Bar", "Line", "bars", "value_axes"]
 
@@ -180,7 +176,7 @@ class Bar(Chart):
         value = value_axes(self._log, low, high, self.x_label if self._horizontal else self.y_label, self.format,
                             self.ticks, labeled=self.values)
         category = Axes("category", table.categories, self.y_label if self._horizontal else self.x_label,
-                        gap=BAR_GAP, every=label_step(self.label_every))
+                        gap=dimension("bar.gap"), every=label_step(self.label_every))
         return (value, category) if self._horizontal else (category, value)
 
     def _room(self) -> tuple[float, float]:
@@ -202,8 +198,8 @@ class Bar(Chart):
             starts = np.full_like(starts, value_scale.low)  # type: ignore[attr-defined]
         centers = locate(band, table.categories)
         slot = band.band if self.stacked else band.band / count
-        thickness = slot * (1 - (0 if self.stacked or count == 1 else GROUP_GAP))
-        radius = min(BAR_RADIUS, thickness / 4)
+        thickness = slot * (1 - (0 if self.stacked or count == 1 else dimension("bar.group_gap")))
+        radius = min(dimension("bar.radius"), thickness / 4)
         picked = highlighted(self.highlight, table.categories if count == 1 else table.names, "Bar")
         marks: list[Element] = []
         for index in range(count):
@@ -407,7 +403,8 @@ class Line(Chart):
             if self.markers:
                 layers[2] += _dots(xs[shown], ys[shown], index, picked or None, self.colors, start)
             if self.values:
-                layers[2] += [text(value_text(float(v), self.format), float(a), float(b) - LINE_MARKER - 4,
+                marker = dimension("line.marker")
+                layers[2] += [text(value_text(float(v), self.format), float(a), float(b) - marker - 4,
                                    "chart.value", "middle")
                               for a, b, v, ok in zip(xs, ys, table.values[index], shown, strict=True) if ok]
         return layers[0] + layers[1] + layers[2]
@@ -441,10 +438,11 @@ def _smooth_area(outline: list[tuple[float, float]]) -> str:
 
 def _dots(xs: np.ndarray, ys: np.ndarray, index: int, highlight: set[int] | None, colors: Any,
           start: int) -> list[Element]:
+    marker = dimension("line.marker")
     if len(xs) >= BATCH_FROM:
-        return [paint(batch.circles(xs, ys, LINE_MARKER), index, "series", highlight, colors, edge=True,
+        return [paint(batch.circles(xs, ys, marker), index, "series", highlight, colors, edge=True,
                       start=start)]
-    return [paint(Circle(float(x), float(y), LINE_MARKER), index, "series", highlight, colors, edge=True,
+    return [paint(Circle(float(x), float(y), marker), index, "series", highlight, colors, edge=True,
                   start=start) for x, y in zip(xs, ys, strict=True)]
 
 

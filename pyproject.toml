@@ -140,6 +140,9 @@ svgwriter = [
     "tools/project/templates/**/*",
     "tools/**/assets/*",
     "_internal/_typography/fonts/*",
+    "model/theme/builtin/*.toml",
+    "library/*/theme.toml",
+    "model/layout/theme.toml",
 ]
 
 [tool.pytest.ini_options]
@@ -293,5 +296,5 @@ outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "tutorial.12_capstone.02_logo.logo:logo"
-variants = { dark = { theme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { theme = "dark", stride = true } }
+variants = { dark = { color_scheme = "dark" }, mono = { theme = "mono" }, stride = { stride = true }, stride-dark = { color_scheme = "dark", stride = true } }
 output = "docs/_static/logo"

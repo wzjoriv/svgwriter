@@ -28,8 +28,12 @@ if TYPE_CHECKING:
     from ...model.elements import Pattern
     from ._geometric import checker, crosshatch, dots, grid, hatch, stripes
     from ._organic import noise, waves, zigzag
+    from ._textures import clouds, grain, marble, paper, turbulence, wood
+    from ._tiling import argyle, bricks, crosses, herringbone, honeycomb, plaid, scales, triangles
 
-__all__ = ["get", "list", "swatches", "checker", "crosshatch", "dots", "grid", "hatch", "noise", "stripes", "waves", "zigzag"]
+__all__ = ["get", "list", "swatches", "argyle", "bricks", "checker", "clouds", "crosses", "crosshatch", "dots", "grain",
+           "grid", "hatch", "herringbone", "honeycomb", "marble", "noise", "paper", "plaid", "scales", "stripes",
+           "triangles", "turbulence", "waves", "wood", "zigzag"]
 
 PATTERNS.seal()
 __getattr__, __dir__ = catalog(PATTERNS, __name__)

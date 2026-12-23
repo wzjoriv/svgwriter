@@ -78,10 +78,10 @@ def test_a_dark_mockup_shows_itself_and_its_content_in_the_dark_theme(make: obje
     doc = svg.Document(1400, 1000)
     doc.add(frame)
     out = doc.to_string()
-    dark = svg.themes.get("dark")
-    assert f".theme-dark.theme-dark.role-frame-screen {{ fill:{dark.palette.background.hex}" in out
-    assert f".theme-dark.theme-dark.role-scope {{ fill:{dark.palette.foreground.hex}" in out
-    assert f".theme-dark.theme-dark.role-caption {{ fill:{dark.palette.muted.hex}" in out
+    dark = svg.themes.get("default").dark
+    assert f".theme-default-dark.theme-default-dark.role-frame-screen {{ fill:{dark.palette.background.hex}" in out
+    assert f".theme-default-dark.theme-default-dark.role-scope {{ fill:{dark.palette.foreground.hex}" in out
+    assert f".theme-default-dark.theme-default-dark.role-caption {{ fill:{dark.palette.muted.hex}" in out
 
 
 @pytest.mark.parametrize("make", ALL_MOCKUPS)

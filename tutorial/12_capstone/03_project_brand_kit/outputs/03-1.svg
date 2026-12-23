@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="100" viewBox="0 0 430 100" version="1.1">
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#b5494e" transform="translate(10 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(25.5088 47.5571)">Aa</text>
+  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(25.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#f49511" transform="translate(59 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(30.4316 86.5137)">20&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#b34f2a" transform="translate(80 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(95.5088 47.5571)">Aa</text>
+  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(95.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#ec9b00" transform="translate(129 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(100.5723 86.5137)">40&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#916b00" transform="translate(150 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(165.5088 47.5571)">Aa</text>
+  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(165.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#d2aa00" transform="translate(199 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(170.4639 86.5137)">90&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#1c8742" transform="translate(220 10)"/>
-  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(235.5088 47.5571)">Aa</text>
+  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(235.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#a8bb21" transform="translate(269 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(237.9736 86.5137)">150&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#0082a9" transform="translate(290 10)"/>
-  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(305.5088 47.5571)">Aa</text>
+  <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(305.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#61c969" transform="translate(339 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(307.0801 86.5137)">220&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#7f5bb6" transform="translate(360 10)"/>
-  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(375.5088 47.5571)">Aa</text>
+  <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(375.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#ff8267" transform="translate(409 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(376.9248 86.5137)">300&#176;</text>
 </svg>

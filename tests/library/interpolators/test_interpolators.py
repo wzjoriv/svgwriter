@@ -18,8 +18,8 @@ def halfway(a, b, t):
 
 
 def test_builtins_are_registered_in_order():
-    assert svg.registry.interpolator.list()[:8] == [
-        "number", "matrix", "path", "array", "batch", "element", "sequence", "color"]
+    assert svg.registry.interpolator.list()[:10] == [
+        "number", "matrix", "path", "array", "batch", "element", "sequence", "color", "length", "mapping"]
     assert svg.registry.interpolator is INTERPOLATORS
 
 
@@ -27,7 +27,7 @@ def test_importing_the_library_first_keeps_builtins_built_in():
     code = ("import svgwriter.library.interpolators\nfrom svgwriter._internal._presets import INTERPOLATORS\n"
             "print(len(INTERPOLATORS.builtins), len(INTERPOLATORS.user))")
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
-    assert result.stdout.split() == ["8", "0"]
+    assert result.stdout.split() == ["10", "0"]
 
 
 def test_a_kind_interpolator_wins_over_the_builtins():
@@ -125,3 +125,36 @@ def test_plugins_load_from_entry_points(monkeypatch, entry_point):
 def test_color_overshoot_is_clamped() -> None:
     assert svg.ops.interpolate("red", "blue", -0.3).hex == "#ff0000"
     assert svg.ops.interpolate("red", "blue", 1.3).hex == "#0000ff"
+
+
+@pytest.mark.parametrize(("a", "b", "half"), [
+    ("10px", "30px", "20px"), ("0%", "50%", "25%"), ("1in", "0in", "0.5in"), ("72pt", "0px", "48px"),
+    (svg.Length(2, "em"), svg.Length(4, "em"), svg.Length(3, "em")), ("2em", "50%", "50%"), ("1", "3", "2"),
+])
+def test_lengths_blend_in_their_unit(a, b, half) -> None:
+    mixed = svg.ops.interpolate(a, b, 0.5)
+    assert (mixed.svg_value() if isinstance(mixed, svg.Length) else mixed) == (
+        half.svg_value() if isinstance(half, svg.Length) else half)
+
+
+def test_keywords_still_do_not_blend_directly() -> None:
+    with pytest.raises(TypeError, match="cannot interpolate"):
+        svg.ops.interpolate("auto", "10px", 0.5)
+
+
+def test_mappings_blend_key_by_key() -> None:
+    start, end = {"opacity": 0, "font-size": "10px", "x": "a"}, {"opacity": 1, "font-size": "20px", "y": 2}
+    assert svg.ops.interpolate(start, end, 0.25) == {"opacity": 0.25, "font-size": "12.5px", "x": "a"}
+    assert svg.ops.interpolate(start, end, 0.75) == {"opacity": 0.75, "font-size": "17.5px", "y": 2}
+
+
+def test_named_tuples_keep_their_type() -> None:
+    box = svg.ops.interpolate(svg.BBox(0, 0, 10, 10), svg.BBox(10, 10, 30, 10), 0.5)
+    assert box == svg.BBox(5, 5, 20, 10) and type(box) is svg.BBox
+    view = svg.ops.interpolate(svg.ViewBox(0, 0, 100, 50), svg.ViewBox(50, 0, 50, 25), 0.5)
+    assert type(view) is svg.ViewBox and tuple(view) == (25, 0, 75, 37.5)
+
+
+def test_length_attributes_tween_inside_elements() -> None:
+    start, end = svg.rect(0, 0, 10, 10, stroke_width="1px"), svg.rect(0, 0, 10, 10, stroke_width="5px")
+    assert svg.ops.interpolate(start, end, 0.5).get("stroke-width") == svg.Length(3, "px")

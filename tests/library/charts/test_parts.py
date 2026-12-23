@@ -41,7 +41,7 @@ def test_the_layout_box_holds_the_bar_and_itstexts() -> None:
     bar = svg.charts.ColorBar(HEAT, size=180, label="Temperature")
     stack = svg.VStack(svg.rect(0, 0, 10, 10), bar)
     box = stack.bbox
-    assert box is not None and box.height > 10 + bar.thickness + 20
+    assert box is not None and box.height > 10 + svg.Theme.current().dimension("chart.colorbar.thickness") + 20
 
 
 def test_an_unknown_direction_or_colormap_raises() -> None:

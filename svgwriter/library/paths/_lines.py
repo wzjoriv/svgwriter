@@ -60,7 +60,7 @@ def grid(
     spacing: float | tuple[float, float] | None = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="grid")
+@shape(role="grid", sample={"x": 10, "y": 10, "width": 80, "height": 80, "rows": 4, "columns": 4})
 def grid(
     x: float,
     y: float,
@@ -153,7 +153,8 @@ def spiral(
 ) -> Path: ...
 @overload
 def spiral(*, turns: NumbersLike, start_radius: NumbersLike, end_radius: NumbersLike, **kwargs: Any) -> Path: ...
-@shape(role="line", centered=())
+@shape(role="line", centered=(),
+       sample={"cx": 50, "cy": 50, "turns": 3, "start_radius": 0, "end_radius": 40})
 def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radius: float, **kwargs: Any) -> Path:
     """Build an Archimedean spiral from smooth cubic segments.
 
@@ -322,7 +323,7 @@ def wave(
     kind: str = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="line")
+@shape(role="line", sample={"x": 10, "y": 50, "width": 80, "amplitude": 12, "wavelength": 40})
 def wave(
     x: float,
     y: float,

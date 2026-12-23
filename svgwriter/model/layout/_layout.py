@@ -78,7 +78,7 @@ class Layout(LayoutBounds):
         bottom left). Defaults to None (square corners, or the shadow role's radius).
     shadow : {"card", "raised", "overlay"}, optional
         Elevation of the box: the theme's shadow token of that level, from the role of the same name
-        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
+        (soft shadows on ``default``, solid offset ones on ``brutalist``, none on ``print``). Without a
         `fill`, the box also takes that role's panel look. Defaults to None.
     sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry

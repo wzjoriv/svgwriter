@@ -108,7 +108,7 @@ def test_skip_list_names_real_classes_without_previews():
 
 
 def _objects() -> dict[str, object]:
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     words = svg.text("Hello world", x=0, y=20)
     dot = svg.circle(10, 10, 5)
     dot.animate.fade_in(1).pulse(begin=1)
@@ -236,7 +236,7 @@ def test_registry_sheet_is_limited_and_names_the_rest():
 
 
 def test_theme_sheet_uses_the_theme_colors():
-    dark = svg.themes.get("dark")
+    dark = svg.themes.get("default").dark
     markup = dark._repr_svg_().lower()
     assert dark.palette.background.hex.lower() in markup and dark.palette.primary.hex.lower() in markup
 

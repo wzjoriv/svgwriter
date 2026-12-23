@@ -408,12 +408,12 @@ class ThemePicker(Segmented):
     >>> with tempfile.TemporaryDirectory() as folder:
     ...     project = svg.Project.new(f"{folder}/card")
     ...     _ = (project.root / "svgwriter.toml").write_text(
-    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\ndark = "dark"\\n')
-    ...     _ = (project.root / "theme.toml").write_text('extends = "light"\\n')
+    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\nnight = "dracula"\\n')
+    ...     _ = (project.root / "theme.toml").write_text('extends = "default"\\n')
     ...     with svg.Project.load(project.root):
     ...         choice = svg.widgets.ThemePicker()
-    ...         print(choice.labels, choice.initial, choice.argument("dark").name)
-    ('light', 'dark') light dark
+    ...         print(choice.labels, choice.initial, choice.argument("night").name)
+    ('light', 'night') light dracula
     """
 
     options: Sequence[Any] | Mapping[str, Any] = ()

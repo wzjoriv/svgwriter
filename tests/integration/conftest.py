@@ -14,7 +14,7 @@ GLYPH = 400
 BOLD_GLYPH = 600
 
 
-def card(theme: str = "light") -> tuple[svg.Document, svg.VStack]:
+def card(theme: str | svg.Theme = "default") -> tuple[svg.Document, svg.VStack]:
     """A document holding a card: a title, body text and a bar stacked on a ``surface`` background."""
     doc = svg.Document(240, 160, theme=theme)
     stack = svg.VStack(svg.text("Heading").as_role("title"), svg.text("Body copy").as_role("text"),

@@ -146,9 +146,9 @@ def test_project_theme_property(tmp_path: Path) -> None:
     assert project.theme.name == "kit" and project.theme is project.themes["light"]
     root = tmp_path / "plain"
     root.mkdir()
-    (root / "svgwriter.toml").write_text('[project]\ntheme = "dark"\n', encoding="utf-8")
+    (root / "svgwriter.toml").write_text('[project]\ntheme = "dracula"\n', encoding="utf-8")
     plain = svg.Project.load(root)
-    assert plain.theme.name == "dark" and list(plain.themes) == ["project"]
+    assert plain.theme.name == "dracula" and list(plain.themes) == ["project"]
 
 
 def test_draw_and_explore_use_size_theme_and_controls(tmp_path: Path) -> None:

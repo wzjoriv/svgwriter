@@ -14,8 +14,8 @@ from svgwriter._internal._pictured import notebook_markup
 from svgwriter.errors import ThemeError
 from svgwriter.model.theme.scopes import SCOPE_MARKER, find_scopes
 
-DARK = svg.themes.get("dark")
-LIGHT = svg.themes.get("light")
+DARK = svg.themes.get("default").dark
+LIGHT = svg.themes.get("default")
 
 
 def card(**scope: object) -> svg.Group:
@@ -24,8 +24,8 @@ def card(**scope: object) -> svg.Group:
                      svg.text("plain", x=8, y=20), **scope)  # type: ignore[arg-type]
 
 
-def page(*content: svg.Element, theme: str | svg.Theme = "light") -> svg.Document:
-    doc = svg.Document(240, 160, theme=theme)
+def page(*content: svg.Element, theme: str | svg.Theme = "default", color_scheme: str | None = None) -> svg.Document:
+    doc = svg.Document(240, 160, theme=theme, color_scheme=color_scheme)
     doc.rect(0, 0, 240, 160).as_role("background")
     for element in content:
         doc.add(element)
@@ -46,8 +46,8 @@ class TestElementApi:
         assert svg.text("x").theme is None and svg.text("x").color_scheme == "auto"
 
     def test_unknown_values_suggest_the_right_ones(self) -> None:
-        with pytest.raises(ThemeError, match="did you mean 'dark'"):
-            svg.group(theme="drak")
+        with pytest.raises(ThemeError, match="did you mean 'paper'"):
+            svg.group(theme="papr")
         with pytest.raises(ValueError, match="did you mean 'dark'"):
             svg.group(color_scheme="drak")
         with pytest.raises(TypeError, match="a Theme, a registered theme name or None"):
@@ -70,20 +70,36 @@ class TestElementApi:
 
 class TestSides:
     @pytest.mark.parametrize(("name", "light", "dark"), [
-        ("light", "light", "dark"), ("dark", "light", "dark"), ("paper", "paper", "noir"), ("noir", "paper", "noir"),
-        ("alucard", "alucard", "dracula"), ("one-dark", "one-light", "one-dark"), ("mono", "mono", "dark"),
-        ("sketch", "sketch", "dark"),
+        ("default", "Default", "Default Dark"), ("paper", "Paper", "Noir"), ("dracula", "Alucard", "Dracula"),
+        ("one", "One Light", "One Dark"), ("mono", "Mono", "Default Dark"), ("sketch", "Sketch", "Default Dark"),
+        ("print", "Print", "Default Dark"), ("brutalist", "Brutalist", "Default Dark"),
     ])
-    def test_built_in_themes_have_counterparts(self, name: str, light: str, dark: str) -> None:
+    def test_built_in_themes_have_both_sides(self, name: str, light: str, dark: str) -> None:
         theme = svg.themes.get(name)
-        assert (theme.side("light").name, theme.side("dark").name) == (light, dark)
+        assert (theme.side("light").label, theme.side("dark").label) == (light, dark)
+        assert theme.side("light").side("dark") is theme.side("dark")
+        assert theme.side("dark").dimensions == theme.dimensions
+
+    @pytest.mark.parametrize(("name", "family", "scheme"), [
+        ("light", "default", None), ("dark", "default", "dark"), ("noir", "paper", "dark"),
+        ("alucard", "dracula", "light"), ("one-light", "one", None), ("one-dark", "one", "dark"),
+    ])
+    def test_removed_names_say_what_they_are_now(self, name: str, family: str, scheme: str | None) -> None:
+        expected = f"theme='{family}'" + (f", color_scheme='{scheme}'" if scheme else "")
+        with pytest.raises(svg.errors.UnknownNameError, match=f"theme '{name}' is now {expected}"):
+            svg.themes.get(name)
+        with pytest.raises(svg.errors.UnknownNameError, match=f"is now {expected}"):
+            svg.Document(theme=name)
 
     def test_a_pairing_decides_and_its_theme_is_the_light_side(self) -> None:
         duo = svg.themes.get("mono").replace(dark="dracula")
-        assert duo.side("dark").name == "dracula" and duo.side("light") is duo
+        assert duo.side("dark").label == "Dracula" and duo.side("light") is duo
 
     def test_variants_find_counterparts_through_what_they_extend(self) -> None:
-        assert svg.themes.get("dracula").replace(name="vamp").side("light").name == "alucard"
+        vamp, alucard = svg.themes.get("dracula").replace(name="vamp").side("light"), svg.themes.get("dracula").light
+        assert vamp.label == "Vamp Light" and alucard.label == "Alucard"
+        assert vamp.palette.background.hex == alucard.palette.background.hex
+        assert vamp.palette.primary.hex == alucard.palette.primary.hex
 
     def test_only_light_and_dark(self) -> None:
         with pytest.raises(ValueError, match="'light' or 'dark'"):
@@ -94,10 +110,10 @@ class TestSheet:
     def test_a_dark_scope_styles_its_roles_and_ink_from_the_dark_theme(self) -> None:
         out = page(card(color_scheme="dark")).to_string()
         rules = scoped_rules(out)
-        assert f".theme-dark.theme-dark.role-box {{ fill:{DARK.palette.surface.hex}" in rules
-        assert f".theme-dark.theme-dark.role-scope {{ fill:{DARK.palette.foreground.hex};color:" in rules
-        assert '<g svgwriter:color-scheme="dark" class="role-scope theme-dark">' in out
-        assert 'class="role-box theme-dark"' in out and "<text x=\"8\" y=\"20\">plain</text>" in out
+        assert f".theme-default-dark.theme-default-dark.role-box {{ fill:{DARK.palette.surface.hex}" in rules
+        assert f".theme-default-dark.theme-default-dark.role-scope {{ fill:{DARK.palette.foreground.hex};color:" in rules
+        assert '<g svgwriter:color-scheme="dark" class="role-scope theme-default-dark">' in out
+        assert 'class="role-box theme-default-dark"' in out and "<text x=\"8\" y=\"20\">plain</text>" in out
         assert f".role-box {{ fill:{LIGHT.palette.surface.hex}" in out
 
     def test_writing_leaves_the_tree_as_it_was(self) -> None:
@@ -116,31 +132,33 @@ class TestSheet:
         outer = svg.group(svg.rect(0, 0, 10, 10).as_role("box"), inner, color_scheme="dark")
         doc = page(outer)
         out = doc.to_string()
-        scopes = find_scopes(LIGHT, "auto", doc.root)
-        assert [scope.theme.name for scope in scopes] == ["dark", "noir"]  # the inner one keeps the outer side
-        assert 'class="role-box theme-noir"' in out and 'class="role-box theme-dark"' in out
+        scopes = find_scopes(LIGHT, None, doc.root)
+        assert [scope.theme.label for scope in scopes] == ["Default Dark", "Noir"]  # the inner one keeps the outer side
+        assert 'class="role-box theme-noir"' in out and 'class="role-box theme-default-dark"' in out
 
     def test_a_scope_showing_what_is_around_adds_nothing(self) -> None:
-        doc = page(card(color_scheme="light"), card(theme="light"))
+        doc = page(card(color_scheme="light"), card(theme="default"))
         assert SCOPE_MARKER not in doc.to_string() and "theme-" not in doc.to_string()
 
     def test_a_light_scope_in_a_dark_document(self) -> None:
-        out = page(card(color_scheme="light"), theme="dark").to_string()
-        assert f".theme-light.theme-light.role-box {{ fill:{LIGHT.palette.surface.hex}" in out
+        out = page(card(color_scheme="light"), theme=DARK).to_string()
+        assert f".theme-default.theme-default.role-box {{ fill:{LIGHT.palette.surface.hex}" in out
 
     def test_a_role_the_scope_theme_lacks_keeps_the_document_style(self) -> None:
         brand = LIGHT.replace(name="brand", roles={"badge": {"fill": "#ff6600"}})
         out = page(svg.group(svg.circle(5, 5, 4).as_role("badge"), color_scheme="dark"), theme=brand).to_string()
-        assert ".role-badge { fill:#ff6600 }" in out and "theme-dark.role-badge" not in out
+        assert ".role-badge { fill:#ff6600 }" in out and "theme-default-dark.role-badge" not in out
 
     def test_a_role_no_theme_has_names_both(self) -> None:
         doc = page(svg.group(svg.circle(5, 5, 4).add_class("role-badge"), color_scheme="dark"))
         with pytest.raises(ThemeError, match="no role 'badge'"):
             doc.to_string()
 
-    def test_a_paired_scope_follows_the_viewer(self) -> None:
+    def test_a_paired_scope_follows_the_viewer_when_the_document_does(self) -> None:
         duo = svg.themes.get("mono").replace(name="duo", dark="dracula")
-        out = page(card(theme=duo)).to_string()
+        plain = page(card(theme=duo)).to_string()
+        assert "prefers-color-scheme" not in plain and "theme-duo-auto" not in plain
+        out = page(card(theme=duo), color_scheme="auto").to_string()
         rules = scoped_rules(out)
         assert ".theme-duo-auto.theme-duo-auto.role-box {" in rules
         assert "@media (prefers-color-scheme: dark) {\n.theme-duo-auto.theme-duo-auto.role-box" in rules
@@ -155,8 +173,8 @@ class TestSheet:
 class TestEffects:
     def test_role_effects_in_a_scope_use_its_colors(self) -> None:
         out = page(svg.group(svg.rect(10, 10, 80, 40).as_role("card"), color_scheme="dark")).to_string()
-        assert ".theme-dark.theme-dark.role-filter-shadow" in out
-        assert 'class="role-filter-shadow theme-dark"' in out or "role-filter-shadow theme-dark" in out
+        assert ".theme-default-dark.theme-default-dark.role-filter-shadow" in out
+        assert "role-filter-shadow theme-default-dark" in out
 
     def test_path_effects_follow_the_scope(self) -> None:
         doc = page(svg.group(svg.rect(10, 10, 80, 40).as_role("box"), theme="sketch"), svg.rect(100, 10, 80, 40).as_role("box"))
@@ -197,7 +215,7 @@ class TestOutputs:
         outer = svg.Document(400, 300)
         outer.add(inner)
         out = outer.to_string()
-        assert "theme-dark" not in out and DARK.palette.surface.hex in out
+        assert "theme-default-dark" not in out and DARK.palette.surface.hex in out
 
 
 class TestFiles:
@@ -207,7 +225,7 @@ class TestFiles:
         doc.save(path)
         opened = svg.Document.open(path)
         groups = [node for node in opened.root.iter() if node.tag == "g"]
-        assert opened.theme.name == "light"
+        assert opened.theme.name == "default"
         assert [(group.color_scheme, group.theme and group.theme.name) for group in groups] == [
             ("dark", None), ("auto", "paper")]
         assert all(not name.startswith("theme-") and name != "role-scope"

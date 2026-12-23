@@ -31,7 +31,7 @@ def test_markdown_lines_take_text_roles():
 
 def test_markdown_import_restyles_with_the_theme():
     doc = read_markdown(b"# Big\n\ntext")
-    doc.theme = svg.themes.get("light").replace(fonts={"scale": {"base": 10, "ratio": 2}})
+    doc.theme = svg.themes.get("default").replace(fonts={"scale": {"base": 10, "ratio": 2}})
     assert "font-size:160px" in doc.to_string()
 
 

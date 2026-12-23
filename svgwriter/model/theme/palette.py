@@ -10,7 +10,8 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._pictured import Pictured
 from ...errors import ThemeError
 from ..color.color import Color, as_color
-from ._constants import MAX_REFERENCE_DEPTH, REFERENCE_RE
+from ._constants import REFERENCE_RE
+from ._cycles import Resolving
 from ._expression import evaluate, is_expression
 
 if TYPE_CHECKING:
@@ -68,25 +69,17 @@ class Palette(Mapping[str, Color], Pictured):
     def __init__(self, sources: Mapping[str, PaletteSource]) -> None:
         self._sources: dict[str, PaletteSource] = dict(sources)
         self._values: dict[str, Color] = {}
-        self._resolving: list[str] = []
+        self._resolving = Resolving()
         for name in self._sources:
             self._resolve(name)
 
     def _resolve(self, name: str) -> Color:
         if name in self._values:
             return self._values[name]
-        if name in self._resolving:
-            cycle = " -> ".join(f"palette.{n}" for n in [*self._resolving[self._resolving.index(name):], name])
-            raise ThemeError(f"reference cycle: {cycle}")
         if name not in self._sources:
             raise ThemeError(f"unknown palette role {name!r}")
-        if len(self._resolving) >= MAX_REFERENCE_DEPTH:
-            raise ThemeError(f"palette.{name}: references nest deeper than {MAX_REFERENCE_DEPTH} levels")
-        self._resolving.append(name)
-        try:
+        with self._resolving.entering(f"palette.{name}"):
             self._values[name] = self._evaluate(name, self._sources[name])
-        finally:
-            self._resolving.pop()
         return self._values[name]
 
     def _reference(self, name: str, path: str) -> Color:
@@ -124,13 +117,13 @@ class Palette(Mapping[str, Color], Pictured):
         """
         return dict(self._sources)
 
-    def replace(self, **sources: PaletteSource) -> Palette:
+    def replace(self, **sources: PaletteSource | None) -> Palette:
         """A new palette with some sources replaced or added; derived roles follow.
 
         Parameters
         ----------
-        **sources : color or str or callable
-            The roles to replace or add, by name.
+        **sources : color or str or callable or None
+            The roles to replace or add, by name; None removes a role.
 
         Returns
         -------
@@ -143,7 +136,8 @@ class Palette(Mapping[str, Color], Pictured):
         >>> Palette({"a": "red", "b": "{palette.a}"}).replace(a="blue").b.hex
         '#0000ff'
         """
-        return Palette({**self._sources, **sources})
+        merged = {**self._sources, **sources}
+        return Palette({name: source for name, source in merged.items() if source is not None})
 
     def __getitem__(self, name: str) -> Color:
         return self._resolve(name)
