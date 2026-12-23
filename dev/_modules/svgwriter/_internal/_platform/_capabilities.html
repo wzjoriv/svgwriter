@@ -458,11 +458,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BROWSER_CLIPBOARD</span><span class="p">,</span>
+    <span class="n">BROWSER_UNAVAILABLE</span><span class="p">,</span>
     <span class="n">CLIPBOARD</span><span class="p">,</span>
     <span class="n">ENV_PREFIX</span><span class="p">,</span>
     <span class="n">INSTALL_DIRS</span><span class="p">,</span>
     <span class="n">LINUX</span><span class="p">,</span>
     <span class="n">MACOS</span><span class="p">,</span>
+    <span class="n">PYODIDE</span><span class="p">,</span>
     <span class="n">PYTHON_CAPABILITIES</span><span class="p">,</span>
     <span class="n">TOOL_CAPABILITIES</span><span class="p">,</span>
     <span class="n">VERSION_END</span><span class="p">,</span>
@@ -623,7 +626,8 @@
 <span class="w">    </span><span class="sd">"""The path of a program, from ``SVGWRITER_&lt;NAME&gt;``, ``PATH`` or a standard install folder; looked up afresh.</span>
 
 <span class="sd">    Programs whose installers skip ``PATH`` (Inkscape in Program Files, ``/Applications`` or flatpak,</span>
-<span class="sd">    Graphviz on Windows) are also looked for where those installers put them.</span>
+<span class="sd">    Graphviz on Windows) are also looked for where those installers put them. Pyodide starts no programs, so</span>
+<span class="sd">    there none is found.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -641,6 +645,8 @@
 <span class="sd">    &gt;&gt;&gt; find_executable("no-such-program") is None</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">system</span><span class="p">()</span><span class="o">.</span><span class="n">os</span> <span class="o">==</span> <span class="n">PYODIDE</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
     <span class="n">override</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ENV_PREFIX</span><span class="si">}{</span><span class="n">executable</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">override</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">override</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">override</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">override</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
@@ -703,9 +709,20 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter._internal._platform import missing</span>
 <span class="sd">    &gt;&gt;&gt; str(missing("fonttools", "building fonts"))</span>
 <span class="sd">    "building fonts needs fonttools (building and subsetting fonts); install it with: pip install 'pysvgwriter[fonts]'"</span>
+
+<span class="sd">    In the browser, what cannot run there says so instead of naming an install command:</span>
+
+<span class="sd">    &gt;&gt;&gt; from unittest import mock</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter._internal._platform import System, _hints</span>
+<span class="sd">    &gt;&gt;&gt; with mock.patch.object(_hints, "system", lambda: System("pyodide", None, "Pyodide", None, None)):</span>
+<span class="sd">    ...     print(missing("graphviz", "drawing DOT"))</span>
+<span class="sd">    drawing DOT needs graphviz (Graphviz DOT diagrams), which is not available in Pyodide (https://graphviz.org/download/)</span>
 <span class="sd">    """</span>
     <span class="n">spec</span> <span class="o">=</span> <span class="n">TOOL_CAPABILITIES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">or</span> <span class="n">PYTHON_CAPABILITIES</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">spec</span><span class="p">[</span><span class="s1">'purpose'</span><span class="p">]</span><span class="si">}</span><span class="s2">); install it with: </span><span class="si">{</span><span class="n">install_hint</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">hint</span> <span class="o">=</span> <span class="n">install_hint</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">hint</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">BROWSER_UNAVAILABLE</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">spec</span><span class="p">[</span><span class="s1">'purpose'</span><span class="p">]</span><span class="si">}</span><span class="s2">), which is </span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">spec</span><span class="p">[</span><span class="s1">'purpose'</span><span class="p">]</span><span class="si">}</span><span class="s2">); install it with: </span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_module_spec</span><span class="p">(</span><span class="n">module</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -728,11 +745,16 @@
 <span class="w">    </span><span class="sd">"""Whether the clipboard can be reached, the program that does it and its version.</span>
 
 <span class="sd">    Windows and macOS have one built in; Linux needs ``wl-copy`` with ``wl-paste`` (Wayland) or ``xclip`` (X11),</span>
-<span class="sd">    the pair that fits the session when there is one.</span>
+<span class="sd">    the pair that fits the session when there is one. In the browser it is the page's ``navigator.clipboard``,</span>
+<span class="sd">    which a page has and a Web Worker does not.</span>
 <span class="sd">    """</span>
     <span class="n">family</span> <span class="o">=</span> <span class="n">system</span><span class="p">()</span><span class="o">.</span><span class="n">os</span>
     <span class="k">if</span> <span class="n">family</span> <span class="ow">in</span> <span class="p">(</span><span class="n">WINDOWS</span><span class="p">,</span> <span class="n">MACOS</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"built in"</span>
+    <span class="k">if</span> <span class="n">family</span> <span class="o">==</span> <span class="n">PYODIDE</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._browser</span><span class="w"> </span><span class="kn">import</span> <span class="n">page_clipboard</span>
+
+        <span class="k">return</span> <span class="n">page_clipboard</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">BROWSER_CLIPBOARD</span>
     <span class="k">if</span> <span class="n">family</span> <span class="o">!=</span> <span class="n">LINUX</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
     <span class="n">wayland</span><span class="p">,</span> <span class="n">x11</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"WAYLAND_DISPLAY"</span><span class="p">)),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DISPLAY"</span><span class="p">))</span>

@@ -492,6 +492,8 @@ exported at the top level as well.</p>
 </table>
 </div>
 <p id="module-svgwriter.motion.video">Video: drawings rendered into video files through ffmpeg, and video files read back as footage.</p>
+<p>In the browser, where ffmpeg cannot run, GIF and APNG are written by the built-in encoders and MP4 and WebM by
+the page’s WebCodecs encoder (<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(&quot;x.webm&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">scene.save_async(...)</span></code>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code> and <code class="docutils literal notranslate"><span class="pre">scene.to_video()</span></code> render frame by frame and return a <a class="reference internal" href="#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><code class="xref py py-class docutils literal notranslate"><span class="pre">Footage</span></code></a>, kept in a
 cache by content so the same video is never rendered twice (<a class="reference internal" href="#svgwriter.motion.video.clear_cache" title="svgwriter.motion.video.clear_cache"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear_cache()</span></code></a> empties it);
 <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> saves one directly. A <em>renderer</em> is any callable <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code>
@@ -999,7 +1001,7 @@ encoded again.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – When encoding needs ffmpeg and it is missing (<code class="docutils literal notranslate"><span class="pre">.gif</span></code> works without it).</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – When encoding needs ffmpeg and it is missing (<code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code> and <code class="docutils literal notranslate"><span class="pre">.png</span></code> frames work without it).</p></li>
 <li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – When ffmpeg fails.</p></li>
 </ul>
 </dd>

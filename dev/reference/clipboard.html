@@ -483,7 +483,9 @@ register in <code class="docutils literal notranslate"><span class="pre">svg.reg
 <dd><p>Put <em>obj</em> on the system clipboard, in every format that fits so each application pastes its favorite.</p>
 <p>A drawing goes on as SVG, Office drawing data (editable shapes in PowerPoint and Word, on Windows),
 PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a <code class="docutils literal notranslate"><span class="pre">str</span></code> as text. The Linux clipboard
-programs hold one format per copy, so there the richest one goes on.</p>
+programs hold one format per copy, so there the richest one goes on. In the browser (Pyodide on a page) the
+page’s clipboard takes the types it supports, PNG, HTML and text everywhere; call it from a click or key
+press, as browsers allow copying only then.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -721,8 +723,8 @@ when the source does not fit this format. Defaults to None, for formats that are
 <span class="pre">read_svg,</span> <span class="pre">str:</span> <span class="pre">decode}</span></code>). Defaults to an empty mapping.</p></li>
 <li><p><strong>rank</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Order for <a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-func docutils literal notranslate"><span class="pre">copy()</span></code></a> and <a class="reference internal" href="#svgwriter.tools.clipboard.Clip.to" title="svgwriter.tools.clipboard.Clip.to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Clip.to</span></code></a>, highest first. Defaults to 0.</p></li>
 <li><p><strong>platforms</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The systems <a class="reference internal" href="#svgwriter.tools.clipboard.copy" title="svgwriter.tools.clipboard.copy"><code class="xref py py-func docutils literal notranslate"><span class="pre">copy()</span></code></a> offers it on (<code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;macos&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code>); it is read wherever its names appear. Defaults to None, which is every system it has
-names for.</p></li>
+<code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;browser&quot;</span></code>, where its name is its MIME type); it is read wherever its names appear.
+Defaults to None, which is every system it has names for.</p></li>
 </ul>
 </dd>
 </dl>
@@ -789,7 +791,7 @@ names for.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.tools.clipboard.ClipboardFormat.names">
 <span class="sig-name descname"><span class="pre">names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ClipboardPlatform" title="svgwriter.types.ClipboardPlatform"><span class="pre">ClipboardPlatform</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/tools/clipboard/_format.html#ClipboardFormat.names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.clipboard.ClipboardFormat.names" title="Link to this definition">¶</a></dt>
-<dd><p>Its clipboard names on <em>platform</em> (<code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;macos&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code>), read everywhere they appear.</p>
+<dd><p>Its clipboard names on <em>platform</em> (<code class="docutils literal notranslate"><span class="pre">&quot;windows&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;macos&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;linux&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;browser&quot;</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>platform</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The system.</p>

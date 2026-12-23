@@ -449,6 +449,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span> <span class="k">as</span> <span class="n">FilePath</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
@@ -459,13 +460,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PNG_SIZE_OFFSET</span><span class="p">,</span> <span class="n">RGBA_CHANNELS</span><span class="p">,</span> <span class="n">RGBA_DTYPE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sk</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameData</span><span class="p">,</span> <span class="n">PathLike</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"video frames"</span><span class="p">)</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"RGBAArray"</span><span class="p">,</span> <span class="s2">"frame_times"</span><span class="p">,</span> <span class="s2">"to_frame"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"RGBAArray"</span><span class="p">,</span> <span class="s2">"frame_rgba"</span><span class="p">,</span> <span class="s2">"frame_times"</span><span class="p">,</span> <span class="s2">"same_size"</span><span class="p">,</span> <span class="s2">"to_frame"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="RGBAArray">
@@ -627,6 +629,54 @@
 <span class="w">        </span><span class="sd">"""Jupyter display: the frame's pixels as PNG."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">export</span><span class="p">()</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">same_size</span><span class="p">(</span><span class="n">frames</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Frame</span><span class="p">],</span> <span class="n">first</span><span class="p">:</span> <span class="n">Frame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Frame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""*first*, then *frames*, each checked to match its kind (PNG or raw) and pixel size.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        At the first frame that differs.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video import Frame</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video._frames import same_size</span>
+<span class="sd">    &gt;&gt;&gt; first = Frame(0, 0.0, 2, 1, bytes(8), png=False)</span>
+<span class="sd">    &gt;&gt;&gt; list(same_size(iter([Frame(1, 0.1, 1, 1, bytes(4), png=False)]), first))</span>
+<span class="sd">    Traceback (most recent call last):</span>
+<span class="sd">    ...</span>
+<span class="sd">    ValueError: frame 1 is 1x1 RGBA; frame 0 was 2x1 RGBA</span>
+<span class="sd">    """</span>
+    <span class="k">yield</span> <span class="n">first</span>
+    <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">png</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">png</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">height</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"frame </span><span class="si">{</span><span class="n">frame</span><span class="o">.</span><span class="n">index</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">frame</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' PNG'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">frame</span><span class="o">.</span><span class="n">png</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">' RGBA'</span><span class="si">}</span><span class="s2">; frame 0 was </span><span class="si">{</span><span class="n">first</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">first</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' PNG'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">first</span><span class="o">.</span><span class="n">png</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">' RGBA'</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">yield</span> <span class="n">frame</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frame_rgba</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">Frame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The frame's pixels as ``(height, width, 4)`` straight uint8 RGBA, a PNG frame decoded as stored.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video import Frame</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video._frames import frame_rgba</span>
+<span class="sd">    &gt;&gt;&gt; frame_rgba(Frame(0, 0.0, 2, 1, bytes(range(8)), png=False))[0, 1].tolist()</span>
+<span class="sd">    [4, 5, 6, 7]</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+    <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">png</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">skia_rgba</span>
+
+        <span class="k">return</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">RGBA_DTYPE</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">RGBA_CHANNELS</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_png_size</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>

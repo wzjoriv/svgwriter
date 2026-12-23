@@ -1,122 +1,122 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1000" height="680" viewBox="0 0 1000 680" version="1.1" font-family="sans-serif">
-  <style id="s97e636_svgwriter-theme" type="text/css">.s97e636_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.s97e636_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s97e636_role-frame-screen { fill:#ffffff;stroke:none }
-.s97e636_role-frame-chrome { fill:#edeeef;stroke:none }
-.s97e636_role-frame-toolbar { fill:#ffffff;stroke:none }
-.s97e636_role-frame-field { fill:#f2f2f3;stroke:none }
-.s97e636_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
-.s97e636_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
-.s97e636_role-frame-control { fill:#bcbfc2;stroke:none }</style>
+  <style id="s8a3856_svgwriter-theme" type="text/css">.s8a3856_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s8a3856_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s8a3856_role-frame-screen { fill:#ffffff;stroke:none }
+.s8a3856_role-frame-chrome { fill:#edeeef;stroke:none }
+.s8a3856_role-frame-toolbar { fill:#ffffff;stroke:none }
+.s8a3856_role-frame-field { fill:#f2f2f3;stroke:none }
+.s8a3856_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
+.s8a3856_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
+.s8a3856_role-frame-control { fill:#bcbfc2;stroke:none }</style>
   <defs>
-    <symbol id="s97e636_icon-ui-close" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-ui-close" viewBox="0 0 24 24">
       <path d="M6 6 L18 18 M18 6 L6 18"/>
     </symbol>
-    <symbol id="s97e636_icon-ui-plus" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-ui-plus" viewBox="0 0 24 24">
       <path d="M12 5 V19 M5 12 H19"/>
     </symbol>
-    <symbol id="s97e636_icon-arrows-left" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-arrows-left" viewBox="0 0 24 24">
       <path d="M19.5 12 L4.5 12"/>
       <path d="M11 18.5 L4.5 12 L11 5.5"/>
     </symbol>
-    <symbol id="s97e636_icon-arrows-right" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-arrows-right" viewBox="0 0 24 24">
       <path d="M4.5 12 L19.5 12"/>
       <path d="M13 5.5 L19.5 12 L13 18.5"/>
     </symbol>
-    <symbol id="s97e636_icon-arrows-refresh" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-arrows-refresh" viewBox="0 0 24 24">
       <path d="M19.25 15.38 A8 8 0 1 1 16.59 5.45"/>
       <path d="M12.65 6.14 L16.59 5.45 L15.89 1.51"/>
     </symbol>
-    <symbol id="s97e636_icon-ui-lock" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-ui-lock" viewBox="0 0 24 24">
       <path d="M7.5 10.5 V7.5 a4.5 4.5 0 0 1 9 0 V10.5"/>
       <path d="M7 10.5 H17 a2.5 2.5 0 0 1 2.5 2.5 V18 a2.5 2.5 0 0 1 -2.5 2.5 H7 A2.5 2.5 0 0 1 4.5 18 V13 A2.5 2.5 0 0 1 7 10.5 Z"/>
       <path d="M12 14.5 V16.5"/>
     </symbol>
-    <symbol id="s97e636_icon-ui-more" viewBox="0 0 24 24">
+    <symbol id="s8a3856_icon-ui-more" viewBox="0 0 24 24">
       <g>
         <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
         <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
         <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
       </g>
     </symbol>
-    <clipPath id="s97e636_clipPath1">
+    <clipPath id="s8a3856_clipPath1">
       <rect x="0" y="82" width="960" height="552" rx="12"/>
     </clipPath>
   </defs>
   <g transform="translate(20 20)" svgwriter:component="frames.browser" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[5,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[960,540]},&quot;url&quot;:&quot;https://example.org/pricing&quot;,&quot;tabs&quot;:[&quot;Pricing&quot;,&quot;Docs&quot;,&quot;Blog&quot;]}" svgwriter:hash="b0807e8ece75672e">
-    <rect x="0" y="0" width="960" height="634" rx="12" class="s97e636_role-frame-chrome" fill="#edeeef" stroke="none"/>
-    <rect x="0" y="42" width="960" height="52" class="s97e636_role-frame-toolbar" fill="#ffffff" stroke="none"/>
+    <rect x="0" y="0" width="960" height="634" rx="12" class="s8a3856_role-frame-chrome" fill="#edeeef" stroke="none"/>
+    <rect x="0" y="42" width="960" height="52" class="s8a3856_role-frame-toolbar" fill="#ffffff" stroke="none"/>
     <g>
-      <path d="M75 42 Q84 42 84 33 V17 Q84 8 93 8 H311 Q320 8 320 17 V33 Q320 42 329 42 Z" class="s97e636_role-frame-toolbar" fill="#ffffff" stroke="none"/>
-      <text x="98" y="29.55" style="font-size:13px" class="s97e636_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Pricing</text>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(294 19)">
-          <use width="12" height="12" xlink:href="#s97e636_icon-ui-close"/>
+      <path d="M75 42 Q84 42 84 33 V17 Q84 8 93 8 H311 Q320 8 320 17 V33 Q320 42 329 42 Z" class="s8a3856_role-frame-toolbar" fill="#ffffff" stroke="none"/>
+      <text x="98" y="29.55" style="font-size:13px" class="s8a3856_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Pricing</text>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(294 19)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:3.0}" svgwriter:hash="5afab52a2d16942a">
+          <use width="12" height="12" xlink:href="#s8a3856_icon-ui-close"/>
         </g>
       </g>
-      <text x="334" y="29.55" style="font-size:13px" class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Docs</text>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(530 19)">
-          <use width="12" height="12" xlink:href="#s97e636_icon-ui-close"/>
+      <text x="334" y="29.55" style="font-size:13px" class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Docs</text>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(530 19)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:3.0}" svgwriter:hash="5afab52a2d16942a">
+          <use width="12" height="12" xlink:href="#s8a3856_icon-ui-close"/>
         </g>
       </g>
-      <text x="570" y="29.55" style="font-size:13px" class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Blog</text>
-      <rect x="555.5" y="17" width="1" height="16" class="s97e636_role-frame-control" fill="#bcbfc2" stroke="none"/>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(766 19)">
-          <use width="12" height="12" xlink:href="#s97e636_icon-ui-close"/>
+      <text x="570" y="29.55" style="font-size:13px" class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Blog</text>
+      <rect x="555.5" y="17" width="1" height="16" class="s8a3856_role-frame-control" fill="#bcbfc2" stroke="none"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(766 19)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:3.0}" svgwriter:hash="5afab52a2d16942a">
+          <use width="12" height="12" xlink:href="#s8a3856_icon-ui-close"/>
         </g>
       </g>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(805.8 17.8)">
-          <use width="14.4" height="14.4" xlink:href="#s97e636_icon-ui-plus"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(805.8 17.8)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.plus&quot;,&quot;size&quot;:14.4,&quot;stroke_width&quot;:2.5}" svgwriter:hash="af96a4a65c541a16">
+          <use width="14.4" height="14.4" xlink:href="#s8a3856_icon-ui-plus"/>
         </g>
       </g>
     </g>
-    <g class="s97e636_role-frame-control" fill="#bcbfc2" stroke="none">
+    <g class="s8a3856_role-frame-control" fill="#bcbfc2" stroke="none">
       <circle cx="22" cy="21" r="6"/>
       <circle cx="42" cy="21" r="6"/>
       <circle cx="62" cy="21" r="6"/>
     </g>
     <g>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 59)">
-          <use width="18" height="18" xlink:href="#s97e636_icon-arrows-left"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 59)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.left&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.0}" svgwriter:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s8a3856_icon-arrows-left"/>
         </g>
       </g>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(50 59)">
-          <use width="18" height="18" xlink:href="#s97e636_icon-arrows-right"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(50 59)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.right&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.0}" svgwriter:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s8a3856_icon-arrows-right"/>
         </g>
       </g>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(82 59)">
-          <use width="18" height="18" xlink:href="#s97e636_icon-arrows-refresh"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(82 59)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.refresh&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.0}" svgwriter:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s8a3856_icon-arrows-refresh"/>
         </g>
       </g>
-      <rect x="112" y="51" width="796" height="34" rx="17" class="s97e636_role-frame-field" fill="#f2f2f3" stroke="none"/>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(126 61)">
-          <use width="14" height="14" xlink:href="#s97e636_icon-ui-lock"/>
+      <rect x="112" y="51" width="796" height="34" rx="17" class="s8a3856_role-frame-field" fill="#f2f2f3" stroke="none"/>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(126 61)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.lock&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
+          <use width="14" height="14" xlink:href="#s8a3856_icon-ui-lock"/>
         </g>
       </g>
-      <text x="148" y="72.55" font-size="13"><tspan class="s97e636_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">example.org</tspan><tspan class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">/pricing</tspan></text>
-      <g class="s97e636_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(924 59)">
-          <use width="18" height="18" xlink:href="#s97e636_icon-ui-more"/>
+      <text x="148" y="72.55" font-size="13"><tspan class="s8a3856_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">example.org</tspan><tspan class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">/pricing</tspan></text>
+      <g class="s8a3856_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(924 59)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.more&quot;,&quot;size&quot;:18.0}" svgwriter:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s8a3856_icon-ui-more"/>
         </g>
       </g>
     </g>
-    <g clip-path="url(#s97e636_clipPath1)">
-      <rect x="0" y="94" width="960" height="540" class="s97e636_role-frame-screen" fill="#ffffff" stroke="none"/>
+    <g clip-path="url(#s8a3856_clipPath1)">
+      <rect x="0" y="94" width="960" height="540" class="s8a3856_role-frame-screen" fill="#ffffff" stroke="none"/>
       <g transform="translate(0 94)">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:80,&quot;width&quot;:960,&quot;height&quot;:540,&quot;gap&quot;:12}" svgwriter:hash="e12c0bd93ebd9658">
           <text font-size="48" font-weight="bold" transform="translate(80 123.4531)">Ship faster</text>
-          <text style="font-size:20px" class="s97e636_role-caption" transform="translate(80 163.7305)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20px" font-weight="400">Everything your team needs, in one place.</text>
+          <text style="font-size:20px" class="s8a3856_role-caption" transform="translate(80 163.7305)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20px" font-weight="400">Everything your team needs, in one place.</text>
         </g>
       </g>
     </g>
-    <rect x="0" y="93" width="960" height="1" class="s97e636_role-frame-control" fill="#bcbfc2" stroke="none"/>
-    <rect x="0" y="0" width="960" height="634" rx="12" class="s97e636_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="93" width="960" height="1" class="s8a3856_role-frame-control" fill="#bcbfc2" stroke="none"/>
+    <rect x="0" y="0" width="960" height="634" rx="12" class="s8a3856_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>

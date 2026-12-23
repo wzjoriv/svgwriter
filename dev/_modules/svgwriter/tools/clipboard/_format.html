@@ -493,8 +493,8 @@
 <span class="sd">        &lt;svgwriter.tools.clipboard.Clip.to&gt;`, highest first. Defaults to 0.</span>
 <span class="sd">    platforms : tuple of str, optional</span>
 <span class="sd">        The systems :func:`~svgwriter.tools.clipboard.copy` offers it on (``"windows"``, ``"macos"``,</span>
-<span class="sd">        ``"linux"``); it is read wherever its names appear. Defaults to None, which is every system it has</span>
-<span class="sd">        names for.</span>
+<span class="sd">        ``"linux"``, ``"browser"``, where its name is its MIME type); it is read wherever its names appear.</span>
+<span class="sd">        Defaults to None, which is every system it has names for.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -531,7 +531,7 @@
 <div class="viewcode-block" id="ClipboardFormat.names">
 <a class="viewcode-back" href="../../../../reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.names">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="n">ClipboardPlatform</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Its clipboard names on *platform* (``"windows"``, ``"macos"`` or ``"linux"``), read everywhere they appear.</span>
+<span class="w">        </span><span class="sd">"""Its clipboard names on *platform* (``"windows"``, ``"macos"``, ``"linux"`` or ``"browser"``).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
