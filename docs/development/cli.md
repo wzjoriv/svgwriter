@@ -289,6 +289,7 @@ to a record with `available`, `version`, `path`, `purpose` and `hint`; it is che
 
 Each program can also be named by an environment variable, `SVGWRITER_<NAME>` (`SVGWRITER_FFMPEG`,
 `SVGWRITER_DOT`, `SVGWRITER_MMDC`, `SVGWRITER_LATEX`, `SVGWRITER_DVISVGM`, ...), which wins over `PATH`.
+`SVGWRITER_TOOL_TIMEOUT` sets the seconds the diagram and math tools may run (default 60).
 
 ```{eval-rst}
 .. autodata:: svgwriter.tools.cli.app

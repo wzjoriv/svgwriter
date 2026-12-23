@@ -40,13 +40,14 @@ the install commands and what works in the browser:
 | `cli` | arrow-key prompts in `svgwriter new` |
 | `clipboard` | `svg.clipboard` on macOS |
 | `code` | syntax highlighting in code blocks |
-| `fonts` | making and subsetting fonts, WOFF2 |
+| `fonts` | making and subsetting fonts, WOFF2, web fonts in `@font-face` |
 | `geo` | shapely geometries in and out |
 | `graph` | networkx, igraph and rustworkx graphs |
 | `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |
 | `office` | PowerPoint, Word and Excel files |
 | `plot` | matplotlib figures and mathtext, ziaplot plots |
+| `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
 | `widget` | notebook panels (`svg.explore`) |
 
 Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
@@ -59,7 +60,7 @@ Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for e
 - **LaTeX** with **dvisvgm** for `svg.latex` with real TeX (otherwise Ziamath or matplotlib's mathtext).
 - **Graphviz** (`dot`), the **Mermaid CLI** (`mmdc`), **PlantUML** and **D2** for diagram files.
 
-Without the ffmpeg program, `pip install av` (PyAV) writes and reads MP4, WebM, MOV and MKV video in
+Without the ffmpeg program, the `video` extra (`pip install "pysvgwriter[video]"`, PyAV) writes and reads MP4, WebM, MOV and MKV video in
 Python; svgwriter uses it when ffmpeg is missing ([Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend)).
 
 ## The command line on its own

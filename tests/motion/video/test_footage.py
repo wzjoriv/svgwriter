@@ -80,8 +80,7 @@ class TestArrays:
         with pytest.raises(FileNotFoundError):
             svg.video.Footage(tmp_path / "none.mp4")
 
-    def test_gif_without_ffmpeg(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+    def test_gif_without_ffmpeg(self, tmp_path, bare):
         assert _ramp().save(tmp_path / "ramp.gif").read_bytes()[:6] == b"GIF89a"
         with pytest.raises(svg.errors.FFmpegNotFoundError):
             _ramp().save(tmp_path / "ramp.mp4")
@@ -120,6 +119,14 @@ class TestFile:
         assert len(part) == 5 and part.width == 32
         assert clip[::2].save(tmp_path / "frames.png").name == "frames_%04d.png"
         assert len(list(tmp_path.glob("frames_*.png"))) == 5
+
+    def test_transparent_webm_reads_back_transparent(self, tmp_path):
+        frames = np.zeros((4, 6, 8, 4), np.uint8)
+        frames[..., 0], frames[..., 3] = 200, 128
+        path = svg.video.Footage.from_array(frames, fps=4).save(tmp_path / "clip.webm", encoder="ffmpeg")
+        footage = svg.video.Footage(path, decoder="ffmpeg")
+        assert abs(int(footage[0].to_array(alpha=True)[3, 3, 3] * 255) - 128) <= 12
+        assert all(abs(int(frame.to_array(alpha=True)[3, 3, 3] * 255) - 128) <= 12 for frame in footage)
 
     def test_notebook_plays_the_file(self, clip):
         assert clip._repr_html_().startswith('<video src="data:video/mp4;base64,')

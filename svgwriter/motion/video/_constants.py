@@ -13,6 +13,9 @@ if TYPE_CHECKING:
     from ..._internal._typing import TransformKind
 
 __all__ = [
+    "ALPHA_DECODERS",
+    "ALPHA_MODE",
+    "ALPHA_MODE_RE",
     "ANY_SUFFIX",
     "APNG_SUFFIX",
     "ASYNC_LOAD",
@@ -99,6 +102,7 @@ __all__ = [
     "PROBE_TIMEOUT",
     "STALL_TIMEOUT",
     "STDERR_TAIL",
+    "STREAM_CODEC_RE",
     "STREAM_RE",
     "TIMECOUNT_RE",
     "TIME_SCALE",
@@ -148,9 +152,16 @@ CHANNELS: Final = 4
 CHANNEL_MAX: Final = 255.0
 OPAQUE: Final = 255
 """The alpha of an opaque uint8 pixel."""
-STREAM_RE: Final = re.compile(r"Stream #\S+.*?Video:.*?(\d{2,5})x(\d{2,5})")
+STREAM_RE: Final = re.compile(r"Stream #\S+.*?Video:.*?(?<![\w.])(\d{1,5})x(\d{1,5})\b")
+"""The first video stream and its size; the size is a whole word, so a codec tag (``0x31637661``) is not one."""
 FPS_RE: Final = re.compile(r"(\d+(?:\.\d+)?) (?:fps|tbr)")
 DURATION_RE: Final = re.compile(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)")
+STREAM_CODEC_RE: Final = re.compile(r"Video: (\w+)")
+ALPHA_MODE_RE: Final = re.compile(r"^\s*alpha_mode\s*:\s*1\s*$", re.MULTILINE)
+"""The metadata line of a WebM/Matroska VP8 or VP9 stream whose frames carry an alpha channel."""
+ALPHA_MODE: Final = "alpha_mode"
+ALPHA_DECODERS: Final = {"vp9": "libvpx-vp9", "vp8": "libvpx"}
+"""The decoders that read the alpha channel of VP9 and VP8 streams; FFmpeg's own ones drop it."""
 DEFAULT_SOURCE_FPS: Final = 25.0
 FOOTAGE_EMBED_LIMIT: Final = 8 << 20
 """Largest file, in bytes, a notebook embeds to play footage inline."""

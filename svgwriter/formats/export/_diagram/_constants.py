@@ -14,6 +14,7 @@ __all__ = [
     "EDGE_RE",
     "EDGE_STROKE",
     "FONT_SIZE",
+    "GRAPHVIZ_ENGINES_RE",
     "HEADER_RE",
     "ID_RE",
     "LABEL_BACKGROUND",
@@ -31,7 +32,9 @@ __all__ = [
     "SWEEPS",
 ]
 
-MERMAID_CONFIG: Final = {"flowchart": {"htmlLabels": False}, "class": {"htmlLabels": False}}
+GRAPHVIZ_ENGINES_RE: Final = re.compile(r'no layout engine support for "[^"]*"\s*Use one of:([^\n]*)')
+"""Graphviz's complaint about a layout engine it lacks; group 1 lists the engines it has."""
+MERMAID_CONFIG: Final = {"htmlLabels": False, "flowchart": {"htmlLabels": False}, "class": {"htmlLabels": False}}
 FONT_SIZE: Final = 14.0
 PADDING_X: Final = 14.0
 PADDING_Y: Final = 9.0

@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING, Any
 
 from ._backends import VideoBackend
 from ._constants import (
+    ALPHA_DECODERS,
+    ALPHA_MODE,
     ANY_SUFFIX,
     CHANNELS,
     DEFAULT_SOURCE_FPS,
@@ -59,9 +61,25 @@ def _codec(av: Any, suffix: str) -> str:
     raise RuntimeError(f"PyAV's FFmpeg has none of the encoders for {suffix} ({', '.join(PYAV_CODECS[suffix])})")
 
 
+def _pictures(av: Any, container: Any, video: Any) -> Iterator[Any]:
+    """The decoded frames of *video*; a VP8 or VP9 stream with transparency goes through libvpx, which keeps it."""
+    name = ALPHA_DECODERS.get(video.codec_context.name) if video.metadata.get(ALPHA_MODE) == "1" else None
+    decoder = None
+    if name is not None:
+        try:
+            decoder = av.codec.CodecContext.create(name, "r")
+        except Exception:
+            decoder = None
+    if decoder is None:
+        yield from container.decode(video)
+        return
+    for packet in container.demux(video):
+        yield from decoder.decode(packet)
+
+
 @dataclass(frozen=True)
 class PyAVVideo(VideoBackend):
-    """Video through PyAV (``pip install av``): MP4, MOV, M4V, MKV and WebM written, every format read.
+    """Video through PyAV (``pip install "pysvgwriter[video]"``): MP4, MOV, M4V, MKV and WebM written, every format read.
 
     It runs only when ``av`` imports; svgwriter does not depend on it.
 
@@ -96,8 +114,9 @@ class PyAVVideo(VideoBackend):
         rows, columns = first.height + first.height % 2, first.width + first.width % 2
         with av.open(str(path), mode="w") as container:
             video = container.add_stream(codec, rate=Fraction(fps).limit_denominator(FPS_DENOMINATOR))
-            video.width, video.height = columns, rows
-            video.pix_fmt = PYAV_ALPHA_FORMAT if alpha else PYAV_PIXEL_FORMAT
+            context = video.codec_context
+            context.width, context.height = columns, rows
+            context.pix_fmt = PYAV_ALPHA_FORMAT if alpha else PYAV_PIXEL_FORMAT
             for index, frame in enumerate(same_size(stream_of, first)):
                 self._send(av, container, video, pixels if index == 0 else frame_rgba(frame), rows, columns)
             for packet in video.encode():
@@ -115,7 +134,7 @@ class PyAVVideo(VideoBackend):
 
 
 class PyAVSource(StreamedSource):
-    """A video file PyAV describes on first use and decodes frames from on demand."""
+    """A video file PyAV describes on first use and decodes frames from on demand, transparency included."""
 
     def __init__(self, path: Path) -> None:
         super().__init__()
@@ -135,7 +154,7 @@ class PyAVSource(StreamedSource):
                     count = round(float(video.duration * video.time_base) * fps)
                 if not count:
                     count = sum(1 for _ in container.decode(video))
-                self._known = (int(video.width), int(video.height), fps, count)
+                self._known = (int(video.codec_context.width), int(video.codec_context.height), fps, count)
         return self._known
 
     @property
@@ -158,12 +177,13 @@ class PyAVSource(StreamedSource):
         import numpy as np
 
         fps = self.fps
-        with _av().open(str(self.path)) as container:
+        av = _av()
+        with av.open(str(self.path)) as container:
             video = container.streams.video[0]
             if start and video.time_base is not None:
                 container.seek(int(start / fps / video.time_base), stream=video, backward=True, any_frame=False)
             given = 0
-            for index, picture in enumerate(container.decode(video)):
+            for index, picture in enumerate(_pictures(av, container, video)):
                 shown = round(picture.time * fps) if picture.time is not None else index
                 if shown < start:
                     continue

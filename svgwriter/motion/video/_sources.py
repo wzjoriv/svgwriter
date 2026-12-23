@@ -16,6 +16,8 @@ import numpy as np
 from ..._internal._platform import Watchdog, kill_tree, open_tree, run_tree
 from ...errors import FFmpegError
 from ._constants import (
+    ALPHA_DECODERS,
+    ALPHA_MODE_RE,
     CHANNEL_MAX,
     CHANNELS,
     DEFAULT_SOURCE_FPS,
@@ -27,6 +29,7 @@ from ._constants import (
     SEEK_LEAD,
     STALL_TIMEOUT,
     STDERR_TAIL,
+    STREAM_CODEC_RE,
     STREAM_RE,
 )
 from ._ffmpeg import find_ffmpeg
@@ -135,9 +138,13 @@ class StreamedSource(Source):
 
 
 class FileSource(StreamedSource):
-    """A video file; ffmpeg describes it on first use and decodes frames on demand."""
+    """A video file; ffmpeg describes it on first use and decodes frames on demand.
 
-    def __init__(self, path: Path, ffmpeg: str | None, known: tuple[int, int, float, int] | None = None) -> None:
+    A VP8 or VP9 stream that carries transparency is decoded with libvpx, as FFmpeg's own decoders drop it.
+    """
+
+    def __init__(self, path: Path, ffmpeg: str | None,
+                 known: tuple[int, int, float, int, str | None] | None = None) -> None:
         super().__init__()
         self.path = path
         self._executable = ffmpeg
@@ -149,7 +156,7 @@ class FileSource(StreamedSource):
             self._resolved = find_ffmpeg(self._executable)
         return self._resolved
 
-    def _described(self) -> tuple[int, int, float, int]:
+    def _described(self) -> tuple[int, int, float, int, str | None]:
         if self._known is None:
             self._known = _probe(self._ffmpeg(), self.path)
         return self._known
@@ -172,7 +179,9 @@ class FileSource(StreamedSource):
 
     def _command(self, index: int, count: int) -> list[str]:
         seek = max((index - SEEK_LEAD) / self.fps, 0.0)
-        return [self._ffmpeg(), "-v", "error", "-nostdin", "-ss", f"{seek:.6f}", "-i", str(self.path),
+        decoder = self._described()[4]
+        chosen = ["-c:v", decoder] if decoder else []
+        return [self._ffmpeg(), "-v", "error", "-nostdin", "-ss", f"{seek:.6f}", *chosen, "-i", str(self.path),
                 "-frames:v", str(count), "-f", "rawvideo", "-pix_fmt", "rgba", "-"]
 
     def _decode(self, index: int) -> np.ndarray:
@@ -255,8 +264,8 @@ class BackendSource(Source):
         return await self.opened().frames_async(start, count)
 
 
-def _probe(ffmpeg: str, path: Path) -> tuple[int, int, float, int]:
-    """Width, height, frame rate and frame count of the first video stream in *path*."""
+def _probe(ffmpeg: str, path: Path) -> tuple[int, int, float, int, str | None]:
+    """Width, height, frame rate, frame count and the decoder that keeps alpha (or None) of the first video stream."""
     try:
         done = run_tree([ffmpeg, "-hide_banner", "-nostdin", "-i", str(path)], timeout=PROBE_TIMEOUT)
     except subprocess.TimeoutExpired as error:
@@ -271,7 +280,12 @@ def _probe(ffmpeg: str, path: Path) -> tuple[int, int, float, int]:
     length = DURATION_RE.search(info)
     seconds = (int(length.group(1)) * SECONDS_PER_HOUR + int(length.group(2)) * SECONDS_PER_MINUTE
                + float(length.group(3))) if length else 0.0
-    return int(size.group(1)), int(size.group(2)), fps, max(int(round(seconds * fps)), 0)
+    stream = info[size.start():]
+    following = stream.find("Stream #", 1)
+    stream = stream if following < 0 else stream[:following]
+    codec = STREAM_CODEC_RE.search(stream)
+    decoder = ALPHA_DECODERS.get(codec.group(1)) if codec and ALPHA_MODE_RE.search(stream) else None
+    return int(size.group(1)), int(size.group(2)), fps, max(int(round(seconds * fps)), 0), decoder
 
 
 def _rgba(frame: Any) -> np.ndarray:

@@ -98,31 +98,6 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
                        profile=None if target is None else target.data)
 
 
-def _exact_plates(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,
-                  target: Any) -> np.ndarray:
-    """*separated* with every pixel fully covered by an ink or profile color set to that color's press ink.
-
-    A second render draws each such color as a stand-in sRGB value; a pixel showing a stand-in there and the
-    color's preview in *rendered* is that color alone, while edges, blends and translucent pixels keep their
-    separation.
-    """
-    from ...._internal._codecs._rgba import to_uint8
-    from ...._internal._color._icc_output import press_values
-    from ...._internal._color._sentinels import device_sentinels
-
-    with device_sentinels([document.root]) as table:
-        if table is None:
-            return separated
-        stand_ins = to_uint8(document.rasterize(**options))
-    exact = np.array(separated)
-    for number, color in table.colors.items():
-        code = np.array([number >> 16, (number >> 8) & 0xFF, number & 0xFF], np.uint8)
-        covered = (stand_ins[..., :3] == code).all(axis=-1) & (rendered[..., :3] == color.uint8[:3]).all(axis=-1)
-        if covered.any():
-            exact[covered] = np.clip(np.rint(np.array(press_values(color, target)) * 255.0), 0, 255).astype(np.uint8)
-    return exact
-
-
 def read_tiff(data: bytes) -> Document:
     """A TIFF image as a document holding one embedded ``<image>`` at its pixel size.
 
@@ -166,3 +141,28 @@ class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRI
     def recognizes(self, data: bytes) -> bool:
         """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""
         return data[:4] in TIFF_MAGICS
+
+
+def _exact_plates(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,
+                  target: Any) -> np.ndarray:
+    """*separated* with every pixel fully covered by an ink or profile color set to that color's press ink.
+
+    A second render draws each such color as a stand-in sRGB value; a pixel showing a stand-in there and the
+    color's preview in *rendered* is that color alone, while edges, blends and translucent pixels keep their
+    separation.
+    """
+    from ...._internal._codecs._rgba import to_uint8
+    from ...._internal._color._icc_output import press_values
+    from ...._internal._color._sentinels import device_sentinels
+
+    with device_sentinels([document.root]) as table:
+        if table is None:
+            return separated
+        stand_ins = to_uint8(document.rasterize(**options))
+    exact = np.array(separated)
+    for number, color in table.colors.items():
+        code = np.array([number >> 16, (number >> 8) & 0xFF, number & 0xFF], np.uint8)
+        covered = (stand_ins[..., :3] == code).all(axis=-1) & (rendered[..., :3] == color.uint8[:3]).all(axis=-1)
+        if covered.any():
+            exact[covered] = np.clip(np.rint(np.array(press_values(color, target)) * 255.0), 0, 255).astype(np.uint8)
+    return exact

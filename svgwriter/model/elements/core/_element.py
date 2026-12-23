@@ -28,6 +28,7 @@ from ._forward import forward_common
 from ._linking import Linking
 from ._order import DrawingOrder
 from ._query import Queryable
+from ._spelled import overwritten, parameters, python_property, repeated, respelled
 from ._tree import TreeEditing
 
 if TYPE_CHECKING:
@@ -60,15 +61,11 @@ Examples
 _ABSENT: Any = object()
 
 
-@functools.cache
-def _shortcut(cls: type, name: str) -> bool:
-    """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
-    return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
-
 _RENAMED: Final = {"append": ".add(child)", "extend": ".add_all(children)", "z": ".z_index for the drawing order",
                    "definitions": ".defs", "rgba": ".to_array(alpha=True)",
                    "connector": ".line(a, b) or .path(a, b, kind=) to join two elements"}
 """Former element methods and properties, with what to write instead."""
+
 
 class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable, Linking):
     """Base class for every SVG element.
@@ -92,6 +89,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     ------
     UnknownKeywordError
         If a keyword is not a known SVG attribute.
+    TypeError
+        If a keyword spells the attribute of a parameter another way (``stdDeviation=`` where the class takes
+        ``std_deviation=``), two keywords set one attribute, or an ``attributes=`` entry is one a parameter
+        writes over; the message names the parameter to use.
 
     See Also
     --------
@@ -160,7 +161,11 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         self.parent: Element | None
         if id is not None:
             self.id = id
+        known = parameters(type(self))
         for name, value in (attributes or {}).items():
+            parameter = None if name.startswith("{") else known.defaulted.get(svg_name(name))
+            if parameter is not None:
+                raise overwritten(type(self), name, value, parameter)
             self.set(name, value)
         if "attrs" in extra:
             raise TypeError(f"{type(self).__name__}() takes attributes={{...}} for custom attributes (formerly attrs=)")
@@ -168,20 +173,30 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             self.z_index = extra.pop("z_index")  # type: ignore[assignment]
         if "z" in extra and not self._z_attribute:
             raise TypeError(f"{type(self).__name__}() takes z_index= for the drawing order (z is the light position of fePointLight and feSpotLight)")
-        for name in extra:
+        given: dict[str, str] = {}
+        for name, value in extra.items():
             key = svg_name(name)
+            named = known.names.get(key)
+            if named is not None and name not in named:
+                raise respelled(type(self), name, value, min(named))
+            if given.setdefault(key, name) != name:
+                raise repeated(type(self), given[key], name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):
                 raise UnknownKeywordError(type(self).__name__, name, type(self))
         self._assign(**extra)
         self.add_all(children)
 
     def __getattr__(self, name: str) -> AttrValue:
-        """Any SVG attribute by its Python name: ``el.stroke_width``, ``el.view_box``."""
+        """Any SVG attribute by its Python name: ``el.stroke_width``, ``el.view_box``; ``el.viewBox`` reads the
+        ``view_box`` property, as ``el.viewBox = ...`` sets it."""
         if name.startswith("__") or name.startswith("_") and not name.endswith("_") or name in INSTANCE_FIELDS:
             raise AttributeError(name)
         if name in _RENAMED and not (name == "z" and self._z_attribute):
             raise AttributeError(f"{type(self).__name__} has no {name!r}; use {_RENAMED[name]}", name=name, obj=self)
         key = svg_name(name)
+        routed = python_property(type(self), key)
+        if routed is not None and routed != name:
+            return getattr(self, routed)
         if "attributes" in self.__dict__:
             value = self.get(key, _ABSENT)
             if value is not _ABSENT:
@@ -208,6 +223,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if name == "z" and not self._z_attribute:
             raise AttributeError(f"{type(self).__name__} has no 'z'; use .z_index for the drawing order", name=name, obj=self)
         key = svg_name(name)
+        routed = None if hasattr(type(self), name) else python_property(type(self), key)
+        if routed is not None:
+            setattr(self, routed, value)
+            return
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
             _CURRENT[0] = None
@@ -530,6 +549,12 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     def __deepcopy__(self: E, memo: dict[int, object]) -> E:
         return self.clone()
+
+
+@functools.cache
+def _shortcut(cls: type, name: str) -> bool:
+    """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
+    return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
 
 
 def _follow_copy(value: Any, placed: dict[int, Element]) -> Any:

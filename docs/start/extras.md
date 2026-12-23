@@ -91,7 +91,7 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :::
   ::::
 
-- **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, and WOFF2 through brotli.
+- **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, WOFF2 through brotli, and drawing documents whose `@font-face` rules embed WOFF or WOFF2 fonts (as D2 diagrams do).
 
   ::::{tab-set}
   :sync-group: installer
@@ -229,6 +229,27 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
 
   ```console
   $ uv add "pysvgwriter[plot]"
+  ```
+  :::
+  ::::
+
+- **video**: MP4, WebM, MOV and MKV video written and read in Python through [PyAV](https://pyav.basswood-io.com/), for machines without the ffmpeg program ({doc}`../guides/scenes-and-video`). With ffmpeg installed the extra is not needed.
+  **Not in Pyodide**: PyAV has no build there.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[video]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[video]"
   ```
   :::
   ::::

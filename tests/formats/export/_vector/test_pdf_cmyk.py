@@ -111,9 +111,9 @@ def test_gradients_are_separated(cmyk_press):
 def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
     doc = svg.Document(60, 60)
     doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
-                                                   spreadMethod=spread))
+                                                   spread_method=spread))
     doc.circle(30, 30, 20, fill=svg.RadialGradient(svg.Stop(0, "gold"), svg.Stop(1, "teal"), r=0.2,
-                                                   spreadMethod=spread))
+                                                   spread_method=spread))
     data = doc.export("pdf", icc=cmyk_press)
     assert b"/DeviceRGB" not in data and b"/ICCBased" not in data
     assert b"/FunctionType 4" not in data
@@ -125,7 +125,7 @@ def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
 def test_screen_pdf_keeps_reflecting_gradients_as_drawn():
     doc = svg.Document(60, 60)
     doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
-                                                   spreadMethod="reflect"))
+                                                   spread_method="reflect"))
     assert b"/FunctionType 4" in doc.export("pdf")
 
 

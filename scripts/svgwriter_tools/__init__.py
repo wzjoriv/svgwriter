@@ -8,6 +8,7 @@ python scripts/dev.py svgwriter gallery
 python scripts/dev.py svgwriter formats [--format pdf --format tikz] [--out build/formats]
 python scripts/dev.py svgwriter signatures write|check
 python scripts/dev.py svgwriter component-names write|check
+python scripts/dev.py svgwriter order check|write [PATHS...]
 python scripts/dev.py svgwriter demo-notebooks build|check
 python scripts/dev.py svgwriter typing sources [--update] | stubs
 python scripts/dev.py svgwriter inkscape-install [--dry-run] [--target DIR]
@@ -185,6 +186,31 @@ def component_names(action: str = typer.Argument(..., help="write: regenerate; c
             raise typer.Exit(1)
     else:
         raise typer.BadParameter("write or check")
+
+
+@app.command()
+def order(action: str = typer.Argument(..., help="check: list modules out of order; write: reorder them."),
+          paths: list[Path] | None = typer.Argument(None, help="Files or folders; the svgwriter package when omitted.")) -> None:
+    """Put each module's public names first and its private helpers last, keeping what import time needs above."""
+    from ._order import OrderError, check, write
+
+    if action == "write":
+        try:
+            for path in write(paths):
+                typer.echo(f"wrote {path}")
+        except OrderError as error:
+            typer.echo(f"refused: {error}", err=True)
+            raise typer.Exit(1) from error
+    elif action == "check":
+        found = check(paths)
+        for finding in found:
+            typer.echo(str(finding))
+        if found:
+            typer.echo("run: python scripts/dev.py svgwriter order write", err=True)
+            raise typer.Exit(1)
+        typer.echo("modules are in order")
+    else:
+        raise typer.BadParameter("use write or check", param_hint="ACTION")
 
 
 @app.command("inkscape-menus")

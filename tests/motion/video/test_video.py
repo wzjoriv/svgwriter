@@ -391,8 +391,7 @@ def test_gif_without_ffmpeg_uses_the_built_in_encoder(tmp_path, monkeypatch) -> 
     assert out.read_bytes()[:6] == b"GIF89a"
 
 
-def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+def test_other_formats_still_need_ffmpeg(bare) -> None:
     with pytest.raises(svg.errors.FFmpegNotFoundError):
         svg.Document(20, 10).to_video(fps=4, duration=0.5)
     with pytest.raises(ValueError, match="not one of"):

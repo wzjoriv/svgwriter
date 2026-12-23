@@ -358,6 +358,7 @@ __all__ = [
     "TIMELINE_ROWS",
     "TIMELINE_WIDTH",
     "TIMEOUT_SECONDS",
+    "TIMEOUT_VARIABLE",
     "TIME_SCALE",
     "TRANSFORM_3D_DATA",
     "TRANSFORM_ANIMATIONS",
@@ -751,6 +752,9 @@ MERMAID: Final = "mmdc"
 LATEX: Final = "latex"
 DVISVGM: Final = "dvisvgm"
 TIMEOUT_SECONDS: Final = 60
+"""Seconds an external diagram or math tool may run before it is stopped, unless set otherwise."""
+TIMEOUT_VARIABLE: Final = "SVGWRITER_TOOL_TIMEOUT"
+"""Environment variable with the seconds external tools may run, for every call that does not pass ``timeout=``."""
 ENGINES: Final = ("auto", "tex", "ziamath", "mathtext")
 LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n"
                          r"\usepackage{{amsmath,amssymb}}" "\n"
@@ -841,8 +845,9 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
-"""The ops module behind each element method that the model layer reaches by name (DESIGN/structure.md rule 5)."""
+OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset",
+                                         "css_filters": "svgwriter.ops._filters._css_functions"})
+"""The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"

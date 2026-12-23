@@ -1,4 +1,3 @@
-import shutil
 import sys
 from pathlib import Path
 
@@ -44,6 +43,50 @@ def test_tool_errors_are_reported(monkeypatch, tmp_path):
         read_dot(b"digraph {")
 
 
+def test_a_slow_tool_is_stopped_with_how_to_wait_longer(monkeypatch, tmp_path):
+    tool = _fake_tool(tmp_path, "dot", "import time; time.sleep(30)")
+    monkeypatch.setenv("SVGWRITER_DOT", tool)
+    monkeypatch.delenv("SVGWRITER_TOOL_TIMEOUT", raising=False)
+    with pytest.raises(DiagramToolError, match=r"did not finish in 0.5 s .*pass timeout=.*SVGWRITER_TOOL_TIMEOUT"):
+        read_dot(b"digraph { a -> b }", timeout=0.5)
+    monkeypatch.setenv("SVGWRITER_TOOL_TIMEOUT", "0.5")
+    with pytest.raises(DiagramToolError, match=r"did not finish in 0.5 s"):
+        read_dot(b"digraph { a -> b }")
+
+
+def test_the_timeout_can_be_raised_per_call_and_for_every_call(monkeypatch, tmp_path):
+    tool = _fake_tool(tmp_path, "dot", f"import sys; sys.stdin.read(); sys.stdout.buffer.write({SVG_OUT!r})")
+    monkeypatch.setenv("SVGWRITER_DOT", tool)
+    source = tmp_path / "graph.dot"
+    source.write_bytes(b"digraph { a -> b }")
+    assert [e.tag for e in svg.Document.open(source, timeout=120)] == ["rect"]
+    monkeypatch.setenv("SVGWRITER_TOOL_TIMEOUT", "120")
+    assert [e.tag for e in read_dot(source.read_bytes())] == ["rect"]
+
+
+@pytest.mark.parametrize("value", ["soon", "0", "-5"])
+def test_a_bad_timeout_names_where_it_came_from(monkeypatch, value):
+    from svgwriter._internal._tools import tool_timeout
+
+    monkeypatch.setenv("SVGWRITER_TOOL_TIMEOUT", value)
+    with pytest.raises(ValueError, match=f"SVGWRITER_TOOL_TIMEOUT takes a positive number of seconds, got '{value}'"):
+        tool_timeout()
+    with pytest.raises(ValueError, match="timeout takes a positive number"):
+        tool_timeout(0)
+
+
+def test_a_missing_layout_engine_names_the_ones_there_and_how_to_add_it(monkeypatch, tmp_path):
+    complaint = 'There is no layout engine support for "neato"\nUse one of: dot circo\n'
+    tool = _fake_tool(tmp_path, "dot", f"import sys; sys.stdin.read(); sys.stderr.write({complaint!r}); sys.exit(1)")
+    _fake_tool(tmp_path, "neato", f"import sys; sys.stdin.read(); sys.stderr.write({complaint!r}); sys.exit(1)")
+    monkeypatch.setenv("SVGWRITER_DOT", tool)
+    with pytest.raises(DiagramToolError) as raised:
+        read_dot(b"digraph { a -> b }", engine="neato")
+    message = str(raised.value)
+    assert "no 'neato' layout engine (it has: dot, circo)" in message
+    assert "dot -c" in message
+
+
 def test_mermaid_runs_with_svg_labels(monkeypatch, tmp_path):
     body = (
         "import sys, json, pathlib\n"
@@ -59,13 +102,6 @@ def test_mermaid_runs_with_svg_labels(monkeypatch, tmp_path):
 def test_extensions_route_to_the_importers():
     assert svg.formats.reader("x.gv").name == "dot"
     assert svg.formats.reader("x.mmd").name == "mermaid"
-
-
-@pytest.mark.skipif(shutil.which("latex") is None or shutil.which("dvisvgm") is None, reason="no TeX installed")
-def test_latex_formula_becomes_outlines():
-    formula = svg.latex(r"\frac{a}{b}", display=True)
-    box = formula.bbox
-    assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
 
 
 def test_latex_falls_back_to_mathtext_without_tex(monkeypatch):

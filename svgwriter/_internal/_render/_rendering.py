@@ -20,6 +20,7 @@ from .._constants import (
     VISIBILITY,
 )
 from .._generation import frozen_rules
+from .._providers import provider
 from .._tree import replace_in_parent
 from ._conditions import apply_conditions
 from ._instances import expand_uses
@@ -284,6 +285,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     fixed_layouts(copy)
     drop_foreign(copy)
     resolve_styles(copy)
+    provider("css_filters").css_filters(copy)
     if color_layers:
         copy = importlib.import_module(COLOR_GLYPH_PROVIDER).emoji_layers(copy)
     apply_conditions(copy)
