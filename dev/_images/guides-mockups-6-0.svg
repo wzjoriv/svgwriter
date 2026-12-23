@@ -1,76 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="816" height="378" viewBox="-40 -36 816 378" version="1.1">
-  <style type="text/css">.s2bd582_filtered-1{filter:url(#s2bd582_filter3)}</style>
-  <style id="s2bd582_svgwriter-theme" type="text/css">.s2bd582_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
-.s2bd582_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s2bd582_role-frame-screen { fill:#ffffff;stroke:none }
-.s2bd582_role-frame-chrome { fill:#edeeef;stroke:none }
-.s2bd582_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s2bd582_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s2bd582_role-frame-control { fill:#bcbfc2;stroke:none }
-.s2bd582_role-frame-sidebar { fill:#f6f6f7;stroke:none }
-.s2bd582_role-frame-selection { fill:#0f766e;fill-opacity:0.14;stroke:none }
-.s2bd582_role-frame-accent { fill:#0f766e;stroke:none }
-.s2bd582_role-code-gutter { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-highlight { fill:#0f766e;fill-opacity:0.12;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-keyword { fill:#126762;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+  <style type="text/css">.s512d8e_filtered-1{filter:url(#s512d8e_filter3)}</style>
+  <style id="s512d8e_svgwriter-theme" type="text/css">.s512d8e_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s512d8e_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s512d8e_role-frame-screen { fill:#ffffff;stroke:none }
+.s512d8e_role-frame-chrome { fill:#edeeef;stroke:none }
+.s512d8e_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s512d8e_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s512d8e_role-frame-control { fill:#bcbfc2;stroke:none }
+.s512d8e_role-frame-sidebar { fill:#f6f6f7;stroke:none }
+.s512d8e_role-frame-selection { fill:#0f766e;fill-opacity:0.14;stroke:none }
+.s512d8e_role-frame-accent { fill:#0f766e;stroke:none }
+.s512d8e_role-code-gutter { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-highlight { fill:#0f766e;fill-opacity:0.12;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-keyword { fill:#126762;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
 /* theme scopes */
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-screen { fill:#111827;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-chrome { fill:#222937;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-icon { fill:#b0b3ba;color:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-control { fill:#515662;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-sidebar { fill:#19202f;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-selection { fill:#99f6e4;fill-opacity:0.14;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-frame-accent { fill:#99f6e4;stroke:none }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-gutter { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-highlight { fill:#99f6e4;fill-opacity:0.12;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-keyword { fill:#a8f3e5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-string { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-number { fill:#f2cf74;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-function { fill:#b8c3f7;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-operator { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s2bd582_theme-default-dark.s2bd582_theme-default-dark.s2bd582_role-code-punctuation { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-edge { fill:none;stroke:#515662;stroke-width:1px }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-screen { fill:#111827;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-chrome { fill:#222937;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-icon { fill:#b0b3ba;color:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-control { fill:#515662;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-sidebar { fill:#19202f;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-selection { fill:#99f6e4;fill-opacity:0.14;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-frame-accent { fill:#99f6e4;stroke:none }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-gutter { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-highlight { fill:#99f6e4;fill-opacity:0.12;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-keyword { fill:#a8f3e5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-string { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-number { fill:#f2cf74;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-function { fill:#b8c3f7;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-operator { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s512d8e_theme-default-dark.s512d8e_theme-default-dark.s512d8e_role-code-punctuation { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
   <defs>
-    <filter id="s2bd582_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s2bd582_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
-      <feOffset id="s2bd582_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
-      <feColorMatrix id="s2bd582_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="s2bd582_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s2bd582_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="s2bd582_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
-      <feOffset id="s2bd582_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
-      <feFlood id="s2bd582_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="s2bd582_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+    <filter id="s512d8e_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s512d8e_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="s512d8e_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="s512d8e_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="s512d8e_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s512d8e_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s512d8e_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="s512d8e_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="s512d8e_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="s512d8e_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="feComposite2-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <clipPath id="s2bd582_clipPath1">
+    <clipPath id="s512d8e_clipPath1">
       <rect x="0" y="0" width="736" height="298" rx="10"/>
     </clipPath>
-    <clipPath id="s2bd582_clipPath2">
+    <clipPath id="s512d8e_clipPath2">
       <rect x="256" y="74" width="480" height="200"/>
     </clipPath>
-    <symbol id="s2bd582_icon-files-file" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-files-file" viewBox="0 0 24 24">
       <path d="M6.5 3 H14 L19 8 V19.5 a1.5 1.5 0 0 1 -1.5 1.5 H6.5 A1.5 1.5 0 0 1 5 19.5 V4.5 A1.5 1.5 0 0 1 6.5 3 Z"/>
       <path d="M14 3 V8 H19"/>
     </symbol>
-    <symbol id="s2bd582_icon-ui-search" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-ui-search" viewBox="0 0 24 24">
       <path d="M17 10.5 A6.5 6.5 0 0 1 4 10.5 A6.5 6.5 0 0 1 17 10.5"/>
       <path d="M15.25 15.25 L20.5 20.5"/>
     </symbol>
-    <symbol id="s2bd582_icon-files-branch" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-files-branch" viewBox="0 0 24 24">
       <path d="M7 8.5 V15.5 M17 8.5 C17 12.5 7 11.5 7 15.5"/>
       <g>
         <path d="M9.5 6 A2.5 2.5 0 0 1 4.5 6 A2.5 2.5 0 0 1 9.5 6"/>
@@ -78,194 +78,194 @@
         <path d="M9.5 18 A2.5 2.5 0 0 1 4.5 18 A2.5 2.5 0 0 1 9.5 18"/>
       </g>
     </symbol>
-    <symbol id="s2bd582_icon-media-play" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-media-play" viewBox="0 0 24 24">
       <path d="M7.5 4.5 L19 12 L7.5 19.5 Z"/>
     </symbol>
-    <symbol id="s2bd582_icon-ui-settings" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-ui-settings" viewBox="0 0 24 24">
       <path d="M10.42 5.44 L10.77 2.83 L13.23 2.83 L13.58 5.44 L15.53 6.24 L17.61 4.65 L19.35 6.39 L17.76 8.47 L18.56 10.42 L21.17 10.77 L21.17 13.23 L18.56 13.58 L17.76 15.53 L19.35 17.61 L17.61 19.35 L15.53 17.76 L13.58 18.56 L13.23 21.17 L10.77 21.17 L10.42 18.56 L8.47 17.76 L6.39 19.35 L4.65 17.61 L6.24 15.53 L5.44 13.58 L2.83 13.23 L2.83 10.77 L5.44 10.42 L6.24 8.47 L4.65 6.39 L6.39 4.65 L8.47 6.24 Z Z"/>
       <path d="M14.75 12 A2.75 2.75 0 0 1 9.25 12 A2.75 2.75 0 0 1 14.75 12"/>
     </symbol>
-    <clipPath id="s2bd582_clipPath3">
+    <clipPath id="s512d8e_clipPath3">
       <rect x="48" y="38" width="208" height="236"/>
     </clipPath>
-    <symbol id="s2bd582_icon-files-folder" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-files-folder" viewBox="0 0 24 24">
       <path d="M4.5 5 H9.5 L11.5 7.5 H19.5 a1.5 1.5 0 0 1 1.5 1.5 V17.5 a1.5 1.5 0 0 1 -1.5 1.5 H4.5 A1.5 1.5 0 0 1 3 17.5 V6.5 A1.5 1.5 0 0 1 4.5 5 Z"/>
     </symbol>
-    <symbol id="s2bd582_icon-ui-close" viewBox="0 0 24 24">
+    <symbol id="s512d8e_icon-ui-close" viewBox="0 0 24 24">
       <path d="M6 6 L18 18 M18 6 L6 18"/>
     </symbol>
-    <filter id="s2bd582_filter2" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s2bd582_feGaussianBlur3" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur3-out"/>
-      <feOffset id="s2bd582_feOffset3" in="feGaussianBlur3-out" dx="0" dy="1" result="feOffset3-out"/>
-      <feColorMatrix id="s2bd582_feColorMatrix2" in="feOffset3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix2-out"/>
-      <feFlood id="s2bd582_feFlood3" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood3-out"/>
-      <feComposite id="s2bd582_feComposite3" in="feFlood3-out" in2="feColorMatrix2-out" operator="in" result="feComposite3-out"/>
-      <feGaussianBlur id="s2bd582_feGaussianBlur4" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur4-out"/>
-      <feOffset id="s2bd582_feOffset4" in="feGaussianBlur4-out" dx="0" dy="4" result="feOffset4-out"/>
-      <feFlood id="s2bd582_feFlood4" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood4-out"/>
-      <feComposite id="s2bd582_feComposite4" in="feFlood4-out" in2="feOffset4-out" operator="in" result="feComposite4-out"/>
+    <filter id="s512d8e_filter2" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s512d8e_feGaussianBlur3" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur3-out"/>
+      <feOffset id="s512d8e_feOffset3" in="feGaussianBlur3-out" dx="0" dy="1" result="feOffset3-out"/>
+      <feColorMatrix id="s512d8e_feColorMatrix2" in="feOffset3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix2-out"/>
+      <feFlood id="s512d8e_feFlood3" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood3-out"/>
+      <feComposite id="s512d8e_feComposite3" in="feFlood3-out" in2="feColorMatrix2-out" operator="in" result="feComposite3-out"/>
+      <feGaussianBlur id="s512d8e_feGaussianBlur4" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur4-out"/>
+      <feOffset id="s512d8e_feOffset4" in="feGaussianBlur4-out" dx="0" dy="4" result="feOffset4-out"/>
+      <feFlood id="s512d8e_feFlood4" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood4-out"/>
+      <feComposite id="s512d8e_feComposite4" in="feFlood4-out" in2="feOffset4-out" operator="in" result="feComposite4-out"/>
       <feMerge>
         <feMergeNode in="feComposite3-out"/>
         <feMergeNode in="feComposite4-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <clipPath id="s2bd582_clipPath4">
+    <clipPath id="s512d8e_clipPath4">
       <rect x="0" y="0" width="736" height="298" rx="10"/>
     </clipPath>
-    <clipPath id="s2bd582_clipPath5">
+    <clipPath id="s512d8e_clipPath5">
       <rect x="256" y="74" width="480" height="200"/>
     </clipPath>
-    <clipPath id="s2bd582_clipPath6">
+    <clipPath id="s512d8e_clipPath6">
       <rect x="48" y="38" width="208" height="236"/>
     </clipPath>
-    <filter id="s2bd582_filter3" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s2bd582_feGaussianBlur5" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur5-out"/>
-      <feOffset id="s2bd582_feOffset5" in="feGaussianBlur5-out" dx="0" dy="1" result="feOffset5-out"/>
-      <feColorMatrix id="s2bd582_feColorMatrix3" in="feOffset5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix3-out"/>
-      <feFlood id="s2bd582_feFlood5" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood5-out"/>
-      <feComposite id="s2bd582_feComposite5" in="feFlood5-out" in2="feColorMatrix3-out" operator="in" result="feComposite5-out"/>
-      <feGaussianBlur id="s2bd582_feGaussianBlur6" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur6-out"/>
-      <feOffset id="s2bd582_feOffset6" in="feGaussianBlur6-out" dx="0" dy="4" result="feOffset6-out"/>
-      <feFlood id="s2bd582_feFlood6" flood-opacity="0.2" flood-color="#1f2933" class="s2bd582_role-filter-shadow" result="feFlood6-out"/>
-      <feComposite id="s2bd582_feComposite6" in="feFlood6-out" in2="feOffset6-out" operator="in" result="feComposite6-out"/>
+    <filter id="s512d8e_filter3" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s512d8e_feGaussianBlur5" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur5-out"/>
+      <feOffset id="s512d8e_feOffset5" in="feGaussianBlur5-out" dx="0" dy="1" result="feOffset5-out"/>
+      <feColorMatrix id="s512d8e_feColorMatrix3" in="feOffset5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix3-out"/>
+      <feFlood id="s512d8e_feFlood5" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood5-out"/>
+      <feComposite id="s512d8e_feComposite5" in="feFlood5-out" in2="feColorMatrix3-out" operator="in" result="feComposite5-out"/>
+      <feGaussianBlur id="s512d8e_feGaussianBlur6" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur6-out"/>
+      <feOffset id="s512d8e_feOffset6" in="feGaussianBlur6-out" dx="0" dy="4" result="feOffset6-out"/>
+      <feFlood id="s512d8e_feFlood6" flood-opacity="0.2" flood-color="#1f2933" class="s512d8e_role-filter-shadow" result="feFlood6-out"/>
+      <feComposite id="s512d8e_feComposite6" in="feFlood6-out" in2="feOffset6-out" operator="in" result="feComposite6-out"/>
       <feMerge>
         <feMergeNode in="feComposite5-out"/>
         <feMergeNode in="feComposite6-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <clipPath id="s2bd582_clipPath7">
+    <clipPath id="s512d8e_clipPath7">
       <rect x="0" y="0" width="736" height="298" rx="10"/>
     </clipPath>
-    <clipPath id="s2bd582_clipPath8">
+    <clipPath id="s512d8e_clipPath8">
       <rect x="256" y="74" width="480" height="200"/>
     </clipPath>
-    <clipPath id="s2bd582_clipPath9">
+    <clipPath id="s512d8e_clipPath9">
       <rect x="48" y="38" width="208" height="236"/>
     </clipPath>
   </defs>
-  <g svgwriter:color-scheme="dark" class="s2bd582_role-scope s2bd582_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
-    <rect x="0" y="0" width="736" height="298" rx="10" class="s2bd582_role-frame-chrome s2bd582_filtered-1" fill="#edeeef" stroke="none"/>
-    <g clip-path="url(#s2bd582_clipPath7)">
-      <g clip-path="url(#s2bd582_clipPath8)">
-        <rect x="256" y="74" width="480" height="200" class="s2bd582_role-frame-screen" fill="#ffffff" stroke="none"/>
+  <g svgwriter:color-scheme="dark" class="s512d8e_role-scope s512d8e_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="0" y="0" width="736" height="298" rx="10" class="s512d8e_role-frame-chrome s512d8e_filtered-1" fill="#edeeef" stroke="none"/>
+    <g clip-path="url(#s512d8e_clipPath7)">
+      <g clip-path="url(#s512d8e_clipPath8)">
+        <rect x="256" y="74" width="480" height="200" class="s512d8e_role-frame-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(256 74)">
           <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;def fibonacci(n: int) -&gt; list[int]:\n    \&quot;\&quot;\&quot;The first n Fibonacci numbers.\&quot;\&quot;\&quot;\n    numbers = [0, 1]\n    while len(numbers) &lt; n:\n        numbers.append(numbers[-1] + numbers[-2])\n    return numbers[:n]&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:true,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[4,5]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:480.0}" svgwriter:hash="c70c740272b6ff4b">
-            <g class="s2bd582_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+            <g class="s512d8e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
               <rect x="0" y="0" width="480" height="150" fill="none" stroke="none"/>
-              <rect x="0" y="75" width="480" height="21" class="s2bd582_role-code-highlight" fill="#0f766e" fill-opacity="0.12" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
-              <rect x="0" y="96" width="480" height="21" class="s2bd582_role-code-highlight" fill="#0f766e" fill-opacity="0.12" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
-              <text x="20.4287" y="27.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">1</text>
-              <text x="33.0718" y="27.4" xml:space="preserve"><tspan class="s2bd582_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">def</tspan> <tspan class="s2bd582_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">fibonacci</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>n<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">:</tspan> <tspan class="s2bd582_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">int</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan> <tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-&gt;</tspan> <tspan class="s2bd582_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">list</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s2bd582_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">int</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]:</tspan></text>
-              <text x="20.4287" y="48.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">2</text>
-              <text x="33.0718" y="48.4" xml:space="preserve">    <tspan class="s2bd582_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">"""The first n Fibonacci numbers."""</tspan></text>
-              <text x="20.4287" y="69.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">3</text>
-              <text x="33.0718" y="69.4" xml:space="preserve">    numbers <tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s2bd582_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">0</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">,</tspan> <tspan class="s2bd582_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan></text>
-              <text x="20.4287" y="90.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">4</text>
-              <text x="33.0718" y="90.4" xml:space="preserve">    <tspan class="s2bd582_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">while</tspan> <tspan class="s2bd582_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">len</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>numbers<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan> <tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">&lt;</tspan> n<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">:</tspan></text>
-              <text x="20.4287" y="111.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">5</text>
-              <text x="33.0718" y="111.4" xml:space="preserve">        numbers<tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">.</tspan>append<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>numbers<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-</tspan><tspan class="s2bd582_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan> <tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">+</tspan> numbers<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s2bd582_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-</tspan><tspan class="s2bd582_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">2</tspan><tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">])</tspan></text>
-              <text x="20.4287" y="132.4" style="text-anchor:end" class="s2bd582_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">6</text>
-              <text x="33.0718" y="132.4" xml:space="preserve">    <tspan class="s2bd582_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">return</tspan> numbers<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[:</tspan>n<tspan class="s2bd582_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan></text>
+              <rect x="0" y="75" width="480" height="21" class="s512d8e_role-code-highlight" fill="#0f766e" fill-opacity="0.12" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+              <rect x="0" y="96" width="480" height="21" class="s512d8e_role-code-highlight" fill="#0f766e" fill-opacity="0.12" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+              <text x="20.4287" y="27.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">1</text>
+              <text x="33.0718" y="27.4" xml:space="preserve"><tspan class="s512d8e_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">def</tspan> <tspan class="s512d8e_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">fibonacci</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>n<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">:</tspan> <tspan class="s512d8e_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">int</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan> <tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-&gt;</tspan> <tspan class="s512d8e_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">list</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s512d8e_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">int</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]:</tspan></text>
+              <text x="20.4287" y="48.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">2</text>
+              <text x="33.0718" y="48.4" xml:space="preserve">    <tspan class="s512d8e_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">"""The first n Fibonacci numbers."""</tspan></text>
+              <text x="20.4287" y="69.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">3</text>
+              <text x="33.0718" y="69.4" xml:space="preserve">    numbers <tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s512d8e_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">0</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">,</tspan> <tspan class="s512d8e_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan></text>
+              <text x="20.4287" y="90.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">4</text>
+              <text x="33.0718" y="90.4" xml:space="preserve">    <tspan class="s512d8e_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">while</tspan> <tspan class="s512d8e_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">len</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>numbers<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan> <tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">&lt;</tspan> n<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">:</tspan></text>
+              <text x="20.4287" y="111.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">5</text>
+              <text x="33.0718" y="111.4" xml:space="preserve">        numbers<tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">.</tspan>append<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>numbers<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-</tspan><tspan class="s512d8e_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan> <tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">+</tspan> numbers<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[</tspan><tspan class="s512d8e_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">-</tspan><tspan class="s512d8e_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">2</tspan><tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">])</tspan></text>
+              <text x="20.4287" y="132.4" style="text-anchor:end" class="s512d8e_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">6</text>
+              <text x="33.0718" y="132.4" xml:space="preserve">    <tspan class="s512d8e_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">return</tspan> numbers<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">[:</tspan>n<tspan class="s512d8e_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">]</tspan></text>
             </g>
           </g>
         </g>
       </g>
       <g>
-        <g class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 49)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.file&quot;,&quot;size&quot;:22.0,&quot;stroke_width&quot;:1.6363636363636365}" svgwriter:hash="49e8b16867ad8efe">
-            <use width="22" height="22" xlink:href="#s2bd582_icon-files-file"/>
+        <g class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 49)">
+            <use width="22" height="22" xlink:href="#s512d8e_icon-files-file"/>
           </g>
         </g>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 93)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.search&quot;,&quot;size&quot;:22.0,&quot;stroke_width&quot;:1.6363636363636365}" svgwriter:hash="49e8b16867ad8efe">
-            <use width="22" height="22" xlink:href="#s2bd582_icon-ui-search"/>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 93)">
+            <use width="22" height="22" xlink:href="#s512d8e_icon-ui-search"/>
           </g>
         </g>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 137)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.branch&quot;,&quot;size&quot;:22.0,&quot;stroke_width&quot;:1.6363636363636365}" svgwriter:hash="49e8b16867ad8efe">
-            <use width="22" height="22" xlink:href="#s2bd582_icon-files-branch"/>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 137)">
+            <use width="22" height="22" xlink:href="#s512d8e_icon-files-branch"/>
           </g>
         </g>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 181)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;media.play&quot;,&quot;size&quot;:22.0,&quot;stroke_width&quot;:1.6363636363636365}" svgwriter:hash="49e8b16867ad8efe">
-            <use width="22" height="22" xlink:href="#s2bd582_icon-media-play"/>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 181)">
+            <use width="22" height="22" xlink:href="#s512d8e_icon-media-play"/>
           </g>
         </g>
-        <rect x="0" y="49" width="2" height="22" class="s2bd582_role-frame-accent" fill="#0f766e" stroke="none"/>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 241)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.settings&quot;,&quot;size&quot;:22.0,&quot;stroke_width&quot;:1.6363636363636365}" svgwriter:hash="49e8b16867ad8efe">
-            <use width="22" height="22" xlink:href="#s2bd582_icon-ui-settings"/>
+        <rect x="0" y="49" width="2" height="22" class="s512d8e_role-frame-accent" fill="#0f766e" stroke="none"/>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="1.6364" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 241)">
+            <use width="22" height="22" xlink:href="#s512d8e_icon-ui-settings"/>
           </g>
         </g>
       </g>
-      <rect x="47" y="38" width="1" height="236" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
-      <g clip-path="url(#s2bd582_clipPath9)">
-        <rect x="48" y="38" width="208" height="236" class="s2bd582_role-frame-sidebar" fill="#f6f6f7" stroke="none"/>
-        <text x="62" y="59.025" style="font-size:11.5px" class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5">FILES</text>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 77)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.folder&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
-            <use width="14" height="14" xlink:href="#s2bd582_icon-files-folder"/>
+      <rect x="47" y="38" width="1" height="236" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
+      <g clip-path="url(#s512d8e_clipPath9)">
+        <rect x="48" y="38" width="208" height="236" class="s512d8e_role-frame-sidebar" fill="#f6f6f7" stroke="none"/>
+        <text x="62" y="59.025" style="font-size:11.5px" class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5">FILES</text>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 77)">
+            <use width="14" height="14" xlink:href="#s512d8e_icon-files-folder"/>
           </g>
         </g>
-        <text x="84" y="88.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">src</text>
-        <rect x="48" y="96" width="208" height="24" class="s2bd582_role-frame-selection" fill="#0f766e" fill-opacity="0.14" stroke="none"/>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 101)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.file&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
-            <use width="14" height="14" xlink:href="#s2bd582_icon-files-file"/>
+        <text x="84" y="88.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">src</text>
+        <rect x="48" y="96" width="208" height="24" class="s512d8e_role-frame-selection" fill="#0f766e" fill-opacity="0.14" stroke="none"/>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 101)">
+            <use width="14" height="14" xlink:href="#s512d8e_icon-files-file"/>
           </g>
         </g>
-        <text x="96" y="112.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">fibonacci.py</text>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 125)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.folder&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
-            <use width="14" height="14" xlink:href="#s2bd582_icon-files-folder"/>
+        <text x="96" y="112.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">fibonacci.py</text>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 125)">
+            <use width="14" height="14" xlink:href="#s512d8e_icon-files-folder"/>
           </g>
         </g>
-        <text x="84" y="136.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">tests</text>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 149)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.file&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
-            <use width="14" height="14" xlink:href="#s2bd582_icon-files-file"/>
+        <text x="84" y="136.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">tests</text>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(74 149)">
+            <use width="14" height="14" xlink:href="#s512d8e_icon-files-file"/>
           </g>
         </g>
-        <text x="96" y="160.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">test_fibonacci.py</text>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 173)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;files.file&quot;,&quot;size&quot;:14.0,&quot;stroke_width&quot;:2.5714285714285716}" svgwriter:hash="686186c14daa3758">
-            <use width="14" height="14" xlink:href="#s2bd582_icon-files-file"/>
+        <text x="96" y="160.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">test_fibonacci.py</text>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 173)">
+            <use width="14" height="14" xlink:href="#s512d8e_icon-files-file"/>
           </g>
         </g>
-        <text x="84" y="184.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">README.md</text>
+        <text x="84" y="184.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">README.md</text>
       </g>
-      <rect x="255" y="38" width="1" height="236" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
+      <rect x="255" y="38" width="1" height="236" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
       <g>
-        <rect x="256" y="73" width="480" height="1" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <rect x="256" y="38" width="168" height="36" class="s2bd582_role-frame-screen" fill="#ffffff" stroke="none"/>
-        <rect x="256" y="38" width="168" height="2" class="s2bd582_role-frame-accent" fill="#0f766e" stroke="none"/>
-        <text x="270" y="60.55" style="font-size:13px" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">fibonacci.py</text>
-        <g class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(400 51)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:10.0,&quot;stroke_width&quot;:3.6}" svgwriter:hash="960a40d81429ba0c">
-            <use width="10" height="10" xlink:href="#s2bd582_icon-ui-close"/>
+        <rect x="256" y="73" width="480" height="1" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
+        <rect x="256" y="38" width="168" height="36" class="s512d8e_role-frame-screen" fill="#ffffff" stroke="none"/>
+        <rect x="256" y="38" width="168" height="2" class="s512d8e_role-frame-accent" fill="#0f766e" stroke="none"/>
+        <text x="270" y="60.55" style="font-size:13px" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">fibonacci.py</text>
+        <g class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+          <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(400 51)">
+            <use width="10" height="10" xlink:href="#s512d8e_icon-ui-close"/>
           </g>
         </g>
-        <rect x="423.5" y="38" width="1" height="36" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <text x="438" y="60.55" style="font-size:13px" class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">README.md</text>
-        <rect x="591.5" y="38" width="1" height="36" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
+        <rect x="423.5" y="38" width="1" height="36" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
+        <text x="438" y="60.55" style="font-size:13px" class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">README.md</text>
+        <rect x="591.5" y="38" width="1" height="36" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
       </g>
       <g>
-        <rect x="0" y="274" width="736" height="1" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <text x="724" y="290.025" style="font-size:11.5px;text-anchor:end" class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">UTF-8</text>
-        <text x="671.4204" y="290.025" style="font-size:11.5px;text-anchor:end" class="s2bd582_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">Python</text>
+        <rect x="0" y="274" width="736" height="1" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
+        <text x="724" y="290.025" style="font-size:11.5px;text-anchor:end" class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">UTF-8</text>
+        <text x="671.4204" y="290.025" style="font-size:11.5px;text-anchor:end" class="s512d8e_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">Python</text>
       </g>
-      <rect x="0" y="37" width="736" height="1" class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none"/>
+      <rect x="0" y="37" width="736" height="1" class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none"/>
       <g>
-        <g class="s2bd582_role-frame-control" fill="#bcbfc2" stroke="none">
+        <g class="s512d8e_role-frame-control" fill="#bcbfc2" stroke="none">
           <circle cx="20" cy="19" r="6"/>
           <circle cx="40" cy="19" r="6"/>
           <circle cx="60" cy="19" r="6"/>
         </g>
-        <text x="368" y="23.55" style="font-size:13px;text-anchor:middle" class="s2bd582_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">numbers</text>
+        <text x="368" y="23.55" style="font-size:13px;text-anchor:middle" class="s512d8e_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">numbers</text>
       </g>
     </g>
-    <rect x="0" y="0" width="736" height="298" rx="10" class="s2bd582_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="0" width="736" height="298" rx="10" class="s512d8e_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>
