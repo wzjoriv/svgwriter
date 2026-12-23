@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import sys
-
 import numpy as np
 import pytest
 
@@ -35,10 +33,6 @@ def _premultiplied(pixels: np.ndarray) -> np.ndarray:
     return np.concatenate([pixels[..., :3] * pixels[..., 3:], pixels[..., 3:]], axis=-1) * 255
 
 
-@pytest.mark.xfail(sys.platform == "darwin", strict=True,
-                   reason="skia's SVG renderer composes the markup's rotate(15 110 90) in float32 itself while the "
-                          "shape painter draws the exact matrix; the rotated mask circle's edge antialiasing follows "
-                          "that rounding, which differs on macOS arm64 (8 levels there, 4 on Linux and Windows)")
 def test_drawing_through_canvaskit_matches_skias_own_renderer(canvaskit: object) -> None:
     ours = _scene().rasterize()
     select("skia")

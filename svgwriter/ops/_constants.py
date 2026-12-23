@@ -46,6 +46,7 @@ __all__ = [
     "GLYPH_CACHE",
     "JOINS",
     "LAYER_TEXT",
+    "MATRIX_ATTRIBUTES",
     "LENGTH_SEARCH_STEPS",
     "LIGATURE_FORMS",
     "LIGHTING",
@@ -140,6 +141,8 @@ CHANNELS: Final = {"R": "kR", "G": "kG", "B": "kB", "A": "kA"}
 """The ``skia.ColorChannel`` member of each ``feDisplacementMap`` channel."""
 CONVOLVE_ORDER: Final = 3
 LAYER_TEXT: Final = "_layer_text"
+MATRIX_ATTRIBUTES: Final = frozenset({"transform", "gradientTransform", "patternTransform"})
+"""Attributes the markup handed to skia's SVG renderer writes as exact ``matrix(...)`` values."""
 EDGE_MODES: Final = {"duplicate": "kClamp", "wrap": "kRepeat", "none": "kDecal"}
 """The ``skia.TileMode`` member of each ``feConvolveMatrix`` edge mode."""
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})
