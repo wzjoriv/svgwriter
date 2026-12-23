@@ -97,11 +97,7 @@ print(palette.primary, palette.on_primary, palette.background)
 ```
 
 ```text
-#0f766e
-```
-
-```text
- #ffffff #ffffff
+#0f766e #ffffff #ffffff
 ```
 
 Everything together on one card: the theme's primary color, its tints, an OKLCH blend and readable labels.
