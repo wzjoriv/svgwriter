@@ -2,9 +2,10 @@
 
 ![The weather app demo's output](../../docs/_static/demos/weather-app.gif)
 
-*Breezely*: a concept for a weather app, shown as three phone screens above two panels, for the made-up coastal
-town of Port Halden and the hills around it. Rain falls under the big icon and the radar's rain cells drift, on
-a seamless loop.
+*Breezely*: a concept for a weather app, shown as three phone screens above two panels, for Lawrence,
+Massachusetts, Lahore, Pakistan or Baní, Peravia, Dominican Republic, with the real towns around each. The weather
+is made-up sample data, in °F for Lawrence and °C for the others. Rain falls under the big icon and the radar's
+rain cells drift, on a seamless loop.
 
 What it shows:
 
@@ -18,13 +19,14 @@ What it shows:
   over the rain as bars on a second axis (`right=`), with a horizontal legend (`components/hourly.py`).
 - The region in 3D (`components/terrain.py`): one `scene3d.surface` height field whose cells take a temperature
   color read from the same colormap (`colormap.at(temperatures)` as `face_colors=`, keyed by a `svg.charts.ColorBar`), a
-  flat sea plane that draws the coastline where it meets the hills, and the towns pinned on the ground with
+  flat sea plane that draws the coastline where it meets the hills (Baní's, on the Caribbean), and the towns pinned on the ground with
   `View3D.project`.
 - `fall` and `drift`, per-frame animations from `animations/`, attached to the rain streaks and the rain cells.
-- The data in `assets/data/`: `hourly.csv`, `daily.csv` and `towns.csv`; every color is a palette entry or role
-  in `theme.toml`.
+- The data in `assets/data/`: `places.csv` (units, details and map settings of each place) and a folder for each
+  place with `hourly.csv`, `daily.csv`, `towns.csv`, `roads.csv` and `cells.csv`; every color is a palette entry or
+  role in `theme.toml`.
 
-Controls (`svgwriter preview` shows them as a form): the `city` on the screens, the `speed` of the rain, and
+Controls (`svgwriter preview` shows them as a form): the `place` on all the screens and panels, the `speed` of the rain, and
 `rain` to stop it moving. The defaults give the sheet `svgwriter build` writes.
 
 Open the notebook, [weather-app.ipynb](weather-app.ipynb), to see the demo step by step with its pictures; run

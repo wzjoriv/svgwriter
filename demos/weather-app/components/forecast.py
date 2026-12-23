@@ -35,8 +35,11 @@ def day_row(row: dict[str, str], *, span: tuple[float, float], colormap: svg.col
                       gap=10, align="center", width=width)
 
 
-def forecast(city: str, days: list[dict[str, str]], *, colormap: svg.colors.Colormap) -> svg.VStack:
-    """The screen's content: a heading, the days in a card with rules between them and a note on the week."""
+def forecast(info: dict[str, str], days: list[dict[str, str]], *, colormap: svg.colors.Colormap) -> svg.VStack:
+    """The screen's content: the place, the days in a card with rules between them and the week's alert.
+
+    *info* is the place's row of ``places.csv``.
+    """
     width, _ = SCREEN
     inner = width - 40
     span = (min(float(row["low"]) for row in days) - 2, max(float(row["high"]) for row in days) + 2)
@@ -47,11 +50,11 @@ def forecast(city: str, days: list[dict[str, str]], *, colormap: svg.colors.Colo
         rows.append(day_row(row, span=span, colormap=colormap, width=inner - 32))
     card = svg.VStack(svg.text("7-DAY FORECAST", font_size=12, letter_spacing=2).as_role("screen.muted"), *rows,
                       gap=9, width=inner, padding=16, corner_radius=22, fill="card")
-    alert = svg.VStack(svg.text("WEEKEND STORMS", font_size=12, letter_spacing=2).as_role("screen.alert"),
-                       svg.text("Thunderstorms likely Sunday afternoon,", font_size=14).as_role("screen.text"),
-                       svg.text("with gusts up to 45 mph along the coast.", font_size=14).as_role("screen.text"),
+    alert = svg.VStack(svg.text(info["alert_title"], font_size=12, letter_spacing=2).as_role("screen.alert"),
+                       svg.text(info["alert_1"], font_size=14).as_role("screen.text"),
+                       svg.text(info["alert_2"], font_size=14).as_role("screen.text"),
                        gap=6, width=inner, padding=16, corner_radius=22, fill="card")
-    heading = svg.VStack(svg.text(city, font_size=26, font_weight="bold").as_role("screen.text"),
-                         svg.text("Warming to 74° by Friday", font_size=15).as_role("screen.muted"), gap=4,
+    heading = svg.VStack(svg.text(info["city"], font_size=26, font_weight="bold").as_role("screen.text"),
+                         svg.text(info["trend"], font_size=15).as_role("screen.muted"), gap=4,
                          align="center")
     return svg.VStack(heading, card, alert, gap=14, align="center", width=width, padding=(64, 20, 0, 20))
