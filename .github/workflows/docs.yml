@@ -1,6 +1,6 @@
 name: Docs
 
-# pull request: build only (warnings are errors).
+# pull request: internal links and anchors checked, then a build only (warnings are errors).
 # push to main: publish to gh-pages /dev/.
 # release published: publish to gh-pages /stable/ and /v<major.minor>/.
 # The gh-pages root redirects to /stable/ (Pages source: the gh-pages branch).
@@ -45,6 +45,8 @@ jobs:
         env:
           UV_SYSTEM_PYTHON: "1"
         run: uv pip install -e ".[docs,test,fonts]"
+      - name: Internal links and anchors
+        run: python -m pytest -q -p no:cacheprovider tests/docs/test_internal_links.py
       - name: Build HTML
         run: sphinx-build -b html -W --keep-going -d docs/_build/doctrees docs docs/_build/html
       - id: series
