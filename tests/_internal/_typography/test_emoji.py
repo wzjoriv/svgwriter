@@ -12,7 +12,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._constants import EMOJI_PROBE
 from svgwriter._internal._render._rendering import renderable_copy
-from svgwriter._internal._typography import _emoji
+from svgwriter._internal._typography import _color_tables, _emoji
 from svgwriter._internal._typography._fonts import color_font, font_for
 from svgwriter.formats.export._exchange import export
 
@@ -29,6 +29,16 @@ PLAIN = "Hello, wörld ✓"
 pytestmark = pytest.mark.skipif(
     not color_font(font_for(EMOJI_PROBE, "sans-serif", 16).getTypeface()),
     reason="no color emoji font installed (Segoe UI Emoji, Apple Color Emoji or fonts-noto-color-emoji)")
+
+
+def _bytes(data: bytes | str) -> bytes:
+    assert isinstance(data, bytes)
+    return data
+
+
+def _text(data: bytes | str) -> str:
+    assert isinstance(data, str)
+    return data
 
 
 def _doc(text: str = LINE, **attributes: Any) -> svg.Document:
@@ -100,7 +110,7 @@ def test_pdf_draws_one_glyph_run_per_emoji(monkeypatch: pytest.MonkeyPatch) -> N
         original(canvas, font, glyphs, offsets, place, paint)
 
     monkeypatch.setattr(_emoji, "draw_glyphs", spy)
-    assert export(_doc(SKIN), "pdf").startswith(b"%PDF")
+    assert _bytes(export(_doc(SKIN), "pdf")).startswith(b"%PDF")
     assert sorted(len(call) for call in calls) == [1, 2]
 
 
@@ -110,15 +120,31 @@ def test_eps_places_masked_images() -> None:
     assert "%%LanguageLevel: 3" in eps
 
 
-def test_tikz_draws_cells_and_keeps_text() -> None:
-    tikz = export(_doc(), "tikz")
-    plain = export(_doc("hi"), "tikz")
+@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+def test_tikz_draws_emoji_layers_and_keeps_text() -> None:
+    tikz = _text(export(_doc(), "tikz"))
+    plain = _text(export(_doc("hi"), "tikz"))
     assert tikz.count("\\path[") > plain.count("\\path[") + len(EMOJI)
+    assert "shading" in tikz
     assert "{hi}" in tikz and SMILE not in tikz
 
 
+def test_tikz_draws_cells_without_fonttools(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
+    tikz = _text(export(_doc(SMILE), "tikz"))
+    assert tikz.count("\\path[") > 20 and "shading" not in tikz
+
+
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
-def test_outline_formats_warn(name: str) -> None:
+def test_outline_formats_draw_emoji_layers(name: str, recwarn: pytest.WarningsRecorder) -> None:
+    drawn, plain = export(_doc(SMILE), name), export(_doc("hi"), name)
+    assert len(drawn) > 3 * len(plain)
+    assert not [w for w in recwarn if "emoji" in str(w.message)]
+
+
+@pytest.mark.parametrize("name", ["dxf", "hpgl"])
+def test_outline_formats_warn_without_fonttools(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
     with pytest.warns(UserWarning, match="color emoji"):
         export(_doc(), name)
 
@@ -129,10 +155,10 @@ def test_outline_formats_silent_without_emoji(recwarn: pytest.WarningsRecorder) 
 
 
 def test_pptx_and_svg_keep_emoji_as_text() -> None:
-    pptx = zipfile.ZipFile(io.BytesIO(export(_doc(), "pptx")))
+    pptx = zipfile.ZipFile(io.BytesIO(_bytes(export(_doc(), "pptx"))))
     slides = "".join(pptx.read(name).decode("utf-8") for name in pptx.namelist() if name.startswith("ppt/slides/"))
     assert SKIN in slides and FAMILY in slides
-    assert SKIN in export(_doc(), "svg")
+    assert SKIN in _text(export(_doc(), "svg"))
 
 
 def test_emoji_images_sit_on_the_baseline() -> None:

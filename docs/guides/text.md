@@ -174,13 +174,49 @@ and Arev changes; the license text ships in the package next to the font files.
 Emoji come from the system's color emoji font (Segoe UI Emoji on Windows, Apple Color Emoji on
 macOS, Noto Color Emoji on Linux). Sequences such as skin tones (👍🏽), families joined with ZWJ
 (👨‍👩‍👧), keycaps (1️⃣) and flags (🇯🇵) are shaped as one user-perceived character, drawn as the
-single glyph the font provides. Color glyphs have no outlines, so each format shows them as well as
-it can.
+single glyph the font provides.
 
 Any font that draws in color counts, not only the system emoji font: COLR, sbix, CBDT and SVG color
 fonts are all shaped per grapheme cluster. A cluster that asks for emoji presentation (variation
 selector 16, a keycap, a ZWJ join or a skin tone) picks the color font even when the text's own family
-has the base character, so 1️⃣ stays one color glyph. The table shows what each format does with them:
+has the base character, so 1️⃣ stays one color glyph.
+
+### Emoji as shapes
+
+`svg.fonts.emoji()` draws emoji as editable shapes: each color layer becomes a path filled with its
+color or gradient, which you can recolor, move or delete like any other path.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(240, 120)
+card = doc.rect(0, 0, 240, 120, rx=16, fill="#fef3c7")
+fox = doc.add(svg.fonts.emoji("🦊", size=72)).place(card.center, at="center")
+fox[0].set("fill", "#94a3b8")                     # recolor one layer
+label = doc.text("fox", font_size=14).place(fox.bottom_center + (0, 4), at="top_center")
+```
+
+What a layer becomes depends on the font's color table:
+
+| Font table | Shapes |
+| --- | --- |
+| COLR version 0 | One path per layer in its palette color. |
+| COLR version 1 | Paths with solid colors, linear and radial gradients; transforms, reused glyphs and clips applied. Sweep gradients become wedges of color (90 per turn); composite modes are drawn with outline operations (`SRC_IN` cuts the source to the backdrop, blend modes draw the source on top). |
+| SVG | The glyph's own SVG elements. |
+| sbix, CBDT (bitmaps) | An image: right look, but not vector-editable. |
+
+Layers drawn in the text color take `color=` (or the group's inherited `color`). With `font=None` the
+installed emoji font is used when it draws vectors (Segoe UI Emoji does). Otherwise, on macOS, where
+Apple Color Emoji is a bitmap font, and on Linux without an emoji font, svgwriter downloads Noto
+Color Emoji once (COLRv1, about 5 MB, SIL Open Font License 1.1) into its cache folder;
+`svg.fonts.emoji_font()` fetches it ahead of time and returns it as a typeface. Once it is cached,
+text also uses it for emoji that no installed font draws in color. Text never downloads by itself.
+Drawing layers as shapes needs fontTools (the `fonts` extra).
+
+`text.glyphs()` gives the same layers for every emoji of a text, next to the outline paths of its
+other characters.
+
+### Emoji in each format
 
 | Format | Emoji |
 | --- | --- |
@@ -188,12 +224,13 @@ has the base character, so 1️⃣ stays one color glyph. The table shows what e
 | PNG, JPEG, WebP, GIF, ICO, video and other rasters | Drawn in color from the emoji font. |
 | PDF | Drawn in color as one glyph each; copy and search give the emoji's characters. |
 | EPS | Embedded as masked images (PostScript level 3). |
-| TikZ | Drawn as small filled pixel cells, since LaTeX cannot typeset color emoji. |
-| PowerPoint | Kept as text in the text boxes; PowerPoint draws them. |
-| DXF, HPGL, G-code, Excalidraw | Skipped with a warning: these formats hold only outlines. |
+| TikZ | Drawn as their color layers (gradients become TikZ shadings); bitmap emoji as small filled pixel cells. |
+| PowerPoint, Excalidraw | Kept as text; the application draws them. |
+| DXF, HPGL, G-code | Drawn as their color layers, each layer an outline in its color. |
 
-`to_path()`, `text_outline()` and boolean operations use outlines, so emoji are left out of them. With
-no color emoji font installed, emoji fall back to whatever font has the characters.
+`to_path()`, `text_outline()`, boolean operations and clipping use each emoji's silhouette, the union
+of its layers' outlines (bitmap emoji have none). A text's `bbox` covers its emoji. Without fontTools,
+outlines leave emoji out with a warning.
 
 ## Typography
 

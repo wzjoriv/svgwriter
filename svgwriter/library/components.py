@@ -113,6 +113,7 @@ if TYPE_CHECKING:
     CodeBlock: type[svgwriter.library.code.CodeBlock]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
+    emoji: svgwriter.library.components.FunctionComponent[..., Any]
     gear: type[svgwriter.library.paths.Gear]
     Gear: type[svgwriter.library.paths.Gear]
     grid: type[svgwriter.model.layout.Grid]

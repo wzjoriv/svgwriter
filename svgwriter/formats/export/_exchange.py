@@ -231,7 +231,7 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
         return FORMATS.reader(format), data
     suffix = Path(path).suffix
     try:
-        named = FORMATS.reader(suffix) if suffix else None
+        named = FORMATS.reader(os.fspath(path)) if suffix else None
     except UnknownNameError:
         named = None
     if named is None:
@@ -241,6 +241,9 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
         return found or FORMATS._identify(data), data
     if named.recognizes(data):
         return named, data
+    plain = FORMATS.reader(suffix)
+    if plain is not named and plain.recognizes(data):
+        return plain, data
     found = FORMATS.detect(data)
     if found is None:
         return named, data

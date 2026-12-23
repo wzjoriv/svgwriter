@@ -48,5 +48,5 @@ def test_the_sprite_extension_selects_the_sprite_format(tmp_path) -> None:
 
 
 def test_several_documents_to_a_single_page_format_point_to_the_multi_page_ones(tmp_path) -> None:
-    with pytest.raises(ValueError, match=r"the png format holds one document; .*multi-page format: pdf, pptx, sprite"):
+    with pytest.raises(ValueError, match=r"the png format holds one document; .*multi-page format: drawio, pdf, pptx, sprite"):
         svg.Document.save_all([_icon("a", "shape"), _icon("b", "shape")], tmp_path / "a.png")

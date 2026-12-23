@@ -49,6 +49,7 @@ __all__ = [
     "LIGHTING",
     "LIGHT_SOURCES",
     "LUMINANCE_TO_ALPHA",
+    "MARKUP_PARSER",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
     "MISSING_GLYPH",
@@ -228,3 +229,5 @@ ROUGHEN_FIT: Final = (8.0, 24.0)
 """Fractions of an outline's size that cap ``roughen``'s piece and wobble: at most 1/8 and 1/24 of it."""
 STAMP_SPACING: Final = 10.0
 """Default distance between ``stamp`` copies, in CSS pixels."""
+MARKUP_PARSER: Final = "svgwriter.formats.io.parser"
+"""The module whose ``parse`` reads SVG markup into elements (the drawings of OpenType ``SVG `` glyphs)."""

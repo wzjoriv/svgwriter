@@ -110,8 +110,8 @@ The [`tutorial/`](https://wzjoriv.github.io/svgwriter/stable/tutorial/) is a cou
 Formats are found by name or file extension: `doc.save("figure.pdf")`, `svg.Document.open("figure.pdf")`,
 `doc.export("eps")` for bytes.
 
-- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
-- **Out only:** Excel.
+- **Both ways:** SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, APNG, ICO, ICNS, PDF, EPS, TikZ, DXF, HPGL, G-code, Excalidraw, draw.io, GeoJSON, WKT, HTML, PowerPoint, Word and video frames.
+- **Out only:** Excel and EMF.
 - **In only:** Markdown, plain text, Graphviz DOT, Mermaid, PlantUML, D2 and LaTeX math (`svg.latex(...)`).
 
 ```python
@@ -120,6 +120,7 @@ doc.save("figure.tex", standalone=True)        # TikZ picture
 doc.save("icon.ico", sizes=(16, 32, 48), padding=4)
 doc.save("sketch.excalidraw")                  # write one, then read it back
 svg.Document.open("sketch.excalidraw").save("sketch.svg")
+doc.save("flow.drawio")                        # editable draw.io cells, connectors glued to shapes
 ```
 
 What each format keeps and its options are in the [Export and import guide](https://wzjoriv.github.io/svgwriter/stable/guides/export.html). Office output needs `pip install "pysvgwriter[office]"`.

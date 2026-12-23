@@ -16,6 +16,7 @@ from ._constants import (
     ARROW_LENGTH,
     ARROW_SPREAD,
     ASCENT,
+    CLIPBOARD_TYPE,
     EXPORT_FAMILIES,
     EXPORT_TOLERANCE,
     FONTS,
@@ -24,6 +25,7 @@ from ._constants import (
     PAGE_KEY,
     ROUND_FRACTION,
     ROUND_RADIUS,
+    SCENE_TYPE,
     SOURCE,
     TRANSPARENT,
 )
@@ -132,7 +134,8 @@ def read_excalidraw(text: str) -> Document:
     Elements become native SVG: rectangles, ellipses, diamonds (polygons),
     lines and arrows (paths with arrowheads), freedraw, text (one ``<text>``
     per line) and embedded images; ``groupIds`` become nested ``<g>``. A scene svgwriter wrote keeps
-    its page (the top-level ``"page"`` entry); any other scene is fitted to its drawing.
+    its page (the top-level ``"page"`` entry); any other scene is fitted to its drawing. The elements
+    Excalidraw copies to the clipboard (``"type": "excalidraw/clipboard"``) read the same way.
 
     Parameters
     ----------
@@ -166,7 +169,7 @@ def read_excalidraw(text: str) -> Document:
     from ....model.elements.structure import A, Group
 
     scene = json.loads(text)
-    if scene.get("type") != "excalidraw":
+    if scene.get("type") not in (SCENE_TYPE, CLIPBOARD_TYPE):
         raise ValueError("not an Excalidraw scene (missing type: excalidraw)")
     files = scene.get("files", {})
     page = scene.get(PAGE_KEY)
@@ -292,6 +295,6 @@ def to_excalidraw(document: Document, *, seed: int = 0, fallback: Fallback = "im
             })
     lost("gradient drawn as its average color", "gradients drawn as their average colors", shaded)
     elements += [_text(run, rng, len(elements) + index) for index, run in enumerate(scene.texts)]
-    return json.dumps({"type": "excalidraw", "version": 2, "source": SOURCE, "elements": elements,
+    return json.dumps({"type": SCENE_TYPE, "version": 2, "source": SOURCE, "elements": elements,
                        "appState": {"viewBackgroundColor": "#ffffff"}, "files": files,
                        PAGE_KEY: {"width": scene.width, "height": scene.height}}, indent=1)

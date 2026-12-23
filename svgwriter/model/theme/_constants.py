@@ -198,8 +198,8 @@ NAME_RE: Final = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:-[A-Za-z][A-Za-z0-9_]*)*")
 HEX_RE: Final = re.compile(r"#[0-9A-Za-z]+")
 COLOR_FUNCTION_RE: Final = re.compile(r"(?:device-cmyk|rgba?|hsla?|hsva?|hwb|lab|lch|oklab|oklch|color)\s*\(", re.I)
 
-FONT_FAMILY: Final = "Helvetica, Arial, sans-serif"
-MONOSPACE_FAMILY: Final = "Consolas, Menlo, monospace"
+FONT_FAMILY: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
+MONOSPACE_FAMILY: Final = "Consolas, Menlo, 'DejaVu Sans Mono', monospace"
 SERIF_FAMILY: Final = "Georgia, 'Times New Roman', serif"
 GEOMETRIC_FAMILY: Final = "Inter, system-ui, sans-serif"
 HANDWRITING_FAMILY: Final = "'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive"

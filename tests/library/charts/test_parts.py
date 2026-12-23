@@ -18,7 +18,7 @@ def _written(element: svg.Element) -> str:
 
 def test_the_ticks_run_over_the_ramps_domain_or_the_one_given() -> None:
     assert texts(svg.charts.ColorBar(HEAT)) == ["-10", "0", "10", "20", "30"]
-    assert texts(svg.charts.ColorBar("viridis", domain=(0, 100), format="{:.0f}%")) == [
+    assert texts(svg.charts.ColorBar("viridis", domain=(0, 100), size=400, format="{:.0f}%")) == [
         "0%", "20%", "40%", "60%", "80%", "100%"]
 
 

@@ -44,7 +44,10 @@ class FontBuilder:
     drawing's ``y=0`` (move it with ``baseline=``), so letters are drawn
     above the baseline at negative y and descenders below it at positive y;
     one drawing unit is ``scale`` font units. The outline is shifted so its
-    left edge sits ``left`` units after the glyph origin.
+    left edge sits ``left`` units after the glyph origin. A drawing with a
+    gradient or several colors becomes a color glyph (COLR layers, version 1
+    when it has gradients); ``color=`` on :meth:`glyph` and :meth:`icon` decides
+    it outright.
 
     Parameters
     ----------
@@ -105,7 +108,7 @@ class FontBuilder:
         self._kerning: dict[tuple[str, str], int] = {}
 
     def glyph(self, char: str, shape: Element | None = None, *, advance: float | None = None, left: float = 0,
-              right: float = 0, baseline: float = 0, scale: float | None = None) -> None:
+              right: float = 0, baseline: float = 0, scale: float | None = None, color: bool | None = None) -> None:
         """Add (or replace) the glyph for one character.
 
         Parameters
@@ -124,6 +127,10 @@ class FontBuilder:
             The drawing y that becomes the baseline. Defaults to 0.
         scale : float, optional
             Font units per drawing unit. Defaults to None, the builder's *scale*.
+        color : bool, optional
+            Keep the drawing's colors as a color glyph (COLR layers). Defaults to None: a drawing with
+            a gradient or more than one color becomes a color glyph, a one-color drawing a plain glyph
+            that takes the text's color. True keeps even one color; False never makes layers.
 
         Raises
         ------
@@ -140,9 +147,9 @@ class FontBuilder:
         """
         if len(char) != 1:
             raise ValueError(f"glyph() takes one character, got {char!r}")
-        self._add(char_name(char), ord(char), shape, advance, left, right, baseline, scale)
+        self._add(char_name(char), ord(char), shape, advance, left, right, baseline, scale, color)
 
-    def icon(self, name: str, shape: Element, *, size: float | None = None) -> str:
+    def icon(self, name: str, shape: Element, *, size: float | None = None, color: bool | None = None) -> str:
         """Add an icon on the next free private-use code point (U+E000 upward, in call order).
 
         The drawing is scaled to fit the em (ascent plus descent, or *size*)
@@ -157,6 +164,9 @@ class FontBuilder:
             The drawing, in any coordinates.
         size : float, optional
             The icon's box in font units. Defaults to None, ascent plus descent.
+        color : bool, optional
+            Keep the drawing's colors as a color glyph, as in :meth:`glyph`. Defaults to None (a drawing
+            with a gradient or several colors keeps them).
 
         Returns
         -------
@@ -179,7 +189,7 @@ class FontBuilder:
         middle = (self.info.ascent - self.info.descent) / 2
         baseline = (bounds.y + bounds.height / 2 if bounds else 0) + middle / fit
         side = (box - (bounds.width if bounds else 0) * fit) / 2
-        self._add(glyph_name, codepoint, shape, box, side, side, baseline, fit)
+        self._add(glyph_name, codepoint, shape, box, side, side, baseline, fit, color)
         self._icons[name] = glyph_name
         return chr(codepoint)
 
@@ -402,9 +412,9 @@ class FontBuilder:
         return name
 
     def _add(self, name: str, codepoint: int, shape: Element | None, advance: float | None, left: float,
-             right: float, baseline: float, scale: float | None) -> None:
+             right: float, baseline: float, scale: float | None, color: bool | None = None) -> None:
         factor = self.scale if scale is None else scale
-        self._glyphs[name] = place(name, codepoint, shape, advance, left, right, baseline, factor)
+        self._glyphs[name] = place(name, codepoint, shape, advance, left, right, baseline, factor, color)
 
     def _records(self) -> list[GlyphRecord]:
         return base_records(self.info, set(self._glyphs)) + list(self._glyphs.values())

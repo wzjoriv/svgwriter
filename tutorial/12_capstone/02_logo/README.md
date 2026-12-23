@@ -112,8 +112,8 @@ if __name__ == "__main__":
     logo(stride=True).save("02_logo-stride.svg")
     light = logo()
     for size in (16, 32, 48, 64, 128, 256, 512, 1024):
-        light.save(f"02_logo-{size}.png", pixels=size, padding=PADDING)
+        light.save(f"02_logo-{size}.png", pixels=(size, size), padding=PADDING)
     light.save("02_favicon.ico", padding=PADDING, sizes=(16, 32, 48))
     light.save("02_logo.icns", padding=PADDING)
-    light.save("02_apple-touch-icon.png", padding=PADDING, pixels=180, background=svg.themes.get("light").palette.primary)
+    light.save("02_apple-touch-icon.png", padding=PADDING, pixels=(180, 180), background=svg.themes.get("light").palette.primary)
 ```

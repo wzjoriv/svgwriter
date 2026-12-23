@@ -201,6 +201,10 @@ __all__ = [
     "MARKED_TOGETHER",
     "MARKER_CLIP_ID",
     "MARKER_DEFAULT_SIZE",
+    "HEAD_OUTLINES",
+    "HEAD_ENDS",
+    "HEAD_TOLERANCE",
+    "AUTO_ORIENTS",
     "MARKER_FREE",
     "MARKER_PROPERTIES",
     "MARKER_SHORTHAND",
@@ -264,6 +268,15 @@ __all__ = [
     "RENDER_LANGUAGE",
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
+    "SUGGESTIONS",
+    "MEMBER_HINTS",
+    "METHOD_HINTS",
+    "LIST_ALL_NAMES",
+    "ENTRY_POINT_PREFIX",
+    "INTERPOLATOR_LIBRARY",
+    "FILTER_LIBRARY",
+    "PATH_EFFECT_LIBRARY",
+    "COLOR_GLYPH_PROVIDER",
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
@@ -438,7 +451,7 @@ OUTLINE: Final = "#1e1e1e"
 GHOST: Final = "#bbbbbb"
 STROKE: Final = 1.0
 ACCENT: Final = "crimson"
-PREVIEW_FONT: Final = "Helvetica, Arial, sans-serif"
+PREVIEW_FONT: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 LABEL_SIZE: Final = 10.0
 PROFILE_CARD_CHARACTERS: Final = 18
 """Characters of a profile description shown on its catalog card."""
@@ -563,6 +576,18 @@ MARKER_PROPERTIES: Final = ("marker-start", "marker-mid", "marker-end")
 ARROW_HEAD_ROLE: Final = "arrow.head"
 """The theme role of the arrow marker presets' heads."""
 MARKER_DEFAULT_SIZE: Final = 3.0
+HEAD_OUTLINES: Final = {
+    "triangle": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0)),
+    "arrow": ((0.0, 0.0), (1.0, 0.5), (0.0, 1.0), (0.0, 0.75), (0.5, 0.5), (0.0, 0.25)),
+    "diamond": ((0.5, 0.0), (1.0, 0.5), (0.5, 1.0), (0.0, 0.5)),
+}
+"""Polygon markers, as corners in their ``viewBox`` scaled to a unit square, and the line end each one is."""
+HEAD_ENDS: Final = frozenset({"triangle", "arrow"})
+"""Line ends that point along the line, so a marker must turn with it (backwards at the start) to be one."""
+HEAD_TOLERANCE: Final = 1e-3
+"""Largest difference, as a share of the ``viewBox``, between a marker's corner and a line end's."""
+AUTO_ORIENTS: Final = frozenset({"auto", "auto-start-reverse"})
+"""The ``orient`` values of a marker that turns with its line."""
 MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
 PLACED_MARKER: Final = "_placed_marker"
@@ -738,6 +763,9 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
+COLOR_GLYPH_PROVIDER: Final = "svgwriter.ops._text_ops"
+"""The module that draws color glyphs as shapes (``color_group``, ``emoji_layers``) for model and base code,
+imported when a text with emoji is drawn so."""
 MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element", "on", "tween"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""

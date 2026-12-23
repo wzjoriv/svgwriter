@@ -9,7 +9,7 @@ accent = "#db2777"
 on_primary = "=readable({palette.primary})"
 
 [fonts]
-family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"
 
 [roles.line]
 fill = "none"
