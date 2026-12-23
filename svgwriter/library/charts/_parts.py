@@ -8,6 +8,7 @@ import math
 from typing import Any, Literal
 
 from ..._internal._component import component
+from ..._internal._roles import themed_role
 from ...model.color.colormap import as_colormap
 from ...model.elements import Group
 from ...model.elements.core import Element
@@ -27,7 +28,7 @@ from ._constants import (
     TITLE_GAP,
 )
 from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import box, font_size, highlighted, role, series_role, text, text_width
+from ._style import box, font_size, highlighted, series_role, text, text_width
 
 __all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "label_step",
            "rotated_reach"]
@@ -126,9 +127,9 @@ def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, labe
         reach = -outward * grid
         for p in positions:
             mark = Line(p, 0, p, reach) if horizontal else Line(0, p, reach, p)
-            marks.append(role(mark, "chart.grid"))
+            marks.append(themed_role(mark, "chart.grid"))
     if line:
-        marks.append(role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
+        marks.append(themed_role(Line(0, 0, length, 0) if horizontal else Line(0, 0, 0, length), "chart.axis"))
     size = font_size("chart.tick")
     rotated = _rotated(scale, side)
     every = _every(scale, side, rotated, every)
@@ -252,12 +253,12 @@ class Axis(Group):
 def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> Element:
     half = LEGEND_SWATCH / 2
     if shape == "line":
-        return role(Line(x, y, x + LEGEND_SWATCH * LEGEND_LINE, y), series_role(index, "line", highlight))
+        return themed_role(Line(x, y, x + LEGEND_SWATCH * LEGEND_LINE, y), series_role(index, "line", highlight))
     if shape == "dot":
-        return role(Circle(x + half, y, half), series_role(index, "series", highlight))
+        return themed_role(Circle(x + half, y, half), series_role(index, "series", highlight))
     if shape != "square":
         raise ValueError(f"unknown legend swatch {shape!r}: use 'square', 'line' or 'dot'")
-    return role(Rect(x, y - half, LEGEND_SWATCH, LEGEND_SWATCH, rx=2), series_role(index, "series", highlight))
+    return themed_role(Rect(x, y - half, LEGEND_SWATCH, LEGEND_SWATCH, rx=2), series_role(index, "series", highlight))
 
 
 @component("charts.legend")
@@ -352,7 +353,7 @@ class Legend(Group):
             marks.append(text(name, x + self._room(shape), middle, "chart.legend", middle=True))
         return marks
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         entries = self._entries()
         shapes = self._shapes(len(entries))
         width = max(x + self._room(shape) + text_width(name, "chart.legend")
@@ -447,7 +448,7 @@ class ColorBar(Group):
         labels.translate(0, thickness) if horizontal else labels.translate(thickness, 0)
         return [bar, labels]
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         scale, side = self._scale()
         across = float(self.thickness) + axis_space(scale, side, self.label)
         if side == "bottom":
@@ -514,7 +515,7 @@ class Title(Group):
         x = {"start": 0.0, "middle": self._width() / 2, "end": self._width()}[self.text_align]
         return [text(words, x, y, name, self.text_align) for words, name, y in self._lines()]
 
-    def _layout_box(self) -> BBox:
+    def _layout_bbox(self) -> BBox:
         lines = self._lines()
         height = lines[-1][2] + font_size(lines[-1][1]) * 0.25
         return box(self, self._width(), height)

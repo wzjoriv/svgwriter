@@ -63,7 +63,7 @@ if TYPE_CHECKING:
 __all__ = ["AltGlyph", "TextPath"]
 
 
-class TextPath(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, tag="textPath", category=Category.TEXT_CONTENT, content=ContentModel.MIXED):
+class TextPath(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextLength, tag="textPath", category=Category.TEXT_CONTENT, content_model=ContentModel.MIXED):
     """``<textPath>``: text laid out along a path.
 
     Parameters
@@ -223,7 +223,7 @@ class TextPath(XLinkAttributes, PresentationAttributes, ConditionalAttributes, C
         self._assign(start_offset=start_offset, method=method, spacing=spacing)
 
 
-class AltGlyph(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextPositioning, tag="altGlyph", category=Category.TEXT_CONTENT, content=ContentModel.TEXT):
+class AltGlyph(XLinkAttributes, PresentationAttributes, ConditionalAttributes, CoreAttributes, _TextPositioning, tag="altGlyph", category=Category.TEXT_CONTENT, content_model=ContentModel.TEXT):
     """``<altGlyph>``: substitute glyphs for its character data.
 
     Parameters

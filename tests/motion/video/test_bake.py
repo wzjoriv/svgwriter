@@ -216,7 +216,7 @@ class TestScene:
         scene = scene_of(build)
         assert scene.save(tmp_path / "pulse.svg") == tmp_path / "pulse.svg"
         assert 'type="scale"' in (tmp_path / "pulse.svg").read_text(encoding="utf-8")
-        scene.save(tmp_path / "pulse.pptx", ffmpeg="no-such-ffmpeg")
+        scene.save(tmp_path / "pulse.pptx", encoder=svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg"))
         assert (tmp_path / "pulse.pptx").stat().st_size > 0
         assert "animateTransform" in scene._repr_svg_()
 

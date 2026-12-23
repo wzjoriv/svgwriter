@@ -1,5 +1,9 @@
 """
-Backends by name, and the one in use: chosen automatically on first use and cached.
+Drawing backends by name, and the one in use: chosen automatically on first use and cached.
+
+The drawing backends are one capability of the shared platform-backend mechanism
+(:class:`~svgwriter._internal._platform._backends.Backends`): the session setting, the automatic order and
+``svgwriter doctor``'s listing come from there; loading the namespace and binding ``sk`` are drawing's own.
 """
 
 from __future__ import annotations
@@ -9,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Final, NoReturn
 
-from .._registry import Registry
+from .._platform._backends import Backends
 
 __all__ = [
     "AUTOMATIC_ORDER", "BACKENDS", "FEATURE_TITLES", "Backend", "active", "backend_instance", "refuse", "require", "select", "supports",
@@ -53,6 +57,31 @@ class Backend:
     features: frozenset[str]
     title: str
 
+    def supports(self, need: str) -> bool:
+        """Whether the backend has the optional feature *need* (``"pdf"``)."""
+        return need in self.features
+
+
+class DrawingBackends(Backends[Backend]):
+    """The drawing backends: ready means the namespace loads, and the one in use is the one loaded."""
+
+    def ready(self, backend: Backend) -> bool:
+        if not backend.usable():
+            return False
+        try:
+            backend.load("drawing")
+        except ImportError:
+            return False
+        return True
+
+    def in_use(self, need: str | None = None) -> Backend | None:
+        try:
+            active("drawing")
+        except ImportError:
+            return None
+        backend: Backend = _state["backend"]
+        return backend if need is None or backend.supports(need) else None
+
 
 def _builtin_backends() -> None:
     from ._canvaskit import CANVASKIT
@@ -62,24 +91,32 @@ def _builtin_backends() -> None:
         BACKENDS.register(backend)
 
 
-BACKENDS: Final[Registry[Backend]] = Registry("backend", _builtin_backends, adds="the backend registry")
+BACKENDS: Final = DrawingBackends("backend", _builtin_backends, capability="drawing", order=AUTOMATIC_ORDER,
+                                  adds="the backend registry")
 """The drawing backends by name: ``"skia"`` and ``"canvaskit"``."""
 
-_state: dict[str, Any] = {"chosen": None, "namespace": None, "backend": None}
-_on_switch: list[Callable[[], object]] = []
+_state: dict[str, Any] = {"namespace": None, "backend": None}
+
+
+def _forget_loaded() -> None:
+    """Drop the loaded namespace and point every bound module back at a stand-in."""
+    from ._proxy import rebind
+
+    _state["namespace"] = _state["backend"] = None
+    rebind()
+
+
+BACKENDS.on_switch(_forget_loaded)
 
 
 def _resolve(action: str) -> tuple[Backend, Any]:
     """The selected backend and its namespace, or the first automatic one that loads."""
-    chosen = _state["chosen"]
+    chosen = BACKENDS.choice()
     if chosen is not None:
-        backend = BACKENDS.get(chosen)
+        backend = BACKENDS.entry(chosen)
         return backend, backend.load(action)
     errors: list[ImportError] = []
-    for name in AUTOMATIC_ORDER:
-        backend = BACKENDS.get(name)
-        if not backend.usable():
-            continue
+    for backend in BACKENDS.candidates():
         try:
             return backend, backend.load(action)
         except ImportError as error:
@@ -163,7 +200,7 @@ def backend_instance(value: object, name: str) -> bool:
     False
     """
     namespace = _state["namespace"]
-    if namespace is None and _state["chosen"] in (None, SKIA_NAME):
+    if namespace is None and BACKENDS.chosen_name() in (None, SKIA_NAME):
         namespace = sys.modules.get(SKIA_NAME)
     if namespace is None:
         return False
@@ -182,15 +219,7 @@ def select(name: str | None) -> None:
     >>> from svgwriter._internal._backend import select
     >>> select(None)
     """
-    if name is not None:
-        BACKENDS.get(name)
-    _state["chosen"] = name
-    _state["namespace"] = _state["backend"] = None
-    from ._proxy import rebind
-
-    rebind()
-    for forget in _on_switch:
-        forget()
+    BACKENDS.use(name)
 
 
 def on_switch(forget: Callable[[], object]) -> Callable[[], object]:
@@ -219,5 +248,4 @@ def on_switch(forget: Callable[[], object]) -> Callable[[], object]:
     >>> made()
     []
     """
-    _on_switch.append(forget)
-    return forget
+    return BACKENDS.on_switch(forget)

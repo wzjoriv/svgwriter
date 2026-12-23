@@ -3,8 +3,8 @@
 Highlighting goes through Pygments, the optional ``code`` extra (``pip install 'pysvgwriter[code]'``);
 without it code is drawn plain. Token colors are the theme's ``code.*`` roles (``code.keyword``,
 ``code.string``, ``code.comment``, ...), so themes restyle code like any other text. The block is a component
-(``code_block``): a saved file reopens it from its source. :func:`svgwriter.frames.editor` and
-:func:`svgwriter.frames.terminal` draw a window around code.
+(``code_block``): a saved file reopens it from its source. :class:`svgwriter.mockups.Editor` and
+:class:`svgwriter.mockups.Terminal` draw a window around code.
 
 Examples
 --------

@@ -1,5 +1,5 @@
 """
-Writing a project's outputs: pages through the formats, scenes as GIF frames or baked SMIL, video through ffmpeg.
+Writing a project's outputs: pages through the formats, scenes as GIF frames or baked SMIL, video through the video backends.
 
 Still formats (PDF, PNG, ...) show a page or scene once its animations (and a scene's clock) have ended;
 ``seconds = 0`` in the format's options shows the start instead. ``sizes`` in the PNG, JPEG or WebP options
@@ -181,8 +181,11 @@ def _baked(scene: Scene, options: Mapping[str, Any]) -> Document | None:
 
 def _write_scene(scene: Scene, target: Path, format: str, options: Mapping[str, Any]) -> Path:
     if format in VIDEO_FORMATS:
+        if "ffmpeg" in options:
+            raise ProjectError("the output option ffmpeg is now encoder = \"ffmpeg\", with SVGWRITER_FFMPEG naming "
+                               "the program")
         return scene.save(target, fps=options.get("fps"), duration=options.get("duration"),
-                          ffmpeg=options.get("ffmpeg"))
+                          encoder=options.get("encoder"))
     if format in ANIMATED_FORMATS:
         data = _gif(scene, options)
         if data is not None:

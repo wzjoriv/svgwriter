@@ -1,4 +1,4 @@
-"""The parts of the weather app: the icons, the phone frame, the three screens, the hourly chart and the 3D
+"""The parts of the weather app: the icons, the phone mockup, the three screens, the hourly chart and the 3D
 region."""
 
 from .forecast import forecast

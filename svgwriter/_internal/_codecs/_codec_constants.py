@@ -35,6 +35,17 @@ __all__ = [
     "MP4_UINT32_MAX",
     "VP9_SAMPLE_ENTRY",
     "VPCC_CHROMA_420",
+    "MP4_AVC_ENTRIES",
+    "MP4_VIDEO_HANDLER",
+    "MP4_VISUAL_ENTRY",
+    "MP4_VP9_ENTRIES",
+    "VP9_DEEP_PROFILES",
+    "VP9_FRAME_MARKER",
+    "WEBM_AVC_CODEC",
+    "WEBM_DEFAULT_TIMESCALE",
+    "WEBM_LACING",
+    "WEBM_TOP_LEVEL",
+    "WEBM_VIDEO_TRACK",
     "WEBM_BLOCK_TIME_MAX",
     "WEBM_CODECS",
     "WEBM_DOC_READ_VERSION",
@@ -172,9 +183,28 @@ WEBM_IDS: Final = {
     "CueClusterPosition": 0xF1,
     "Cluster": 0x1F43B675, "Timestamp": 0xE7, "SimpleBlock": 0xA3, "BlockGroup": 0xA0, "Block": 0xA1,
     "BlockAdditions": 0x75A1, "BlockMore": 0xA6, "BlockAddID": 0xEE, "BlockAdditional": 0xA5,
-    "ReferenceBlock": 0xFB,
+    "ReferenceBlock": 0xFB, "CodecPrivate": 0x63A2, "BlockDuration": 0x9B,
 }
 """The Matroska element IDs a WebM file uses, with their marker bits, by element name."""
+WEBM_TOP_LEVEL: Final = frozenset({0x114D9B74, 0x1549A966, 0x1654AE6B, 0x1C53BB6B, 0x1F43B675, 0x1254C367,
+                                   0x1043A770, 0x1941A469})
+"""The IDs of the elements directly in a Segment: one ends a cluster of unknown size (as live recordings write)."""
+WEBM_VIDEO_TRACK: Final = 1
+"""``TrackType`` of a video track."""
+WEBM_LACING: Final = 0x06
+"""The lacing bits of a block's flags; laced blocks hold several frames."""
+WEBM_AVC_CODEC: Final = "V_MPEG4/ISO/AVC"
+WEBM_DEFAULT_TIMESCALE: Final = 1_000_000
+"""Nanoseconds per time unit when a file does not say: milliseconds."""
+MP4_VIDEO_HANDLER: Final = b"vide"
+MP4_VISUAL_ENTRY: Final = 78
+"""Bytes of a visual sample entry before its child boxes; width and height are at 24 and 26."""
+MP4_AVC_ENTRIES: Final = frozenset({b"avc1", b"avc3"})
+MP4_VP9_ENTRIES: Final = frozenset({b"vp09"})
+VP9_FRAME_MARKER: Final = 0b10
+"""The two bits a VP9 frame header starts with."""
+VP9_DEEP_PROFILES: Final = 2
+"""VP9 profiles from this one up carry 10 or 12 bits per sample."""
 WEBM_CODECS: Final = {"vp8": "V_VP8", "vp9": "V_VP9"}
 WEBM_DOC_VERSION: Final = 4
 WEBM_DOC_READ_VERSION: Final = 2

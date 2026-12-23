@@ -92,7 +92,7 @@ corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.tips = 7`) and the shape redraws, and a saved file opens as the class
-again ([components](components.md)). Each shape is also an icon in the `shapes.` set (`svg.icon("shapes.heart")`), drawn by the same function ([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
+again ([components](components.md)). Each shape is also an icon in the `shapes.` set (`svg.icon("shapes.heart")`), drawn by the same function ([Shapes, icons, mockups and components](components.md#shapes-icons-mockups-and-components)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
 (and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
 Shapes with a center take short forms: without `cx, cy` they sit at the origin (`star(10)`,

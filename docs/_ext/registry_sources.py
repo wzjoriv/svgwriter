@@ -38,17 +38,23 @@ def _where(registry: Any, name: str, kinds: int) -> str:
     return origin
 
 
-def rows() -> list[tuple[str, int, list[tuple[str, int]]]]:
-    """One row per registry: its kind, its built-in count and the files defining them with their counts."""
+TAGS = ("components", "presets", "effects", "platform")
+"""The registry tags, in the order the table shows them."""
+
+
+def rows() -> list[tuple[str, str, int, list[tuple[str, int]]]]:
+    """One row per registry, grouped by tag: its tag, kind, built-in count and the files defining them with
+    their counts."""
     import svgwriter as svg
 
     out = []
-    for kind in sorted(name for name in dir(svg.registry) if not name.startswith("_")):
-        registry = getattr(svg.registry, kind)
-        names = [name for name in registry.list() if name not in registry.user]
-        kinds = len({type(registry.get(name)) for name in names})
-        files = Counter(_file(_where(registry, name, kinds)) or "(outside svgwriter)" for name in names)
-        out.append((kind, len(names), sorted(files.items())))
+    for tag in TAGS:
+        for kind in svg.registry.list(tag):
+            registry = getattr(svg.registry, kind)
+            names = [name for name in registry.list() if name not in registry.user]
+            kinds = len({type(registry.get(name)) for name in names})
+            files = Counter(_file(_where(registry, name, kinds)) or "(outside svgwriter)" for name in names)
+            out.append((tag, kind, len(names), sorted(files.items())))
     return out
 
 
@@ -62,18 +68,19 @@ class RegistrySources(Directive):
     """``{registry-sources}``: the table, one row per registry."""
 
     def run(self) -> list[nodes.Node]:
-        group = nodes.tgroup(cols=3)
-        for width in (20, 10, 70):
+        group = nodes.tgroup(cols=4)
+        for width in (12, 18, 8, 62):
             group += nodes.colspec(colwidth=width)
         head = nodes.thead()
         row = nodes.row()
-        for title in ("Registry", "Built in", "Defined in"):
+        for title in ("Tag", "Registry", "Built in", "Defined in"):
             row += _cell(nodes.Text(title))
         head += row
         group += head
         body = nodes.tbody()
-        for kind, count, files in rows():
+        for tag, kind, count, files in rows():
             row = nodes.row()
+            row += _cell(nodes.Text(tag))
             row += _cell(nodes.literal("", f"svg.registry.{kind}"))
             row += _cell(nodes.Text(str(count)))
             links: list[nodes.Node] = []

@@ -22,7 +22,7 @@ subpackage can then be reorganized without breaking another. `tests/test_boundar
 
 **Lazy imports.** `import svgwriter` loads the element model and the document only. Heavy namespaces
 (`svg.ops`, `svg.charts`, `svg.geo`, `svg.graphs`, `svg.math`, `svg.path_effects`, `svg.scene3d`,
-`svg.video`, `svg.clipboard`, `svg.widgets`, `svg.icons`, `svg.frames`) and a few names (`svg.Project`, `svg.video.Scene`,
+`svg.video`, `svg.clipboard`, `svg.widgets`, `svg.icons`, `svg.mockups`) and a few names (`svg.Project`, `svg.video.Scene`,
 `svg.Typeface`, `svg.latex`) are imported on first use through the module `__getattr__` in
 `svgwriter/__init__.py` (`_LAZY`); `svg.scene3d` does the same for its own modules. A new heavy namespace
 goes there, not in a top-level import.
