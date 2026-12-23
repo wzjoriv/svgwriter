@@ -167,7 +167,10 @@ Where both exist (`neon`), the effect builds on the filter of that name, adds it
 
 `glass`, `embossed_metal`, `sticker`, `retro_print` and `spotlight_sweep` show what combining buys: each sets paint, a
 stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
-theme roles (`tint=`, `base=`, `ink=`, `color=` override them).
+theme roles (`tint=`, `base=`, `ink=`, `color=` override them). `hologram` (drifting iridescent foil with scan
+lines), `crt` (an old screen's fringes, glow, scan lines and flicker on the element's own colors),
+`paper_cutout` (fibrous colored paper lifted on a fluttering shadow) and `rainbow` (scrolling bands of color)
+are built the same way.
 
 ```python
 looks = svg.Document(640, 120)

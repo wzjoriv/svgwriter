@@ -149,10 +149,14 @@ class _EffectNames(PresetAccessor[R_co]):
     registry = EFFECTS
 
     if TYPE_CHECKING:
+        crt = _preset(_effects.crt)
         fire = _preset(_effects.fire)
+        hologram = _preset(_effects.hologram)
         ice = _preset(_effects.ice)
         metal = _preset(_effects.metal)
         neon = _preset(_effects.neon)
+        paper_cutout = _preset(_effects.paper_cutout)
+        rainbow = _preset(_effects.rainbow)
         smoke = _preset(_effects.smoke)
         snow = _preset(_effects.snow)
         wind = _preset(_effects.wind)
