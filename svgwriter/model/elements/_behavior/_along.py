@@ -416,12 +416,162 @@ class AlongPath:
 
         return self.path_effect.apply(stamp, shape, spacing, offset=offset, orient=orient)  # type: ignore[no-any-return]
 
+    def wiggle(self, wavelength: LengthLike | None = None, amplitude: LengthLike | None = None) -> Path:
+        """This outline as a smooth wave swinging *amplitude* to either side, one swing every *wavelength*.
+
+        Parameters
+        ----------
+        wavelength : float, str or Length, optional
+            Length of one wave along the outline; a closed outline takes a whole number of waves. Defaults to
+            None, 12 CSS pixels.
+        amplitude : float, str or Length, optional
+            How far the wave swings to each side. Defaults to None, 2 CSS pixels.
+
+        Returns
+        -------
+        Path
+            The wavy outline, with this element's presentation attributes.
+
+        See Also
+        --------
+        svgwriter.ops.wiggle : The same effect on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.line(0, 10, 60, 10, stroke="black").wiggle(12, 3).bbox.height
+        6.0
+        """
+        from ....ops import wiggle
+
+        return self.path_effect.apply(wiggle, wavelength, amplitude)  # type: ignore[no-any-return]
+
+    def zigzag(self, wavelength: LengthLike | None = None, amplitude: LengthLike | None = None) -> Path:
+        """This outline as sharp zigzags swinging *amplitude* to either side, one zig and zag every *wavelength*.
+
+        Parameters
+        ----------
+        wavelength : float, str or Length, optional
+            Length of one zig and zag along the outline. Defaults to None, 8 CSS pixels.
+        amplitude : float, str or Length, optional
+            How far each point reaches to the side. Defaults to None, 3 CSS pixels.
+
+        Returns
+        -------
+        Path
+            The zigzag outline, with this element's presentation attributes.
+
+        See Also
+        --------
+        svgwriter.ops.zigzag : The same effect on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.line(0, 10, 60, 10, stroke="black").zigzag(10, 4).bbox.height
+        8.0
+        """
+        from ....ops import zigzag
+
+        return self.path_effect.apply(zigzag, wavelength, amplitude)  # type: ignore[no-any-return]
+
+    def scallop(self, size: LengthLike | None = None, *, inward: bool = False) -> Path:
+        """This outline as a row of half-circle bumps *size* across: a scalloped edge, a cloud, a stamp.
+
+        Parameters
+        ----------
+        size : float, str or Length, optional
+            Width of one scallop along the outline. Defaults to None, 8 CSS pixels.
+        inward : bool, optional
+            Bite the scallops into the shape instead of bulging out. Defaults to False.
+
+        Returns
+        -------
+        Path
+            The scalloped outline, with this element's presentation attributes.
+
+        See Also
+        --------
+        svgwriter.ops.scallop : The same effect on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.rect(0, 0, 40, 40, fill="gold").scallop(10).bbox.width > 40
+        True
+        """
+        from ....ops import scallop
+
+        return self.path_effect.apply(scallop, size, inward=inward)  # type: ignore[no-any-return]
+
+    def sketch(self, passes: int | None = None, deviation: LengthLike | None = None, *, seed: int = 0) -> Path:
+        """This outline drawn over *passes* times by an unsteady hand, each stroke wobbling its own way.
+
+        Parameters
+        ----------
+        passes : int, optional
+            Strokes drawn over each other, at least 1. Defaults to None, 2.
+        deviation : float, str or Length, optional
+            Largest wobble of a stroke. Defaults to None, 1.5 CSS pixels.
+        seed : int, optional
+            Random seed; the same seed draws the same strokes. Defaults to 0.
+
+        Returns
+        -------
+        Path
+            Every stroke in one path, with this element's presentation attributes.
+
+        See Also
+        --------
+        svgwriter.ops.sketch : The same effect on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.circle(20, 20, 15, fill="none", stroke="black").sketch(3, seed=1).tag
+        'path'
+        """
+        from ....ops import sketch
+
+        return self.path_effect.apply(sketch, passes, deviation, seed=seed)  # type: ignore[no-any-return]
+
+    def dotted(self, spacing: LengthLike | None = None, radius: LengthLike | None = None) -> Path:
+        """Round dots every *spacing* along this outline as filled shapes, painted with its stroke.
+
+        Parameters
+        ----------
+        spacing : float, str or Length, optional
+            Distance between dot centers. Defaults to None, 6 CSS pixels.
+        radius : float, str or Length, optional
+            Dot radius. Defaults to None, 1.5 CSS pixels.
+
+        Returns
+        -------
+        Path
+            The dots, filled with this element's stroke paint.
+
+        See Also
+        --------
+        svgwriter.ops.dotted : The same effect on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.line(0, 0, 60, 0, stroke="teal").dotted(10)
+        >>> dots.get("fill"), dots.get("stroke")
+        ('teal', 'none')
+        """
+        from ....ops import dotted
+
+        return self.path_effect.apply(dotted, spacing, radius)  # type: ignore[no-any-return]
+
     @property
     def path_effect(self) -> PathEffects:
         """Path effects for this element's outline; each returns a new ``<path>`` and leaves this one as it is.
 
         ``el.path_effect.roughen(seed=1)`` or, with the name as data, ``el.path_effect("roughen", seed=1)``.
-        The built-in effects are ``roughen``, ``dash``, ``stamp`` and ``taper``; ones registered with
+        The built-in effects are ``roughen``, ``dash``, ``smooth``, ``stamp``, ``taper``, ``wiggle``, ``zigzag``,
+        ``scallop``, ``sketch`` and ``dotted``; ones registered with
         :data:`svgwriter.registry.path_effect` appear too. Effects registered with ``fills=True`` return an
         outline to fill, so the stroke paint becomes the fill.
 

@@ -328,8 +328,8 @@ as it looks here:
   or one function of the position 0..1), filled with the element's stroke paint.
 - `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
 
-Five more redraw the outline in another line style, as presets and `svg.ops` functions (no element methods):
-`el.path_effect.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
+Five more redraw the outline in another line style, each an element method, a preset and an `svg.ops`
+function: `el.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
 into straight zigzags; `scallop(size, inward=)` turns it into a row of half-circle bumps (a cloud, a stamp's
 edge); `sketch(passes, deviation, seed=)` draws it over a few times by an unsteady hand; and
 `dotted(spacing, radius)` puts round dots along it, filled with the stroke paint. A closed outline takes a

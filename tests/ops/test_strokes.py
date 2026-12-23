@@ -87,3 +87,15 @@ def test_lengths_resolve_in_page_units() -> None:
     in_mm = doc.add(svg.line(0, 0, 50, 0, stroke="black").path_effect("zigzag", svg.mm(5), svg.mm(1)))
     plain = doc.add(svg.line(0, 0, 50, 0, stroke="black").path_effect("zigzag", 5, 1))
     assert str(in_mm.d) == str(plain.d)
+
+
+@pytest.mark.parametrize(("name", "args", "kwargs"), [
+    ("wiggle", (12, 3), {}), ("zigzag", (10, 4), {}), ("scallop", (10,), {"inward": True}),
+    ("sketch", (3, 2), {"seed": 4}), ("dotted", (8, 2), {}),
+])
+def test_element_methods_match_the_preset_and_the_function(name: str, args: tuple, kwargs: dict) -> None:
+    card = svg.rect(0, 0, 64, 40, fill="#e0f2fe", stroke="#0369a1")
+    method = getattr(card, name)(*args, **kwargs)
+    assert str(method.d) == str(card.path_effect(name, *args, **kwargs).d)
+    assert str(method.d) == str(getattr(svg.ops, name)(card, *args, **kwargs))
+    assert str(method.d) == str(getattr(card.path_effect, name)(*args, **kwargs).d)

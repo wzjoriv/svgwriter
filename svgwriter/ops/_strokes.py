@@ -226,7 +226,7 @@ def scallop(item: Geometry, size: LengthLike | None = None, *, inward: bool = Fa
     return PathData(" ".join(parts))
 
 
-def sketch(item: Geometry, passes: int = SKETCH_PASSES, deviation: LengthLike | None = None, *,
+def sketch(item: Geometry, passes: int | None = None, deviation: LengthLike | None = None, *,
            seed: int = 0) -> PathData:
     """The outline of *item* drawn over *passes* times by an unsteady hand, each stroke wobbling its own way.
 
@@ -235,7 +235,7 @@ def sketch(item: Geometry, passes: int = SKETCH_PASSES, deviation: LengthLike | 
     item : Element or PathData
         The outline.
     passes : int, optional
-        Strokes drawn over each other, at least 1. Defaults to 2.
+        Strokes drawn over each other, at least 1. Defaults to None, 2.
     deviation : float, str or Length, optional
         Largest wobble of a stroke. Defaults to None, 1.5 CSS pixels.
     seed : int, optional
@@ -264,6 +264,7 @@ def sketch(item: Geometry, passes: int = SKETCH_PASSES, deviation: LengthLike | 
     """
     from ._path_effects import roughen
 
+    passes = SKETCH_PASSES if passes is None else passes
     if passes < 1:
         raise ValueError(f"passes must be at least 1, got {passes}")
     wobble = effect_length(deviation, item, SKETCH_DEVIATION)
