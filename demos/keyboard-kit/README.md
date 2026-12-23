@@ -40,7 +40,7 @@ and layouts.
 Open the notebook, [keyboard-kit.ipynb](keyboard-kit.ipynb), to see the demo step by step with its
 pictures; run it to get a panel for the controls.
 
-```
-svgwriter preview    # the keyboard with its controls, live
-svgwriter build      # output/keyboard-kit.{svg,png}
+```console
+$ svgwriter preview    # the keyboard with its controls, live
+$ svgwriter build      # output/keyboard-kit.{svg,png}
 ```

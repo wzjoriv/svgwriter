@@ -73,7 +73,7 @@ def new(name: str | None, preset: str | None, notebook: bool | None, theme: str 
         theme = ask_theme() if theme is None else theme
         choice = ask_size() if size is None else choice
     created = project.Project.new(name, preset, notebook=bool(notebook), theme=theme, size=choice)
-    click.echo(f"created {created.root}")
+    click.echo(f"created {_shown(created.root)}")
     click.echo(f"next: cd {name} && svgwriter preview")
 
 
@@ -84,7 +84,7 @@ def new(name: str | None, preset: str | None, notebook: bool | None, theme: str 
 def build(formats: tuple[str, ...], path: Path) -> None:
     """Write the project's outputs into its output folder."""
     for written in project.Project.load(path).build(list(formats) or None):
-        click.echo(written)
+        click.echo(_shown(written))
 
 
 @click.command()
@@ -121,3 +121,11 @@ def add_project_commands(app: click.Group) -> None:
     """
     for command in (new, build, presets, preview):
         app.add_command(command)
+
+
+def _shown(path: Path) -> str:
+    """*path* relative to the working folder when it is inside it (as a terminal user typed it), else in full."""
+    try:
+        return str(path.resolve().relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(path)
