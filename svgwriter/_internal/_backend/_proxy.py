@@ -75,7 +75,7 @@ def lazy_backend(namespace: dict[str, Any], action: str) -> Any:
     """
     _BOUND.append((namespace, action))
     loaded = _state["namespace"]
-    if loaded is None and BACKENDS.choice() is None and SKIA_MODULE in sys.modules:
+    if loaded is None and BACKENDS.choice() is None and sys.modules.get(SKIA_MODULE) is not None:
         loaded = active(action)
     return _for_action(loaded, action) if loaded is not None else _Pending(namespace, action)
 

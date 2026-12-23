@@ -910,8 +910,9 @@ class Output:
         """:meth:`save`, without blocking the event loop: the same formats and options.
 
         Outside the browser the file is written on a worker thread. In the browser, where Python has no threads,
-        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
-        encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
+        drawing runs in place: CanvasKit is fetched first when nothing draws yet, and a video (``.mp4``, ``.m4v``,
+        ``.mov``, ``.webm``) awaits the page's WebCodecs encoder, which synchronous :meth:`save` can only wait for
+        through JavaScript Promise Integration.
 
         Parameters
         ----------
@@ -947,6 +948,10 @@ class Output:
         from ..motion.video._rendering import save_video_async, web_video
 
         if format is not None or not _plain_svg(target):
+            if in_browser():
+                from .._internal._backend._canvaskit import load_if_needed
+
+                await load_if_needed()
             exporter = writer(format or target)
             chosen = {**exporter.options_for(format or target), **options}
             if exporter.timed:

@@ -27,7 +27,7 @@ import svgwriter as svg
 ```
 
 svgwriter needs Python 3.10 or newer; everything else it needs installs with it. (The core
-dependencies are skia-python for drawing and text, numpy, uharfbuzz for text shaping, tomlkit, click and
+dependencies are skia-python for drawing and text (everywhere but the browser, see [Pyodide](#pyodide-in-the-browser)), numpy, uharfbuzz for text shaping, tomlkit, click and
 python-lcms2 for color profiles.)
 Nothing else is needed at runtime.
 
@@ -36,14 +36,17 @@ the install commands and what works in the browser:
 
 | Extra | Enables |
 |---|---|
+| `3d` | 3D worlds drawn as vector SVG |
 | `cli` | arrow-key prompts in `svgwriter new` |
+| `clipboard` | `svg.clipboard` on macOS |
+| `code` | syntax highlighting in code blocks |
 | `fonts` | making and subsetting fonts, WOFF2, web fonts in `@font-face` |
 | `geo` | shapely geometries in and out |
 | `graph` | networkx, igraph and rustworkx graphs |
 | `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |
 | `office` | PowerPoint, Word and Excel files |
-| `plot` | matplotlib figures and mathtext |
+| `plot` | matplotlib figures and mathtext, ziaplot plots |
 | `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
 | `widget` | notebook panels (`svg.explore`) |
 
@@ -177,9 +180,45 @@ $ sudo zypper install ffmpeg-7 graphviz texlive-latex texlive-standalone texlive
 Unsupported: skia-python ships no musllinux wheels, so svgwriter cannot be installed there until it
 does. Use a glibc-based image (`debian:stable-slim`, `python:3.13-slim`).
 
-### Pyodide
+### Pyodide (in the browser)
 
-skia-python has no Pyodide build yet, so svgwriter does not run in the browser; external programs are
-never available there. {doc}`extras` marks the extras that need more than a browser offers.
+svgwriter runs in [Pyodide](https://pyodide.org/) 314 or newer, on a web page. Install it with micropip,
+which brings its dependencies along (numpy from Pyodide, uharfbuzz and python-lcms2 as browser wheels):
+
+```python
+import micropip
+await micropip.install("pysvgwriter")
+
+import svgwriter as svg
+```
+
+skia-python has no browser build, so there svgwriter draws through
+[CanvasKit](https://skia.org/docs/user/modules/canvaskit/), Skia compiled for the web. It is fetched from
+jsDelivr (a few megabytes) the first time something is drawn into pixels, not on import; building and saving
+SVG never needs it.
+
+| In the browser | Works |
+|---|---|
+| Building documents, themes, layout and colors, saving SVG | yes |
+| `rasterize()`, saving PNG, JPEG and WebP, filters, path operations | yes, through CanvasKit |
+| Text: measuring, layout, drawing into pixels | yes, with the bundled font and fonts loaded with `await svg.fonts.fetch(url)` ({doc}`../guides/text`); there are no installed fonts |
+| Video: MP4 and WebM | yes, with `await doc.save_async("clip.webm")`, through the browser's WebCodecs encoder |
+| Video: GIF, APNG, numbered PNG frames, animated SVG | yes |
+| `svg.clipboard.copy` | yes, from a click or key press (PNG, HTML, text, and SVG where the browser takes it) |
+| `svg.clipboard.paste` | with `await svg.clipboard.paste_async()`; the browser may ask the user to allow it first ({doc}`../guides/clipboard`) |
+| PDF export | no: save SVG, PNG or JPEG instead |
+| External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the `svgwriter` command | no |
+
+A few steps wait for the page: fetching CanvasKit, encoding MP4 or WebM, and pasting. The asynchronous calls
+(`await doc.save_async(...)`, `await svg.clipboard.paste_async()`) work in every browser; after the first
+`save_async` of a picture, `rasterize()` and `save()` draw synchronously too. Code run with
+`pyodide.runPythonAsync` in a browser with JavaScript Promise Integration (current Chrome and Edge) can also
+use the synchronous calls for all of these, and CanvasKit is then fetched on the first drawing by itself.
+Where neither holds, the error names the asynchronous call to use.
+
+The clipboard needs a page served over HTTPS (or from `localhost`), and a Web Worker has none. To serve
+CanvasKit yourself, load `canvaskit-wasm` 0.42.0 on the page and set `globalThis.CanvasKit` to what
+`CanvasKitInit()` resolves to before drawing. {doc}`extras` marks the extras that need more than a browser
+offers.
 
 For a development install, see {doc}`../contributing`.

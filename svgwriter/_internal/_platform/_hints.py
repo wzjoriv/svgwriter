@@ -53,7 +53,7 @@ def install_hint(name: str, on: System | None = None) -> str:
     """
     on = on or system()
     if on.os == PYODIDE and name in PYODIDE_UNAVAILABLE:
-        return f"{BROWSER_UNAVAILABLE} yet; documents still build and serialize to SVG without it"
+        return f"{BROWSER_UNAVAILABLE}; drawing goes through CanvasKit there, fetched on first use"
     if name in PYTHON_CAPABILITIES:
         return f"pip install {PYTHON_CAPABILITIES[name]['pip']}"
     spec = TOOL_CAPABILITIES[name]
