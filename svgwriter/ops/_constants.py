@@ -26,6 +26,8 @@ __all__ = [
     "CORNER_TOLERANCE",
     "COVERAGE_WHITE",
     "DASH_INTERVALS",
+    "DOT_RADIUS",
+    "DOT_SPACING",
     "DEFAULT_FAMILY",
     "DEFAULT_FONT_SIZE",
     "DEFAULT_STROKE_WIDTH",
@@ -66,6 +68,10 @@ __all__ = [
     "PIXEL_EPSILON",
     "POSITION_TOLERANCE",
     "ROUGHEN_DEVIATION",
+    "SCALLOP_SIZE",
+    "SKETCH_DEVIATION",
+    "SKETCH_PASSES",
+    "SKETCH_SEGMENT",
     "ROUGHEN_FIT",
     "ROUGHEN_SEGMENT",
     "SEARCHABLE_ALPHA",
@@ -80,6 +86,11 @@ __all__ = [
     "SMOOTH_TENSION",
     "TAPER_SAMPLES",
     "TAPER_WIDTHS",
+    "WAVE_SAMPLES",
+    "WIGGLE_AMPLITUDE",
+    "WIGGLE_WAVELENGTH",
+    "ZIGZAG_AMPLITUDE",
+    "ZIGZAG_WAVELENGTH",
     "TRANSFER_CHANNELS",
     "TRANSFER_SHADER",
     "TURBULENCE",
@@ -229,5 +240,22 @@ ROUGHEN_FIT: Final = (8.0, 24.0)
 """Fractions of an outline's size that cap ``roughen``'s piece and wobble: at most 1/8 and 1/24 of it."""
 STAMP_SPACING: Final = 10.0
 """Default distance between ``stamp`` copies, in CSS pixels."""
+WIGGLE_WAVELENGTH: Final = 12.0
+WIGGLE_AMPLITUDE: Final = 2.0
+"""Default ``wiggle`` wave length and swing, in CSS pixels."""
+ZIGZAG_WAVELENGTH: Final = 8.0
+ZIGZAG_AMPLITUDE: Final = 3.0
+"""Default ``zigzag`` length of a zig and zag, and reach to each side, in CSS pixels."""
+WAVE_SAMPLES: Final = 16
+"""Points a ``wiggle`` takes along each wave."""
+SCALLOP_SIZE: Final = 8.0
+"""Default width of a ``scallop``, in CSS pixels."""
+SKETCH_PASSES: Final = 2
+SKETCH_SEGMENT: Final = 10.0
+SKETCH_DEVIATION: Final = 1.5
+"""Default ``sketch`` strokes, their piece length and largest wobble, in CSS pixels."""
+DOT_SPACING: Final = 6.0
+DOT_RADIUS: Final = 1.5
+"""Default ``dotted`` spacing and dot radius, in CSS pixels."""
 MARKUP_PARSER: Final = "svgwriter.formats.io.parser"
 """The module whose ``parse`` reads SVG markup into elements (the drawings of OpenType ``SVG `` glyphs)."""

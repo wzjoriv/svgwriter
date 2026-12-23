@@ -328,6 +328,20 @@ as it looks here:
   or one function of the position 0..1), filled with the element's stroke paint.
 - `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
 
+Five more redraw the outline in another line style, as presets and `svg.ops` functions (no element methods):
+`el.path_effect.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
+into straight zigzags; `scallop(size, inward=)` turns it into a row of half-circle bumps (a cloud, a stamp's
+edge); `sketch(passes, deviation, seed=)` draws it over a few times by an unsteady hand; and
+`dotted(spacing, radius)` puts round dots along it, filled with the stroke paint. A closed outline takes a
+whole number of waves, scallops or dots, so the pattern meets itself:
+
+```python
+cards = svg.Document(width=420, height=80)
+for index, name in enumerate(["wiggle", "zigzag", "scallop", "sketch", "dotted"]):
+    card = svg.rect(12 + index * 82, 15, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
+    cards.add(card.path_effect(name))
+```
+
 ```python
 doc = svg.Document(width=420, height=150)
 doc.add(svg.rect(20, 20, 110, 70, rx=10, fill="#fde68a", stroke="#92400e", stroke_width=2).roughen(seed=2))
