@@ -895,12 +895,12 @@ class Output:
         ...     [page.root.get("width") for page in svg.Document.open_all(path)]
         [10.0, 20.0]
         """
-        from ..formats.export._exchange import read_file
+        from ..formats.export._exchange import read_file, read_path
 
         importer, data = read_file(path, format)
         if importer.page_option is not None:
             options[importer.page_option] = None
-        result = importer.read(data, **options)
+        result = read_path(importer, path, data, **options)
         documents = result if isinstance(result, list) else [result]
         for document in documents:
             document.root._source_path = os.fspath(path)
