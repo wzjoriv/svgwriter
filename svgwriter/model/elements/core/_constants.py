@@ -4,6 +4,7 @@ Constants for the element base: attribute tables, name checks, suggestions and p
 
 from __future__ import annotations
 
+import inspect
 import re
 from typing import Final
 
@@ -16,12 +17,14 @@ __all__ = [
     "CONTAINER_SHORTCUTS",
     "INSTANCE_FIELDS",
     "JOINING",
+    "KEYWORD_KINDS",
     "LAZY_TAGS",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
     "PREVIEW_PADDING",
     "PREVIEW_SCALE",
     "REPR_WIDTH",
+    "SWITCH_ATTRIBUTES",
     "XML_NAME_RE",
 ]
 
@@ -49,9 +52,13 @@ COLOR_OPACITY: Final = {
     "flood-color": "flood-opacity",
 }
 COLOR_ATTRIBUTES: Final = frozenset({*COLOR_OPACITY, "color", "lighting-color"})
+SWITCH_ATTRIBUTES: Final = {"stitchTiles": ("stitch", "noStitch")}
+"""Attributes whose two keywords a bool picks: True writes the first, False the second."""
 XML_NAME_RE: Final = re.compile(r"^[A-Za-z_][\w.\-]*$")
 OPEN_PREFIXES: Final = ("data-", "aria-", "inkscape:", "sodipodi:")
 INSTANCE_FIELDS: Final = frozenset({"attributes", "children", "parent"})
+KEYWORD_KINDS: Final = (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
+"""The parameter kinds a keyword argument can fill."""
 GEOMETRY_PROPERTIES: Final = frozenset({"bbox"})
 """Measurement properties that are also SVG attribute names; elements without geometry raise for them."""
 
