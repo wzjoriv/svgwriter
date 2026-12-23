@@ -60,8 +60,24 @@ def family_css(families: Sequence[object]) -> str:
     >>> family_css(["Inter", "Noto Sans 3", "sans-serif"])
     "Inter, 'Noto Sans 3', sans-serif"
     """
-    return ", ".join(family.svg_value() if hasattr(family, "svg_value") else css_family(str(family))
-                     for family in families)
+    return ", ".join(_family_css(family) for family in families)
+
+
+def family_names(typeface: Any) -> tuple[str, str]:
+    """The family and subfamily of a face: typographic (IDs 16/17), then WWS (21/22), then legacy (1/2)."""
+    data = typeface.getTableData(axis_tag(NAME_TABLE))
+    names = _names(bytes(data)) if data else {}
+    for family_id, subfamily_id in NAME_PAIRS:
+        if names.get(family_id):
+            return names[family_id], names.get(subfamily_id) or REGULAR_SUBFAMILY
+    return typeface.getFamilyName(), REGULAR_SUBFAMILY
+
+
+def face_count(blob: bytes) -> int:
+    """How many faces a font file holds: the collection count of a ``.ttc``/``.otc``, else one."""
+    if blob[:len(COLLECTION_TAG)] != COLLECTION_TAG:
+        return 1
+    return struct.unpack_from(COLLECTION_COUNT, blob, COLLECTION_COUNT_AT)[0]
 
 
 def _decode(platform: int, raw: bytes) -> str:
@@ -83,18 +99,7 @@ def _names(table: bytes) -> dict[int, str]:
     return {name_id: text for name_id, (_, text) in found.items()}
 
 
-def family_names(typeface: Any) -> tuple[str, str]:
-    """The family and subfamily of a face: typographic (IDs 16/17), then WWS (21/22), then legacy (1/2)."""
-    data = typeface.getTableData(axis_tag(NAME_TABLE))
-    names = _names(bytes(data)) if data else {}
-    for family_id, subfamily_id in NAME_PAIRS:
-        if names.get(family_id):
-            return names[family_id], names.get(subfamily_id) or REGULAR_SUBFAMILY
-    return typeface.getFamilyName(), REGULAR_SUBFAMILY
-
-
-def face_count(blob: bytes) -> int:
-    """How many faces a font file holds: the collection count of a ``.ttc``/``.otc``, else one."""
-    if blob[:len(COLLECTION_TAG)] != COLLECTION_TAG:
-        return 1
-    return struct.unpack_from(COLLECTION_COUNT, blob, COLLECTION_COUNT_AT)[0]
+def _family_css(family: object) -> str:
+    """One family in CSS: a font object's own ``svg_value()``, else the name, quoted when CSS needs it."""
+    svg_value = getattr(family, "svg_value", None)
+    return str(svg_value()) if callable(svg_value) else css_family(str(family))

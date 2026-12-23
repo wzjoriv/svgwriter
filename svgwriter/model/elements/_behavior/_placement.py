@@ -549,7 +549,9 @@ def _is_document(target: Any) -> bool:
 def _area(target: Any) -> BBox:
     """A ``viewBox`` as a box, or the page of a document in its user units: its ``viewBox``, or its width
     and height."""
-    box = target if isinstance(target, ViewBox) else target.root.get("viewBox")
+    if isinstance(target, ViewBox):
+        return BBox(target.min_x, target.min_y, target.width, target.height)
+    box = target.root.get("viewBox")
     if box is not None:
         return BBox(box.min_x, box.min_y, box.width, box.height)
     width, height = target.size

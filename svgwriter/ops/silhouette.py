@@ -4,7 +4,7 @@ Silhouettes: the area a drawing paints, its fills and strokes merged, with its e
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from .._internal._backend import lazy_backend
 from ..model.elements import Element, GraphicsContainer, PathOperand
@@ -18,7 +18,7 @@ from .offset import _area, _contours, _depths, _reversed, _to_data
 if TYPE_CHECKING:
     import skia as sk
 
-    from ..types import Geometry
+    from ..types import Cap, Geometry, Join
 else:
     sk = lazy_backend(globals(), "path geometry")
 
@@ -89,8 +89,8 @@ def _painted(element: Element) -> list[PathData]:
 
         width = Length.from_string(element.computed("stroke-width") or 1).to_user_units()
         cap, join = str(element.computed("stroke-linecap")), str(element.computed("stroke-linejoin"))
-        parts.append(stroked(outline, width, cap=cap if cap in CAPS else "butt",
-                             join=join if join in JOINS else "miter"))
+        parts.append(stroked(outline, width, cap=cast("Cap", cap) if cap in CAPS else "butt",
+                             join=cast("Join", join) if join in JOINS else "miter"))
     return parts
 
 
