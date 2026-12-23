@@ -475,8 +475,8 @@
         <article role="main" id="furo-main-content">
           <section id="icons">
 <h1>Icons<a class="headerlink" href="#icons" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code> places one of about seventy built-in icons: weather, interface controls, arrows and the
-<code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
+<p><code class="docutils literal notranslate"><span class="pre">svg.icon(name)</span></code> places one of about three hundred built-in icons, from interface controls, media and devices
+to travel, weather, health and the <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes. Each is drawn on a 24-unit grid with round-capped 2-unit lines in the current color, so
 icons from every set sit together and take their color from wherever they are placed. How icons differ from
 shapes, mockups and layouts is in <a class="reference internal" href="components.html#shapes-icons-mockups-and-components"><span class="std std-ref">Shapes, icons, mockups and components</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -498,10 +498,93 @@ shapes, mockups and layouts is in <a class="reference internal" href="components
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-icons-1-0.svg" />
 </figure>
-<p>Names have a set and a name, joined by a dot: <code class="docutils literal notranslate"><span class="pre">weather.rain</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.search</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows.left</span></code>, <code class="docutils literal notranslate"><span class="pre">shapes.spiral</span></code>.
-The name alone finds an icon when no other icon ends with it, so <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> is
+<p>Names have a set and a name, joined by a dot: <code class="docutils literal notranslate"><span class="pre">weather.rain</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.search</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows.left</span></code>, <code class="docutils literal notranslate"><span class="pre">shapes.spiral</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Set</p></th>
+<th class="head"><p>What is in it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ui</span></code></p></td>
+<td><p>actions and controls: search, settings, lock, filter, sort, link, bookmark, flag, tag, zoom, help</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrows</span></code></p></td>
+<td><p>straight, diagonal and turning arrows, chevrons, sync, swap, expand and collapse</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p>editor buttons: bold, italic, alignment, lists, indents, quote</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">layout</span></code></p></td>
+<td><p>windows, panels, columns, tiles, layers and the window buttons</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">media</span></code></p></td>
+<td><p>the player’s controls, volume, microphone, camera, video, image, music</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">communication</span></code></p></td>
+<td><p>mail, inbox, chat, phone, send, reply, contact, megaphone</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">devices</span></code></p></td>
+<td><p>laptop, phone, tablet, watch, printer, keyboard, battery, network, chip</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">files</span></code></p></td>
+<td><p>pages, folders, archive, clipboard, cloud upload and download, code and its history</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data</span></code></p></td>
+<td><p>database, table and the kinds of chart</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">commerce</span></code></p></td>
+<td><p>cart, bag, card, wallet, receipt, gift, store, price tag, delivery</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">travel</span></code></p></td>
+<td><p>map pin, map, compass, route, vehicles, globe, buildings, luggage, tickets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather</span></code></p></td>
+<td><p>sun, moon, clouds, rain, snow, wind, sunrise, rainbow</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nature</span></code></p></td>
+<td><p>leaf, tree, flower, mountain, flame, water, paw</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">people</span></code></p></td>
+<td><p>a person, a group, adding and removing someone, an identity card</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>clock, calendar, timer, stopwatch, hourglass, alarm, history</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">education</span></code></p></td>
+<td><p>books, graduation cap, flask, atom, light bulb, puzzle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">health</span></code></p></td>
+<td><p>heartbeat, first aid, pill, bandage, hospital</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">social</span></code></p></td>
+<td><p>like, comment, repost, hashtag, trophy, sparkles</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shapes</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> shapes (<a class="reference internal" href="#shapes-as-icons">below</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The name alone finds an icon when no other icon ends with it, so <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;rain&quot;)</span></code> is
 <code class="docutils literal notranslate"><span class="pre">svg.icon(&quot;weather.rain&quot;)</span></code>; a name two icons share raises an error that lists both. A misspelled name
 suggests the closest ones.</p>
+</section>
+<section id="light-dark-and-system">
+<h2>Light, dark and system<a class="headerlink" href="#light-dark-and-system" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">weather.sun</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.moon</span></code> and <code class="docutils literal notranslate"><span class="pre">ui.contrast</span></code> (a circle half solid) make the usual switch between a light
+look, a dark one and following the system:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">112</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">sun</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"sun"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#b45309"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">moon</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"moon"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4338ca"</span><span class="p">))</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">sun</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"contrast"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1f2937"</span><span class="p">))</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">moon</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-icons-2-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-2-0.svg" style="width: 160px;" />
+</a>
+</figure>
 </section>
 <section id="shapes-as-icons">
 <h2>Shapes as icons<a class="headerlink" href="#shapes-as-icons" title="Link to this heading">¶</a></h2>
@@ -516,7 +599,7 @@ while <code class="docutils literal notranslate"><span class="pre">&quot;spiral&
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-3-0.svg" />
 </figure>
 </section>
 <section id="one-symbol-many-placements">
@@ -532,7 +615,7 @@ boxes, layouts, <code class="docutils literal notranslate"><span class="pre">fit
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-icons-3-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-3-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-icons-4-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-4-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>An icon is a placed linked clone (<code class="docutils literal notranslate"><span class="pre">symbol.clone(linked=True)</span></code>); reading a part turns it into an unlinked
@@ -551,13 +634,13 @@ takes any presentation attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-5-0.svg" />
 </figure>
 <p>The lines and the filled shapes are painted <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>, so <code class="docutils literal notranslate"><span class="pre">color=</span></code> colors the whole icon, and an icon
 without a color takes its parent’s. <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> colors the filled shapes too. A theme role that sets <code class="docutils literal notranslate"><span class="pre">color</span></code>
 restyles every icon it is given to.</p>
 <p><code class="docutils literal notranslate"><span class="pre">filled=True</span></code> draws the solid variant: suns, clouds, hearts, stars, the play and pause buttons and more.
-Shapes with a mark inside (<code class="docutils literal notranslate"><span class="pre">ui.info</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.lock</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.location</span></code>) cut the mark out of the solid shape. An icon
+Shapes with a mark inside (<code class="docutils literal notranslate"><span class="pre">ui.info</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.lock</span></code>, <code class="docutils literal notranslate"><span class="pre">travel.location</span></code>) cut the mark out of the solid shape. An icon
 without a solid variant draws its outline.</p>
 </section>
 <section id="named-parts">
@@ -575,8 +658,8 @@ be colored or animated on its own without changing the other placements:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-icons-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-6-1.svg" />
 </figcaption>
 </figure>
 <p>A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (<code class="docutils literal notranslate"><span class="pre">weather.partly_cloudy</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.clouds</span></code>), so a part in
@@ -594,7 +677,7 @@ the point on the vertex and the size in stroke widths (<a class="reference inter
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-icons-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-icons-7-0.svg" />
 </figure>
 </section>
 <section id="your-own-icon">
@@ -614,7 +697,7 @@ shape <code class="docutils literal notranslate"><span class="pre">fill=&quot;cu
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-icons-7-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-7-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-icons-8-0.svg"><img alt="What the code above draws" src="../_images/guides-icons-8-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Start a package’s icon names with the package’s import name (<code class="docutils literal notranslate"><span class="pre">brand.badge</span></code>). A package adds icons for
@@ -679,6 +762,7 @@ everyone who installs it through the <code class="docutils literal notranslate">
             <ul>
 <li><a class="reference internal" href="#">Icons</a><ul>
 <li><a class="reference internal" href="#every-icon">Every icon</a></li>
+<li><a class="reference internal" href="#light-dark-and-system">Light, dark and system</a></li>
 <li><a class="reference internal" href="#shapes-as-icons">Shapes as icons</a></li>
 <li><a class="reference internal" href="#one-symbol-many-placements">One symbol, many placements</a></li>
 <li><a class="reference internal" href="#size-color-and-weight">Size, color and weight</a></li>
