@@ -119,7 +119,7 @@ def sheet(doc: svg.Document) -> svg.Document:
     page = svg.Document(size="a5")
     page.theme = doc.theme
     return print_sheet(page, list(stickers().values()), title=f"{FAMILY} stickers",
-                       note="Cut along the magenta lines on the CutContour layer", columns=3, margin=10, gap=6)
+                       note="Cut along the magenta lines on the CutContour layer", margin=8, gap=4)
 
 
 def app_sticker(name: str) -> Callable[[svg.Document], svg.Document]:

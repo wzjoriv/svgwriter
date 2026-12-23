@@ -51,7 +51,7 @@ def test_the_font_draws_every_emoji_in_color(parts, palette) -> None:
 
 def test_the_print_sheet_keeps_its_cut_lines_on_their_own_layer(parts, palette) -> None:
     stickers = [parts.sticker(row["character"], palette, row["caption"]) for row in STICKERS]
-    page = parts.print_sheet(svg.Document(size="a5"), stickers, title="Pack", note="Cut", columns=3, margin=10, gap=6)
+    page = parts.print_sheet(svg.Document(size="a5"), stickers, title="Pack", note="Cut", margin=8, gap=4)
     layers = {layer.label: layer for layer in page.root.iter() if isinstance(layer, svg.Layer)}
     assert set(layers) == {"Art", "CutContour"}
     cuts = list(layers["CutContour"])
@@ -59,4 +59,16 @@ def test_the_print_sheet_keeps_its_cut_lines_on_their_own_layer(parts, palette) 
     assert all(str(svg.Color.from_string(str(cut.get("stroke"))).space) == "cmyk" for cut in cuts)
     art = [element for element in layers["Art"].iter() if element.get("id", "").startswith("sticker-")]
     for drawing, cut in zip(art, cuts, strict=True):
-        assert cut.bbox.x <= drawing.to_page(drawing.local_bbox.top_left).x
+        assert cut.bbox.x <= drawing.to_page(drawing.local_bbox.top_left).x + 1e-9
+
+
+def test_the_print_sheet_fills_the_page_inside_its_margin(parts, palette) -> None:
+    stickers = [parts.sticker(row["character"], palette, row["caption"]) for row in STICKERS]
+    page = parts.print_sheet(svg.Document(size="a5"), stickers, title="Pack", note="Cut", margin=8, gap=4)
+    cuts = [layer for layer in page.root.iter() if isinstance(layer, svg.Layer) and layer.label == "CutContour"][0]
+    boxes = [cut.bbox for cut in cuts]
+    assert min(box.x for box in boxes) == pytest.approx(8, abs=0.01)
+    assert max(box.x + box.width for box in boxes) == pytest.approx(148 - 8, abs=0.01)
+    assert max(box.y + box.height for box in boxes) <= 210 - 8 + 0.01
+    heights = [box.height for box in boxes]
+    assert min(heights) > 0.6 * max(heights)
