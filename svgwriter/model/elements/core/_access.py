@@ -30,7 +30,7 @@ from ...color import standard_name
 from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
-from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, XML_NAME_RE
+from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, SWITCH_ATTRIBUTES, XML_NAME_RE
 
 _set_item = dict.__setitem__
 
@@ -380,6 +380,8 @@ class AttributeAccess(_Host):
             from ...._internal._typography._shaping import ligature_css
 
             value = ligature_css(value)
+        if isinstance(value, bool) and key in SWITCH_ATTRIBUTES:
+            value = SWITCH_ATTRIBUTES[key][not value]
         check_dimension(key, value)
         if isinstance(value, str) and key in choices():
             value = normalize_choice(self.tag, key, value)

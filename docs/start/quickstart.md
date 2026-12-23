@@ -16,7 +16,8 @@ doc.save("hello.svg")
 
 Every SVG element is a class (`svg.Circle`) with a lowercase alias (`svg.circle`). Documents and groups
 have shortcuts (`doc.circle(...)`) that build, add and return the element. Keyword arguments are SVG
-attributes in Python spelling: `stroke_width` is `stroke-width`, `class_` is `class`. Points such as
+attributes in Python spelling: `stroke_width` is `stroke-width`, `class_` is `class`, `view_box` is `viewBox`
+(an SVG spelling such as `viewBox=` raises a `TypeError` naming the keyword to use). Points such as
 `sky.center` or `sun.top_left` place one element relative to another.
 
 ## Move things

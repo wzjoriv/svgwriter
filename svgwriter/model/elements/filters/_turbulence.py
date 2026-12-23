@@ -221,6 +221,6 @@ class FeTurbulence(FilterPrimitive, tag="feTurbulence"):
             base_frequency=base_frequency,
             num_octaves=num_octaves,
             seed=seed,
-            stitch_tiles="stitch" if stitch_tiles else None,
+            stitch_tiles=stitch_tiles or None,
             type=type,
         )

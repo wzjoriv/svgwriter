@@ -420,7 +420,7 @@ class Output:
         width, height = page.root.get("width"), page.root.get("height")
         result = Document(width, height) if width is not None and height is not None else Document(*page_size(page))
         page_width, page_height = (box.width, box.height) if (box := result.root.view_box) else page_size(result)
-        result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
+        result.add(Image(pixels, 0, 0, page_width, page_height, preserve_aspect_ratio="none"))
         return result
 
     def out_of_gamut(self, icc: IccLike) -> list[tuple[Element, str, Color]]:
