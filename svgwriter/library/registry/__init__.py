@@ -27,10 +27,18 @@ Example
 >>> "lift" in svg.registry.animation.list()
 True
 >>> _ = svg.registry.animation.unregister("lift")
+
+The kinds come in four groups, listed by tag: ``"components"`` (things that reopen as themselves),
+``"presets"`` (ready-made looks and pieces), ``"effects"`` (what changes and moves them) and ``"platform"``
+(files, fonts, colors and rendering):
+
+>>> svg.registry.list("components")
+['component', 'icon']
 """
 
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
@@ -75,6 +83,53 @@ if TYPE_CHECKING:
     clipboard_format: ClipboardFormats
     project_preset: Registry[Preset]
 
+_TAGS: Final = {
+    "components": ("component", "icon"),
+    "presets": ("callout", "colormap", "gradient", "marker", "material", "pattern", "project_preset", "shape",
+                "shape3d", "size", "theme"),
+    "effects": ("animation", "effect", "event", "filter", "interaction", "interpolator", "path_effect"),
+    "platform": ("clipboard_format", "color_space", "converter", "font", "format", "profile", "renderer",
+                 "video_backend"),
+}
+"""The kinds of registry by tag."""
+
+
+def list(tag: str | None = None) -> builtins.list[str]:  # noqa: A001
+    """The kinds of registry, alphabetically: each is ``svg.registry.<kind>``.
+
+    Parameters
+    ----------
+    tag : str, optional
+        Only the kinds with this tag: ``"components"``, ``"presets"``, ``"effects"`` or ``"platform"``.
+        Defaults to None, every kind.
+
+    Returns
+    -------
+    list of str
+        The kind names.
+
+    Raises
+    ------
+    UnknownNameError
+        If *tag* is not one of the four.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.registry.list("effects")[:3]
+    ['animation', 'effect', 'event']
+    >>> len(svg.registry.gradient.list()) > 0
+    True
+    """
+    if tag is None:
+        return sorted(kind for kinds in _TAGS.values() for kind in kinds)
+    if tag not in _TAGS:
+        from ..._internal._errors import UnknownNameError
+
+        raise UnknownNameError(f"unknown registry tag {tag!r}; the tags are {', '.join(map(repr, _TAGS))}")
+    return sorted(_TAGS[tag])
+
+
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
@@ -102,6 +157,7 @@ __all__ = [
     "icon",
     "interaction",
     "interpolator",
+    "list",
     "marker",
     "material",
     "path_effect",
