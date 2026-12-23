@@ -1,7 +1,8 @@
 """
-A stand-in for Pyodide on CPython, behind the ``pyodide`` fixture: ``sys.platform`` reads ``emscripten``, and ``js``
-and ``pyodide.ffi`` are fakes a test fills in (``js.navigator``, ``js.VideoEncoder``, ...). Promises are Python
-awaitables; ``run_sync`` runs them when the test says JavaScript Promise Integration is on.
+A stand-in for Pyodide on CPython, behind the ``pyodide`` fixture: ``sys.platform`` reads ``emscripten``, PyAV is
+hidden as Pyodide has no build of it, and ``js`` and ``pyodide.ffi`` are fakes a test fills in (``js.navigator``,
+``js.VideoEncoder``, ...). Promises are Python awaitables; ``run_sync`` runs them when the test says JavaScript
+Promise Integration is on.
 """
 
 from __future__ import annotations
@@ -15,6 +16,9 @@ from typing import Any
 import pytest
 
 from svgwriter._internal._platform import System, _capabilities, _hints, _system
+
+NO_PYODIDE_BUILD = ("av",)
+"""Native packages installed here that Pyodide has no build of, hidden so the backends choose as in the browser."""
 
 
 class JsNull:
@@ -66,6 +70,8 @@ def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
     monkeypatch.setitem(sys.modules, "js", js)
     monkeypatch.setitem(sys.modules, "pyodide", package)
     monkeypatch.setitem(sys.modules, "pyodide.ffi", ffi)
+    for native in NO_PYODIDE_BUILD:
+        monkeypatch.setitem(sys.modules, native, None)
     pyodide = System("pyodide", None, "Pyodide", None, None)
     for module in (_capabilities, _hints):
         monkeypatch.setattr(module, "system", lambda: pyodide)
