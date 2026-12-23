@@ -31,6 +31,7 @@ if TYPE_CHECKING:
 if TYPE_CHECKING:
     import svgwriter
     import svgwriter.library.charts
+    import svgwriter.library.code
     import svgwriter.library.components
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
@@ -84,7 +85,12 @@ if TYPE_CHECKING:
         """The built-in components under ``frames.``."""
 
         browser: svgwriter.library.components.FunctionComponent[..., Any]
+        editor: svgwriter.library.components.FunctionComponent[..., Any]
+        laptop: svgwriter.library.components.FunctionComponent[..., Any]
         phone: svgwriter.library.components.FunctionComponent[..., Any]
+        tablet: svgwriter.library.components.FunctionComponent[..., Any]
+        terminal: svgwriter.library.components.FunctionComponent[..., Any]
+        window: svgwriter.library.components.FunctionComponent[..., Any]
 
         def __getattr__(self, name: str) -> Any: ...
 
@@ -103,6 +109,8 @@ if TYPE_CHECKING:
     Callout: type[svgwriter.model.layout.Callout]
     cascade: type[svgwriter.model.layout.Cascade]
     Cascade: type[svgwriter.model.layout.Cascade]
+    code_block: type[svgwriter.library.code.CodeBlock]
+    CodeBlock: type[svgwriter.library.code.CodeBlock]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
     emoji: svgwriter.library.components.FunctionComponent[..., Any]

@@ -70,6 +70,26 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
+- **code**: syntax highlighting for `svg.CodeBlock` and the editor frame ({doc}`../guides/frames`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[code]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[code]"
+  ```
+  :::
+  ::::
+
 - **fonts**: making fonts from drawings and subsetting them ({doc}`../guides/fonts`) through fontTools, and WOFF2 through brotli.
 
   ::::{tab-set}
