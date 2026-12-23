@@ -97,6 +97,8 @@ class Item:
         ``stroke-dashoffset`` in page units.
     shading : Shading or None
         The gradient behind the fill, for formats that can write gradients.
+    stroke_shading : Shading or None
+        The gradient behind the stroke, for formats that can write gradient lines.
     link : str or None
         The ``href`` of the nearest enclosing ``<a>``, for formats that keep links.
     source : Element or None
@@ -133,6 +135,7 @@ class Item:
     dashes: tuple[float, ...]
     dash_offset: float = 0.0
     shading: Shading | None = None
+    stroke_shading: Shading | None = None
     link: str | None = None
     source: Element | None = field(default=None, compare=False, repr=False)
     layer: LayerRef | None = None
@@ -447,6 +450,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     images: list[tuple[int, Any, Any]] = []
     texts: list[Any] = []
     text_at: list[int] = []
+    kept: list[tuple[int, Any, Any, float]] = []
     refs = _layer_refs(root)
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
@@ -456,13 +460,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
             continue
         if keep_text is not None and isinstance(leaf, Text):
-            from ._text_runs import runs_of
-
             placement, opacity = ancestry(leaf, root)
-            with document._prepared():
-                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
-            texts += runs
-            text_at += [len(items)] * len(runs)
+            kept.append((len(items), leaf, view @ placement, opacity))
             continue
         if not isinstance(leaf, PathOperand):
             skipped.append(f"<{leaf.tag}>")
@@ -495,10 +494,19 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 v * stretch for v in (float(p) for p in str(dashes).replace(",", " ").split())),
             dash_offset=_number(leaf, "stroke-dashoffset", 0.0, rules) * stretch,
             shading=_shading(leaf, matrix @ leaf.matrix, rules),
+            stroke_shading=_shading(leaf, matrix @ leaf.matrix, rules, "stroke"),
             link=link,
             source=leaf,
             layer=_layer_of(leaf, refs),
         ))
+    if kept:
+        from ._text_runs import runs_of
+
+        with document._prepared():
+            for at, leaf, placement, opacity in kept:
+                runs = runs_of(leaf, placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+                texts += runs
+                text_at += [at] * len(runs)
     if layers:
         _report_unshaped(document)
     skipped += sorted(effect_owners)
