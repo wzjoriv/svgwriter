@@ -130,3 +130,21 @@ def test_laying_out_a_document_reads_its_faces_once(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(_embedded, "_faces", lambda root: calls.append(root) or read(root))
     svg.ops.settle(doc.root)
     assert len([root for root in calls if root is doc.root]) == 1
+
+
+def test_faces_are_read_again_only_after_the_tree_changes(monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._typography import _embedded
+
+    doc = svg.Document(200, 200)
+    stack = doc.add(svg.VStack(svg.text("one"), svg.text("two")))
+    calls = []
+    read = _embedded._read_faces
+    monkeypatch.setattr(_embedded, "_read_faces", lambda root: calls.append(root) or read(root))
+    for _ in range(5):
+        stack.bbox  # noqa: B018
+    assert len(calls) == 1
+    doc.add_style(f'@font-face {{ font-family: "{FAMILY}"; src: url({_data_url()}) }}')
+    stack.bbox  # noqa: B018
+    assert len(calls) == 2
+    with document_fonts(doc.root):
+        assert FAMILY.lower() in document_faces().families

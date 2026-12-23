@@ -19,12 +19,14 @@ from typing import TYPE_CHECKING, Any
 
 from .._backend import lazy_backend
 from .._constants import FONT_CACHE
+from .._generation import generation
 from ._font_constants import (
     BASE64_MARKER,
     DATA_URI,
     FACE_DESCRIPTOR,
     FACE_RULE,
     FACE_SOURCE,
+    FACES_KEPT,
     FILE_URL,
     STYLES,
     WEB_FONT_TAGS,
@@ -51,9 +53,9 @@ class DocumentFaces:
 
 NO_FACES: DocumentFaces = DocumentFaces()
 DOCUMENT_FACES: ContextVar[DocumentFaces | None] = ContextVar("svgwriter_document_faces", default=None)
+"""The faces of the document being drawn; None outside :func:`document_fonts`."""
 FACES_ROOT: ContextVar[Element | None] = ContextVar("svgwriter_document_faces_root", default=None)
 """The root whose faces are in effect, so a nested block for it does not read its style sheets again."""
-"""The faces of the document being drawn; None outside :func:`document_fonts`."""
 
 
 def document_faces() -> DocumentFaces:
@@ -160,6 +162,17 @@ def _unpacked(blob: bytes) -> bytes | None:
 
 
 def _faces(root: Element) -> DocumentFaces:
+    """The faces of *root*'s style sheets, read again only once the tree has changed."""
+    marker = generation()
+    kept = root.__dict__.get(FACES_KEPT)
+    if kept is not None and kept[0] is marker:
+        return kept[1]
+    faces = _read_faces(root)
+    root.__dict__[FACES_KEPT] = (marker, faces)
+    return faces
+
+
+def _read_faces(root: Element) -> DocumentFaces:
     from ...model.elements.structure import StyleTag
 
     source = root.__dict__.get("_source_path")

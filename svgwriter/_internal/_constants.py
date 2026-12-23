@@ -5,11 +5,13 @@ Namespaces, defaults, unit conversion factors and shared tables.
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 from types import MappingProxyType
 from typing import Final
 
 __all__ = [
     "ACCENT",
+    "BUILD_EPOCH",
     "SCRUB_AXIS",
     "SCRUB_BEGIN",
     "SCRUB_DURATION",
@@ -29,6 +31,8 @@ __all__ = [
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
     "UI_TONES",
+    "UNSHAPED_EMOJI_BITMAP",
+    "UNSHAPED_EMOJI_NO_FONTTOOLS",
     "ROLE_FILTER_KEY",
     "RESHAPED_KEY",
     "MULTI_ROWS",
@@ -564,6 +568,11 @@ EMOJI_PROBE: Final = "\U0001f600"
 EMOJI_PIXELS_PER_EM: Final = 72
 EMOJI_CELL_LEVELS: Final = 16
 COLOR_GLYPH_TABLES: Final = ("COLR", "sbix", "CBDT", "SVG ")
+UNSHAPED_EMOJI_BITMAP: Final = ("their font draws them as bitmaps; a vector emoji font such as "
+                                "svg.fonts.emoji_font() draws them as shapes")
+"""Why outlines leave out emoji of a bitmap font (``sbix``, ``CBDT``); the loss lists the fonts."""
+UNSHAPED_EMOJI_NO_FONTTOOLS: Final = "drawing them as shapes needs fontTools: pip install 'pysvgwriter[fonts]'"
+"""Why outlines leave out emoji when fontTools is not installed."""
 LATIN_EXTENDED_ADDITIONAL: Final = 0x1E00
 DEFAULT_MITER_LIMIT: Final = 4.0
 ANCHOR_SHIFT: Final = {"start": 0.0, "middle": 0.5, "end": 1.0}
@@ -845,7 +854,7 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset",
+OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
@@ -1073,3 +1082,5 @@ CALLOUT_SHAPE: Final = "speech"
 SHOUT_SPIKES: Final = 16
 BOX_BLUR_SIGMA: Final = 4.0
 GAUSSIAN_REACH: Final = 3
+BUILD_EPOCH: Final = datetime(1980, 1, 1, tzinfo=timezone.utc)
+"""The time stamped on reproducible files when ``SOURCE_DATE_EPOCH`` is not set: the earliest a zip entry can hold."""

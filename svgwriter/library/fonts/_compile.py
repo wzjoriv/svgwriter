@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ..._internal import _platform
+from ..._internal._stamp import build_time
 from ...model.pathdata import PathData
 from ._constants import (
     CUBIC_TO_QUADRATIC_ERROR,
@@ -102,6 +103,11 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
     ImportError
         If fontTools (or brotli for ``woff2``) is missing.
 
+    Notes
+    -----
+    The ``head`` table is dated with the build time (``SOURCE_DATE_EPOCH`` when set, else 1980-01-01), so the
+    same glyphs always compile to the same bytes.
+
     Examples
     --------
     >>> from svgwriter.library.fonts._compile import FontInfo, GlyphRecord, compile_font
@@ -113,6 +119,8 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
         from fontTools.fontBuilder import FontBuilder
     except ImportError as error:
         raise _platform.missing("fonttools", "building fonts") from error
+    from fontTools.misc.timeTools import epoch_diff
+
     from ._color import color_tables
 
     layers, colors, palette, _ = color_tables(glyphs)
@@ -140,7 +148,8 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
         sCapHeight=info.cap_height, sxHeight=info.x_height,
         fsSelection=USE_TYPO_METRICS | (FS_ITALIC if italic else FS_REGULAR), achVendID="NONE",
     )
-    builder.updateHead(macStyle=MAC_ITALIC if italic else 0)
+    stamp = int(build_time().timestamp()) - epoch_diff
+    builder.updateHead(macStyle=MAC_ITALIC if italic else 0, created=stamp, modified=stamp)
     builder.setupPost(isFixedPitch=0)
     if colors:
         builder.setupCOLR(colors)
@@ -192,6 +201,7 @@ def _setup_kerning(builder: Any, kerning: dict[tuple[str, str], int]) -> None:
 def _serialize(font: Any, file_format: str) -> bytes:
     if file_format in WEB_FLAVORS:
         font.flavor = file_format
+    font.recalcTimestamp = False
     stream = io.BytesIO()
     try:
         font.save(stream)

@@ -19,6 +19,7 @@ if TYPE_CHECKING:
         Direction,
         Display,
         DominantBaseline,
+        FontFamilyLike,
         FontKerning,
         FontStretch,
         FontStyle,
@@ -155,7 +156,7 @@ class StyleKeywords(PresentationKeywords, total=False):
     clip_path: str | Element | None
     mask: str | Element | None
     filter: str | Element | None
-    font_family: str | Typeface | None
+    font_family: FontFamilyLike | None
     font_size: LengthLike | None
     font_weight: str | int | None
     text_anchor: TextAnchor | None

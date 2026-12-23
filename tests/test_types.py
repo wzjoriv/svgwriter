@@ -19,7 +19,7 @@ from svgwriter.model.transform.matrix import Matrix
 ALIASES = {
     "AlphaLike", "Anchor", "GroundShadow", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "DataFrameLike", "TableRows", "TimelineEvents",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
-    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
+    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontFamilyLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",

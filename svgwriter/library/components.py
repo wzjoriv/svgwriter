@@ -125,6 +125,8 @@ if TYPE_CHECKING:
         Button: type[svgwriter.library.ui.Button]
         card: type[svgwriter.library.ui.Card]
         Card: type[svgwriter.library.ui.Card]
+        chat_bubble: type[svgwriter.library.ui.ChatBubble]
+        ChatBubble: type[svgwriter.library.ui.ChatBubble]
         checkbox: type[svgwriter.library.ui.Checkbox]
         Checkbox: type[svgwriter.library.ui.Checkbox]
         divider: type[svgwriter.library.ui.Divider]

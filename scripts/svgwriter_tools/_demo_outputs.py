@@ -12,8 +12,8 @@ import typer
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMOS = ROOT / "demos"
-LIGHT = ("svg", "pdf", "png", "pptx")
-"""Formats small enough to commit; video and GIF stay local."""
+LIGHT = ("svg", "pdf", "png", "pptx", "otf", "ttf", "woff", "woff2")
+"""Formats small enough to commit (pictures, slides and fonts); video and GIF stay local."""
 
 app = typer.Typer(name="demo-outputs", help="The demos' committed outputs (SVG, PDF, PNG, PPTX).",
                   no_args_is_help=True)
@@ -28,7 +28,7 @@ def light_formats(name: str) -> list[str]:
     """The demo's output formats that are committed."""
     import svgwriter as svg
 
-    return [format for format in svg.Project.load(DEMOS / name).config.formats if format in LIGHT]
+    return [format for format in svg.Project.load(DEMOS / name).config.output_formats if format in LIGHT]
 
 
 @app.command()

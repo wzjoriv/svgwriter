@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
@@ -28,9 +29,11 @@ from ._constants import (
     EXPECTED_LOSSES,
     FITS,
     FONT_FOLDER,
+    FONT_FORMATS,
     LAYOUTS,
     MANIFEST,
     OUTPUT_KEYS,
+    PAGE_KEYS,
     PREVIEW_DEBOUNCE_MS,
     PREVIEW_KEYS,
     PROJECT_FORMATS,
@@ -41,7 +44,7 @@ from ._constants import (
     VIDEO_FORMATS,
 )
 
-__all__ = ["PreviewConfig", "ProjectConfig", "check_formats", "check_preview", "check_size",
+__all__ = ["PageOutputs", "PreviewConfig", "ProjectConfig", "check_formats", "check_preview", "check_size",
            "check_themes", "find_manifest", "read_config"]
 
 SizeSpec = str | PageSize | tuple[Length, Length] | None
@@ -91,6 +94,35 @@ class PreviewConfig:
 
 
 @dataclass(frozen=True)
+class PageOutputs:
+    """The outputs of the pages whose names match a pattern, read from an ``[outputs.pages.<pattern>]`` table.
+
+    Parameters
+    ----------
+    pattern : str
+        The page names it applies to, with ``*`` and ``?`` wildcards (``"sticker-*"``).
+    formats : tuple of str or None
+        The formats those pages are written in, instead of ``[outputs] formats``. None keeps them.
+    options : Mapping
+        Exporter options per format, laid over those of ``[outputs]`` key by key.
+
+    Examples
+    --------
+    >>> rule = PageOutputs("sticker-*", ("png",), {"png": {"pixels": 512}})
+    >>> rule.matches("sticker-tiger"), rule.matches("chat")
+    (True, False)
+    """
+
+    pattern: str
+    formats: tuple[str, ...] | None = None
+    options: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
+
+    def matches(self, name: str) -> bool:
+        """Whether the page named *name* (a key of the entry's dict) is one of these pages."""
+        return fnmatchcase(name, self.pattern)
+
+
+@dataclass(frozen=True)
 class ProjectConfig:
     """The settings of a project, read from its manifest.
 
@@ -125,6 +157,8 @@ class ProjectConfig:
         Output folder, relative to `root`.
     preview : PreviewConfig
         How ``svgwriter preview`` shows the project.
+    pages : tuple of PageOutputs
+        Formats and options of some pages, in manifest order (``[outputs.pages.<pattern>]``).
 
     Examples
     --------
@@ -147,6 +181,60 @@ class ProjectConfig:
     options: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
     output: str = DEFAULT_OUTPUT
     preview: PreviewConfig = field(default_factory=PreviewConfig)
+    pages: tuple[PageOutputs, ...] = ()
+
+    @property
+    def output_formats(self) -> tuple[str, ...]:
+        """Every format a build writes: ``[outputs] formats``, then those only some pages are written in.
+
+        Examples
+        --------
+        >>> from pathlib import Path
+        >>> config = ProjectConfig(Path("."), Path("svgwriter.toml"), "pack",
+        ...                        pages=(PageOutputs("print", ("pdf",)), PageOutputs("font", ("otf", "png"))))
+        >>> config.output_formats
+        ('svg', 'png', 'pdf', 'otf')
+        """
+        found = dict.fromkeys(self.formats)
+        for rule in self.pages:
+            found.update(dict.fromkeys(rule.formats or ()))
+        return tuple(found)
+
+    def page_outputs(self, name: str) -> tuple[tuple[str, ...] | None, dict[str, dict[str, Any]]]:
+        """The formats the page named *name* is written in and the exporter options of each.
+
+        Every ``[outputs.pages.<pattern>]`` table whose pattern matches applies in manifest order: its
+        ``formats`` replace the formats so far and its option tables are laid over the options key by key.
+
+        Parameters
+        ----------
+        name : str
+            The page's name: its key in the entry's dict, or its number from 1 in a list.
+
+        Returns
+        -------
+        (tuple of str or None, dict)
+            The formats, None when no table names them (the page is written in every format of the build), and
+            the options by format.
+
+        Examples
+        --------
+        >>> from pathlib import Path
+        >>> config = ProjectConfig(Path("."), Path("svgwriter.toml"), "pack", options={"png": {"scale": 2}},
+        ...                        pages=(PageOutputs("sticker-*", ("png",), {"png": {"pixels": 512}}),))
+        >>> config.page_outputs("sticker-tiger")
+        (('png',), {'png': {'scale': 2, 'pixels': 512}})
+        >>> config.page_outputs("chat")
+        (None, {'png': {'scale': 2}})
+        """
+        formats: tuple[str, ...] | None = None
+        options = {key: dict(value) for key, value in self.options.items()}
+        for rule in self.pages:
+            if rule.matches(name):
+                formats = rule.formats if rule.formats is not None else formats
+                for format, given in rule.options.items():
+                    options[format] = {**options.get(format, {}), **given}
+        return formats, options
 
 
 def _table(document: Mapping[str, Any], path: tuple[str, ...]) -> Mapping[str, Any] | None:
@@ -204,7 +292,7 @@ def check_size(source: Path, value: object) -> SizeSpec:
 
 def check_formats(where: str, formats: Sequence[object]) -> tuple[str, ...]:
     """*formats* in lower case; an unknown one raises :class:`ProjectError` naming *where*."""
-    known = {*format_writers(), *ANIMATED_FORMATS, *VIDEO_FORMATS, *PROJECT_FORMATS}
+    known = {*format_writers(), *ANIMATED_FORMATS, *VIDEO_FORMATS, *PROJECT_FORMATS, *FONT_FORMATS}
     names = tuple(str(name).lower() for name in formats)
     for name in names:
         if name not in known:
@@ -284,6 +372,32 @@ def _expected_losses(source: Path, format: str, value: object) -> None:
                            f"[\"animations\", \"links\"], not {value!r}")
 
 
+def _page_tables(source: Path, table: object) -> tuple[PageOutputs, ...]:
+    """The ``[outputs.pages]`` tables as :class:`PageOutputs`; an unknown key or bad value raises :class:`ProjectError`."""
+    if not isinstance(table, Mapping):
+        raise ProjectError(f"{source}: outputs.pages is a table of page name patterns, not {table!r}")
+    rules = []
+    known = {*format_writers(), *ANIMATED_FORMATS, *VIDEO_FORMATS, *FONT_FORMATS}
+    for pattern, value in table.items():
+        where = f"outputs.pages.{pattern}."
+        if not isinstance(value, Mapping):
+            raise ProjectError(f"{source}: outputs.pages.{pattern} is a table of formats and exporter options, "
+                               f"not {value!r}")
+        _unknown(source, where, value, PAGE_KEYS | known)
+        formats = (check_formats(f"{source}: {where}formats", value["formats"]) if "formats" in value else None)
+        options: dict[str, dict[str, Any]] = {}
+        for key, given in value.items():
+            if key in PAGE_KEYS:
+                continue
+            if not isinstance(given, Mapping):
+                raise ProjectError(f"{source}: {where}{key} is a table of exporter options, not {given!r}")
+            if EXPECTED_LOSSES in given:
+                _expected_losses(source, key, given[EXPECTED_LOSSES])
+            options[key] = dict(given)
+        rules.append(PageOutputs(str(pattern), formats, options))
+    return tuple(rules)
+
+
 def read_config(start: Path) -> ProjectConfig:
     """Find and check the manifest for the project at or above *start*."""
     source, data = find_manifest(start)
@@ -292,7 +406,7 @@ def read_config(start: Path) -> ProjectConfig:
     outputs = data.get("outputs", {})
     _unknown(source, "project.", project, PROJECT_KEYS)
     _unknown(source, "outputs.", outputs, OUTPUT_KEYS | {*format_writers(), *ANIMATED_FORMATS, *VIDEO_FORMATS,
-                                                     *PROJECT_FORMATS})
+                                                     *PROJECT_FORMATS, *FONT_FORMATS})
     formats = check_formats(f"{source}: outputs.formats", outputs.get("formats", DEFAULT_FORMATS))
     options: dict[str, dict[str, Any]] = {}
     for key, value in outputs.items():
@@ -310,4 +424,5 @@ def read_config(start: Path) -> ProjectConfig:
                          entry=str(project.get("entry", DEFAULT_ENTRY)), size=check_size(source, project.get("size")),
                          theme=theme, themes=themes, assets=str(project.get("assets", ASSET_FOLDER)), fonts=str(project.get("fonts", FONT_FOLDER)), formats=formats,
                          options=options, output=str(outputs.get("directory", DEFAULT_OUTPUT)),
-                         preview=check_preview(source, data.get("preview", {})))
+                         preview=check_preview(source, data.get("preview", {})),
+                         pages=_page_tables(source, outputs.get("pages", {})))

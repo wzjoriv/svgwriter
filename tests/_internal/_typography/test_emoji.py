@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 from typing import Any
 
@@ -26,9 +27,17 @@ EMOJI = [SMILE, SKIN, FAMILY, KEYCAP, HEART]
 LINE = "hi " + " ".join(EMOJI)
 PLAIN = "Hello, wörld ✓"
 
+_PROBE = font_for(EMOJI_PROBE, "sans-serif", 16)
+
 pytestmark = pytest.mark.skipif(
-    not color_font(font_for(EMOJI_PROBE, "sans-serif", 16).getTypeface()),
+    not color_font(_PROBE.getTypeface()),
     reason="no color emoji font installed (Segoe UI Emoji, Apple Color Emoji or fonts-noto-color-emoji)")
+
+vector_emoji = pytest.mark.skipif(
+    not color_font(_PROBE.getTypeface())
+    or not _color_tables.drawn_as_shapes(_PROBE.getTypeface(), _PROBE.textToGlyphs(EMOJI_PROBE)),
+    reason="the installed emoji font has no vector layers (Apple Color Emoji on macOS is an sbix bitmap font) "
+           "or fontTools is missing; the tests that force bitmap glyphs check that path on every platform")
 
 
 def _bytes(data: bytes | str) -> bytes:
@@ -120,21 +129,41 @@ def test_eps_places_masked_images() -> None:
     assert "%%LanguageLevel: 3" in eps
 
 
+def _no_fonttools(**_: object) -> bool:
+    return False
+
+
+def _bitmap_kind(typeface: object, glyph: int) -> str:
+    return "bitmap"
+
+
 @pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
-def test_tikz_draws_emoji_layers_and_keeps_text() -> None:
+def test_tikz_draws_every_emoji_and_keeps_text() -> None:
     tikz = _text(export(_doc(), "tikz"))
     plain = _text(export(_doc("hi"), "tikz"))
     assert tikz.count("\\path[") > plain.count("\\path[") + len(EMOJI)
-    assert "shading" in tikz
     assert "{hi}" in tikz and SMILE not in tikz
 
 
+@vector_emoji
+@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+def test_tikz_shades_the_gradient_layers_of_vector_emoji() -> None:
+    assert "shading" in _text(export(_doc(), "tikz"))
+
+
 def test_tikz_draws_cells_without_fonttools(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
+    monkeypatch.setattr(_color_tables, "has_layers", _no_fonttools)
     tikz = _text(export(_doc(SMILE), "tikz"))
     assert tikz.count("\\path[") > 20 and "shading" not in tikz
 
 
+def test_tikz_draws_cells_for_bitmap_emoji(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_color_tables, "glyph_kind", _bitmap_kind)
+    tikz = _text(export(_doc(SMILE), "tikz"))
+    assert tikz.count("\\path[") > 20 and "shading" not in tikz
+
+
+@vector_emoji
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
 def test_outline_formats_draw_emoji_layers(name: str, recwarn: pytest.WarningsRecorder) -> None:
     drawn, plain = export(_doc(SMILE), name), export(_doc("hi"), name)
@@ -144,9 +173,20 @@ def test_outline_formats_draw_emoji_layers(name: str, recwarn: pytest.WarningsRe
 
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
 def test_outline_formats_warn_without_fonttools(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(_color_tables, "has_layers", lambda: False)
-    with pytest.warns(UserWarning, match="color emoji"):
+    monkeypatch.setattr(_color_tables, "has_layers", _no_fonttools)
+    with pytest.warns(UserWarning, match="color emoji dropped .*needs fontTools"):
         export(_doc(), name)
+
+
+@pytest.mark.parametrize("name", ["dxf", "hpgl"])
+def test_outline_formats_drop_bitmap_emoji_saying_why(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    family = re.escape(str(_PROBE.getTypeface().getFamilyName()))
+    plain = export(_doc(" "), name)
+    monkeypatch.setattr(_color_tables, "glyph_kind", _bitmap_kind)
+    with pytest.warns(UserWarning, match=f"color emoji dropped .*bitmaps.*emoji_font.*: {family}") as caught:
+        drawn = export(_doc(SMILE), name)
+    assert drawn == plain
+    assert not [w for w in caught if "element skipped" in str(w.message)]
 
 
 def test_outline_formats_silent_without_emoji(recwarn: pytest.WarningsRecorder) -> None:

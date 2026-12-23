@@ -99,6 +99,19 @@ A weather app concept: phone screens with drawn icons, a week of temperature ran
 Outputs: animated SVG, web page (drag the radar's time line), GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
 :::
 
+:::{container} demo-card
+(sticker-pack)=
+**[Sticker pack](https://github.com/wzjoriv/svgwriter/tree/main/demos/sticker-pack)**
+
+```{svg-figure} sticker-pack-showcase
+:alt: Eight die-cut stickers with dashed cut lines, the same characters as emoji in running text, and a chat in a phone where two of them are sent as stickers
+```
+
+Eight original characters as a sticker pack: die-cut stickers whose white edge and cut line follow each drawing, a CMYK print sheet with the cut lines on their own layer, 512-pixel PNGs for chat apps, and a color emoji font that draws the cast on their emoji, all shown in a chat inside a phone.
+
+Outputs: SVG and PNG showcase, PDF/X-4 print sheet, sticker PNGs, OTF and WOFF2 font · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/sticker-pack/sticker-pack.ipynb)
+:::
+
 ::::
 
 Each demo's `output/` folder holds its built files, so you can open the results without running anything.

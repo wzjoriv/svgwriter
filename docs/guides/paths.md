@@ -272,6 +272,27 @@ To turn an element yourself, `rotate(frame.angle, about=frame.point)` turns it a
 `rotate` turns about the element's anchor unless `about=` names another point, so SVG's `rotate(a cx cy)` is
 `rotate(a, about=(cx, cy))`.
 
+### Around a whole drawing
+
+`silhouette()` is the area an element paints: for a group, every fill and every stroke in it (each stroke as
+the area it covers, with its caps and joins) merged into one outline, hidden shapes left out. Its outer edges
+run clockwise and the edges of its holes counter-clockwise, whatever way the shapes were drawn, so `offset`
+grows the whole drawing with a positive distance. `holes=False` keeps only the outer edges. Together they
+draw the white border and the cut line of a die-cut sticker:
+
+```python
+face = svg.group(svg.circle(0, 0, 40, fill="#f59e0b"),
+                 svg.path("M-16 10 Q0 26 16 10", fill="none", stroke="#422006", stroke_width=6,
+                          stroke_linecap="round"),
+                 svg.circle(-14, -10, 6, fill="#422006"), svg.circle(14, -10, 6, fill="#422006"))
+outline = face.silhouette(holes=False)
+border = outline.offset(10, join="round").update(fill="white")          # the white edge around the art
+cut = outline.offset(14, join="round").update(fill="none", stroke="magenta")   # where the blade runs
+sticker = svg.group(cut, border, face)
+```
+
+`svg.ops.silhouette(item, holes=)` is the same outline as path data.
+
 ## Corners
 
 `corners()` lists the sharp vertices: their number (segment end points counted in drawing order),

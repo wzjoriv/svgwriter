@@ -10,7 +10,7 @@ top left corner at the origin, ready to move, place or put in a layout.
 - meters: :class:`ProgressBar`, :class:`ProgressRing`, :class:`Rating`;
 - data: :class:`Table`, :class:`KeyValueList`, :class:`Stat`, :class:`Timeline`;
 - navigation: :class:`Tabs`, :class:`Breadcrumbs`, :class:`Steps`;
-- messages and containers: :class:`Alert`, :class:`Divider`, :class:`Card`.
+- messages and containers: :class:`Alert`, :class:`ChatBubble`, :class:`Divider`, :class:`Card`.
 
 Every color is a theme role (``ui.text``, ``ui.track``, ``ui.success.soft``, ...), so a theme restyles them and
 ``color_scheme="dark"`` draws one in the dark side. A `tone` picks the palette color (``"neutral"``,
@@ -40,11 +40,11 @@ from ._card import Card
 from ._controls import Checkbox, Radio, Slider, Toggle
 from ._data import KeyValueList, Stat, Table, Timeline
 from ._labels import Avatar, Badge, Button, Kbd
-from ._messages import Alert, Divider
+from ._messages import Alert, ChatBubble, Divider
 from ._meters import ProgressBar, ProgressRing, Rating
 from ._navigation import Breadcrumbs, Steps, Tabs
 
-__all__ = ["Alert", "Avatar", "Badge", "Breadcrumbs", "Button", "Card", "Checkbox", "Divider", "Kbd", "KeyValueList",
+__all__ = ["Alert", "Avatar", "Badge", "Breadcrumbs", "Button", "Card", "ChatBubble", "Checkbox", "Divider", "Kbd", "KeyValueList",
            "ProgressBar", "ProgressRing", "Radio", "Rating", "Slider", "Stat", "Steps", "Table", "Tabs", "Timeline",
            "Toggle", "list"]
 

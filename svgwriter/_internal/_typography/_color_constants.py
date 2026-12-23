@@ -9,6 +9,8 @@ from typing import Final
 __all__ = [
     "BITMAP_TABLES",
     "COLOR_TABLE_CACHE",
+    "COLR_TABLE",
+    "DRAWING_FACE_CACHE",
     "EMOJI_FONT_FAMILY",
     "EMOJI_FONT_FILE",
     "EMOJI_FONT_FOLDER",
@@ -18,6 +20,7 @@ __all__ = [
     "EMOJI_FONT_URL",
     "EMOJI_SIZE",
     "FOREGROUND_INDEX",
+    "FREETYPE_FEATURE",
     "FULL_TURN",
     "GLYPH_ID_PREFIX",
     "OUTLINE_CACHE",
@@ -32,6 +35,11 @@ COLOR_TABLE_CACHE: Final = 16
 OUTLINE_CACHE: Final = 512
 """Color glyph outlines (union of their layers) kept at once."""
 BITMAP_TABLES: Final = ("sbix", "CBDT")
+COLR_TABLE: Final = "COLR"
+DRAWING_FACE_CACHE: Final = 16
+"""COLR faces kept reopened through the FreeType font manager, to draw their color glyphs."""
+FREETYPE_FEATURE: Final = "freetype"
+"""The backend feature of a FreeType font manager (``skia.FontMgr.New_Custom_Empty``)."""
 FOREGROUND_INDEX: Final = 0xFFFF
 """The CPAL palette index that means the text's own color."""
 GLYPH_ID_PREFIX: Final = "glyph"

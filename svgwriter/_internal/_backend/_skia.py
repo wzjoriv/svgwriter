@@ -13,7 +13,7 @@ from ._registry import Backend
 __all__ = ["SKIA", "SKIA_FEATURES", "SKIA_MODULE"]
 
 SKIA_MODULE: Final = "skia"
-SKIA_FEATURES: Final = frozenset({"jpeg", "pdf", "svgcanvas", "svgdom", "webp"})
+SKIA_FEATURES: Final = frozenset({"freetype", "jpeg", "pdf", "svgcanvas", "svgdom", "webp"})
 """What skia-python can do beyond the shared names."""
 
 

@@ -147,6 +147,7 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 | `outputs.<format>.deck` | `false` | For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene |
 | `outputs.<format>.sizes` | none | For PNG, JPEG and WebP: one file per width, `<name>-<width>.png`, keeping the page's proportions (`png = { sizes = [16, 32, 180] }`) |
 | `outputs.<format>.expected_losses` | none | Losses that format is known to have, left out of its `ExportLossWarning` (see below) |
+| `outputs.pages.<pattern>` | none | Formats and options of some pages only (see [Outputs per page](#outputs-per-page)) |
 | `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) keys, over the defaults (see below) |
 
 A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview). A `[tool.<name>]`
@@ -222,6 +223,7 @@ The entry object decides what gets drawn:
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
 | A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
 | A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
+| A `svg.FontBuilder` in a dict | The font in each font format listed (`otf`, `ttf`, `woff`, `woff2`): `<name>-<key>.otf`; other formats write its cheatsheet as a page |
 | A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through a video backend (the output option `encoder` picks one) |
 
 Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
@@ -232,6 +234,39 @@ Two outputs exist for sets of files. `sprite` writes every page as a `<symbol>` 
 `webmanifest` writes `<name>.webmanifest`, listing the build's PNG and SVG files as web app icons, with
 `theme_color` and `background_color` from the theme's `primary` and `background`; keys in
 `[outputs] webmanifest = { ... }` replace any default.
+
+### Outputs per page
+
+Pages of one project often go to different places: a sheet to the printer, small pictures to an app, a
+font to a web page. An `[outputs.pages.<pattern>]` table gives the pages whose names match `<pattern>` (their
+keys in the entry's dict, or their numbers from 1 in a list; `*` and `?` are wildcards) formats and options of
+their own. `formats` replaces `[outputs] formats` for those pages, and each format table is laid over the one
+in `[outputs]` key by key. Every matching table applies, in the order of the file; a page no table names is
+written in every format, as before.
+
+```toml
+[project]
+entry = "main:outputs"          # {"showcase": ..., "print": ..., "sticker-tiger": ..., "font": FontBuilder}
+
+[outputs]
+formats = ["svg", "png"]
+png = { scale = 2 }
+
+[outputs.pages."sticker-*"]
+formats = ["png"]
+png = { pixels = 512 }          # with scale = 2 left in place: pixels wins
+
+[outputs.pages.print]
+formats = ["pdf"]
+pdf = { icc = "coated-cmyk", standard = "pdf/x-4" }
+
+[outputs.pages.font]
+formats = ["otf", "woff2", "png"]   # the font, and its cheatsheet as a picture
+```
+
+A format that holds several pages (PDF, PowerPoint) writes the pages that take it into one `<name>.pdf`, so
+they must share their options; when a rule gives it to a single page, that page keeps its own name
+(`<name>-print.pdf`).
 
 A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and app icons](export.md#logos-and-app-icons).
 

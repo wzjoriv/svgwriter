@@ -20,6 +20,8 @@ __all__ = [
     "BUTTON",
     "BUTTON_VARIANTS",
     "CARD",
+    "CHAT_BUBBLE",
+    "CHAT_SIDES",
     "CHECKBOX",
     "CHECK_MARK",
     "DIVIDER",
@@ -115,6 +117,13 @@ TREND_TONES: Final = {"good": "success", "bad": "error", "flat": "neutral"}
 
 CARD: Final = {"padding": 16.0, "gap": 10.0}
 """A card: the room around its content and between its pieces, in user units."""
+CHAT_BUBBLE: Final = {"width": 320.0, "share": 0.78, "padding": 0.8, "padding_y": 0.55, "radius": 1.15,
+                      "tail": 0.55, "line_height": 1.35, "gap": 0.35, "time": 0.8, "stroke": 1.0}
+"""A chat bubble: the thread's width in user units and the share of it a bubble may take, then in ems the room
+inside the bubble across and down, its corner radius, the size of its tail, the distance between baselines,
+the room above the time and the time's size, and the outline's width in user units."""
+CHAT_SIDES: Final = ("start", "end")
+"""Where a chat bubble sits: at the start of the thread (a message received) or at its end (one sent)."""
 ALERT: Final = {"width": 360.0, "padding": 0.9, "stripe": 4.0, "icon": 1.3, "gap": 0.7, "radius": 8.0,
                 "line_height": 1.4}
 """An alert: its width in user units, then in ems the room inside it, the stripe's width in user units, the

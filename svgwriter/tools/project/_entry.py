@@ -11,7 +11,7 @@ import sys
 from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._presets import FONTS
 from ..._internal._registry import REGISTRIES
@@ -22,7 +22,11 @@ from ...motion.video import Scene
 from ._config import ProjectConfig
 from ._constants import DEFAULT_NOTEBOOK_OBJECT, FONT_SUFFIXES, NOTEBOOK_SUFFIX
 
-__all__ = ["Item", "NamedPage", "active_config", "activated", "entry_parts", "items_of", "load_object", "load_theme",
+if TYPE_CHECKING:
+    from ...document import Document
+    from ...library.fonts import FontBuilder
+
+__all__ = ["FontPage", "Item", "NamedPage", "active_config", "activated", "entry_parts", "items_of", "load_object", "load_theme",
            "project_scope", "register_fonts", "resolve_theme", "working_directory"]
 
 Item = type[Scene] | Scene | Callable[..., Any]
@@ -41,6 +45,23 @@ class NamedPage:
 
     def __call__(self, *args: Any, **kwargs: Any) -> Any:
         return self.function(*args, **kwargs)
+
+
+class FontPage(NamedPage):
+    """A :class:`~svgwriter.FontBuilder` of an entry dict, under its key: its page is the font's cheatsheet.
+
+    The font formats (``otf``, ``ttf``, ``woff``, ``woff2``) write the font itself as ``<project>-<name>.otf``; any
+    other format writes the cheatsheet, as for a page.
+    """
+
+    def __init__(self, name: str, font: FontBuilder) -> None:
+        self.page_name = name
+        self.font = font
+        self.__name__ = self.__qualname__ = name
+
+    def __call__(self, doc: Document) -> Document:
+        """The font's cheatsheet, on a page of its own size (*doc* is not used)."""
+        return self.font.cheatsheet()
 
 
 _FONTS: set[tuple[tuple[Path, float], ...]] = set()
@@ -137,9 +158,13 @@ def load_object(config: ProjectConfig) -> object:
 
 
 def items_of(config: ProjectConfig, value: object) -> list[Item]:
-    """The entry object as a list of page functions and scenes; a dict names each page (:class:`NamedPage`)."""
+    """The entry object as a list of page functions and scenes; a dict names each page (:class:`NamedPage`) and
+    each font (:class:`FontPage`)."""
+    from ...library.fonts import FontBuilder
+
     if isinstance(value, Mapping):
-        items: list[Any] = [NamedPage(str(name), item) if callable(item) and not isinstance(item, type) else item
+        items: list[Any] = [FontPage(str(name), item) if isinstance(item, FontBuilder)
+                            else NamedPage(str(name), item) if callable(item) and not isinstance(item, type) else item
                             for name, item in value.items()]
     else:
         items = list(value) if isinstance(value, (list, tuple)) else [value]
@@ -147,7 +172,8 @@ def items_of(config: ProjectConfig, value: object) -> list[Item]:
         scene = isinstance(item, Scene) or (isinstance(item, type) and issubclass(item, Scene))
         if not scene and not callable(item):
             raise ProjectError(f"{config.source}: project.entry {config.entry!r} gives {type(item).__name__}; "
-                               "expected a function taking a Document, a Scene class, or a list or dict of them")
+                               "expected a function taking a Document, a Scene class, or a list or dict of them "
+                               "(a dict may also hold a svg.FontBuilder)")
     return items
 
 

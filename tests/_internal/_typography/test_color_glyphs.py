@@ -128,6 +128,21 @@ def test_layers_draw_what_the_font_draws(v1: svg.Typeface) -> None:
     assert difference.mean() < 0.01
 
 
+def test_colr_faces_draw_through_one_font_manager_on_every_platform(v1: svg.Typeface, v0: svg.Typeface) -> None:
+    from svgwriter._internal._typography._emoji import drawing_font
+    from svgwriter._internal._typography._fonts import font_for
+
+    plain = font_for("A", "DejaVu Sans", SIZE)
+    assert drawing_font(plain) is plain
+    for face in (v1, v0):
+        font = font_for("A", face.name, SIZE)
+        drawn = drawing_font(font)
+        assert drawn is not font and drawn.getTypeface().uniqueID() != font.getTypeface().uniqueID()
+        assert drawn.getTypeface().getFamilyName() == font.getTypeface().getFamilyName()
+        assert drawn.getSize() == font.getSize()
+        assert drawing_font(font).getTypeface().uniqueID() == drawn.getTypeface().uniqueID()
+
+
 def test_ot_svg_glyph_keeps_its_document_but_not_other_glyphs() -> None:
     face = fonts.typeface(fonts.ot_svg())
     [drawing] = _layers("A", face)

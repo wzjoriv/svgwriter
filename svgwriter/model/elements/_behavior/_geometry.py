@@ -123,14 +123,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         >>> svg.rect(0, 0, 4, 3, fill="red").to_path().get("fill")
         'red'
         """
-        from ..shapes import Path
-
-        path = Path(self.outline())
-        path.attributes.update(
-            (k, v) for k, v in self.attributes.items() if k not in NOT_COPIED and k not in self.geometry_attributes
-        )
-        path.update(**kwargs)
-        return path
+        return self._styled(self.outline()).update(**kwargs)
 
     def flatten_clip(self) -> Path:
         """The visible area as one ``<path>``: :meth:`to_path` with the clip applied.
@@ -200,8 +193,22 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         return result
 
     def _with_data(self, data: PathData) -> Path:
+        """A ``<path>`` drawing *data*, styled as :meth:`to_path` styles this element's own outline; that
+        outline is computed only when a subclass's :meth:`to_path` is needed for the styling."""
+        if type(self).to_path is PathOperand.to_path:
+            return self._styled(data)
         path = self.to_path()
         path.d = data
+        return path
+
+    def _styled(self, data: PathData) -> Path:
+        """A ``<path>`` drawing *data* with this element's attributes, its geometry left out."""
+        from ..shapes import Path
+
+        path = Path(data)
+        path.attributes.update(
+            (k, v) for k, v in self.attributes.items() if k not in NOT_COPIED and k not in self.geometry_attributes
+        )
         return path
 
     def _result(self, data: PathData) -> Path:
