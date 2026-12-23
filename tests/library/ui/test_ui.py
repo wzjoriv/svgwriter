@@ -15,6 +15,12 @@ THEMES = ("light", "dark", "paper", "print", "mono", "noir", "brutalist", "dracu
 AA_TEXT = 4.5
 
 
+def box(element: svg.Element) -> svg.BBox:
+    found = element.bbox
+    assert found is not None
+    return found
+
+
 def made() -> list[svg.Element]:
     """One of each component, with options away from their defaults."""
     return [
@@ -107,7 +113,7 @@ def test_setting_a_parameter_draws_again() -> None:
 
 def test_font_size_scales_a_component() -> None:
     small, large = svg.ui.Button("Go"), svg.ui.Button("Go", font_size=28)
-    assert large.bbox.height == pytest.approx(small.bbox.height * 2)
+    assert box(large).height == pytest.approx(box(small).height * 2)
     assert float(large.parts.text.get("font-size")) == 28
 
 
@@ -146,22 +152,22 @@ def test_a_dark_component_on_a_light_page_takes_the_dark_side() -> None:
     doc = svg.Document(200, 60, theme="light")
     doc.add(svg.ui.Button("Dark", color_scheme="dark"))
     css = doc.to_string()
-    dark = svg.themes.get("dark").style("ui.primary")["fill"].hex
+    dark = svg.Color(svg.themes.get("dark").style("ui.primary")["fill"]).hex
     assert dark in css.lower()
 
 
 @pytest.mark.parametrize(("make", "message"), [
-    (lambda: svg.ui.Badge("x", tone="pink"), "unknown badge tone 'pink'"),
-    (lambda: svg.ui.Button("x", variant="flat"), "unknown button variant 'flat'"),
-    (lambda: svg.ui.Badge("x", variant="ghost"), "unknown badge variant 'ghost'"),
-    (lambda: svg.ui.Avatar("x", status="asleep"), "unknown avatar status"),
+    (lambda: svg.ui.Badge("x", tone="pink"), "unknown badge tone 'pink'"),  # pyright: ignore[reportArgumentType]
+    (lambda: svg.ui.Button("x", variant="flat"), "unknown button variant 'flat'"),  # pyright: ignore[reportArgumentType]
+    (lambda: svg.ui.Badge("x", variant="ghost"), "unknown badge variant 'ghost'"),  # pyright: ignore[reportArgumentType]
+    (lambda: svg.ui.Avatar("x", status="asleep"), "unknown avatar status"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Tabs(["a"], selected=3), "out of range"),
     (lambda: svg.ui.Tabs([]), "no tabs"),
     (lambda: svg.ui.Steps(["a"], current=4), "out of range"),
     (lambda: svg.ui.Kbd([]), "no keys"),
     (lambda: svg.ui.Table([[1, 2]], text_align=["start"]), "2 columns"),
     (lambda: svg.ui.Timeline([("a",)]), "a timeline event"),
-    (lambda: svg.ui.Divider("x", text_align="left"), "unknown divider text_align"),
+    (lambda: svg.ui.Divider("x", text_align="left"), "unknown divider text_align"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Alert("x", width=20), "no room"),
     (lambda: svg.ui.ProgressRing(0.5, thickness=40), "thickness"),
 ])
@@ -243,5 +249,5 @@ def test_a_partial_star_is_cut_at_the_value() -> None:
 
 def test_an_alert_grows_with_its_text_and_keeps_its_width() -> None:
     short, long = svg.ui.Alert("Short"), svg.ui.Alert("A long message " * 12)
-    assert long.bbox.height > short.bbox.height and long.bbox.width == short.bbox.width == 360
+    assert box(long).height > box(short).height and box(long).width == box(short).width == 360
     assert [line.text_content for line in svg.ui.Alert("one\ntwo", icon=False).parts.text] == ["one", "two"]

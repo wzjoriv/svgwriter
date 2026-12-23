@@ -42,7 +42,7 @@ doc = svg.Document(420, 100)
 badges = doc.add(svg.HStack(
     svg.ui.Badge("New", tone="success"),
     svg.ui.Badge("Beta", tone="info", variant="outline"),
-    svg.ui.Badge("3", tone="error", variant="solid", icon="ui.mail"),
+    svg.ui.Badge("3", tone="error", variant="solid", icon="communication.mail"),
     gap=6, align="center",
 )).translate(16, 16)
 buttons = doc.add(svg.HStack(

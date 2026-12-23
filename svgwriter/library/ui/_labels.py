@@ -145,7 +145,7 @@ class Badge(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Badge("3", icon="ui.mail").draw())
+        >>> list(svg.ui.Badge("3", icon="communication.mail").draw())
         ['plate', 'icon', 'text']
         """
         size = font_of(self, "badge")
