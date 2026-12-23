@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ...._internal._codecs._raster_info import RasterInfo
     from ....document import Document
 
-__all__ = ["read_pnm", "read_raster", "read_tiff"]
+__all__ = ["page_document", "read_pnm", "read_raster", "read_tiff"]
 
 
 def read_raster(data: bytes, *, frame: int | None = None) -> Document:
@@ -147,36 +147,20 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
     return documents if page is None else documents[0]
 
 
-def _animation(data: bytes) -> tuple[list[Any], list[float], int] | None:
-    """The frames of an animated PNG, GIF or WebP, or None for a still image."""
-    if data.startswith(PNG_SIGNATURE):
-        from ...._internal._codecs._apng import apng_frames
+def page_document(columns: int, rows: int, info: RasterInfo) -> Document:
+    """An empty page showing *columns* by *rows* pixels at the physical size *info* states.
 
-        return apng_frames(data)
-    from ...._internal._codecs._skia import skia_frames
+    The page measures the pixels at the stated resolution (96 per inch when none), its ``viewBox`` counts
+    pixels, and a resolution other than 96 is kept as the export resolution; the title and description become
+    the root's ``<title>`` and ``<desc>``. Readers of pictures and video share it.
 
-    return skia_frames(data)
-
-
-def _tiff_pixels(page: Any) -> Any:
-    """The pixels of one decoded TIFF page, in sRGB (CMYK kept as ink in its profile)."""
-    import numpy as np
-
-    from ....model.elements.structure import Pixels
-    from ....model.elements.structure._pixel_files import _in_srgb
-
-    if page.space == "CMYK":
-        if page.profile is None:
-            return Pixels.from_array(page.pixels, space="cmyk")
-        return Pixels.from_array(page.pixels, profile=page.profile)
-    pixels = page.pixels
-    if pixels.shape[2] == 3:
-        pixels = np.concatenate([pixels, np.full(pixels.shape[:2] + (1,), 255, np.uint8)], axis=2)
-    return Pixels.from_array(_in_srgb(pixels, page.profile, None, None))
-
-
-def _page(columns: int, rows: int, info: RasterInfo) -> Document:
-    """An empty page showing *columns* by *rows* pixels at the physical size *info* states."""
+    Examples
+    --------
+    >>> from svgwriter._internal._codecs._raster_info import RasterInfo
+    >>> page = page_document(200, 100, RasterInfo((192.0, 192.0), "Logo", None))
+    >>> page.root.width, page.root.view_box.width, page.root.children[0].children
+    (100.0, 200, ['Logo'])
+    """
     from ....document import Document
     from ...inkscape import ExportHints, set_export_hints
 
@@ -193,16 +177,43 @@ def _page(columns: int, rows: int, info: RasterInfo) -> Document:
     return document
 
 
+def _animation(data: bytes) -> tuple[list[Any], list[float], int] | None:
+    """The frames of an animated PNG, GIF or WebP, or None for a still image."""
+    if data.startswith(PNG_SIGNATURE):
+        from ...._internal._codecs._apng import apng_frames
+
+        return apng_frames(data)
+    from ...._internal._codecs._skia import skia_frames
+
+    return skia_frames(data)
+
+
+def _tiff_pixels(page: Any) -> Any:
+    """The pixels of one decoded TIFF page, in sRGB (CMYK kept as ink in its profile)."""
+    import numpy as np
+
+    from ...._internal._color._icc import load_profile, pixels_to_srgb
+    from ....model.elements.structure import Pixels
+
+    if page.space == "CMYK":
+        if page.profile is None:
+            return Pixels.from_array(page.pixels, space="cmyk")
+        return Pixels.from_array(page.pixels, profile=page.profile)
+    pixels = page.pixels
+    if pixels.shape[2] == 3:
+        pixels = np.concatenate([pixels, np.full(pixels.shape[:2] + (1,), 255, np.uint8)], axis=2)
+    parsed = load_profile(page.profile) if page.profile is not None else None
+    converted = pixels_to_srgb(parsed, pixels, None) if parsed is not None else None
+    return Pixels.from_array(pixels if converted is None else converted)
+
+
 def _still(pixels: Any, info: RasterInfo) -> Document:
     """A page holding *pixels* as one ``<image>``."""
     from ....model.elements.structure import Image
-    from ....model.elements.structure._constants import HREF
 
     rows, columns = pixels.shape
-    document = _page(columns, rows, info)
-    image = Image(None, 0, 0, columns, rows)
-    image.attributes[HREF] = pixels
-    document.add(image)
+    document = page_document(columns, rows, info)
+    document.add(Image(pixels, 0, 0, columns, rows))
     return document
 
 
@@ -212,7 +223,7 @@ def _animated(frames: list[Any], seconds: list[float], plays: int, info: RasterI
     from ....model.elements.structure import Image
 
     rows, columns = frames[0].shape[:2]
-    document = _page(columns, rows, info)
+    document = page_document(columns, rows, info)
     delays = [ANIMATION_SHORT_DELAY if delay < ANIMATION_MIN_DELAY else delay for delay in seconds]
     total = sum(delays)
     start = 0.0

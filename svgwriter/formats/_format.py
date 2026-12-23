@@ -9,6 +9,7 @@ import functools
 import importlib
 import inspect
 import os
+import sys
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
@@ -21,6 +22,7 @@ from ..errors import UnknownNameError
 from ._constants import (
     DEFAULT_PAGE_OPTION,
     DEFAULT_PRIORITY,
+    DOCUMENT_MODULE,
     EXTENSION_DOT,
     OPTION_REFERENCE,
     SNIFF_PREVIEW,
@@ -95,10 +97,13 @@ def _checked(method: Any, way: str) -> Callable[..., Any]:
 
 
 def _check_documents(format: str, way: str, result: Any) -> None:
-    """Raise TypeError unless *result* of a format's *way* method is a document or a list of documents."""
-    from ..document import Document
+    """Raise TypeError unless *result* of a format's *way* method is a document or a list of documents.
 
-    if isinstance(result, Document) or (isinstance(result, list) and all(isinstance(item, Document) for item in result)):
+    A reader that made a document imported the document module, so the class is looked up, not imported.
+    """
+    document = getattr(sys.modules.get(DOCUMENT_MODULE), "Document", None)
+    items = result if isinstance(result, list) else [result]
+    if document is not None and all(isinstance(item, document) for item in items):
         return
     raise TypeError(f"the {format} format's {way}() returned {type(result).__name__}, not a Document "
                     "(or a list of them for every page)")
@@ -137,6 +142,9 @@ class Format:
         Further MIME types the format is known by (``("image/x-icon",)``), found like `mime`. Defaults to ().
     binary : bool, optional
         Whether :meth:`write` returns ``bytes`` (otherwise ``str``). Defaults to True.
+    raster : bool, optional
+        Whether :meth:`read` gives a picture (one :class:`~svgwriter.Image` per frame), so a pasted clip in
+        the format becomes an ``svg.Image``. Defaults to False.
     multipage : bool, optional
         Whether :meth:`write` also takes a list of documents (one page or slide each) and :meth:`read`
         returns a list when its page option is None. Defaults to False.
@@ -225,6 +233,7 @@ class Format:
     extensions: ClassVar[tuple[str, ...]] = ()
     read_extensions: ClassVar[tuple[str, ...]] = ()
     binary: ClassVar[bool] = True
+    raster: ClassVar[bool] = False
     multipage: ClassVar[bool] = False
     page_option: ClassVar[str | None] = None
     interactive: ClassVar[bool] = False
@@ -245,7 +254,7 @@ class Format:
                           extension_options: dict[str, dict[str, Any]] | None = None,
                           write_options: tuple[str, ...] = (), read_options: tuple[str, ...] = (),
                           limits: Mapping[str, OptionLimit] | None = None, mime: str | None = None,
-                          mimes: tuple[str, ...] = (), **kwargs: Any) -> None:
+                          mimes: tuple[str, ...] = (), raster: bool = False, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
@@ -277,6 +286,7 @@ class Format:
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary
+        cls.raster = raster
         cls.multipage = multipage
         cls.page_option = page_option if multipage else None
         cls.extension_options = {_extensions((ext,))[0]: dict(values) for ext, values in (extension_options or {}).items()}

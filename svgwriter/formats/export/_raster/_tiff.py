@@ -12,7 +12,6 @@ import numpy as np
 from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
-from .._units import dpi_scale
 from ._constants import RASTER_LIMITS
 
 if TYPE_CHECKING:
@@ -24,7 +23,7 @@ if TYPE_CHECKING:
 __all__ = ["TiffFormat", "read_tiff", "tiff"]
 
 
-def tiff(document: Document | Sequence[Document], *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
+def tiff(document: Document | Sequence[Document], *, scale: float | None = None, pixels: tuple[int, int] | int | None = None,
          padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
          units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
          intent: RenderingIntent | None = None) -> bytes:
@@ -114,11 +113,11 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
     return read(data, page=page)
 
 
-class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY, multipage=True,
+class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".tiff"), raster=True, priority=PRIORITY_BINARY, multipage=True,
                  limits=RASTER_LIMITS):
     """TIFF: lossless RGBA or CMYK pages, with their resolution, name and description."""
 
-    def write(self, document: Document | list[Document], *, scale: float = 1.0,
+    def write(self, document: Document | list[Document], *, scale: float | None = None,
               pixels: tuple[int, int] | int | None = None, padding: float = 0.0, background: ColorLike | None = None,
               dpi: float | None = None, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
               intent: RenderingIntent | None = None) -> bytes:
@@ -135,16 +134,15 @@ class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".t
         return data[:4] in TIFF_MAGICS
 
 
-def _page(document: Document, target: Any, intent: RenderingIntent | None, *, scale: float,
+def _page(document: Document, target: Any, intent: RenderingIntent | None, *, scale: float | None,
           pixels: tuple[int, int] | int | None, padding: float, background: ColorLike | None, dpi: float | None,
           units_per_inch: float) -> TiffPage:
     """One TIFF page of *document*, in the *target* profile's space when one is given."""
     from ...._internal._codecs._rgba import to_uint8
     from ...._internal._codecs._tiff import TiffPage
-    from ._write import described, resolution
+    from ._write import described, raster_scale, resolution
 
-    if dpi is not None:
-        scale = dpi_scale(document, dpi, units_per_inch)
+    scale = raster_scale(document, scale, pixels, dpi, units_per_inch)
     cmyk = target is not None and target.space == "CMYK"
     if cmyk and background is None:
         background = "white"

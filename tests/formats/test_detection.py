@@ -210,7 +210,12 @@ def test_mime_lookup_names_close_types_and_wants_one_key() -> None:
 
 def test_detect_weighs_content_then_mime_then_extension(samples: dict[str, tuple[str, bytes]]) -> None:
     png = samples["png"][1]
-    assert svg.formats.detect(png, name="a.svg", mime="image/jpeg").name == "png"
-    assert svg.formats.detect(b"plain words", mime="text/markdown", name="a.txt").name == "markdown"
-    assert svg.formats.detect(b"plain words", name="notes.md").name == "markdown"
-    assert svg.formats.detect(b"plain words", mime="application/x-unknown", name="notes.md").name == "markdown"
+    assert _name(svg.formats.detect(png, name="a.svg", mime="image/jpeg")) == "png"
+    assert _name(svg.formats.detect(b"plain words", mime="text/markdown", name="a.txt")) == "markdown"
+    assert _name(svg.formats.detect(b"plain words", name="notes.md")) == "markdown"
+    assert _name(svg.formats.detect(b"plain words", mime="application/x-unknown", name="notes.md")) == "markdown"
+
+
+def _name(found: svg.formats.Format | None) -> str:
+    assert found is not None, "nothing recognized"
+    return found.name

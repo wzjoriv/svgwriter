@@ -105,11 +105,12 @@ class VideoFormat(Format, name="video", mime="video/mp4", mimes=("video/webm", "
         >>> doc.root[0].footage.duration  # doctest: +SKIP
         12.5
         """
-        from ...document import Document
+        from ..._internal._codecs._raster_info import RasterInfo
         from ...motion.video import Footage, Video
+        from ._raster import page_document
 
         footage = Footage(path)
-        document = Document(footage.width, footage.height)
+        document = page_document(footage.width, footage.height, RasterInfo(None, None, None))
         document.add(Video(footage, 0, 0, start=start, autoplay=autoplay, loop=loop, muted=muted))
         return document
 
@@ -118,9 +119,9 @@ class VideoFormat(Format, name="video", mime="video/mp4", mimes=("video/webm", "
         """Video bytes as :meth:`open` reads a file: kept in svgwriter's cache by content, then opened from there."""
         import hashlib
 
-        from ...motion.video._cache import cache_folder
+        from ..._internal._platform import cache_dir
 
-        folder = cache_folder() / VIDEO_IMPORTS
+        folder = cache_dir() / VIDEO_IMPORTS
         folder.mkdir(parents=True, exist_ok=True)
         target = folder / f"{hashlib.blake2b(data, digest_size=16).hexdigest()}{_suffix(data)}"
         if not target.exists():

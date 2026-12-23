@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....types import ColorLike
 
-__all__ = ["described", "gif", "raster_writer", "resolution"]
+__all__ = ["described", "gif", "raster_scale", "raster_writer", "resolution"]
 
 
 def raster_writer(format: str) -> Callable[..., bytes]:
@@ -52,15 +52,12 @@ def raster_writer(format: str) -> Callable[..., bytes]:
         from ...._internal._codecs._raster_info import with_raster_info
         from ...._internal._codecs._rgba import to_uint8
         from ....ops._render import encode_image
-        from ...inkscape import export_hints
 
         if icc is not None and format not in ICC_FORMATS:
             raise ValueError(f"{format} cannot embed an ICC profile; use one of {', '.join(ICC_FORMATS)} or tiff")
         if format == "jpeg" and background is None:
             background = "white"
-        if dpi is None and scale is None and pixels is None:
-            dpi = export_hints(document).dpi
-        scale = dpi_scale(document, dpi, units_per_inch) if dpi is not None else 1.0 if scale is None else scale
+        scale = raster_scale(document, scale, pixels, dpi, units_per_inch)
         info = described(document, resolution(document, scale, pixels, padding, units_per_inch))
         options = {"scale": scale, "pixels": pixels, "padding": padding, "background": background}
         animated = _animation_encoders()
@@ -100,7 +97,7 @@ def raster_writer(format: str) -> Callable[..., bytes]:
     return exporter
 
 
-def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
+def gif(document: Document, *, scale: float | None = None, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
         background: ColorLike | None = None, animate: bool | None = None, fps: float = DEFAULT_GIF_FPS,
         duration: float | None = None, loop: int = 0, quality: int = DEFAULT_QUALITY,
         dpi: float | None = None, units_per_inch: float = PX_PER_INCH, processes: int | None = 1) -> bytes:
@@ -149,8 +146,7 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
     from ....motion.video import animation_duration
 
     del quality
-    if dpi is not None:
-        scale = dpi_scale(document, dpi, units_per_inch)
+    scale = raster_scale(document, scale, pixels, dpi, units_per_inch)
     options = {"scale": scale, "pixels": pixels, "padding": padding, "background": background}
     length = duration if duration is not None else animation_duration(document)
     moving = animate if animate is not None else document.root.find(AnimationElement) is not None
@@ -158,6 +154,31 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
         return encode_gif(to_uint8(document.rasterize(**options)))
     frames = frames_of(document, fps, length, processes=processes, **options)
     return encode_gif_animation(frames, fps, loop=loop)
+
+
+def raster_scale(document: Document, scale: float | None, pixels: tuple[int, int] | int | None, dpi: float | None,
+                 units_per_inch: float = PX_PER_INCH) -> float:
+    """Pixels per user unit for a raster of *document*: from *dpi*, else *scale*, else the document's own
+    export resolution (``inkscape:export-xdpi``, which a raster read back keeps) when no size is given, else 1.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.inkscape import ExportHints, set_export_hints
+    >>> doc = svg.Document(100, 50)
+    >>> raster_scale(doc, None, None, None), raster_scale(doc, None, None, 192.0)
+    (1.0, 2.0)
+    >>> _ = set_export_hints(doc, ExportHints(dpi=288))
+    >>> raster_scale(doc, None, None, None), raster_scale(doc, 1.5, None, None)
+    (3.0, 1.5)
+    """
+    if dpi is None and scale is None and pixels is None:
+        from ...inkscape import export_hints
+
+        dpi = export_hints(document).dpi
+    if dpi is not None:
+        return dpi_scale(document, dpi, units_per_inch)
+    return 1.0 if scale is None else scale
 
 
 def resolution(document: Document, scale: float, pixels: tuple[int, int] | int | None, padding: float,

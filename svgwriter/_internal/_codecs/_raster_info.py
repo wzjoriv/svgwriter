@@ -20,6 +20,7 @@ from .._color._icc_constants import (
     PNG_CHUNK_OVERHEAD,
 )
 from .._magic import BMP_MAGIC, PNG_SIGNATURE
+from ._apng import png_chunk, png_chunks
 from ._codec_constants import (
     BMP_RESOLUTION_OFFSET,
     EXIF_PREFIX,
@@ -165,22 +166,9 @@ def _snapped(per_meter: float) -> float:
     return exact
 
 
-def _png_chunks(data: bytes) -> list[tuple[bytes, bytes]]:
-    chunks, position = [], len(PNG_SIGNATURE)
-    while position + PNG_CHUNK_OVERHEAD <= len(data):
-        (length,) = struct.unpack_from(">I", data, position)
-        chunks.append((data[position + 4:position + 8], data[position + 8:position + 8 + length]))
-        position += length + PNG_CHUNK_OVERHEAD
-    return chunks
-
-
-def _png_chunk(kind: bytes, body: bytes) -> bytes:
-    return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
-
-
 def _png_info(data: bytes) -> RasterInfo:
     dpi, texts = None, {}
-    for kind, body in _png_chunks(data):
+    for kind, body in png_chunks(data):
         if kind == PNG_PHYS and len(body) == 9 and body[8] == PNG_PHYS_METER:
             across, down = struct.unpack(">II", body[:8])
             if across and down:
@@ -214,13 +202,13 @@ def _png_with(data: bytes, info: RasterInfo) -> bytes:
     added = []
     if info.dpi is not None:
         across, down = (round(value * INCHES_PER_METER) for value in info.dpi)
-        added.append(_png_chunk(PNG_PHYS, struct.pack(">IIB", across, down, PNG_PHYS_METER)))
+        added.append(png_chunk(PNG_PHYS, struct.pack(">IIB", across, down, PNG_PHYS_METER)))
     for key in written:
         text = getattr(info, PNG_TEXT_KEYS[key])
         try:
-            added.append(_png_chunk(b"tEXt", key.encode("latin-1") + b"\x00" + text.encode("latin-1")))
+            added.append(png_chunk(b"tEXt", key.encode("latin-1") + b"\x00" + text.encode("latin-1")))
         except UnicodeEncodeError:
-            added.append(_png_chunk(b"iTXt", key.encode("latin-1") + b"\x00\x00\x00\x00\x00" + text.encode("utf-8")))
+            added.append(png_chunk(b"iTXt", key.encode("latin-1") + b"\x00\x00\x00\x00\x00" + text.encode("utf-8")))
     parts, position = [data[:len(PNG_SIGNATURE)]], len(PNG_SIGNATURE)
     while position + PNG_CHUNK_OVERHEAD <= len(data):
         (length,) = struct.unpack_from(">I", data, position)
