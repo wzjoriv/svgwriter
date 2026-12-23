@@ -102,3 +102,60 @@ def test_a_colormap_draws_as_its_gradient_bar() -> None:
     picture = svg.Document()
     picture.add(Colormap(["red", "blue"]))
     assert "<linearGradient" in picture.to_string()
+
+
+FAMILIES = {
+    "sequential": ("viridis", "plasma", "inferno", "magma", "cividis", "turbo", "grays", "blues", "greens", "reds",
+                   "oranges", "purples"),
+    "diverging": ("red_blue", "cool_warm", "brown_teal", "purple_green"),
+    "cyclic": ("phase", "day_night"),
+    "categorical": ("categories", "colorblind", "pastel"),
+}
+BUILT_IN = [name for names in FAMILIES.values() for name in names]
+
+
+def test_every_built_in_colormap_is_listed() -> None:
+    assert set(BUILT_IN) <= set(svg.colors.colormaps.list())
+    assert set(BUILT_IN) <= set(svg.registry.colormap.builtins)
+
+
+@pytest.mark.parametrize("name", BUILT_IN)
+def test_every_built_in_colormap_reads_draws_and_renders(name: str) -> None:
+    colormap = svg.colors.colormaps.get(name)
+    assert colormap.name == name and colormap.domain == (0.0, 1.0)
+    assert colormap.at(np.linspace(0, 1, 7)).shape == (7,)
+    doc = svg.Document(120, 20)
+    doc.rect(0, 0, 120, 20, fill=colormap.gradient())
+    reopened = svg.Document.from_string(doc.to_string())
+    assert reopened.root.defs[0].tag == "linearGradient"
+    assert len(reopened.root.defs[0].children) == len(colormap.gradient().children)
+    assert svg.batch.colormap(name, [0, 1, 2]).shape == (3, 3)
+
+
+@pytest.mark.parametrize("name", FAMILIES["diverging"])
+def test_diverging_colormaps_are_palest_in_the_middle(name: str) -> None:
+    lightness = svg.colors.colormaps.get(name).at(np.linspace(0, 1, 11)).to("oklab").channels[..., 0]
+    assert int(np.argmax(lightness)) == 5
+    assert lightness[0] < lightness[5] - 0.3 and lightness[-1] < lightness[5] - 0.3
+
+
+@pytest.mark.parametrize("name", FAMILIES["cyclic"])
+def test_cyclic_colormaps_end_on_their_first_color(name: str) -> None:
+    colormap = svg.colors.colormaps.get(name)
+    assert colormap.at(0).hex == colormap.at(1).hex
+
+
+@pytest.mark.parametrize("name", FAMILIES["categorical"])
+def test_categorical_colormaps_give_each_category_its_own_color(name: str) -> None:
+    colormap = svg.colors.colormaps.get(name)
+    count = len(colormap.colors) // 2
+    codes = np.arange(count)
+    colors = svg.batch.colormap(name, codes)
+    assert len({tuple(row) for row in colors.round(4).tolist()}) == count
+    assert [color.hex for color in colormap.at(codes / (count - 1))] == [color.hex for color in colormap.colors[::2]]
+
+
+def test_sequential_single_hue_colormaps_darken_steadily() -> None:
+    for name in ("blues", "greens", "reds", "oranges", "purples"):
+        lightness = svg.colors.colormaps.get(name).at(np.linspace(0, 1, 9)).to("oklab").channels[..., 0]
+        assert (np.diff(lightness) < 0).all(), name

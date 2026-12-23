@@ -60,8 +60,8 @@ makes overlapping dots darker, as it would for separate shapes.
 `fill`, `stroke` and the other color attributes take one paint, a list of colors (names, hex text or
 `svg.Color` objects such as `svg.colors.tomato`), a `Color` array, or an `(N, 3)` or `(N, 4)` array: floats in `0..1` or integers in `0..255`, with alpha written as `fill-opacity` or
 `stroke-opacity`. `svg.batch.colormap(colormap, values, vmin=None, vmax=None)` turns data into such an array
-from a [colormap](colors-and-images.md#colormaps): a built-in perceptual one by name (`viridis`, `plasma`,
-`inferno`, `magma`, `cividis`, `turbo`, `grays`; `svg.colors.colormaps.list()` lists them), a `svg.colors.Colormap`
+from a [colormap](colors-and-images.md#colormaps): a built-in one by name (perceptual `viridis` or
+`turbo`, diverging `red_blue`, categorical `colorblind`, ...; `svg.colors.colormaps.list()` lists them), a `svg.colors.Colormap`
 or a list of your own colors. A gradient or pattern applies to the whole batch: pass one, not one per
 item. For named colors and mixing whole runs of colors (`svg.colors.red.mix("blue", t)`), see
 [Colors and images](colors-and-images.md):
