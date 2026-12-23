@@ -70,3 +70,11 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
   color: var(--color-foreground-secondary); font-size: 1.05rem; line-height: 1; cursor: pointer; opacity: 0.75;
   display: flex; align-items: center; justify-content: center; z-index: 1; }
 .replay-button:hover, .replay-button:focus-visible { opacity: 1; color: var(--color-brand-primary); }
+
+/* Page changes: the sidebar, header and table of contents stay still while the article cross-fades. */
+@view-transition { navigation: auto; }
+.sidebar-drawer { view-transition-name: sidebar; }
+.mobile-header { view-transition-name: header; }
+.toc-drawer { view-transition-name: toc; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 120ms; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
