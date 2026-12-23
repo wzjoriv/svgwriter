@@ -70,3 +70,4 @@ tutorial/*.icns
 tutorial/*.mmd
 tutorial/*/*/[0-9][0-9]_*
 tutorial/10_export_and_interop/01_formats/formats/
+.stubpy_cache/
