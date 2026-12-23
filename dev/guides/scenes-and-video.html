@@ -514,10 +514,11 @@ and <code class="docutils literal notranslate"><span class="pre">scene.snapshot(
 </a>
 </figure>
 </section>
-<section id="video-through-ffmpeg">
-<h2>Video through ffmpeg<a class="headerlink" href="#video-through-ffmpeg" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and pipes it to ffmpeg, returning the video as <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code>;
-<code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> copies it out. A document plays its SMIL; a scene runs its Python too:</p>
+<section id="video-files">
+<h2>Video files<a class="headerlink" href="#video-files" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and hands it to a video backend (ffmpeg, when it is installed), returning the
+video as <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code>; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> copies it out. A document plays its SMIL; a scene runs its
+Python too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
@@ -536,12 +537,76 @@ most recently used videos, up to 1 GB, and <code class="docutils literal notrans
 moves it); <code class="docutils literal notranslate"><span class="pre">to_video(cache=False)</span></code> skips it.</p>
 <p>The built-in <code class="docutils literal notranslate"><span class="pre">&quot;raster&quot;</span></code> renderer returns raw RGBA frames. Any callable <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code> that
 returns PNG bytes or a uint8 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">4)</span></code> array works, as does a <code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code> name; a custom
-renderer is known to the cache only by its name, so pass <code class="docutils literal notranslate"><span class="pre">cache=False</span></code> while changing one. Missing
-ffmpeg raises <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before any rendering, except for GIF, which has a built-in encoder.
-A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.</p>
+renderer is known to the cache only by its name, so pass <code class="docutils literal notranslate"><span class="pre">cache=False</span></code> while changing one. With no backend
+that can write the file, saving raises <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before any rendering; GIF, APNG and numbered
+PNG frames always work, through the built-in encoders. A stalled ffmpeg is stopped, with every process it
+started, after two minutes without progress.</p>
 <p>To work with frames rather than a video, <code class="docutils literal notranslate"><span class="pre">svg.video.frames(doc,</span> <span class="pre">fps=,</span> <span class="pre">renderer=&quot;raster&quot;)</span></code> yields each
 <code class="docutils literal notranslate"><span class="pre">svg.video.Frame</span></code> without encoding; <code class="docutils literal notranslate"><span class="pre">frame.save(&quot;frame.png&quot;)</span></code> writes one as PNG, JPEG or WebP and
 <code class="docutils literal notranslate"><span class="pre">frame.export(&quot;webp&quot;)</span></code> returns the file’s bytes.</p>
+</section>
+<section id="choosing-a-video-backend">
+<h2>Choosing a video backend<a class="headerlink" href="#choosing-a-video-backend" title="Link to this heading">¶</a></h2>
+<p>A video backend writes frames into video files, reads them back, or both. Four are built in, tried in this
+order:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend</p></th>
+<th class="head"><p>Writes</p></th>
+<th class="head"><p>Reads</p></th>
+<th class="head"><p>Runs when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code></p></td>
+<td><p>every container ffmpeg knows: <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code>, <code class="docutils literal notranslate"><span class="pre">.m4v</span></code>, <code class="docutils literal notranslate"><span class="pre">.mkv</span></code>, <code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code>, PNG frames</p></td>
+<td><p>any video</p></td>
+<td><p>the ffmpeg program is found (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>, else <code class="docutils literal notranslate"><span class="pre">PATH</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyav</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.m4v</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code>, <code class="docutils literal notranslate"><span class="pre">.mkv</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code></p></td>
+<td><p>any video</p></td>
+<td><p>the optional <code class="docutils literal notranslate"><span class="pre">av</span></code> package is installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">av</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">webcodecs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.m4v</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code></p></td>
+<td><p>the same</p></td>
+<td><p>in the browser (Pyodide), through the page’s <code class="docutils literal notranslate"><span class="pre">VideoEncoder</span></code> and <code class="docutils literal notranslate"><span class="pre">VideoDecoder</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">builtin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code>, PNG frames</p></td>
+<td><p>nothing</p></td>
+<td><p>always</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each call takes the first backend that runs here and handles the file, so the same script makes MP4 with
+ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> lists the
+backends and marks the one in use. To pick one, pass it per call or for the session:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">to_video</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"gif"</span><span class="p">,</span> <span class="n">encoder</span><span class="o">=</span><span class="s2">"builtin"</span><span class="p">)</span>              <span class="c1"># this call only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"builtin"</span><span class="p">)</span>                          <span class="c1"># from now on</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>                               <span class="c1"># automatic again</span>
+<span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"builtin"</span><span class="p">):</span>                    <span class="c1"># inside the block only</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">to_video</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"apng"</span><span class="p">)</span>
+<span class="c1"># doc.save("fade.mp4", encoder="pyav")                     # also doc.save, scene.save, footage.save</span>
+<span class="c1"># svg.video.Footage("clip.mp4", decoder="pyav")            # reading</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-2-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-2-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Every API that writes video takes <code class="docutils literal notranslate"><span class="pre">encoder=</span></code> (<code class="docutils literal notranslate"><span class="pre">doc.to_video</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save</span></code> of a video file, <code class="docutils literal notranslate"><span class="pre">scene.to_video</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scene.save</span></code>, <code class="docutils literal notranslate"><span class="pre">footage.save</span></code>, <code class="docutils literal notranslate"><span class="pre">sweep.save</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">--encoder</span></code>), and <code class="docutils literal notranslate"><span class="pre">Footage</span></code> takes <code class="docutils literal notranslate"><span class="pre">decoder=</span></code>. A chosen
+backend that cannot handle the file raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the ones that can. Settings live on the
+backend: <code class="docutils literal notranslate"><span class="pre">svg.video.backends.ffmpeg.configure(executable=&quot;/opt/ffmpeg/bin/ffmpeg&quot;)</span></code> is an ffmpeg backend
+that runs that program, usable wherever a name is. Earlier versions spelled this <code class="docutils literal notranslate"><span class="pre">ffmpeg=&quot;/path&quot;</span></code>, which now
+raises an error showing the new form.</p>
+<p>Your own backend subclasses <code class="docutils literal notranslate"><span class="pre">svg.video.VideoBackend</span></code>, names the suffixes it writes and reads, and registers
+with <code class="docutils literal notranslate"><span class="pre">svg.registry.video_backend.register(backend)</span></code>. Automatic selection tries it after the built-in ones,
+except that a backend naming a suffix comes before one that takes any file.</p>
 </section>
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
@@ -571,9 +636,9 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-2-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-2-0.svg" style="width: 133px;" />
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-3-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-0.svg" style="width: 133px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-2-1.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-2-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-3-1.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -628,7 +693,7 @@ keyword-only with a default (checked when the function is decorated):</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-scenes-and-video-4-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">self.attach(element,</span> <span class="pre">function,</span> <span class="pre">**options)</span></code> is typed with the function’s own options, so editors
 complete and check them, and it returns the element; <code class="docutils literal notranslate"><span class="pre">element.animate.&lt;name&gt;(...)</span></code> does the same by
@@ -661,7 +726,7 @@ call’s <code class="docutils literal notranslate"><span class="pre">duration=<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-4-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-5-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -677,7 +742,7 @@ automatically (no ffmpeg needed):</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-scenes-and-video-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-scenes-and-video-6-0.svg" />
 </figure>
 <p>A scene whose motion ends where it starts can loop forever: set <code class="docutils literal notranslate"><span class="pre">loop</span> <span class="pre">=</span> <span class="pre">True</span></code> on the class (or pass
 <code class="docutils literal notranslate"><span class="pre">bake(loop=True)</span></code>) and the baked animations repeat indefinitely in browsers and notebooks.</p>
@@ -726,11 +791,17 @@ last moment.</p>
 </section>
 <section id="video-in">
 <h2>Video in<a class="headerlink" href="#video-in" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.video.Footage(path)</span></code> reads a video lazily through ffmpeg: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>,
-<code class="docutils literal notranslate"><span class="pre">footage.frame(seconds)</span></code> the frame shown at that time, and iterating streams every frame. Slices and
-<code class="docutils literal notranslate"><span class="pre">footage.trim(start,</span> <span class="pre">end)</span></code> (in seconds) are views of the same frames, so cutting costs nothing until a
-frame is used; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> writes a view as a new file. <code class="docutils literal notranslate"><span class="pre">svg.video.Footage.from_array(frames,</span> <span class="pre">fps=)</span></code>
-makes footage from a <code class="docutils literal notranslate"><span class="pre">(count,</span> <span class="pre">height,</span> <span class="pre">width[,</span> <span class="pre">channels])</span></code> array or a list of images.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.video.Footage(path)</span></code> reads a video lazily through a video backend (<code class="docutils literal notranslate"><span class="pre">decoder=</span></code> picks one, as above):
+<code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>, <code class="docutils literal notranslate"><span class="pre">footage.frame(seconds)</span></code> the frame shown at that time, and
+iterating streams every frame. Slices and <code class="docutils literal notranslate"><span class="pre">footage.trim(start,</span> <span class="pre">end)</span></code> (in seconds) are views of the same
+frames, so cutting costs nothing until a frame is used; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> writes a view as a new file.
+<code class="docutils literal notranslate"><span class="pre">svg.video.Footage.from_array(frames,</span> <span class="pre">fps=)</span></code> makes footage from a <code class="docutils literal notranslate"><span class="pre">(count,</span> <span class="pre">height,</span> <span class="pre">width[,</span> <span class="pre">channels])</span></code> array
+or a list of images.</p>
+<p>In the browser, frames come from the page’s WebCodecs decoder, which only answers asynchronously:
+<code class="docutils literal notranslate"><span class="pre">footage</span> <span class="pre">=</span> <span class="pre">await</span> <span class="pre">svg.video.Footage(&quot;clip.mp4&quot;).load_async()</span></code> decodes every frame once, and the footage it
+returns works like any other. Under JavaScript Promise Integration, <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> also works directly. MP4, MOV
+(H.264, VP9) and WebM (VP8, VP9, H.264) files are read this way; the alpha channel of a transparent WebM
+is not.</p>
 </section>
 <section id="video-in-a-drawing">
 <h2>Video in a drawing<a class="headerlink" href="#video-in-a-drawing" title="Link to this heading">¶</a></h2>
@@ -791,7 +862,7 @@ poster stays until <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-scenes-and-video-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-scenes-and-video-8-0.svg" />
 </figure>
 </section>
 </section>
@@ -853,7 +924,8 @@ poster stays until <code class="docutils literal notranslate"><span class="pre">
             <ul>
 <li><a class="reference internal" href="#">Scenes and video</a><ul>
 <li><a class="reference internal" href="#python-updates-and-smil-together">Python updates and SMIL together</a></li>
-<li><a class="reference internal" href="#video-through-ffmpeg">Video through ffmpeg</a></li>
+<li><a class="reference internal" href="#video-files">Video files</a></li>
+<li><a class="reference internal" href="#choosing-a-video-backend">Choosing a video backend</a></li>
 <li><a class="reference internal" href="#scenes">Scenes</a></li>
 <li><a class="reference internal" href="#per-frame-animations">Per-frame animations</a></li>
 <li><a class="reference internal" href="#baking-python-animation-into-smil">Baking Python animation into SMIL</a></li>

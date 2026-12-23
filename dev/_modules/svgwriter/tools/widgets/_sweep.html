@@ -475,6 +475,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._gif</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode_gif_animation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._rgba</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_uint8</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._keywords</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFMPEG_ENCODER</span><span class="p">,</span> <span class="n">renamed_keywords</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp01</span><span class="p">,</span> <span class="n">is_real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_color</span>
@@ -492,7 +493,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumberInput</span><span class="p">,</span> <span class="n">RangeSlider</span><span class="p">,</span> <span class="n">Slider</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Renderer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Renderer</span><span class="p">,</span> <span class="n">VideoBackendLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Sweep"</span><span class="p">,</span> <span class="s2">"sweep"</span><span class="p">]</span>
 
@@ -541,8 +542,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Sweep</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A drawing function called with parameters that change over time; :func:`sweep` makes one.</span>
 
-<span class="sd">    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and</span>
-<span class="sd">    PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's</span>
+<span class="sd">    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF here, MP4 through a video backend, and bakes SVG,</span>
+<span class="sd">    HTML and PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's</span>
 <span class="sd">    drawing, so elements that keep their place change attributes smoothly in the baked SVG.</span>
 
 <span class="sd">    Parameters</span>
@@ -669,9 +670,10 @@
 
 <div class="viewcode-block" id="Sweep.save">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Sweep.save">[docs]</a>
+    <span class="nd">@renamed_keywords</span><span class="p">(</span><span class="s2">"Sweep.save"</span><span class="p">,</span> <span class="n">FFMPEG_ENCODER</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-             <span class="n">renderer</span><span class="p">:</span> <span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ffmpeg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Save the sweep; ``.gif`` is encoded here, frame by frame, without ffmpeg.</span>
+             <span class="n">renderer</span><span class="p">:</span> <span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">encoder</span><span class="p">:</span> <span class="n">VideoBackendLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Save the sweep; ``.gif`` is encoded here, frame by frame, with no video backend.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -684,8 +686,8 @@
 <span class="sd">            Overrides the sweep's duration.</span>
 <span class="sd">        renderer : callable or str, optional</span>
 <span class="sd">            The renderer for video formats.</span>
-<span class="sd">        ffmpeg : str, optional</span>
-<span class="sd">            The ffmpeg executable for video formats.</span>
+<span class="sd">        encoder : str or VideoBackend, optional</span>
+<span class="sd">            The video backend for video formats, as for :meth:`Scene.save &lt;svgwriter.video.Scene.save&gt;`.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -700,7 +702,7 @@
 <span class="sd">        """</span>
         <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">target</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">GIF_SUFFIX</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span><span class="p">,</span> <span class="n">ffmpeg</span><span class="o">=</span><span class="n">ffmpeg</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span><span class="p">,</span> <span class="n">encoder</span><span class="o">=</span><span class="n">encoder</span><span class="p">)</span>
         <span class="n">rate</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">fps</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span>
         <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">seconds</span> <span class="ow">in</span> <span class="n">frame_times</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>  <span class="c1"># type: ignore[arg-type]</span>

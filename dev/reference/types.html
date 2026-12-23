@@ -1736,6 +1736,29 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.VideoBackendLike">
+<span class="sig-name descname"><span class="pre">VideoBackendLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'VideoBackend</span> <span class="pre">|</span> <span class="pre">VideoBackendName'</span></span><a class="headerlink" href="#svgwriter.types.VideoBackendLike" title="Link to this definition">¶</a></dt>
+<dd><p>a video backend’s name, or a backend itself (a configured one too).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">encoder=</span></code> and <code class="docutils literal notranslate"><span class="pre">decoder=</span></code> take</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.VideoBackendName">
+<span class="sig-name descname"><span class="pre">VideoBackendName</span></span><a class="headerlink" href="#svgwriter.types.VideoBackendName" title="Link to this definition">¶</a></dt>
+<dd><p>a built-in one or one registered later.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A video backend by its name in <code class="docutils literal notranslate"><span class="pre">svg.registry.video_backend</span></code></p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘ffmpeg’, ‘pyav’, ‘webcodecs’, ‘builtin’] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.ViewBoxLike">
 <span class="sig-name descname"><span class="pre">ViewBoxLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.attributes.viewbox.ViewBox</span> <span class="pre">|</span> <span class="pre">tuple[float,</span> <span class="pre">float,</span> <span class="pre">float,</span> <span class="pre">float]</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.ViewBoxLike" title="Link to this definition">¶</a></dt>
 <dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">ViewBox</span></code>, a <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> tuple, or a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> string.</p>
@@ -2189,6 +2212,8 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.TurnDirection"><code class="docutils literal notranslate"><span class="pre">TurnDirection</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.CoordinateUnits"><code class="docutils literal notranslate"><span class="pre">CoordinateUnits</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Update"><code class="docutils literal notranslate"><span class="pre">Update</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.VideoBackendLike"><code class="docutils literal notranslate"><span class="pre">VideoBackendLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.VideoBackendName"><code class="docutils literal notranslate"><span class="pre">VideoBackendName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ViewBoxLike"><code class="docutils literal notranslate"><span class="pre">ViewBoxLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Visibility3D"><code class="docutils literal notranslate"><span class="pre">Visibility3D</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TextAnchor"><code class="docutils literal notranslate"><span class="pre">TextAnchor</span></code></a></li>

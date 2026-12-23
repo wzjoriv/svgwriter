@@ -92,13 +92,14 @@ access stays flat (`svg.registry.gradient`). The Guide column links to the secti
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | [Started by a click or hover](../guides/animation.md#started-by-a-click-or-hover) |
 | `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs, `svg.interpolators` | [Tweening and morphing](../guides/animation.md#tweening-and-morphing) |
 
-**Platform** (`"platform"`): files, objects, fonts, color and rendering.
+**Platform** (`"platform"`): files, objects, fonts, color, rendering and video.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | [Your own formats](../guides/export.md#your-own-formats) |
 | `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | [Your own classes](../guides/documents.md#your-own-classes) |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | [Renderers](../guides/extending/formats.md#renderers) |
+| `svg.registry.video_backend` | an `svg.video.VideoBackend`: a way to write frames into video files, read them back, or both, for the suffixes it names (`svg.registry.video_backend.register(backend)`); the built-in `ffmpeg`, `pyav`, `webcodecs` and `builtin` | every `encoder=` and `decoder=`: `doc.save("x.mp4")`, `to_video()`, `svg.video.Footage`; `svg.video.backends`, `svgwriter doctor` | [Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend) |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`); `opt_in=True` for formats written only when named, such as the Excalidraw and draw.io data that share the plain-text slot | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | [Formats of your own](../guides/clipboard.md#formats-of-your-own) |
 | `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`); `DejaVu Sans` is built in | `font_family=`; measuring, outlines and PNG, PDF and EPS text; `svg.fonts` | [Registering fonts by name](../guides/text.md#registering-fonts-by-name) |
 | `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |

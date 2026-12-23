@@ -475,7 +475,7 @@
         <article role="main" id="furo-main-content">
           <section id="animation-export">
 <h1>Animation export<a class="headerlink" href="#animation-export" title="Link to this heading">¶</a></h1>
-<p>Scenes, frame rendering, ffmpeg encoding and footage. <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> are
+<p>Scenes, frame rendering, video backends and footage. <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> are
 exported at the top level as well.</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -492,7 +492,7 @@ exported at the top level as well.</p>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Scene.to_video</span></code>(*[, ...])</p></td>
 <td><p>Render the scene frame by frame into a video, kept in the video cache.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Footage</span></code></a>(path, *[, ffmpeg])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Footage</span></code></a>(path, *[, ...])</p></td>
 <td><p>Video frames, read on demand: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <em>i</em> as an <code class="xref py py-class docutils literal notranslate"><span class="pre">Image</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.Footage.trim" title="svgwriter.motion.video.Footage.trim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Footage.trim</span></code></a>(start[, end])</p></td>
@@ -501,21 +501,36 @@ exported at the top level as well.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.Footage.from_array" title="svgwriter.motion.video.Footage.from_array"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Footage.from_array</span></code></a>(...)</p></td>
 <td><p>Footage held in memory.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.Video" title="svgwriter.motion.video.Video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Video</span></code></a>(source[, x, y, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.Footage.load_async" title="svgwriter.motion.video.Footage.load_async"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Footage.load_async</span></code></a>()</p></td>
+<td><p>Decode every frame now, awaiting the decoder, and return the footage held in memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.VideoBackend" title="svgwriter.motion.video.VideoBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.VideoBackend</span></code></a>()</p></td>
+<td><p>A way to write and read video files: the base class of every <code class="docutils literal notranslate"><span class="pre">svg.registry.video_backend</span></code> entry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.configure" title="svgwriter.motion.video.VideoBackend.configure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.VideoBackend.configure</span></code></a>(...)</p></td>
+<td><p>A copy of this backend with other settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.Video" title="svgwriter.motion.video.Video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.Video</span></code></a>(source[, x, y, ...])</p></td>
 <td><p>Footage placed in a drawing like an <code class="xref py py-class docutils literal notranslate"><span class="pre">Image</span></code>, playing wherever the format can play it.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.clear_cache" title="svgwriter.motion.video.clear_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.clear_cache</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.clear_cache" title="svgwriter.motion.video.clear_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.clear_cache</span></code></a>()</p></td>
 <td><p>Delete every cached video.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter.motion.video.load_scenes" title="svgwriter.motion.video.load_scenes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.load_scenes</span></code></a>(source[, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#svgwriter.motion.video.load_scenes" title="svgwriter.motion.video.load_scenes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.load_scenes</span></code></a>(source[, ...])</p></td>
 <td><p>Collect scenes from a script, a module or an <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p id="module-svgwriter.motion.video">Video: drawings rendered into video files through ffmpeg, and video files read back as footage.</p>
+<p id="module-svgwriter.motion.video">Video: drawings rendered into video files through the video backends, and video files read back as footage.</p>
+<p>A video backend writes frames into a file, reads a file back as frames, or both: <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> (the ffmpeg
+program), <code class="docutils literal notranslate"><span class="pre">pyav</span></code> (the optional <code class="docutils literal notranslate"><span class="pre">av</span></code> package), <code class="docutils literal notranslate"><span class="pre">webcodecs</span></code> (the browser’s encoder and decoder) and
+<code class="docutils literal notranslate"><span class="pre">builtin</span></code> (GIF, APNG and numbered PNG frames, everywhere). A call uses its <code class="docutils literal notranslate"><span class="pre">encoder=</span></code> or <code class="docutils literal notranslate"><span class="pre">decoder=</span></code>, else
+the session’s <code class="docutils literal notranslate"><span class="pre">backends.use(...)</span></code>, else the first of <code class="docutils literal notranslate"><span class="pre">backends.order</span></code> that runs here and handles the file;
+<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> shows which that is. <a class="reference internal" href="#svgwriter.motion.video.VideoBackend" title="svgwriter.motion.video.VideoBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoBackend</span></code></a> is the interface for adding one.</p>
 <p>In the browser, where ffmpeg cannot run, GIF and APNG are written by the built-in encoders and MP4 and WebM by
-the page’s WebCodecs encoder (<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(&quot;x.webm&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">scene.save_async(...)</span></code>).</p>
+the page’s WebCodecs encoder (<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(&quot;x.webm&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">scene.save_async(...)</span></code>); footage is
+read through its decoder (<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">footage.load_async()</span></code>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code> and <code class="docutils literal notranslate"><span class="pre">scene.to_video()</span></code> render frame by frame and return a <a class="reference internal" href="#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><code class="xref py py-class docutils literal notranslate"><span class="pre">Footage</span></code></a>, kept in a
 cache by content so the same video is never rendered twice (<a class="reference internal" href="#svgwriter.motion.video.clear_cache" title="svgwriter.motion.video.clear_cache"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear_cache()</span></code></a> empties it);
 <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> saves one directly. A <em>renderer</em> is any callable <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code>
@@ -531,6 +546,8 @@ animations. <a class="reference internal" href="#svgwriter.motion.video.Footage"
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
 <span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">seconds</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Grow</span><span class="p">()</span><span class="o">.</span><span class="n">to_video</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"grow.mp4"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">order</span>
+<span class="go">['ffmpeg', 'pyav', 'webcodecs', 'builtin']</span>
 </pre></div>
 </div>
 <dl class="py class">
@@ -836,17 +853,21 @@ keeps the Python state of that moment.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.motion.video.Footage">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Footage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ffmpeg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/motion/video/_footage.html#Footage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.Footage" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Footage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.VideoBackendLike" title="svgwriter.types.VideoBackendLike"><span class="pre">VideoBackendLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/motion/video/_footage.html#Footage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.Footage" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Video frames, read on demand: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <em>i</em> as an <code class="xref py py-class docutils literal notranslate"><span class="pre">Image</span></code>.</p>
-<p>A file is described by ffmpeg the first time its size or length is needed, and frames are decoded
-only when asked for, so long videos cost nothing until used. Slices and <a class="reference internal" href="#svgwriter.motion.video.Footage.trim" title="svgwriter.motion.video.Footage.trim"><code class="xref py py-meth docutils literal notranslate"><span class="pre">trim()</span></code></a> are views
+<p>A file is described by its video backend the first time its size or length is needed, and frames are
+decoded only when asked for, so long videos cost nothing until used. Slices and <a class="reference internal" href="#svgwriter.motion.video.Footage.trim" title="svgwriter.motion.video.Footage.trim"><code class="xref py py-meth docutils literal notranslate"><span class="pre">trim()</span></code></a> are views
 that share the frames; nothing is copied or decoded.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – Any video ffmpeg can read (mp4, webm, mov, gif, …).</p></li>
-<li><p><strong>ffmpeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The ffmpeg executable. Defaults to None (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>, else <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>).</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – A video file (mp4, webm, mov, gif, … with ffmpeg or PyAV; mp4, m4v, mov and webm through the
+browser’s WebCodecs).</p></li>
+<li><p><strong>decoder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.motion.video.VideoBackend" title="svgwriter.motion.video.VideoBackend"><em>VideoBackend</em></a><em>, </em><em>optional</em>) – The video backend that reads it, by name or configured
+(<code class="docutils literal notranslate"><span class="pre">svg.video.backends.ffmpeg.configure(executable=...)</span></code>). Defaults to None: the session setting
+(<code class="docutils literal notranslate"><span class="pre">svg.video.backends.use</span></code>), else the first of ffmpeg, PyAV and the page’s WebCodecs that runs here
+and reads the extension, chosen on first use.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Variables<span class="colon">:</span></dt>
@@ -855,7 +876,8 @@ that share the frames; nothing is copied or decoded.</p>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If there is no file at <em>path</em>.</p></li>
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – On first use of a file’s frames or size, when ffmpeg is not installed.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – On first use of a file’s frames or size, when no backend here reads it (ffmpeg, PyAV or, in the
+    browser, WebCodecs).</p></li>
 <li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – If the file has no video stream ffmpeg can read.</p></li>
 </ul>
 </dd>
@@ -867,11 +889,15 @@ that share the frames; nothing is copied or decoded.</p>
 </dd>
 <dt><a class="reference internal" href="document.html#svgwriter.Document.to_video" title="svgwriter.Document.to_video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.Document.to_video</span></code></a></dt><dd><p>Footage of an animated drawing.</p>
 </dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.video.backends</span></code></dt><dd><p>The video backends, and the session setting.</p>
+</dd>
 </dl>
 </div>
 <p class="rubric">Notes</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(footage)</span></code> adds a <code class="xref py py-class docutils literal notranslate"><span class="pre">Video</span></code> that plays it with the document;
 <code class="docutils literal notranslate"><span class="pre">doc.video(footage,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">...)</span></code> places one with its size and playback switches.</p>
+<p>In the browser frames are decoded by the page asynchronously: <code class="docutils literal notranslate"><span class="pre">footage</span> <span class="pre">=</span> <span class="pre">await</span> <span class="pre">footage.load_async()</span></code>
+decodes them all first, after which every frame reads at once.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -1006,7 +1032,7 @@ array, or a sequence of frame arrays, <code class="xref py py-class docutils lit
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.motion.video.Footage.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ffmpeg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_footage.html#Footage.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.Footage.save" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.VideoBackendLike" title="svgwriter.types.VideoBackendLike"><span class="pre">VideoBackendLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_footage.html#Footage.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.Footage.save" title="Link to this definition">¶</a></dt>
 <dd><p>Write the footage to <em>path</em>; the extension picks the format.</p>
 <p>A whole file saved under its own extension is copied as it is; anything else is decoded and
 encoded again.</p>
@@ -1015,7 +1041,9 @@ encoded again.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code>, <code class="docutils literal notranslate"><span class="pre">.m4v</span></code>, <code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code>, anything else ffmpeg writes, or
 <code class="docutils literal notranslate"><span class="pre">.png</span></code> for numbered frames (<code class="docutils literal notranslate"><span class="pre">intro.png</span></code> becomes <code class="docutils literal notranslate"><span class="pre">intro_0000.png</span></code>, …).</p></li>
-<li><p><strong>ffmpeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The ffmpeg executable. Defaults to the one the footage was opened with.</p></li>
+<li><p><strong>encoder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="#svgwriter.motion.video.VideoBackend" title="svgwriter.motion.video.VideoBackend"><em>VideoBackend</em></a><em>, </em><em>optional</em>) – The video backend that writes it, by name or configured. Defaults to None: the backend the footage
+was opened with when that is a configured one writing the extension, else the session setting,
+else the first that runs here and writes it (GIF, APNG and PNG frames need nothing installed).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1023,7 +1051,7 @@ encoded again.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – When encoding needs ffmpeg and it is missing (<code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code> and <code class="docutils literal notranslate"><span class="pre">.png</span></code> frames work without it).</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – When nothing here writes the extension (<code class="docutils literal notranslate"><span class="pre">.gif</span></code>, <code class="docutils literal notranslate"><span class="pre">.apng</span></code> and <code class="docutils literal notranslate"><span class="pre">.png</span></code> frames always work).</p></li>
 <li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – When ffmpeg fails.</p></li>
 </ul>
 </dd>
@@ -1033,6 +1061,29 @@ encoded again.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Footage</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)),</span> <span class="n">fps</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"dark.gif"</span><span class="p">)</span>
 <span class="go">PosixPath('dark.gif')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.Footage.load_async">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_async</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.motion.video.Footage" title="svgwriter.motion.video._footage.Footage"><span class="pre">Footage</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_footage.html#Footage.load_async"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.Footage.load_async" title="Link to this definition">¶</a></dt>
+<dd><p>Decode every frame now, awaiting the decoder, and return the footage held in memory.</p>
+<p>In the browser the page’s WebCodecs decodes asynchronously, so this is how footage is read there without
+JavaScript Promise Integration; elsewhere the frames are decoded on a worker thread. The footage keeps
+its file when it is the whole of it, so saving it under its own extension still copies the file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Footage</em> – The same frames, at the same rate, read at once from now on.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">footage</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Footage</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">fps</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">footage</span><span class="p">[::</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">load_async</span><span class="p">()))</span>
+<span class="go">3</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1210,8 +1261,185 @@ as PNG. <code class="docutils literal notranslate"><span class="pre">&quot;jpeg&
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-video-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-video-18-0-0.svg" />
 </figure>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">VideoBackend</span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A way to write and read video files: the base class of every <code class="docutils literal notranslate"><span class="pre">svg.registry.video_backend</span></code> entry.</p>
+<p>A backend says what it handles with class attributes, and does it with <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write" title="svgwriter.motion.video.VideoBackend.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a> and <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.read" title="svgwriter.motion.video.VideoBackend.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a>.
+Settings are dataclass fields, so <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.configure" title="svgwriter.motion.video.VideoBackend.configure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">configure()</span></code></a> makes a copy with other settings
+(<code class="docutils literal notranslate"><span class="pre">svg.video.backends.ffmpeg.configure(executable=&quot;/opt/ffmpeg/bin/ffmpeg&quot;)</span></code>) that <code class="docutils literal notranslate"><span class="pre">encoder=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">decoder=</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">use()</span></code> take like a name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The registered name (<code class="docutils literal notranslate"><span class="pre">&quot;ffmpeg&quot;</span></code>).</p></li>
+<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name messages use.</p></li>
+<li><p><strong>writes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><em>frozenset</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The file suffixes <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write" title="svgwriter.motion.video.VideoBackend.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a> makes (<code class="docutils literal notranslate"><span class="pre">&quot;.mp4&quot;</span></code>); <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code> for any.</p></li>
+<li><p><strong>reads</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><em>frozenset</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The file suffixes <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.read" title="svgwriter.motion.video.VideoBackend.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a> takes; <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code> for any.</p></li>
+<li><p><strong>waits</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Whether writing awaits something outside Python (the page’s encoder): such a backend implements
+<a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write_async" title="svgwriter.motion.video.VideoBackend.write_async"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_async()</span></code></a>, and synchronous saving waits on it.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.video.backends</span></code></dt><dd><p>The backends by name, and the session setting.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">VideoBackend</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">name</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">writes</span> <span class="o">=</span> <span class="s2">"counter"</span><span class="p">,</span> <span class="s2">"a frame counter"</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">".count"</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">fps</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">)))</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="n">path</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">footage</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Footage</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">fps</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">footage</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"clip.count"</span><span class="p">,</span> <span class="n">encoder</span><span class="o">=</span><span class="n">Counter</span><span class="p">())</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+<span class="go">'3'</span>
+</pre></div>
+</div>
+<p>Registered, it is chosen by name, and automatically for the suffixes no earlier backend writes:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">video_backend</span><span class="p">(</span><span class="n">Counter</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">counter</span><span class="o">.</span><span class="n">title</span>
+<span class="go">'a frame counter'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">video_backend</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"counter"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.title" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.writes">
+<span class="sig-name descname"><span class="pre">writes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><span class="pre">frozenset</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({})</span></span><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.writes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.reads">
+<span class="sig-name descname"><span class="pre">reads</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)"><span class="pre">frozenset</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({})</span></span><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.reads" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.waits">
+<span class="sig-name descname"><span class="pre">waits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.waits" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.usable">
+<span class="sig-name descname"><span class="pre">usable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">need</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.usable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.usable" title="Link to this definition">¶</a></dt>
+<dd><p>Whether it can run here (for <em>need</em>, when given); automatic selection skips it otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em> – True for a backend that needs nothing outside Python.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.supports">
+<span class="sig-name descname"><span class="pre">supports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">need</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.supports"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.supports" title="Link to this definition">¶</a></dt>
+<dd><p>Whether it handles <em>need</em>: <code class="docutils literal notranslate"><span class="pre">&quot;write</span> <span class="pre">.mp4&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;read</span> <span class="pre">.webm&quot;</span></code>, by <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.writes" title="svgwriter.motion.video.VideoBackend.writes"><code class="xref py py-attr docutils literal notranslate"><span class="pre">writes</span></code></a> and <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.reads" title="svgwriter.motion.video.VideoBackend.reads"><code class="xref py py-attr docutils literal notranslate"><span class="pre">reads</span></code></a>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">builtin</span><span class="o">.</span><span class="n">supports</span><span class="p">(</span><span class="s2">"write .gif"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">builtin</span><span class="o">.</span><span class="n">supports</span><span class="p">(</span><span class="s2">"write .mp4"</span><span class="p">)</span>
+<span class="go">(True, False)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.names">
+<span class="sig-name descname"><span class="pre">names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">need</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.names" title="Link to this definition">¶</a></dt>
+<dd><p>Whether <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.writes" title="svgwriter.motion.video.VideoBackend.writes"><code class="xref py py-attr docutils literal notranslate"><span class="pre">writes</span></code></a> or <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.reads" title="svgwriter.motion.video.VideoBackend.reads"><code class="xref py py-attr docutils literal notranslate"><span class="pre">reads</span></code></a> names the suffix of <em>need</em> itself, rather than taking any.</p>
+<p>Automatic selection asks the backends naming a suffix before those taking any, so a backend registered
+for a suffix of its own is used for it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.check">
+<span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">need</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.check" title="Link to this definition">¶</a></dt>
+<dd><p>Raise, before anything is drawn or read, when <em>need</em> cannot be done here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – By default, when <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.usable" title="svgwriter.motion.video.VideoBackend.usable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">usable()</span></code></a> says it cannot run here.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.motion.video.Frame" title="svgwriter.motion.video.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.write" title="Link to this definition">¶</a></dt>
+<dd><p>Encode <em>frames</em> into <em>path</em> at <em>fps</em> frames a second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frames</strong> (<em>iterable</em><em> of </em><a class="reference internal" href="#svgwriter.motion.video.Frame" title="svgwriter.motion.video.Frame"><em>Frame</em></a>) – The frames, all of one size; drawn one at a time as they are taken.</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>pathlib.Path</em></a>) – The file; its suffix is one of <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.writes" title="svgwriter.motion.video.VideoBackend.writes"><code class="xref py py-attr docutils literal notranslate"><span class="pre">writes</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">.png</span></code> path writes numbered frames.</p></li>
+<li><p><strong>fps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Frames per second.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path</em> – The file written, or the <code class="docutils literal notranslate"><span class="pre">%04d</span></code> pattern of numbered frames.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.write_async">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">write_async</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.motion.video.Frame" title="svgwriter.motion.video.Frame"><span class="pre">Frame</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.write_async"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.write_async" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write" title="svgwriter.motion.video.VideoBackend.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>, awaiting what the backend waits on; by default the same as <a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write" title="svgwriter.motion.video.VideoBackend.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Source</span></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.read" title="Link to this definition">¶</a></dt>
+<dd><p>The frames of the video file <em>path</em>, decoded on demand.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Source</em> – Width, height, frame rate and count, read on first use, and frames by index or as a stream.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.motion.video.VideoBackend.configure">
+<span class="sig-name descname"><span class="pre">configure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Self" title="(in Python v3.15)"><span class="pre">Self</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/motion/video/_backends.html#VideoBackend.configure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.motion.video.VideoBackend.configure" title="Link to this definition">¶</a></dt>
+<dd><p>A copy of this backend with other settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>**settings</strong> – The backend’s settings by name (<code class="docutils literal notranslate"><span class="pre">executable=</span></code> for ffmpeg).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>VideoBackend</em> – The copy; register it or pass it as <code class="docutils literal notranslate"><span class="pre">encoder=</span></code>, <code class="docutils literal notranslate"><span class="pre">decoder=</span></code> or to <code class="docutils literal notranslate"><span class="pre">use()</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If a setting is not one of the backend’s.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">ffmpeg</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">executable</span><span class="o">=</span><span class="s2">"/opt/ffmpeg/bin/ffmpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">executable</span>
+<span class="go">'/opt/ffmpeg/bin/ffmpeg'</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -1408,7 +1636,7 @@ without looping, until its footage runs out.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-video-22-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-22-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-video-26-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-26-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1553,7 +1781,7 @@ default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-video-26-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-26-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-video-30-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-video-30-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1788,6 +2016,7 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
 <li><a class="reference internal" href="#svgwriter.motion.video.Footage.frame"><code class="docutils literal notranslate"><span class="pre">Footage.frame()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Footage.poster"><code class="docutils literal notranslate"><span class="pre">Footage.poster</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Footage.save"><code class="docutils literal notranslate"><span class="pre">Footage.save()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.Footage.load_async"><code class="docutils literal notranslate"><span class="pre">Footage.load_async()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Video"><code class="docutils literal notranslate"><span class="pre">Video</span></code></a><ul>
@@ -1800,6 +2029,22 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
 <li><a class="reference internal" href="#svgwriter.motion.video.Video.src"><code class="docutils literal notranslate"><span class="pre">Video.src</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Video.start"><code class="docutils literal notranslate"><span class="pre">Video.start</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Video.time"><code class="docutils literal notranslate"><span class="pre">Video.time</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend"><code class="docutils literal notranslate"><span class="pre">VideoBackend</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.name"><code class="docutils literal notranslate"><span class="pre">VideoBackend.name</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.title"><code class="docutils literal notranslate"><span class="pre">VideoBackend.title</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.writes"><code class="docutils literal notranslate"><span class="pre">VideoBackend.writes</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.reads"><code class="docutils literal notranslate"><span class="pre">VideoBackend.reads</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.waits"><code class="docutils literal notranslate"><span class="pre">VideoBackend.waits</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.usable"><code class="docutils literal notranslate"><span class="pre">VideoBackend.usable()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.supports"><code class="docutils literal notranslate"><span class="pre">VideoBackend.supports()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.names"><code class="docutils literal notranslate"><span class="pre">VideoBackend.names()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.check"><code class="docutils literal notranslate"><span class="pre">VideoBackend.check()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write"><code class="docutils literal notranslate"><span class="pre">VideoBackend.write()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.write_async"><code class="docutils literal notranslate"><span class="pre">VideoBackend.write_async()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.read"><code class="docutils literal notranslate"><span class="pre">VideoBackend.read()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.VideoBackend.configure"><code class="docutils literal notranslate"><span class="pre">VideoBackend.configure()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Frame"><code class="docutils literal notranslate"><span class="pre">Frame</span></code></a><ul>

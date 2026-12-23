@@ -479,7 +479,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_QUALITY</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._magic</span><span class="w"> </span><span class="kn">import</span> <span class="n">PNG_SIGNATURE</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PNG_SIZE_OFFSET</span><span class="p">,</span> <span class="n">RGBA_CHANNELS</span><span class="p">,</span> <span class="n">RGBA_DTYPE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">OPAQUE</span><span class="p">,</span> <span class="n">PNG_SIZE_OFFSET</span><span class="p">,</span> <span class="n">RGBA_CHANNELS</span><span class="p">,</span> <span class="n">RGBA_DTYPE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -489,7 +489,7 @@
 <span class="k">else</span><span class="p">:</span>
     <span class="n">sk</span> <span class="o">=</span> <span class="n">lazy_backend</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s2">"video frames"</span><span class="p">)</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"RGBAArray"</span><span class="p">,</span> <span class="s2">"frame_rgba"</span><span class="p">,</span> <span class="s2">"frame_times"</span><span class="p">,</span> <span class="s2">"same_size"</span><span class="p">,</span> <span class="s2">"to_frame"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Frame"</span><span class="p">,</span> <span class="s2">"RGBAArray"</span><span class="p">,</span> <span class="s2">"frame_rgba"</span><span class="p">,</span> <span class="s2">"frame_times"</span><span class="p">,</span> <span class="s2">"padded"</span><span class="p">,</span> <span class="s2">"same_size"</span><span class="p">,</span> <span class="s2">"to_frame"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="RGBAArray">
@@ -699,6 +699,26 @@
 
         <span class="k">return</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">RGBA_DTYPE</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">RGBA_CHANNELS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">padded</span><span class="p">(</span><span class="n">rgba</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*rgba* grown to *rows* by *columns* with opaque black, as 4:2:0 video frames need even sides.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video._frames import padded</span>
+<span class="sd">    &gt;&gt;&gt; padded(np.zeros((3, 5, 4), np.uint8), 4, 6)[3, 5].tolist()</span>
+<span class="sd">    [0, 0, 0, 255]</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+    <span class="k">if</span> <span class="n">rgba</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">rgba</span>
+    <span class="n">grown</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">rgba</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">grown</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">OPAQUE</span>
+    <span class="n">grown</span><span class="p">[:</span><span class="n">rgba</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">:</span><span class="n">rgba</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">rgba</span>
+    <span class="k">return</span> <span class="n">grown</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_png_size</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>

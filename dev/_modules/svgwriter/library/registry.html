@@ -538,6 +538,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormatRegistry</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">THEMES</span> <span class="k">as</span> <span class="n">theme</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video._animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">RENDERERS</span> <span class="k">as</span> <span class="n">renderer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">VIDEO_BACKENDS</span> <span class="k">as</span> <span class="n">video_backend</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...tools.clipboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClipboardFormats</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...tools.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Preset</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..icons</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICONS</span> <span class="k">as</span> <span class="n">icon</span>
@@ -552,7 +553,8 @@
     <span class="s2">"presets"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"callout"</span><span class="p">,</span> <span class="s2">"colormap"</span><span class="p">,</span> <span class="s2">"gradient"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">,</span> <span class="s2">"material"</span><span class="p">,</span> <span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"project_preset"</span><span class="p">,</span> <span class="s2">"shape"</span><span class="p">,</span>
                 <span class="s2">"shape3d"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">,</span> <span class="s2">"theme"</span><span class="p">),</span>
     <span class="s2">"effects"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">,</span> <span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"path_effect"</span><span class="p">),</span>
-    <span class="s2">"platform"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"clipboard_format"</span><span class="p">,</span> <span class="s2">"color_space"</span><span class="p">,</span> <span class="s2">"converter"</span><span class="p">,</span> <span class="s2">"font"</span><span class="p">,</span> <span class="s2">"format"</span><span class="p">,</span> <span class="s2">"profile"</span><span class="p">,</span> <span class="s2">"renderer"</span><span class="p">),</span>
+    <span class="s2">"platform"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"clipboard_format"</span><span class="p">,</span> <span class="s2">"color_space"</span><span class="p">,</span> <span class="s2">"converter"</span><span class="p">,</span> <span class="s2">"font"</span><span class="p">,</span> <span class="s2">"format"</span><span class="p">,</span> <span class="s2">"profile"</span><span class="p">,</span> <span class="s2">"renderer"</span><span class="p">,</span>
+                 <span class="s2">"video_backend"</span><span class="p">),</span>
 <span class="p">}</span>
 <span class="sd">"""The kinds of registry by tag."""</span>
 
@@ -604,6 +606,7 @@
     <span class="s2">"icon"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"svgwriter.library.icons"</span><span class="p">,</span> <span class="s2">"ICONS"</span><span class="p">),</span>
     <span class="s2">"clipboard_format"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"svgwriter.tools.clipboard._format"</span><span class="p">,</span> <span class="s2">"CLIPBOARD_FORMATS"</span><span class="p">),</span>
     <span class="s2">"project_preset"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"svgwriter.tools.project._presets"</span><span class="p">,</span> <span class="s2">"PROJECT_PRESETS"</span><span class="p">),</span>
+    <span class="s2">"video_backend"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"svgwriter.motion.video._backends"</span><span class="p">,</span> <span class="s2">"VIDEO_BACKENDS"</span><span class="p">),</span>
 <span class="p">}</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
@@ -635,6 +638,7 @@
     <span class="s2">"shape3d"</span><span class="p">,</span>
     <span class="s2">"size"</span><span class="p">,</span>
     <span class="s2">"theme"</span><span class="p">,</span>
+    <span class="s2">"video_backend"</span><span class="p">,</span>
 <span class="p">]</span>
 
 

@@ -479,6 +479,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUGGESTIONS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._keywords</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rename</span><span class="p">,</span> <span class="n">renamed_keyword</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">reported</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
@@ -633,7 +634,9 @@
 
 <span class="sd">    Every call of :meth:`write` and :meth:`read` checks its options first (:meth:`check_options`): an</span>
 <span class="sd">    unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a</span>
-<span class="sd">    value outside its ``limits`` a ``ValueError``.</span>
+<span class="sd">    value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of</span>
+<span class="sd">    earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a</span>
+<span class="sd">    ``TypeError`` naming the current one.</span>
 
 <span class="sd">    A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,</span>
 <span class="sd">    ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.</span>
@@ -672,6 +675,7 @@
     <span class="n">extension_options</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">priority</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_PRIORITY</span>
     <span class="n">limits</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">OptionLimit</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">renamed_options</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Rename</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">_declared</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">_signatures</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -791,6 +795,7 @@
 <span class="sd">        ------</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If an option is unknown; the message names the format, the closest option and every option.</span>
+<span class="sd">            An option in ``renamed_options`` names its current spelling instead.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a value is outside its limit.</span>
 
@@ -808,6 +813,8 @@
 <span class="sd">        ...     print(error)</span>
 <span class="sd">        jpeg: quality must be from 0 to 100, not 500</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed_options</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">options</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">renamed_keyword</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed_options</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">option_names</span><span class="p">(</span><span class="n">way</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
