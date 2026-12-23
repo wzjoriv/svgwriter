@@ -31,7 +31,7 @@ Controls (`svgwriter preview` shows them as a form): the number of blobs, how fa
 
 Open the notebook, [hero-banner.ipynb](hero-banner.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
-```
-svgwriter preview    # the page, the animated SVG and the GIF
-svgwriter build      # output/hero-banner.html, .svg and .gif
+```console
+$ svgwriter preview    # the page, the animated SVG and the GIF
+$ svgwriter build      # output/hero-banner.html, .svg and .gif
 ```

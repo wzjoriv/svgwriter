@@ -8,6 +8,7 @@ import warnings
 from typing import TYPE_CHECKING
 
 from ..._internal._errors import LayoutOverflowWarning
+from ..._internal._losses import outside_stacklevel
 from ..._internal._tree import cursor_of
 from ._constants import OVERFLOW_NEED, OVERFLOW_TOLERANCE, OVERFLOW_WARNED, TIMED_VISIBILITY
 
@@ -90,7 +91,8 @@ def check_overflow(layout: LayoutArranging) -> None:
         name = type(layout).__name__
         label = layout.attributes.get("id")
         warnings.warn(f"{name}{f' {label!r}' if label else ''} overflows its {side}: the children need "
-                      f"{needed[axis] + edges:g} but it is {room + edges:g}", LayoutOverflowWarning, stacklevel=3)
+                      f"{needed[axis] + edges:g} but it is {room + edges:g}", LayoutOverflowWarning,
+                      stacklevel=outside_stacklevel())
         return
 
 
