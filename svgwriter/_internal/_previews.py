@@ -556,6 +556,10 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return entry.__svgwriter__()
     if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
+    if kind == "renderer3d":
+        from ..library.scene3d.view import renderer_preview
+
+        return renderer_preview(name)
     if kind == "component":
         return registry.preview(name)
     if kind == "icon":

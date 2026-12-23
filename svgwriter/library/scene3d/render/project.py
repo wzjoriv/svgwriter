@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from ..mesh import Mesh
     from ..world import Node
 
-__all__ = ["camera_space", "collect", "drawn", "to_viewport"]
+__all__ = ["camera_space", "collect", "drawn", "face_count", "to_viewport"]
 
 
 def collect(root: Node, camera: Camera | None = None) -> Iterator[tuple[Mesh, np.ndarray]]:
@@ -65,6 +65,25 @@ def drawn(root: Node, camera: Camera | None = None) -> Iterator[tuple[Mesh, np.n
             yield node, matrix, False
         elif isinstance(node, Label3D):
             yield (*node._drawn(matrix, camera), node.on_top)
+
+
+def face_count(root: Node) -> int:
+    """How many faces the visible meshes at or below *root* have (labels not counted), before any is culled.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render.project import face_count
+    >>> world = scene3d.World()
+    >>> _ = world.add(scene3d.box())
+    >>> _ = world.add(scene3d.plane())
+    >>> face_count(world)
+    7
+    """
+    from ..mesh import Mesh
+    from ..world import placed
+
+    return sum(len(node.faces) for node, _ in placed(root, np.eye(4)) if isinstance(node, Mesh))
 
 
 def camera_space(matrix: np.ndarray, vertices: np.ndarray, faces: np.ndarray, *, mirrored: bool = False) -> np.ndarray:

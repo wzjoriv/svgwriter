@@ -56,6 +56,8 @@ __all__ = [
     "PREVIEW_MARGIN",
     "PREVIEW_SIZE",
     "PRISM_SIDES",
+    "MAX_VECTOR_FACES",
+    "RASTER_DPI",
     "ROUND_SEGMENTS",
     "SAVED_COMPRESSION_LEVEL",
     "SAVED_INLINE_VALUES",
@@ -110,6 +112,10 @@ DEFAULT_HEIGHT: Final = 300.0
 """View height in user units."""
 SEAM_WIDTH: Final = 0.75
 """Width of the same-color stroke around each opaque face that hides hairline seams between neighbors."""
+MAX_VECTOR_FACES: Final = 20_000
+"""Faces a view draws as paths when no renderer is named; above it, the raster renderer draws them."""
+RASTER_DPI: Final = 192.0
+"""Pixels per inch of the raster renderer's picture (2 pixels per user unit), the resolution of export pictures."""
 
 BSP_CACHE_SIZE: Final = 8
 """Partition trees kept for reuse while only the camera moves."""
