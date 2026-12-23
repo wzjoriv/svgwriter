@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from ...._internal._constants import SVG_NS, XLINK_NS
 from ...._internal._frames import spaced_box
+from ...._internal._raster_size import raster_size
 from ..core import Element, references_of
 from ._transformable import Transformable
 
@@ -341,8 +342,8 @@ class Convertible(Transformable):
         scale : float, optional
             Pixels per user unit. Defaults to 1.0.
         pixels : (int, int) or int, optional
-            Exact output ``(columns, rows)``, or one int for a square; the
-            element is fitted and centered, and *scale* is ignored. Defaults to None.
+            Exact output ``(columns, rows)``, or one int for the longer side (the other follows the
+            element's aspect); the element is fitted and centered, and *scale* is ignored. Defaults to None.
         padding : float, optional
             Extra margin in user units. Defaults to 0.0.
         background : color, optional
@@ -384,7 +385,7 @@ class Convertible(Transformable):
             raise unsized_error(self, "; give it width and height or rasterize the document")  # type: ignore[arg-type]
         canvas = type(box)(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
         if pixels is not None:
-            canvas, scale = _fit(canvas, (pixels, pixels) if isinstance(pixels, int) else pixels)
+            canvas, scale = _fit(canvas, raster_size(pixels, canvas.width, canvas.height))
         return render_box(self, canvas, scale, background)
 
 

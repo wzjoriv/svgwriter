@@ -11,6 +11,7 @@ doc.circle(100, 50, 40, fill="teal")
 pixels = doc.rasterize()                          # float32 RGBA in 0..1, shape (100, 200, 4)
 hires = doc.rasterize(scale=4)                    # (400, 800, 4)
 thumb = doc.rasterize(pixels=(64, 64), padding=10)  # exact size, drawing fitted and centered
+wide = doc.rasterize(pixels=400)                  # one int is the longer side: shape (200, 400, 4)
 flat = doc.rasterize(background="white")
 png = doc.export("png", scale=2)
 ```
