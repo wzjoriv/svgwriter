@@ -31,10 +31,10 @@ Controls (`svgwriter preview` shows them as a form): which `scene` to show and a
 
 Open the notebook, [solar-system-lesson.ipynb](solar-system-lesson.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
-```
-svgwriter preview                # every output, playing
-svgwriter build                  # output/solar-system-lesson-<Scene>.{svg,gif} and output/solar-system-lesson.pptx
-svgwriter build --format mp4     # a video per scene; needs ffmpeg
+```console
+$ svgwriter preview                # every output, playing
+$ svgwriter build                  # output/solar-system-lesson-<Scene>.{svg,gif} and output/solar-system-lesson.pptx
+$ svgwriter build --format mp4     # a video per scene; needs ffmpeg
 ```
 
 PowerPoint needs the office extra: `pip install pysvgwriter[office]`.

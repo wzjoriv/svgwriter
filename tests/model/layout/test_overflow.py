@@ -89,3 +89,10 @@ def test_children_taking_turns_share_their_place() -> None:
             name.add(svg.elements.Set(attribute_name="visibility", to="visible", begin=f"{index}s", end=f"{index + 1}s"))
         return svg.HStack(*names, width=40)
     assert _caught(frames) == []
+
+
+def test_the_warning_points_at_the_line_that_arranged_the_layout() -> None:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        svg.ops.settle(svg.Document(10, 10).add(svg.HStack(svg.rect(0, 0, 40, 10), width=20)))
+    assert [w.filename for w in caught if w.category is svg.errors.LayoutOverflowWarning] == [__file__]

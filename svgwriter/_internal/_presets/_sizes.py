@@ -27,7 +27,7 @@ class SizePresets(Registry["PageSize"]):
     >>> _ = svg.registry.size("poster-50x70", "50cm", "70cm")
     >>> svg.sizes.poster_50x70.landscape.width
     70.0
-    >>> svg.Document(size="poster-50x70-landscape").root.get("viewBox").width
+    >>> svg.Document(size="poster-50x70-landscape").view_box.width
     70.0
     >>> _ = svg.registry.size.unregister("poster-50x70")
     """

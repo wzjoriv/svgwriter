@@ -7,6 +7,27 @@ error naming the command that adds it, and `svgwriter doctor` lists what is inst
 svgwriter runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
 with micropip). Extras marked **Not in Pyodide** need something the browser cannot provide.
 
+- **full**: every extra below at once, for a machine that should have every feature. **Not in Pyodide**: it
+  includes extras the browser cannot install; in Pyodide, add the extras you need one by one.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[full]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[full]"
+  ```
+  :::
+  ::::
+
 
 - **3d**: 3D worlds drawn as vector SVG ({doc}`../guides/3d`), with numpy and pillow.
 

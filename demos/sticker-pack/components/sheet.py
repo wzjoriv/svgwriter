@@ -32,7 +32,7 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
     """
     heading = svg.VStack(svg.text(title, font_size=7, font_weight="bold").as_role("sheet.title"),
                          svg.text(note, font_size=3.2).as_role("sheet.note"), gap=1.5)
-    box = doc.root.get("viewBox")
+    box = doc.view_box
     room = (box.width - 2 * margin, box.height - 2 * margin - heading.bbox.height - gap)
     drawings = [sticker.drawing(shadow=False) for sticker in stickers]
     aspects = [drawing.bbox.width / drawing.bbox.height for drawing in drawings]
