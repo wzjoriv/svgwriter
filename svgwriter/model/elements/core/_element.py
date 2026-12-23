@@ -170,7 +170,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         for name in extra:
             key = svg_name(name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):
-                raise UnknownKeywordError(type(self).__name__, name)
+                raise UnknownKeywordError(type(self).__name__, name, type(self))
         self._assign(**extra)
         self.add_all(children)
 
