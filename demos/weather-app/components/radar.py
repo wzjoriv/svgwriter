@@ -10,6 +10,8 @@ MARGIN = 14
 """Room kept between the town labels and the edges of the screen."""
 BANDS = (("radar.light", 1.0), ("radar.moderate", 0.62), ("radar.heavy", 0.34))
 """The rings of a cell, outside in: role and share of its radius (the heavier rings need a stronger cell)."""
+STOPS = 9
+"""Where the time line's knob stops: every quarter hour from now to two hours ahead."""
 
 
 def to_screen(x: float, z: float) -> tuple[float, float]:
@@ -41,13 +43,17 @@ def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:
 
 
 def timeline(width: float) -> svg.VStack:
-    """A play button and a scrubber over the next two hours, with the hour marks under it."""
+    """A play button and a time line over the next two hours, with the hour marks under it.
+
+    The bar (``radar-track``) fills (``radar-progress``) up to the knob (``radar-knob``); :func:`scrubber` sets
+    them going once the sheet is laid out.
+    """
     play = svg.Group(svg.circle(18, 18, 18).as_role("screen.accent"),
                      svg.icon("play", 20, filled=True).as_role("screen.on_accent").translate(8.5, 8))
     track = width - 86
-    scrub = svg.Group(svg.rect(0, 0, track, 6, rx=3).as_role("card"),
-                      svg.rect(0, 0, track * 0.35, 6, rx=3).as_role("screen.accent"),
-                      svg.circle(track * 0.35, 3, 8).as_role("screen.knob"))
+    scrub = svg.Group(svg.rect(0, 0, track, 6, rx=3, id="radar-track").as_role("card"),
+                      svg.rect(0, 0, 0, 6, rx=3, id="radar-progress").as_role("screen.accent"),
+                      svg.circle(0, 3, 8, id="radar-knob").as_role("screen.knob"))
     marks = svg.HStack(*(svg.text(label, font_size=12).as_role("screen.muted") for label in ("Now", "1 PM", "2 PM")),
                        width=track, justify="space_between")
     legend = svg.HStack(svg.text("Light", font_size=12).as_role("screen.muted"),
@@ -88,3 +94,14 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
     content = svg.Group(svg.rect(0, 0, width, height).as_role("map.sea"), coast(float(info["shore"])), *lines, weather, *labels,
                         top, search, panel)
     return content, cells
+
+
+def scrubber(doc: svg.Document, duration: float) -> None:
+    """Make the radar's time line a scrub over the *duration* the rain loops in: drag the knob to move the rain.
+
+    The bar fills as the knob travels; in a web page the knob drags and snaps to the quarter hours, in the SVG a
+    click on the bar jumps there and a click on the knob steps on.
+    """
+    track, progress, knob = doc["radar-track"], doc["radar-progress"], doc["radar-knob"]
+    progress.animate.tween("width", 0, track.bbox.width, duration=duration, repeat="indefinite")
+    knob.interact.scrub(track, steps=STOPS)

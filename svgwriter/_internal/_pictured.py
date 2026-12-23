@@ -19,12 +19,14 @@ from ._constants import (
     INLINE_STYLE,
     OUTLINE,
     ROLE_CLASS_RE,
+    SCRUB_SCRIPT,
+    SCRUB_TRACK,
     STROKE,
     SWATCH,
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["REDIRECT", "VIEWERS", "Pictured", "inline_html", "notebook_markup", "shows_on_github"]
+__all__ = ["REDIRECT", "VIEWERS", "Pictured", "inline_html", "notebook_markup", "scrub_script", "shows_on_github"]
 
 VIEWERS: Final[dict[str, Callable[..., Any]]] = {}
 """How drawings are shown, filled in by ``svgwriter.tools.show``: ``"show"`` is :func:`svgwriter.show`."""
@@ -149,8 +151,22 @@ def shows_on_github(markup: str) -> bool:
 
 
 def inline_html(markup: str) -> str:
-    """*markup* inside the inline block a notebook shows a drawing in, so its text stays selectable."""
-    return f'<div style="{INLINE_STYLE}">{markup}</div>'
+    """*markup* inside the inline block a notebook shows a drawing in, so its text stays selectable.
+
+    A drawing with a scrub (``el.interact.scrub``) gets the page script that lets the knob be dragged.
+    """
+    return f'<div style="{INLINE_STYLE}">{markup}</div>{scrub_script(markup)}'
+
+
+def scrub_script(markup: str) -> str:
+    """The page script that drives the scrubs of the SVG *markup*, or "" when it has none.
+
+    Examples
+    --------
+    >>> scrub_script('<svg><circle data-scrub-track="#t"/></svg>').startswith("<script>"), scrub_script("<svg/>")
+    (True, '')
+    """
+    return SCRUB_SCRIPT if SCRUB_TRACK in markup else ""
 
 
 def notebook_markup(markup: str) -> str:

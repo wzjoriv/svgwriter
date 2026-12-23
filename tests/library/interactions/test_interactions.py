@@ -92,7 +92,11 @@ OPTIONS = {"hover": {"fill": "tomato"}, "halo": {"color": "gold"}, "underline": 
 
 
 def _options(name, doc):
-    return {"target": doc.text("tip", x=10, y=55)} if name == "reveal" else OPTIONS.get(name, {})
+    if name == "reveal":
+        return {"target": doc.text("tip", x=10, y=55)}
+    if name == "scrub":
+        return {"track": doc.rect(10, 50, 60, 4), "duration": 2}
+    return OPTIONS.get(name, {})
 
 
 @pytest.mark.parametrize("name", sorted(svg.registry.interaction.list()))
@@ -104,7 +108,8 @@ def test_every_interaction_is_typed_and_reacts_to_the_pointer(name):
     card = doc.rect(10, 10, 40, 30, id="card", fill="teal")
     assert getattr(card.interact, name)(**_options(name, doc)) is card
     text = doc.to_string()
-    assert "#card:hover" in text or 'begin="card.mouseover"' in text or 'begin="card.mousedown"' in text
+    assert ("#card:hover" in text or 'begin="card.mouseover"' in text or 'begin="card.mousedown"' in text
+            or 'begin="card_stop0.click' in text)
 
 
 @pytest.mark.parametrize("name", ["elevate", "brighten", "halo", "lift"])

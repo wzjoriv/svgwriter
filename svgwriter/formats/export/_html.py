@@ -9,6 +9,7 @@ import json
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
+from ..._internal._pictured import scrub_script
 from .._constants import HTML_RE, PRIORITY_MARKUP
 from .._format import Format
 from .._sniff import text_head
@@ -26,7 +27,9 @@ def html_page(document: Document, *, title: str | None = None, background: str =
 
     The SVG itself stays static: event handlers are attached by a small
     script in the page, by element id, so the same drawing still exports
-    cleanly to every other format.
+    cleanly to every other format. A drawing with a scrub
+    (:func:`svgwriter.library.interactions.scrub`) also gets the script that
+    lets its knob be dragged.
 
     Parameters
     ----------
@@ -71,8 +74,9 @@ def html_page(document: Document, *, title: str | None = None, background: str =
         found = document.root.find("title")
         heading = found.text_content if found is not None and found.text_content else "svgwriter"
     script = SCRIPT.format(handlers=json.dumps(events).replace("</", "<\\/")) if events else ""
-    return PAGE.format(title=html.escape(heading), background=background, css=css,
-                       svg=document.to_string(xml_declaration=False), script=script)
+    markup = document.to_string(xml_declaration=False)
+    return PAGE.format(title=html.escape(heading), background=background, css=css, svg=markup,
+                       script=script + scrub_script(markup))
 
 
 def read_html(data: bytes) -> Document:
