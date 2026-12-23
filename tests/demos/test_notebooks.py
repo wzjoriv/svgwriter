@@ -18,6 +18,7 @@ CONTROLLED = {
     "beach-cleanup-poster": {"theme", "hue", "title"},
     "game-title-screen": {"title", "first", "second", "banner"},
     "weather-app": {"place", "speed", "rain"},
+    "sticker-pack": {"border", "cut_lines", "sent"},
 }
 
 

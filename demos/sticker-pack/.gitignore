@@ -1,0 +1,8 @@
+# Built outputs: the light formats are committed so they can be opened without running anything.
+# Rebuild with: python scripts/dev.py svgwriter demo-outputs build
+output/*
+!output/*.svg
+!output/*.pdf
+!output/*.png
+!output/*.otf
+!output/*.woff2
