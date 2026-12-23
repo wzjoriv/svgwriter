@@ -45,8 +45,10 @@ class Face(Pictured):
         return face_path(self)
 
 
-def face_path(face: Face) -> Path:
+def face_path(face: Face, *, grouped: bool = False) -> Path:
     """The face as a closed path, a subpath per piece; opaque faces get the thin same-color seam stroke.
+
+    With *grouped*, the stroke's width and joins are left to the group the path goes in (a view sets them once).
 
     Examples
     --------
@@ -63,4 +65,6 @@ def face_path(face: Face) -> Path:
         return Path(d=d, fill=face.fill, fill_opacity=face.opacity)
     if face.seam <= 0:
         return Path(d=d, fill=face.fill)
+    if grouped:
+        return Path(d=d, fill=face.fill, stroke=face.fill)
     return Path(d=d, fill=face.fill, stroke=face.fill, stroke_width=face.seam, stroke_linejoin="round")

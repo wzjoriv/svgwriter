@@ -13,6 +13,7 @@ from svgwriter._internal._backend import active
 from svgwriter._internal._backend._canvaskit._tables import read_tables, tag_number
 from svgwriter._internal._backend._canvaskit._text import NO_FONTS
 from svgwriter._internal._presets import FONTS
+from svgwriter._internal._typography._bundled import BUNDLED_FAMILY
 from tests.conftest import box_font
 from tests.library.fonts.test_variable_axes import _flex
 
@@ -26,6 +27,17 @@ def clean_fonts() -> Iterator[None]:
     FONTS.restore({})
     yield
     FONTS.restore(state)
+
+
+@pytest.fixture
+def no_fonts(clean_fonts: None) -> Iterator[None]:
+    """Not even the bundled family registered."""
+    builtins = FONTS.builtins
+    FONTS.builtins = {}
+    FONTS.restore({})
+    yield
+    FONTS.builtins = builtins
+    FONTS.restore({})
 
 
 @pytest.fixture
@@ -65,7 +77,7 @@ def test_text_measures_the_same_through_canvaskit(canvaskit, clean_fonts) -> Non
     FONTS.restore({})
     select("canvaskit")
     svg.registry.font(box_font(FAMILY))
-    assert _measured("canvaskit") == pytest.approx(expected, abs=1e-2)
+    assert _measured("canvaskit") == pytest.approx(expected, abs=1e-4)
 
 
 def test_glyphs_cross_to_canvaskit_once(canvaskit, clean_fonts) -> None:
@@ -117,15 +129,27 @@ def test_canvas_draws_strings_and_blobs(text_backend: str) -> None:
     assert builder.make() is None
 
 
-def test_without_fonts_text_says_how_to_add_one(canvaskit, clean_fonts) -> None:
+def test_with_nothing_registered_the_bundled_family_draws_text(canvaskit, clean_fonts) -> None:
     from svgwriter._internal._platform import font_summary
     from svgwriter.model.theme._font_check import family_problem
+
+    box = svg.Text("Hi", x=0, y=10).bbox
+    assert box is not None and box.width > 0
+    assert box == svg.Text("Hi", x=0, y=10, font_family=BUNDLED_FAMILY).bbox
+    summary = font_summary()
+    assert summary.families == 1
+    assert {name: summary.resolved[name] for name in ("sans-serif", "serif", "monospace")} == dict.fromkeys(
+        ("sans-serif", "serif", "monospace"), BUNDLED_FAMILY)
+    assert family_problem("sans-serif") is None
+
+
+def test_without_any_family_text_says_how_to_add_one(canvaskit, no_fonts) -> None:
+    from svgwriter._internal._platform import font_summary
 
     with pytest.raises(LookupError, match="svg.fonts.fetch"):
         svg.Text("Hi", x=0, y=10).bbox  # noqa: B018
     summary = font_summary()
     assert summary.families == 0 and set(summary.resolved.values()) == {""}
-    assert family_problem("sans-serif") is None
     assert "registry.font" in NO_FONTS
 
 
@@ -135,14 +159,18 @@ def test_font_manager_holds_the_registered_families(canvaskit, clean_fonts) -> N
     svg.registry.font(box_font("SvgwCanvasKitOther"))
     manager = sk.FontMgr.RefDefault()
     assert [manager.getFamilyName(index) for index in range(manager.countFamilies())] == [
-        FAMILY, "SvgwCanvasKitOther"]
+        BUNDLED_FAMILY, FAMILY, "SvgwCanvasKitOther"]
     styles = manager.matchFamily(FAMILY)
     assert styles.count() == 1 and styles.getStyle(0)[1] == "Regular"
     assert manager.matchFamilyStyle("missing", sk.FontStyle()) is None
-    assert manager.legacyMakeTypeface("missing", sk.FontStyle()).getFamilyName() == FAMILY
-    assert sk.Typeface("serif").getFamilyName() == FAMILY
-    found = manager.matchFamilyStyleCharacter("missing", sk.FontStyle(), [], ord("A"))
-    assert found is not None and manager.matchFamilyStyleCharacter(FAMILY, sk.FontStyle(), [], ord("Z")) is None
+    assert manager.legacyMakeTypeface("missing", sk.FontStyle()).getFamilyName() == BUNDLED_FAMILY
+    assert sk.Typeface("serif").getFamilyName() == BUNDLED_FAMILY
+    bold = manager.legacyMakeTypeface("serif", sk.FontStyle.Bold())
+    assert bold.getFamilyName() == BUNDLED_FAMILY and bold.fontStyle().weight() == 700
+    assert manager.matchFamilyStyleCharacter(FAMILY, sk.FontStyle(), [], ord("A")).getFamilyName() == FAMILY
+    found = manager.matchFamilyStyleCharacter(FAMILY, sk.FontStyle(), [], ord("Z"))
+    assert found is not None and found.getFamilyName() == BUNDLED_FAMILY
+    assert manager.matchFamilyStyleCharacter(FAMILY, sk.FontStyle(), [], ord("\u4e00")) is None
 
 
 def test_typefaces_answer_from_their_tables(canvaskit) -> None:

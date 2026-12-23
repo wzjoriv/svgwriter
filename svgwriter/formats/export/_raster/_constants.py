@@ -13,14 +13,9 @@ __all__ = [
     "RASTER_LIMITS",
     "CODE_SPAN",
     "IMAGE_RENDERING_NEAREST",
-    "APNG_DELAY_DENOMINATOR",
     "BITS_PER_PIXEL",
-    "BLEND_SOURCE",
     "CHANNEL_MAX",
-    "CHUNK_HEADER",
-    "CRC_SIZE",
     "DEFAULT_GIF_FPS",
-    "DISPOSE_NONE",
     "ICNS_HEADER",
     "ICNS_SIZES",
     "ICNS_TYPES",
@@ -41,11 +36,6 @@ __all__ = [
 ICC_FORMATS: Final = ("png", "jpeg")
 """Raster formats whose ``icc=`` option converts the pixels and embeds the profile."""
 DEFAULT_GIF_FPS: Final = 12.0
-CHUNK_HEADER: Final = 8
-CRC_SIZE: Final = 4
-APNG_DELAY_DENOMINATOR: Final = 1000
-DISPOSE_NONE: Final = 0
-BLEND_SOURCE: Final = 0
 RIFF_HEADER: Final = 12
 WEBP_CHUNK_HEADER: Final = 8
 WEBP_ANIMATION_FLAG: Final = 0x02

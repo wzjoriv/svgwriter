@@ -8,6 +8,7 @@ saved file opens as the class again.
 
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -19,6 +20,7 @@ from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._component import describe_component as _describe_component
 from ..._internal._presets import SHAPES as _SHAPES
 from ..._internal._presets import browsing as _browsing
+from ..._internal._presets import catalog as _catalog
 from ._callouts import OUTLINES as OUTLINES
 from ._callouts import Outline as Outline
 from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, RoundedRect, Spiral, Wave
@@ -68,8 +70,13 @@ _SHAPES.seal()
 _COMPONENTS.seal()
 get: Callable[[str], Callable[..., Element]]
 list, get, swatches = _browsing(_SHAPES, __name__)
+__getattr__, _ = _catalog(_SHAPES, __name__)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals(), hidden=("OUTLINES", "Outline"))
+_module_dir = _public_dir(globals(), hidden=("OUTLINES", "Outline"))
+
+
+def __dir__() -> builtins.list[str]:
+    return sorted({*_module_dir(), *(name for name in _SHAPES.list() if name.isidentifier())})

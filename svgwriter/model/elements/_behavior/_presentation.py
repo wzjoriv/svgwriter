@@ -27,6 +27,7 @@ if TYPE_CHECKING:
         FontVariations,
         ImageRendering,
         LengthLike,
+        MarkerLike,
         OpticalSizing,
         Overflow,
         PaintLike,
@@ -98,10 +99,10 @@ class PresentationKeywords(TypedDict, total=False):
     kerning: LengthLike | str | None
     letter_spacing: LengthLike | str | None
     lighting_color: ColorLike | None
-    marker: str | Element | None
-    marker_end: str | Element | None
-    marker_mid: str | Element | None
-    marker_start: str | Element | None
+    marker: MarkerLike | None
+    marker_end: MarkerLike | None
+    marker_mid: MarkerLike | None
+    marker_start: MarkerLike | None
     overflow: Overflow | None
     pointer_events: PointerEvents | None
     shape_rendering: ShapeRendering | None

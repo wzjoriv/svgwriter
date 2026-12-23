@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -80,3 +83,9 @@ def test_a_smooth_area_keeps_its_floor_and_square_ends() -> None:
     assert len(fills) == 2
     corners = svg.ops.corners(fills[0].d)
     assert len(corners) == 4 and np.isclose(min(abs(c.angle.degrees) for c in corners), 90, atol=45)
+
+
+def test_the_method_works_in_a_fresh_process() -> None:
+    code = "import svgwriter as svg; print(svg.polyline([(0, 0), (10, 10), (20, 0)]).smooth().tag)"
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == "path"

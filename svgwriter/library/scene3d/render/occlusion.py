@@ -27,8 +27,9 @@ def _edges(polygons: Polygons, corners: int) -> np.ndarray:
     direction = there - here
     normal = np.stack([-direction[..., 1], direction[..., 0]], axis=-1)
     length = np.linalg.norm(normal, axis=-1, keepdims=True)
-    normal = np.divide(normal, length, out=np.zeros_like(normal), where=length > 0)
-    offset = np.where((length[..., 0] > 0) & (slot < counts), -(normal * here).sum(axis=-1), 1.0)
+    real = (length > 0) & (slot < counts)[..., None]
+    normal = np.divide(normal, length, out=np.zeros_like(normal), where=real)
+    offset = np.where(real[..., 0], -(normal * here).sum(axis=-1), 1.0)
     return np.concatenate([normal, offset[..., None]], axis=-1)
 
 
@@ -136,7 +137,9 @@ def _covered(polygon: np.ndarray, occluders: np.ndarray, epsilon: float) -> bool
 
 
 def apart(first: np.ndarray, second: np.ndarray, epsilon: float) -> bool:
-    """Whether two convex 2D polygons share no interior (touching along an edge counts as apart).
+    """Whether two 2D polygons share no interior (touching along an edge counts as apart).
+
+    Exact for convex polygons; a polygon that is not convex (a letter's face) never counts as apart.
 
     Examples
     --------
@@ -148,6 +151,9 @@ def apart(first: np.ndarray, second: np.ndarray, epsilon: float) -> bool:
     """
     for polygon in (first, second):
         direction = np.roll(polygon, -1, axis=0) - polygon
+        turns = direction[:, 0] * np.roll(direction[:, 1], -1) - direction[:, 1] * np.roll(direction[:, 0], -1)
+        if (turns > epsilon).any() and (turns < -epsilon).any():
+            return False
         axes = np.stack([-direction[:, 1], direction[:, 0]], axis=1)
         length = np.linalg.norm(axes, axis=1, keepdims=True)
         axes = axes[length[:, 0] > 0] / length[length[:, 0] > 0]

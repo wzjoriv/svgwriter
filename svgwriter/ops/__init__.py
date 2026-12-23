@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from ._render import encode, rasterize
     from ._skia import from_skia, to_skia
     from ._text_ops import text_outline, text_width
-    from .along import distribute, sample, sample_frames
+    from .along import PathFrame, distribute, frame_at, frame_at_length, sample, sample_frames
     from .boolean import BooleanOperation, combine, difference, intersection, simplify, union, xor
     from .composite import composite_rgba
     from .corners import Corner, corners, round_corners
@@ -44,6 +44,7 @@ if TYPE_CHECKING:
         tangent_at,
         tangent_at_length,
     )
+    from .offset import offset
     from .parallel import rasterize_many
     from .smooth import smooth
     from .typeface import Face, FaceMetrics
@@ -54,6 +55,7 @@ __all__ = [
     "Corner",
     "Face",
     "FaceMetrics",
+    "PathFrame",
     "at",
     "at_length",
     "between",
@@ -66,12 +68,15 @@ __all__ = [
     "distribute",
     "encode",
     "exact_bbox",
+    "frame_at",
+    "frame_at_length",
     "from_skia",
     "interpolate",
     "intersection",
     "length",
     "normal_at",
     "normal_at_length",
+    "offset",
     "rasterize",
     "rasterize_many",
     "roughen",
@@ -109,6 +114,9 @@ _LAZY = {
     "text_outline": "_text_ops",
     "text_width": "_text_ops",
     "distribute": "along",
+    "PathFrame": "along",
+    "frame_at": "along",
+    "frame_at_length": "along",
     "sample_frames": "along",
     "sample": "along",
     "BooleanOperation": "boolean",
@@ -134,6 +142,7 @@ _LAZY = {
     "stroked": "measure",
     "tangent_at": "measure",
     "tangent_at_length": "measure",
+    "offset": "offset",
     "rasterize_many": "parallel",
     "smooth": "smooth",
     "Face": "typeface",

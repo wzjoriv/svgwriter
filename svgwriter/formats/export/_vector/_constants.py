@@ -219,6 +219,7 @@ __all__ = [
     "WORD_RE",
     "XCOLOR",
     "PDF_FEATURE",
+    "PDF_INSTEAD",
 ]
 
 EPS_PRECISION: Final = 3
@@ -513,4 +514,6 @@ TEX_FAMILIES: Final = {r"\sffamily": "sans-serif", r"\rmfamily": "serif", r"\ttf
 FONTSIZE_RE: Final = re.compile(r"\\fontsize\{([\d.]+)\}")
 CLIP_TOLERANCE: Final = 1e-3
 PDF_FEATURE: Final = "pdf"
+PDF_INSTEAD: Final = "save SVG, PNG or JPEG instead, which the browser writes"
+"""What to do instead where the drawing backend writes no PDF (CanvasKit in the browser)."""
 """The backend feature (``Backend.features``) PDF export needs."""

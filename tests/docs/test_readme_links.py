@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
 DOCS = "https://wzjoriv.github.io/svgwriter/stable/"
 LESSON = re.compile(re.escape(DOCS) + r"tutorial/([^/)\s]+)/([^/)\s]+)/")
-DEMO = re.compile(re.escape(DOCS) + r"demos\.html#([\w-]+)")
+DEMO = re.compile(r"https://github\.com/wzjoriv/svgwriter/tree/main/demos/([\w-]+)")
 
 
 def _text() -> str:
@@ -20,12 +20,10 @@ def test_readme_lesson_links_name_existing_lessons() -> None:
     assert not missing
 
 
-def test_readme_demo_links_name_anchored_demos() -> None:
+def test_readme_demo_tiles_open_every_demo_folder() -> None:
     found = set(DEMO.findall(_text()))
-    assert found
-    labels = set(re.findall(r"^\(([\w-]+)\)=$", (ROOT / "docs" / "demos.md").read_text(encoding="utf-8"), re.M))
-    assert found <= labels
-    assert all((ROOT / "demos" / name).is_dir() for name in found)
+    demos = {path.name for path in (ROOT / "demos").iterdir() if (path / "README.md").is_file()}
+    assert found == demos
 
 
 def test_readme_links_to_the_docs_not_notebooks() -> None:

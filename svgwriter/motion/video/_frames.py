@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 import struct
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
@@ -16,13 +17,14 @@ from ..._internal._magic import PNG_SIGNATURE
 from ._constants import PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
 if TYPE_CHECKING:
+    import numpy as np
     import skia as sk
 
     from ...types import FrameData, PathLike
 else:
     sk = lazy_backend(globals(), "video frames")
 
-__all__ = ["Frame", "RGBAArray", "frame_times", "to_frame"]
+__all__ = ["Frame", "RGBAArray", "frame_rgba", "frame_times", "same_size", "to_frame"]
 
 
 @runtime_checkable
@@ -169,6 +171,54 @@ class Frame:
     def _repr_png_(self) -> bytes:
         """Jupyter display: the frame's pixels as PNG."""
         return self.export()
+
+
+def same_size(frames: Iterator[Frame], first: Frame) -> Iterator[Frame]:
+    """*first*, then *frames*, each checked to match its kind (PNG or raw) and pixel size.
+
+    Raises
+    ------
+    ValueError
+        At the first frame that differs.
+
+    Examples
+    --------
+    >>> from svgwriter.motion.video import Frame
+    >>> from svgwriter.motion.video._frames import same_size
+    >>> first = Frame(0, 0.0, 2, 1, bytes(8), png=False)
+    >>> list(same_size(iter([Frame(1, 0.1, 1, 1, bytes(4), png=False)]), first))
+    Traceback (most recent call last):
+    ...
+    ValueError: frame 1 is 1x1 RGBA; frame 0 was 2x1 RGBA
+    """
+    yield first
+    for frame in frames:
+        if (frame.png, frame.width, frame.height) != (first.png, first.width, first.height):
+            raise ValueError(
+                f"frame {frame.index} is {frame.width}x{frame.height}"
+                f"{' PNG' if frame.png else ' RGBA'}; frame 0 was {first.width}x{first.height}"
+                f"{' PNG' if first.png else ' RGBA'}"
+            )
+        yield frame
+
+
+def frame_rgba(frame: Frame) -> np.ndarray:
+    """The frame's pixels as ``(height, width, 4)`` straight uint8 RGBA, a PNG frame decoded as stored.
+
+    Examples
+    --------
+    >>> from svgwriter.motion.video import Frame
+    >>> from svgwriter.motion.video._frames import frame_rgba
+    >>> frame_rgba(Frame(0, 0.0, 2, 1, bytes(range(8)), png=False))[0, 1].tolist()
+    [4, 5, 6, 7]
+    """
+    import numpy as np
+
+    if frame.png:
+        from ..._internal._codecs._skia import skia_rgba
+
+        return skia_rgba(frame.data, managed=False)
+    return np.frombuffer(frame.data, RGBA_DTYPE).reshape(frame.height, frame.width, RGBA_CHANNELS)
 
 
 def _png_size(data: bytes) -> tuple[int, int]:

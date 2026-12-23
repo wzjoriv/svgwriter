@@ -121,6 +121,7 @@ if TYPE_CHECKING:
     Heart: type[svgwriter.library.paths.Heart]
     hstack: type[svgwriter.model.layout.HStack]
     HStack: type[svgwriter.model.layout.HStack]
+    icon: svgwriter.library.components.FunctionComponent[..., Any]
     overlay: type[svgwriter.model.layout.Overlay]
     Overlay: type[svgwriter.model.layout.Overlay]
     regular_polygon: type[svgwriter.library.paths.RegularPolygon]

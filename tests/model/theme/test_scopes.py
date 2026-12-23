@@ -217,7 +217,7 @@ class TestFiles:
     def test_an_unregistered_scope_theme_opens_with_its_look(self) -> None:
         brand = DARK.replace(name="brand-night", palette={"surface": "#203040"})
         doc = page(card(theme=brand))
-        opened = svg.Document(root=svg.io.parse(doc.to_string()))
+        opened = svg.Document.from_string(doc.to_string())
         group = next(node for node in opened.root.iter() if node.tag == "g")
         assert group.theme is not None and group.theme.name == "brand-night"
         assert ".role-box { fill:#203040" in opened.to_string()

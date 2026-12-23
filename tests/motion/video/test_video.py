@@ -12,7 +12,7 @@ from svgwriter import video
 from svgwriter.motion.video import _ffmpeg
 from svgwriter.motion.video._animation import _resolve_renderer
 from svgwriter.motion.video._cache import cache_folder
-from svgwriter.motion.video._frames import to_frame
+from svgwriter.motion.video._frames import same_size, to_frame
 from svgwriter.tools.cli import main
 
 FFMPEG = shutil.which("ffmpeg")
@@ -162,7 +162,7 @@ class TestFFmpegMissing:
 
     def test_mixed_frame_sizes(self, monkeypatch: pytest.MonkeyPatch) -> None:
         frames = [to_frame(0, 0, png(2, 2, (0, 0, 0, 255))), to_frame(1, 0.1, png(3, 2, (0, 0, 0, 255)))]
-        checked = _ffmpeg._checked(iter(frames[1:]), frames[0])
+        checked = same_size(iter(frames[1:]), frames[0])
         next(checked)
         with pytest.raises(ValueError, match="frame 1 is 3x2"):
             next(checked)

@@ -11,7 +11,7 @@ from typing import Any
 
 from ..._internal._constants import SUGGESTIONS
 from ..._internal._registry import Registry
-from ._constants import PREVIEW_COLOR, PREVIEW_SIZE
+from ._constants import PREVIEW_COLOR, PREVIEW_SIZE, SHAPES_SET
 
 __all__ = ["ICONS", "IconDrawing", "IconRegistry"]
 
@@ -20,11 +20,14 @@ IconDrawing = Callable[..., Any]
 
 
 def _builtins() -> None:
-    from . import _arrows, _files, _ui, _weather  # noqa: F401
+    from . import _arrows, _files, _shapes, _ui, _weather  # noqa: F401
 
 
 class IconRegistry(Registry[IconDrawing]):
     """Icons by dotted name (``weather.rain``); the last part alone finds one when no other icon ends with it.
+
+    The ``shapes.`` set (the ``svg.paths`` shapes) gives way: a short name another set also has finds that
+    set's icon (``"heart"`` is ``ui.heart``; ``"shapes.heart"`` is the shape).
 
     Examples
     --------
@@ -60,8 +63,12 @@ class IconRegistry(Registry[IconDrawing]):
 
     @staticmethod
     def _endings(name: str, names: builtins.list[str]) -> builtins.list[str]:
-        """The names whose last dotted part is *name*."""
-        return [] if "." in name else [full for full in names if full.rsplit(".", 1)[-1] == name]
+        """The names whose last dotted part is *name*, those outside the ``shapes.`` set when there are any."""
+        if "." in name:
+            return []
+        found = [full for full in names if full.rsplit(".", 1)[-1] == name]
+        drawn = [full for full in found if not full.startswith(SHAPES_SET + ".")]
+        return drawn or found
 
     def preview(self, name: str) -> Any:
         """A small picture of the icon *name* for the catalog sheet, drawn 48 units wide in slate gray.

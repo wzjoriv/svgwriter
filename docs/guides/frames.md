@@ -27,8 +27,10 @@ doc = svg.Document(420, 820)
 doc.add(svg.frames.phone(screen)).translate(16, 16)
 ```
 
-Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout. Every
-frame takes `shadow=`, an elevation level (1 for a card, 3 for an overlay) that lifts it off the page.
+Each factory returns a `DeviceFrame`, a group like any other: move it, scale it, put it in a layout. A frame
+wraps one piece of content in fixed decoration, where a layout arranges several children
+([Shapes, icons, frames and components](components.md#shapes-icons-frames-and-components)).
+Every frame takes `shadow=`, an elevation level (1 for a card, 3 for an overlay) that lifts it off the page.
 
 ## Fitting the content
 

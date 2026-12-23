@@ -15,11 +15,14 @@ from pathlib import Path
 from typing import Any
 
 from ._constants import (
+    BROWSER_CLIPBOARD,
+    BROWSER_UNAVAILABLE,
     CLIPBOARD,
     ENV_PREFIX,
     INSTALL_DIRS,
     LINUX,
     MACOS,
+    PYODIDE,
     PYTHON_CAPABILITIES,
     TOOL_CAPABILITIES,
     VERSION_END,
@@ -180,7 +183,8 @@ def find_executable(executable: str) -> str | None:
     """The path of a program, from ``SVGWRITER_<NAME>``, ``PATH`` or a standard install folder; looked up afresh.
 
     Programs whose installers skip ``PATH`` (Inkscape in Program Files, ``/Applications`` or flatpak,
-    Graphviz on Windows) are also looked for where those installers put them.
+    Graphviz on Windows) are also looked for where those installers put them. Pyodide starts no programs, so
+    there none is found.
 
     Parameters
     ----------
@@ -198,6 +202,8 @@ def find_executable(executable: str) -> str | None:
     >>> find_executable("no-such-program") is None
     True
     """
+    if system().os == PYODIDE:
+        return None
     override = os.environ.get(f"{ENV_PREFIX}{executable.upper()}")
     if override:
         return shutil.which(override) or (override if os.path.isfile(override) else None)
@@ -260,9 +266,20 @@ def missing(name: str, action: str, error: type[Exception] = ImportError) -> Exc
     >>> from svgwriter._internal._platform import missing
     >>> str(missing("fonttools", "building fonts"))
     "building fonts needs fonttools (building and subsetting fonts); install it with: pip install 'pysvgwriter[fonts]'"
+
+    In the browser, what cannot run there says so instead of naming an install command:
+
+    >>> from unittest import mock
+    >>> from svgwriter._internal._platform import System, _hints
+    >>> with mock.patch.object(_hints, "system", lambda: System("pyodide", None, "Pyodide", None, None)):
+    ...     print(missing("graphviz", "drawing DOT"))
+    drawing DOT needs graphviz (Graphviz DOT diagrams), which is not available in Pyodide (https://graphviz.org/download/)
     """
     spec = TOOL_CAPABILITIES.get(name) or PYTHON_CAPABILITIES[name]
-    return error(f"{action} needs {name} ({spec['purpose']}); install it with: {install_hint(name)}")
+    hint = install_hint(name)
+    if hint.startswith(BROWSER_UNAVAILABLE):
+        return error(f"{action} needs {name} ({spec['purpose']}), which is {hint}")
+    return error(f"{action} needs {name} ({spec['purpose']}); install it with: {hint}")
 
 
 def _module_spec(module: str) -> Any:
@@ -285,11 +302,16 @@ def _clipboard() -> tuple[bool, str | None, str | None]:
     """Whether the clipboard can be reached, the program that does it and its version.
 
     Windows and macOS have one built in; Linux needs ``wl-copy`` with ``wl-paste`` (Wayland) or ``xclip`` (X11),
-    the pair that fits the session when there is one.
+    the pair that fits the session when there is one. In the browser it is the page's ``navigator.clipboard``,
+    which a page has and a Web Worker does not.
     """
     family = system().os
     if family in (WINDOWS, MACOS):
         return True, None, "built in"
+    if family == PYODIDE:
+        from ._browser import page_clipboard
+
+        return page_clipboard() is not None, None, BROWSER_CLIPBOARD
     if family != LINUX:
         return False, None, None
     wayland, x11 = bool(os.environ.get("WAYLAND_DISPLAY")), bool(os.environ.get("DISPLAY"))

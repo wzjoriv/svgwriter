@@ -19,13 +19,15 @@ from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
 from svgwriter.motion.video import Frame
-from svgwriter.ops import FaceMetrics, corners
+from svgwriter.ops import FaceMetrics, corners, frame_at_length
 from svgwriter.ops._text_ops import layout_glyphs
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
     "Polygons": "flat corner arrays inside the 3D renderer; the faces they become preview as a View3D",
     "Tree": "the 3D renderer's plane partition, ordering data with no shape of its own",
+    "Rendered": "the 3D renderer's result data (faces, shading, ground faces); a View3D previews what it draws",
+    "Ground": "settings of a World (height and shadow style); it shows through the View3D of that world",
     "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
@@ -145,6 +147,8 @@ def _objects() -> dict[str, object]:
         "ease_overshoot": svg.Ease((0.3, -0.5, 0.7, 1.5)),
         "ease_steps": svg.Ease(("steps", 4)),
         "point": Point(3, 4),
+        "path_node": svg.path("M0 0 C10 0 20 10 30 10 L40 10")[1],
+        "path_frame": frame_at_length("M0 0 C10 0 20 10 30 10", 12),
         "decomposition": svg.Matrix.rotate(30).decompose(),
         "transform": svg.Transform.from_string("rotate(20) scale(1.5)"),
         "transform_op": Rotate(30),

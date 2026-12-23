@@ -18,11 +18,13 @@ if TYPE_CHECKING:
     from ..mesh import Mesh
     from ..world import Node
 
-__all__ = ["camera_space", "collect", "to_viewport"]
+__all__ = ["camera_space", "collect", "drawn", "to_viewport"]
 
 
-def collect(root: Node) -> Iterator[tuple[Mesh, np.ndarray]]:
+def collect(root: Node, camera: Camera | None = None) -> Iterator[tuple[Mesh, np.ndarray]]:
     """Every visible mesh at or below *root* with its ``(4, 4)`` world matrix; hidden nodes hide their children.
+
+    Labels count as the meshes of their letters, turned to face *camera* when given and they do.
 
     Examples
     --------
@@ -34,6 +36,24 @@ def collect(root: Node) -> Iterator[tuple[Mesh, np.ndarray]]:
     >>> [mesh.name for mesh, _ in collect(world)]
     ['lid']
     """
+    for mesh, matrix, _ in drawn(root, camera):
+        yield mesh, matrix
+
+
+def drawn(root: Node, camera: Camera | None = None) -> Iterator[tuple[Mesh, np.ndarray, bool]]:
+    """:func:`collect`, with whether each mesh paints over everything else (a label ``on_top``).
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render.project import drawn
+    >>> world = scene3d.World()
+    >>> _ = world.add(scene3d.box())
+    >>> _ = world.add(scene3d.Label3D("over", on_top=True))
+    >>> [top for _, _, top in drawn(world)]
+    [False, True]
+    """
+    from ..label import Label3D
     from ..mesh import Mesh
     from ..world import placed
 
@@ -42,7 +62,9 @@ def collect(root: Node) -> Iterator[tuple[Mesh, np.ndarray]]:
     base = np.eye(4) if parent is None else np.asarray(parent.world_matrix)
     for node, matrix in placed(root, base if slot is None else base @ slot):
         if isinstance(node, Mesh):
-            yield node, matrix
+            yield node, matrix, False
+        elif isinstance(node, Label3D):
+            yield (*node._drawn(matrix, camera), node.on_top)
 
 
 def camera_space(matrix: np.ndarray, vertices: np.ndarray, faces: np.ndarray, *, mirrored: bool = False) -> np.ndarray:

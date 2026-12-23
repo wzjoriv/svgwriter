@@ -37,6 +37,7 @@ __all__ = [
     "INSTANCE_CACHE_FILES",
     "INSTANCE_DIGEST",
     "INSTANCE_FOLDER",
+    "DEFAULT_EM",
     "KERNING_CACHE",
     "KERNING_FEATURES",
     "KERNING_OFF",
@@ -52,7 +53,6 @@ __all__ = [
     "NAME_TABLE",
     "NORMAL_STRETCH",
     "OUTLINE_CACHE",
-    "PATH_EM",
     "REGULAR_SUBFAMILY",
     "SFNT_CFF",
     "SFNT_CHECKSUM_MASK",
@@ -104,12 +104,12 @@ LIGATURE_KEYWORDS: Final = {
     "normal": {}, "none": {"liga": False, "clig": False, "calt": False, "dlig": False, "hlig": False},
 }
 """What each ``font-variant-ligatures`` keyword changes in :data:`LIGATURE_FEATURES`."""
+DEFAULT_EM: Final = 1000.0
+"""Font units per em taken for a face that gives none."""
 KERNING_CACHE: Final = 65536
 """Character pairs whose kerning is kept per face; the cache starts over when it fills."""
-PATH_EM: Final = 64.0
-"""Size at which skia makes unhinted glyph paths, which it scales to every other size."""
 OUTLINE_CACHE: Final = 16384
-"""Glyph outlines kept at :data:`PATH_EM`; the cache starts over when it fills."""
+"""Glyph outlines kept in font units; the cache starts over when it fills."""
 FONT_FILE_SUFFIXES: Final = frozenset({".ttf", ".otf", ".ttc", ".otc"})
 STANDALONE_SUFFIXES: Final = frozenset({".ttf", ".otf"})
 FONT_MIME: Final = {"truetype": "font/ttf", "opentype": "font/otf"}

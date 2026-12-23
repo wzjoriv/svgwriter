@@ -15,10 +15,14 @@ class Backend:
     """
 
     platform: str = ""
-    """``"windows"``, ``"macos"`` or ``"linux"``: which names of a clipboard format this backend uses."""
+    """``"windows"``, ``"macos"``, ``"linux"`` or ``"browser"``: which names of a clipboard format this backend uses."""
 
     single: bool = False
     """Whether a copy holds only one format (the Linux clipboard programs offer one type per copy)."""
+
+    def accepts(self, name: str) -> bool:
+        """Whether the format *name* can be written here (a browser writes only some types); True by default."""
+        return True
 
     def names(self) -> list[str]:
         """The format names on the clipboard now, in the order the system lists them."""

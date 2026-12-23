@@ -92,7 +92,7 @@ The Guide column links to the section that shows each registry in use.
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.theme` | an `svg.Theme` | `Document(theme=name)`, `svg.themes` | [Your own theme](../guides/themes.md#your-own-theme) |
-| `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`) | `font_family=`; measuring, outlines and PNG, PDF and EPS text; `svg.fonts` | [Registering fonts by name](../guides/text.md#registering-fonts-by-name) |
+| `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`); `DejaVu Sans` is built in | `font_family=`; measuring, outlines and PNG, PDF and EPS text; `svg.fonts` | [Registering fonts by name](../guides/text.md#registering-fonts-by-name) |
 | `svg.registry.size` | a page size (`svg.registry.size(name, width, height)`) | `Document(size=name)`, `svg.sizes`, `svgwriter sizes` | [Page sizes](../guides/export.md#page-sizes) |
 
 **Input and output**: files, Python objects and frames.

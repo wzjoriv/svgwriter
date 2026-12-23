@@ -157,6 +157,17 @@ def _restore_registries() -> object:
         registry.restore(state)
 
 
+@pytest.fixture
+def pyodide(monkeypatch: pytest.MonkeyPatch) -> object:
+    """Pyodide as svgwriter sees it, on CPython: fake ``js`` and ``pyodide.ffi`` (``tests/_internal/_platform/browser.py``)."""
+    from svgwriter._internal._platform import _system
+
+    from ._internal._platform.browser import enter
+
+    yield enter(monkeypatch)
+    _system.system.cache_clear()
+
+
 @pytest.fixture(autouse=True)
 def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
     """Keep ``show()`` and ``explore`` from opening a real browser or window: the live tab is a quiet one."""

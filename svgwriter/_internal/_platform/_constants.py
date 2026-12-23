@@ -10,6 +10,9 @@ __all__ = [
     "APK",
     "APT",
     "BREW",
+    "BROWSER_CLIPBOARD",
+    "BROWSER_PLATFORM",
+    "BROWSER_UNAVAILABLE",
     "CACHE_NAME",
     "CLIPBOARD",
     "COMMANDS",
@@ -17,8 +20,10 @@ __all__ = [
     "DNF",
     "EMOJI_SAMPLE",
     "ENV_PREFIX",
+    "FFI_MODULE",
     "FONT_DIRS",
     "INSTALL_DIRS",
+    "JS_MODULE",
     "GENERIC_CANDIDATES",
     "LINUX",
     "MAC_FALLBACK_FAMILIES",
@@ -50,6 +55,15 @@ WINDOWS: Final = "windows"
 MACOS: Final = "macos"
 LINUX: Final = "linux"
 PYODIDE: Final = "pyodide"
+BROWSER_PLATFORM: Final = "emscripten"
+"""``sys.platform`` in Pyodide."""
+JS_MODULE: Final = "js"
+"""Pyodide's module for the page's JavaScript global scope."""
+FFI_MODULE: Final = "pyodide.ffi"
+BROWSER_CLIPBOARD: Final = "navigator.clipboard"
+"""How the browser's clipboard is reported: the page's asynchronous Clipboard API."""
+BROWSER_UNAVAILABLE: Final = "not available in Pyodide"
+"""How an install hint starts for what cannot run in the browser."""
 DISPLAY_VARIABLES: Final = ("DISPLAY", "WAYLAND_DISPLAY")
 HEADLESS_VARIABLE: Final = "SVGWRITER_HEADLESS"
 """Set (to anything but empty) to treat the machine as having no display: no browser tabs or windows open."""

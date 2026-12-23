@@ -116,6 +116,21 @@ about one stroke width past the line's end. At the start of a line the arrowhead
 away from the line. A marker given by name (`marker_end="arrow"`) is drawn in the line's stroke color
 as it is when the document is written, so a stroke changed later, or by an effect, is followed.
 
+Any drawn element is a marker too: `marker_end=svg.icon("heart")` (or a shape, a group, text) wraps it in a
+`<marker>` centered on the vertex, five stroke widths across and turning with the line. It takes the line's stroke color where it
+has no paint of its own: a shape without a `fill`, and an icon without a `color=`, and the same or equal
+elements share one `<marker>` per document. `svg.Marker(element, anchor=, size=)` makes one by hand: `anchor`
+is the point put on the vertex (`"center"`, a box point such as `"top_left"`, `"start"` or `"end"` along the
+line, or a point), `size` the longer side in stroke widths.
+
+```python
+doc = svg.Document(220, 60)
+doc.path("M10 50 C60 0 120 60 200 14", fill="none", stroke="#be123c", stroke_width=2,
+         marker_start=svg.circle(0, 0, 1), marker_end=svg.icon("heart", filled=True))
+tip = svg.Marker(svg.polygon([(0, 0), (6, 3), (0, 6)], fill="teal"), anchor="end", size=4, orient="auto")
+doc.line(10, 56, 200, 56, stroke="teal", stroke_width=1.5, marker_end=tip)
+```
+
 ## Effects
 
 ```python
