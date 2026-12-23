@@ -10,6 +10,7 @@ from typing import Any, Literal
 
 from ..._internal._component import component
 from ...model.elements import Circle, Element, Group, Line, Path, Rect
+from ...types import TableRows, TimelineEvents
 from ._constants import KEY_VALUE, LINE_BOX, STAT, TABLE, TIMELINE, TREND_TONES
 from ._style import Tone, check, check_tone, colored_line, font_of, label, measure, tone_role, ui_role
 
@@ -114,14 +115,14 @@ class Table(Group):
     '$1,234'
     """
 
-    rows: Any
+    rows: TableRows
     header: Sequence[str] | None
     text_align: TextAlign | Sequence[TextAlign] | None
     format: str | None
     zebra: bool
     column_widths: Sequence[float] | None
 
-    def __init__(self, rows: Any, *, header: Sequence[str] | None = None,
+    def __init__(self, rows: TableRows, *, header: Sequence[str] | None = None,
                  text_align: TextAlign | Sequence[TextAlign] | None = None, format: str | None = None,  # noqa: A002
                  zebra: bool = True, column_widths: Sequence[float] | None = None, **attributes: Any) -> None:
         super().__init__(**attributes)
@@ -469,13 +470,13 @@ class Timeline(Group):
     100.0
     """
 
-    events: Any
+    events: TimelineEvents
     direction: Literal["vertical", "horizontal"]
     current: int | None
     spacing: float
     tone: Tone
 
-    def __init__(self, events: Any, *, direction: Literal["vertical", "horizontal"] = "vertical",
+    def __init__(self, events: TimelineEvents, *, direction: Literal["vertical", "horizontal"] = "vertical",
                  current: int | None = None, spacing: float = TIMELINE["spacing"], tone: Tone = "primary",
                  **attributes: Any) -> None:
         super().__init__(**attributes)

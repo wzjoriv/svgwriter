@@ -166,7 +166,7 @@ def test_a_dark_component_on_a_light_page_takes_the_dark_side() -> None:
     (lambda: svg.ui.Steps(["a"], current=4), "out of range"),
     (lambda: svg.ui.Kbd([]), "no keys"),
     (lambda: svg.ui.Table([[1, 2]], text_align=["start"]), "2 columns"),
-    (lambda: svg.ui.Timeline([("a",)]), "a timeline event"),
+    (lambda: svg.ui.Timeline([("a",)]), "a timeline event"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Divider("x", text_align="left"), "unknown divider text_align"),  # pyright: ignore[reportArgumentType]
     (lambda: svg.ui.Alert("x", width=20), "no room"),
     (lambda: svg.ui.ProgressRing(0.5, thickness=40), "thickness"),
