@@ -33,7 +33,7 @@ def parts(monkeypatch: pytest.MonkeyPatch):
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_the_ground_has_each_towns_temperature_at_the_town(parts, slug: str) -> None:
-    from components.terrain import temperatures
+    temperatures = importlib.import_module("components.terrain").temperatures
 
     info = next(row for row in rows("places") if row["slug"] == slug)
     towns = rows(f"{slug}/towns")
