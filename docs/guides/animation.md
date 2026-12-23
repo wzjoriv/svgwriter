@@ -395,7 +395,9 @@ lengths) switch halfway, as SMIL does. Called directly on two values it cannot b
 `TypeError`.
 
 Each kind of value blends with an interpolator from `svg.registry.interpolator`, a registry like the other
-presets: `number`, `matrix`, `path`, `array`, `batch`, `element`, `sequence` and `color`, tried in that order.
+presets: `number`, `matrix`, `path`, `array`, `batch`, `element`, `sequence` (points and boxes too), `color`,
+`length` (`"10px"` to `"20px"`, absolute units of different kinds in pixels) and `mapping` (dictionaries
+key by key), tried in that order.
 Register `f(a, b, t) -> value` for a type or predicate (`kind=`), for an attribute (`attribute=`), or both;
 yours are tried first, and `replace=True` under a built-in's name changes how that kind blends. Attribute
 interpolators reach every tween, morph and batch blend of that attribute:

@@ -1,10 +1,10 @@
 """
-Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"smooth"``, ``"stamp"`` and ``"taper"``; add your own with
-``@svg.registry.path_effect``.
+Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"smooth"``, ``"stamp"``, ``"taper"``, ``"wiggle"``,
+``"zigzag"``, ``"scallop"``, ``"sketch"``, ``"dotted"`` and ``"round_corners"``; add your own with ``@svg.registry.path_effect``.
 
 Each turns an outline into new path data, so every format draws the result as it looks here. The built-ins are
-the functions of :mod:`svgwriter.ops` (``svg.ops.roughen`` and so on) and the element methods of the same name,
-with the same parameters in the same order: ``el.dash(6, 4)``, ``el.path_effect("dash", 6, 4)`` and
+the functions of :mod:`svgwriter.ops` (``svg.ops.roughen`` and so on), and all but ``wiggle`` (``el.wiggle`` is the animation ``el.animate.wiggle``) are also element methods of
+the same name, with the same parameters in the same order: ``el.dash(6, 4)``, ``el.path_effect("dash", 6, 4)`` and
 ``svg.ops.dash(el, 6, 4)`` draw the same dashes.
 
 Examples
@@ -26,9 +26,10 @@ if TYPE_CHECKING:
 
 from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
 from ..._internal._presets import browsing as _browsing
-from ...ops import dash, roughen, smooth, stamp, taper
+from ...ops import dash, dotted, roughen, round_corners, scallop, sketch, smooth, stamp, taper, wiggle, zigzag
 
-__all__ = ["dash", "get", "list", "roughen", "smooth", "stamp", "swatches", "taper"]
+__all__ = ["dash", "dotted", "get", "list", "round_corners", "roughen", "scallop", "sketch", "smooth", "stamp", "swatches", "taper",
+           "wiggle", "zigzag"]
 
 
 get: Callable[[str], Callable[..., PathData]]

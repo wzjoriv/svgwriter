@@ -66,8 +66,8 @@ def test_the_phone_options_change_what_is_drawn() -> None:
     assert len(list(bare.iter())) < len(list(plain.iter()))
     assert "9:41" in plain.to_string()
     assert "12:30" in svg.mockups.Phone(None, status="12:30").to_string()
-    assert {icon.name for icon in plain.iter() if isinstance(icon, svg.icons.Icon)} == {"ui.signal", "ui.wifi",
-                                                                                          "ui.battery"}
+    assert {icon.name for icon in plain.iter() if isinstance(icon, svg.icons.Icon)} == {"devices.signal", "devices.wifi",
+                                                                                          "devices.battery"}
 
 
 @pytest.mark.parametrize("make", ALL_MOCKUPS)

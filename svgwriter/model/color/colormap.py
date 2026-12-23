@@ -11,7 +11,14 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._lazy import lazy_numpy
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
-from ._constants import COLORMAP_PREVIEW, COLORMAP_SAMPLES, COLORMAP_SPACE, COLORMAPS, STOP_DECIMALS
+from ._constants import (
+    CATEGORICAL_COLORMAPS,
+    COLORMAP_PREVIEW,
+    COLORMAP_SAMPLES,
+    COLORMAP_SPACE,
+    COLORMAPS,
+    STOP_DECIMALS,
+)
 from .color import Color, as_color
 
 if TYPE_CHECKING:
@@ -292,6 +299,19 @@ def direction(angle: float) -> dict[str, float]:
 class ColormapRegistry(Registry[Colormap]):
     """Colormaps by name: the built-in colormaps and your own (``svg.registry.colormap(colormap, name="heat")``).
 
+    The built-in colormaps come in four families:
+
+    - perceptual and sequential, for values from low to high: ``viridis``, ``plasma``, ``inferno``, ``magma``,
+      ``cividis``, ``turbo``, ``grays``, and the single-hue ``blues``, ``greens``, ``reds``, ``oranges`` and
+      ``purples``, pale to deep;
+    - diverging, for values either side of a middle: ``red_blue``, ``cool_warm``, ``brown_teal`` and
+      ``purple_green``;
+    - cyclic, ending on the color they start with, for angles, phases and times of day: ``phase`` and
+      ``day_night``;
+    - categorical, in hard-edged bands, so categories numbered ``0 .. n - 1`` take one color each:
+      ``categories`` (10 colors), ``colorblind`` (8 colors told apart with any color vision) and ``pastel``
+      (10 colors).
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -299,6 +319,19 @@ class ColormapRegistry(Registry[Colormap]):
     >>> svg.colors.colormaps.ice.name
     'ice'
     >>> _ = svg.registry.colormap.unregister("ice")
+    >>> [color.hex for color in svg.colors.colormaps.colorblind.at([0, 1 / 7, 1])]
+    ['#e69f00', '#56b4e9', '#000000']
+    >>> svg.batch.colormap("categories", [0, 1, 2]).shape
+    (3, 3)
+
+    Notes
+    -----
+    ``viridis``, ``plasma``, ``inferno`` and ``magma`` (by Stéfan van der Walt and Nathaniel Smith) and
+    ``cividis`` (by Jamie Nuñez, Christopher Anderton and Ryan Renslow) are released under CC0 1.0, in the public
+    domain. ``turbo`` (by Anton Mikhailov) is released under the Apache License 2.0. Each is sampled here at ten
+    evenly spaced colors. ``colorblind`` holds the eight colors Masataka Okabe and Kei Ito proposed for figures
+    read by people with any type of color vision (2002). The other built-in colormaps are svgwriter's own, sampled
+    from even steps of OKLCH lightness and chroma.
     """
 
     def _prepare(self, name: str, item: Colormap) -> Colormap:
@@ -310,6 +343,16 @@ class ColormapRegistry(Registry[Colormap]):
 def _colormap_builtins() -> None:
     for name, colors in COLORMAPS.items():
         COLORMAP_REGISTRY._add_builtin(name, Colormap(colors, space="srgb", name=name))
+    for name, colors in CATEGORICAL_COLORMAPS.items():
+        COLORMAP_REGISTRY._add_builtin(name, banded(colors, name=name))
+
+
+def banded(colors: Sequence[ColorLike], *, name: str | None = None) -> Colormap:
+    """*colors* in equal hard-edged bands from 0 to 1: value ``k / (n - 1)`` falls in band ``k`` of ``n``."""
+    count = len(colors)
+    edges = [index / count for index in range(1, count)]
+    return Colormap([color for color in colors for _ in range(2)], [0.0, *(e for e in edges for _ in range(2)), 1.0],
+                    space="srgb", name=name)
 
 
 COLORMAP_REGISTRY = ColormapRegistry("colormap", _colormap_builtins)

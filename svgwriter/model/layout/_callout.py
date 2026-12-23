@@ -47,10 +47,11 @@ class Callout(Overlay):
         The bubble's outline (:attr:`shape`): ``"speech"``, ``"rect"``, ``"round"``, ``"thought"``,
         ``"shout"``, another name in ``svg.registry.callout``, or an outline function. Defaults to
         ``"speech"``.
-    tail : str, optional
+    tail : str or (length, length), optional
         The point of the box the tip starts from: ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``,
-        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``. Defaults to None:
-        ``"bottom-left"``, or with a `target` the point facing it.
+        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``; or the tip itself as an
+        ``(x, y)`` point from the box's top-left corner, as :func:`svgwriter.paths.callout` takes it (then
+        `tail_offset` is ignored). Defaults to None: ``"bottom-left"``, or with a `target` the point facing it.
     tail_offset : (length, length), optional
         Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the
         tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for
@@ -103,7 +104,7 @@ class Callout(Overlay):
         self,
         *children: str | Child,
         shape: str | Outline = CALLOUT_SHAPE,
-        tail: str | None = None,
+        tail: str | Sequence[LayoutLength] | None = None,
         tail_offset: Sequence[LayoutLength] | None = None,
         target: Element | None = None,
         padding: PaddingLike | None = None,
@@ -188,8 +189,15 @@ class Callout(Overlay):
         self._shape = value
 
     @property
-    def tail(self) -> str | None:
-        """The point of the box the tail's tip starts from; None for ``"bottom-left"``, or the point facing :attr:`target`.
+    def tail(self) -> str | tuple[LayoutLength, LayoutLength] | None:
+        """The point of the box the tail's tip starts from, or the tip as an ``(x, y)`` point from the box's top-left.
+
+        None means ``"bottom-left"``, or the point facing :attr:`target`.
+
+        Raises
+        ------
+        ValueError
+            If it is neither a point name nor an ``(x, y)`` pair.
 
         Examples
         --------
@@ -198,12 +206,23 @@ class Callout(Overlay):
         >>> say.tail, say.tail_offset = "top-right", (-16, -14)
         >>> say.parts.bubble.bbox.y < 0
         True
+        >>> say.tail = (-30, 60)
+        >>> bubble = say.parts.bubble.bbox
+        >>> bubble.x, bubble.y + bubble.height
+        (-30.0, 60.0)
         """
         return self._tail
 
     @tail.setter
-    def tail(self, value: str | None) -> None:
-        self._tail = None if value is None else point_name(value).replace("_", "-")
+    def tail(self, value: str | Sequence[LayoutLength] | None) -> None:
+        if value is None or isinstance(value, str):
+            self._tail = None if value is None else point_name(value).replace("_", "-")
+            return
+        if len(value) != 2:
+            raise ValueError(f"tail is a point name or an (x, y) pair, got {value!r}")
+        for part in value:
+            resolve(part)
+        self._tail = (value[0], value[1])
 
     @property
     def target(self) -> Element | None:
@@ -249,7 +268,7 @@ class Callout(Overlay):
             return None
         x, y, w, h = box
         dx, dy = x + w / 2 - width / 2, y + h / 2 - height / 2
-        if self._tail is not None:
+        if isinstance(self._tail, str):
             name = self._tail
         else:
             column = "left" if dx < -width / 2 else "right" if dx > width / 2 else ""
@@ -337,11 +356,15 @@ class Callout(Overlay):
 
         width, height = self._size
         aim = self._aim(width, height)
-        tail = (self._tail or CALLOUT_TAIL) if aim is None else aim[0]
-        fx, fy = POINTS[tail.replace("-", "_")]
         scale = self._scale
+        point = self._tail if aim is None and isinstance(self._tail, tuple) else None
+        tail = (self._tail if isinstance(self._tail, str) else CALLOUT_TAIL) if aim is None else aim[0]
+        fx, fy = POINTS[tail.replace("-", "_")]
         offset = self._tail_offset
-        if aim is not None:
+        if point is not None:
+            fx = fy = 0.0
+            offset = point
+        elif aim is not None:
             offset = (aim[1][0] - fx * width, aim[1][1] - fy * height)
         elif offset is None:
             out, inset = CALLOUT_TAIL_OFFSET[1], CALLOUT_TAIL_OFFSET[0]

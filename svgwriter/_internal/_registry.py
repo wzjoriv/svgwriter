@@ -283,7 +283,7 @@ class Registry(Generic[T], Pictured):
         return [*self.builtins, *(name for name in self.user if name not in self.builtins)]
 
     def _unknown(self, name: str) -> str:
-        """The message for an unknown *name*: the closest names (or every name, when there are few), and what adds one.
+        """The message for an unknown *name*: the closest names (or the first names and how many), and what adds one.
 
         Examples
         --------
@@ -301,6 +301,8 @@ class Registry(Generic[T], Pictured):
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
         if not close and 0 < len(names) <= LIST_ALL_NAMES:
             hint = f"; it is one of {', '.join(map(repr, names))}"
+        elif not close and names:
+            hint = f"; there are {len(names)}, among them {', '.join(map(repr, names[:LIST_ALL_NAMES]))}"
         return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
 
     def _missing(self, name: str) -> UnknownNameError:

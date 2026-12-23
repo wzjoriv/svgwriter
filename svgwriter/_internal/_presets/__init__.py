@@ -15,6 +15,10 @@ from .._constants import (
     BUILTIN_EVENTS,
     CONVERTER_LIBRARY,
     INTERPOLATOR_LIBRARY,
+    LAZY_GRADIENTS,
+    LAZY_MARKERS,
+    LAZY_PATTERNS,
+    LAZY_SHAPES,
     MATERIAL_LIBRARY,
     PATH_EFFECT_LIBRARY,
     SHAPE_3D_LIBRARY,
@@ -76,13 +80,15 @@ __all__ = [
 
 ANIMATIONS: Final = AnimationPresets("animation", lambda: [importlib.import_module(f"svgwriter.{name}")
                                                            for name in ("model.elements._motion", "motion.video.per_frame")])
-SHAPES: Final = ShapePresets("shape")
+SHAPES: Final = ShapePresets("shape", lambda: [importlib.import_module(name) for name in LAZY_SHAPES])
 SIZES: Final = SizePresets("size")
-PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
+PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets(
+    "pattern", _types("Pattern"), lambda: [importlib.import_module(name) for name in LAZY_PATTERNS])
 FILTERS: Final[DefinitionPresets[Filter]] = DefinitionPresets("filter", _types("Filter"))
 GRADIENTS: Final[DefinitionPresets[LinearGradient | RadialGradient | Pattern]] = DefinitionPresets(
-    "gradient", _types("LinearGradient", "RadialGradient", "Pattern"))
-MARKERS: Final[DefinitionPresets[Marker]] = DefinitionPresets("marker", _types("Marker"))
+    "gradient", _types("LinearGradient", "RadialGradient", "Pattern"), lambda: [importlib.import_module(name) for name in LAZY_GRADIENTS])
+MARKERS: Final[DefinitionPresets[Marker]] = DefinitionPresets(
+    "marker", _types("Marker"), lambda: [importlib.import_module(name) for name in LAZY_MARKERS])
 EFFECTS: Final = EffectPresets("effect", FILTERS)
 INTERACTIONS: Final = InteractionPresets("interaction")
 PATH_EFFECTS: Final = PathEffectPresets("path_effect", lambda: importlib.import_module(PATH_EFFECT_LIBRARY))

@@ -28,7 +28,9 @@ A line, polyline or open path that nothing strokes (no `stroke` on it or a group
 Shape methods append a whole shape as a new subpath, so a chain of them draws one `<path>`: `circle`,
 `ellipse`, `rect` (with `rx`/`ry`), `line`, `polygon`, `polyline` and every shape of `svg.paths` (`star`,
 `regular_polygon`, `gear`, `arrow`, `heart`, `callout`, `cross`, `grid`, `spiral`, `wave`). Shapes you register
-with `@svg.registry.shape` (plugins included) become path methods too, under their registered name. `svg.registry.shape.list()` lists them, `unregister(name)` removes one, and packages ship shapes through the `svgwriter.shape` entry-point group (see [Write an extension](extending/packages.md)).
+with `@svg.registry.shape` (plugins included) become path methods too, under their registered name. A shape that
+isn't drawn from a center and a size takes `sample={...}`, the keyword arguments that draw it inside a 100-unit
+square, for its preview and `svgwriter draw` (`@svg.registry.shape(sample={"x": 10, "y": 25, "width": 80, "height": 50})`). `svg.registry.shape.list()` lists them, `unregister(name)` removes one, and packages ship shapes through the `svgwriter.shape` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 badges = svg.path(fill="gold", stroke="black").star(0, 0, 10).circle(30, 0, 6).heart(60, 0, 20)
@@ -328,6 +330,20 @@ as it looks here:
   or one function of the position 0..1), filled with the element's stroke paint.
 - `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
 
+Five more redraw the outline in another line style, each a preset, an `svg.ops` function and, but for
+`wiggle` (an animation is called that), an element method: `el.path_effect.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
+into straight zigzags; `scallop(size, inward=)` turns it into a row of half-circle bumps (a cloud, a stamp's
+edge); `sketch(passes, deviation, seed=)` draws it over a few times by an unsteady hand; and
+`dotted(spacing, radius)` puts round dots along it, filled with the stroke paint. A closed outline takes a
+whole number of waves, scallops or dots, so the pattern meets itself:
+
+```python
+cards = svg.Document(width=420, height=80)
+for index, name in enumerate(["wiggle", "zigzag", "scallop", "sketch", "dotted"]):
+    card = svg.rect(12 + index * 82, 15, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
+    cards.add(card.path_effect(name))
+```
+
 ```python
 doc = svg.Document(width=420, height=150)
 doc.add(svg.rect(20, 20, 110, 70, rx=10, fill="#fde68a", stroke="#92400e", stroke_width=2).roughen(seed=2))
@@ -345,7 +361,8 @@ holding the element like any other length; an effect applied before the element 
 redone in page units when it does. The defaults are CSS pixels, so they keep their size on such a page.
 
 Add your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the
-result is an outline to fill). `svg.path_effects.list()` lists them, `svg.registry.path_effect.unregister(name)` removes one, and packages ship them through the `svgwriter.path_effect` entry-point group (see [Write an extension](extending/packages.md)).
+result is an outline to fill; `sample={"radius": 8}` gives the arguments its preview uses when it needs some).
+`svg.path_effects.list()` lists them, `svg.registry.path_effect.unregister(name)` removes one, and packages ship them through the `svgwriter.path_effect` entry-point group (see [Write an extension](extending/packages.md)).
 
 ```python
 brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").taper(0, 14, 0)

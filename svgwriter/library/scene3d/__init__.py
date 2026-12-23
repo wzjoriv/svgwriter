@@ -26,7 +26,7 @@ Stack3D, Grid3D, Arc3D, Layout3D
 
 Functions
 ---------
-box, sphere, plane, surface, prism, extrude, text
+box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, torus, capsule
     Mesh primitives (also ``svg.registry.shape3d``): centered on the origin, or an outline or words pushed along z.
 
 Notes
@@ -58,20 +58,35 @@ if TYPE_CHECKING:
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
     from .mesh import Mesh
-    from .mesh.primitives import box, extrude, plane, prism, sphere, surface, text
+    from .mesh.primitives import (
+        box,
+        capsule,
+        cone,
+        cylinder,
+        extrude,
+        plane,
+        prism,
+        pyramid,
+        sphere,
+        surface,
+        text,
+        torus,
+    )
     from .view import View3D
     from .world import Ground, Group3D, Node, World
 
 __all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
            "Node",
-           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "extrude", "plane", "prism", "sphere",
-           "surface", "text"]
+           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "capsule", "cone", "cylinder",
+           "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
     "Mesh": "mesh", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
     "prism": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives", "text": "mesh.primitives",
+    "capsule": "mesh.primitives", "cone": "mesh.primitives", "cylinder": "mesh.primitives", "pyramid": "mesh.primitives",
+    "torus": "mesh.primitives",
     "Arc3D": "layout", "Grid3D": "layout", "Layout3D": "layout", "Stack3D": "layout",
     "View3D": "view", "Ground": "world", "Group3D": "world", "Node": "world", "World": "world", "Label3D": "label",
 }

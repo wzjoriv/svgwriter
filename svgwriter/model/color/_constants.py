@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "CATEGORICAL_COLORMAPS",
     "COLORMAPS",
     "COLORMAP_PREVIEW",
     "COLORMAP_SAMPLES",
@@ -402,8 +403,41 @@ COLORMAPS: Final[dict[str, tuple[str, ...]]] = {
     "turbo": ("#30123b", "#4662d7", "#36aaf9", "#1ae4b6", "#72fe5e", "#c8ef34", "#faba39", "#f66b19",
               "#ca2a04", "#7a0403"),
     "grays": ("#000000", "#ffffff"),
+    "blues": ("#f5f5f5", "#c9dcf6", "#a0c2f4", "#7aa8ee", "#588ce3", "#3b71d3", "#2456bd", "#133ca2", "#092482"),
+    "greens": ("#f5f5f5", "#c9e2cd", "#9fcea6", "#76b980", "#4ea35c", "#238c3b", "#007419", "#005c00", "#004400"),
+    "reds": ("#f5f5f5", "#f9cfc8", "#f8a99e", "#f08277", "#e25c55", "#ce3336", "#b5001b", "#980001", "#780000"),
+    "oranges": ("#f5f5f5", "#f4d8c4", "#f1bb95", "#eb9e69", "#e0813f", "#d26509", "#bf4a00", "#a83200", "#8e1e00"),
+    "purples": ("#f5f5f5", "#ddd5f1", "#c5b6eb", "#ad98e2", "#947bd6", "#7c60c5", "#6446af", "#4d2e95", "#371778"),
+    "red_blue": ("#800613", "#a43a37", "#c16761", "#d79690", "#e6c6c2", "#f5f5f5", "#bfd0e7", "#87acdb", "#5287c9",
+                 "#1e62b1", "#003e8f"),
+    "cool_warm": ("#305eb7", "#4b79cf", "#6c94dd", "#93afe3", "#bbcae4", "#e7e4e3", "#e2c0b9", "#dd9c8e", "#d37866",
+                  "#c15643", "#a83825"),
+    "brown_teal": ("#6d3800", "#8e5929", "#ab7d58", "#c5a48a", "#dcccc0", "#f5f5f5", "#bfd5d3", "#85b7b3", "#499893",
+                   "#007873", "#005854"),
+    "purple_green": ("#63287a", "#834c9a", "#a174b6", "#bd9ecc", "#d8c9df", "#f5f5f5", "#c1d6c4", "#8ab993", "#549b65",
+                     "#177b3b", "#005b16"),
+    "phase": ("#e68485", "#e08d5d", "#cc9c42", "#a9ab4a", "#7bb76e", "#43bd99", "#14bbc2", "#43b2e1", "#78a5ef",
+              "#a497ea", "#c68bd3", "#dd84af", "#e68485"),
+    "day_night": ("#e4e4e4", "#abbbdc", "#7993ce", "#506fb9", "#32519e", "#203a7f", "#192d5e", "#1b2640", "#242424",
+                  "#3c1d1a", "#561817", "#721c1d", "#91312f", "#ae534e", "#c77e78", "#d9afab", "#e4e4e4"),
 }
-"""The built-in colormaps: perceptual colormaps as evenly spaced colors, blended in sRGB."""
+"""The built-in smooth colormaps, as evenly spaced colors blended in sRGB.
+
+Perceptual (``viridis``, ``plasma``, ``inferno``, ``magma``, ``cividis``, ``turbo``) and ``grays``; single-hue
+sequential (``blues``, ``greens``, ``reds``, ``oranges``, ``purples``: pale to deep); diverging around a pale middle
+(``red_blue``, ``cool_warm``, ``brown_teal``, ``purple_green``); cyclic, ending where they start (``phase``: every
+hue at one lightness, for angles; ``day_night``: pale, through blue to dark and back through red). The sequential,
+diverging and cyclic colormaps are sampled from even steps of OKLCH lightness and chroma.
+"""
+CATEGORICAL_COLORMAPS: Final[dict[str, tuple[str, ...]]] = {
+    "categories": ("#3a81d7", "#eb883b", "#25984d", "#bb8aef", "#ca5551", "#ca9d33", "#0099a3", "#e97ab2",
+                   "#6f8d2a", "#808080"),
+    "colorblind": ("#e69f00", "#56b4e9", "#009e73", "#f0e442", "#0072b2", "#d55e00", "#cc79a7", "#000000"),
+    "pastel": ("#b6d7ff", "#f9c9a9", "#b4e2bc", "#dfc9fa", "#ffc3bd", "#e9d1a0", "#9de3e6", "#f9c2db", "#caddab",
+               "#d4d4d4"),
+}
+"""The built-in categorical colormaps: distinct colors in equal hard-edged bands, so ``n`` categories numbered
+``0 .. n - 1`` each take one color (``svg.batch.colormap("categories", codes)``)."""
 COLORMAP_SPACE: Final = "oklch"
 """The color space colormaps blend in unless told otherwise."""
 COLORMAP_SAMPLES: Final = 4

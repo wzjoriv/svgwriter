@@ -107,16 +107,16 @@ def test_primitives_are_registered_and_check_sizes() -> None:
 
 
 def test_a_registered_material_is_used_by_name() -> None:
-    @svg.registry.material(name="chalk")
-    def chalk() -> scene3d.Material:
+    @svg.registry.material(name="snow")
+    def snow() -> scene3d.Material:
         return scene3d.Flat("white")
 
     try:
-        assert scene3d.box(material="chalk").material.rgb == (1.0, 1.0, 1.0)
+        assert scene3d.box(material="snow").material.rgb == (1.0, 1.0, 1.0)
     finally:
-        svg.registry.material.unregister("chalk")
+        svg.registry.material.unregister("snow")
     with pytest.raises(svg.errors.UnknownNameError):
-        scene3d.box(material="chalky")
+        scene3d.box(material="snowy")
 
 
 def test_mesh_checks_its_arrays_and_bakes_transforms() -> None:
