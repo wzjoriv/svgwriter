@@ -1,7 +1,8 @@
 """
 Cases run through skia on desktop and through CanvasKit in Pyodide: geometry gives text to compare, raster cases
 (filters among them, from ``tests/_internal/_backend/filter_cases.py``) give encoded images to compare pixel by
-pixel, and the timings say what drawing through CanvasKit costs.
+pixel (frames of an animation from ``outputs.py`` among them), and the timings say what drawing through CanvasKit
+costs.
 
 Text needs the same fonts on both sides, so :func:`register_fonts` registers the files it is given (DejaVu Sans as
 itself and as ``sans-serif``, plus an emoji and a variable font when found) before any case runs.
@@ -328,7 +329,9 @@ def raster_results() -> str:
     """Each raster case's encoded image in base64 (or its error) as JSON text."""
     found = {}
     optional = {name: case for family, (name, case) in OPTIONAL_RASTER.items() if family in FOUND}
-    for name, case in {**RASTER, **TEXT_RASTER, **optional, **_filter_raster()}.items():
+    import outputs
+
+    for name, case in {**RASTER, **TEXT_RASTER, **optional, **_filter_raster(), **outputs.raster()}.items():
         try:
             found[name] = base64.b64encode(case()).decode("ascii")
         except Exception as error:  # noqa: BLE001

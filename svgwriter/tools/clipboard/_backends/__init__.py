@@ -25,14 +25,19 @@ def current() -> Backend:
     Raises
     ------
     ClipboardError
-        Without a display (``SVGWRITER_HEADLESS`` set, a server, Pyodide) or a way to reach the clipboard.
+        Without a display (``SVGWRITER_HEADLESS`` set, a server) or a way to reach the clipboard (in Pyodide, a
+        page without ``navigator.clipboard``, such as a Web Worker).
     """
     if _override:
         return _override[-1]
+    found = system().os
+    if found == "pyodide":
+        from ._browser import BrowserBackend
+
+        return BrowserBackend()
     if not has_display():
         raise ClipboardError("no clipboard here: there is no display (SVGWRITER_HEADLESS is set, or no "
                              "desktop session is running)")
-    found = system().os
     if found == "windows":
         from ._windows import WindowsBackend
 

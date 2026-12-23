@@ -58,7 +58,8 @@ OPEN_PAUSE: Final = 0.05
 TOOL_TIMEOUT: Final = 10
 """Seconds a Linux clipboard program (``wl-copy``, ``xclip``) may take."""
 
-PLATFORMS: Final = ("windows", "macos", "linux")
+PLATFORMS: Final = ("windows", "macos", "linux", "browser")
+"""The systems a clipboard format names itself for; in the browser its name is its MIME type."""
 
 RANK_SVG: Final = 100
 RANK_INKSCAPE: Final = 95

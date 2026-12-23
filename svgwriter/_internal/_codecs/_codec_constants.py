@@ -1,5 +1,5 @@
 """
-Constants of the raster codecs: PNM, GIF, BMP and TIFF layouts and limits.
+Constants of the codecs: PNM, GIF, APNG, BMP and TIFF layouts and limits, and the WebM and MP4 containers.
 """
 
 from __future__ import annotations
@@ -12,6 +12,9 @@ import numpy as np
 from .._magic import BMP_MAGIC
 
 __all__ = [
+    "APNG_BLEND_SOURCE",
+    "APNG_DELAY_DENOMINATOR",
+    "APNG_DISPOSE_NONE",
     "BMP_BITS_PER_PIXEL",
     "BMP_BI_BITFIELDS",
     "BMP_FILE_HEADER_SIZE",
@@ -20,6 +23,28 @@ __all__ = [
     "BMP_MASKS",
     "BMP_PIXELS_PER_METER",
     "BMP_V4_HEADER_SIZE",
+    "AVC_SAMPLE_ENTRY",
+    "MP4_BRANDS",
+    "MP4_DEPTH",
+    "MP4_LANGUAGE_UNDETERMINED",
+    "MP4_MATRIX",
+    "MP4_MEDIA_TIMESCALE",
+    "MP4_MOVIE_TIMESCALE",
+    "MP4_RESOLUTION",
+    "MP4_TRACK_FLAGS",
+    "MP4_UINT32_MAX",
+    "VP9_SAMPLE_ENTRY",
+    "VPCC_CHROMA_420",
+    "WEBM_BLOCK_TIME_MAX",
+    "WEBM_CODECS",
+    "WEBM_DOC_READ_VERSION",
+    "WEBM_DOC_VERSION",
+    "WEBM_IDS",
+    "WEBM_KEY_FLAG",
+    "WEBM_POSITION_WIDTH",
+    "WEBM_TIMESCALE",
+    "WEBM_TRACK",
+    "WRITING_APP",
     "GIF_APPLICATION",
     "GIF_APPLICATION_SIZE",
     "GIF_BLOCK_SIZE",
@@ -49,6 +74,8 @@ __all__ = [
     "PNM_COMMENT",
     "PNM_MAGIC",
     "PNM_WHITESPACE",
+    "PNG_CHUNK_HEADER",
+    "PNG_CRC_SIZE",
     "TIFF_ALPHA_UNASSOCIATED",
     "TIFF_COMPRESSION_DEFLATE",
     "TIFF_ENTRY",
@@ -96,6 +123,13 @@ GIF_NETSCAPE: Final = b"NETSCAPE2.0"
 GIF_OPAQUE_THRESHOLD: Final = 128
 GIF_PALETTE_FLAG: Final = 0x80
 GIF_TRAILER: Final = b"\x3b"
+PNG_CHUNK_HEADER: Final = 8
+"""Bytes before a PNG chunk's data: its length and its type."""
+PNG_CRC_SIZE: Final = 4
+APNG_DELAY_DENOMINATOR: Final = 1000
+"""Frame delays are written in thousandths of a second."""
+APNG_DISPOSE_NONE: Final = 0
+APNG_BLEND_SOURCE: Final = 0
 BMP_BI_BITFIELDS: Final = 3
 BMP_BITS_PER_PIXEL: Final = 32
 BMP_FILE_HEADER_SIZE: Final = 14
@@ -123,3 +157,52 @@ TIFF_UNIT_INCH: Final = 2
 TIFF_INK_CMYK: Final = 1
 TIFF_ALPHA_UNASSOCIATED: Final = 2
 TIFF_RESOLUTION_DENOMINATOR: Final = 1000
+
+WRITING_APP: Final = __name__.split(".", 1)[0]
+"""The application name video files record as their writer."""
+WEBM_IDS: Final = {
+    "EBML": 0x1A45DFA3, "EBMLVersion": 0x4286, "EBMLReadVersion": 0x42F7, "EBMLMaxIDLength": 0x42F2,
+    "EBMLMaxSizeLength": 0x42F3, "DocType": 0x4282, "DocTypeVersion": 0x4287, "DocTypeReadVersion": 0x4285,
+    "Segment": 0x18538067, "SeekHead": 0x114D9B74, "Seek": 0x4DBB, "SeekID": 0x53AB, "SeekPosition": 0x53AC,
+    "Info": 0x1549A966, "TimestampScale": 0x2AD7B1, "Duration": 0x4489, "MuxingApp": 0x4D80, "WritingApp": 0x5741,
+    "Tracks": 0x1654AE6B, "TrackEntry": 0xAE, "TrackNumber": 0xD7, "TrackUID": 0x73C5, "TrackType": 0x83,
+    "FlagLacing": 0x9C, "DefaultDuration": 0x23E383, "MaxBlockAdditionID": 0x55EE, "CodecID": 0x86,
+    "Video": 0xE0, "PixelWidth": 0xB0, "PixelHeight": 0xBA, "AlphaMode": 0x53C0,
+    "Cues": 0x1C53BB6B, "CuePoint": 0xBB, "CueTime": 0xB3, "CueTrackPositions": 0xB7, "CueTrack": 0xF7,
+    "CueClusterPosition": 0xF1,
+    "Cluster": 0x1F43B675, "Timestamp": 0xE7, "SimpleBlock": 0xA3, "BlockGroup": 0xA0, "Block": 0xA1,
+    "BlockAdditions": 0x75A1, "BlockMore": 0xA6, "BlockAddID": 0xEE, "BlockAdditional": 0xA5,
+    "ReferenceBlock": 0xFB,
+}
+"""The Matroska element IDs a WebM file uses, with their marker bits, by element name."""
+WEBM_CODECS: Final = {"vp8": "V_VP8", "vp9": "V_VP9"}
+WEBM_DOC_VERSION: Final = 4
+WEBM_DOC_READ_VERSION: Final = 2
+WEBM_TIMESCALE: Final = 1_000_000
+"""Nanoseconds per WebM time unit: block times are in milliseconds."""
+WEBM_TRACK: Final = 1
+WEBM_KEY_FLAG: Final = 0x80
+WEBM_BLOCK_TIME_MAX: Final = 32767
+"""Milliseconds a block may start after its cluster (a signed 16-bit offset)."""
+WEBM_POSITION_WIDTH: Final = 8
+"""Bytes of every seek and cue position, so positions can be filled in without moving anything."""
+MP4_BRANDS: Final = {"mp4": (b"isom", (b"isom", b"iso2", b"avc1", b"mp41")),
+                     "m4v": (b"M4V ", (b"M4V ", b"M4A ", b"mp42", b"isom")),
+                     "mov": (b"qt  ", (b"qt  ",))}
+"""The major brand and the compatible brands of each MP4 family container."""
+MP4_MOVIE_TIMESCALE: Final = 1000
+MP4_MEDIA_TIMESCALE: Final = 90_000
+"""Ticks a second of the video track: whole ticks for 24, 25, 30, 50 and 60 frames a second."""
+MP4_TRACK_FLAGS: Final = 0x3
+"""A track that is enabled and part of the presentation."""
+MP4_MATRIX: Final = (0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000)
+MP4_LANGUAGE_UNDETERMINED: Final = 0x55C4
+"""ISO 639-2 ``und`` packed in three 5-bit letters."""
+MP4_RESOLUTION: Final = 0x00480000
+"""72 pixels per inch in 16.16 fixed point."""
+MP4_DEPTH: Final = 0x0018
+MP4_UINT32_MAX: Final = 0xFFFFFFFF
+AVC_SAMPLE_ENTRY: Final = (b"avc1", b"avcC")
+VP9_SAMPLE_ENTRY: Final = (b"vp09", b"vpcC")
+VPCC_CHROMA_420: Final = 1
+"""``chromaSubsampling`` of 4:2:0 with chroma between the luma samples, as WebCodecs encodes."""

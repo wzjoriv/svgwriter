@@ -12,12 +12,15 @@ from typing import Any, Final, NoReturn
 from .._registry import Registry
 
 __all__ = [
-    "AUTOMATIC_ORDER", "BACKENDS", "Backend", "active", "backend_instance", "refuse", "require", "select", "supports",
+    "AUTOMATIC_ORDER", "BACKENDS", "FEATURE_TITLES", "Backend", "active", "backend_instance", "refuse", "require", "select", "supports",
 ]
 
 SKIA_NAME: Final = "skia"
 AUTOMATIC_ORDER: Final = (SKIA_NAME, "canvaskit")
 """The backends tried, in order, when none is selected."""
+FEATURE_TITLES: Final = {"pdf": "a PDF writer", "svgdom": "an SVG renderer", "svgcanvas": "an SVG canvas",
+                         "jpeg": "a JPEG encoder", "webp": "a WebP encoder"}
+"""How errors name each optional feature."""
 
 
 @dataclass(frozen=True)
@@ -101,8 +104,10 @@ def active(action: str) -> Any:
     return namespace
 
 
-def require(feature: str, action: str) -> None:
+def require(feature: str, action: str, *, instead: str | None = None) -> None:
     """Raise ImportError naming *action* unless the backend in use has *feature* (see ``Backend.features``).
+
+    *instead*, when given, ends the error with what to do instead.
 
     Examples
     --------
@@ -110,7 +115,7 @@ def require(feature: str, action: str) -> None:
     >>> require("pdf", "PDF export")
     """
     if not supports(feature, action):
-        refuse(feature, action)
+        refuse(feature, action, instead=instead)
 
 
 def supports(feature: str, action: str) -> bool:
@@ -126,8 +131,9 @@ def supports(feature: str, action: str) -> bool:
     return feature in _state["backend"].features
 
 
-def refuse(what: str, action: str) -> NoReturn:
-    """Raise ImportError saying *action* needs *what*, which the backend in use does not support yet.
+def refuse(what: str, action: str, *, instead: str | None = None) -> NoReturn:
+    """Raise ImportError saying *action* needs *what* (a feature or a description), which the backend in use does
+    not support yet; *instead*, when given, says what to do instead.
 
     Examples
     --------
@@ -136,9 +142,14 @@ def refuse(what: str, action: str) -> NoReturn:
     Traceback (most recent call last):
     ...
     ImportError: raster output needs filters, which is not supported through skia-python yet
+    >>> refuse("pdf", "PDF export", instead="save SVG or PNG")
+    Traceback (most recent call last):
+    ...
+    ImportError: PDF export needs a PDF writer, which is not supported through skia-python yet; save SVG or PNG
     """
     active(action)
-    raise ImportError(f"{action} needs {what}, which is not supported through {_state['backend'].title} yet")
+    message = f"{action} needs {FEATURE_TITLES.get(what, what)}, which is not supported through {_state['backend'].title} yet"
+    raise ImportError(f"{message}; {instead}" if instead else message)
 
 
 def backend_instance(value: object, name: str) -> bool:
