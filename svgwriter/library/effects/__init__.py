@@ -28,13 +28,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import EFFECTS, browsing, catalog
-from . import _elements, _looks, _materials  # noqa: F401
+from . import _elements, _finishes, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from ...model.elements import Element
     from ._elements import fire, ice, smoke, snow
+    from ._finishes import crt, hologram, paper_cutout, rainbow
     from ._looks import embossed_metal, glass, retro_print, spotlight_sweep, sticker
     from ._materials import metal, neon, wind
 
@@ -42,12 +43,16 @@ __all__ = [
     "get",
     "list",
     "swatches",
+    "crt",
     "embossed_metal",
     "fire",
     "glass",
+    "hologram",
     "ice",
     "metal",
     "neon",
+    "paper_cutout",
+    "rainbow",
     "retro_print",
     "smoke",
     "snow",

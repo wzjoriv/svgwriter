@@ -18,6 +18,7 @@ from ..._internal._constants import (
     SHAKE_DISTANCE,
     SHAKE_STEPS,
     SIDES,
+    SLIDE_DISTANCE,
 )
 from ..._internal._numbers import format_number
 from ..._internal._page import split_length
@@ -555,7 +556,7 @@ class TransformPresets:
         return self._translate((tx - here[0], late_x - mx), (ty - here[1], late_y - my), duration, False, begin, repeat,
                                freeze, ease)
 
-    def slide_in(self, side: str = "left", duration: float | None = None, *, distance: float = 100.0,
+    def slide_in(self, side: str = "left", duration: float | None = None, *, distance: float = SLIDE_DISTANCE,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Arrive from *distance* units toward a side (``left``, ``right``, ``top``, ``bottom``)."""

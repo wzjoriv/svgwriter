@@ -1,5 +1,6 @@
 """
-Animation presets: the element.animate entry point, tweens, show/hide and fades; the reveal, change and transform presets mix in.
+Animation presets: the element.animate entry point, tweens, show/hide and fades; the reveal, change, transform and
+accent (entrance, exit and emphasis) presets mix in.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from ..._internal._pictured import Pictured
 from ..._internal._presets import ANIMATIONS, is_per_frame, takes_progress
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
+from ._motion_accents import AccentPresets
 from ._motion_change import ChangePresets
 from ._motion_events import Triggered
 from ._motion_params import parameter_preset, parameters_of, tween_parameter
@@ -57,7 +59,7 @@ def _opacity(element: Element) -> float:
 
 
 
-class Motion(RevealPresets, ChangePresets, TransformPresets):
+class Motion(RevealPresets, ChangePresets, AccentPresets):
     """Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.
 
     Reach it as ``element.animate``. The SMIL plays in browsers, and
@@ -331,7 +333,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
 
 
-for _presets in (Motion, RevealPresets, ChangePresets, TransformPresets):
+for _presets in (Motion, RevealPresets, ChangePresets, TransformPresets, AccentPresets):
     for _name, _member in vars(_presets).items():
         if not _name.startswith("_") and _name not in MOTION_HELPERS and callable(_member):
             ANIMATIONS._add_builtin(_name, cast("Callable[..., Motion | None]", _member))

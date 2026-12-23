@@ -9,6 +9,15 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "CRT_DURATION",
+    "CRT_FLICKER",
+    "CRT_GLOW",
+    "CRT_LINES",
+    "CRT_SHIFT",
+    "CUTOUT_DURATION",
+    "CUTOUT_FLUTTER",
+    "CUTOUT_ROUGHNESS",
+    "CUTOUT_SHADOW",
     "EMBOSS_DEPTH",
     "EMBOSS_DURATION",
     "EMBOSS_EDGE",
@@ -24,6 +33,13 @@ __all__ = [
     "GLASS_SHADOW",
     "GLASS_TINT",
     "GRAIN_FREQUENCY",
+    "HOLOGRAM_ANGLE",
+    "HOLOGRAM_COLORS",
+    "HOLOGRAM_DURATION",
+    "HOLOGRAM_FLICKER",
+    "HOLOGRAM_GLOW",
+    "HOLOGRAM_LINES",
+    "HOLOGRAM_RIM",
     "ICE_COLORS",
     "ICE_DURATION",
     "ICE_FROST",
@@ -40,6 +56,9 @@ __all__ = [
     "NEON_FLICKER",
     "NEON_STROKE",
     "NEON_TUBE",
+    "RAINBOW_COLORS",
+    "RAINBOW_DURATION",
+    "RAINBOW_GLOW",
     "REFERENCE_HEIGHT",
     "REGION_EXTENT",
     "REGION_MARGIN",
@@ -157,3 +176,41 @@ STICKER_BORDER_WIDTH: Final = 4.0
 STICKER_DURATION: Final = 3.0
 STICKER_LIFT: Final = (2.0, 2.0, 4.0, 2.0, 2.0)
 STICKER_SHADOW: Final = (2.0, 2.5, 0.35)
+HOLOGRAM_COLORS: Final = ("#7df9ff", "#e0aaff", "#ffd6ff", "#b9fbc0", "#7df9ff")
+"""The iridescent colors of a hologram foil, repeating."""
+HOLOGRAM_ANGLE: Final = -30.0
+"""Direction of the hologram's bands, in degrees."""
+HOLOGRAM_GLOW: Final = 2.5
+"""Blur of the hologram's glow, at reference size."""
+HOLOGRAM_LINES: Final = (2.0, 0.22)
+"""The hologram's scan lines: gap at reference size and darkness."""
+HOLOGRAM_RIM: Final = (0.7, 0.8)
+"""The hologram's rim: opacity and width at reference size."""
+HOLOGRAM_FLICKER: Final = ("1", "1", "0.85", "1", "1", "0.92", "1")
+"""Opacities the hologram flickers through."""
+HOLOGRAM_DURATION: Final = 4.0
+"""Seconds for the hologram's colors to drift across and back."""
+CRT_SHIFT: Final = 0.8
+"""How far red and blue part on a CRT screen, at reference size."""
+CRT_LINES: Final = (1.6, 0.3)
+"""A CRT screen's scan lines: gap at reference size and darkness."""
+CRT_GLOW: Final = 1.6
+"""Blur of a CRT screen's phosphor glow, at reference size."""
+CRT_FLICKER: Final = ("1", "0.94", "1", "1", "0.97", "1")
+"""Opacities a CRT screen flickers through."""
+CRT_DURATION: Final = 0.4
+"""Seconds of one CRT flicker cycle."""
+CUTOUT_ROUGHNESS: Final = 0.6
+"""Height of the paper fibers of a cutout; the fibers widen with the element, so it stays as gentle."""
+CUTOUT_SHADOW: Final = (1.5, 2.0, 0.35)
+"""A cutout's shadow: drop and blur at reference size, and opacity."""
+CUTOUT_FLUTTER: Final = (1.5, 1.5, 2.5, 1.5, 1.5)
+"""Drops a cutout's shadow passes through as the paper flutters, at reference size."""
+CUTOUT_DURATION: Final = 3.0
+"""Seconds of one flutter of a cutout."""
+RAINBOW_COLORS: Final = ("#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93", "#ff595e")
+"""The colors of the rainbow effect, repeating."""
+RAINBOW_GLOW: Final = 1.5
+"""Blur of the rainbow's glow, at reference size."""
+RAINBOW_DURATION: Final = 3.0
+"""Seconds for the rainbow to scroll once across."""

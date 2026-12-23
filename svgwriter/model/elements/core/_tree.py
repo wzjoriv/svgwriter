@@ -182,7 +182,8 @@ def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | 
     renamed: dict[str, str] = {}
     for node in flagged:
         old = str(node.attributes.get("id"))
-        if old not in taken and old not in fresh:
+        mine = index is not None and index.get(old) is node
+        if (old not in taken or mine) and old not in fresh:
             continue
         count = suffixes.get(old, 2)
         while f"{old}-{count}" in taken or f"{old}-{count}" in fresh:

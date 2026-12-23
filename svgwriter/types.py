@@ -402,7 +402,7 @@ AttributeType: TypeAlias = _AttributeType
 EventName: TypeAlias = Literal[
     "click", "hover", "enter", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
     "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",
-    "SVGLoad",
+    "SVGLoad", "double_click", "dblclick", "mouseenter", "mouseleave",
 ]
 """A built-in event name from ``svg.registry.event``."""
 EventLike: TypeAlias = "EventName | Event | str"

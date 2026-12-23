@@ -1,3 +1,4 @@
+import inspect
 import re
 
 import pytest
@@ -84,3 +85,78 @@ def test_hover_hit_testing_follows_nested_groups_and_view_boxes():
     view = doc.add(svg.Svg(x=0, y=50, width=100, height=50, view_box="0 0 10 5"))
     view.rect(0, 0, 1, 1, id="v", fill="teal").translate(2, 2).interact.hover(fill="tomato")
     assert _hovered(doc, (25, 75), "v") and not _hovered(doc, (5, 55), "v")
+
+
+
+OPTIONS = {"hover": {"fill": "tomato"}, "halo": {"color": "gold"}, "underline": {"color": "navy"}}
+
+
+def _options(name, doc):
+    return {"target": doc.text("tip", x=10, y=55)} if name == "reveal" else OPTIONS.get(name, {})
+
+
+@pytest.mark.parametrize("name", sorted(svg.registry.interaction.list()))
+def test_every_interaction_is_typed_and_reacts_to_the_pointer(name):
+    from svgwriter.model.elements._accessors import Interactions
+
+    assert name in Interactions.__dict__ or f"{name} = _preset(_interactions.{name})" in inspect.getsource(Interactions)
+    doc = svg.Document(width=80, height=60)
+    card = doc.rect(10, 10, 40, 30, id="card", fill="teal")
+    assert getattr(card.interact, name)(**_options(name, doc)) is card
+    text = doc.to_string()
+    assert "#card:hover" in text or 'begin="card.mouseover"' in text or 'begin="card.mousedown"' in text
+
+
+@pytest.mark.parametrize("name", ["elevate", "brighten", "halo", "lift"])
+def test_filtered_hovers_show_their_filter_only_under_the_pointer(name):
+    doc = svg.Document(width=60, height=60)
+    getattr(doc.circle(30, 30, 12, id="dot", fill="teal").interact, name)()
+    text = doc.to_string()
+    rule = re.search(r"#dot:hover \{ filter:url\(#([\w-]+)\) !important", text)
+    assert rule is not None
+    filter_id = rule[1]
+    assert f'<filter id="{filter_id}"' in text
+    assert doc.snapshot(1)["dot"].get("filter") is None
+    assert str(doc.snapshot(1, events=[("dot", "mouseover", 0.5)])["dot"].get("filter")) == f"url(#{filter_id})"
+
+
+@pytest.mark.parametrize(("name", "moved"), [
+    ("lift", lambda box: box.y < 20),
+    ("zoom", lambda box: box.width > 40),
+    ("tilt", lambda box: box.width > 40 and box.height > 40),
+])
+def test_moving_hovers_hold_while_the_pointer_is_over_and_settle_back(name, moved):
+    doc = svg.Document(width=80, height=80)
+    getattr(doc.rect(20, 20, 40, 40, id="card", fill="teal").interact, name)()
+    events = [((40, 40), "mouseover", 0.5), ((40, 40), "mouseout", 3)]
+
+    def box(t):
+        return doc.snapshot(t, events=events)["card"].bbox
+
+    rest = box(0.2)
+    assert (rest.x, rest.y, rest.width, rest.height) == pytest.approx((20, 20, 40, 40))
+    assert moved(box(1)) and moved(box(2.9))
+    settled = box(4)
+    assert (settled.x, settled.y, settled.width, settled.height) == pytest.approx((20, 20, 40, 40))
+
+
+def test_underline_is_a_link_style():
+    doc = svg.Document(width=80, height=30)
+    doc.text("Read more", x=5, y=20, id="more").interact.underline()
+    assert "#more:hover { text-decoration:underline !important }" in doc.to_string()
+
+
+def test_reveal_shows_the_target_only_while_the_pointer_is_over_the_trigger():
+    doc = svg.Document(120, 60)
+    tip = doc.text("Saves the file", x=10, y=55, id="tip", opacity=0.8)
+    doc.rect(10, 10, 40, 20, id="save").interact.reveal(tip)
+
+    def opacity(events):
+        shown = doc.snapshot(1, events=events)["tip"].get("opacity")
+        assert shown is not None
+        return float(shown)
+
+    assert opacity([]) == 0
+    assert opacity([("save", "mouseover", 0.2)]) == pytest.approx(0.8)
+    assert opacity([("save", "mouseover", 0.2), ("save", "mouseout", 0.5)]) == 0
+    assert tip.get("pointer-events") == "none"

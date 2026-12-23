@@ -170,6 +170,7 @@ __all__ = [
     "INTERPOLATOR_LIBRARY",
     "INTERVAL_LIMIT",
     "JOIN_TOLERANCE",
+    "KEY_TIME_DIGITS",
     "KNOWN_NAMESPACES",
     "LABEL_SIZE",
     "LATEX",
@@ -254,6 +255,7 @@ __all__ = [
     "PERCENT",
     "PICTURE_BOX",
     "PLACED_MARKER",
+    "PLAY_BACK_HOLD",
     "PLAY_HOOK",
     "PRESS_DEPTH",
     "PREVIEW_FONT",
@@ -301,6 +303,22 @@ __all__ = [
     "SHEET_SAMPLE",
     "SHEET_TEXT",
     "SIDES",
+    "DRIFT_DISTANCE",
+    "HEARTBEAT_SCALE",
+    "JELLO_ANGLE",
+    "JELLO_STEPS",
+    "LEVITATE_HEIGHT",
+    "LEVITATE_PERIOD",
+    "LEVITATE_SAMPLES",
+    "POP_OVERSHOOT",
+    "RUBBER_AMOUNT",
+    "RUBBER_STEPS",
+    "SLIDE_DISTANCE",
+    "SWING_ANGLE",
+    "SWING_STEPS",
+    "WOBBLE_ANGLE",
+    "WOBBLE_STEPS",
+    "ZOOM_SCALE",
     "SPECIMEN_FACES",
     "SPECIMEN_TEXT",
     "SPREAD_PERIODS_MAX",
@@ -672,6 +690,38 @@ WRITE_LAG: Final = 0.35
 SIDES: Final = {"left": (-1.0, 0.0), "right": (1.0, 0.0), "top": (0.0, -1.0), "bottom": (0.0, 1.0)}
 
 FULL_TURN: Final = 360.0
+SLIDE_DISTANCE: Final = 100.0
+"""How far ``slide_in`` arrives from and ``slide_out`` leaves to, in user units."""
+DRIFT_DISTANCE: Final = 24.0
+"""How far ``drift_in`` and ``drift_out`` glide while they fade, in user units."""
+ZOOM_SCALE: Final = 0.5
+"""The size ``zoom_in`` starts from and ``zoom_out`` ends at, as a factor."""
+POP_OVERSHOOT: Final = 1.15
+"""How far past full size ``pop_in`` and ``pop_out`` swell, as a factor."""
+HEARTBEAT_SCALE: Final = 1.15
+"""How far each of the two beats of ``heartbeat`` swells, as a factor."""
+WOBBLE_ANGLE: Final = 12.0
+"""The first and widest turn of ``wobble``, in degrees."""
+WOBBLE_STEPS: Final = (0.0, -1.0, 0.8, -0.6, 0.4, -0.2, 0.0)
+"""The turns of ``wobble`` as fractions of its angle: shrinking swings either way."""
+SWING_ANGLE: Final = 15.0
+"""The first and widest swing of ``swing``, in degrees."""
+SWING_STEPS: Final = (0.0, 1.0, -2 / 3, 1 / 3, -1 / 6, 0.0)
+"""The swings of ``swing`` as fractions of its angle, like a pendulum coming to rest."""
+JELLO_ANGLE: Final = 12.0
+"""The first and widest skew of ``jello``, in degrees."""
+JELLO_STEPS: Final = (0.0, -1.0, 0.5, -0.25, 0.125, -0.0625, 0.0)
+"""The skews of ``jello`` as fractions of its angle, each half the last."""
+RUBBER_AMOUNT: Final = 0.25
+"""How much ``rubber_band`` stretches one way and squeezes the other at first, as a fraction of the size."""
+RUBBER_STEPS: Final = (0.0, 1.0, -1.0, 0.6, -0.2, 0.2, 0.0)
+"""The stretches of ``rubber_band`` as fractions of its amount: wider and flatter, then taller, settling."""
+LEVITATE_HEIGHT: Final = 6.0
+"""How high ``levitate`` floats above where the element rests, in user units."""
+LEVITATE_SAMPLES: Final = 12
+"""Keyframes of one ``levitate`` rise and fall, sampled from a sine so the float eases at both ends."""
+LEVITATE_PERIOD: Final = 3.0
+"""The default length of one ``levitate`` float, as a multiple of the theme's motion duration."""
 
 EASE_CURVES: Final = {"linear": (0.0, 0.0, 1.0, 1.0), "ease": (0.25, 0.1, 0.25, 1.0),
                       "ease-in": (0.42, 0.0, 1.0, 1.0), "ease-out": (0.0, 0.0, 0.58, 1.0),
@@ -833,13 +883,23 @@ HOVER_SHEET_ID: Final = "svgwriter-hover"
 """Id of the ``<style>`` holding the ``:hover`` rules while a document is written."""
 BUILTIN_EVENTS: Final = {
     "click": "click", "hover": "mouseover", "enter": "mouseover", "leave": "mouseout", "press": "mousedown", "release": "mouseup",
-    "focus": "focusin", "blur": "focusout",
+    "focus": "focusin", "blur": "focusout", "double_click": "dblclick",
     **{name: name for name in ("mousedown", "mouseup", "mouseover", "mousemove", "mouseout", "focusin", "focusout",
-                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad")},
+                               "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load", "SVGLoad", "dblclick",
+                               "mouseenter", "mouseleave")},
 }
-"""The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
+"""The built-in entries of ``svg.registry.event``: each name and the event (SMIL ``begin`` token) it starts on.
+
+All are SVG 1.1 events except ``dblclick``, ``mouseenter`` and ``mouseleave``, DOM events that browsers start SMIL
+on too; ``mouseenter`` and ``mouseleave``, unlike ``mouseover`` and ``mouseout``, ignore the pointer moving between
+an element's children."""
 BUILTIN_EVENT_BACKS: Final = {"hover": "mouseout"}
 """The built-in events that play back: each name and the SVG 1.1 event that reverses its animations."""
+KEY_TIME_DIGITS: Final = 10
+"""Decimals of a key time written for a hold, whose first keyframes sit far below 1."""
+PLAY_BACK_HOLD: Final = 3600.0
+"""Seconds an additive animation played back on an event keeps its end value while waiting for that event,
+so a hover-started move holds until the pointer leaves."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
 NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")

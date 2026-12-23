@@ -31,31 +31,48 @@ if TYPE_CHECKING:
     from ...model.elements import Filter
     from ._css import brightness, contrast, grayscale, hue_rotate, invert, opacity, saturate, sepia
     from ._distortions import dilate, displace, erode, glitch, ripple, wave
-    from ._edges import emboss, goo, outline
+    from ._edges import emboss, engrave, goo, outline
     from ._lights import point_light, spot_light
-    from ._looks import mosaic, noise, posterize, sharpen, solarize, threshold, vignette
+    from ._looks import halftone, mosaic, noise, posterize, scanlines, sharpen, solarize, threshold, vignette
     from ._photo import (
+        cartoon,
         chromatic_aberration,
         cool,
         faded,
         frosted,
         neon,
+        night_vision,
         noir,
         sketch,
+        thermal,
+        tint,
         vintage,
         warm,
         watercolor,
+        xray,
     )
-    from ._shadows import blur, drop_shadow, elevation, glow, inner_shadow, long_shadow
-    from ._surface import bevel, duotone, grain, relief
+    from ._shadows import (
+        bloom,
+        blur,
+        drop_shadow,
+        elevation,
+        glow,
+        inner_glow,
+        inner_shadow,
+        long_shadow,
+        soft_focus,
+    )
+    from ._surface import bevel, duotone, grain, paper, relief
 
 __all__ = [
     "get",
     "list",
     "swatches",
     "bevel",
+    "bloom",
     "blur",
     "brightness",
+    "cartoon",
     "chromatic_aberration",
     "contrast",
     "cool",
@@ -65,6 +82,7 @@ __all__ = [
     "duotone",
     "elevation",
     "emboss",
+    "engrave",
     "erode",
     "faded",
     "frosted",
@@ -73,32 +91,41 @@ __all__ = [
     "goo",
     "grain",
     "grayscale",
+    "halftone",
     "hue_rotate",
+    "inner_glow",
     "inner_shadow",
     "invert",
     "long_shadow",
     "mosaic",
     "neon",
+    "night_vision",
     "noir",
     "noise",
     "opacity",
     "outline",
+    "paper",
     "point_light",
     "posterize",
     "relief",
     "ripple",
     "saturate",
+    "scanlines",
     "sepia",
     "sharpen",
     "sketch",
+    "soft_focus",
     "solarize",
     "spot_light",
+    "thermal",
     "threshold",
+    "tint",
     "vignette",
     "vintage",
     "warm",
     "watercolor",
     "wave",
+    "xray",
 ]
 
 FILTERS.seal()

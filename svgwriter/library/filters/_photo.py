@@ -1,13 +1,16 @@
 """
-Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, frosted, neon, watercolor and vintage.
+Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, cartoon, frosted, neon, watercolor,
+vintage, tint, night_vision, thermal and xray.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import NEON_BLUR
 from ..._internal._numbers import clamp01
+from ...model.color.color import as_color
 from ...model.elements import (
     BlendMode,
     Channel,
@@ -15,15 +18,20 @@ from ...model.elements import (
     CompositeOperator,
     FeBlend,
     FeColorMatrix,
+    FeComponentTransfer,
     FeComposite,
     FeConvolveMatrix,
     FeDisplacementMap,
+    FeFuncB,
+    FeFuncG,
+    FeFuncR,
     FeGaussianBlur,
     FeMerge,
     FeOffset,
     FeTurbulence,
     Filter,
     StandardInput,
+    TransferType,
     TurbulenceType,
 )
 from ...model.elements.core import Element
@@ -32,22 +40,30 @@ from ..registry import filter
 from ._constants import (
     ABERRATION_SHIFT,
     ALPHA_ROW,
+    CARTOON_EDGES,
+    CARTOON_LEVELS,
     FADE_AMOUNT,
     FROST_AMOUNT,
+    NIGHT_VISION_LIFT,
+    NIGHT_VISION_NOISE,
+    NIGHT_VISION_TINT,
     REC709_LUMA,
     SKETCH_STRENGTH,
+    THERMAL_COLORS,
     TINT_AMOUNT,
     VINTAGE_AMOUNT,
     WATERCOLOR_SCALE,
     WIDE_EXTENT,
     WIDE_MARGIN,
+    XRAY_TINT,
 )
-from ._parts import flood, region
+from ._parts import flood, region, staircase
 
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["chromatic_aberration", "cool", "faded", "frosted", "neon", "noir", "sketch", "vintage", "warm", "watercolor"]
+__all__ = ["cartoon", "chromatic_aberration", "cool", "faded", "frosted", "neon", "night_vision", "noir", "sketch", "thermal",
+           "tint", "vintage", "warm", "watercolor", "xray"]
 
 
 def _diagonal(scales: tuple[float, float, float], offsets: tuple[float, float, float],
@@ -59,6 +75,16 @@ def _diagonal(scales: tuple[float, float, float], offsets: tuple[float, float, f
         row[index], row[4] = round(scale, 6), round(offset, 6)
         rows += row
     return FeColorMatrix(ColorMatrixType.MATRIX, rows + list(ALPHA_ROW), **kwargs)
+
+
+def _brightness_rows(tint: Sequence[float], offsets: Sequence[float] = (0.0, 0.0, 0.0), *,
+                    invert: bool = False) -> list[float]:
+    """Color-matrix rows making each of red, green and blue a factor of the brightness (or of its inverse)."""
+    sign = -1 if invert else 1
+    rows: list[float] = []
+    for factor, offset in zip(tint, offsets, strict=True):
+        rows += [round(sign * factor * weight, 6) for weight in REC709_LUMA] + [0.0, round(offset + factor * invert, 6)]
+    return rows + list(ALPHA_ROW)
 
 
 @filter
@@ -387,3 +413,198 @@ def vintage(amount: float = VINTAGE_AMOUNT, **kwargs: Any) -> Filter:
                         k2=round(1 - 0.5 * amount, 6))
     kwargs.setdefault("primitive_units", "objectBoundingBox")
     return region(tone, edge, shade, edged, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def cartoon(levels: int = CARTOON_LEVELS, *, edges: float = CARTOON_EDGES, **kwargs: Any) -> Filter:
+    """A cartoon: flat bands of color, like cel shading, with dark ink lines along the edges.
+
+    Parameters
+    ----------
+    levels : int, optional
+        Color values per channel, 2 or more. Defaults to 4.
+    edges : float, optional
+        Darkness of the ink lines; higher picks up fainter edges, 0 leaves none. Defaults to 1.5.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The cartoon filter.
+
+    See Also
+    --------
+    posterize : The bands without the lines.
+    sketch : The lines without the color.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.cartoon()]
+    ['feComponentTransfer', 'feColorMatrix', 'feConvolveMatrix', 'feColorMatrix', 'feComposite']
+    """
+    table = [round(value, 6) for value in staircase(levels)]
+    flat = FeComponentTransfer(*(kind(TransferType.TABLE, table_values=table) for kind in (FeFuncR, FeFuncG, FeFuncB)),
+                               in_=StandardInput.SOURCE_GRAPHIC)
+    gray = FeColorMatrix(ColorMatrixType.MATRIX, _brightness_rows((1.0, 1.0, 1.0)), in_=StandardInput.SOURCE_GRAPHIC)
+    edge = -edges
+    lines = FeConvolveMatrix([edge, edge, edge, edge, 8 * edges, edge, edge, edge, edge], 3, divisor=1,
+                             preserve_alpha=True, in_=gray)
+    ink = FeColorMatrix(ColorMatrixType.MATRIX, [-1, 0, 0, 0, 1, 0, -1, 0, 0, 1, 0, 0, -1, 0, 1] + list(ALPHA_ROW),
+                        in_=lines)
+    inked = FeComposite(CompositeOperator.ARITHMETIC, in_=flat, in2=ink, k1=1)
+    return region(flat, gray, lines, ink, inked, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def tint(color: ColorLike | None = None, amount: float = 1.0, **kwargs: Any) -> Filter:
+    """A color overlay: the element painted *color* inside its shape, mixed with its own colors by *amount*.
+
+    Parameters
+    ----------
+    color : Color or str, optional
+        Overlay color. Defaults to None, the current theme's primary color.
+    amount : float, optional
+        How much of the overlay shows, ``0..1``; 1 is a flat silhouette in *color*. Defaults to 1.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The tint filter.
+
+    See Also
+    --------
+    duotone : Recolor keeping the light and dark.
+
+    Notes
+    -----
+    A color left to the theme is taken from :meth:`Theme.current <svgwriter.Theme.current>` when the filter is
+    built, and rebuilt from the document's theme when a document with another palette writes it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> look = svg.filters.tint("tomato", 0.5)
+    >>> look.children[0].get("flood-color"), look.children[-1].get("k3")
+    ('tomato', 0.5)
+    """
+    from ...model.theme import Theme
+
+    paint = color if color is not None else Theme.current().palette.primary
+    fill = flood(paint, 1.0, None, str(paint))
+    shape = FeComposite(CompositeOperator.IN, in_=fill, in2=StandardInput.SOURCE_ALPHA)
+    amount = clamp01(amount)
+    mixed = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=shape,
+                        k2=round(1 - amount, 6), k3=round(amount, 6))
+    return region(fill, shape, mixed, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def night_vision(noise: float = NIGHT_VISION_NOISE, *, seed: int = 0, **kwargs: Any) -> Filter:
+    """Night vision goggles: a phosphor-green picture of the brightness, with sensor noise and dark corners.
+
+    Parameters
+    ----------
+    noise : float, optional
+        Strength of the noise, ``0..1``. Defaults to 0.3.
+    seed : int, optional
+        Noise seed. Defaults to 0.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The night-vision filter.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.night_vision()][:3]
+    ['feColorMatrix', 'feTurbulence', 'feColorMatrix']
+    """
+    lift = NIGHT_VISION_LIFT
+    green = FeColorMatrix(ColorMatrixType.MATRIX, _brightness_rows(NIGHT_VISION_TINT, (0.0, lift, 0.0)),
+                          in_=StandardInput.SOURCE_GRAPHIC)
+    static = FeTurbulence(0.9, 1, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
+    speckle = FeColorMatrix(ColorMatrixType.MATRIX, _brightness_rows(NIGHT_VISION_TINT), in_=static)
+    noisy = FeComposite(CompositeOperator.ARITHMETIC, in_=green, in2=speckle, k2=1, k3=noise, k4=-noise / 2)
+    inside = FeComposite(CompositeOperator.IN, in_=noisy, in2=StandardInput.SOURCE_ALPHA)
+    return region(green, static, speckle, noisy, inside, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def thermal(colors: Sequence[ColorLike] = THERMAL_COLORS, **kwargs: Any) -> Filter:
+    """A heat camera: the brightness mapped onto a ramp from cold black and purple to hot yellow and white.
+
+    Any other ramp gives a gradient map: dark parts take the first color, bright parts the last.
+
+    Parameters
+    ----------
+    colors : sequence of Color or str, optional
+        The ramp, dark to bright; two or more. Defaults to a heat ramp (black, indigo, magenta, orange, yellow,
+        pale yellow).
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The thermal filter.
+
+    Raises
+    ------
+    ValueError
+        If fewer than two colors are given.
+
+    See Also
+    --------
+    duotone : A two-color map.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> look = svg.filters.thermal(["black", "red", "white"])
+    >>> list(look.children[1].children[0].get("tableValues"))
+    [0.0, 1.0, 1.0]
+    """
+    ramp = [as_color(color) for color in colors]
+    if len(ramp) < 2:  # noqa: PLR2004
+        raise ValueError("thermal needs two or more colors, dark to bright")
+    gray = FeColorMatrix(ColorMatrixType.MATRIX, _brightness_rows((1.0, 1.0, 1.0)), in_=StandardInput.SOURCE_GRAPHIC)
+    red, green, blue = ([round(value, 6) for value in channel] for channel in zip(*((c.r, c.g, c.b) for c in ramp), strict=True))
+    mapped = FeComponentTransfer(red=FeFuncR(TransferType.TABLE, table_values=red),
+                                 green=FeFuncG(TransferType.TABLE, table_values=green),
+                                 blue=FeFuncB(TransferType.TABLE, table_values=blue), in_=gray)
+    return region(gray, mapped, margin="0%", extent="100%", **kwargs)
+
+
+@filter
+def xray(**kwargs: Any) -> Filter:
+    """An X-ray: the brightness turned inside out, dark parts glowing a cold blue-white on black.
+
+    Parameters
+    ----------
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The X-ray filter.
+
+    See Also
+    --------
+    invert : The colors turned inside out, hue included.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> svg.filters.xray().children[0].get("values")[4]
+    0.78
+    """
+    rows = _brightness_rows(XRAY_TINT, invert=True)
+    return region(FeColorMatrix(ColorMatrixType.MATRIX, rows), margin="0%", extent="100%", **kwargs)
