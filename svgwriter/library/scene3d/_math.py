@@ -9,24 +9,74 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ...model.transform.matrix3d import Matrix3D
-from ._constants import EPSILON
+from ._constants import DEFAULT_UP, EPSILON, VIEW_DIRECTIONS
 
 if TYPE_CHECKING:
-    from ...types import ArrayLike, Point3DLike
+    from ...types import ArrayLike, LengthLike, Point3DLike
 
-__all__ = ["as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "transform_points", "unit"]
+__all__ = ["as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "positive_lengths", "transform_points", "unit", "view_frame",
+           "world_length"]
+
+
+def world_length(value: LengthLike, what: str = "length") -> float:
+    """*value* in world units: a number as is, a length with a unit (``"2cm"``, ``svg.mm(5)``) in CSS pixels.
+
+    Raises
+    ------
+    ValueError
+        If the length is relative (``%``, ``em``, ``ex``): a world has nothing to measure it against.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.library.scene3d._math import world_length
+    >>> world_length(2), world_length("1in"), round(world_length(svg.mm(10)), 4)
+    (2.0, 96.0, 37.7953)
+    """
+    if isinstance(value, (int, float, np.number)) and not isinstance(value, bool):
+        return float(value)
+    from ...model.units.lengths import Length
+
+    try:
+        length = Length.from_string(value)
+    except (TypeError, ValueError) as error:
+        raise type(error)(f"a 3D {what} is a number or a length such as '2cm', got {value!r}") from None
+    if not length.absolute:
+        raise ValueError(f"a 3D {what} needs an absolute unit (px, mm, cm, in, pt...), got {value!r}")
+    return length.to_user_units()
+
+
+def positive_lengths(*sizes: LengthLike) -> tuple[float, ...]:
+    """*sizes* in world units (see :func:`world_length`), each checked to be positive.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d._math import positive_lengths
+    >>> positive_lengths(1, "1in")
+    (1.0, 96.0)
+    """
+    values = tuple(world_length(size, "size") for size in sizes)
+    for size in values:
+        if not size > 0:
+            raise ValueError(f"sizes are positive, got {size}")
+    return values
 
 
 def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:
-    """*value* as a float array ``(3,)``.
+    """*value* as a float array ``(3,)``; coordinates may be lengths with units (see :func:`world_length`).
 
     Examples
     --------
     >>> from svgwriter.library.scene3d._math import as_point_3d
-    >>> as_point_3d((1, 2, 3)).tolist()
-    [1.0, 2.0, 3.0]
+    >>> as_point_3d((1, 2, 3)).tolist(), as_point_3d(("1in", 0, 0)).tolist()
+    ([1.0, 2.0, 3.0], [96.0, 0.0, 0.0])
     """
-    array = np.asarray(value, dtype=float).reshape(-1)
+    try:
+        array = np.asarray(value, dtype=float).reshape(-1)
+    except (TypeError, ValueError):
+        if isinstance(value, str) or not hasattr(value, "__len__") or len(value) != 3:  # type: ignore[arg-type]
+            raise ValueError(f"a 3D {what} has three numbers (x, y, z), got {value!r}") from None
+        array = np.array([world_length(item, what) for item in value])  # type: ignore[union-attr]
     if array.shape != (3,):
         raise ValueError(f"a 3D {what} has three numbers (x, y, z), got {value!r}")
     return array
@@ -116,3 +166,36 @@ def frame_at(eye: np.ndarray, target: np.ndarray, up: np.ndarray) -> np.ndarray:
     frame = np.eye(4)
     frame[:3, 0], frame[:3, 1], frame[:3, 2], frame[:3, 3] = side, np.cross(back, side), back, eye
     return frame
+
+
+def view_frame(direction: str | Point3DLike) -> tuple[np.ndarray, np.ndarray]:
+    """The world directions of a flat drawing's right and up, looking from *direction* towards the origin.
+
+    *direction* is a side (``"front"``, ``"top"``, ``"right"``...), an axis name (``"x"`` is the right side,
+    ``"y"`` the top, ``"z"`` the front) or a vector pointing from the scene towards the eye.
+
+    Raises
+    ------
+    ValueError
+        If the name is unknown or the vector is zero.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d._math import view_frame
+    >>> [axis.tolist() for axis in view_frame("top")]
+    [[1.0, 0.0, 0.0], [0.0, 0.0, -1.0]]
+    >>> [axis.round(6).tolist() for axis in view_frame((0, 0, 2))]
+    [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]
+    """
+    if isinstance(direction, str):
+        side = {"x": "right", "y": "top", "z": "front"}.get(direction, direction)
+        if side not in VIEW_DIRECTIONS:
+            raise ValueError(f"direction is one of {', '.join(map(repr, [*VIEW_DIRECTIONS, 'x', 'y', 'z']))} "
+                             f"or three numbers, got {direction!r}")
+        right, up = VIEW_DIRECTIONS[side]
+        return np.array(right), np.array(up)
+    toward = as_point_3d(direction, "direction")
+    if np.linalg.norm(toward) < EPSILON:
+        raise ValueError("a view direction cannot be (0, 0, 0)")
+    frame = frame_at(toward, np.zeros(3), np.asarray(DEFAULT_UP))
+    return frame[:3, 0] + 0.0, frame[:3, 1] + 0.0

@@ -8,43 +8,37 @@ coordinates into its parent's.
 
 from __future__ import annotations
 
+import copy
 from collections.abc import Iterator
-from dataclasses import dataclass
-from numbers import Real
-from typing import TYPE_CHECKING, Any, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Final, TypeVar, overload
 
 import numpy as np
 
 from ..._internal._pictured import Pictured
-from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
-from ...model.units import Angle
-from ._constants import (
-    ALIGN_SHARE,
-    ALIGNMENTS,
-    AXES,
-    CENTER,
-    DEFAULT_UP,
-    SHADOW_BLUR,
-    SHADOW_KINDS,
-    SHADOW_OPACITY,
-)
-from ._math import as_matrix_3d, as_point_3d, frame_at, transform_points
+from ._math import transform_points
+from ._moves import NodeMoves
+from ._placement import NodePlacement
+from .bbox import BBox3D, Point3D
+from .ground import Ground
 
 if TYPE_CHECKING:
-    from ...types import AngleLike, ArrayLike, ColorLike, GroundShadow, Point3DLike
-    from .layout import Align
+    from ...types import ColorLike
 
-__all__ = ["Ground", "Group3D", "Node", "World", "mesh_points", "placed"]
+__all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
 
 N = TypeVar("N", bound="Node")
 
 
-class Node(Pictured):
+class Node(NodeMoves, NodePlacement, Pictured):
     """Anything placed in a 3D world: a transform :attr:`t` relative to its parent, and children.
 
-    The transform methods change the node in place and return it, like those of 2D elements. Turns and
-    scales pivot on the node's own origin (:attr:`position`), so a moved box spins where it stands.
+    The transform and placement methods change the node in place and return it, like those of 2D elements:
+    ``translate``, ``rotate_x``/``y``/``z``, ``rotate3d``, ``scale``, ``flip_x``/``y``/``z``, ``apply``,
+    ``reset``, ``look_at``, ``place``, ``align``, ``right_of``, ``left_of``, ``above``, ``below``,
+    ``in_front_of`` and ``behind``. Turns, scales and mirrors pivot on the node's own origin
+    (:attr:`position`), so a moved box spins where it stands, or on ``about=``: a point name of its
+    :attr:`bbox` or a point.
 
     Parameters
     ----------
@@ -58,7 +52,7 @@ class Node(Pictured):
     >>> from svgwriter import scene3d
     >>> node = scene3d.Node(name="pivot").translate(1, 2, 3).rotate_y(90)
     >>> node.position
-    (1.0, 2.0, 3.0)
+    Point3D(x=1.0, y=2.0, z=3.0)
     """
 
     def __init__(self, *, name: str | None = None, visible: bool = True) -> None:
@@ -134,7 +128,7 @@ class Node(Pictured):
         >>> from svgwriter import scene3d
         >>> world = scene3d.World()
         >>> world.add(scene3d.sphere()).translate(0, 1, 0).position
-        (0.0, 1.0, 0.0)
+        Point3D(x=0.0, y=1.0, z=0.0)
         >>> len(world.add(scene3d.box(), scene3d.sphere()))
         2
         """
@@ -214,31 +208,110 @@ class Node(Pictured):
         return matrix
 
     @property
-    def bounds(self) -> tuple[tuple[float, float, float], tuple[float, float, float]] | None:
+    def bbox(self) -> BBox3D | None:
         """The smallest box around the node's visible meshes, in its parent's coordinates.
 
         The box includes the node's transform and, inside a layout such as :class:`~svgwriter.scene3d.Stack3D`,
-        where the layout places it.
+        where the layout places it. Its 27 named points (``top_center``, ``bottom_left_front``...) are where
+        to put things relative to the node.
 
         Returns
         -------
-        tuple of (float, float, float), or None
-            The lowest and the highest corner, or None when nothing visible is at or below the node.
+        BBox3D or None
+            The box, or None when nothing visible is at or below the node.
+
+        See Also
+        --------
+        world_bbox : The box in world coordinates.
 
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.box(2, 1, 1).translate(0, 0.5, 0).bounds
-        ((-1.0, 0.0, -0.5), (1.0, 1.0, 0.5))
-        >>> scene3d.Group3D().bounds is None
+        >>> crate = scene3d.box(2, 1, 1).translate(0, 0.5, 0)
+        >>> crate.bbox
+        BBox3D(x=-1.0, y=0.0, z=-0.5, width=2.0, height=1.0, depth=1.0)
+        >>> crate.bbox.top_center
+        Point3D(x=0.0, y=1.0, z=0.0)
+        >>> scene3d.Group3D().bbox is None
         True
         """
         slot = None if self.parent is None else self.parent._slot(self)
-        points = mesh_points(self, np.eye(4) if slot is None else slot)
-        if points is None:
-            return None
-        low, high = points.min(axis=0), points.max(axis=0)
-        return (tuple(float(v) + 0.0 for v in low), tuple(float(v) + 0.0 for v in high))  # type: ignore[return-value]
+        return _box(mesh_points(self, np.eye(4) if slot is None else slot))
+
+    @property
+    def world_bbox(self) -> BBox3D | None:
+        """The smallest box around the node's visible meshes, in world coordinates.
+
+        :attr:`bbox` is in the parent's coordinates; this one follows every ancestor's transform and
+        layout too, so its points go straight to :meth:`View3D.project <svgwriter.scene3d.View3D.project>`.
+
+        Returns
+        -------
+        BBox3D or None
+            The box, or None when nothing visible is at or below the node.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> table = scene3d.Group3D().translate(0, 1, 0)
+        >>> top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)
+        >>> top.bbox.top, top.world_bbox.top
+        (0.1, 1.1)
+        >>> top.world_bbox.top_center
+        Point3D(x=0.0, y=1.1, z=0.0)
+        """
+        parent = self.parent
+        if parent is None:
+            return self.bbox
+        slot = parent._slot(self)
+        base = np.asarray(parent.world_matrix)
+        return _box(mesh_points(self, base if slot is None else base @ slot))
+
+    def _local_bbox(self) -> BBox3D | None:
+        """The box in the node's own coordinates, before its transform."""
+        return _box(mesh_points(self, np.linalg.inv(np.asarray(self.t))))
+
+    def clone(self: N) -> N:
+        """A copy of the node and everything below it, with no parent.
+
+        The copy shares the read-only vertex and face arrays of meshes and the materials, so clones are
+        cheap; transforms, names and children are its own. ``copy.deepcopy(node)`` does the same.
+
+        Returns
+        -------
+        Node
+            The copy, detached: add it anywhere.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> post = world.add(scene3d.box(0.2, 1, 0.2, name="post"))
+        >>> fence = [world.add(post.clone()).translate(step, 0, 0) for step in (1, 2, 3)]
+        >>> len(world), fence[0].parent is world, fence[0].vertices is post.vertices
+        (4, True, True)
+        """
+        return copy.deepcopy(self)
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Node:
+        if id(self.parent) not in memo:
+            memo[id(self.parent)] = None
+        for value in vars(self).values():
+            if isinstance(value, np.ndarray) and not value.flags.writeable:
+                memo.setdefault(id(value), value)
+        material = vars(self).get("material")
+        if material is not None:
+            memo.setdefault(id(material), material)
+        twin = type(self).__new__(type(self))
+        memo[id(self)] = twin
+        for key, value in vars(self).items():
+            twin.__dict__[key] = copy.deepcopy(value, memo)
+        return twin
+
+    def __getattr__(self, name: str) -> Any:
+        if name in _RENAMED:
+            raise AttributeError(f"{type(self).__name__}.{name} is gone; use {_RENAMED[name]}", name=name, obj=self)
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}", name=name, obj=self)
 
     def _slots(self) -> list[np.ndarray] | None:
         """Where this node places each child on top of the child's own transform, or None to leave them be."""
@@ -251,318 +324,36 @@ class Node(Pictured):
         return next(slot for each, slot in zip(self.children, slots, strict=True) if each is child)
 
     @property
-    def position(self) -> tuple[float, float, float]:
+    def position(self) -> Point3D:
         """Where the node's origin sits in its parent's coordinates.
 
         Examples
         --------
         >>> from svgwriter import scene3d
         >>> scene3d.Node().translate(2, 0, -1).position
-        (2.0, 0.0, -1.0)
+        Point3D(x=2.0, y=0.0, z=-1.0)
         """
         values = self.t.values
-        return (values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
+        return Point3D(values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
 
     @property
-    def world_position(self) -> tuple[float, float, float]:
+    def world_position(self) -> Point3D:
         """Where the node's origin sits in the world, after every ancestor's transform and layout.
 
         See Also
         --------
         position : The same point in the parent's coordinates.
-        world_point : A point on the node's box in the world.
+        world_bbox : The node's box in the world.
 
         Examples
         --------
         >>> from svgwriter import scene3d
         >>> outer = scene3d.Group3D().translate(1, 0, 0)
         >>> outer.add(scene3d.Node().translate(0, 2, 0)).world_position
-        (1.0, 2.0, 0.0)
+        Point3D(x=1.0, y=2.0, z=0.0)
         """
         values = self.world_matrix.values
-        return (values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
-
-    @property
-    def world_bounds(self) -> tuple[tuple[float, float, float], tuple[float, float, float]] | None:
-        """The smallest box around the node's visible meshes, in world coordinates.
-
-        :attr:`bounds` is in the parent's coordinates; this one follows every ancestor's transform and
-        layout too, so its corners go straight to :meth:`View3D.project <svgwriter.scene3d.View3D.project>`.
-
-        Returns
-        -------
-        tuple of (float, float, float), or None
-            The lowest and the highest corner, or None when nothing visible is at or below the node.
-
-        See Also
-        --------
-        world_point : A point on this box.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> table = scene3d.Group3D().translate(0, 1, 0)
-        >>> top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)
-        >>> top.bounds
-        ((-1.0, 0.0, -0.5), (1.0, 0.1, 0.5))
-        >>> top.world_bounds
-        ((-1.0, 1.0, -0.5), (1.0, 1.1, 0.5))
-        """
-        parent = self.parent
-        if parent is None:
-            return self.bounds
-        slot = parent._slot(self)
-        base = np.asarray(parent.world_matrix)
-        points = mesh_points(self, base if slot is None else base @ slot)
-        if points is None:
-            return None
-        low, high = points.min(axis=0), points.max(axis=0)
-        return (tuple(float(v) + 0.0 for v in low), tuple(float(v) + 0.0 for v in high))  # type: ignore[return-value]
-
-    def world_point(self, x: Align | float = CENTER, y: Align | float = CENTER,
-                    z: Align | float = CENTER) -> tuple[float, float, float]:
-        """A point on the node's box in the world: its middle, the middle of its top, a corner...
-
-        Parameters
-        ----------
-        x, y, z : {"start", "center", "end"} or float, optional
-            Where along each axis of :attr:`world_bounds`: the low end (left, bottom, back), the middle or
-            the high end (right, top, front), or a share of the size (0 at the low end, 1 at the high end,
-            outside that range beyond it). Default to ``"center"``.
-
-        Returns
-        -------
-        tuple of float
-            The point in world coordinates; the node's :attr:`world_position` when it shows nothing.
-
-        Raises
-        ------
-        ValueError
-            If a place is not one of the names.
-
-        See Also
-        --------
-        world_bounds : The box.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> world = scene3d.World()
-        >>> house = world.add(scene3d.box(2, 1, 1)).translate(3, 0.5, 0)
-        >>> house.world_point(y="end")
-        (3.0, 1.0, 0.0)
-        >>> house.world_point("start", 1.2, "end")
-        (2.0, 1.2, 0.5)
-        """
-        box = self.world_bounds
-        if box is None:
-            return self.world_position
-        low, high = box
-        shares = [ALIGN_SHARE[_choice(place, axis)] if isinstance(place, str) else float(place)
-                  for place, axis in zip((x, y, z), AXES, strict=True)]
-        return tuple(a + share * (b - a) + 0.0 for a, b, share in zip(low, high, shares, strict=True))  # type: ignore[return-value]
-
-    def _compose(self, op: Matrix3D, local: bool, pivot: bool = True) -> None:
-        if local:
-            self.t = self.t @ op
-            return
-        if pivot:
-            x, y, z = self.position
-            op = Matrix3D.translate(x, y, z) @ op @ Matrix3D.translate(-x, -y, -z)
-        self.t = op @ self.t
-
-    @chainable
-    def translate(self, dx: float, dy: float = 0.0, dz: float = 0.0, *, local: bool = False) -> None:
-        """Move by ``(dx, dy, dz)`` and return ``self``.
-
-        Parameters
-        ----------
-        dx, dy, dz : float
-            Offset in world units; *dy* and *dz* default to 0.
-        local : bool, optional
-            Measure along the node's own (turned, scaled) axes instead of its parent's. Defaults to False.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> scene3d.Node().rotate_y(90).translate(1, 0, 0, local=True).position
-        (0.0, 0.0, -1.0)
-        """
-        self._compose(Matrix3D.translate(dx, dy, dz), local, pivot=False)
-
-    @chainable
-    def rotate_x(self, degrees: AngleLike, *, local: bool = False) -> None:
-        """Turn about the x axis through the node's origin and return ``self``.
-
-        Positive angles turn y towards z (counter-clockwise looking from +x towards the origin).
-
-        Parameters
-        ----------
-        degrees : float or Angle
-            Angle (numbers are degrees).
-        local : bool, optional
-            Turn about the node's own x axis. Defaults to False.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> node = scene3d.Node().rotate_x(90)
-        >>> [round(v) for v in node.t.values[:3]], [round(v) for v in node.t.values[8:11]]
-        ([1, 0, 0], [0, 1, 0])
-        """
-        self._compose(Matrix3D.rotate_x(_degrees(degrees)), local)
-
-    @chainable
-    def rotate_y(self, degrees: AngleLike, *, local: bool = False) -> None:
-        """Turn about the vertical (y) axis through the node's origin and return ``self``.
-
-        Positive angles turn z towards x (counter-clockwise seen from above).
-
-        Parameters
-        ----------
-        degrees : float or Angle
-            Angle (numbers are degrees).
-        local : bool, optional
-            Turn about the node's own y axis. Defaults to False.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> scene3d.Node().translate(1, 0, 0).rotate_y(90).position
-        (1.0, 0.0, 0.0)
-        """
-        self._compose(Matrix3D.rotate_y(_degrees(degrees)), local)
-
-    @chainable
-    def rotate_z(self, degrees: AngleLike, *, local: bool = False) -> None:
-        """Turn about the z axis through the node's origin and return ``self``.
-
-        Positive angles turn x towards y (counter-clockwise seen from the front).
-
-        Parameters
-        ----------
-        degrees : float or Angle
-            Angle (numbers are degrees).
-        local : bool, optional
-            Turn about the node's own z axis. Defaults to False.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> [round(v) for v in scene3d.Node().rotate_z(90).t.values[:3]]
-        [0, -1, 0]
-        """
-        self._compose(Matrix3D.rotate_z(_degrees(degrees)), local)
-
-    @chainable
-    def rotate3d(self, x: float, y: float, z: float, degrees: AngleLike, *, local: bool = False) -> None:
-        """Turn about the axis ``(x, y, z)`` through the node's origin and return ``self``.
-
-        Parameters
-        ----------
-        x, y, z : float
-            Axis direction; its length does not matter.
-        degrees : float or Angle
-            Angle (numbers are degrees); counter-clockwise looking down the axis towards the origin.
-        local : bool, optional
-            Read the axis in the node's own frame. Defaults to False.
-
-        Raises
-        ------
-        ValueError
-            If the axis is ``(0, 0, 0)``.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> [round(v) for v in scene3d.Node().rotate3d(0, 1, 0, 90).t.values[:3]]
-        [0, 0, 1]
-        """
-        self._compose(Matrix3D.rotate3d(x, y, z, _degrees(degrees)), local)
-
-    @chainable
-    def scale(self, sx: float, sy: float | None = None, sz: float | None = None, *, local: bool = False) -> None:
-        """Scale about the node's origin and return ``self``.
-
-        Parameters
-        ----------
-        sx : float
-            Factor along x.
-        sy, sz : float, optional
-            Factors along y and z. Default to *sx*.
-        local : bool, optional
-            Scale along the node's own axes. Defaults to False.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> scene3d.Node().scale(2).t.values[10]
-        2.0
-        """
-        self._compose(Matrix3D.scale(sx, sx if sy is None else sy, sx if sz is None else sz), local)
-
-    @chainable
-    def apply(self, matrix: Matrix3D | ArrayLike, *, local: bool = False) -> None:
-        """Compose *matrix* with the transform (after it, in the parent's frame) and return ``self``.
-
-        Unlike the turns and scales, *matrix* is applied as is, about the parent's origin.
-
-        Parameters
-        ----------
-        matrix : Matrix3D or array_like
-            A :class:`~svgwriter.Matrix3D` or a ``(4, 4)`` array read row by row.
-        local : bool, optional
-            Compose before the transform, in the node's own frame. Defaults to False.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> from svgwriter import scene3d
-        >>> scene3d.Node().apply(svg.Matrix3D.translate(0, 0, 4)).position
-        (0.0, 0.0, 4.0)
-        """
-        self._compose(as_matrix_3d(matrix), local, pivot=False)
-
-    @chainable
-    def reset(self) -> None:
-        """Clear the transform to the identity and return ``self``.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> scene3d.Node().translate(1, 2, 3).reset().t.is_identity
-        True
-        """
-        self.t = Matrix3D()
-
-    @chainable
-    def look_at(self, target: Point3DLike, *, up: Point3DLike = DEFAULT_UP) -> None:
-        """Turn the node in place so its -z axis points at *target* and return ``self``.
-
-        Cameras look down their -z axis, so this aims a camera. The node keeps its position and loses
-        any scale.
-
-        Parameters
-        ----------
-        target : (float, float, float)
-            The point to face, in the parent's coordinates.
-        up : (float, float, float), optional
-            The direction the node's +y should lean towards. Defaults to y up.
-
-        Raises
-        ------
-        ValueError
-            If *target* is the node's own position.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> node = scene3d.Node().translate(0, 0, 5).look_at((0, 0, 0))
-        >>> node.position, node.t.values[10]
-        ((0.0, 0.0, 5.0), 1.0)
-        """
-        frame = frame_at(np.asarray(self.position), as_point_3d(target, "target"), as_point_3d(up, "up direction"))
-        self.t = Matrix3D.from_array(frame)
+        return Point3D(values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
 
 
 class Group3D(Node):
@@ -639,71 +430,7 @@ class World(Group3D):
 
     @ground.setter
     def ground(self, value: Ground | float | None) -> None:
-        self._ground = value if value is None or isinstance(value, Ground) else Ground(float(value))
-
-
-@dataclass(frozen=True)
-class Ground:
-    """A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.
-
-    The shadows are drawn in a view as one soft dark shape over the faces lying on the ground (a
-    :func:`~svgwriter.scene3d.plane` floor at the same height) and under everything else; the ground
-    itself is not drawn. The light is the view's: its ``light`` direction, or the key light that moves
-    with the camera.
-
-    Parameters
-    ----------
-    y : float, optional
-        The ground's height. Defaults to 0.
-    shadow : {"planar", "contact"} or None, optional
-        ``"planar"`` casts each mesh's outline along the light onto the ground; ``"contact"`` puts a
-        soft round spot under each object of the world (its direct children), darker the closer it
-        stands; None casts nothing. Defaults to ``"planar"``.
-    opacity : float, optional
-        Darkness of the shadows, 0 to 1. Defaults to 0.3.
-    blur : float, optional
-        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.
-        Defaults to 2.
-    color : color, optional
-        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.
-
-    Raises
-    ------
-    ValueError
-        If the shadow kind is unknown, the opacity is outside 0 to 1, or the blur is negative.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter import scene3d
-    >>> world = scene3d.World(ground=scene3d.Ground(blur=0))
-    >>> _ = world.add(scene3d.plane(4, 4))
-    >>> _ = world.add(scene3d.box()).translate(0, 0.5, 0)
-    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=6)
-    >>> view = scene3d.View3D(world, camera, width=200, height=150)
-    >>> view.shadow.tag, len(view.shadow), len(view.faces)
-    ('g', 1, 4)
-    """
-
-    y: float = 0.0
-    shadow: GroundShadow | None = "planar"
-    opacity: float = SHADOW_OPACITY
-    blur: float = SHADOW_BLUR
-    color: ColorLike = "shadow"
-
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "y", float(self.y))
-        if self.shadow is not None:
-            kind = str(self.shadow).replace("-", "_")
-            if kind not in SHADOW_KINDS:
-                raise ValueError(f"shadow is one of {', '.join(map(repr, SHADOW_KINDS))} or None, got {self.shadow!r}")
-            object.__setattr__(self, "shadow", kind)
-        if not 0 <= self.opacity <= 1:
-            raise ValueError(f"opacity is between 0 and 1, got {self.opacity}")
-        if not self.blur >= 0:
-            raise ValueError(f"blur is 0 or more, got {self.blur}")
-        object.__setattr__(self, "opacity", float(self.opacity))
-        object.__setattr__(self, "blur", float(self.blur))
+        self._ground = value if value is None or isinstance(value, Ground) else Ground(value)
 
 
 def placed(node: Node, matrix: np.ndarray) -> Iterator[tuple[Node, np.ndarray]]:
@@ -746,14 +473,12 @@ def mesh_points(node: Node, matrix: np.ndarray) -> np.ndarray | None:
     return np.concatenate(clouds) if clouds else None
 
 
-def _choice(place: str, axis: str) -> str:
-    if place not in ALIGNMENTS:
-        raise ValueError(f"{axis} is one of {', '.join(map(repr, ALIGNMENTS))} or a number, got {place!r}")
-    return place
+def _box(points: np.ndarray | None) -> BBox3D | None:
+    return None if points is None else BBox3D.from_corners(points.min(axis=0), points.max(axis=0))
 
 
-def _degrees(value: AngleLike) -> float:
-    return float(value) if isinstance(value, Real) else Angle.from_string(value).degrees
+_RENAMED: Final = {"bounds": "bbox (a BBox3D)", "world_bounds": "world_bbox (a BBox3D)",
+                   "world_point": "world_bbox.point(x, y, z) or a named point such as world_bbox.top_center"}
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

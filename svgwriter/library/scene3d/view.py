@@ -14,6 +14,7 @@ from ...model.elements import Group, Path, Rect
 from ._constants import (
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
+    EDGE_CREASE,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
     PREVIEW_FOV,
@@ -28,10 +29,11 @@ if TYPE_CHECKING:
 
     from ...model.elements.core import Element
     from ...model.transform import Point
-    from ...types import ColorLike, HiddenFaces, Point3DLike, Visibility3D
+    from ...types import ColorLike, EdgeLines, HiddenEdges, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
+    from .ground import Ground
     from .materials import Material
-    from .world import Ground, Node
+    from .world import Node
 
 __all__ = ["View3D"]
 
@@ -84,6 +86,17 @@ class View3D(Group):
         Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
         same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
         Defaults to False.
+    edges : {"silhouette", "crease", "all"}, optional
+        Draw lines along edges over the faces, as a pen drawing would: ``"silhouette"`` the outlines (where a
+        surface turns away, and open borders), ``"crease"`` those and the folds sharper than *crease*,
+        ``"all"`` every edge (a wireframe of what shows). Lines hidden by opaque faces are left out, or
+        dashed with *hidden_edges*. They paint in the theme's text color; restyle :attr:`edges`.
+        Defaults to None, no lines.
+    crease : float, optional
+        The angle in degrees between two faces beyond which their shared edge is a crease. Defaults to 30.
+    hidden_edges : {"dashed"}, optional
+        Also draw the hidden parts of the edge lines, dashed and faint (a technical drawing's hidden lines).
+        Defaults to None.
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 
@@ -134,11 +147,13 @@ class View3D(Group):
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
+                 edges: EdgeLines | None = None, crease: float = EDGE_CREASE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
         from ._shadow import shadow_outlines
         from .materials import later_names
         from .render import check_modes, render_shaded
+        from .render.edges import check_edge_modes
         from .render.emit import face_path
 
         across, down = float(width), float(height)
@@ -147,6 +162,7 @@ class View3D(Group):
         if not seam >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
         check_modes(visibility, hidden)
+        check_edge_modes(edges, hidden_edges, crease)
         if fit is not False:
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
@@ -162,6 +178,7 @@ class View3D(Group):
                 cast = shadow_outlines(world, camera, across, down, ground, _light_in_world(camera, light))
                 if cast[0]:
                     shadow = _shadow_group(cast[0], cast[1], ground)
+            lines = None if edges is None else _edge_group(world, camera, across, down, edges, crease, hidden_edges)
         faces = drawn.faces
         if paint is not None or not faces:
             self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
@@ -174,7 +191,12 @@ class View3D(Group):
             self.add(face_path(face, grouped=True))
         if shadow is not None and drawn.under >= len(faces):
             self.add(shadow)
+        if lines is not None:
+            self.add(lines)
         self._shadow = shadow
+        self._edges = lines
+        if lines is not None:
+            self._edge_stroke = lines.stroke
         if themed[0]:
             self._painted = (faces, drawn.sources, drawn.shade, cast, ground)
             remember_redraw(self, _repaint, always=bool(waiting))
@@ -185,6 +207,8 @@ class View3D(Group):
         self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
         if light is not None:
             self._options["light"] = [float(value) for value in as_point_3d(light, "light direction")]
+        if edges is not None:
+            self._options.update(edges=edges, crease=float(crease), hidden_edges=hidden_edges)
 
     def to_params(self) -> dict[str, Any] | None:
         """The world, camera, size, background and options as data (saved in SVG files, so the view opens as itself).
@@ -303,6 +327,66 @@ class View3D(Group):
         """
         return self._shadow
 
+    @property
+    def edges(self) -> Group | None:
+        """The edge lines (``edges=``), a group of paths painted over the faces; None without them.
+
+        The group holds one path of the lines that show and, with ``hidden_edges="dashed"``, one of the
+        hidden parts below it; restyle it like any group (``view.edges.stroke = "navy"``).
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
+        >>> drawing = scene3d.View3D(scene3d.box(), camera, edges="crease", hidden_edges="dashed")
+        >>> [path.stroke_dasharray for path in drawing.edges]
+        ['3 2', None]
+        >>> scene3d.View3D(scene3d.box(), camera).edges is None
+        True
+        """
+        return self.__dict__.get("_edges")
+
+    def silhouette(self, node: Node | None = None) -> Path:
+        """The outline of *node* (or of the whole world) as the view shows it: one flat path, holes included.
+
+        Use it for a sticker cut line, a glow or a mask that follows a 3D object, or a 2D shadow. The outline
+        is the union of the node's faces turned to the camera, whatever stands in front of it, cut to the
+        view's box.
+
+        Parameters
+        ----------
+        node : Node, optional
+            What to outline; it must be in the view's world. Defaults to None, the whole world.
+
+        Returns
+        -------
+        Path
+            The outline, in the view's parent coordinates (where :meth:`project` puts points).
+
+        Raises
+        ------
+        ValueError
+            If *node* is not in the view's world.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> ball = world.add(scene3d.sphere())
+        >>> view = scene3d.View3D(world, scene3d.PerspectiveCamera().orbit(distance=4), width=200, height=200)
+        >>> outline = view.silhouette(ball)
+        >>> box = outline.bbox
+        >>> round(box.x + box.width / 2), round(box.y + box.height / 2)
+        (100, 100)
+        """
+        from ._silhouette import view_silhouette
+
+        world = self._world
+        if node is not None and not any(each is node for each in world.walk()):
+            raise ValueError("the node to outline is not in the view's world; outline nodes of the world the view shows")
+        return view_silhouette(self, world if node is None else node)
+
     def project(self, point: Point3DLike) -> Point:
         """Where a world point shows in the view, in the view's parent coordinates.
 
@@ -345,15 +429,21 @@ class View3D(Group):
 def _repaint(view: Element) -> None:
     """Paint *view*'s faces again from their materials, under the theme in effect (a document's, as it is written).
 
-    A view whose face paths were added or removed since it was drawn keeps its colors.
+    A view whose face paths were added or removed since it was drawn keeps its colors; edge lines given
+    another stroke keep theirs.
     """
     from dataclasses import replace
 
     from ...model.color import Color
     from ...model.elements.core import Element
+    from ._constants import EDGE_COLOR
+    from .materials import Flat
     from .render.emit import face_path
 
     faces, sources, shade, cast, ground = view.__dict__["_painted"]
+    lines = view.__dict__.get("_edges")
+    if lines is not None and lines.stroke == view.__dict__.get("_edge_stroke"):
+        lines.stroke = view.__dict__["_edge_stroke"] = Color(Flat(EDGE_COLOR).rgb).hex
     children = list(view.children)
     places = [number for number, child in enumerate(children) if isinstance(child, Path)]
     if len(places) != len(faces):
@@ -370,6 +460,42 @@ def _repaint(view: Element) -> None:
     view.children = []
     for child in children:
         view.add(child)
+
+
+def _edge_group(world: Node, camera: Camera, width: float, height: float, edges: EdgeLines, crease: float,
+                hidden: HiddenEdges | None) -> Group | None:
+    """The edge lines as a group: the hidden parts (dashed, faint) under the visible ones, in the theme's text color."""
+    from ...model.color import Color
+    from ._constants import EDGE_COLOR, EDGE_WIDTH, HIDDEN_EDGE_DASH, HIDDEN_EDGE_OPACITY
+    from .materials import Flat
+    from .render.edges import edge_parts
+
+    parts = edge_parts(world, camera, width, height, edges=edges, crease=crease, hidden=hidden)
+    if not len(parts.visible) and not len(parts.hidden):
+        return None
+    group = Group(fill="none", stroke=Color(Flat(EDGE_COLOR).rgb).hex, stroke_width=EDGE_WIDTH,
+                  stroke_linecap="round", stroke_linejoin="round")
+    if len(parts.hidden):
+        group.add(Path(d=_segments_data(parts.hidden), stroke_dasharray=" ".join(f"{v:g}" for v in HIDDEN_EDGE_DASH),
+                       opacity=HIDDEN_EDGE_OPACITY))
+    if len(parts.visible):
+        group.add(Path(d=_segments_data(parts.visible)))
+    return group
+
+
+def _segments_data(segments: np.ndarray) -> str:
+    """Path data for viewport segments ``(N, 2, 2)``, joined into polylines where one ends where the next starts."""
+    from ..._internal._numbers import format_number
+
+    words: list[str] = []
+    rounded = np.round(segments, 3) + 0.0
+    last = None
+    for (x0, y0), (x1, y1) in rounded.tolist():
+        if last != (x0, y0):
+            words.append(f"M{format_number(x0, 3)} {format_number(y0, 3)}")
+        words.append(f"L{format_number(x1, 3)} {format_number(y1, 3)}")
+        last = (x1, y1)
+    return "".join(words)
 
 
 def _light_in_world(camera: Camera, light: Point3DLike | None) -> np.ndarray:

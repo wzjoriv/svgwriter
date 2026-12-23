@@ -283,7 +283,7 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
     visible = bool(data.get("visible", True))
     node: Any
     if cls.__name__ == "World":
-        from .world import Ground
+        from .ground import Ground
 
         ground = data.get("ground")
         node = cls(background=read_value(data.get("background")), name=name,

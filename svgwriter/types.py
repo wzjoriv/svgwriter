@@ -114,7 +114,9 @@ __all__ = [
     "FontWeight",
     "FrameData",
     "Geometry",
+    "EdgeLines",
     "GroundShadow",
+    "HiddenEdges",
     "HiddenFaces",
     "HueMethod",
     "InterpolatorFunction",
@@ -136,6 +138,7 @@ __all__ = [
     "PathDataLike",
     "PathLike",
     "Pivot",
+    "Pivot3D",
     "Point3DLike",
     "PointLike",
     "PointsLike",
@@ -187,12 +190,19 @@ PointLike: TypeAlias = tuple[float, float] | _Point
 if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types needs no numpy
     PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
     """An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
-Point3DLike: TypeAlias = "tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"
-"""A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""
+Point3DLike: TypeAlias = "tuple[LengthLike, LengthLike, LengthLike] | Sequence[float] | npt.NDArray[np.floating]"
+"""A point or direction in 3D space: an ``(x, y, z)`` triple (coordinates may be lengths such as ``"2cm"``) or a
+``(3,)`` array."""
+Pivot3D: TypeAlias = "Point3DLike | str"
+"""A 3D point or a point name of a node's box (``"bottom_center"``, ``"top_left_front"``)."""
 Visibility3D: TypeAlias = Literal["exact", "sort"]
 """How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
 HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
+EdgeLines: TypeAlias = Literal["silhouette", "crease", "all"]
+"""Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""
+HiddenEdges: TypeAlias = Literal["dashed"]
+"""How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 Pivot: TypeAlias = PointLike | str
