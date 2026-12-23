@@ -32,7 +32,10 @@ from ._constants import (
 from ._math import as_matrix_3d, as_point_3d, frame_at, transform_points
 
 if TYPE_CHECKING:
-    from ...types import AngleLike, ArrayLike, ColorLike, GroundShadow, Point3DLike
+    from pathlib import Path
+
+    from ...types import AngleLike, ArrayLike, ColorLike, GroundShadow, PathLike, Point3DLike
+    from .formats import MeshSource
     from .layout import Align
 
 __all__ = ["Ground", "Group3D", "Node", "World", "mesh_points", "placed"]
@@ -67,6 +70,7 @@ class Node(Pictured):
         self.t: Matrix3D = Matrix3D()
         self.parent: Node | None = None
         self.children: list[Node] = []
+        self._source: tuple[MeshSource, tuple[Any, ...]] | None = None
 
     def __svgwriter__(self) -> Any:
         """The node and its children from a camera that frames them (``doc.add(node)``, notebook display)."""
@@ -192,6 +196,95 @@ class Node(Pictured):
         yield self
         for child in self.children:
             yield from child.walk()
+
+    @property
+    def source(self) -> MeshSource | None:
+        """The model file this node was read from, while it and everything below it are as read; else None.
+
+        Saving or exporting the node unchanged in the file's own format, with no options, writes the file's
+        own bytes (and the files it named beside it), so nothing is lost on the way back out.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> part = scene3d.load(scene3d.box().export("ply"))
+        >>> part.source.format
+        'ply'
+        >>> part.translate(1, 0, 0).source is None
+        True
+        """
+        from ._files import source_of
+
+        return source_of(self)
+
+    def save(self, path: PathLike, format: str | None = None, **options: Any) -> Path:
+        """Write this node and everything below it to a 3D model file, as seen from its parent.
+
+        Parameters
+        ----------
+        path : path
+            The file; its extension picks the format unless *format* is given. Files the format keeps
+            beside it (an OBJ's ``.mtl``) are written into the same folder.
+        format : str, optional
+            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
+            Defaults to None, from the extension.
+        **options
+            The format's options: ``ascii=True`` for text STL and PLY files.
+
+        Returns
+        -------
+        pathlib.Path
+            The file written.
+
+        Raises
+        ------
+        ValueError
+            If the format can't be told from the extension or only reads files.
+
+        See Also
+        --------
+        export : The file contents as bytes.
+        svgwriter.scene3d.load : Read a model file.
+
+        Examples
+        --------
+        >>> import os, tempfile
+        >>> from svgwriter import scene3d
+        >>> folder = tempfile.mkdtemp()
+        >>> scene3d.sphere(name="ball").save(os.path.join(folder, "ball.glb")).name
+        'ball.glb'
+        >>> scene3d.load(os.path.join(folder, "ball.glb")).name
+        'ball'
+        """
+        from ._files import save_node
+
+        return save_node(self, path, format, **options)
+
+    def export(self, format: str, **options: Any) -> bytes:
+        """This node and everything below it as the contents of a 3D model file, as seen from its parent.
+
+        Parameters
+        ----------
+        format : str
+            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
+        **options
+            The format's options: ``ascii=True`` for text STL and PLY files.
+
+        Returns
+        -------
+        bytes
+            The file contents. Formats that keep parts in files beside the main one (an OBJ's colors in a
+            ``.mtl``) leave them out; :meth:`save` writes them.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().export("glb")[:4]
+        b'glTF'
+        """
+        from ._files import export_node
+
+        return export_node(self, format, **options)
 
     @property
     def world_matrix(self) -> Matrix3D:

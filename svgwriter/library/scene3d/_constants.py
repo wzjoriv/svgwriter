@@ -17,7 +17,9 @@ __all__ = [
     "BSP_CANDIDATES",
     "BSP_SPLIT_COST",
     "CENTER",
+    "CREASE_TOLERANCE",
     "CURVE_STEPS",
+    "DEFAULT_CREASE",
     "DEFAULT_COLOR",
     "LABEL_COLOR",
     "LABEL_ORDER",
@@ -49,6 +51,7 @@ __all__ = [
     "JOIN_CHECKS",
     "KEY_LIGHT",
     "LAYOUT_ALIGN",
+    "NORMAL_TOLERANCE",
     "PLANE_TOLERANCE",
     "PREVIEW_AZIMUTH",
     "PREVIEW_ELEVATION",
@@ -60,6 +63,7 @@ __all__ = [
     "SAVED_COMPRESSION_LEVEL",
     "SAVED_INLINE_VALUES",
     "SEAM_WIDTH",
+    "SHADINGS",
     "SPHERE_RINGS",
     "SPHERE_SEGMENTS",
     "STACK_AXIS",
@@ -200,3 +204,11 @@ SAVED_COMPRESSION_LEVEL: Final = 9
 
 EPSILON: Final = 1e-12
 """Lengths below this count as zero."""
+SHADINGS: Final = ("flat", "smooth")
+"""How a mesh's faces may shade: each one tone, or smoothly by vertex normals."""
+DEFAULT_CREASE: Final = 30.0
+"""Largest angle in degrees between neighbouring faces that smooth shading rounds over; sharper edges stay sharp."""
+CREASE_TOLERANCE: Final = 1e-9
+"""Radians past the crease angle that still count as within it, so faces turning by exactly the crease stay smooth."""
+NORMAL_TOLERANCE: Final = 1e-12
+"""How far from 1 the lengths of given vertex normals may be and still be kept as they are."""

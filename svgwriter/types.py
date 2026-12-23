@@ -126,6 +126,7 @@ __all__ = [
     "LengthLike",
     "MarkerLike",
     "MarkerOrient",
+    "MeshShading",
     "NumbersLike",
     "Operator",
     "OpticalSizing",
@@ -195,6 +196,8 @@ HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
+MeshShading: TypeAlias = Literal["flat", "smooth"]
+"""How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"

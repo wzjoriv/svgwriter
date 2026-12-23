@@ -1,8 +1,8 @@
 # 3D
 
 Worlds of meshes seen through a camera, rendered as vector SVG (`svg.scene3d`, the `[3d]` extra); see
-[3D](../guides/3d.md). New primitives register in `svg.registry.shape3d` and new materials in
-`svg.registry.material` ({doc}`registry`).
+[3D](../guides/3d.md). New primitives register in `svg.registry.shape3d`, new materials in
+`svg.registry.material` and new model file formats in `svg.registry.mesh_format` ({doc}`registry`).
 
 The world is right-handed with y up; the flip to the page's y down happens inside the view. Nothing here
 is imported until first used.
@@ -49,4 +49,15 @@ is imported until first used.
    :members:
 .. autoclass:: svgwriter.library.scene3d.View3D
    :members:
+.. autofunction:: svgwriter.library.scene3d.load
+.. autoclass:: svgwriter.library.scene3d.MeshFormat
+   :members:
+.. autoclass:: svgwriter.library.scene3d.MeshSource
+   :members:
+.. autoclass:: svgwriter.library.scene3d.formats.Glb
+.. autoclass:: svgwriter.library.scene3d.formats.Gltf
+.. autoclass:: svgwriter.library.scene3d.formats.Obj
+.. autoclass:: svgwriter.library.scene3d.formats.Stl
+.. autoclass:: svgwriter.library.scene3d.formats.Ply
+.. autoclass:: svgwriter.library.scene3d.formats.Off
 ```

@@ -160,14 +160,14 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
         raise ValueError(f"a sphere needs segments >= 3 and rings >= 2, got {segments} and {rings}")
     latitude = np.linspace(-np.pi / 2, np.pi / 2, rings + 1)[:, None]
     longitude = np.linspace(0, 2 * np.pi, segments, endpoint=False)[None, :]
-    vertices = np.round(radius * np.stack([np.cos(latitude) * np.sin(longitude),
-                                           np.broadcast_to(np.sin(latitude), (rings + 1, segments)),
-                                           np.cos(latitude) * np.cos(longitude)], axis=-1).reshape(-1, 3), 15) + 0.0
+    vertices = _clean(radius * np.stack([np.cos(latitude) * np.sin(longitude),
+                                         np.broadcast_to(np.sin(latitude), (rings + 1, segments)),
+                                         np.cos(latitude) * np.cos(longitude)], axis=-1).reshape(-1, 3))
     ring, step = np.meshgrid(np.arange(rings), np.arange(segments), indexing="ij")
     following = (step + 1) % segments
     faces = np.stack([ring * segments + step, ring * segments + following,
                       (ring + 1) * segments + following, (ring + 1) * segments + step], axis=-1).reshape(-1, 4)
-    return Mesh(vertices, _outward(vertices, faces), material=material, name=name)
+    return Mesh(vertices, _outward(vertices, faces), material=material, name=name, shading="smooth")
 
 
 @SHAPES3D.register
@@ -510,13 +510,20 @@ def cylinder(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE
     >>> can = scene3d.cylinder(1, 2, segments=12)
     >>> can.face_sizes.tolist()[:3], len(can.faces)
     ([12, 12, 4], 14)
+
+    The side shades round and the ends stay flat: smooth shading splits the corners where they meet.
+
+    >>> can.shading, len(can.vertices)
+    ('smooth', 48)
     """
     if segments < 3:
         raise ValueError(f"a cylinder has at least 3 segments, got {segments}")
-    return prism(segments, radius, height, material=material, name=name)
+    column = prism(segments, radius, height)
+    return Mesh(column.vertices, column.face_list(), material=material, name=name, shading="smooth")
 
 
-def _cone(sides: int, radius: float, height: float, material: Material | str | None, name: str | None) -> Mesh:
+def _cone(sides: int, radius: float, height: float, material: Material | str | None, name: str | None,
+          *, smooth: bool = False) -> Mesh:
     _positive(radius, height)
     if sides < 3:
         raise ValueError(f"a cone or pyramid has at least 3 sides, got {sides}")
@@ -525,7 +532,7 @@ def _cone(sides: int, radius: float, height: float, material: Material | str | N
     order = np.arange(sides)
     following = (order + 1) % sides
     faces = [order[::-1].tolist(), *np.stack([order, following, np.full(sides, sides)], axis=-1).tolist()]
-    return Mesh(vertices, faces, material=material, name=name)
+    return Mesh(vertices, faces, material=material, name=name, shading="smooth" if smooth else None)
 
 
 @SHAPES3D.register
@@ -566,8 +573,13 @@ def cone(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEG
     >>> tip = scene3d.cone(1, 2, segments=8)
     >>> tip.face_sizes.tolist()[:2], float(tip.vertices[:, 1].max())
     ([8, 3], 1.0)
+
+    The side shades round, the base flat:
+
+    >>> tip.shading
+    'smooth'
     """
-    return _cone(segments, radius, height, material, name)
+    return _cone(segments, radius, height, material, name, smooth=True)
 
 
 @SHAPES3D.register
@@ -664,7 +676,8 @@ def torus(radius: float = 0.5, tube: float = 0.2, *, segments: int = SPHERE_SEGM
     rim = np.stack([np.sin(around[:, 0]), np.zeros(segments), np.cos(around[:, 0])], axis=-1) * radius
     outward = centers - np.repeat(rim, rings, axis=0)
     inward = (face_normals(polygons) * outward).sum(axis=1) < 0
-    return Mesh(vertices, np.where(inward[:, None], faces[:, ::-1], faces), material=material, name=name)
+    return Mesh(vertices, np.where(inward[:, None], faces[:, ::-1], faces), material=material, name=name,
+                shading="smooth")
 
 
 @SHAPES3D.register
@@ -726,4 +739,4 @@ def capsule(radius: float = 0.25, height: float = 1.0, *, segments: int = SPHERE
     following = (step + 1) % segments
     faces = np.stack([ring * segments + step, ring * segments + following,
                       (ring + 1) * segments + following, (ring + 1) * segments + step], axis=-1).reshape(-1, 4)
-    return Mesh(vertices, _outward(vertices, faces), material=material, name=name)
+    return Mesh(vertices, _outward(vertices, faces), material=material, name=name, shading="smooth")

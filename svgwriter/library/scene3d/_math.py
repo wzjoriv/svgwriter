@@ -14,7 +14,7 @@ from ._constants import EPSILON
 if TYPE_CHECKING:
     from ...types import ArrayLike, Point3DLike
 
-__all__ = ["as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "transform_points", "unit"]
+__all__ = ["as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "transform_normals", "transform_points", "unit"]
 
 
 def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:
@@ -70,6 +70,22 @@ def transform_points(matrix: np.ndarray, points: np.ndarray) -> np.ndarray:
     [[1.0, 2.0, 3.0]]
     """
     return points @ matrix[:3, :3].T + matrix[:3, 3]
+
+
+def transform_normals(matrix: np.ndarray, normals: np.ndarray) -> np.ndarray:
+    """Unit normals ``(N, 3)`` through a ``(4, 4)`` matrix: by the inverse transpose of its linear part, so they
+    stay at right angles to their surfaces under uneven scales, then scaled back to length 1.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> from svgwriter.library.scene3d._math import transform_normals
+    >>> slope = np.array([[1.0, 1.0, 0.0]]) / np.sqrt(2)
+    >>> transform_normals(np.asarray(svg.Matrix3D.scale(2, 1, 1)), slope).round(6).tolist()
+    [[0.447214, 0.894427, 0.0]]
+    """
+    return unit(normals @ np.linalg.inv(matrix[:3, :3]))
 
 
 def face_normals(polygons: np.ndarray) -> np.ndarray:

@@ -23,11 +23,15 @@ View3D
     The rendered element.
 Stack3D, Grid3D, Arc3D, Layout3D
     Groups that place their children from their bounds: a line, rows and columns, a fan or a circle.
+MeshFormat, MeshSource
+    A 3D model file format (also ``svg.registry.mesh_format``), and the file a node was read from.
 
 Functions
 ---------
 box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, torus, capsule
     Mesh primitives (also ``svg.registry.shape3d``): centered on the origin, or an outline or words pushed along z.
+load
+    Read a 3D model file (glTF, GLB, OBJ, STL, PLY, OFF); ``node.save(path)`` writes one.
 
 Notes
 -----
@@ -54,6 +58,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .camera import Camera, OrthographicCamera, PerspectiveCamera
+    from .formats import MeshFormat, MeshSource, load
     from .label import Label3D
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
@@ -76,13 +81,14 @@ if TYPE_CHECKING:
     from .world import Ground, Group3D, Node, World
 
 __all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
-           "Node",
+           "MeshFormat", "MeshSource", "Node",
            "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "capsule", "cone", "cylinder",
-           "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
+           "extrude", "load", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
+    "MeshFormat": "formats", "MeshSource": "formats", "load": "formats",
     "Mesh": "mesh", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
     "prism": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives", "text": "mesh.primitives",
     "capsule": "mesh.primitives", "cone": "mesh.primitives", "cylinder": "mesh.primitives", "pyramid": "mesh.primitives",
@@ -100,12 +106,12 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
         globals()[name] = value
         return value
-    if name == "materials":  # the material catalog: list(), get(name), swatches()
+    if name in ("materials", "formats"):
         import importlib
 
-        return importlib.import_module(".materials", __name__)
+        return importlib.import_module(f".{name}", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__() -> list[str]:
-    return sorted([*__all__, "materials"])
+    return sorted([*__all__, "formats", "materials"])

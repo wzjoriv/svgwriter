@@ -20,6 +20,7 @@ from .._constants import (
     LAZY_PATTERNS,
     LAZY_SHAPES,
     MATERIAL_LIBRARY,
+    MESH_FORMAT_LIBRARY,
     PATH_EFFECT_LIBRARY,
     SHAPE_3D_LIBRARY,
 )
@@ -61,6 +62,7 @@ __all__ = [
     "InteractionPresets",
     "MARKERS",
     "MATERIALS",
+    "MESH_FORMATS",
     "PATTERNS",
     "SHAPES",
     "SHAPES3D",
@@ -105,8 +107,11 @@ SHAPES3D: Final[Registry[Callable[..., Any]]] = Registry("shape3d", lambda: impo
 """Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""
 MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: importlib.import_module(MATERIAL_LIBRARY))
 """3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
+MESH_FORMATS: Final[Registry[type]] = Registry("mesh_format", lambda: importlib.import_module(MESH_FORMAT_LIBRARY))
+"""3D model file formats by name (``glb``, ``obj``, ``stl``): :class:`~svgwriter.scene3d.MeshFormat` subclasses."""
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
-    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS}
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS,
+    "mesh_format": MESH_FORMATS}
