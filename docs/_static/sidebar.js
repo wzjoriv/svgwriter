@@ -2,10 +2,11 @@
 // and lets the browser fetch a docs page while the pointer rests on its link.
 (() => {
   if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const site = new URL(document.documentElement.dataset.content_root || "./", location.href).pathname;
     const rules = document.createElement("script");
     rules.type = "speculationrules";
     rules.textContent = JSON.stringify({
-      prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "*/_downloads/*" } }] },
+      prefetch: [{ where: { and: [{ href_matches: `${site}*` }, { not: { href_matches: `${site}_downloads/*` } }] },
                    eagerness: "moderate" }],
     });
     document.head.appendChild(rules);
