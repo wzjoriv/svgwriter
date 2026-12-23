@@ -61,7 +61,7 @@ if TYPE_CHECKING:
 __all__ = ["AltGlyphDef", "AltGlyphItem", "GlyphRef"]
 
 
-class GlyphRef(XLinkAttributes, PresentationAttributes, CoreAttributes, tag="glyphRef", category=Category.TEXT_CONTENT, content=ContentModel.EMPTY):
+class GlyphRef(XLinkAttributes, PresentationAttributes, CoreAttributes, tag="glyphRef", category=Category.TEXT_CONTENT, content_model=ContentModel.EMPTY):
     """``<glyphRef>``: one glyph of an ``altGlyphDef``.
 
     Parameters

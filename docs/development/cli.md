@@ -3,7 +3,7 @@
 `svgwriter` (also `python -m svgwriter`) is a [click](https://click.palletsprojects.com) group. `svgwriter --help`
 lists the commands, `svgwriter COMMAND --help` the options of one, and `svgwriter --version` prints the
 version. Errors are one line on stderr; the exit status is 0 on success, 1 when a command fails (no scene,
-ffmpeg missing) and 2 for a usage error, an unreadable file or an invalid project. Options that write a file
+no video backend) and 2 for a usage error, an unreadable file or an invalid project. Options that write a file
 take `-o FILE`; without it the SVG goes to stdout.
 
 | Command | What it does |
@@ -162,8 +162,8 @@ the `svg.video.Scene` subclasses to render (default: all of them). See {doc}`../
 
 ### `animate`
 
-`svgwriter animate SCENE [NAMES ...] [OPTIONS]` renders each scene frame by frame and encodes it with
-ffmpeg to `<Name>.<format>`.
+`svgwriter animate SCENE [NAMES ...] [OPTIONS]` renders each scene frame by frame and encodes it through
+the first video backend that can write it (see [Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend)) to `<Name>.<format>`.
 
 | Option | Does |
 |---|---|
@@ -173,7 +173,7 @@ ffmpeg to `<Name>.<format>`.
 | `--fps N` | frames per second (default: the scene's, 30 unless set) |
 | `--duration S` | seconds (default: the scene's duration or the SMIL animation length) |
 | `--renderer R` | a registered renderer name (`raster`) or `module:function` (default: the scene's) |
-| `--ffmpeg PATH` | the ffmpeg executable (default: found on `PATH`) |
+| `--encoder B` | the video backend: `ffmpeg`, `pyav`, `webcodecs`, `builtin` or a registered name (default: the first that can write the format); `SVGWRITER_FFMPEG` names the ffmpeg program. `--ffmpeg PATH` of earlier versions is an error naming this form |
 
 ```console
 $ svgwriter animate scenes.py Orbit --format gif --fps 24
@@ -267,7 +267,8 @@ its version when present, otherwise what it is for and the command that installs
 distribution (`apt`, `dnf`, `pacman`, `zypper`, `apk`, `nix`, `brew` or `winget`; derivatives such as Linux
 Mint, Rocky or Manjaro are read from `ID_LIKE`). Root needs no `sudo`, so the hints leave it out there. The last line counts the installed font families and names what `sans-serif`, `serif`,
 `monospace` and emoji resolve to; on Linux with few fonts or no emoji font it adds the distribution's
-font packages.
+font packages. Above that line, one line per capability with interchangeable backends (drawing, video) lists them
+in the order they are tried, marking the one a call would use now and those that cannot run here.
 
 ```console
 $ svgwriter doctor
@@ -276,10 +277,12 @@ svgwriter 2.4.0 on Python 3.13.3, Windows 11 (windows, winget)
   ok   harfbuzz     0.57.0
   ...
   --   graphviz     missing (Graphviz DOT diagrams): winget install Graphviz.Graphviz
+drawing backends: skia (in use), canvaskit (not here)
+video backends (svg.registry.video_backend): ffmpeg (in use), pyav (not here), webcodecs (not here), builtin
 fonts: 326 families; sans-serif -> Arial, serif -> Times New Roman, monospace -> Consolas, emoji -> Segoe UI Emoji
 ```
 
-`--json` prints the same report as JSON (`python`, `system`, `system_packages`, `capabilities`,
+`--json` prints the same report as JSON (`python`, `system`, `system_packages`, `capabilities`, `backends`,
 `fonts`). From Python, `svg.capabilities()` returns the capability part as a read-only mapping of name
 to a record with `available`, `version`, `path`, `purpose` and `hint`; it is checked once and cached
 (`svg.capabilities(refresh=True)` checks again).

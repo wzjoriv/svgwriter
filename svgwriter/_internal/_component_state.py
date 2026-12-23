@@ -12,6 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Final, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
+from ._keywords import Rename, renamed_keyword
 from ._pictured import Pictured
 from ._typing import P
 
@@ -24,7 +25,7 @@ else:
     def dataclass_transform(**_: Any) -> Any:
         return lambda function: function
 
-__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker",
+__all__ = ["CALL", "CHILD_STATES", "MADE_BY", "RENAMED_PARAMETERS", "Preview", "FunctionComponent", "Maker", "Rename",
            "guard_renamed", "record_calls", "renamed_keyword", "renamed_parameters"]
 
 R = TypeVar("R", bound="Element")
@@ -37,8 +38,9 @@ MADE_BY = "_component_made_by"
 _NAME = "_component_name"
 _CATEGORY = "_component_category"
 _PREVIEW = "_component_preview"
+_TAGS = "_component_tags"
 _RECORDS = "_component_records"
-_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.frames",
+_BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.library.mockups",
                     "svgwriter.library.code", "svgwriter.library.fonts._emoji", "svgwriter.library.icons",
                     "svgwriter.model.layout",
                     "svgwriter.formats.export._office._pptx_text", "svgwriter.library.scene3d.view")
@@ -60,8 +62,14 @@ def _log_scale(log: Any) -> str:
     return "log" if log else "linear"
 
 
-Rename: TypeAlias = "str | tuple[str, Callable[[Any], Any]]"
-"""A parameter's current name, or the name and a function converting a value given under the old one."""
+def _dark_scheme(dark: Any) -> str:
+    return "dark" if dark else "light"
+
+
+def _camera_shape(notch: Any) -> str | None:
+    return "island" if notch else None
+
+
 
 RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
     "Layout": {"radius": "corner_radius", "measure": "sizing"},
@@ -75,7 +83,10 @@ RENAMED_PARAMETERS: Final[dict[str, dict[str, Rename]]] = {
     "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
     "Axis": {"log": ("scale", _log_scale)},
     "ColorBar": {"ramp": "colormap"},
-    "CodeBlock": {"dark": ("color_scheme", lambda on: "dark" if on else "light")},
+    "CodeBlock": {"dark": ("color_scheme", _dark_scheme)},
+    "Mockup": {"screen": "size", "radius": "corner_radius", "dark": ("color_scheme", _dark_scheme)},
+    "Phone": {"notch": ("shape", _camera_shape)},
+    "Browser": {"url": "address"},
 }
 """Parameter names of earlier versions, per class or function name in svgwriter (subclasses included), with
 their current names. Saved files read them as the current ones; a call with one raises a TypeError naming it.
@@ -92,20 +103,6 @@ def renamed_parameters(maker: Any) -> dict[str, Rename]:
         if _internal(item):
             renames.update(RENAMED_PARAMETERS.get(item.__qualname__, {}))
     return renames
-
-
-def renamed_keyword(owner: str, renames: Mapping[str, Rename], keywords: Mapping[str, Any]) -> TypeError:
-    """The error for a call of *owner* with a parameter name of an earlier version, naming the current one."""
-    old = next(name for name in keywords if name in renames)
-    rename = renames[old]
-    if not isinstance(rename, tuple):
-        return TypeError(f"{owner}({old}=) is now {rename}=")
-    new, convert = rename
-    try:
-        now = f"{new}={convert(keywords[old])!r}"
-    except Exception:  # noqa: BLE001 - a value the converter can't read still gets the new name
-        now = f"{new}="
-    return TypeError(f"{owner}({old}={keywords[old]!r}) is now {now}")
 
 
 def guard_renamed(cls: type) -> None:
@@ -169,6 +166,7 @@ class FunctionComponent(Generic[P, R], Pictured):
         self.function = function
         self.name = name
         self.category: str | None = None
+        self.tags: tuple[str, ...] = ()
         self.preview: Any = None
         self._renamed = renamed_parameters(function)
 

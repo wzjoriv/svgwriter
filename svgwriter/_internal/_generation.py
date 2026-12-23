@@ -210,13 +210,14 @@ class Attributes(dict[str, Any]):
         _CURRENT[0] = _IDS[0] = self.stamp = None
         return self
 
-    def pop(self, *args: Any) -> Any:  # type: ignore[override]
-        try:
-            return dict.pop(self, *args)
-        finally:
-            _CURRENT[0] = self.stamp = None
-            if args and args[0] == "id":
-                _IDS[0] = None
+    def pop(self, key: str, *default: Any) -> Any:  # type: ignore[override]
+        if key not in self:
+            return dict.pop(self, key, *default)
+        value = dict.pop(self, key)
+        _CURRENT[0] = self.stamp = None
+        if key == "id":
+            _IDS[0] = None
+        return value
 
     def popitem(self) -> tuple[str, Any]:
         try:
@@ -236,12 +237,10 @@ class Attributes(dict[str, Any]):
             _IDS[0] = None
 
     def setdefault(self, key: str, default: Any = None) -> Any:
-        try:
-            return dict.setdefault(self, key, default)
-        finally:
-            _CURRENT[0] = self.stamp = None
-            if key == "id":
-                _IDS[0] = None
+        if key in self:
+            return dict.__getitem__(self, key)
+        self[key] = default
+        return default
 
 
 class Children(list[T]):

@@ -32,7 +32,7 @@ There are two levels:
   have a short saved name and a category, and a class draws itself from typed parameters
   ([below](#draw-from-typed-parameters)). Functions that return an element become components the same way.
 
-## Shapes, icons, frames and components
+## Shapes, icons, mockups and components
 
 Four kinds of ready-made drawing sound alike; each answers a different question.
 
@@ -40,7 +40,7 @@ Four kinds of ready-made drawing sound alike; each answers a different question.
 |---|---|---|---|
 | shape | geometry you size and style: one path | `svg.paths.heart(cx, cy, size)` | its arguments |
 | icon | a reusable symbol on a 24-unit grid, in the current color | `svg.icon("heart")` | `size=` |
-| frame | a device drawn around *one* piece of content | `svg.frames.phone(content)` | the screen |
+| mockup | a device or window drawn around *one* piece of content | `svg.mockups.Phone(content)` | the screen |
 | layout | a group that arranges *several* children by rules | `svg.VStack(a, b, c)` | its children |
 
 - **Shapes** are plain geometry: a heart is one `<path>` exactly where and as big as you ask, ready for
@@ -49,14 +49,14 @@ Four kinds of ready-made drawing sound alike; each answers a different question.
   one `<symbol>`; every placement is a `<use>` of it, colored by `color=` through `currentColor`
   ([icons](icons.md)). The shapes are icons too, in the `shapes.` set, drawn from the same geometry:
   `svg.icon("shapes.heart")` is the symbol, `svg.paths.heart(12, 12, 18)` the path it is drawn from.
-- **Frames** wrap one piece of content in fixed decoration (a bezel, a status bar, tabs) and fit it to the
-  screen, with the same rule as `element.fit` ([frames](frames.md)).
+- **Mockups** wrap one piece of content in fixed decoration (a bezel, a status bar, tabs) and fit it to the
+  screen, with the same rule as `element.fit` ([mockups](mockups.md)).
 - **Layouts** arrange several children (stacks, grids, boxes) and re-flow them when one changes
-  ([layout](layout.md)). A frame and a layout are both groups; the frame decorates one child, the layout
-  places many.
+  ([layout](layout.md)). A mockup is a layout too, with one slot; the mockup decorates one child, the
+  other layouts place many.
 
 Everything above with a name and parameters is also a **component**: `svg.paths.Star`, the layouts,
-`frames.phone` and `icon` reopen from a saved file as themselves, as the classes and functions on this page do.
+`mockups.phone` and `icon` reopen from a saved file as themselves, as the classes and functions on this page do.
 
 `arrow` shows the difference in one word. `svg.paths.arrow(x1, y1, x2, y2)` is a line with a head, sized by
 its ends; `marker_end="arrow"` (or `svg.markers.arrow()`) puts a head on the end of any line and grows with
@@ -398,7 +398,9 @@ svg.components.swatches()            # a document; a notebook shows it
 The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (`preview={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
 component with no arguments. svgwriter's own shape classes are listed under `"shapes"` and the layouts
-under `"layout"`; components that declare no category are under `"other"`.
+under `"layout"`; components that declare no category are under `"other"`. `tags=` sorts components
+finer within a category: the mockups are tagged `"device"` or `"window"`, and
+`svg.components.list("mockups", tag="device")` names the devices.
 `svg.registry.component.describe(name)` says what one takes.
 
 Every component is also an attribute, under its name or its class name: `svg.components.vstack` and

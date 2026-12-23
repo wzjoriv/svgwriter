@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 __all__ = ["Desc", "Metadata", "Title"]
 
 
-class _Descriptive(StyleAttributes, CoreAttributes, category=Category.DESCRIPTIVE, content=ContentModel.TEXT):
+class _Descriptive(StyleAttributes, CoreAttributes, category=Category.DESCRIPTIVE, content_model=ContentModel.TEXT):
     def __init__(self, text: str = "", **kwargs: Any) -> None:
         super().__init__(*([text] if text else []), **kwargs)
 
@@ -144,7 +144,7 @@ class Title(_Descriptive, tag="title"):
     # endregion
 
 
-class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, content=ContentModel.MIXED):
+class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, content_model=ContentModel.MIXED):
     """``<metadata>``: arbitrary content, usually RDF in a foreign namespace.
 
     Parameters

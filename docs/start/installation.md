@@ -50,10 +50,14 @@ Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for e
 `SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
 (Program Files, `/Applications`, flatpak or snap) and Graphviz in Program Files when they are not on `PATH`:
 
-- **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it, `to_video()` and saving
-  as video raise `FFmpegNotFoundError` before doing any work (GIF has a built-in encoder).
+- **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it (or the `av` package, below),
+  `to_video()` and saving as MP4, WebM or MOV raise `FFmpegNotFoundError` before doing any work; GIF, APNG
+  and PNG frames have built-in encoders.
 - **LaTeX** with **dvisvgm** for `svg.latex` with real TeX (otherwise Ziamath or matplotlib's mathtext).
 - **Graphviz** (`dot`), the **Mermaid CLI** (`mmdc`), **PlantUML** and **D2** for diagram files.
+
+Without the ffmpeg program, `pip install av` (PyAV) writes and reads MP4, WebM, MOV and MKV video in
+Python; svgwriter uses it when ffmpeg is missing ([Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend)).
 
 ## The command line on its own
 

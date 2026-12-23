@@ -222,7 +222,7 @@ The entry object decides what gets drawn:
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
 | A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
 | A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
-| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
+| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through a video backend (the output option `encoder` picks one) |
 
 Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
 ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.

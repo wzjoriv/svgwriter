@@ -24,10 +24,10 @@ Looking for something specific:
 - millimeters, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
 - adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`
 - lines that follow the shapes they join (`doc.line(a, b)`): {doc}`guides/documents`
-- icons (`svg.icon`), device and window frames (`svg.frames`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
-  {doc}`guides/frames`, {doc}`guides/3d`
-- shapes, icons, frames, layouts and components side by side:
-  [Shapes, icons, frames and components](guides/components.md#shapes-icons-frames-and-components)
+- icons (`svg.icon`), device and window mockups (`svg.mockups`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
+  {doc}`guides/mockups`, {doc}`guides/3d`
+- shapes, icons, mockups, layouts and components side by side:
+  [Shapes, icons, mockups and components](guides/components.md#shapes-icons-mockups-and-components)
 - every class and function: {doc}`reference/index`; the command line: {doc}`development/cli`;
   everything you can register: {doc}`development/registries`
 

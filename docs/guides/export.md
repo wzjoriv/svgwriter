@@ -56,7 +56,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | — | ✓ | drawn by `d2` |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs ffmpeg: `doc.save("x.mp4")` and `to_video()` render the animation, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
@@ -326,7 +326,7 @@ through the `svgwriter.size` entry-point group (see [Write an extension](extendi
 | Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-480p`, `video-720p`, `video-1080p`, `video-1440p`, `video-4k`, `youtube-thumbnail` |
 | Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image`, `youtube-banner`, `facebook-cover`, `x-post`, `x-header`, `linkedin-post`, `linkedin-banner`, `pinterest-pin` |
 | Web ads (px) | `ad-leaderboard` (728 x 90), `ad-rectangle` (300 x 250), `ad-skyscraper` (160 x 600), `ad-mobile-banner` (320 x 50) |
-| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.frames.phone`, `tablet`, `laptop` and `browser` |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
 | Icons (px) | `favicon` (32), `apple-touch-icon` (180), `android-icon` (192), `icon` (512), `app-store-icon` (1024) |
 
 `svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names

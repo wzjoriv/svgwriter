@@ -10,10 +10,11 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.motion.video import _webcodecs
+from svgwriter.motion.video._backends import encoder_waits
 from svgwriter.motion.video._frames import to_frame
 from svgwriter.motion.video._webcodecs import encode_web_video, plans
 from svgwriter.motion.video._webcodecs_js import JsWebCodecs
-from svgwriter.motion.video._write import uses_web_codecs, write_frames, write_frames_async
+from svgwriter.motion.video._write import write_frames, write_frames_async
 
 from .web_codecs import FakeCodecs, FakeVideoEncoder, FfmpegCodecs, page
 
@@ -164,8 +165,9 @@ class TestSaving:
 
     @pytest.mark.ffmpeg
     def test_ffmpeg_stays_the_writer_when_it_is_there(self, codecs: FakeCodecs) -> None:
-        assert not uses_web_codecs(".webm") and not uses_web_codecs(".webm", ffmpeg="no-such-ffmpeg")
-        assert not uses_web_codecs(".gif")
+        missing = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg")
+        assert not encoder_waits(".webm") and not encoder_waits(".webm", missing)
+        assert not encoder_waits(".gif") and encoder_waits(".webm", "webcodecs")
 
     def test_sync_save_needs_promise_integration_and_draws_nothing_first(self, pyodide, codecs, tmp_path) -> None:
         drawn = []

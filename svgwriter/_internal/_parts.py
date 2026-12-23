@@ -14,14 +14,14 @@ from typing import Any, cast
 from ._constants import ANIMATION_TAGS
 from ._generation import attributes_stamp, generation
 
-__all__ = ["DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "Parts", "adopt", "apply_edits", "assembled", "capture",
-           "edited", "fill", "part_map", "remember", "saved_edits"]
+__all__ = ["BASE", "DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "SAME", "Parts", "adopt", "apply_edits",
+           "assembled", "capture", "edited", "fill", "part_map", "remember", "saved_edits", "unscoped"]
 
 PARTS = "_component_parts"
 """Instance field: the named parts drawn last, by name."""
 EDITS = "_component_part_edits"
 """Instance field: each edited part's changed attributes (a removed one maps to None)."""
-_BASE = "_component_part_base"
+BASE = "_component_part_base"
 """Instance field: each named part's attributes as drawn, to tell the edits apart."""
 DRAWN = "_component_drawn"
 """Instance field: the generation and fingerprint of the drawn content, taken after each draw (see :func:`remember`)."""
@@ -53,7 +53,7 @@ def part_map(element: Any) -> dict[str, Any]:
 def capture(element: Any) -> None:
     """Record how each named part differs from how it was drawn."""
     edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
-    base: dict[str, dict[str, Any]] = element.__dict__.get(_BASE, {})
+    base: dict[str, dict[str, Any]] = element.__dict__.get(BASE, {})
     for name, part in element.__dict__.get(PARTS, {}).items():
         if name not in base:
             continue
@@ -91,7 +91,7 @@ def adopt(element: Any, named: Mapping[str, Any]) -> None:
     """Make *named* (children already in *element*) its named parts, as drawn, and apply its edits to them."""
     edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
     element.__dict__[PARTS] = dict(named)
-    element.__dict__[_BASE] = {name: dict(part.attributes) for name, part in named.items()}
+    element.__dict__[BASE] = {name: dict(part.attributes) for name, part in named.items()}
     for name, change in edits.items():
         part = named.get(name)
         if part is None:
@@ -202,14 +202,35 @@ def _assembly() -> type:
 _ASSEMBLY: type | None = None
 
 
+def unscoped(key: str, value: Any, drawn: Mapping[str, Any]) -> Any:
+    """*value* of attribute *key* without the theme scope classes writing adds (``theme-dark``), or :data:`SAME`
+    when only those classes made it differ from the *drawn* attributes."""
+    from ._constants import SCOPE_CLASS_PREFIX
+
+    if key != "class" or not isinstance(value, str) or SCOPE_CLASS_PREFIX not in value:
+        return value
+    kept = " ".join(name for name in value.split() if not name.startswith(SCOPE_CLASS_PREFIX))
+    return SAME if kept == str(drawn.get("class") or "") else kept or None
+
+
+SAME: Any = object()
+"""What :func:`unscoped` returns for a value that is the drawn one once the scope classes are left out."""
+
+
 def saved_edits(element: Any) -> dict[str, Any]:
-    """The part edits as data (attribute values written as SVG text), for saving."""
+    """The part edits as data (attribute values written as SVG text), for saving.
+
+    Theme scope classes a document adds to role elements while it is written are not edits.
+    """
     capture(element)
+    base: dict[str, dict[str, Any]] = element.__dict__.get(BASE, {})
     out: dict[str, Any] = {}
     for name, change in element.__dict__.get(EDITS, {}).items():
-        out[name] = {
-            key: value if value is None or isinstance(value, (str, int, float)) else str(value)
-            for key, value in change.items()}
+        kept = {key: unscoped(key, value, base.get(name, {})) for key, value in change.items()}
+        kept = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
+                for key, value in kept.items() if value is not SAME}
+        if kept:
+            out[name] = kept
     return out
 
 
@@ -292,7 +313,7 @@ class Parts:
         """
         owner = self._owner
         edits = owner.__dict__.setdefault(EDITS, {})
-        owner.__dict__[_BASE] = {}
+        owner.__dict__[BASE] = {}
         if name is None:
             edits.clear()
         else:
