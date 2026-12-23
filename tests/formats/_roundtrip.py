@@ -15,16 +15,15 @@ WIDTH, HEIGHT = 100, 60
 LINK = "https://example.com/round-trip"
 
 # The format that reads back what each writer writes, where its name differs.
-READER = {"svgz": "svg", "png": "image", "jpeg": "image", "webp": "image", "bmp": "image", "gif": "image",
-          "ppm": "pnm", "ico": "icon", "icns": "icon"}
+READER = {"svgz": "svg"}
 # Formats whose files are pictures of the drawing: compared by pixels only.
-RASTER = ("png", "jpeg", "webp", "bmp", "gif", "tiff", "ppm", "ico", "icns")
+RASTER = ("png", "jpeg", "webp", "bmp", "gif", "tiff", "pnm", "ico", "icns")
 # Formats whose files hold the drawing as outlines, text and pictures read back as SVG elements.
 VECTOR = ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx", "excalidraw")
 # Plotter formats keep outlines only: one color of pen, no fills.
 PLOTTER = ("dxf", "hpgl", "gcode")
 # Formats a drawing can be split over as pages or slides.
-MULTIPAGE = ("pdf", "pptx")
+MULTIPAGE = ("pdf", "pptx", "tiff")
 # Formats whose writers need an optional package.
 NEEDS = {"pptx": "pptx", "docx": "docx", "icns": "PIL"}
 

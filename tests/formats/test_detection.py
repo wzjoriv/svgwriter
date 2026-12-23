@@ -12,8 +12,8 @@ from svgwriter.errors import UnknownNameError
 
 # Writer name -> the reader that reads its output back.
 READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
-             "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "image", "jpeg": "image",
-             "webp": "image", "bmp": "image", "gif": "image", "ppm": "pnm", "ico": "icon", "icns": "icon",
+             "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "png", "jpeg": "jpeg",
+             "webp": "webp", "bmp": "bmp", "gif": "gif", "pnm": "pnm", "ico": "ico", "icns": "icns",
              "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
 # Hand-written samples of the read-only formats.
 SOURCES = {
@@ -22,7 +22,7 @@ SOURCES = {
     "plantuml": b"@startuml\nAlice -> Bob: hi\n@enduml\n",
     "d2": b"x -> y: hello\ny: {\n  shape: circle\n}\n",
     "markdown": b"# Title\n\nSome *text* and a list:\n\n- one\n",
-    "pnm": b"P2\n# comment\n2 1\n255\n0 255\n",
+    "pgm": b"P2\n# comment\n2 1\n255\n0 255\n",
 }
 
 
@@ -41,12 +41,12 @@ def samples() -> dict[str, tuple[str, bytes]]:
         for writer, reader in READER_OF.items():
             out = _drawing().export(writer)
             found[writer] = (reader, out if isinstance(out, bytes) else out.encode())
-    found.update({name: (name, data) for name, data in SOURCES.items()})
+    found.update({name: ("pnm" if name == "pgm" else name, data) for name, data in SOURCES.items()})
     return found
 
 
 def test_every_readable_format_recognizes_something() -> None:
-    covered = set(READER_OF.values()) | set(SOURCES)
+    covered = set(READER_OF.values()) | set(SOURCES) - {"pgm"}
     assert set(svg.formats.readers()) - covered == {"text"}
 
 
@@ -60,7 +60,7 @@ def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tupl
 
 
 @pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
-                                    "hpgl", "gcode", "html", "pptx", "tiff", "ico", "ppm"])
+                                    "hpgl", "gcode", "html", "pptx", "tiff", "ico", "pnm"])
 def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, bytes]], writer: str) -> None:
     _, data = samples[writer]
     with warnings.catch_warnings():
@@ -155,7 +155,7 @@ def test_open_with_unknown_extension(tmp_path) -> None:
 
 def test_open_with_wrong_extension_warns_and_reads_content(tmp_path) -> None:
     path = _drawing().save(tmp_path / "a.png").rename(tmp_path / "drawing.svg")
-    with pytest.warns(UserWarning, match="svg extension but holds image data"):
+    with pytest.warns(UserWarning, match="svg extension but holds png data"):
         doc = svg.Document.open(path)
     assert doc.root.find("image") is not None or any(element.tag == "image" for element in doc)
     with pytest.warns(UserWarning, match="holds pdf"):

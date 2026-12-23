@@ -22,6 +22,16 @@ __all__ = [
     "BMP_MAGIC",
     "BMP_MASKS",
     "BMP_PIXELS_PER_METER",
+    "BMP_RESOLUTION_OFFSET",
+    "EXIF_PREFIX",
+    "EXIF_TAGS",
+    "INCHES_PER_METER",
+    "JFIF_DENSITY",
+    "JFIF_PREFIX",
+    "PNG_PHYS",
+    "PNG_PHYS_METER",
+    "PNG_TEXT_CHUNKS",
+    "PNG_TEXT_KEYS",
     "BMP_V4_HEADER_SIZE",
     "AVC_SAMPLE_ENTRY",
     "MP4_BRANDS",
@@ -98,6 +108,7 @@ __all__ = [
     "TIFF_RESOLUTION_DENOMINATOR",
     "TIFF_TAGS",
     "TIFF_TYPES",
+    "TIFF_UNIT_CENTIMETER",
     "TIFF_UNIT_INCH",
     "UINT16_MAX",
     "WHITE",
@@ -147,6 +158,19 @@ BMP_FILE_HEADER_SIZE: Final = 14
 BMP_LCS_SRGB: Final = 0x73524742
 BMP_MASKS: Final = (0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000)
 BMP_PIXELS_PER_METER: Final = 2835
+BMP_RESOLUTION_OFFSET: Final = 38
+"""Where a BMP's pixels per meter, across then down, sit in the file."""
+INCHES_PER_METER: Final = 1 / 0.0254
+EXIF_PREFIX: Final = b"Exif\x00\x00"
+EXIF_TAGS: Final = {"orientation": 0x0112, "x_resolution": 282, "y_resolution": 283, "resolution_unit": 296}
+JFIF_PREFIX: Final = b"JFIF\x00"
+JFIF_DENSITY: Final = 7
+"""Where the density unit and the two densities start in a JFIF ``APP0`` body."""
+PNG_PHYS: Final = b"pHYs"
+PNG_PHYS_METER: Final = 1
+PNG_TEXT_CHUNKS: Final = frozenset({b"tEXt", b"zTXt", b"iTXt"})
+PNG_TEXT_KEYS: Final = {"Title": "title", "Description": "description"}
+"""The PNG text keywords svgwriter reads and writes, and the field each fills."""
 BMP_V4_HEADER_SIZE: Final = 108
 
 TIFF_HEADER: Final = b"II*" + bytes(1)
@@ -154,10 +178,11 @@ TIFF_HEADER: Final = b"II*" + bytes(1)
 TIFF_ENTRY: Final = 12
 TIFF_INLINE: Final = 4
 """Bytes of value an IFD entry holds itself; longer values go after the IFD."""
-TIFF_TYPES: Final = {"short": (3, "H"), "long": (4, "I"), "rational": (5, "I"), "undefined": (7, "B")}
+TIFF_TYPES: Final = {"ascii": (2, "B"), "short": (3, "H"), "long": (4, "I"), "rational": (5, "I"), "undefined": (7, "B")}
 """Field types by name: the TIFF type code and the ``struct`` format of one component."""
 TIFF_TAGS: Final = {
-    "width": 256, "height": 257, "bits": 258, "compression": 259, "photometric": 262, "strip_offsets": 273,
+    "width": 256, "height": 257, "bits": 258, "compression": 259, "photometric": 262, "name": 269, "description": 270,
+    "strip_offsets": 273,
     "samples": 277, "rows_per_strip": 278, "strip_bytes": 279, "x_resolution": 282, "y_resolution": 283,
     "planar": 284, "resolution_unit": 296, "ink_set": 332, "extra_samples": 338, "icc": 34675,
 }
@@ -165,6 +190,7 @@ TIFF_COMPRESSION_DEFLATE: Final = 8
 TIFF_PHOTOMETRIC: Final = {"RGB": 2, "CMYK": 5}
 TIFF_PLANAR_CHUNKY: Final = 1
 TIFF_UNIT_INCH: Final = 2
+TIFF_UNIT_CENTIMETER: Final = 3
 TIFF_INK_CMYK: Final = 1
 TIFF_ALPHA_UNASSOCIATED: Final = 2
 TIFF_RESOLUTION_DENOMINATOR: Final = 1000

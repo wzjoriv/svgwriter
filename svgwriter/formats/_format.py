@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 from .._internal._constants import SUGGESTIONS
 from .._internal._keywords import Rename, renamed_keyword
 from .._internal._losses import reported
-from .._internal._registry import Registry
+from .._internal._registry import Registry, owner_of
 from ..errors import UnknownNameError
 from ._constants import (
     DEFAULT_PAGE_OPTION,
@@ -37,9 +37,10 @@ OptionLimit = tuple[float | None, float | None] | tuple[str, ...]
 
 
 def _keywords(function: Callable[..., Any]) -> list[str]:
-    """The keyword-only parameters of *function* (a class gives its constructor's)."""
+    """The options of *function*: its keyword-only parameters and those with a default (a class gives its constructor's)."""
     return [name for name, parameter in inspect.signature(function).parameters.items()
-            if parameter.kind is inspect.Parameter.KEYWORD_ONLY]
+            if parameter.kind is inspect.Parameter.KEYWORD_ONLY
+            or (parameter.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD and parameter.default is not parameter.empty)]
 
 
 def _takes_any(function: Callable[..., Any]) -> bool:
@@ -78,15 +79,29 @@ def _limit_error(format: str, name: str, value: Any, limit: OptionLimit) -> str 
 
 
 def _checked(method: Any, way: str) -> Callable[..., Any]:
-    """Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first."""
+    """Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first and, reading,
+    that it gave documents."""
     function = method.__func__ if isinstance(method, staticmethod) else method
 
     @functools.wraps(function)
     def wrapper(self: Format, data: Any, /, **options: Any) -> Any:
-        self.check_options(options, way)
-        return function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
+        self.check_options(options, way if way in WAYS else "read")
+        result = function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
+        if way != "write":
+            _check_documents(self.name, way, result)
+        return result
 
     return wrapper
+
+
+def _check_documents(format: str, way: str, result: Any) -> None:
+    """Raise TypeError unless *result* of a format's *way* method is a document or a list of documents."""
+    from ..document import Document
+
+    if isinstance(result, Document) or (isinstance(result, list) and all(isinstance(item, Document) for item in result)):
+        return
+    raise TypeError(f"the {format} format's {way}() returned {type(result).__name__}, not a Document "
+                    "(or a list of them for every page)")
 
 
 def _endings(path: str) -> list[str]:
@@ -240,6 +255,8 @@ class Format:
                                           links), "write")
         if "read" in cls.__dict__:
             cls.read = _checked(cls.__dict__["read"], "read")  # type: ignore[method-assign]
+        if "open" in cls.__dict__:
+            cls.open = _checked(cls.__dict__["open"], "open")  # type: ignore[method-assign]
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary
@@ -410,6 +427,39 @@ class Format:
         """
         raise NotImplementedError(f"the {self.name} format cannot be read")
 
+    def open(self, path: Path, **options: Any) -> Document | list[Document]:
+        """Read the file at *path*: its bytes through :meth:`read`, unless the format overrides this.
+
+        Override it in a format that reads from the file rather than its bytes: a video a decoder streams,
+        or a file with companion files next to it. ``Document.open`` and ``Document.open_all`` call it (with
+        the file already read once, for detection, when it is not overridden); :meth:`read` stays the way in
+        for bytes (``Document.from_string``). It takes the read options.
+
+        Parameters
+        ----------
+        path : pathlib.Path
+            The file.
+        **options
+            Format options, as for :meth:`read`.
+
+        Returns
+        -------
+        Document or list of Document
+            The document, as :meth:`read` gives it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get("video").opens_files, svg.formats.get("pdf").opens_files
+        (True, False)
+        """
+        return self.read(Path(path).read_bytes(), **options)
+
+    @property
+    def opens_files(self) -> bool:
+        """Whether the format overrides :meth:`open` to read from the file itself."""
+        return type(self).open is not Format.open
+
     def write(self, document: Document | list[Document], **options: Any) -> bytes | str:
         """Serialize *document* (a list of documents for a multi-page format).
 
@@ -452,11 +502,15 @@ class FormatRegistry(Registry[Format]):
     >>> import svgwriter as svg
     >>> svg.formats.writer("drawing.pdf").name, svg.formats.reader(".svgz").name
     ('pdf', 'svg')
-    >>> {"svg", "png", "pdf"} <= set(svg.formats.writers()), "image" in svg.formats.readers()
+    >>> {"svg", "png", "pdf"} <= set(svg.formats.writers()), "png" in svg.formats.readers()
     (True, True)
     >>> svg.formats.detect(b"\\x89PNG\\r\\n\\x1a\\n...").name
-    'image'
+    'png'
     """
+
+    def _owner(self, name: str, item: Format) -> str:
+        """The class that defines the format, so a taken name points at the code to look at."""
+        return owner_of(type(item))
 
     def writers(self) -> list[str]:
         """The names of the formats that write documents.
