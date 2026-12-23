@@ -187,7 +187,7 @@ PYTHON_CAPABILITIES: Final = {
     "harfbuzz": {"module": "uharfbuzz", "distribution": "uharfbuzz", "purpose": "text shaping", "pip": "uharfbuzz"},
     "lcms2": {"module": "lcms2", "distribution": "python-lcms2", "purpose": "ICC color profiles",
               "pip": "python-lcms2"},
-    "fonttools": {"module": "fontTools", "distribution": "fonttools", "purpose": "building and subsetting fonts",
+    "fonttools": {"module": "fontTools", "distribution": "fonttools", "purpose": "building, subsetting and reading web fonts",
                   "pip": "'pysvgwriter[fonts]'"},
     "brotli": {"module": "brotli", "distribution": "brotli", "purpose": "woff2 fonts", "pip": "'pysvgwriter[fonts]'"},
     "ipywidgets": {"module": "ipywidgets", "distribution": "ipywidgets", "purpose": "svg.explore in notebooks",

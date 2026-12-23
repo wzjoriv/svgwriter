@@ -265,7 +265,7 @@ def missing(name: str, action: str, error: type[Exception] = ImportError) -> Exc
     --------
     >>> from svgwriter._internal._platform import missing
     >>> str(missing("fonttools", "building fonts"))
-    "building fonts needs fonttools (building and subsetting fonts); install it with: pip install 'pysvgwriter[fonts]'"
+    "building fonts needs fonttools (building, subsetting and reading web fonts); install it with: pip install 'pysvgwriter[fonts]'"
 
     In the browser, what cannot run there says so instead of naming an install command:
 

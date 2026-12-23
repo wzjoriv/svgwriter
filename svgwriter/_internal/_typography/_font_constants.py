@@ -26,6 +26,7 @@ __all__ = [
     "COLLECTION_OFFSETS_AT",
     "COLLECTION_TAG",
     "DATA_URI",
+    "WEB_FONT_TAGS",
     "ENGLISH_US",
     "FACE_DESCRIPTOR",
     "FACE_RULE",
@@ -138,6 +139,8 @@ COLLECTION_OFFSETS_AT: Final = 12
 """Byte offset of the per-face table-directory offsets in a ``.ttc`` header."""
 DATA_URI: Final = "data:"
 BASE64_MARKER: Final = ";base64"
+WEB_FONT_TAGS: Final = {b"wOFF": "fonttools", b"wOF2": "brotli"}
+"""The signature of each web font format skia cannot read, and the capability that unpacks it (fontTools; brotli too for WOFF2)."""
 SUGGESTIONS: Final = 3
 FACE_RULE: Final = re.compile(r"@font-face\s*\{([^}]*)\}", re.IGNORECASE)
 """An ``@font-face`` block of a style sheet; group 1 is its declarations."""
