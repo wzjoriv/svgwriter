@@ -505,11 +505,11 @@ def test_paths_namespace_lists_only_shapes_and_browsing() -> None:
 
 class TestRenamedParameters:
     @pytest.mark.parametrize(("make", "message"), [
-        (lambda: svg.charts.ColorBar(ramp="viridis"), "ColorBar(ramp=) is now colormap="),
+        (lambda: svg.charts.ColorBar(ramp="viridis"), "ColorBar(ramp=) is now colormap="),  # pyright: ignore[reportCallIssue]
         (lambda: svg.VStack(svg.rect(0, 0, 4, 4), radius=3), "VStack(radius=) is now corner_radius="),
         (lambda: svg.Grid(columns=2, measure="visual"), "Grid(measure=) is now sizing="),
-        (lambda: svg.charts.Bar([1, 2], horizontal=True), "Bar(horizontal=True) is now direction='horizontal'"),
-        (lambda: svg.charts.Axis(log=True), "Axis(log=True) is now scale='log'"),
+        (lambda: svg.charts.Bar([1, 2], horizontal=True), "Bar(horizontal=True) is now direction='horizontal'"),  # pyright: ignore[reportCallIssue]
+        (lambda: svg.charts.Axis(log=True), "Axis(log=True) is now scale='log'"),  # pyright: ignore[reportCallIssue]
         (lambda: svg.paths.RoundedRect(0, 0, 5, 5, radius=2), "RoundedRect(radius=) is now corner_radius="),
         (lambda: svg.paths.Star(5, 5, 4, sides=5), "Star(sides=) is now points="),
     ])
@@ -523,7 +523,7 @@ class TestRenamedParameters:
             extra: int = 1
 
         with pytest.raises(TypeError, match=r"^Wide\(ramp=\) is now colormap=$"):
-            Wide(ramp="viridis")
+            Wide(ramp="viridis")  # pyright: ignore[reportCallIssue]
         from svgwriter._internal import _component_state
 
         def tag(text: str, tone: str = "teal") -> svg.Group:
@@ -533,14 +533,14 @@ class TestRenamedParameters:
         monkeypatch.setitem(_component_state.RENAMED_PARAMETERS, tag.__qualname__, {"color": "tone"})
         made = svg.component("test.tag")(tag)
         with pytest.raises(TypeError, match=r"^tag\(color=\) is now tone=$"):
-            made("New", color="red")
+            made("New", color="red")  # pyright: ignore[reportCallIssue]
         assert made("New", tone="red").tag == "g"
 
     def test_unknown_keywords_suggest_the_components_own_parameters_first(self) -> None:
         with pytest.raises(TypeError, match="did you mean 'colormap'"):
-            svg.charts.ColorBar(colourmap="viridis")
+            svg.charts.ColorBar(colourmap="viridis")  # pyright: ignore[reportCallIssue]
         with pytest.raises(TypeError) as caught:
-            svg.charts.ColorBar(dark=True)
+            svg.charts.ColorBar(dark=True)  # pyright: ignore[reportCallIssue]
         assert "did you mean" not in str(caught.value)
 
 
