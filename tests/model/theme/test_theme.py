@@ -91,6 +91,8 @@ class TestTheme:
                 continue
             if role in ("label", "chart.inside"):
                 grounds = (p.primary,)
+            elif role == "graph.label":
+                grounds = (svg.Color(theme.style("graph.node")["fill"]), p.background)
             elif role.startswith("ui.") and role.endswith(".on"):
                 grounds = (svg.Color(theme.style(role.removesuffix(".on"))["fill"]),)
             else:

@@ -98,6 +98,8 @@ Roles with an effect, a path effect or properties that do not inherit (`opacity`
 | `mockup.*` | the parts of the [mockups](mockups.md#colors-and-dark-mockups); a dark mockup takes them from the dark side |
 | `code.keyword`, `code.string`, ... | the tokens of [code blocks](mockups.md#code-blocks), from the palette |
 | `ui.*` | the parts of the [interface components](ui.md#colors-and-dark-components): `ui.text`, `ui.track`, and per tone `ui.success`, `ui.success.soft`, `ui.success.ink`, ... |
+| `graph.node`, `graph.edge`, `graph.arrow`, `graph.label`, `graph.edge.label` | the nodes, edges, arrowheads and labels of [drawn graphs](diagrams-and-office.md#graphs) |
+| `geo.area`, `geo.line`, `geo.point` | the polygons, line strings and points of [drawn geometries](documents.md#maps-and-geometry) |
 
 ## Type scale
 
