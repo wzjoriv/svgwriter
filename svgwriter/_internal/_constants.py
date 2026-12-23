@@ -26,6 +26,7 @@ __all__ = [
     "MARKER_STROKES",
     "LINK_WRAPPER",
     "ISOLATED_LAYERS",
+    "ISOLATION_HIDE",
     "PART_LAYER",
     "INLINE_STYLE",
     "ROLE_CLASS_PREFIX",
@@ -818,6 +819,8 @@ DEFINITION_KEY: Final = "_definition_key"
 LINK_WRAPPER: Final = "_link_wrapper"
 """Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
+ISOLATION_HIDE: Final = "_isolation_hide"
+"""Set on a ``visibility="hidden"`` span that hides characters shown by their isolated copy, not by the author."""
 PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""

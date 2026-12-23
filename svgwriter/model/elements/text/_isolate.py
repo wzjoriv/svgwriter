@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS
+from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, ISOLATION_HIDE
 from ._textlayout import collect
 
 if TYPE_CHECKING:
@@ -20,7 +20,6 @@ if TYPE_CHECKING:
 __all__ = ["RangeEffects", "hidden", "hide", "isolate", "visible_bbox"]
 
 HIDDEN = "hidden"
-ISOLATION_HIDE = "_isolation_hide"
 
 
 def hidden(char: Any) -> bool:

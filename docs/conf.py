@@ -32,6 +32,7 @@ extensions = [
     "snippet_images",
     "gallery_svgs",
     "tutorial_pages",
+    "registry_sources",
 ]
 
 autodoc_default_options = {
@@ -71,7 +72,7 @@ html_logo = "_static/logo/logo.svg"
 html_favicon = "_static/logo/favicon.ico"
 html_extra_path = ["_gallery"]
 html_css_files = ["custom.css"]
-html_js_files = ["replay.js", "sidebar.js"]
+html_js_files = ["replay.js", "sidebar.js", "navigation.js"]
 templates_path = ["_templates"]
 html_context = {
     "docs_channel": DOCS_CHANNEL,

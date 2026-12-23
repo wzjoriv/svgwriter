@@ -32,6 +32,20 @@ class TestRegistry:
         assert "knob" in widgets and len(widgets) == 3 and "count" in repr(widgets)
         assert widgets.unregister("count") is len and "count" not in widgets
 
+    def test_built_ins_remember_the_module_that_registered_them(self) -> None:
+        widgets: Registry[object] = Registry("widget")
+        widgets._add_builtin("knob", 3.5)
+        assert widgets.origins == {"knob": __name__}
+        with pytest.raises(ValueError, match=rf"widget 'knob' is already registered by {__name__} \(built in\)"):
+            widgets.register(2.5, name="knob")
+        widgets.register(1.5, name="dial")
+        widgets.seal()
+        assert widgets.origins["dial"] == __name__
+
+    def test_library_data_entries_name_their_module(self) -> None:
+        with pytest.raises(ValueError, match=r"size 'a4' is already registered by svgwriter\.model\.units\.sizes \(built in\)"):
+            svg.registry.size("a4", 1, 1)
+
     def test_taken_names_and_replacements(self) -> None:
         widgets: Registry[object] = Registry("widget")
         widgets._add_builtin("knob", print)
