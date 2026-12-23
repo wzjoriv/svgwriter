@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from .._registry import Registry
+from ._samples import mark_sample
 
 if TYPE_CHECKING:
     from ...model.pathdata.data import PathData
@@ -55,8 +56,9 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     """Path effects: a function turning path data into new path data, applied as ``el.path_effect(name, ...)``.
 
     Decorate ``function(data, *, option=default, ...) -> PathData``. With ``fills=True`` the result is an outline to
-    fill (like a tapered stroke): the element's stroke paint becomes the fill. Use bare, or with ``name=``,
-    ``replace=`` and ``fills=``.
+    fill (like a tapered stroke): the element's stroke paint becomes the fill. ``sample={...}`` gives the keyword
+    arguments its preview applies it with (``{"radius": 8}`` for an effect that needs one). Use bare, or with
+    ``name=``, ``replace=``, ``fills=`` and ``sample=``.
 
     Examples
     --------
@@ -70,17 +72,18 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
     """
 
     @overload
-    def register(self, item: F, /, *, name: str | None = None, replace: bool = False, fills: bool = False) -> F: ...
+    def register(self, item: F, /, *, name: str | None = None, replace: bool = False, fills: bool = False,
+                 sample: Mapping[str, Any] | None = None) -> F: ...
 
     @overload
-    def register(self, /, *, name: str | None = None, replace: bool = False,
-                 fills: bool = False) -> Callable[[F], F]: ...
+    def register(self, /, *, name: str | None = None, replace: bool = False, fills: bool = False,
+                 sample: Mapping[str, Any] | None = None) -> Callable[[F], F]: ...
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False,
-                 fills: bool = False) -> Any:
+                 fills: bool = False, sample: Mapping[str, Any] | None = None) -> Any:
         def decorate(function: Any) -> Any:
             function.__svgwriter_fills__ = fills
-            return Registry.register(self, function, name=name, replace=replace)
+            return Registry.register(self, mark_sample(function, sample), name=name, replace=replace)
 
         return decorate if item is None else decorate(item)
 

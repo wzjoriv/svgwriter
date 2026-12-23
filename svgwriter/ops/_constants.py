@@ -78,7 +78,9 @@ __all__ = [
     "SERIAL_LIMIT",
     "SOURCE_ALPHA",
     "SPOT_CUTOFF",
+    "STAMP_SAMPLE",
     "STAMP_SPACING",
+    "ROUND_CORNERS_SAMPLE",
     "STAMP_STYLES",
     "SRGB_ONLY_PRIMITIVES",
     "STANDARD_INPUTS",
@@ -239,6 +241,10 @@ ROUGHEN_DEVIATION: Final = 1.5
 ROUGHEN_FIT: Final = (8.0, 24.0)
 """Fractions of an outline's size that cap ``roughen``'s piece and wobble: at most 1/8 and 1/24 of it."""
 STAMP_SPACING: Final = 10.0
+STAMP_SAMPLE: Final = {"shape": "M-3 -3 L3 0 L-3 3 Z"}
+"""Preview arguments of ``stamp``: small arrowheads along the outline."""
+ROUND_CORNERS_SAMPLE: Final = {"radius": 8}
+"""Preview arguments of ``round_corners``, which needs a radius."""
 """Default distance between ``stamp`` copies, in CSS pixels."""
 WIGGLE_WAVELENGTH: Final = 12.0
 WIGGLE_AMPLITUDE: Final = 2.0

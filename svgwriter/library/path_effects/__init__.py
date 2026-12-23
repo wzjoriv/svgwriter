@@ -1,6 +1,6 @@
 """
 Ready-made path effects: ``el.path_effect("roughen")``, ``"dash"``, ``"smooth"``, ``"stamp"``, ``"taper"``, ``"wiggle"``,
-``"zigzag"``, ``"scallop"``, ``"sketch"`` and ``"dotted"``; add your own with ``@svg.registry.path_effect``.
+``"zigzag"``, ``"scallop"``, ``"sketch"``, ``"dotted"`` and ``"round_corners"``; add your own with ``@svg.registry.path_effect``.
 
 Each turns an outline into new path data, so every format draws the result as it looks here. The built-ins are
 the functions of :mod:`svgwriter.ops` (``svg.ops.roughen`` and so on), and every one is also an element method of
@@ -26,9 +26,9 @@ if TYPE_CHECKING:
 
 from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
 from ..._internal._presets import browsing as _browsing
-from ...ops import dash, dotted, roughen, scallop, sketch, smooth, stamp, taper, wiggle, zigzag
+from ...ops import dash, dotted, roughen, round_corners, scallop, sketch, smooth, stamp, taper, wiggle, zigzag
 
-__all__ = ["dash", "dotted", "get", "list", "roughen", "scallop", "sketch", "smooth", "stamp", "swatches", "taper",
+__all__ = ["dash", "dotted", "get", "list", "round_corners", "roughen", "scallop", "sketch", "smooth", "stamp", "swatches", "taper",
            "wiggle", "zigzag"]
 
 

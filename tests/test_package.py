@@ -144,7 +144,7 @@ class TestCli:
         out = capsys.readouterr().out
         assert "shape: circle ellipse line path polygon polyline rect" in out
 
-    @pytest.mark.parametrize("shape", ["star", "gear", "polygon", "arrow", "regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"])
+    @pytest.mark.parametrize("shape", svg.registry.shape.list())
     def test_draw(self, shape: str, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["draw", shape, "--size", "100"]) == 0
         wellformed(capsys.readouterr().out)

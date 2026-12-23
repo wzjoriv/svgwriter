@@ -117,7 +117,7 @@ def callout(
     corner_radius: NumbersLike = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 15, "width": 80, "height": 40, "tail": (25, 85)})
 def callout(
     x: float,
     y: float,
@@ -296,7 +296,7 @@ def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float
     return top_left * factor, top_right * factor, bottom_right * factor, bottom_left * factor
 
 
-@shape(role="box")
+@shape(role="box", sample={"x": 10, "y": 25, "width": 80, "height": 50, "corner_radius": 12})
 def rounded_rect(x: float, y: float, width: float, height: float, *,
                  corner_radius: RadiusLike = 0, **kwargs: Any) -> Path:
     """Build a rectangle with round corners, each corner its own radius if you like.

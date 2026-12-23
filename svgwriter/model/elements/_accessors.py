@@ -302,6 +302,7 @@ class PathEffects(PresetAccessor["Path"]):
         dash = _preset(_path_effects.dash)
         dotted = _preset(_path_effects.dotted)
         roughen = _preset(_path_effects.roughen)
+        round_corners = _preset(_path_effects.round_corners)
         scallop = _preset(_path_effects.scallop)
         sketch = _preset(_path_effects.sketch)
         smooth = _preset(_path_effects.smooth)

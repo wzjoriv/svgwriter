@@ -284,7 +284,10 @@ __all__ = [
     "RULER_MAX",
     "RULER_MIN",
     "RULER_TICKS",
+    "SAMPLE_FRAME",
+    "SAMPLE_REACH",
     "SAMPLE_SIZE",
+    "STROKED_ROLES",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "SERVER_ATTRIBUTES",
@@ -477,6 +480,12 @@ SHEET_TEXT: Final = "text"
 SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0
+SAMPLE_FRAME: Final = 100.0
+"""Side of the square a shape's registered sample draws it in, from the origin."""
+SAMPLE_REACH: Final = 0.4
+"""Size of a shape without a sample, as a share of that square: ``shape(50, 50, 40)``."""
+STROKED_ROLES: Final = frozenset({"line", "grid", "arrow.line"})
+"""Shape roles drawn as lines: their previews and ``svgwriter draw`` stroke them instead of filling."""
 PAGE_PREVIEW: Final = 120.0
 PICTURE_BOX: Final = 120.0
 HIGHLIGHT: Final = "#ffd166"

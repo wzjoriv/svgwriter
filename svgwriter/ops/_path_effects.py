@@ -21,6 +21,7 @@ from ._constants import (
     ROUGHEN_DEVIATION,
     ROUGHEN_FIT,
     ROUGHEN_SEGMENT,
+    STAMP_SAMPLE,
     STAMP_SPACING,
     STAMP_STYLES,
     TAPER_SAMPLES,
@@ -261,7 +262,7 @@ def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
 
 PATH_EFFECTS(roughen)
 PATH_EFFECTS(dash)
-PATH_EFFECTS(stamp, fills=True)
+PATH_EFFECTS(stamp, fills=True, sample=STAMP_SAMPLE)
 PATH_EFFECTS(taper, fills=True)
 
 

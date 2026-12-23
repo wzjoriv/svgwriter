@@ -4,8 +4,8 @@ Callout outlines: the presets of :func:`svgwriter.paths.callout` (and the bubble
 
 An outline is a function ``outline(box, tail, radius)`` returning a path (or any element with an outline,
 or path data): *box* is the content box plus padding (a :class:`BBox` from the origin), *tail* the tip's
-point and *radius* the callout's corner radius. Packages add more through the ``svgwriter.callout``
-entry-point group.
+point and *radius* the callout's corner radius. Registering takes ``sample={...}``, the ``svg.Callout``
+keyword arguments of its preview. Packages add more through the ``svgwriter.callout`` entry-point group.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from collections.abc import Callable
 from typing import Any, Final
 
 from ..._internal._constants import SHOUT_SPIKES
-from ..._internal._registry import Registry
+from ..._internal._presets._samples import SampledRegistry
 from ...model.elements.shapes import Path
 from ...model.pathdata.data import BBox
 from ._constants import (
@@ -43,8 +43,9 @@ def _load() -> None:
         OUTLINES.register(outline, name=name)
 
 
-OUTLINES: Final[Registry[Outline]] = Registry("callout", _load)
-"""The callout outlines by name (``svg.registry.callout``)."""
+OUTLINES: Final[SampledRegistry[Outline]] = SampledRegistry("callout", _load)
+"""The callout outlines by name (``svg.registry.callout``); ``sample={...}`` gives ``svg.Callout`` keyword arguments
+for an outline's preview (``{"tail": "right"}``)."""
 
 
 def speech(box: BBox, tail: tuple[float, float], radius: float) -> Path:

@@ -29,6 +29,7 @@ __all__ = [
     "SAME_POINT",
     "THOUGHT_DOTS",
     "THOUGHT_CLEARANCE",
+    "BOX_SAMPLE",
     "CALLOUT_TAIL_RATIO",
     "POINTER_TAIL_RATIO",
     "WAVY_SWING",
@@ -157,6 +158,8 @@ SEAL_DEPTH: Final = 0.12
 """Share of a seal's radius its scallops take."""
 RIBBON_NOTCH: Final = 0.4
 """Depth of a ribbon's end notches as a share of its height."""
+BOX_SAMPLE: Final = {"x": 10, "y": 25, "width": 80, "height": 50}
+"""Preview arguments of the flowchart boxes, inside the 100-unit sample square."""
 PAGE_WAVE: Final = 0.1
 """Swing of the wavy bottom of a flowchart page as a share of its height."""
 CYLINDER_CAP: Final = 0.3

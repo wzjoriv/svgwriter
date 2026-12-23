@@ -12,6 +12,7 @@ from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path, Polygon
 from ..registry import shape
 from ._constants import (
+    BOX_SAMPLE,
     CLOUD_BUMPS,
     CLOUD_HEIGHT,
     CYLINDER_CAP,
@@ -174,7 +175,7 @@ def seal(cx: float, cy: float, size: float, *, bumps: int = SEAL_BUMPS, **kwargs
     return _fitted(Path(builder, **kwargs), cx, cy, size, size)
 
 
-@shape(role="box")
+@shape(role="box", sample=BOX_SAMPLE)
 def ribbon(x: float, y: float, width: float, height: float, *, notch: float | None = None,
            **kwargs: Any) -> Polygon:
     """Build a banner ribbon: a band whose ends are cut with a V-shaped notch.
@@ -207,7 +208,7 @@ def ribbon(x: float, y: float, width: float, height: float, *, notch: float | No
                     _point(x + cut, middle)], **kwargs)
 
 
-@shape(role="box")
+@shape(role="box", sample=BOX_SAMPLE)
 def page(x: float, y: float, width: float, height: float, *, wave: float | None = None, **kwargs: Any) -> Path:
     """Build the flowchart page (the document symbol): a box whose bottom edge is a wave, like a torn-off page.
 
@@ -241,7 +242,7 @@ def page(x: float, y: float, width: float, height: float, *, wave: float | None 
     return _fitted(Path(builder, **kwargs), x + width / 2, y + height / 2, width, height)
 
 
-@shape(role="box")
+@shape(role="box", sample=BOX_SAMPLE)
 def cylinder(x: float, y: float, width: float, height: float, *, cap: float | None = None, **kwargs: Any) -> Path:
     """Build the flowchart database: an upright cylinder with its top rim drawn.
 
@@ -276,7 +277,7 @@ def cylinder(x: float, y: float, width: float, height: float, *, cap: float | No
     return Path(builder, **kwargs)
 
 
-@shape(role="box")
+@shape(role="box", sample=BOX_SAMPLE)
 def decision(x: float, y: float, width: float, height: float, **kwargs: Any) -> Polygon:
     """Build the flowchart decision: a diamond touching the middle of each side of its box.
 
@@ -304,7 +305,7 @@ def decision(x: float, y: float, width: float, height: float, **kwargs: Any) -> 
     return Polygon([_point(cx, y), _point(x + width, cy), _point(cx, y + height), _point(x, cy)], **kwargs)
 
 
-@shape(role="box")
+@shape(role="box", sample=BOX_SAMPLE)
 def parallelogram(x: float, y: float, width: float, height: float, *, slant: float | None = None,
                   **kwargs: Any) -> Polygon:
     """Build the flowchart input or output: a box leaning right, its top shifted by *slant*.

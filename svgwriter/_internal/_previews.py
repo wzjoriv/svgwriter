@@ -27,6 +27,8 @@ from ._constants import (
     RULER_MAX,
     RULER_MIN,
     RULER_TICKS,
+    SAMPLE_FRAME,
+    SAMPLE_REACH,
     SAMPLE_SIZE,
     SHEET_CELL,
     SHEET_COLUMNS,
@@ -36,6 +38,7 @@ from ._constants import (
     SPECIMEN_FACES,
     SPECIMEN_TEXT,
     STROKE,
+    STROKED_ROLES,
     SWATCH,
 )
 from ._pictured import matrix_picture, path_picture
@@ -495,6 +498,16 @@ def _sheet_label(parent: Any, text: str, x: float, y: float, size: float, **prop
     return with_role(label, SHEET_TEXT, ("font_family", "font_size", "text_anchor"), {"fill": OUTLINE})
 
 
+def shape_sample(entry: Any, **paint: Any) -> Any:
+    """The registered shape *entry* drawn with its sample arguments in the sample square, or as ``entry(50, 50, 40)``."""
+    from ._presets._samples import sample_of
+
+    sample = sample_of(entry)
+    if sample is None:
+        return entry(SAMPLE_FRAME / 2, SAMPLE_FRAME / 2, SAMPLE_FRAME * SAMPLE_REACH, **paint)
+    return entry(**sample, **paint)
+
+
 def _placeholder(cell: Any, x: float, y: float) -> None:
     """The tile of a component without a working preview: a dashed frame saying how to add one."""
     inset = SHEET_SAMPLE * 0.1
@@ -508,6 +521,7 @@ def _placeholder(cell: Any, x: float, y: float) -> None:
 def _registry_sample(registry: Any, name: str) -> Any:
     """A small picture of one registry entry, or None when the kind has no picture."""
     from ..model.elements.shapes import Circle, Rect
+    from ._presets._samples import sample_of
 
     kind = registry.kind
     entry = registry.get(name)
@@ -522,10 +536,9 @@ def _registry_sample(registry: Any, name: str) -> Any:
         group.add(disc)
         return group
     if kind == "shape":
-        try:
-            return entry(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.4, fill="steelblue")
-        except TypeError:
-            return entry(0, 0, SAMPLE_SIZE, SAMPLE_SIZE * 0.6, fill="steelblue")
+        paint = ({"fill": "none", "stroke": OUTLINE, "stroke_width": STROKE * 2}
+                 if getattr(entry, "__svgwriter_role__", None) in STROKED_ROLES else {"fill": "steelblue"})
+        return shape_sample(entry, **paint)
     if kind == "animation":
         square = Rect(0, 0, SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, fill="steelblue")
         square.animate.pipe(entry)
@@ -533,9 +546,10 @@ def _registry_sample(registry: Any, name: str) -> Any:
         group.add(square)
         return group
     if kind == "path_effect":
-        ring = Circle(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.35, fill="none", stroke=OUTLINE,
+        side = SAMPLE_SIZE * 0.7
+        square = Rect((SAMPLE_SIZE - side) / 2, (SAMPLE_SIZE - side) / 2, side, side, fill="none", stroke=OUTLINE,
                       stroke_width=STROKE * 2)
-        return ring.path_effect(name)
+        return square.path_effect(name, **(sample_of(entry) or {}))
     if kind == "size":
         return page_picture(entry)
     if kind == "colormap":
@@ -549,7 +563,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
     if kind == "callout":
         from ..model.layout import Callout
 
-        return Callout("Hi!", shape=name, stroke=OUTLINE)
+        return Callout("Hi!", **{"shape": name, "stroke": OUTLINE, **(sample_of(entry) or {})})
     if kind == "profile":
         return _profile_card(entry)
     if kind == "font":
