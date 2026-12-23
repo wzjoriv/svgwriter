@@ -8,13 +8,13 @@ import contextlib
 import os
 import subprocess
 import tempfile
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from ..._internal._platform import Watchdog, find_executable, kill_tree, missing, open_tree
 from ...errors import FFmpegError, FFmpegNotFoundError
 from ._constants import FFMPEG, OUTPUTS, STALL_TIMEOUT, STDERR_TAIL
-from ._frames import Frame
+from ._frames import Frame, same_size
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -125,18 +125,6 @@ def input_args(first: Frame, fps: float) -> list[str]:
     return [*rate, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", size, "-i", "-"]
 
 
-def _checked(frames: Iterator[Frame], first: Frame) -> Iterator[Frame]:
-    yield first
-    for frame in frames:
-        if (frame.png, frame.width, frame.height) != (first.png, first.width, first.height):
-            raise ValueError(
-                f"frame {frame.index} is {frame.width}x{frame.height}"
-                f"{' PNG' if frame.png else ' RGBA'}; frame 0 was {first.width}x{first.height}"
-                f"{' PNG' if first.png else ' RGBA'}"
-            )
-        yield frame
-
-
 def _write(process: subprocess.Popen[bytes], data: bytes) -> bool:
     """Send one frame; ``False`` once ffmpeg has stopped reading."""
     assert process.stdin is not None
@@ -191,7 +179,7 @@ def encode(frames: Iterable[Frame], path: PathLike, fps: float, *, executable: s
         assert process.stdin is not None
         with Watchdog(process, STALL_TIMEOUT) as dog:
             try:
-                for frame in _checked(stream, first):
+                for frame in same_size(stream, first):
                     dog.feed()
                     written = _write(process, frame.data)
                     dog.stop()

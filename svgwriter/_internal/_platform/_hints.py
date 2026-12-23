@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 
 from ._constants import (
+    BROWSER_UNAVAILABLE,
     COMMANDS,
     PYODIDE,
     PYODIDE_UNAVAILABLE,
@@ -51,12 +52,12 @@ def install_hint(name: str, on: System | None = None) -> str:
     """
     on = on or system()
     if on.os == PYODIDE and name in PYODIDE_UNAVAILABLE:
-        return "not available in Pyodide yet; documents still build and serialize to SVG without it"
+        return f"{BROWSER_UNAVAILABLE} yet; documents still build and serialize to SVG without it"
     if name in PYTHON_CAPABILITIES:
         return f"pip install {PYTHON_CAPABILITIES[name]['pip']}"
     spec = TOOL_CAPABILITIES[name]
     if on.os == PYODIDE:
-        return f"not available in Pyodide ({spec['url']})"
+        return f"{BROWSER_UNAVAILABLE} ({spec['url']})"
     package = spec["packages"].get(on.manager or "")
     if package is None:
         return f"see {spec['url']}" + (f", then {spec['then']}" if "then" in spec else "")

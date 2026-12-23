@@ -11,6 +11,7 @@ import importlib
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from ._browser import can_wait, defined, in_browser, javascript, page_clipboard, wait
     from ._capabilities import (
         Capabilities,
         Capability,
@@ -43,6 +44,12 @@ if TYPE_CHECKING:
     )
 
 _LAZY: dict[str, str] = {
+    "can_wait": "._browser",
+    "defined": "._browser",
+    "in_browser": "._browser",
+    "javascript": "._browser",
+    "page_clipboard": "._browser",
+    "wait": "._browser",
     "Capabilities": "._capabilities",
     "Capability": "._capabilities",
     "available": "._capabilities",
@@ -82,8 +89,10 @@ __all__ = [
     "System",
     "available",
     "cache_dir",
+    "can_wait",
     "capabilities",
     "capability_of",
+    "defined",
     "distro_system",
     "fallback_families",
     "find_executable",
@@ -91,18 +100,22 @@ __all__ = [
     "font_summary",
     "generic_candidates",
     "has_display",
+    "in_browser",
     "in_notebook",
     "install_hint",
+    "javascript",
     "kill_tree",
     "missing",
     "open_browser",
     "open_tree",
+    "page_clipboard",
     "parse_os_release",
     "run_tree",
     "scans_fallback",
     "system",
     "system_packages_hint",
     "temp_dir",
+    "wait",
 ]
 
 

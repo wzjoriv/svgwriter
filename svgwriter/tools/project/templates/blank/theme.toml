@@ -8,4 +8,4 @@ accent = "#f59e0b"
 on_primary = "=readable({palette.primary})"
 
 [fonts]
-family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"

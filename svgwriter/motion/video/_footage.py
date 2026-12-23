@@ -291,7 +291,7 @@ class Footage:
         Raises
         ------
         FFmpegNotFoundError
-            When encoding needs ffmpeg and it is missing (``.gif`` works without it).
+            When encoding needs ffmpeg and it is missing (``.gif``, ``.apng`` and ``.png`` frames work without it).
         FFmpegError
             When ffmpeg fails.
 

@@ -48,8 +48,8 @@ class ClipboardFormat(Pictured):
         <svgwriter.tools.clipboard.Clip.to>`, highest first. Defaults to 0.
     platforms : tuple of str, optional
         The systems :func:`~svgwriter.tools.clipboard.copy` offers it on (``"windows"``, ``"macos"``,
-        ``"linux"``); it is read wherever its names appear. Defaults to None, which is every system it has
-        names for.
+        ``"linux"``, ``"browser"``, where its name is its MIME type); it is read wherever its names appear.
+        Defaults to None, which is every system it has names for.
 
     Examples
     --------
@@ -84,7 +84,7 @@ class ClipboardFormat(Pictured):
         return self.mime
 
     def names(self, platform: ClipboardPlatform | str) -> tuple[str, ...]:
-        """Its clipboard names on *platform* (``"windows"``, ``"macos"`` or ``"linux"``), read everywhere they appear.
+        """Its clipboard names on *platform* (``"windows"``, ``"macos"``, ``"linux"`` or ``"browser"``).
 
         Parameters
         ----------

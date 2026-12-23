@@ -8,11 +8,12 @@ from __future__ import annotations
 import os
 import signal
 import subprocess
+import sys
 import threading
 from collections.abc import Sequence
 from typing import IO, Any
 
-from ._constants import KILL_TIMEOUT
+from ._constants import BROWSER_PLATFORM, KILL_TIMEOUT
 
 __all__ = ["Watchdog", "kill_tree", "open_tree", "run_tree"]
 
@@ -64,6 +65,11 @@ def open_tree(command: Sequence[str], *, stdin: int | IO[bytes] | None = subproc
     subprocess.Popen
         The running process; stop it with :func:`kill_tree`.
 
+    Raises
+    ------
+    OSError
+        In Pyodide, which starts no programs.
+
     Examples
     --------
     >>> import subprocess, sys
@@ -72,6 +78,8 @@ def open_tree(command: Sequence[str], *, stdin: int | IO[bytes] | None = subproc
     >>> echo.communicate(timeout=30)[0].strip()
     b'2'
     """
+    if sys.platform == BROWSER_PLATFORM:
+        raise OSError(f"{command[0]} cannot run in the browser: Pyodide starts no programs")
     windows = os.name == "nt"
     return subprocess.Popen(list(command), stdin=stdin, stdout=stdout, stderr=stderr, start_new_session=not windows,
                             creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) if windows else 0)

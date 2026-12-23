@@ -312,3 +312,14 @@ def test_animated_png_and_webp_on_request():
     webp = doc.export("webp", animate=True, fps=4)
     assert skia.Codec.MakeFromData(skia.Data.MakeWithCopy(webp)).getFrameCount() == 4
     assert b"acTL" not in doc.export("png")
+
+
+def test_apng_extension_writes_the_animated_png(tmp_path):
+    import svgwriter as svg
+
+    doc = svg.Document(40, 20)
+    doc.circle(4, 10, 4, fill="red").add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    data = doc.save(tmp_path / "ball.apng", fps=4).read_bytes()
+    assert data.count(b"fcTL") == 4 and data.count(b"acTL") == 1
+    assert doc.export(".apng", fps=4) == doc.export("png", animate=True, fps=4)
+    assert b"acTL" not in doc.save(tmp_path / "still.png").read_bytes()

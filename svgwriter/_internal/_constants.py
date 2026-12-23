@@ -438,7 +438,7 @@ OUTLINE: Final = "#1e1e1e"
 GHOST: Final = "#bbbbbb"
 STROKE: Final = 1.0
 ACCENT: Final = "crimson"
-PREVIEW_FONT: Final = "Helvetica, Arial, sans-serif"
+PREVIEW_FONT: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 LABEL_SIZE: Final = 10.0
 PROFILE_CARD_CHARACTERS: Final = 18
 """Characters of a profile description shown on its catalog card."""

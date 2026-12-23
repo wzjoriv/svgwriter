@@ -22,7 +22,7 @@ from ..._constants import (
 from ..._format import Format
 from ..._sniff import text_head
 from .._fallback import FALLBACK_DPI, Fallback
-from ._constants import PDF_DESTINATION_KEY, PDF_FEATURE, PDF_JUMP_KEY, PDF_LINK_KEY
+from ._constants import PDF_DESTINATION_KEY, PDF_FEATURE, PDF_INSTEAD, PDF_JUMP_KEY, PDF_LINK_KEY
 
 if TYPE_CHECKING:
     import skia
@@ -132,7 +132,7 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         from ._pdf_x import check_standard
 
         check_standard(standard, target.space if target is not None else None)
-    require(PDF_FEATURE, "PDF export")
+    require(PDF_FEATURE, "PDF export", instead=PDF_INSTEAD)
     stream = sk.DynamicMemoryWStream()
     metadata = sk.PDF.Metadata()
     if title:

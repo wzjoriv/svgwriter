@@ -9,12 +9,17 @@ folder outside the repository::
 
 Raster cases are compared on premultiplied pixels in 0..255. Text uses the same font files on both sides: DejaVu Sans
 from matplotlib's data (or ``--fonts``), plus Segoe UI Emoji and Bahnschrift from the system fonts when present.
-Exits 1 when a case differs by more than its tolerance.
+
+The output cases (``outputs.py``) must match byte for byte, and each browser check must behave. Node runs with
+JavaScript Promise Integration (``--experimental-wasm-jspi``) unless ``--no-jspi`` is given, which checks the errors
+synchronous saving and pasting give without it. WebCodecs and the clipboard are stand-ins under Node, listed in the
+output. Exits 1 when a case differs by more than its tolerance or a check misbehaves.
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import base64
 import json
 import math
@@ -28,6 +33,8 @@ CHECKOUT = HERE.parents[1]
 MARK = "PARITY-RESULTS "
 RASTER_MARK = "RASTER-RESULTS "
 TIMING_MARK = "TIMING-RESULTS "
+OUTPUT_MARK = "OUTPUT-RESULTS "
+JSPI_FLAG = "--experimental-wasm-jspi"
 RASTER_MEAN = 1.0
 """The mean difference allowed per channel, in 0..255; antialiasing and curve flattening differ slightly."""
 LOSSY_MEAN = 3.0
@@ -93,14 +100,34 @@ def compare_raster(expected: dict[str, str], found: dict[str, str]) -> int:
     return failed
 
 
+def compare_outputs(expected: dict[str, str], found: dict) -> int:
+    """Print each output case and browser check; the number of failures."""
+    failed = 0
+    for name, want in expected.items():
+        got = found["exact"].get(name, "missing")
+        same = want == got and not want.startswith("error")
+        failed += not same
+        print(f"{'ok  ' if same else 'DIFF'} {name:32} {got[:120]}")
+        if not same:
+            print(f"     desktop: {want[:300]}")
+    for name, (behaved, detail) in found["checks"].items():
+        failed += not behaved
+        print(f"{'ok  ' if behaved else 'FAIL'} {name:32} {detail[:200]}")
+    print(f"stand-ins for what Node lacks: {', '.join(found['standIns']) or 'none'}")
+    return failed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("modules", type=Path, help="node_modules holding pyodide and canvaskit-wasm")
     parser.add_argument("--node", default="node", help="the Node executable")
     parser.add_argument("--fonts", type=Path, help="a folder holding DejaVuSans*.ttf; defaults to matplotlib's")
+    parser.add_argument("--jspi", action=argparse.BooleanOptionalAction, default=True,
+                        help="run Node with JavaScript Promise Integration")
     arguments = parser.parse_args()
     sys.path[:0] = [str(CHECKOUT), str(HERE)]
     import cases
+    import outputs
 
     fonts = font_files(arguments.fonts)
     cases.register_fonts(fonts)
@@ -108,11 +135,14 @@ def main() -> int:
     expected = json.loads(cases.results())
     expected_raster = json.loads(cases.raster_results())
     desktop_timing = json.loads(cases.timings())
-    done = subprocess.run([arguments.node, str(HERE / "run.mjs"), str(arguments.modules), str(CHECKOUT),
+    desktop_output = json.loads(asyncio.run(outputs.results()))
+    desktop_timing.update(desktop_output["timings"])
+    flags = [JSPI_FLAG] if arguments.jspi else []
+    done = subprocess.run([arguments.node, *flags, str(HERE / "run.mjs"), str(arguments.modules), str(CHECKOUT),
                            json.dumps(fonts)],
                           capture_output=True, text=True, encoding="utf-8", check=False)
     marked = {mark: [line[len(mark):] for line in done.stdout.splitlines() if line.startswith(mark)]
-              for mark in (MARK, RASTER_MARK, TIMING_MARK)}
+              for mark in (MARK, RASTER_MARK, TIMING_MARK, OUTPUT_MARK)}
     if done.returncode or not all(marked.values()):
         print(done.stdout[-4000:], done.stderr[-4000:], sep="\n")
         return 1
@@ -126,7 +156,9 @@ def main() -> int:
             print(f"     skia:      {want[:300]}\n     canvaskit: {found.get(name, 'missing')[:300]}")
     print(f"{len(expected) - failed} of {len(expected)} cases match")
     failed += compare_raster(expected_raster, json.loads(marked[RASTER_MARK][-1]))
-    timing = json.loads(marked[TIMING_MARK][-1])
+    output = json.loads(marked[OUTPUT_MARK][-1])
+    failed += compare_outputs(desktop_output["exact"], output)
+    timing = {**json.loads(marked[TIMING_MARK][-1]), **output["timings"]}
     for name, value in timing.items():
         print(f"time {name:24} canvaskit {value:9.1f}  skia {desktop_timing[name]:9.1f}")
     return 1 if failed else 0

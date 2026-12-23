@@ -23,10 +23,20 @@ def test_require_passes_features_the_backend_has() -> None:
     require("pdf", "PDF export")
 
 
-@pytest.mark.parametrize("feature", ["pdf", "svgcanvas", "svgdom"])
-def test_require_names_the_action_and_the_backend(canvaskit: object, feature: str) -> None:
-    with pytest.raises(ImportError, match=rf"^export needs {feature}, which is not supported through CanvasKit yet$"):
+@pytest.mark.parametrize(("feature", "title"), [("pdf", "a PDF writer"), ("svgcanvas", "an SVG canvas"),
+                                               ("svgdom", "an SVG renderer")])
+def test_require_names_the_action_and_the_backend(canvaskit: object, feature: str, title: str) -> None:
+    with pytest.raises(ImportError, match=rf"^export needs {title}, which is not supported through CanvasKit yet$"):
         require(feature, "export")
+    with pytest.raises(ImportError, match=r"yet; do this$"):
+        require(feature, "export", instead="do this")
+
+
+def test_pdf_export_says_what_the_browser_writes_instead(canvaskit: object) -> None:
+    import svgwriter as svg
+
+    with pytest.raises(ImportError, match=r"^PDF export needs a PDF writer, .* CanvasKit yet; save SVG, PNG or JPEG"):
+        svg.Document(10, 10).export("pdf")
 
 
 def test_backend_instance_follows_the_backend_in_use(canvaskit: object) -> None:

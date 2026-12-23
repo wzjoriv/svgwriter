@@ -908,15 +908,26 @@ class Output:
             document.root._source_path = os.fspath(path)
         return documents
 
-    async def save_async(self, path: PathLike, **options: Any) -> None:
-        """Write the SVG text to *path* in a worker thread.
+    async def save_async(self, target: PathLike, *, format: FormatName | None = None, **options: Any) -> FilePath:
+        """:meth:`save`, without blocking the event loop: the same formats and options.
+
+        Outside the browser the file is written on a worker thread. In the browser, where Python has no threads,
+        drawing runs in place, and a video (``.mp4``, ``.m4v``, ``.mov``, ``.webm``) awaits the page's WebCodecs
+        encoder, which synchronous :meth:`save` can only wait for through JavaScript Promise Integration.
 
         Parameters
         ----------
-        path : str or os.PathLike
+        target : str or os.PathLike
             Destination file.
+        format : str, optional
+            Format name or extension. Defaults to None, which follows the extension of `target`.
         **options
-            ``options`` or fields of :class:`~svgwriter.formats.io.SerializeOptions`.
+            Serializer or exporter options, as for :meth:`save`.
+
+        Returns
+        -------
+        pathlib.Path
+            The file written.
 
         See Also
         --------
@@ -928,13 +939,23 @@ class Output:
         >>> from svgwriter import Document
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "a.svg"
-        ...     asyncio.run(Document(10, 10).save_async(path))
-        ...     print(path.exists())
+        ...     asyncio.run(Document(10, 10).save_async(path)).exists()
         True
         """
-        from ..formats.io import write_async
+        import asyncio
 
-        await write_async(self.root, path, **options)
+        from .._internal._platform import in_browser
+        from ..formats import writer
+        from ..motion.video._rendering import save_video_async, web_video
+
+        if format is not None or not _plain_svg(target):
+            exporter = writer(format or target)
+            chosen = {**exporter.options_for(format or target), **options}
+            if exporter.timed and web_video(chosen.get("container", "mp4"), chosen.get("ffmpeg")):
+                return await save_video_async(cast("Document", self), target, **chosen)
+        if in_browser():
+            return self.save(target, format=format, **options)  # type: ignore[return-value]
+        return await asyncio.to_thread(self.save, target, format=format, **options)  # type: ignore[return-value]
 
     def to_video(
         self,
@@ -975,7 +996,8 @@ class Output:
         Raises
         ------
         FFmpegNotFoundError
-            Before rendering anything, when ffmpeg is missing (a GIF is made without it).
+            Before rendering anything, when ffmpeg is missing (a GIF or APNG is made without it, and in the
+            browser the page's WebCodecs encoder makes the other formats).
         FFmpegError
             When ffmpeg fails.
         ValueError

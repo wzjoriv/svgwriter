@@ -9,7 +9,7 @@ accent = "#facc15"
 on_primary = "=readable({palette.primary})"
 
 [fonts]
-family = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
+family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"
 
 [roles.tile]              # the rounded square behind the letter
 fill = "{palette.primary}"
