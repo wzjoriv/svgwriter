@@ -28,23 +28,34 @@
     }
   };
 
+  // Each animated figure gets its own wrapper holding the figure (or the link around it) and its button.
   const addButton = (el) => {
-    let host = el.parentElement;
-    if (host && host.tagName === "A") host = host.parentElement;
-    if (!host || host.querySelector(":scope > .replay-button")) return;
-    host.classList.add("replay-host");
+    const target = el.parentElement && el.parentElement.tagName === "A" ? el.parentElement : el;
+    if (target.parentElement && target.parentElement.classList.contains("replay-host")) return;
+    const host = document.createElement("span");
+    host.className = "replay-host";
+    target.replaceWith(host);
+    host.appendChild(target);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "replay-button";
     button.title = "Replay the animation";
     button.setAttribute("aria-label", "Replay the animation");
-    button.textContent = "↻";
+    button.textContent = "\u21bb";
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
       restart(el);
     });
     host.appendChild(button);
+    const pin = () => {
+      const box = el.getBoundingClientRect();
+      const outer = host.getBoundingClientRect();
+      button.style.top = `${box.top - outer.top + 6}px`;
+      button.style.right = `${outer.right - box.right + 6}px`;
+    };
+    pin();
+    if ("ResizeObserver" in window) new ResizeObserver(pin).observe(host);
   };
 
   const observer = "IntersectionObserver" in window && !reduced
@@ -68,16 +79,19 @@
     }
   };
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    const article = document.querySelector("article") || document.body;
-    for (const svg of article.querySelectorAll("svg")) {
+  // Every animated figure in *scope*; run on load and again for each page the docs swap in.
+  const scan = async (scope) => {
+    for (const svg of scope.querySelectorAll("svg")) {
       if (svg.parentElement.closest("svg")) continue;
       if (svg.querySelector("animate, animateTransform, animateMotion, animateColor, set")) setUp(svg);
     }
-    for (const el of article.querySelectorAll("img, object")) {
+    for (const el of scope.querySelectorAll("img, object")) {
       if (el.parentElement.tagName === "OBJECT") continue;
       const url = el.tagName === "OBJECT" ? el.getAttribute("data") : el.getAttribute("src");
       if (await isAnimated(url)) setUp(el);
     }
-  });
+  };
+  window.svgwriterReplay = (scope) => scan(scope.querySelector("article") || scope);
+
+  document.addEventListener("DOMContentLoaded", () => scan(document.querySelector("article") || document.body));
 })();
