@@ -8,12 +8,12 @@ from collections.abc import Callable, Sequence
 from copy import copy as shallow
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, PART_LAYER
+from ...._internal._constants import FOLLOWERS, ISOLATED_LAYERS, ISOLATION_HIDE, PART_LAYER
 from ...._internal._numbers import format_number
 from ..animation import Set
 from ._character import CharacterRange
 from ._clusters import cluster_bounds
-from ._isolate import HIDDEN, ISOLATION_HIDE, hidden, hide
+from ._isolate import HIDDEN, hidden, hide
 from ._textlayout import Char, collect
 
 if TYPE_CHECKING:
