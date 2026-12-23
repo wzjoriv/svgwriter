@@ -19,6 +19,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import GRADIENTS, browsing, catalog
+
+# Import to register gradients
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:

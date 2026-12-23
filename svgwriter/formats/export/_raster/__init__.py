@@ -22,6 +22,8 @@ from ..._constants import (
 )
 from ..._format import Format
 from .._units import dpi_scale
+
+# Import to register the TIFF format
 from . import _tiff  # noqa: F401
 from ._constants import DEFAULT_GIF_FPS, ICC_FORMATS, RASTER_LIMITS
 

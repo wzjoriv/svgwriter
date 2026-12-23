@@ -28,6 +28,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import EFFECTS, browsing, catalog
+
+# Import to register effects
 from . import _elements, _finishes, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:

@@ -20,6 +20,7 @@ IconDrawing = Callable[..., Any]
 
 
 def _builtins() -> None:
+    # Import to register icons
     from . import (  # noqa: F401
         _arrows,
         _commerce,

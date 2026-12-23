@@ -36,6 +36,8 @@ def load_formats() -> None:
     >>> from svgwriter.formats.export import load_formats
     >>> load_formats()
     """
+
+    # Import to register formats
     from . import (  # noqa: F401
         _diagram,
         _drawio,

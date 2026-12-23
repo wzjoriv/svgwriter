@@ -19,6 +19,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import MARKERS, browsing, catalog
+
+# Import to register markers
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:

@@ -33,7 +33,8 @@ Example
 
 from __future__ import annotations
 
-from . import _bake_parameters, per_frame  # noqa: F401 - _bake_parameters fills PLAYERS
+# Import to register players
+from . import _bake_parameters, per_frame  # noqa: F401
 from ._animation import (
     DEFAULT_FPS,
     animation_duration,

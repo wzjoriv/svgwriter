@@ -23,6 +23,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..._internal._presets import FILTERS, browsing, catalog
+
+# Import to register filters
 from . import _css, _distortions, _edges, _lights, _looks, _photo, _shadows, _surface  # noqa: F401
 
 if TYPE_CHECKING:
