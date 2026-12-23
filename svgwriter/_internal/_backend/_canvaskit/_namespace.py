@@ -28,7 +28,7 @@ from ._paint import (
 from ._path import AsWinding, Op, Path, PathDirection, PathFillType, PathOp, Simplify
 from ._pixels import AlphaType, Codec, ColorSpace, ColorType, Data, EncodedImageFormat, Image, ImageInfo
 from ._support import CANVASKIT_TITLE, unsupported
-from ._text import Font, FontArguments, FontMgr, FontStyle, Typeface
+from ._text import Font, FontArguments, FontHinting, FontMgr, FontStyle, Typeface
 from ._values import IPoint, IRect, ISize, Matrix, Point, Point3, Rect, Size
 
 __all__ = ["PROVIDED_NAMES", "CanvasKitNamespace"]
@@ -55,6 +55,7 @@ class CanvasKitNamespace:
     FilterMode = FilterMode
     Font = Font
     FontArguments = FontArguments
+    FontHinting = FontHinting
     FontMgr = FontMgr
     FontStyle = FontStyle
     GradientShader = GradientShader

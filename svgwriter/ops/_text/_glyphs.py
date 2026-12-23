@@ -140,10 +140,29 @@ class GlyphBox:
 
 
 def _color_bounds(color: ShapedGlyphs) -> BBox | None:
-    """The box the font gives a cluster's color glyphs, origin on the baseline."""
+    """The box of a cluster's color glyphs, origin on the baseline.
+
+    Layered (COLR) glyphs measure by their layers' outlines in font units, the same on every platform;
+    the box the font engine gives them is rounded to whole pixels where FreeType makes it. Picture glyphs
+    (bitmap, SVG) measure by the font engine's box.
+    """
+    from ..._internal._typography._color_tables import glyph_kind
+    from ._color_glyphs import color_outline
+
+    typeface = color.font.getTypeface()
+    layered = [glyph_kind(typeface, glyph) in ("colr0", "colr1") for glyph in color.glyphs]
     found = None
-    for rect, (dx, dy) in zip(color.font.getBounds(list(color.glyphs)), color.offsets, strict=True):
-        if rect.width() > 0 and rect.height() > 0:
+    if any(layered):
+        kept = [index for index, keep in enumerate(layered) if keep]
+        outline = color_outline(replace(color, glyphs=tuple(color.glyphs[i] for i in kept),
+                                        offsets=tuple(color.offsets[i] for i in kept)))
+        if len(outline):
+            found = outline.bbox
+        else:
+            layered = [False] * len(layered)
+    rects = color.font.getBounds(list(color.glyphs))
+    for rect, (dx, dy), keep in zip(rects, color.offsets, layered, strict=True):
+        if not keep and rect.width() > 0 and rect.height() > 0:
             found = _joined(found, BBox(rect.left() + dx, rect.top() + dy, rect.width(), rect.height()))
     return found
 

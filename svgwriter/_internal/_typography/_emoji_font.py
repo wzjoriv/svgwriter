@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .._backend import lazy_backend
+from .._backend._registry import on_switch
 from ._color_constants import (
     EMOJI_FONT_FILE,
     EMOJI_FONT_FOLDER,
@@ -203,6 +204,9 @@ def fallback_emoji(char: str, size: float) -> Any:
 def _cached_typeface() -> Any:
     path = cached_emoji_font()
     return None if path is None else sk.Typeface.MakeFromData(sk.Data.MakeWithCopy(path.read_bytes()))
+
+
+on_switch(_cached_typeface.cache_clear)
 
 
 def forget() -> None:
