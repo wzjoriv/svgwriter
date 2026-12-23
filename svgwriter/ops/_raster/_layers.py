@@ -19,7 +19,7 @@ from ..._internal._render._layers import (
     image_viewport,
     viewport_extent,
 )
-from ..._internal._tree import clip_outline
+from ..._internal._tree import resolve
 from .._constants import CHANNEL_MAX, CONCEALED
 
 if TYPE_CHECKING:
@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "raster output")
 
-__all__ = ["concealed", "draw_image", "hidden", "layers", "local_box", "referenced", "skia_matrix"]
+__all__ = ["clip_region", "concealed", "draw_image", "hidden", "layers", "local_box", "referenced", "skia_matrix"]
 
 
 def layers(root: Element, atomic: Callable[[Element], bool] | None = None,
@@ -103,6 +103,70 @@ def _chain(image: Element, root: Element) -> list[Element]:
 def skia_matrix(m: Matrix) -> skia.Matrix:
     """*m* as a ``skia.Matrix``."""
     return sk.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1)
+
+
+def clip_region(element: Element) -> skia.Path | None:
+    """The ``clip-path`` region of *element* in its local coordinates, built the way skia's SVG renderer builds it.
+
+    Every raster path clips with this region, so a clip draws the same whichever renderer paints the element:
+    starting from an empty path, each child's outline (its own transform and ``clip-rule`` applied) is joined by
+    skia's path union, then the ``<clipPath>``'s transform and, for ``objectBoundingBox`` units, the element's
+    box are applied. Path union rounds differently between platforms; going through it on every path keeps
+    the renderers equal on each one.
+
+    Parameters
+    ----------
+    element : Element
+        The clipped element.
+
+    Returns
+    -------
+    skia.Path or None
+        The region, or None when *element* is not clipped.
+
+    Raises
+    ------
+    TypeError
+        If ``clip-path`` refers to something other than a ``<clipPath>``, or a child has no outline.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.ops._raster._layers import clip_region
+    >>> doc = svg.Document(20, 20)
+    >>> clip = doc.define(svg.ClipPath(svg.circle(10, 10, 5)))
+    >>> clip_region(doc.rect(0, 0, 20, 20, clip_path=clip)).getBounds().width()
+    10.0
+    """
+    from ...model.attributes.cascade import computed
+    from ...model.elements import PathOperand, Transformable
+    from ...model.transform.matrix import Matrix
+    from .._skia import filled_path
+
+    clip = resolve(element, element.attributes.get("clip-path"))
+    if clip is None:
+        return None
+    if not isinstance(clip, PathOperand):
+        raise TypeError(f"clip-path refers to <{clip.tag}>, not a <clipPath>")
+    region = sk.Path()
+    for child in clip:
+        if child.tag == "defs" or not isinstance(child, Transformable):
+            continue
+        if not isinstance(child, PathOperand):
+            raise TypeError(f"<{child.tag}> has no vector outline, so it cannot clip")
+        shape = filled_path(child.local_outline(), str(computed(child, "clip-rule", "nonzero", [])) == "evenodd")
+        if not child.matrix.is_identity:
+            shape.transform(skia_matrix(child.matrix))
+        joined = sk.Op(region, shape, sk.PathOp.kUnion_PathOp)
+        region = joined if joined is not None else region
+    if isinstance(clip, Transformable) and not clip.matrix.is_identity:
+        region.transform(skia_matrix(clip.matrix))
+    if str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox":
+        box = element.local_outline().bbox if isinstance(element, PathOperand) else None
+        if box is None:
+            return sk.Path()
+        region.transform(skia_matrix(Matrix(box.width, 0, 0, box.height, box.x, box.y)))
+    return region
 
 
 def referenced(element: Element, name: str) -> Element | None:
@@ -221,7 +285,6 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     from ...model.attributes.cascade import computed
     from ...model.elements import Transformable
     from .._filters import paint_mask
-    from .._skia import to_skia
 
     _, opacity = ancestry(image, root)
     rgba = image.to_array(mode="rgba")
@@ -234,9 +297,9 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     for node in _chain(image, root):
         if isinstance(node, Transformable):
             canvas.concat(skia_matrix(node.matrix))
-        clip = clip_outline(node)
+        clip = clip_region(node)
         if clip is not None:
-            canvas.clipPath(to_skia(clip), doAntiAlias=True)
+            canvas.clipPath(clip, doAntiAlias=True)
         group_mask = referenced(node, "mask") if node is not image else None
         if group_mask is not None:  # an ancestor's mask: masks the picture in that ancestor's user space
             group_masks.append((group_mask, node, canvas.getTotalMatrix()))
