@@ -9,7 +9,13 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Literal
 
-from ..._internal._constants import CONNECTION_END, CONNECTION_START, CONNECTOR_LABEL, CONNECTOR_TYPE, PLACED_MARKER
+from ..._internal._constants import (
+    CONNECTION_END,
+    CONNECTION_START,
+    CONNECTOR_LABEL,
+    CONNECTOR_TYPE,
+    PLACED_MARKER,
+)
 from ._constants import NODE_TOLERANCE
 
 if TYPE_CHECKING:
@@ -64,8 +70,8 @@ def outline_points(item: Item) -> tuple[list[tuple[str, tuple[float, ...]]], lis
 def outline_of(item: Item) -> Outline:
     """The shape *item*'s outline is, judged from its geometry and the tag it was drawn with.
 
-    A ``<rect>`` that is still an upright (rounded) rectangle is a ``"rect"``; a circle, ellipse or path on an
-    upright ellipse an ``"ellipse"``; a closed four-corner outline through the middles of its box's sides a
+    A ``<rect>`` that is still an upright (rounded) rectangle is a ``"rect"``; a curved outline on an upright
+    ellipse an ``"ellipse"``; a closed four-corner outline through the middles of its box's sides a
     ``"diamond"``; one open run of straight segments a ``"line"``; anything else a ``"path"``.
 
     Examples
@@ -94,7 +100,7 @@ def outline_of(item: Item) -> Outline:
             radius = _rect(ops, points, box)
             if radius is not None:
                 return Outline("rect", box, radius, points, closed)
-        if tag in ("circle", "ellipse", "path") and _ellipse(points, box):
+        if any(letter == "C" for letter, _ in ops) and _ellipse(points, box):
             return Outline("ellipse", box, 0, points, closed)
         if _diamond(ops, points, box):
             return Outline("diamond", box, 0, points, closed)

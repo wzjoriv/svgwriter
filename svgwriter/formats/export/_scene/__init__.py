@@ -15,14 +15,14 @@ if TYPE_CHECKING:
 
 
 def excalidraw(document: Document, **options: Any) -> str:
-    """Excalidraw scene JSON (outlines as line elements).
+    """Excalidraw scene JSON: native shapes, arrows bound to them, text, images and links.
 
     Parameters
     ----------
     document : Document
         The document to convert.
     **options
-        Keyword options of :func:`~svgwriter.formats.export._scene._excalidraw.to_excalidraw`.
+        Keyword options of :func:`~svgwriter.formats.export._scene._write.to_excalidraw`.
 
     Returns
     -------
@@ -39,13 +39,13 @@ def excalidraw(document: Document, **options: Any) -> str:
     >>> svg.Document(4, 4).export("excalidraw").count("excalidraw") > 0
     True
     """
-    from ._excalidraw import to_excalidraw
+    from ._write import to_excalidraw
 
     return to_excalidraw(document, **options)
 
 
 def read_excalidraw(data: bytes) -> Document:
-    """Excalidraw scene JSON as native SVG shapes, text and images.
+    """Excalidraw scene JSON as native SVG shapes, connectors, text, images, groups and frames.
 
     Parameters
     ----------
@@ -68,7 +68,7 @@ def read_excalidraw(data: bytes) -> Document:
     >>> svg.formats.reader(".excalidraw").read(data).root.tag
     'svg'
     """
-    from ._excalidraw import read_excalidraw as read
+    from ._read import read_excalidraw as read
 
     return read(data.decode("utf-8"))
 
@@ -76,14 +76,14 @@ def read_excalidraw(data: bytes) -> Document:
 class ExcalidrawFormat(
     Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
     links=True, priority=PRIORITY_MARKUP,
-    write_options=("svgwriter.formats.export._scene._excalidraw:to_excalidraw",),
+    write_options=("svgwriter.formats.export._scene._write:to_excalidraw",),
 ):
     def write(self, document: Document, **options: Any) -> str:
-        """Excalidraw scene JSON (outlines as line elements)."""
+        """Excalidraw scene JSON: native shapes, arrows bound to them, text, images and links."""
         return excalidraw(document, **options)
 
     def read(self, data: bytes) -> Document:
-        """Excalidraw scene JSON as native SVG shapes, text and images."""
+        """Excalidraw scene JSON as native SVG shapes, connectors, text, images, groups and frames."""
         return read_excalidraw(data)
 
     def recognizes(self, data: bytes) -> bool:

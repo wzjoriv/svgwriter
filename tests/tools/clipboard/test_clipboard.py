@@ -472,7 +472,7 @@ def test_excalidraw_copy_is_its_clipboard_json_in_the_text_slot(board):
     payload = json.loads(board.data["CF_UNICODETEXT"])
     assert payload["type"] == "excalidraw/clipboard" and payload["elements"][0]["backgroundColor"] == "#ffd700"
     clip = svg.clipboard.paste()
-    assert list(clip) == ["text/plain"] and clip.to(svg.Document)[0].tag == "path"
+    assert list(clip) == ["text/plain"] and clip.to(svg.Document)[0].tag == "rect"
 
 
 def test_drawio_copy_is_its_url_encoded_model_in_the_text_slot(board):

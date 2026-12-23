@@ -153,6 +153,11 @@ class TestJoining:
         assert wire.label is not None and wire.label.parent is doc.root and wire.label.text_content == "yes"
         assert wire.clone().label is None
 
+    def test_a_connector_is_a_line_left_unfilled(self, doc: svg.Document) -> None:
+        a, b = doc.rect(0, 0, 20, 20), doc.rect(80, 80, 20, 20)
+        assert doc.path(a, b, kind="elbow").get("fill") == "none"
+        assert doc.line(a, b, fill="red").get("fill") == "red"
+
 
 class TestFollowing:
     def test_follows_on_save_measure_and_read(self, doc: svg.Document) -> None:

@@ -88,7 +88,8 @@ class Connector(Path):
     label : str or Text, optional
         Text set beside the middle of the line, added next to it (:attr:`label`). Defaults to None.
     **kwargs
-        Any attribute a :class:`Path` takes (``stroke``, ``marker_end``, ...).
+        Any attribute a :class:`Path` takes (``stroke``, ``marker_end``, ...); ``fill`` defaults to ``"none"``, as
+        a connector is a line.
 
     Raises
     ------
@@ -121,6 +122,7 @@ class Connector(Path):
     def __init__(self, source: Element | None = None, target: Element | None = None, *, start: str | None = None,
                  end: str | None = None, kind: ConnectorKind = "straight", label: str | Text | None = None,
                  **kwargs: Any) -> None:
+        kwargs.setdefault("fill", "none")
         super().__init__(**kwargs)
         self._refs: list[Any] = [None, None]
         self._ports = [_port_name(start), _port_name(end)]
