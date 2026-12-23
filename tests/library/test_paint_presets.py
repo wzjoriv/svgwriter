@@ -1,4 +1,4 @@
-"""Every built-in gradient builds, is listed, survives saving and reopening, and paints pixels."""
+"""Every built-in pattern and gradient builds, is listed, survives saving and reopening, and paints pixels."""
 
 from __future__ import annotations
 
@@ -9,6 +9,8 @@ import svgwriter as svg
 
 GRADIENTS = svg.gradients.list()
 
+NEW_PATTERNS = ("herringbone", "honeycomb", "triangles", "bricks", "plaid", "scales", "argyle", "crosses", "turbulence",
+                "paper", "clouds", "marble", "wood", "grain")
 NEW_GRADIENTS = ("sunrise", "sky", "aurora", "fire", "forest", "neon", "pastel", "glass", "radial")
 
 
@@ -18,12 +20,23 @@ def _painted(paint: svg.Element) -> tuple[svg.Document, np.ndarray]:
     return doc, doc.rasterize(background="gray")
 
 
-@pytest.mark.parametrize(("catalog", "names"), [(svg.gradients, NEW_GRADIENTS)])
+@pytest.mark.parametrize(("catalog", "names"), [(svg.patterns, NEW_PATTERNS), (svg.gradients, NEW_GRADIENTS)])
 def test_the_new_presets_are_listed_and_reachable(catalog: object, names: tuple[str, ...]) -> None:
     listed = catalog.list()  # type: ignore[attr-defined]
     for name in names:
         assert name in listed and name in dir(catalog)
         assert getattr(catalog, name) is catalog.get(name)  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("name", svg.patterns.list())
+def test_every_pattern_paints_and_reopens(name: str) -> None:
+    paint = svg.patterns.get(name)()
+    assert paint.tag == "pattern"
+    doc, pixels = _painted(paint)
+    assert pixels[..., :3].std() > 0.005, "the pattern paints something"
+    reopened = svg.Document.from_string(doc.to_string())
+    assert reopened.root.defs[0].tag == "pattern"
+    assert np.abs(reopened.rasterize(background="gray") - pixels).max() < 0.02
 
 
 @pytest.mark.parametrize("name", GRADIENTS)

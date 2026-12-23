@@ -199,7 +199,7 @@ warning naming them.
 
 Add your own with the kind's registry decorator (`@svg.registry.pattern`, `.gradient`, `.marker`, `.filter`,
 `.effect`); it joins the catalog under its function's name, or under `name=`. The function takes keyword
-options with defaults, and the catalog calls it: `svg.patterns.bricks()` below runs your `bricks()`. Each catalog
+options with defaults, and the catalog calls it: `svg.patterns.pavers()` below runs your `pavers()`. Each catalog
 (`svg.patterns`, `svg.gradients`, `svg.markers`, `svg.filters`, `svg.effects`) lists what is there with
 `list()`, and `svg.registry.<kind>.unregister(name)` removes an entry again. A taken name raises `ValueError`
 unless you pass `replace=True`. The design is in {doc}`Registries <../development/registries>`, and a package
@@ -210,15 +210,15 @@ and `svgwriter.effect` entry-point groups (see [Write an extension](extending/pa
 
 ```python
 @svg.registry.pattern
-def bricks(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
+def pavers(*, size: float = 12, color: str = "firebrick") -> svg.Pattern:
     mortar = svg.rect(0, 0, size, size / 2, fill=color, stroke="white")
     return svg.Pattern(mortar, width=size, height=size / 2, pattern_units="userSpaceOnUse")
 
 
 wall = svg.Document(120, 60)
-wall.rect(10, 10, 100, 40, fill=svg.patterns.bricks(color="slategray"))
-print("bricks" in svg.patterns.list())
-svg.registry.pattern.unregister("bricks")
+wall.rect(10, 10, 100, 40, fill=svg.patterns.pavers(color="slategray"))
+print("pavers" in svg.patterns.list())
+svg.registry.pattern.unregister("pavers")
 ```
 
 ### Your own effect

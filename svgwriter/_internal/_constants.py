@@ -765,7 +765,7 @@ OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset"})
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.library.path_effects"
-LAZY_PATTERNS: Final = ()
+LAZY_PATTERNS: Final = ("svgwriter.library.patterns._tiling", "svgwriter.library.patterns._textures")
 """The modules registering the built-in patterns that load on the first lookup, not with ``svg.patterns``."""
 LAZY_GRADIENTS: Final = ("svgwriter.library.gradients._scenes",)
 """The modules registering the built-in gradients that load on the first lookup, not with ``svg.gradients``."""
