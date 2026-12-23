@@ -19,4 +19,4 @@ def test_theme_key_reference_is_current(page) -> None:
 
 def test_reference_lists_component_keys(page) -> None:
     text = page.render()
-    assert "dimensions.code.padding" in text and "dimensions.chart.bar.radius" in text
+    assert "`code.padding`" in text and "`chart.bar.radius`" in text
