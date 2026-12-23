@@ -8,17 +8,13 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 
+from ..._internal._roles import role_name
 from ...model.elements import Element, Rect, Text, TSpan
 from ...model.theme.theme import Theme
 from ._constants import BASELINE, GUTTER_GAP
 from ._highlight import Token
 
-__all__ = ["CodeLook", "draw_lines", "role", "text_width"]
-
-
-def role(name: str) -> str:
-    """The theme role ``code.<name>``, ``code`` for the text itself."""
-    return "code" if name == "text" else f"code.{name}"
+__all__ = ["CodeLook", "draw_lines", "text_width"]
 
 
 def text_width(text: str, family: str, size: float) -> float:
@@ -55,7 +51,7 @@ def _line(tokens: Sequence[Token], x: float, y: float) -> Text:
     """One line as text with its spaces kept, each highlighted run a tspan in its role."""
     line = Text(x=x, y=y, xml_space="preserve")
     for name, words in tokens:
-        line.add(words if name is None else TSpan(words).as_role(role(name)))
+        line.add(words if name is None else TSpan(words).as_role(role_name("code", name)))
     return line
 
 
@@ -75,17 +71,17 @@ def draw_lines(lines: Sequence[Sequence[Token]], look: CodeLook) -> tuple[list[E
     height = pad + step * len(lines) + pad
     drawn: list[Element] = []
     if look.background:
-        drawn.append(Rect(0, 0, width, height, rx=look.radius or None).as_role(role("background")))
+        drawn.append(Rect(0, 0, width, height, rx=look.radius or None).as_role(role_name("code", "background")))
     else:
         drawn.append(Rect(0, 0, width, height, fill="none", stroke="none"))
     for index in range(len(lines)):
         if look.start + index in look.highlight:
-            drawn.append(Rect(0, pad + index * step, width, step).as_role(role("highlight")))
+            drawn.append(Rect(0, pad + index * step, width, step).as_role(role_name("code", "highlight")))
     for index, tokens in enumerate(lines):
         baseline = pad + (index + 0.5) * step + BASELINE * size
         if look.numbers:
             drawn.append(Text(str(look.start + index), x=pad + gutter - GUTTER_GAP * advance, y=baseline,
-                              text_anchor="end").as_role(role("gutter")))
+                              text_anchor="end").as_role(role_name("code", "gutter")))
         if tokens:
             drawn.append(_line(tokens, pad + gutter, baseline))
     return drawn, width, height

@@ -112,7 +112,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     _id_owner: Element | None = None
     namespace: ClassVar[str | None] = None
     category: ClassVar[Category] = Category.OTHER
-    content: ClassVar[ContentModel] = ContentModel.ELEMENTS
+    content_model: ClassVar[ContentModel] = ContentModel.ELEMENTS
     _registry: ClassVar[dict[str, type[Element]]] = {}
     _forward_common = staticmethod(forward_common)
     _z_attribute: ClassVar[bool] = False
@@ -123,7 +123,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         *,
         tag: str | None = None,
         category: Category | None = None,
-        content: ContentModel | None = None,
+        content_model: ContentModel | None = None,
         native: Mapping[str, Callable[..., Any]] | None = None,
         **kwargs: Any,
     ) -> None:
@@ -137,8 +137,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         super().__init_subclass__(**kwargs)
         if category is not None:
             cls.category = category
-        if content is not None:
-            cls.content = content
+        if content_model is not None:
+            cls.content_model = content_model
         if tag is not None:
             cls.tag = tag
             Element._registry[tag] = cls

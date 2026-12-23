@@ -7,7 +7,7 @@ from __future__ import annotations
 import builtins
 import inspect
 import warnings
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
 from ._registry import Registry, importing_library
@@ -26,6 +26,7 @@ from ._component_state import (
     _NAME,
     _PREVIEW,
     _SAVED,
+    _TAGS,
     FunctionComponent,
     Maker,
     Preview,
@@ -183,6 +184,31 @@ class ComponentRegistry(Registry[Maker]):
             return item.category
         found = item.__dict__.get(_CATEGORY)
         return found if isinstance(found, str) else None
+
+    def tags_of(self, name: str) -> tuple[str, ...]:
+        """The tags the component saved as *name* declared, finer than its category; empty when it has none.
+
+        Parameters
+        ----------
+        name : str
+            The saved name.
+
+        Returns
+        -------
+        tuple of str
+            The tags (``("device",)`` for ``mockups.phone``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.component.tags_of("mockups.phone"), svg.registry.component.tags_of("star")
+        (('device',), ())
+        """
+        item = self.get(name)
+        if isinstance(item, FunctionComponent):
+            return item.tags
+        found = item.__dict__.get(_TAGS)
+        return found if isinstance(found, tuple) else ()
 
     def preview(self, name: str) -> Element | None:
         """A small preview of the component saved as *name*, from its declared preview, or None.
@@ -358,13 +384,15 @@ def _fresh(value: Any) -> Any:
     return clone() if callable(clone) and not isinstance(value, type) else value
 
 
-def describe_component(item: Maker, *, category: str | None, preview: Preview) -> None:
-    """Set the category and preview of a component class or function component."""
+def describe_component(item: Maker, *, category: str | None, preview: Preview, tags: Iterable[str] = ()) -> None:
+    """Set the category, tags and preview of a component class or function component."""
+    kept = tuple(str(tag) for tag in tags)
     if isinstance(item, FunctionComponent):
-        item.category, item.preview = category, preview
+        item.category, item.preview, item.tags = category, preview, kept
         return
     type.__setattr__(item, _CATEGORY, category)
     type.__setattr__(item, _PREVIEW, preview)
+    type.__setattr__(item, _TAGS, kept)
 
 
 def saved_name(cls: type) -> str | None:

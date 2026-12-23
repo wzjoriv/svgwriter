@@ -159,7 +159,7 @@ class FontFaceSrc(CoreAttributes, Container[Element], tag="font-face-src", categ
     # endregion
 
 
-class FontFaceFormat(CoreAttributes, tag="font-face-format", category=Category.FONT, content=ContentModel.EMPTY):
+class FontFaceFormat(CoreAttributes, tag="font-face-format", category=Category.FONT, content_model=ContentModel.EMPTY):
     """``<font-face-format>``: the format of a ``font-face-uri``.
 
     Parameters
@@ -270,7 +270,7 @@ class FontFaceUri(XLinkAttributes, CoreAttributes, Container[FontFaceFormat], ta
         super().__init__(*formats, href=href, **kwargs)
 
 
-class FontFaceName(CoreAttributes, tag="font-face-name", category=Category.FONT, content=ContentModel.EMPTY):
+class FontFaceName(CoreAttributes, tag="font-face-name", category=Category.FONT, content_model=ContentModel.EMPTY):
     """``<font-face-name>``: a locally installed font by name.
 
     Parameters
