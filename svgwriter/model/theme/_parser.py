@@ -97,7 +97,7 @@ def check_magnitude(value: float) -> float:
 
 def _describe(token: Token) -> str:
     if token.kind == "end":
-        return "unexpected end of expression"
+        return f"unexpected end of expression at column {token.column}"
     if token.text in UNSUPPORTED_OPERATORS:
         return UNSUPPORTED_OPERATORS[token.text]
     return f"unexpected {token.text!r} at column {token.column}"

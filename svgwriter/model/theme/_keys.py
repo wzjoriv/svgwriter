@@ -261,9 +261,9 @@ class ThemeKeys:
         ...                         '[dimensions]\\nradiuss = 4\\n')
         ...     for problem in svg.Theme.check(path):
         ...         print(problem)
-        palette.primary: '#ff' is not a color
+        palette.primary: invalid hex color: '#ff'
         palette.accent: uses palette.primary, which has an error
-        dimensions.radiuss: unknown key; did you mean 'radius'?
+        dimensions.radiuss: unknown key; did you mean 'radius' or 'code.radius'?
         """
         from ._check import check_file
 
