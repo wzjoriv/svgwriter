@@ -9,13 +9,14 @@ GRID = 44
 """Points along each side of the height field."""
 SIZE = (4.0, 4.0)
 """Width and depth of the region in world units."""
-PEAKS = ((0.2, -0.35, 0.95, 0.28), (-0.35, -0.6, 0.7, 0.3), (0.65, -0.55, 0.55, 0.22), (-0.75, 0.0, 0.35, 0.3),
-         (0.0, -0.05, 0.25, 0.45))
-"""Hills as (across, down, height, width), the map running from -1 to 1 each way."""
-COAST = 0.62
-"""How far down the map the land meets the sea."""
-LAPSE = 22
-"""Degrees colder at the top of the highest hill than at the sea."""
+PEAKS = {
+    "lawrence": ((0.2, -0.35, 0.95, 0.28), (-0.35, -0.6, 0.7, 0.3), (0.65, -0.55, 0.55, 0.22), (-0.75, 0.0, 0.35, 0.3),
+                 (0.0, -0.05, 0.25, 0.45)),
+    "lahore": ((-0.5, -0.5, 0.3, 0.4), (0.4, 0.4, 0.25, 0.45), (0.0, 0.0, 0.2, 0.5)),
+    "bani": ((-0.3, -0.7, 1.0, 0.3), (0.3, -0.75, 0.85, 0.3), (-0.85, -0.45, 0.7, 0.25), (0.8, -0.5, 0.45, 0.25),
+             (0.0, -0.1, 0.2, 0.4)),
+}
+"""Hills of each place as (across, down, height, width), the map running from -1 to 1 each way."""
 VIEW = {"azimuth": -20, "elevation": 36}
 """The direction the region is seen from; the camera frames it from there."""
 FOV = 23
@@ -26,26 +27,30 @@ RELIEF = 1.6
 """How much the heights are stretched up, so the hills read at this distance."""
 
 
-def heights(x: np.ndarray, z: np.ndarray) -> np.ndarray:
-    """Ground height at map positions: the hills, falling away to the sea along the coast."""
-    ground = sum(top * np.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (2 * spread ** 2)) for cx, cz, top, spread in PEAKS)
+def heights(x: np.ndarray, z: np.ndarray, *, place: str, shore: float) -> np.ndarray:
+    """Ground height at map positions: the hills of *place*, falling away to the sea along the coast at *shore*."""
+    ground = sum(top * np.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (2 * spread ** 2))
+                 for cx, cz, top, spread in PEAKS[place])
     ground = ground + 0.04 * np.sin(7 * x + 2 * z) * np.cos(5 * z - x)
-    shore = np.clip((COAST - z + 0.06 * np.sin(6 * x)) / 0.25, -1, 1)
+    shore = np.clip((shore - z + 0.06 * np.sin(6 * x)) / 0.25, -1, 1)
     return np.maximum(ground * np.clip(shore, 0, 1) + 0.06 * shore, 0.0)
 
 
-def terrain(towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color, coast_temperature: float,
+def terrain(info: dict[str, str], towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Color, coast_temperature: float,
             width: float, height: float) -> tuple[scene3d.View3D, list[svg.Element]]:
     """The view and the town markers and labels placed on it with :meth:`~svgwriter.scene3d.View3D.project`.
+
+    *info* is the place's row of ``places.csv``: its hills, how far the coast runs and how much colder the top is.
 
     Land cells take the *ramp* color of their temperature (its stops are degrees), *coast_temperature* at sea
     level and colder uphill; a flat *sea* covers the low ground, so the coast follows the height field.
     """
     across, deep = np.meshgrid(np.linspace(-1, 1, GRID), np.linspace(-1, 1, GRID))
-    ground = heights(across, deep) * RELIEF
+    place, shore, lapse = info["slug"], float(info["shore"]), float(info["lapse"])
+    ground = heights(across, deep, place=place, shore=shore) * RELIEF
     cells = (ground[:-1, :-1] + ground[1:, 1:] + ground[:-1, 1:] + ground[1:, :-1]) / 4
     top = float(ground.max())
-    warmth = coast_temperature - LAPSE * cells / top
+    warmth = coast_temperature - lapse * cells / top
     colors = ramp.at(warmth).rgb
     world = scene3d.World()
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),
@@ -56,7 +61,7 @@ def terrain(towns: list[dict[str, str]], *, ramp: svg.colors.Ramp, sea: svg.Colo
     marks: list[svg.Element] = []
     for row in towns:
         x, z = float(row["x"]), float(row["z"])
-        ground_y = float(heights(np.array(x), np.array(z))) * RELIEF
+        ground_y = float(heights(np.array(x), np.array(z), place=place, shore=shore)) * RELIEF
         foot = view.project((x * SIZE[0] / 2, ground_y, z * SIZE[1] / 2))
         head = view.project((x * SIZE[0] / 2, ground_y + 0.35, z * SIZE[1] / 2))
         marks.append(svg.line(foot.x, foot.y, head.x, head.y).as_role("terrain.pin"))

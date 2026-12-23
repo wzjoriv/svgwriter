@@ -2,7 +2,7 @@
 
 import svgwriter as svg
 
-from .icons import LABELS, icon
+from .icons import icon
 from .phone import SCREEN
 
 HOURS = 6
@@ -28,15 +28,17 @@ def detail(label: str, value: str, note: str, *, width: float) -> svg.VStack:
                       gap=4, width=width, padding=(12, 14), corner_radius=18, fill="card")
 
 
-def today(city: str, now: dict[str, str], hours: list[dict[str, str]], *, low: str, high: str,
+def today(info: dict[str, str], hours: list[dict[str, str]], *, low: str, high: str,
           href: str) -> tuple[svg.VStack, list[svg.Line]]:
     """The screen's content and the rain streaks under its big icon, which the scene sets falling.
 
-    *now* is the first row of the hourly data; the city name links to *href*.
+    *info* is the place's row of ``places.csv``, *hours* its hourly data, whose first row is now; the city name links
+    to *href*.
     """
     width, _ = SCREEN
     inner = width - 40
-    place = svg.text(city, font_size=26, font_weight="bold").as_role("screen.text")
+    now = hours[0]
+    place = svg.text(info["city"], font_size=26, font_weight="bold").as_role("screen.text")
     place.link(href, target="_top")
     hero = icon(now["condition"], HERO)
     streaks = [svg.line(HERO * x, HERO * 0.7, HERO * x - 6, HERO * 0.82, stroke_width=4).as_role("icon.rain")
@@ -47,15 +49,16 @@ def today(city: str, now: dict[str, str], hours: list[dict[str, str]], *, low: s
         hero.add(streak)
     header = svg.VStack(svg.text("MY LOCATION", font_size=12, letter_spacing=2).as_role("screen.muted"), place,
                         svg.text(f"{now['temperature']}°", font_size=88, font_weight=200).as_role("screen.text"),
-                        svg.text(LABELS[now["condition"]], font_size=18).as_role("screen.text"),
+                        svg.text(info["now_label"], font_size=18).as_role("screen.text"),
                         svg.text(f"H:{high}°  L:{low}°", font_size=15).as_role("screen.muted"), gap=4, align="center")
     strip = svg.HStack(*(hour_cell(row) for row in hours[:HOURS]), width=inner, justify="space_between",
                        padding=(14, 16), corner_radius=22, fill="card")
-    tiles = svg.Grid(detail("Wind", "12 mph", "Gusts to 20", width=(inner - 12) / 2),
-                     detail("Humidity", "86%", "Dew point 57°", width=(inner - 12) / 2),
-                     detail("UV index", "2", "Low", width=(inner - 12) / 2),
-                     detail("Sunset", "7:48", "Sunrise 6:12", width=(inner - 12) / 2), columns=2, gap=12)
-    content = svg.VStack(header, hero, svg.text("Rain easing by 5 PM, clear skies tonight", font_size=14)
+    side = (inner - 12) / 2
+    tiles = svg.Grid(detail("Wind", f"{info['wind']} {info['wind_unit']}", f"Gusts to {info['gust']}", width=side),
+                     detail("Humidity", info["humidity"], f"Dew point {info['dew']}°", width=side),
+                     detail("UV index", info["uv"], info["uv_note"], width=side),
+                     detail("Sunset", info["sunset"], f"Sunrise {info['sunrise']}", width=side), columns=2, gap=12)
+    content = svg.VStack(header, hero, svg.text(info["outlook"], font_size=14)
                          .as_role("screen.muted"), strip, tiles, gap=14, align="center", width=width,
                          padding=(64, 20, 0, 20))
     return content, streaks
