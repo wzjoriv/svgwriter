@@ -79,16 +79,19 @@
     }
   };
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    const article = document.querySelector("article") || document.body;
-    for (const svg of article.querySelectorAll("svg")) {
+  // Every animated figure in *scope*; run on load and again for each page the docs swap in.
+  const scan = async (scope) => {
+    for (const svg of scope.querySelectorAll("svg")) {
       if (svg.parentElement.closest("svg")) continue;
       if (svg.querySelector("animate, animateTransform, animateMotion, animateColor, set")) setUp(svg);
     }
-    for (const el of article.querySelectorAll("img, object")) {
+    for (const el of scope.querySelectorAll("img, object")) {
       if (el.parentElement.tagName === "OBJECT") continue;
       const url = el.tagName === "OBJECT" ? el.getAttribute("data") : el.getAttribute("src");
       if (await isAnimated(url)) setUp(el);
     }
-  });
+  };
+  window.svgwriterReplay = (scope) => scan(scope.querySelector("article") || scope);
+
+  document.addEventListener("DOMContentLoaded", () => scan(document.querySelector("article") || document.body));
 })();
