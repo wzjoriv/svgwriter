@@ -22,7 +22,7 @@ print(svg.formats.writers(), svg.formats.readers())
 |---|---|:---:|:---:|---|
 | SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
-| Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>`; import gives one document per symbol (`page=` picks one), with its `id` |
+| Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>`; opening one gives its first icon, `open_all` every icon (`page=` picks one), each with its `id`; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain `.svg` opens as the SVG sheet |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
 | JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`; import is an `<image>` |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |

@@ -29,6 +29,8 @@ __all__ = [
     "SCRIPT",
     "SPRITE_ID",
     "SPRITE_ID_RE",
+    "SPRITE_PARTS",
+    "ID_ATTRIBUTE_RE",
     "SERIALIZE_OPTIONS",
     "SVG_READ_OPTIONS",
     "GEO_MODULE",
@@ -38,6 +40,7 @@ __all__ = [
     "FCM_READ_MODULE",
     "SPACES_PER_LEVEL",
     "SVG_RE",
+    "XML_TAG_RE",
 ]
 
 SERIALIZE_OPTIONS: Final = ("options", "svgwriter.formats.io.options:SerializeOptions")
@@ -104,3 +107,11 @@ PHYSICAL_UNITS: Final = frozenset({Unit.MM, Unit.CM, Unit.IN, Unit.PT, Unit.PC})
 SPRITE_ID: Final = "symbol-{}"
 SPRITE_ID_RE: Final = re.compile(r"symbol-\d+")
 """The symbol names a sprite makes up for documents without a root ``id``."""
+XML_TAG_RE: Final = re.compile(
+    r"""<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[?!][^>]*>|<(/?)([\w:.-]+)(?:[^>"']|"[^"]*"|'[^']*')*?(/?)>""",
+    re.DOTALL)
+"""A comment, CDATA section, prolog item or tag: group 1 ``/`` closes, 2 the name, 3 ``/`` self-closes."""
+SPRITE_PARTS: Final = frozenset({"symbol", "style", "defs", "title", "desc", "metadata"})
+"""What an icon sprite's root holds: its symbols and what they share."""
+ID_ATTRIBUTE_RE: Final = re.compile(r"\sid\s*=")
+"""An ``id`` attribute in a tag's text."""

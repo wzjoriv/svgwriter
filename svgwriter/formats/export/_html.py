@@ -114,7 +114,7 @@ def read_html(data: bytes, **options: Any) -> Document:
         raise ValueError("the page has no inline <svg>")
     if "xmlns=" not in markup.split(">", 1)[0]:
         markup = markup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
-    return Document.from_string(markup, **options)
+    return Document.from_string(markup, "svg", **options)
 
 
 def _inline_svg(page: str) -> str | None:

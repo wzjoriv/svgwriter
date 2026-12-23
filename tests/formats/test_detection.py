@@ -11,10 +11,12 @@ import svgwriter as svg
 from svgwriter.errors import UnknownNameError
 
 # Writer name -> the reader that reads its output back.
-READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
+READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "sprite", "html": "html", "pptx": "pptx", "docx": "docx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "fcm": "fcm", "tiff": "tiff", "png": "image", "jpeg": "image",
              "webp": "image", "bmp": "image", "gif": "image", "ppm": "pnm", "ico": "icon", "icns": "icon",
              "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
+# Writer name -> the more general readers whose format its output also is, asked after its own reader.
+ALSO_READ_BY = {"sprite": ["svg"]}
 # Hand-written samples of the read-only formats.
 SOURCES = {
     "dot": b"/* graph */\n// note\ndigraph G {\n  a -> b;\n}\n",
@@ -54,12 +56,13 @@ def test_every_readable_format_recognizes_something() -> None:
 def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tuple[str, bytes]], name: str) -> None:
     reader, data = samples[name]
     hits = [found for found in svg.formats.readers() if svg.formats.get(found).recognizes(data)]
-    assert hits == [reader]
+    assert sorted(hits) == sorted([reader, *ALSO_READ_BY.get(name, [])])
+    assert all(svg.formats.get(reader).priority > svg.formats.get(other).priority for other in ALSO_READ_BY.get(name, []))
     assert svg.formats.detect(data).name == reader
     assert svg.registry.format._identify(data).name == reader
 
 
-@pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
+@pytest.mark.parametrize("writer", ["svg", "svgz", "sprite", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
                                     "hpgl", "gcode", "fcm", "html", "pptx", "tiff", "ico", "ppm"])
 def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, bytes]], writer: str) -> None:
     _, data = samples[writer]
