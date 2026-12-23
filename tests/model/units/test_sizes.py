@@ -52,6 +52,7 @@ class TestDocumentSize:
     def test_every_builtin_makes_a_document_of_its_size(self, name: str) -> None:
         page = svg.sizes.get(name)
         box = svg.Document(size=name).root.get("viewBox")
+        assert box is not None
         assert page.width > 0 and page.height > 0 and (box.width, box.height) == (page.width, page.height)
         turned = svg.sizes.get(f"{name}-landscape")
         assert turned.width >= turned.height and {turned.width, turned.height} == {page.width, page.height}

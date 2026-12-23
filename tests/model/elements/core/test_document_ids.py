@@ -108,6 +108,6 @@ def test_a_copied_document_keeps_its_ids_when_its_elements_take_new_references()
     doc = svg.Document(60, 60)
     doc.rect(10, 10, 40, 40, id="card")
     copy = svg.Document(root=doc.root.clone())
-    card = copy.root.get_element_by_id("card")
+    card = copy["card"]
     card.filter = svg.filters.glow(3)
-    assert card.id == "card" and copy.root.get_element_by_id("card") is card
+    assert card.id == "card" and copy["card"] is card

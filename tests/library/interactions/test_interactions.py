@@ -1,6 +1,5 @@
+import inspect
 import re
-import sys
-from pathlib import Path
 
 import pytest
 
@@ -100,8 +99,7 @@ def _options(name, doc):
 def test_every_interaction_is_typed_and_reacts_to_the_pointer(name):
     from svgwriter.model.elements._accessors import Interactions
 
-    assert name in Interactions.__dict__ or f"{name} = _preset(_interactions.{name})" in Path(
-        sys.modules[Interactions.__module__].__file__).read_text(encoding="utf-8")
+    assert name in Interactions.__dict__ or f"{name} = _preset(_interactions.{name})" in inspect.getsource(Interactions)
     doc = svg.Document(width=80, height=60)
     card = doc.rect(10, 10, 40, 30, id="card", fill="teal")
     assert getattr(card.interact, name)(**_options(name, doc)) is card
@@ -114,11 +112,12 @@ def test_filtered_hovers_show_their_filter_only_under_the_pointer(name):
     doc = svg.Document(width=60, height=60)
     getattr(doc.circle(30, 30, 12, id="dot", fill="teal").interact, name)()
     text = doc.to_string()
-    filter_id = re.search(r"#dot:hover \{ filter:url\(#([\w-]+)\) !important", text)[1]
+    rule = re.search(r"#dot:hover \{ filter:url\(#([\w-]+)\) !important", text)
+    assert rule is not None
+    filter_id = rule[1]
     assert f'<filter id="{filter_id}"' in text
-    assert doc.snapshot(1).root.get_element_by_id("dot").get("filter") is None
-    hovered = doc.snapshot(1, events=[("dot", "mouseover", 0.5)]).root.find(svg.Circle)
-    assert str(hovered.get("filter")) == f"url(#{filter_id})"
+    assert doc.snapshot(1)["dot"].get("filter") is None
+    assert str(doc.snapshot(1, events=[("dot", "mouseover", 0.5)])["dot"].get("filter")) == f"url(#{filter_id})"
 
 
 @pytest.mark.parametrize(("name", "moved"), [
@@ -132,7 +131,7 @@ def test_moving_hovers_hold_while_the_pointer_is_over_and_settle_back(name, move
     events = [((40, 40), "mouseover", 0.5), ((40, 40), "mouseout", 3)]
 
     def box(t):
-        return doc.snapshot(t, events=events).root.get_element_by_id("card").bbox
+        return doc.snapshot(t, events=events)["card"].bbox
 
     rest = box(0.2)
     assert (rest.x, rest.y, rest.width, rest.height) == pytest.approx((20, 20, 40, 40))
@@ -153,7 +152,9 @@ def test_reveal_shows_the_target_only_while_the_pointer_is_over_the_trigger():
     doc.rect(10, 10, 40, 20, id="save").interact.reveal(tip)
 
     def opacity(events):
-        return float(doc.snapshot(1, events=events).root.get_element_by_id("tip").get("opacity"))
+        shown = doc.snapshot(1, events=events)["tip"].get("opacity")
+        assert shown is not None
+        return float(shown)
 
     assert opacity([]) == 0
     assert opacity([("save", "mouseover", 0.2)]) == pytest.approx(0.8)

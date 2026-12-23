@@ -5,6 +5,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
+from svgwriter.types import PaintLike
 
 ADDED = {
     "grayscale": ["feColorMatrix"],
@@ -58,7 +59,7 @@ ADDED = {
 }
 
 
-def tile(look: svg.Filter | None, fill: str = "url(#ramp)") -> np.ndarray:
+def tile(look: svg.Filter | None, fill: PaintLike = "url(#ramp)") -> np.ndarray:
     """A 60x40 horizontal red-to-blue ramp (or *fill*) under *look*, rasterized on white, as RGBA floats."""
     doc = svg.Document(80, 60)
     ramp = svg.gradients.blend("#d02020", "#2040e0")

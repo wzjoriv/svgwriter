@@ -84,8 +84,9 @@ def _typed_stand_ins(cls: type) -> dict[str, str]:
     for node in ast.walk(ast.parse(textwrap.dedent(inspect.getsource(cls)))):
         if isinstance(node, ast.If) and getattr(node.test, "id", None) == "TYPE_CHECKING":
             for line in node.body:
-                if isinstance(line, ast.Assign) and isinstance(line.value, ast.Call):
-                    found[line.targets[0].id] = line.value.args[0].attr
+                match line:
+                    case ast.Assign(targets=[ast.Name(id=alias)], value=ast.Call(args=[ast.Attribute(attr=wrapped)])):
+                        found[alias] = wrapped
     return found
 
 

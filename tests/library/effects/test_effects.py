@@ -7,6 +7,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
+from svgwriter.model.attributes.reference import FuncIRI
 from svgwriter.model.elements.text import CharacterRange
 
 
@@ -311,29 +312,40 @@ class TestCombinedLooks:
         assert first.shape == (100, 160, 4) and (first != later).any()
 
 
+def _referenced(value: object) -> svg.Element:
+    """The element a ``url(#...)`` value such as a fill or filter points at."""
+    assert isinstance(value, FuncIRI) and value.element is not None
+    return value.element
+
+
+def _color(element: svg.Element) -> str:
+    """The hex color *element* is filled with."""
+    paint = element.fill
+    assert isinstance(paint, svg.Color)
+    return paint.hex
+
+
 class TestFinishes:
     @pytest.mark.parametrize("name", ["hologram", "rainbow"])
     def test_colors_drift_across_the_element(self, name: str) -> None:
         doc = svg.Document(120, 60)
         card = doc.rect(10, 10, 100, 40, id="card")
         getattr(svg.effects, name)(card, colors=["red", "blue", "red"])
-        sheet = card.fill.element
-        assert sheet.find(svg.AnimateTransform).get("attributeName") == "gradientTransform"
+        sheet = _referenced(card.fill)
+        assert sheet.find_all(svg.AnimateTransform)[0].get("attributeName") == "gradientTransform"
         assert np.abs(doc.snapshot(0).rasterize() - doc.snapshot(1).rasterize()).max() > 0.1
 
     def test_hologram_and_crt_draw_scan_lines(self) -> None:
         for name in ("hologram", "crt"):
-            tags = [child.tag for child in getattr(svg.effects, name)(svg.rect(0, 0, 60, 40), animate=False)
-                    .get("filter").element]
-            assert "feTile" in tags
+            shown = getattr(svg.effects, name)(svg.rect(0, 0, 60, 40), animate=False)
+            assert "feTile" in [child.tag for child in _referenced(shown.get("filter")).iter()]
 
     def test_crt_keeps_the_element_colors(self) -> None:
-        shown = svg.effects.crt(svg.rect(0, 0, 60, 40, fill="lime"), animate=False)
-        assert shown.fill.hex == "#00ff00"
+        assert _color(svg.effects.crt(svg.rect(0, 0, 60, 40, fill="lime"), animate=False)) == "#00ff00"
 
     def test_paper_cutout_takes_a_color_or_keeps_the_fill(self) -> None:
-        assert svg.effects.paper_cutout(svg.rect(0, 0, 60, 40, fill="gold"), animate=False).fill.hex == "#ffd700"
-        assert svg.effects.paper_cutout(svg.rect(0, 0, 60, 40, fill="gold"), color="navy", animate=False).fill.hex == "#000080"
+        assert _color(svg.effects.paper_cutout(svg.rect(0, 0, 60, 40, fill="gold"), animate=False)) == "#ffd700"
+        assert _color(svg.effects.paper_cutout(svg.rect(0, 0, 60, 40, fill="gold"), color="navy", animate=False)) == "#000080"
         lifted = svg.effects.paper_cutout(svg.rect(0, 0, 60, 40))
-        offset = lifted.get("filter").element.find(svg.elements.FeOffset)
-        assert offset.find(svg.Animate).get("attributeName") == "dy"
+        offset = _referenced(lifted.get("filter")).find_all(svg.elements.FeOffset)[0]
+        assert offset.find_all(svg.Animate)[0].get("attributeName") == "dy"
