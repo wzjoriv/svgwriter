@@ -28,7 +28,6 @@ from ._constants import PRESS_SECONDS as _PRESS_SECONDS
 from ._constants import REVEAL_SECONDS as _REVEAL_SECONDS
 from ._constants import TILT_ANGLE as _TILT_ANGLE
 from ._constants import ZOOM_FACTOR as _ZOOM_FACTOR
-from ._scrub import add_scrub as _add_scrub
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -426,7 +425,9 @@ def scrub(element: Element, track: Element, *, axis: Literal["x", "y"] = "x", ta
     >>> doc.snapshot(1, events=[((100, 46), "click", 0.5)])[0].get("cx")  # a click mid-track holds the middle stop
     '100'
     """
-    _add_scrub(element, track, axis=axis, target=target, begin=begin, duration=duration, steps=steps, rest=rest)
+    from ._scrub import add_scrub
+
+    add_scrub(element, track, axis=axis, target=target, begin=begin, duration=duration, steps=steps, rest=rest)
 
 
 get: Callable[[str], Callable[..., None]]
