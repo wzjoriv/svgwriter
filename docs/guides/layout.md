@@ -241,7 +241,8 @@ doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
 one path. A string becomes a `TextBlock`, which wraps when the callout has a `width` or `max_width`; any
 other elements are layered like a `Overlay`. The bubble fits the content and is drawn again when the content,
 the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom-left"`,
-`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down. For the bare outline at
+`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down; or `tail=(x, y)` puts the
+tip at a point measured from the box's top-left corner, as `svg.paths.callout` takes it. For the bare outline at
 a fixed size, `svg.paths.callout()` draws the same shape.
 
 ```python

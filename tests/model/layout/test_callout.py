@@ -175,3 +175,19 @@ class TestCalloutTarget:
         assert say.tail == "right" and say.target is dot
         say.target = None
         assert say.target is None
+
+
+def test_tail_takes_a_point_like_the_paths_callout() -> None:
+    say = svg.Callout("Point", tail=(-30, 60), stroke="#334155")
+    bubble = say.parts.bubble.bbox
+    assert (bubble.x, bubble.y + bubble.height) == (-30, 60)
+    width, height = say._size
+    assert say.parts.bubble.d == svg.paths.callout(0, 0, width, height, tail=(-30, 60)).d
+    doc = svg.Document(240, 160)
+    doc.add(say)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert type(opened) is svg.Callout and tuple(opened.tail) == (-30, 60)
+    with pytest.raises(ValueError, match="pair"):
+        svg.Callout("x", tail=(1, 2, 3))  # type: ignore[arg-type]
