@@ -113,7 +113,7 @@ docs = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.30.3,!=1.31.1,!=1.31.2,!=1.31.3,!=1.31.4",
+    "stubpy>=1.31.5",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
@@ -221,6 +221,7 @@ targets = ["svgwriter"]
 output = "."
 
 [tool.stubpy]
+cache = true
 prune = true
 
 [tool.devkit.version]
