@@ -56,7 +56,7 @@ from ..._internal._constants import (
     SVG_NS,
     URL_REFERENCE_RE,
 )
-from ..._internal._errors import ComponentWarning
+from ..._internal._errors import ComponentWarning, UnknownNameError
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
@@ -765,11 +765,15 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     if not candidates:
         return _Reopened(None, False, _missing(names[0], plain))
     first: _Reopened | None = None
+    gone: str | None = None
     for name, cls in candidates:
         try:
             rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
             same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node)
+        except UnknownNameError as error:
+            gone = gone or str(error)
+            continue
         except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
             continue
         note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None
@@ -777,6 +781,9 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
             return _Reopened(rebuilt, True, note)
         if first is None:
             first = _Reopened(rebuilt, False, note)
+    if gone is not None and first is None:
+        return _Reopened(None, False, f"{label} names something this program does not have ({gone}); it opened as "
+                                      f"{plain}, exactly as drawn.")
     differs = (f"{label} draws differently in this program than when it was saved; it opened as {plain}, "
                "exactly as drawn.")
     return _Reopened(first.rebuilt if first else None, False, differs)

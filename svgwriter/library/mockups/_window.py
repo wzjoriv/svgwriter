@@ -52,7 +52,7 @@ def _buttons(chrome: str, width: float, middle: float) -> Group:
     if chrome == "windows":
         wide, size = WINDOW_BUTTONS["width"], WINDOW_BUTTONS["icon"]
         line = WINDOW_BUTTONS["stroke"] * ICON_GRID / size
-        for index, name in enumerate(("ui.minus", "ui.maximize", "ui.close")):
+        for index, name in enumerate(("ui.minus", "layout.maximize", "ui.close")):
             left = width - wide * (3 - index)
             drawn.add(icon(name, size, stroke_width=line).translate(left + (wide - size) / 2, middle - size / 2))
         drawn.as_role(role("icon"))
