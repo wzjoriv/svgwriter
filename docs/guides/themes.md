@@ -97,6 +97,7 @@ Roles with an effect, a path effect or properties that do not inherit (`opacity`
 | `success`, `warning`, `error` | filled with the status colors |
 | `frame.*` | the parts of the [mockups](mockups.md#colors-and-dark-mockups); a dark mockup takes them from the dark side |
 | `code.keyword`, `code.string`, ... | the tokens of [code blocks](mockups.md#code-blocks), from the palette |
+| `ui.*` | the parts of the [interface components](ui.md#colors-and-dark-components): `ui.text`, `ui.track`, and per tone `ui.success`, `ui.success.soft`, `ui.success.ink`, ... |
 
 ## Type scale
 

@@ -24,6 +24,7 @@ Looking for something specific:
 - millimeters, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
 - adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`
 - lines that follow the shapes they join (`doc.line(a, b)`): {doc}`guides/documents`
+- buttons, badges, switches, progress bars, tables and other interface pieces (`svg.ui`): {doc}`guides/ui`
 - icons (`svg.icon`), device and window mockups (`svg.mockups`) and 3D (`svg.scene3d`): {doc}`guides/icons`,
   {doc}`guides/mockups`, {doc}`guides/3d`
 - shapes, icons, mockups, layouts and components side by side:
