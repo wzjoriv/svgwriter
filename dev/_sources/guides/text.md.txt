@@ -109,6 +109,15 @@ print(word.exact_bbox)
 print(svg.ops.text_width("Outline", font_family="sans-serif", font_size=36))
 ```
 
+`role=` measures in a theme role's font: its family, size, weight and style in the theme in effect, or
+in `theme=`. Font arguments given win over the role's, so components size boxes around their labels
+with the same font the theme draws them in.
+
+```python
+print(svg.ops.text_width("Revenue", role="chart.title"))
+print(svg.ops.text_width("Revenue", role="chart.title", theme="paper", font_weight="normal"))
+```
+
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its
 outlines.
 

@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="20" height="20" viewBox="0 0 20 20" version="1.1">
-  <style id="sf4f526_svgwriter-theme" type="text/css">.sf4f526_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-/* theme scopes */
-.sf4f526_theme-default-dark.sf4f526_theme-default-dark.sf4f526_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.sf4f526_theme-default-dark.sf4f526_theme-default-dark.sf4f526_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
-  <g svgwriter:color-scheme="dark" class="sf4f526_role-scope sf4f526_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
-    <text class="sf4f526_role-caption sf4f526_theme-default-dark" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400">Hi</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" version="1.1">
+  <g svgwriter:color-scheme="dark">
+    <rect x="0" y="0" width="1" height="1" class="s05e3f3_role-box"/>
   </g>
 </svg>

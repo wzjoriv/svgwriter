@@ -476,16 +476,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">AREA_FILL</span><span class="p">,</span>
+    <span class="n">AREA_ROLE</span><span class="p">,</span>
     <span class="n">COLLECTION_TYPES</span><span class="p">,</span>
     <span class="n">DATA_PREFIX</span><span class="p">,</span>
     <span class="n">DEFAULT_RADIUS</span><span class="p">,</span>
     <span class="n">GEOMETRY_TYPES</span><span class="p">,</span>
     <span class="n">ID_PROPERTY</span><span class="p">,</span>
     <span class="n">LABEL_PROPERTY</span><span class="p">,</span>
-    <span class="n">LINE_STROKE</span><span class="p">,</span>
-    <span class="n">LINE_WIDTH</span><span class="p">,</span>
+    <span class="n">LINE_ROLE</span><span class="p">,</span>
     <span class="n">POINT_MARK</span><span class="p">,</span>
+    <span class="n">POINT_ROLE</span><span class="p">,</span>
     <span class="n">POINT_VALUE</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -564,16 +564,15 @@
             <span class="k">return</span> <span class="n">Group</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"Point"</span><span class="p">:</span>
             <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">xy</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
-            <span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">LINE_STROKE</span><span class="p">)</span>
+            <span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">POINT_ROLE</span><span class="p">)</span>
             <span class="n">circle</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">POINT_MARK</span><span class="p">]</span> <span class="o">=</span> <span class="n">POINT_VALUE</span>
             <span class="k">return</span> <span class="n">circle</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"LineString"</span><span class="p">,</span> <span class="s2">"LinearRing"</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">Polyline</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">xy</span><span class="p">(</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">coordinates</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">LINE_STROKE</span><span class="p">,</span>
-                            <span class="n">stroke_width</span><span class="o">=</span><span class="n">LINE_WIDTH</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Polyline</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">xy</span><span class="p">(</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">coordinates</span><span class="p">],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">LINE_ROLE</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"Polygon"</span><span class="p">:</span>
             <span class="n">d</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"M"</span> <span class="o">+</span> <span class="s2">" L"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">!r}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">ring</span><span class="p">))</span> <span class="o">+</span> <span class="s2">" Z"</span>
                          <span class="k">for</span> <span class="n">ring</span> <span class="ow">in</span> <span class="n">coordinates</span> <span class="k">if</span> <span class="n">ring</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">AREA_FILL</span><span class="p">,</span> <span class="n">fill_rule</span><span class="o">=</span><span class="s2">"evenodd"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">LINE_STROKE</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">LINE_WIDTH</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">fill_rule</span><span class="o">=</span><span class="s2">"evenodd"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">AREA_ROLE</span><span class="p">)</span>
         <span class="n">single</span> <span class="o">=</span> <span class="n">kind</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"Multi"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">single</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="n">part</span><span class="p">})</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">coordinates</span><span class="p">))</span>
 
@@ -605,7 +604,8 @@
 
 <span class="sd">    Points become circles, line strings polylines, polygons one path per polygon (holes included, filled</span>
 <span class="sd">    even-odd), the ``Multi`` types and collections groups. A GeoJSON Feature keeps its id as the element id</span>
-<span class="sd">    and its properties as ``data-*`` attributes (its ``name`` also as the label).</span>
+<span class="sd">    and its properties as ``data-*`` attributes (its ``name`` also as the label). The colors are the theme's</span>
+<span class="sd">    ``geo.area`` (polygons), ``geo.line`` (line strings) and ``geo.point`` roles, so a theme restyles the map.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -646,8 +646,8 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; square = {"type": "Polygon", "coordinates": [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]]}</span>
 <span class="sd">    &gt;&gt;&gt; path = svg.geo.draw(square)</span>
-<span class="sd">    &gt;&gt;&gt; path.tag, path.attributes["fill-rule"]</span>
-<span class="sd">    ('path', 'evenodd')</span>
+<span class="sd">    &gt;&gt;&gt; path.tag, path.style["fill-rule"], path.classes</span>
+<span class="sd">    ('path', 'evenodd', ['role-geo-area'])</span>
 <span class="sd">    &gt;&gt;&gt; svg.geo.draw({"type": "Point", "coordinates": [1, 2]}, radius=5).tag</span>
 <span class="sd">    'circle'</span>
 <span class="sd">    """</span>

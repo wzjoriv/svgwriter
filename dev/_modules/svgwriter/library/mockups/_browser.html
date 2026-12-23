@@ -502,7 +502,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_tinted</span><span class="p">(</span><span class="n">drawn</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""*drawn* in a group taking the ``frame.icon`` role, so the icon keeps its own fill and takes the color."""</span>
+<span class="w">    </span><span class="sd">"""*drawn* in a group taking the ``mockup.icon`` role, so the icon keeps its own fill and takes the color."""</span>
     <span class="k">return</span> <span class="n">Group</span><span class="p">(</span><span class="n">drawn</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">role</span><span class="p">(</span><span class="s2">"icon"</span><span class="p">))</span>
 
 
@@ -654,8 +654,8 @@
 <span class="sd">    The browser is a component (``mockups.browser``). Its parts are ``shadow`` (with a token shadow),</span>
 <span class="sd">    ``chrome`` (the tab strip), ``toolbar``, ``tabs``, ``buttons`` (the window buttons), ``address_bar``,</span>
 <span class="sd">    ``address`` (the field), ``url`` (its text), ``view``, ``screen`` (the page), ``divider`` and ``edge`` (the</span>
-<span class="sd">    outline). Its colors are the theme's ``frame.chrome``, ``frame.toolbar``, ``frame.field``, ``frame.text``,</span>
-<span class="sd">    ``frame.icon``, ``frame.control``, ``frame.screen`` and ``frame.edge`` roles.</span>
+<span class="sd">    outline). Its colors are the theme's ``mockup.chrome``, ``mockup.toolbar``, ``mockup.field``, ``mockup.text``,</span>
+<span class="sd">    ``mockup.icon``, ``mockup.control``, ``mockup.screen`` and ``mockup.edge`` roles.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

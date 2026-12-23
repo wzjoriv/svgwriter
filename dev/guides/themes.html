@@ -638,7 +638,7 @@ Roles with an effect, a path effect or properties that do not inherit (<code cla
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
 <td><p>filled with the status colors</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.*</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.*</span></code></p></td>
 <td><p>the parts of the <a class="reference internal" href="mockups.html#colors-and-dark-mockups"><span class="std std-ref">mockups</span></a>; a dark mockup takes them from the dark side</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code.keyword</span></code>, <code class="docutils literal notranslate"><span class="pre">code.string</span></code>, …</p></td>
@@ -646,6 +646,12 @@ Roles with an effect, a path effect or properties that do not inherit (<code cla
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui.*</span></code></p></td>
 <td><p>the parts of the <a class="reference internal" href="ui.html#colors-and-dark-components"><span class="std std-ref">interface components</span></a>: <code class="docutils literal notranslate"><span class="pre">ui.text</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.track</span></code>, and per tone <code class="docutils literal notranslate"><span class="pre">ui.success</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.success.soft</span></code>, <code class="docutils literal notranslate"><span class="pre">ui.success.ink</span></code>, …</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">graph.node</span></code>, <code class="docutils literal notranslate"><span class="pre">graph.edge</span></code>, <code class="docutils literal notranslate"><span class="pre">graph.arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">graph.label</span></code>, <code class="docutils literal notranslate"><span class="pre">graph.edge.label</span></code></p></td>
+<td><p>the nodes, edges, arrowheads and labels of <a class="reference internal" href="diagrams-and-office.html#graphs"><span class="std std-ref">drawn graphs</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geo.area</span></code>, <code class="docutils literal notranslate"><span class="pre">geo.line</span></code>, <code class="docutils literal notranslate"><span class="pre">geo.point</span></code></p></td>
+<td><p>the polygons, line strings and points of <a class="reference internal" href="documents.html#maps-and-geometry"><span class="std std-ref">drawn geometries</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -1234,6 +1240,9 @@ from around it.</p></li>
 <code class="docutils literal notranslate"><span class="pre">theme=&quot;paper&quot;</span></code> inside a <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> group shows the dark side of <code class="docutils literal notranslate"><span class="pre">paper</span></code>, which is Noir.</p></li>
 <li><p><strong>Sides:</strong> <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> shows <a class="reference internal" href="#light-and-dark"><code class="docutils literal notranslate"><span class="pre">theme.side(&quot;dark&quot;)</span></code></a> of the theme in effect; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>
 (the default) follows what is around.</p></li>
+<li><p><strong>Asking:</strong> <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> and <code class="docutils literal notranslate"><span class="pre">el.color_scheme</span></code> are what an element sets itself; <code class="docutils literal notranslate"><span class="pre">el.shown_theme</span></code> is the side it is
+drawn in after every scope around it and the document (<code class="docutils literal notranslate"><span class="pre">night[1].shown_theme.label</span></code> is <code class="docutils literal notranslate"><span class="pre">'Default</span> <span class="pre">Dark'</span></code>), so
+your own drawing code can pick colors and fonts from the theme that will show them.</p></li>
 <li><p><strong>Effects:</strong> role effects, path effects, role gradients and presets built from theme colors follow the scope
 too: a <code class="docutils literal notranslate"><span class="pre">card</span></code> in a dark scope gets the dark side’s shadow, a <code class="docutils literal notranslate"><span class="pre">sketch</span></code> scope wobbles only its own shapes.</p></li>
 </ul>

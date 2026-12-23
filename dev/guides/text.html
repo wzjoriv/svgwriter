@@ -650,6 +650,13 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 </a>
 </figcaption>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">role=</span></code> measures in a theme role’s font: its family, size, weight and style in the theme in effect, or
+in <code class="docutils literal notranslate"><span class="pre">theme=</span></code>. Font arguments given win over the role’s, so components size boxes around their labels
+with the same font the theme draws them in.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"chart.title"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"chart.title"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">))</span>
+</pre></div>
+</div>
 <p>Text takes part in boolean operations (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">-</span> <span class="pre">text</span></code>) and clipping (<code class="docutils literal notranslate"><span class="pre">art.clip(text)</span></code>) through its
 outlines.</p>
 <p>Measurement, outlines and every export apply the font’s pair kerning, as browsers do, so <code class="docutils literal notranslate"><span class="pre">AV</span></code> and <code class="docutils literal notranslate"><span class="pre">To</span></code>
@@ -662,8 +669,8 @@ sit closer than their plain advances and measured widths match what a browser dr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-text-8-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-9-1.svg" />
 </figcaption>
 </figure>
 <p>Ligatures join letters such as <code class="docutils literal notranslate"><span class="pre">fi</span></code>, <code class="docutils literal notranslate"><span class="pre">ffl</span></code> and <code class="docutils literal notranslate"><span class="pre">ff</span></code> into one glyph in fonts that have them (Calibri,
@@ -680,8 +687,8 @@ one by one at the same width; <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-text-9-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-10-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -705,7 +712,7 @@ the family.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
 </figure>
 <p>In the browser no fonts are installed, so DejaVu Sans is the default there: it draws unstyled text,
 generic names (<code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, <code class="docutils literal notranslate"><span class="pre">serif</span></code>, <code class="docutils literal notranslate"><span class="pre">monospace</span></code>) and families that are not registered, and it is the
@@ -740,7 +747,7 @@ color or gradient, which you can recolor, move or delete like any other path.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-12-0.svg" />
 </figure>
 <p>What a layer becomes depends on the font’s color table:</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -833,7 +840,7 @@ variable font covering a whole range). It works like a CSS <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-13-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">from_files</span></code> reads each face’s family, weight (OS/2 weight class), style and width from inside the
 file, never from its name: the typographic family comes first, so “Inter SemiBold” files join “Inter”,
@@ -876,7 +883,7 @@ small text gets the sturdier shapes made for it. <code class="docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-15-0.svg" />
 </figure>
 <p>Both properties inherit and cascade like the other font properties: set them on a group, a <code class="docutils literal notranslate"><span class="pre">tspan</span></code>
 (<code class="docutils literal notranslate"><span class="pre">text[0:4].wrap(font_variation_settings={&quot;wght&quot;:</span> <span class="pre">800})</span></code>), a theme role or a CSS rule. Layout,
@@ -939,7 +946,7 @@ DejaVu Sans (see <a class="reference internal" href="#the-bundled-font">the bund
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-18-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first

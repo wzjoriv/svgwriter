@@ -795,7 +795,7 @@ drops it:</p>
 </section>
 <section id="colors-and-dark-mockups">
 <h2>Colors and dark mockups<a class="headerlink" href="#colors-and-dark-mockups" title="Link to this heading">¶</a></h2>
-<p>The mockups take their colors from the theme’s <code class="docutils literal notranslate"><span class="pre">frame.*</span></code> roles, so a theme restyles them:</p>
+<p>The mockups take their colors from the theme’s <code class="docutils literal notranslate"><span class="pre">mockup.*</span></code> roles, so a theme restyles them:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -804,37 +804,37 @@ drops it:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.bezel</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.bezel</span></code></p></td>
 <td><p>the phone’s, tablet’s and laptop’s body (the theme’s <code class="docutils literal notranslate"><span class="pre">surface</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.camera</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.camera</span></code></p></td>
 <td><p>the devices’ front glass and the phone’s camera</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.screen</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.screen</span></code></p></td>
 <td><p>the screen behind the content</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.status</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.status</span></code></p></td>
 <td><p>the phone’s status bar and home indicator (text and icons)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.chrome</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.chrome</span></code></p></td>
 <td><p>the browser’s strip of tabs, the windows’ title bars and the editor’s bars</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.toolbar</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.toolbar</span></code></p></td>
 <td><p>the active tab and the toolbar</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.field</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.field</span></code></p></td>
 <td><p>the address field</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.text</span></code>, <code class="docutils literal notranslate"><span class="pre">frame.icon</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.text</span></code>, <code class="docutils literal notranslate"><span class="pre">mockup.icon</span></code></p></td>
 <td><p>the address and tab titles, and the buttons and muted text</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.control</span></code>, <code class="docutils literal notranslate"><span class="pre">frame.edge</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.control</span></code>, <code class="docutils literal notranslate"><span class="pre">mockup.edge</span></code></p></td>
 <td><p>the window buttons, the phone’s fold and the dividers, and the window’s outline</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame.sidebar</span></code>, <code class="docutils literal notranslate"><span class="pre">frame.selection</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.sidebar</span></code>, <code class="docutils literal notranslate"><span class="pre">mockup.selection</span></code></p></td>
 <td><p>the editor’s file list and its selected file</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame.accent</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mockup.accent</span></code></p></td>
 <td><p>the editor’s active tab line and activity marker</p></td>
 </tr>
 </tbody>
@@ -878,7 +878,7 @@ save and reopen it (<a class="reference internal" href="components.html"><span c
         <span class="k">return</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">BBox</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
-        <span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">right</span> <span class="o">+</span> <span class="mi">14</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"frame.bezel"</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">right</span> <span class="o">+</span> <span class="mi">14</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="mi">14</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"mockup.bezel"</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"bezel"</span><span class="p">:</span> <span class="n">body</span><span class="p">,</span> <span class="s2">"view"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="mf">0.24</span><span class="p">)}</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>

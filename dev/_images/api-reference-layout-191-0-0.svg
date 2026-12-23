@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="114.8936" viewBox="-8.5 -8.5 47 27" version="1.1">
-  <path d="M0 10 C3.3333 6.6667 6.6667 0 10 0 C13.3333 0 16.6667 10 20 10 C23.3333 10 26.6667 3.3333 30 0" fill="none" stroke="black"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1" font-family="sans-serif">
+  <style id="s06eaf2_svgwriter-theme" type="text/css">/* theme scopes */
+.s06eaf2_theme-dracula.s06eaf2_theme-dracula.s06eaf2_role-scope { fill:#f8f8f2;color:#f8f8f2 }</style>
+  <g svgwriter:color-scheme="dark" svgwriter:theme="dracula" class="s06eaf2_role-scope s06eaf2_theme-dracula" fill="#f8f8f2" color="#f8f8f2">
+    <text x="10" y="36">Night</text>
+  </g>
 </svg>

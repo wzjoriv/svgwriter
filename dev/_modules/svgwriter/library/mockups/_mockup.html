@@ -501,8 +501,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">role</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The theme role ``frame.&lt;name&gt;`` of a mockup part."""</span>
-    <span class="k">return</span> <span class="n">role_name</span><span class="p">(</span><span class="s2">"frame"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""The theme role ``mockup.&lt;name&gt;`` of a mockup part."""</span>
+    <span class="k">return</span> <span class="n">role_name</span><span class="p">(</span><span class="s2">"mockup"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
@@ -662,7 +662,7 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The colors are the theme's ``frame.*`` roles (``frame.bezel``, ``frame.screen``, ``frame.chrome``, ...), so</span>
+<span class="sd">    The colors are the theme's ``mockup.*`` roles (``mockup.bezel``, ``mockup.screen``, ``mockup.chrome``, ...), so</span>
 <span class="sd">    a theme restyles every mockup. Each mockup is a component (``mockups.phone``, ...): a saved file keeps its</span>
 <span class="sd">    parameters and part edits and opens as the class.</span>
 
@@ -676,7 +676,7 @@
 <span class="sd">    ...         return (24.0, 8.0, 8.0, 8.0)</span>
 <span class="sd">    ...</span>
 <span class="sd">    ...     def decorate(self, box):</span>
-<span class="sd">    ...         outer = svg.rect(0, 0, box.right + 8, box.bottom + 8, rx=10).as_role("frame.bezel")</span>
+<span class="sd">    ...         outer = svg.rect(0, 0, box.right + 8, box.bottom + 8, rx=10).as_role("mockup.bezel")</span>
 <span class="sd">    ...         return {"body": outer, "view": self.view(box, radius=4)}</span>
 <span class="sd">    &gt;&gt;&gt; card = Card(svg.rect(0, 0, 200, 120, fill="teal"), (200, 120))</span>
 <span class="sd">    &gt;&gt;&gt; card.screen.bbox, sorted(card.parts)</span>

@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="440" height="338" viewBox="-49 -283 440 338" version="1.1">
+  <style id="sd64a8f_svgwriter-theme" type="text/css">.sd64a8f_role-geo-area { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
+.sd64a8f_role-geo-line { fill:none;stroke:#0f766e;stroke-width:1px }
+.sd64a8f_role-geo-point { fill:#0f766e;stroke:none }</style>
   <rect x="-49" y="-283" width="440" height="338" fill="#e0f2fe"/>
-  <path id="s67430d_island" d="M0 0 L180 24 L330 -36 L360 -156 L264 -252 L96 -228 L-18 -132 L0 0 Z M132 -96 L192 -84 L210 -132 L156 -156 L132 -96 Z" fill="#bbf7d0" fill-rule="evenodd" stroke="#15803d" stroke-width="2" data-name="Pebble Island" inkscape:label="Pebble Island"/>
-  <polyline points="210,-132 252,-120 276,-72 348,-84" fill="none" stroke="#0284c7" stroke-width="3" data-name="Reed River" inkscape:label="Reed River" stroke-linecap="round"/>
+  <path id="sd64a8f_island" d="M0 0 L180 24 L330 -36 L360 -156 L264 -252 L96 -228 L-18 -132 L0 0 Z M132 -96 L192 -84 L210 -132 L156 -156 L132 -96 Z" style="fill-rule:evenodd;fill:#bbf7d0;stroke:#15803d;stroke-width:2" class="sd64a8f_role-geo-area" data-name="Pebble Island" inkscape:label="Pebble Island" fill="#bbf7d0" stroke="#15803d" stroke-width="2" fill-rule="evenodd"/>
+  <polyline points="210,-132 252,-120 276,-72 348,-84" style="fill:none;stroke:#0284c7;stroke-width:3;stroke-linecap:round" class="sd64a8f_role-geo-line" data-name="Reed River" inkscape:label="Reed River" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
   <g>
-    <circle cx="120" cy="-210" r="5" fill="#b91c1c" data-geo="point" data-name="Northport" inkscape:label="Northport" stroke="white" stroke-width="1.5"/>
-    <circle cx="294" cy="-54" r="5" fill="#b91c1c" data-geo="point" data-name="Mill End" inkscape:label="Mill End" stroke="white" stroke-width="1.5"/>
-    <circle cx="60" cy="-36" r="5" fill="#b91c1c" data-geo="point" data-name="Saltby" inkscape:label="Saltby" stroke="white" stroke-width="1.5"/>
+    <circle cx="120" cy="-210" r="5" class="sd64a8f_role-geo-point" data-geo="point" data-name="Northport" inkscape:label="Northport" style="fill:#b91c1c;stroke:white;stroke-width:1.5" fill="#b91c1c" stroke="white" stroke-width="1.5"/>
+    <circle cx="294" cy="-54" r="5" class="sd64a8f_role-geo-point" data-geo="point" data-name="Mill End" inkscape:label="Mill End" style="fill:#b91c1c;stroke:white;stroke-width:1.5" fill="#b91c1c" stroke="white" stroke-width="1.5"/>
+    <circle cx="60" cy="-36" r="5" class="sd64a8f_role-geo-point" data-geo="point" data-name="Saltby" inkscape:label="Saltby" style="fill:#b91c1c;stroke:white;stroke-width:1.5" fill="#b91c1c" stroke="white" stroke-width="1.5"/>
   </g>
   <text fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(128.0859 -206.8975)">Northport</text>
   <text fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(302.1094 -49.7754)">Mill End</text>
