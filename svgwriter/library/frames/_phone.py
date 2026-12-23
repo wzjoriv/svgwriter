@@ -173,8 +173,8 @@ def _status_bar(width: float, bezel: float, time: str, notch: bool) -> Group:
     size = PHONE_STATUS["font_size"]
     clock = Text(time, x=clock_x, y=middle + size * 0.35, font_size=size, text_anchor=anchor)
     line = PHONE_STATUS["stroke"] * ICON_GRID
-    signal = icon("ui.signal", small, stroke_width=line / small).translate(icons_x, middle - small / 2)
-    network = icon("ui.wifi", small, stroke_width=line / small).translate(icons_x + small + gap, middle - small / 2 - 0.5)
-    charge = icon("ui.battery", battery, filled=True, stroke_width=line / battery).translate(
+    signal = icon("devices.signal", small, stroke_width=line / small).translate(icons_x, middle - small / 2)
+    network = icon("devices.wifi", small, stroke_width=line / small).translate(icons_x + small + gap, middle - small / 2 - 0.5)
+    charge = icon("devices.battery", battery, filled=True, stroke_width=line / battery).translate(
         icons_x + 2 * (small + gap), middle - battery / 2)
     return Group(clock, signal, network, charge).as_role(role("status"))

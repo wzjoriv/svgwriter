@@ -51,7 +51,7 @@ def test_a_sized_window_fits_its_content() -> None:
 def test_the_chrome_styles_draw_their_buttons() -> None:
     mac, windows, plain = (svg.frames.window(None, chrome=style, title="T") for style in ("mac", "windows", "plain"))
     assert len(mac.find_all("circle")) == 3 and not icons(mac)
-    assert icons(windows) == {"ui.minus", "ui.maximize", "ui.close"}
+    assert icons(windows) == {"ui.minus", "layout.maximize", "ui.close"}
     assert not plain.find_all("circle") and not icons(plain)
     title = windows.find_all("text")[0]
     assert title.get("text-anchor") is None and mac.find_all("text")[0].get("text-anchor") == "middle"
@@ -100,7 +100,7 @@ def test_the_editor_language_follows_the_first_tab() -> None:
 def test_the_editor_side_parts_move_the_code_area_right() -> None:
     frame = svg.frames.editor("x = 1", tabs=["app.py"], files=["src/", "  app.py", "README.md"], activity=True)
     assert frame.screen.x == EDITOR_ACTIVITY["width"] + EDITOR_FILES["width"]
-    assert {"ui.folder", "ui.file", "ui.search", "ui.settings"} <= icons(frame)
+    assert {"files.folder", "files.file", "ui.search", "ui.settings"} <= icons(frame)
     assert {"frame.sidebar", "frame.selection", "frame.accent"} <= roles(frame)
     selected = [rect for rect in frame.find_all("rect") if "role-frame-selection" in rect.classes]
     assert len(selected) == 1 and selected[0].y == WINDOW_TITLE + EDITOR_FILES["header"] + EDITOR_FILES["row"]
