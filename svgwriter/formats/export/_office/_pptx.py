@@ -75,7 +75,7 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None, 
     for document in documents:
         mark_groups(document)
     blocks = [take_text_blocks(document) for document in documents]
-    scenes = [flatten(document, handled=frozenset({"image"}), keep_text=every_text, effect_scale=effect_scale,
+    scenes = [flatten(document, handled=frozenset({"image"}), text=True, keep_text=every_text, effect_scale=effect_scale,
                       hidden_layers=True) for document in documents]
     width, height = max(scene.width for scene in scenes), max(scene.height for scene in scenes)
     scale = _emu_scale(width, height)

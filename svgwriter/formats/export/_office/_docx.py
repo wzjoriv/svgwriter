@@ -67,7 +67,7 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
     from ._layout import split_equations
 
     rest, equations = split_equations(document)
-    scene = flatten(rest, handled=frozenset({"image"}), keep_text=every_text, effect_scale=effect_scale)
+    scene = flatten(rest, handled=frozenset({"image"}), text=True, keep_text=every_text, effect_scale=effect_scale)
     out = word.Document()
     drawn = list(scene.painted_with_text())
     if not drawn and equations:

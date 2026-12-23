@@ -322,8 +322,11 @@ def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int
     return list(dropped.items()), link
 
 
-def _effects_as_images(root: Element, scale: float) -> frozenset[int]:
-    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids."""
+def _effects_as_images(root: Element, scale: float, editable_text: tuple[type, ...] = ()) -> frozenset[int]:
+    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids.
+
+    With *editable_text* (the element classes that draw), the texts under the effect stay text: the picture leaves them out, and they follow
+    it in place (inherited styles and transforms kept) without the effect."""
     effects = [attribute for attributes in DROPPED_EFFECTS.values() for attribute in attributes]
     pictures: set[int] = set()
     for element in list(root.iter()):
@@ -331,17 +334,58 @@ def _effects_as_images(root: Element, scale: float) -> frozenset[int]:
             continue
         if any(node.tag in EFFECT_FREE for node in ancestors(element)):
             continue
+        texts = ([node for node in element.iter() if node.tag == "text" and node.get("display") != "none"]
+                 if editable_text else [])
+        if texts:
+            _hide(texts)
+            if not _has_drawing(element, editable_text):
+                _keep_only(element, texts, effects)
+                continue
         try:
             picture = element.to_image(scale=scale)  # type: ignore[attr-defined]
         except Exception:  # noqa: BLE001 - what cannot be rendered keeps its effect dropped, as before
+            if texts:
+                _keep_only(element, texts, effects)
             continue
         parent = element.parent
         parent.insert(parent.children.index(element), picture)
-        parent.remove(element)
+        if texts:
+            _keep_only(element, texts, effects)
+        else:
+            parent.remove(element)
         pictures.add(id(picture))
     lost("element with filters or masks drawn as an image (fallback='drop' keeps it as shapes)",
          "elements with filters or masks drawn as images (fallback='drop' keeps them as shapes)", len(pictures))
     return frozenset(pictures)
+
+
+def _hide(texts: list[Element]) -> None:
+    for node in texts:
+        node.set("display", "none")
+
+
+def _has_drawing(element: Element, drawable: tuple[type, ...]) -> bool:
+    """Whether *element* draws anything besides hidden text: an instance of *drawable* shown."""
+    return any(isinstance(node, drawable) and node.get("display") != "none"
+               and not any(parent.tag == "text" for parent in ancestors(node))
+               for node in element.iter() if node.tag != "text")
+
+
+def _keep_only(element: Element, texts: list[Element], effects: list[str]) -> None:
+    """Leave only *texts* drawn in *element*, shown again, and drop the effects on the way to them."""
+    keep = {id(node) for text in texts for node in (text, *ancestors(text))}
+    inside = {id(node) for text in texts for node in text.iter()}
+    for node in list(element.iter()):
+        if id(node) in inside:
+            continue
+        if id(node) not in keep:
+            node.set("display", "none")
+            continue
+        for name in effects:
+            if node.get(name):
+                node.set(name, None)
+    for text in texts:
+        text.set("display", None)
 
 
 def _effect_texts(root: Element) -> int:
@@ -363,7 +407,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         The document to flatten.
     text : bool, optional
         Leave ``<text>`` out of the outlines and return it as :attr:`Scene.texts`
-        runs, for formats that write real text. Defaults to False.
+        runs, for formats that write real text. With ``keep_text``, it keeps text editable: text under a
+        filter or mask stays text without the effect (reported) instead of going into the effect's
+        picture. Defaults to False.
     handled : frozenset of str, optional
         Tags the caller draws itself (``{"image"}`` for formats that embed
         pictures), left out of the warning. Defaults to an empty set.
@@ -382,8 +428,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     keep_text : callable, optional
         Texts of the render tree it accepts become :attr:`Scene.texts` runs in paint order
         (:attr:`Scene.text_at`), each with the font the renderer uses; the rest are outlined like
-        shapes. Unlike ``text``, text reached through ``<use>`` is placed as drawn and text under a
-        filter or mask goes into the effect's picture. Defaults to None.
+        shapes. Unlike ``text`` alone, text reached through ``<use>`` is placed as drawn, and text under a
+        filter or mask goes into the effect's picture unless ``text`` is also set. Defaults to None.
     patterns : bool, optional
         Expand pattern fills into their tiles cut to the outline; False leaves them as one item (for
         callers that paint patterns themselves from :attr:`Item.source`). Defaults to True.
@@ -430,9 +476,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         width, height = page_size(document)
         view = view_matrix(document, width, height)
         source = document.root
-        if text and keep_text is None:
+        if text:
             lost("text effect dropped (the text stays editable)", "text effects dropped (the text stays editable)",
                  _effect_texts(source))
+        if text and keep_text is None:
             source = source.clone()
             expand_batches(source, keep_shapes=True)
             for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
@@ -440,7 +487,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                     element.parent.remove(element)
         layers = color_glyphs and not text and keep_text is None and _has_emoji(document)
         root = renderable_copy(source, keep_text=keep_text, pad_spreads=True, color_layers=layers)
-        fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
+        fallbacks = _effects_as_images(root, effect_scale, (PathOperand, Image) if text else ()) if effect_scale and "image" in handled else frozenset()
         if patterns:
             _expand_patterns(root)
     rules = rules_of(root)
