@@ -5,11 +5,11 @@ builds. `svgwriter new` starts one from a preset, `svgwriter build` writes every
 `svgwriter preview` shows them on a live browser page that redraws as you move its controls or save a file.
 
 ```console
-svgwriter new my-poster --preset poster
-cd my-poster
-svgwriter preview      # live page: redraws on every control change and save (Ctrl+C stops)
-svgwriter build        # writes every output listed in svgwriter.toml into output/
-svgwriter presets      # the presets, one line each
+$ svgwriter new my-poster --preset poster
+$ cd my-poster
+$ svgwriter preview      # live page: redraws on every control change and save (Ctrl+C stops)
+$ svgwriter build        # writes every output listed in svgwriter.toml into output/
+$ svgwriter presets      # the presets, one line each
 ```
 
 `svgwriter new --help` lists every preset with a line on what it starts. Without `--preset`, `svgwriter new`
@@ -28,8 +28,8 @@ input that is not a terminal never prompts, so scripts stay non-interactive.
 :sync: cli
 
 ```console
-svgwriter new my-poster --preset poster --theme dracula --size a3
-svgwriter new my-deck --preset slides --notebook --size 1920,1080
+$ svgwriter new my-poster --preset poster --theme dracula --size a3
+$ svgwriter new my-deck --preset slides --notebook --size 1920,1080
 ```
 
 :::

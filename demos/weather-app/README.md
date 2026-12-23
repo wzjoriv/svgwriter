@@ -30,7 +30,7 @@ Controls (`svgwriter preview` shows them as a form): the `city` on the screens, 
 Open the notebook, [weather-app.ipynb](weather-app.ipynb), to see the demo step by step with its pictures; run
 it to get a panel for the controls.
 
-```
-svgwriter preview    # the sheet, playing
-svgwriter build      # output/weather-app.svg (animated), .gif and .png
+```console
+$ svgwriter preview    # the sheet, playing
+$ svgwriter build      # output/weather-app.svg (animated), .gif and .png
 ```

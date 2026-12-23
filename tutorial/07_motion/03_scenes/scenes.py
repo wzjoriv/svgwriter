@@ -3,10 +3,12 @@
 You will build: a planet orbiting its sun, moved from Python frame by frame, then a title card and a growing
 bar chart kept as named scenes in one file and rendered to video from the command line.
 
-Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes::
+Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes:
 
-    python -m svgwriter animate scenes.py --list
-    python -m svgwriter animate scenes.py Orbit --format gif
+```console
+$ python -m svgwriter animate scenes.py --list
+$ python -m svgwriter animate scenes.py Orbit --format gif
+```
 """
 
 import math
