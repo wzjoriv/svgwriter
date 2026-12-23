@@ -384,6 +384,7 @@ class Interactions(PresetAccessor[R_co]):
         hover = _preset(_interactions.hover)
         lift = _preset(_interactions.lift)
         reveal = _preset(_interactions.reveal)
+        scrub = _preset(_interactions.scrub)
         tilt = _preset(_interactions.tilt)
         underline = _preset(_interactions.underline)
         zoom = _preset(_interactions.zoom)

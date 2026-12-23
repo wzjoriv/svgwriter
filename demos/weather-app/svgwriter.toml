@@ -1,12 +1,12 @@
 # A weather app concept: three phone screens, an hourly chart and the region in 3D, as an animated SVG,
-# a GIF and a still PNG.
+# a web page whose radar time line drags, a GIF and a still PNG.
 [project]
 name = "weather-app"
 entry = "main:weather_app"
 theme = "theme.toml"
 
 [outputs]
-formats = ["svg", "gif", "png"]
+formats = ["svg", "html", "gif", "png"]
 gif = { fps = 10, scale = 0.5, expected_losses = ["hover", "links"] }
 png = { expected_losses = ["hover", "links"] }
 

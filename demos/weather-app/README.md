@@ -13,7 +13,9 @@ What it shows:
   temperature, an icon and an hourly strip in an `HStack`, with detail tiles in a `Grid` (`components/today.py`);
   the week as rows with range bars whose colors come from a `svg.colors.Colormap` of your own colors
   (`components/forecast.py`); and a rain radar with blurred rain cells, towns, a time line and a legend over a
-  coastline drawn with `smooth()` through points along the shore (`components/radar.py`).
+  coastline drawn with `smooth()` through points along the shore (`components/radar.py`). Its time line is a
+  scrub, `knob.interact.scrub(track, steps=9)`: in the web page the knob drags along the bar and snaps to the
+  quarter hours, moving the rain with it; in the SVG a click on the bar jumps to that quarter hour.
 - Weather icons from circles merged with `svg.ops.union` and cut with `svg.ops.difference` (`components/icons.py`).
 - The next 24 hours as a `svg.charts.Plot`: the temperature as a smooth line (`curve="smooth"`) with markers
   over the rain as bars on a second axis (`right=`), with a horizontal legend (`components/hourly.py`).
@@ -34,5 +36,5 @@ it to get a panel for the controls.
 
 ```
 svgwriter preview    # the sheet, playing
-svgwriter build      # output/weather-app.svg (animated), .gif and .png
+svgwriter build      # output/weather-app.svg (animated), .html (the radar's time line drags), .gif and .png
 ```
