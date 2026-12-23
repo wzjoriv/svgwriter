@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Protocol, runtime_checkable
 from ..._internal._backend import lazy_backend
 from ..._internal._constants import DEFAULT_QUALITY
 from ..._internal._magic import PNG_SIGNATURE
-from ._constants import PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
+from ._constants import OPAQUE, PNG_SIZE_OFFSET, RGBA_CHANNELS, RGBA_DTYPE
 
 if TYPE_CHECKING:
     import numpy as np
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "video frames")
 
-__all__ = ["Frame", "RGBAArray", "frame_rgba", "frame_times", "same_size", "to_frame"]
+__all__ = ["Frame", "RGBAArray", "frame_rgba", "frame_times", "padded", "same_size", "to_frame"]
 
 
 @runtime_checkable
@@ -219,6 +219,26 @@ def frame_rgba(frame: Frame) -> np.ndarray:
 
         return skia_rgba(frame.data, managed=False)
     return np.frombuffer(frame.data, RGBA_DTYPE).reshape(frame.height, frame.width, RGBA_CHANNELS)
+
+
+def padded(rgba: np.ndarray, rows: int, columns: int) -> np.ndarray:
+    """*rgba* grown to *rows* by *columns* with opaque black, as 4:2:0 video frames need even sides.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter.motion.video._frames import padded
+    >>> padded(np.zeros((3, 5, 4), np.uint8), 4, 6)[3, 5].tolist()
+    [0, 0, 0, 255]
+    """
+    import numpy as np
+
+    if rgba.shape[:2] == (rows, columns):
+        return rgba
+    grown = np.zeros((rows, columns, rgba.shape[2]), np.uint8)
+    grown[..., 3] = OPAQUE
+    grown[:rgba.shape[0], :rgba.shape[1]] = rgba
+    return grown
 
 
 def _png_size(data: bytes) -> tuple[int, int]:

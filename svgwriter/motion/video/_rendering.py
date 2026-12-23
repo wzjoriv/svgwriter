@@ -11,16 +11,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ._animation import _resolve_renderer, animation_duration
+from ._backends import VideoBackend, encoder_waits, reading
 from ._cache import cached
 from ._constants import VIDEO_FORMATS
 from ._element import Video
 from ._footage import Footage
 from ._frames import Frame, frame_times, to_frame
-from ._write import uses_web_codecs, write_frames
+from ._write import write_frames
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import PathLike, Renderer, Update
+    from ...types import PathLike, Renderer, Update, VideoBackendLike
 
 __all__ = ["render_video", "save_video_async", "video_suffix", "web_video"]
 
@@ -75,8 +76,8 @@ def _key(document: Document, times: list[float], update: Update | None, *parts: 
     return digest.hexdigest()
 
 
-def web_video(container: str, ffmpeg: str | None = None) -> bool:
-    """Whether a document's video in *container* is encoded by the page's WebCodecs (see ``uses_web_codecs``).
+def web_video(container: str, encoder: VideoBackendLike | None = None) -> bool:
+    """Whether a document's video in *container* goes through a backend that waits on the page (WebCodecs).
 
     Examples
     --------
@@ -84,7 +85,7 @@ def web_video(container: str, ffmpeg: str | None = None) -> bool:
     >>> web_video("webm")
     False
     """
-    return uses_web_codecs(video_suffix(container), ffmpeg)
+    return encoder_waits(video_suffix(container), encoder)
 
 
 def _frames(document: Document, fps: float, duration: float | None, renderer: Renderer | str,
@@ -107,8 +108,8 @@ def _frames(document: Document, fps: float, duration: float | None, renderer: Re
 
 async def save_video_async(document: Document, path: PathLike, *, container: str = "mp4", fps: float | None = None,
                            duration: float | None = None, renderer: Renderer | str = "raster",
-                           ffmpeg: str | None = None, cache: bool = True) -> Path:
-    """Render *document* over time into *path* through the page's WebCodecs encoder, awaiting it.
+                           encoder: VideoBackendLike | None = None, cache: bool = True) -> Path:
+    """Render *document* over time into *path* through a backend that waits on the page, awaiting it.
 
     The options are those of the ``video`` format; without a cache in the browser, `cache` is ignored.
 
@@ -137,14 +138,14 @@ async def save_video_async(document: Document, path: PathLike, *, container: str
     if target.suffix.lower() != video_suffix(container):
         raise ValueError(f"{target.name} does not end in {video_suffix(container)}, the {container} container")
     try:
-        return await write_frames_async(frames, target, rate, ffmpeg=ffmpeg)
+        return await write_frames_async(frames, target, rate, encoder=encoder)
     finally:
         for video in document.root.find_all(Video):
             video._close()
 
 
 def render_video(document: Document, *, fps: float, duration: float | None, renderer: Renderer | str,
-                 update: Update | None = None, format: str = "mp4", ffmpeg: str | None = None,
+                 update: Update | None = None, format: str = "mp4", encoder: VideoBackendLike | None = None,
                  cache: bool = True) -> Footage:
     """Render *document* over time into a video file and return it as footage.
 
@@ -170,13 +171,23 @@ def render_video(document: Document, *, fps: float, duration: float | None, rend
 
     def make(path: Path) -> Path:
         try:
-            return write_frames(frames, path, fps, ffmpeg=ffmpeg)
+            return write_frames(frames, path, fps, encoder=encoder)
         finally:
             for video in document.root.find_all(Video):
                 video._close()
 
     if cache:
-        path = cached(_key(document, times, update, _identity(renderer), float(fps), len(times), suffix), suffix, make)
+        path = cached(_key(document, times, update, _identity(renderer), float(fps), len(times), suffix,
+                           _encoder_identity(encoder)), suffix, make)
     else:
         path = make(Path(tempfile.mkdtemp(prefix="svgwriter-video-")) / f"video{suffix}")
-    return Footage._unprobed(path, ffmpeg)
+    decoder = encoder if isinstance(encoder, VideoBackend) and encoder.supports(reading(suffix)) else None
+    return Footage._unprobed(path, decoder)
+
+
+def _encoder_identity(encoder: VideoBackendLike | None) -> str:
+    """What the cache key records of the encoder: the call's or the session's choice; automatic adds nothing."""
+    from ._backends import VIDEO_BACKENDS
+
+    chosen = encoder if encoder is not None else VIDEO_BACKENDS.choice()
+    return "" if chosen is None else repr(chosen)

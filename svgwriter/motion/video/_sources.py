@@ -1,5 +1,5 @@
 """
-Where footage frames come from: a video file decoded through ffmpeg, or frames held in memory.
+Where footage frames come from: a video file decoded by a video backend (ffmpeg's here), or frames held in memory.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from ._constants import (
 )
 from ._ffmpeg import find_ffmpeg
 
-__all__ = ["ArraySource", "FileSource", "Source", "rgba_stack"]
+__all__ = ["ArraySource", "BackendSource", "FileSource", "Source", "StreamedSource", "rgba_stack"]
 
 
 class Source:
@@ -51,6 +51,19 @@ class Source:
     def close(self) -> None:
         """Let go of anything held open for reading."""
 
+    async def frames_async(self, start: int, count: int) -> list[np.ndarray]:
+        """*count* frames from *start*, awaiting a decoder outside Python where the backend has one.
+
+        By default the stream's frames, read on a worker thread (in place in the browser, which has no threads).
+        """
+        from ..._internal._platform import in_browser
+
+        if in_browser():
+            return list(self.stream(start, count))
+        import asyncio
+
+        return await asyncio.to_thread(lambda: list(self.stream(start, count)))
+
 
 class ArraySource(Source):
     """Frames held as one ``(count, height, width, 4)`` uint8 array."""
@@ -69,16 +82,67 @@ class ArraySource(Source):
         yield from self.frames[start:start + count]
 
 
-class FileSource(Source):
+class StreamedSource(Source):
+    """Frames decoded as a stream: asked for in order, as video output does, they come from one running decode.
+
+    A subclass gives :meth:`stream`, and :meth:`_decode` when one frame can be had more cheaply than by starting
+    a stream at it.
+    """
+
+    path: Path
+
+    def __init__(self) -> None:
+        self._held: tuple[int, np.ndarray] | None = None
+        self._reader: tuple[int, Iterator[np.ndarray]] | None = None
+
+    def frame(self, index: int) -> np.ndarray:
+        """Frame *index*; asked for in order, frames come from one running decode."""
+        if self._held is not None and self._held[0] == index:
+            return self._held[1]
+        if self._reader is not None and self._reader[0] == index:
+            array = next(self._reader[1], None)
+            if array is not None:
+                self._reader = (index + 1, self._reader[1])
+                self._held = (index, array)
+                return array
+        sequential = self._held is not None and self._held[0] + 1 == index
+        self.close()
+        if sequential:
+            stream = self.stream(index, self.count - index)
+            array = next(stream, None)
+            if array is not None:
+                self._reader, self._held = (index + 1, stream), (index, array)
+                return array
+            self.close()
+        array = self._decode(index)
+        self._held = (index, array)
+        return array
+
+    def close(self) -> None:
+        if self._reader is not None:
+            self._reader[1].close()  # type: ignore[attr-defined]
+            self._reader = None
+
+    def _decode(self, index: int) -> np.ndarray:
+        stream = self.stream(index, 1)
+        try:
+            array = next(stream, None)
+        finally:
+            stream.close()  # type: ignore[attr-defined]
+        if array is None:
+            raise IndexError(f"no frame {index} in {str(self.path)!r}")
+        return array
+
+
+class FileSource(StreamedSource):
     """A video file; ffmpeg describes it on first use and decodes frames on demand."""
 
     def __init__(self, path: Path, ffmpeg: str | None, known: tuple[int, int, float, int] | None = None) -> None:
+        super().__init__()
         self.path = path
         self._executable = ffmpeg
         self._resolved: str | None = None
         self._known = known
-        self._held: tuple[int, np.ndarray] | None = None
-        self._reader: tuple[int, Iterator[np.ndarray]] | None = None
 
     def _ffmpeg(self) -> str:
         if self._resolved is None:
@@ -110,34 +174,6 @@ class FileSource(Source):
         seek = max((index - SEEK_LEAD) / self.fps, 0.0)
         return [self._ffmpeg(), "-v", "error", "-nostdin", "-ss", f"{seek:.6f}", "-i", str(self.path),
                 "-frames:v", str(count), "-f", "rawvideo", "-pix_fmt", "rgba", "-"]
-
-    def frame(self, index: int) -> np.ndarray:
-        """Frame *index*; asked for in order, as video output does, frames come from one running decode."""
-        if self._held is not None and self._held[0] == index:
-            return self._held[1]
-        if self._reader is not None and self._reader[0] == index:
-            array = next(self._reader[1], None)
-            if array is not None:
-                self._reader = (index + 1, self._reader[1])
-                self._held = (index, array)
-                return array
-        sequential = self._held is not None and self._held[0] + 1 == index
-        self.close()
-        if sequential:
-            stream = self.stream(index, self.count - index)
-            array = next(stream, None)
-            if array is not None:
-                self._reader, self._held = (index + 1, stream), (index, array)
-                return array
-            self.close()
-        array = self._decode(index)
-        self._held = (index, array)
-        return array
-
-    def close(self) -> None:
-        if self._reader is not None:
-            self._reader[1].close()  # type: ignore[attr-defined]
-            self._reader = None
 
     def _decode(self, index: int) -> np.ndarray:
         try:
@@ -171,6 +207,52 @@ class FileSource(Source):
             finally:
                 process.stdout.close()
                 kill_tree(process)
+
+
+class BackendSource(Source):
+    """A video file read by the video backend chosen on first use: *decoder*, the session setting or automatic."""
+
+    def __init__(self, path: Path, decoder: Any = None) -> None:
+        self.path = path
+        self.decoder = decoder
+        self._source: Source | None = None
+
+    def opened(self) -> Source:
+        """The backend's source for the file, made on first use."""
+        if self._source is None:
+            from ._backends import decoder_for
+
+            self._source = decoder_for(self.path, self.decoder).read(self.path)
+        return self._source
+
+    @property
+    def width(self) -> int:  # type: ignore[override]
+        return self.opened().width
+
+    @property
+    def height(self) -> int:  # type: ignore[override]
+        return self.opened().height
+
+    @property
+    def fps(self) -> float:  # type: ignore[override]
+        return self.opened().fps
+
+    @property
+    def count(self) -> int:  # type: ignore[override]
+        return self.opened().count
+
+    def frame(self, index: int) -> np.ndarray:
+        return self.opened().frame(index)
+
+    def stream(self, start: int, count: int) -> Iterator[np.ndarray]:
+        return self.opened().stream(start, count)
+
+    def close(self) -> None:
+        if self._source is not None:
+            self._source.close()
+
+    async def frames_async(self, start: int, count: int) -> list[np.ndarray]:
+        return await self.opened().frames_async(start, count)
 
 
 def _probe(ffmpeg: str, path: Path) -> tuple[int, int, float, int]:

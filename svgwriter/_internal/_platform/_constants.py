@@ -9,6 +9,7 @@ from typing import Final
 __all__ = [
     "APK",
     "APT",
+    "BACKEND_MODULES",
     "BREW",
     "BROWSER_CLIPBOARD",
     "BROWSER_PLATFORM",
@@ -32,6 +33,7 @@ __all__ = [
     "NIX",
     "OS_RELEASE",
     "PACMAN",
+    "PUBLIC_REGISTRY",
     "PYODIDE",
     "DISPLAY_VARIABLES",
     "HEADLESS_VARIABLE",
@@ -205,8 +207,14 @@ PYTHON_CAPABILITIES: Final = {
                     "pip": "'pysvgwriter[cli]'"},
     "pygments": {"module": "pygments", "distribution": "pygments", "purpose": "highlighted code (svg.CodeBlock)",
                  "pip": "'pysvgwriter[code]'"},
+    "pyav": {"module": "av", "distribution": "av", "purpose": "video files without the ffmpeg program", "pip": "av"},
 }
 """Python libraries: import name, distribution (for the version), purpose and what to pip install."""
+
+BACKEND_MODULES: Final = ("svgwriter._internal._backend._registry", "svgwriter.motion.video._backends")
+"""The modules defining each built-in capability's backends, imported before ``svgwriter doctor`` lists them."""
+PUBLIC_REGISTRY: Final = "svg.registry."
+"""How the ``adds`` of a public registry begins; ``svgwriter doctor`` names only those."""
 
 PYODIDE_UNAVAILABLE: Final = frozenset({"skia"})
 """Python libraries with no Pyodide wheel; without them a document still builds and serializes to SVG."""

@@ -46,12 +46,13 @@ CATALOGS: dict[str, Callable[[], Any]] = {
     "shape": lambda: svg.paths,
     "size": lambda: svg.sizes,
     "theme": lambda: svg.themes,
+    "video_backend": lambda: svg.video.backends,
 }
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
-                        "interpolator", "project_preset", "renderer"})
+                        "interpolator", "project_preset", "renderer", "video_backend"})
 """Kinds whose entries are not drawable: their catalog sheet shows names only."""
 
 
