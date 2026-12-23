@@ -141,7 +141,7 @@ def read_icon(data: bytes) -> Document:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.formats.export._raster._icons import read_icon, to_ico
-    >>> read_icon(to_ico(svg.Document(8, 8), sizes=(16, 32))).root.view_box.width
+    >>> read_icon(to_ico(svg.Document(8, 8), sizes=(16, 32))).view_box.width
     32
     """
     from ._read import read_raster

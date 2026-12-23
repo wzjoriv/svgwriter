@@ -69,7 +69,7 @@ def tiff(document: Document | Sequence[Document], *, scale: float | None = None,
     >>> doc.export("tiff", dpi=300)[:4]
     b'II*\\x00'
     >>> pages = svg.formats.get("tiff").read(svg.Document.export_all([doc, svg.Document(2, 2)], "tiff"), page=None)
-    >>> [page.root.view_box.width for page in pages]
+    >>> [page.view_box.width for page in pages]
     [8, 2]
     """
     from ...._internal._codecs._tiff import encode_tiff_pages
@@ -105,7 +105,7 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
     --------
     >>> import svgwriter as svg
     >>> doc = svg.formats.reader(".tiff").read(svg.Document(4, 2).export("tiff"))
-    >>> doc.root.view_box.width, len(doc)
+    >>> doc.view_box.width, len(doc)
     (4, 1)
     """
     from ._read import read_tiff as read

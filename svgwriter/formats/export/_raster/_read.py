@@ -52,7 +52,7 @@ def read_raster(data: bytes, *, frame: int | None = None) -> Document:
     >>> doc = svg.Document(20, 10)
     >>> _ = doc.accessible_title("Badge")
     >>> back = read_raster(doc.export("png", dpi=192))
-    >>> back.root.width, back.root.view_box.width, back.root.children[0].children
+    >>> back.root.width, back.view_box.width, back.root.children[0].children
     (20.0, 40, ['Badge'])
     >>> ball = doc.circle(2, 5, 2)
     >>> _ = ball.add(svg.Animate(attribute_name="cx", from_=2, to=18, dur=1))
@@ -97,7 +97,7 @@ def read_pnm(data: bytes) -> Document:
     Examples
     --------
     >>> doc = read_pnm(b"P2\\n2 1\\n255\\n0 255\\n")
-    >>> doc.root.view_box.width, len(doc)
+    >>> doc.view_box.width, len(doc)
     (2, 1)
     """
     from ...._internal._codecs._pnm import decode_pnm
@@ -133,7 +133,7 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
     --------
     >>> import svgwriter as svg
     >>> pages = read_tiff(svg.Document.export_all([svg.Document(4, 2), svg.Document(3, 3)], "tiff"), page=None)
-    >>> [doc.root.view_box.width for doc in pages]
+    >>> [doc.view_box.width for doc in pages]
     [4, 3]
     """
     from ...._internal._codecs._raster_info import RasterInfo
@@ -158,7 +158,7 @@ def page_document(columns: int, rows: int, info: RasterInfo) -> Document:
     --------
     >>> from svgwriter._internal._codecs._raster_info import RasterInfo
     >>> page = page_document(200, 100, RasterInfo((192.0, 192.0), "Logo", None))
-    >>> page.root.width, page.root.view_box.width, page.root.children[0].children
+    >>> page.root.width, page.view_box.width, page.root.children[0].children
     (100.0, 200, ['Logo'])
     """
     from ....document import Document

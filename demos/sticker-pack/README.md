@@ -34,7 +34,7 @@ show, and which sticker is sent first in the chat. The defaults give the showcas
 Open the notebook, [sticker-pack.ipynb](sticker-pack.ipynb), to see the demo step by step with its pictures; run
 it to get a panel for the controls.
 
-```
-svgwriter preview    # the showcase with its controls
-svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet.pdf, a .png per sticker, the font (.otf, .woff2)
+```console
+$ svgwriter preview    # the showcase with its controls
+$ svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet.pdf, a .png per sticker, the font (.otf, .woff2)
 ```

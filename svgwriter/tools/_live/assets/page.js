@@ -6,7 +6,10 @@
 //   - shows the controls of the selected tab only, and swaps them when another tab is selected,
 //   - posts a tab's control values to /values?view=<name> when one changes, and shows the tab's new drawing,
 //   - posts to /build when Export is clicked,
-//   - polls /version and refetches /state when the project changed on disk.
+//   - polls /version and refetches /state when the project changed on disk (or, while the state says loading,
+//     when the project has been drawn for the first time),
+//   - keeps aria-busy on the canvas true while the drawing shown is not the latest one: the project is loading,
+//     a control moved and its drawing has not come back yet.
 // Element ids starting with svgwriter- are set in page.html.
 // Comment lines and indentation are removed when the file is loaded, so write it for people.
 // Every statement ends with a semicolon, and no comment shares a line with code.
@@ -30,10 +33,12 @@
   // flights: view name -> {sent, applied, ctl}: numbers of the last request sent and the last answer shown,
   //   and the controller that aborts the request in flight
   // changed: names of the views whose controls moved since the last request
-  // timer: the debounce timer
+  // timer: the debounce timer, 0 when none is waiting
+  // pending: requests for values sent and not answered (nor aborted) yet
   let state = JSON.parse($('state').textContent);
   let tab = 0;
   let timer = 0;
+  let pending = 0;
   const urls = new Map();
   const groups = new Map();
   const flights = new Map();
@@ -44,6 +49,11 @@
 
   const say = t => {
     status.textContent = t;
+  };
+
+  // Whether the canvas shows the latest drawing, for assistive technology and anything else watching the page
+  const busy = () => {
+    canvas.setAttribute('aria-busy', String(state.loading === true || timer !== 0 || pending > 0));
   };
 
   const fail = t => {
@@ -192,7 +202,9 @@
     }
     writeReadouts(d.views);
     show();
-    say(currentError() ? 'Drawing failed; showing the last drawing that worked' : `Rendered in ${state.ms} ms`);
+    busy();
+    if (state.loading === true) say('Loading the project…');
+    else say(currentError() ? 'Drawing failed; showing the last drawing that worked' : `Rendered in ${state.ms} ms`);
   };
 
   // Left and right arrows move between tabs
@@ -216,6 +228,8 @@
     if (f.ctl) f.ctl.abort();
     f.ctl = new AbortController();
     const t0 = performance.now();
+    pending += 1;
+    busy();
     say('Rendering…');
     fetch('/values?view=' + encodeURIComponent(name), {
       method: 'POST',
@@ -237,6 +251,10 @@
       })
       .catch(e => {
         if (e.name !== 'AbortError') say('The preview server is not answering');
+      })
+      .finally(() => {
+        pending -= 1;
+        busy();
       });
   };
 
@@ -246,10 +264,13 @@
     if (g) changed.add(g.dataset.view);
     clearTimeout(timer);
     timer = setTimeout(() => {
+      timer = 0;
       const names = [...changed];
       changed.clear();
       names.forEach(send);
+      busy();
     }, state.debounce);
+    busy();
   };
 
   panel.addEventListener('input', later);
