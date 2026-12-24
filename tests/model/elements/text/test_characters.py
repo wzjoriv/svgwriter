@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._constants import DEFAULT_PRECISION
 from svgwriter.model.elements.text import CharacterRange
 from svgwriter.ops._text_ops import layout_glyphs
 
@@ -298,7 +299,8 @@ class TestRangeAccessors:
         whole = line.clone().local_bbox
         assert isinstance(spin, svg.Element) and whole is not None
         cx, cy = (float(v) for v in str(spin.get("from")).split()[1:])
-        assert (cx, cy) == pytest.approx((expected.x, expected.y))
+        written = 0.5 * 10 ** -DEFAULT_PRECISION
+        assert (cx, cy) == pytest.approx((expected.x, expected.y), abs=written)
         assert layer.anchor == pytest.approx(expected)
         assert layer.anchor != pytest.approx(whole.center)
 

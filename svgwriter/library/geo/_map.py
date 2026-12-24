@@ -252,9 +252,11 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
 
     def _settle(self, sources: list[Source]) -> None:
         """Fix the projection from the region options and *sources*, and paint the background."""
+        from ...model.theme.theme import theme_for
+
         bounds, center, dist = self._region
         self._projection = projection_for(sources, crs=self._crs, bounds=bounds, center=center, dist=dist, size=self._size,
-                                padding=self._padding)
+                                          padding=self._padding, theme=theme_for(self))
         background, clip = self._options
         projection = self._projection
         if background:
@@ -299,8 +301,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         if strokes:
             from ...model.theme.theme import theme_for
 
-            casing = theme_for(self).dimension("map.road_casing")
-            elements.extend(road_elements(strokes, 1.0 / projection.meters_per_unit, casing))
+            elements.extend(road_elements(strokes, 1.0 / projection.meters_per_unit, theme_for(self)))
             self._note_roles([stroke[1] for stroke in strokes])
             first = first or ROAD_ROLES["minor"]
         kinds = sorted({ROLE_LAYERS.get(role, "Data") for role in [*(r for r, _ in drawn), *(s[1] for s in strokes)]},

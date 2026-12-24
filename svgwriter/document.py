@@ -121,6 +121,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  color_scheme: str | None = None, background: bool | PaintLike = None, **kwargs: Any) -> None:
+        from .model.theme.plain import release_plain
         from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme
         from .model.theme.theme import Theme, set_document_theme
@@ -129,6 +130,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             if width is not None or height is not None:
                 raise TypeError("give either size= or width and height, not both")
             width, height = size if isinstance(size, (tuple, list)) and len(size) == 2 else resolve_size(size).lengths  # noqa: PLR2004
+        opened = root is not None
         if root is None:
             if width is not None and height is not None:
                 root = Svg.with_size(width, height, **kwargs)
@@ -144,6 +146,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             set_document_theme(root, self.theme, chosen=False)
         if color_scheme is not None:
             self.color_scheme = color_scheme
+        if opened:
+            release_plain(root)
         self._stack: Stack[Element] = Stack([root])
         attach_cursor(root, self._stack)
         if background is not None and background is not False:

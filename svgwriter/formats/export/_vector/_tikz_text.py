@@ -108,7 +108,7 @@ def text_node(run: TextRun, color: Callable[[Color], str], tex_pt: float) -> str
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.text("Hi", x=2, y=15, font_size=10)
     >>> text_node(text_runs(doc)[0], lambda c: "black", 1.0).split("] at ")[1]
-    '(2,15) {Hi};'
+    '(2,15) {Hi};% font-family: Helvetica'
     """
     matrix = run.matrix
     size = run.size * math.sqrt(abs(matrix.determinant)) / tex_pt

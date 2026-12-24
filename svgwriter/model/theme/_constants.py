@@ -7,7 +7,14 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from ..._internal._constants import ELEVATION_ROLES, ROLE_FILTER_KEY, SCOPE_CLASS_PREFIX, SCOPE_ROLE
+from ..._internal._constants import (
+    ELEVATION_ROLES,
+    INK_ROLE,
+    LETTERING_ROLE,
+    ROLE_FILTER_KEY,
+    SCOPE_CLASS_PREFIX,
+    SCOPE_ROLE,
+)
 
 __all__ = [
     "ABSOLUTE_UNITS",
@@ -73,6 +80,10 @@ __all__ = [
     "PATH_EFFECT_KEY",
     "PATH_EFFECT_LIBRARY",
     "PLAIN_FUNCTIONS",
+    "PLAIN_LINE_TAGS",
+    "PLAIN_PASSED",
+    "PLAIN_ROLES",
+    "PLAIN_TEXT_TAGS",
     "PUNCTUATION",
     "QUOTES",
     "REFERENCE_RE",
@@ -252,3 +263,11 @@ CSS_FILTER_FUNCTIONS: Final = frozenset({"blur", "brightness", "contrast", "drop
 UNSAFE_VALUE_RE: Final = re.compile(r"[{};<>@\x5c]|/\*|\*/|[\x00-\x1f]")
 #: ``extends`` values ending in this name a theme file (relative to the extending file) instead of a registered theme.
 THEME_FILE_SUFFIX = ".toml"
+PLAIN_LINE_TAGS: Final = frozenset({"line", "polyline", "path"})
+"""The elements that take the ``ink`` role when nothing strokes them (paths only while their last subpath is open)."""
+PLAIN_TEXT_TAGS: Final = frozenset({"text", "textArea"})
+"""The elements that take the ``lettering`` role when nothing fills them, and the theme's family when nothing sets one."""
+PLAIN_PASSED: Final = frozenset({"defs", "symbol", "marker", "pattern", "clipPath", "mask", "filter"})
+"""Containers whose content takes its paint from where it is used, so a default paint chosen here could override it."""
+PLAIN_ROLES: Final = {INK_ROLE: "stroke", LETTERING_ROLE: "fill"}
+"""Each role plain content takes while a document is written, with the property it gives."""

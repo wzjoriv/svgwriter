@@ -46,7 +46,9 @@ from ..._internal._constants import (
     COMPONENT_NS_BASE,
     COMPONENT_VERSION,
     DEFAULT_PRECISION,
+    INK_ROLE,
     KEPT_ATTRIBUTES,
+    LETTERING_ROLE,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
     RESHAPED_KEY,
@@ -59,7 +61,6 @@ from ..._internal._constants import (
 )
 from ..._internal._errors import ComponentWarning, UnknownNameError
 from ..._internal._generation import generation, set_generation
-from ..._internal._ink import INK_ROLE
 from ..._internal._lazy import lazy_numpy
 from ..._internal._losses import outside_stacklevel
 from ..._internal._numbers import format_number
@@ -185,8 +186,8 @@ def _text(text: str | None) -> str:
     return " ".join(text.split()) if text else ""
 
 
-_WRITTEN_CLASSES: Final = frozenset({f"{ROLE_CLASS_PREFIX}{INK_ROLE}", f"{ROLE_CLASS_PREFIX}{SCOPE_ROLE}"})
-"""The classes writing gives strokeless lines and theme scopes; write-time defaults, not edits."""
+_WRITTEN_CLASSES: Final = frozenset(f"{ROLE_CLASS_PREFIX}{role}" for role in (INK_ROLE, LETTERING_ROLE, SCOPE_ROLE))
+"""The classes writing gives strokeless lines, unfilled text and theme scopes; write-time defaults, not edits."""
 
 
 def _classes(node: ET.Element) -> tuple[list[str], bool]:

@@ -140,6 +140,9 @@ flood-color = "{palette.foreground}"
 [roles.ink]
 stroke = "{palette.foreground}"
 
+[roles.lettering]
+fill = "{palette.foreground}"
+
 [roles.scope]
 fill = "{palette.foreground}"
 color = "{palette.foreground}"

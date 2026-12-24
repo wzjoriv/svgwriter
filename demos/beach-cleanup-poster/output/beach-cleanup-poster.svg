@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="210mm" height="297mm" viewBox="0 0 210 297" version="1.1">
   <style id="svgwriter-hover" type="text/css">#g1:hover { opacity:0.9 !important }</style>
-  <style id="svgwriter-theme" type="text/css">.role-background { fill:#f6f1e7;stroke:none }
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="beach-cleanup">.role-background { fill:#f6f1e7;stroke:none }
 .role-box { fill:#f8f8f8;stroke:#c9bfae;stroke-width:1px }
 .role-text { fill:#1d2a33;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:4px;font-weight:400 }
 .role-title { fill:#14506b;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:21px;font-weight:700 }
@@ -84,7 +84,7 @@
       <circle cx="5" cy="5" r="5" fill="black" class="role-route-marker"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="210" height="297" class="role-background"/>
+  <rect x="0" y="0" width="210" height="297" data-svgwriter-background="true" class="role-background"/>
   <g>
     <rect x="0" y="0" width="210" height="96" fill="url(#linearGradient1)"/>
     <path d="M206.64 96 Q206.64 93.0216 206.0589 90.1005 Q205.4779 87.1793 204.3381 84.4277 Q203.1983 81.676 201.5436 79.1996 Q199.8889 76.7231 197.7829 74.6171 Q195.6769 72.5111 193.2004 70.8564 Q190.724 69.2017 187.9723 68.0619 Q185.2207 66.9221 182.2995 66.3411 Q179.3784 65.76 176.4 65.76 Q173.4216 65.76 170.5005 66.341 Q167.5793 66.9221 164.8276 68.0619 Q162.076 69.2017 159.5995 70.8564 Q157.1231 72.5111 155.0171 74.6171 Q152.9111 76.7231 151.2563 79.1996 Q149.6017 81.676 148.4619 84.4277 Q147.3221 87.1793 146.7411 90.1005 Q146.16 93.0216 146.16 96 L206.64 96 Z" class="role-glow"/>

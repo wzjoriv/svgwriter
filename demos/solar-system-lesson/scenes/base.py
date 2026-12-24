@@ -26,7 +26,8 @@ class LessonSlide(svg.video.Scene):
         super().__init__()
 
     def build(self, doc: svg.Document) -> None:
-        self.page = doc.rect(0, 0, self.width, self.height).as_role("background")
+        doc.background = True
+        self.page = doc.background
         doc += starfield(self.page)
         self.header = self.heading(self.title, self.subtitle)
         self.header.place(self.page.top_left + (MARGIN, self.heading_top), at="top_left")

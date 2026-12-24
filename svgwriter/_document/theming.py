@@ -10,8 +10,6 @@ from typing import TYPE_CHECKING
 
 from .._internal._follow import holding
 from .._internal._hover import hover_sheet
-from .._internal._ink import default_ink
-from .._internal._typography._default_family import default_family
 from .._internal._typography._embedded import document_fonts
 from ..model.attributes.rules import set_class_rules
 from ..model.elements.core import follow_strokes, refresh_shared
@@ -95,6 +93,7 @@ class Theming:
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
         from ..model.layout import settle
+        from ..model.theme.plain import plain_fonts, plain_ink
         from ..model.theme.sheet import applied, role_rules
         from ..model.theme.theme import block_scopes
 
@@ -107,10 +106,11 @@ class Theming:
             if shown is not self._theme:
                 set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
             try:
-                with (document_fonts(self.root), default_ink(self.root, shown), applied(self._theme, self.root, scheme),
-                      default_family(self.root), hover_sheet(self.root, shown)):
+                with (document_fonts(self.root), plain_ink(self.root, shown) as in_order,
+                      applied(self._theme, self.root, scheme), hover_sheet(self.root, shown)):
                     settle(self.root)
-                    with self._sized():
+                    in_order()
+                    with plain_fonts(self.root), self._sized():
                         yield
             finally:
                 if shown is not self._theme:

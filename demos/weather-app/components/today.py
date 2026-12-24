@@ -7,7 +7,7 @@ from .phone import SCREEN
 
 HOURS = 6
 """Hours the strip shows."""
-HERO = 116
+HERO = 92
 """Size of the big icon."""
 STREAKS = ((0.1, 0.0), (0.5, 0.35), (0.9, 0.7), (0.3, 0.55), (0.7, 0.2))
 """Where each falling streak of the big icon starts across its drops, and its phase in the loop."""
@@ -65,6 +65,6 @@ def today(info: dict[str, str], hours: list[dict[str, str]], *, low: str, high: 
                      detail("UV index", info["uv"], info["uv_note"], width=side),
                      detail("Sunset", info["sunset"], f"Sunrise {info['sunrise']}", width=side), columns=2, gap=12)
     content = svg.VStack(header, hero, svg.text(info["outlook"], font_size=14)
-                         .as_role("screen.muted"), strip, tiles, gap=14, align="center", width=width,
-                         padding=(64, 20, 0, 20))
+                         .as_role("screen.muted"), strip, tiles, gap=8, align="center", width=width,
+                         padding=(48, 20, 0, 20))
     return content, streaks

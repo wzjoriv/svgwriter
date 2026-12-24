@@ -308,7 +308,7 @@ def test_latin_text_with_accents_and_symbols_stays_a_node() -> None:
     doc = _doc()
     doc.text("Café – 5 € “ok”", x=5, y=40, font_size=12)
     (node,) = [line for line in str(doc.export("tikz")).splitlines() if "\\node" in line]
-    assert node.endswith("{Café – 5 € “ok”};")
+    assert node.endswith("{Café – 5 € “ok”};% font-family: Helvetica")
 
 
 def test_text_keeps_its_place_in_the_paint_order() -> None:
