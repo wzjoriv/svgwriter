@@ -149,3 +149,14 @@ def test_world_boxes_and_points_follow_ancestors_and_layouts() -> None:
     for old in ("bounds", "world_bounds", "world_point"):
         with pytest.raises(AttributeError, match="is gone; use .*bbox"):
             getattr(right, old)
+
+
+@pytest.mark.parametrize("make", [lambda: scene3d.Stack3D(scene3d.box()), lambda: scene3d.Grid3D(scene3d.box(), columns=1),
+                                  lambda: scene3d.Arc3D(scene3d.box())])
+def test_assigning_align_names_align_items_and_keeps_the_method(make):
+    layout = make()
+    with pytest.raises(AttributeError, match="stored as align_items: assign align_items"):
+        layout.align = "end"
+    assert callable(layout.align)
+    layout.align_items = "end"
+    assert layout.align_items == "end"

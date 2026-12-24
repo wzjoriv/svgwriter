@@ -587,6 +587,11 @@ ATTRIBUTE_TABLE = str.maketrans(
 
 NON_CONTENT: Final = frozenset({"defs", "style", "title", "desc", "metadata", "namedview"})
 
+PAGE_BACKGROUND_KEY: Final = "data-svgwriter-background"
+"""The attribute marking a document's :attr:`~svgwriter.Document.background` rect, so it is found again on reopen."""
+PAGE_BACKGROUND_ROLE: Final = "background"
+"""The theme role ``Document(background=True)`` paints the page with."""
+
 BOLD_WEIGHT: Final = 700
 DEFAULT_FAMILY: Final = "sans-serif"
 FONT_CACHE: Final = 64

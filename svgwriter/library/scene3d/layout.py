@@ -100,6 +100,12 @@ class Layout3D(Group3D):
         for child in children:
             self.add(child)
 
+    def __setattr__(self, name: str, value: Any) -> None:
+        if name == "align":
+            raise AttributeError(f"{type(self).__name__}.align is the align() method; the align= argument is stored "
+                                 "as align_items: assign align_items instead", name=name, obj=self)
+        super().__setattr__(name, value)
+
     @property
     def align_items(self) -> Align:
         """Where each child sits in its room: ``"start"``, ``"center"`` or ``"end"`` (the ``align=`` argument).

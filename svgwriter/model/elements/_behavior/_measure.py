@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast, overload
 
-from ...._internal._constants import DEFAULT_MITER_LIMIT
+from ...._internal._constants import DEFAULT_MITER_LIMIT, MATRIX_3D
 from ...._internal._frames import spaced_box
 from ...._internal._page import to_page
 from ...._internal._providers import provider
@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
     from ....types import Cap, Join, LengthLike, PointLike, PointsLike
     from ...pathdata.data import PathData
+    from ...units.angles import Angle
     from ..shapes import Path
     from ._geometry import PathOperand
 
@@ -374,6 +375,73 @@ class Measurement(_Host):
         from ....ops.measure import normal_at_length
 
         return normal_at_length(cast("PathOperand", self), distance)
+
+    def at_angle(self, degrees: float | Angle | str, *, about: PointLike | None = None) -> Point:
+        """The point of the outline at an angle from the center: where a ray from there leaves the shape.
+
+        Unlike :meth:`at`, which walks the outline by length, this aims: ``at_angle(-90)`` is the top of a
+        circle and ``at_angle(45)`` the point down and to the right, on any shape. On a turned or scaled shape
+        the ray is aimed on the page, from the center the shape turns about.
+
+        Parameters
+        ----------
+        degrees : float, Angle or str
+            The ray's direction (numbers are degrees): 0 points right, 90 down the page, as :meth:`rotate`
+            turns.
+        about : (float, float), optional
+            Where the ray starts, in parent coordinates (a point read from another element converts from its
+            space). Defaults to None, the center of the element's own box.
+
+        Returns
+        -------
+        Point
+            The point in parent coordinates; on an outline the ray crosses several times (a star, a ring), the
+            last crossing.
+
+        Raises
+        ------
+        ValueError
+            If the ray misses the outline.
+
+        See Also
+        --------
+        at : The point a fraction of the way along the outline.
+        svgwriter.model.pathdata.PathData.at_angle : The same on path data.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.circle(50, 50, 20).at_angle(-90)
+        Point(x=50.0, y=30.0)
+        >>> svg.ellipse(0, 0, 40, 10).at_angle(90)
+        Point(x=0.0, y=10.0)
+        >>> svg.rect(0, 0, 100, 40).at_angle(45)
+        Point(x=70.0, y=40.0)
+
+        Hang labels around a hub, each where its spoke leaves the shape:
+
+        >>> hub = svg.circle(0, 0, 30)
+        >>> [tuple(round(v, 3) for v in hub.at_angle(a)) for a in (0, 120, 240)]
+        [(30.0, 0.0), (-15.0, 25.981), (-15.0, -25.981)]
+        """
+        from ...._internal._frames import convert
+
+        outline = self.outline()
+        if about is not None:
+            point = convert(about, self.parent)  # type: ignore[attr-defined]
+            origin = Point(float(point[0]), float(point[1]))
+        else:
+            origin = self._ray_origin(outline)
+        return outline.at_angle(degrees, about=origin)
+
+    def _ray_origin(self, outline: PathData) -> Point:
+        """The center of the element's own box where it is drawn: the point it turns about by default."""
+        space = self.__dict__.get(MATRIX_3D)
+        box = self.local_bbox  # type: ignore[attr-defined]
+        if box is None or (space is not None and not space.is_affine):
+            drawn = outline.bbox
+            return drawn.center if drawn is not None else Point(0.0, 0.0)
+        return self.matrix.map(*box.center)  # type: ignore[attr-defined, no-any-return]
 
     def frame_at_length(self, distance: float) -> PathFrame:
         """The point, direction of travel, normal and angle *distance* along the outline (skia).

@@ -248,8 +248,7 @@ bold = svg.themes.get("default").replace(roles={
     "title": {"effect": {"name": "long_shadow", "length": 4}},
     "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
-doc = svg.Document(260, 110, theme=bold)
-doc.rect(0, 0, 260, 110).as_role("background")
+doc = svg.Document(260, 110, theme=bold, background=True)
 doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
 doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
@@ -315,8 +314,7 @@ cursive`) and a faint dashed grid.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(420, 260, theme="sketch")
-doc.rect(0, 0, 420, 260).as_role("background")
+doc = svg.Document(420, 260, theme="sketch", background=True)
 for x in range(20, 420, 40):
     doc.line(x, 0, x, 260).as_role("grid")
 doc.text("Hand-drawn plan", x=24, y=40).as_role("title")
@@ -349,8 +347,7 @@ banner = svg.themes.get("default").dark.replace(roles={
     "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
     "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
 })
-doc = svg.Document(260, 120, theme=banner)
-doc.rect(0, 0, 260, 120).as_role("background")
+doc = svg.Document(260, 120, theme=banner, background=True)
 doc.rect(16, 16, 110, 88).as_role("banner")
 doc.rect(140, 16, 104, 88).as_role("panel")
 doc
@@ -370,8 +367,7 @@ when it is written. A gradient made outside any `with theme:` block is dark in a
 import svgwriter as svg
 
 paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
-doc = svg.Document(200, 80, color_scheme="dark")
-doc.rect(0, 0, 200, 80).as_role("background")
+doc = svg.Document(200, 80, color_scheme="dark", background=True)
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
 doc
 ```

@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
-from .._internal._constants import NON_CONTENT
+from .._internal._constants import NON_CONTENT, PAGE_BACKGROUND_KEY
 from .._internal._editor import by_label
 from .._internal._typing import Self
 from ..model.elements.core import Element
@@ -33,10 +33,10 @@ class Access:
         return self
 
     def _content(self) -> list[Element]:
-        return [c for c in self.root if c.tag not in NON_CONTENT]
+        return [c for c in self.root if c.tag not in NON_CONTENT and PAGE_BACKGROUND_KEY not in c.attributes]
 
     def __iter__(self) -> Iterator[Element]:
-        """Top-level content elements (``<defs>``, ``<style>``, ``<title>``, ``<desc>`` skipped).
+        """Top-level content elements (``<defs>``, ``<style>``, ``<title>``, ``<desc>`` and the page :attr:`background` skipped).
 
         Use ``doc.root.iter()`` to walk the whole tree.
         """

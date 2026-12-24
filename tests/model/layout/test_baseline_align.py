@@ -44,4 +44,4 @@ def test_columns_cannot_align_to_a_baseline() -> None:
 
 def test_unknown_alignment_names_baseline() -> None:
     with pytest.raises(ValueError, match="baseline"):
-        svg.HStack(align="middle")
+        svg.HStack(align="upper")  # type: ignore[arg-type]

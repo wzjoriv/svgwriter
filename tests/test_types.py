@@ -329,7 +329,7 @@ SWEEP = [
     ('svg.text("a", text_anchor="midle")', None),
     ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
     ('svg.text("a", font_family=svg.Document(1, 1).theme.fonts.family)', ""),
-    ('svg.rect(0, 0, 1, 1).below(dot, align="middle")', None),
+    ('svg.rect(0, 0, 1, 1).below(dot, align="upper")', None),
     ('svg.HStack(dot, justify="between")', None),
     ('svg.Document(1, 1).export("png")', ""),
     ('reveal_type(svg.filters.get("blur")())', '"Filter"'),
