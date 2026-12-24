@@ -41,18 +41,20 @@ from ._constants import (
     SIDE_KEYS,
 )
 from ._cycles import Resolving
+from ._data import check_data, data_value, flat_data
 from ._files import ThemeFiles
 from ._keys import ThemeKeys
 from ._motion import motion_defaults, motion_of
+from ._palette import dotted_tables, flat_palette, merged_sources
 from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
 from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
 from ._validate import renamed_role, role_hint
-from .data import ThemeData, check_data, data_value, flat_data
+from .data import ThemeData
 from .fonts import Fonts
-from .palette import Palette, dotted_tables, flat_palette, merged_sources
+from .palette import Palette
 
 if TYPE_CHECKING:
     from ...types import FontStyle, FontWeight, PaletteSource, RoleSource, StyleLike

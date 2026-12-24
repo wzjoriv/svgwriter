@@ -59,7 +59,7 @@ def _reference(theme: Theme, where: str, path: str) -> object:
 
         return reference_lookup(theme, where)(path)
     if path in theme._data_sources:
-        from .data import data_reference
+        from ._data import data_reference
 
         return data_reference(theme, path)
     raise ThemeError(f"{where}: unknown reference {{{path}}}; use {{palette.name}}, {{fonts.name}}, "

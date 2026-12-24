@@ -127,7 +127,7 @@ def _read(checker: _Checker, section: str, table: Mapping[str, Any],
 
 def _own_keys(checker: _Checker, table: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
     """The tables of your own as dotted keys, each invalid key reported and left out."""
-    from .data import flat_data
+    from ._data import flat_data
 
     flat: dict[str, Any] = {}
     for key, value in table.items():
@@ -166,6 +166,7 @@ def _table(checker: _Checker, data: Mapping[str, Any], key: str) -> Mapping[str,
 
 def check_file(path: PathLike) -> list[Problem]:
     """Every problem of the theme file at *path*; see :meth:`Theme.check <svgwriter.Theme.check>`."""
+    from ._palette import flat_palette
     from ._resolve import resolve_role
     from ._standard import flat_table, standard
     from ._toml_read import (
@@ -179,7 +180,6 @@ def check_file(path: PathLike) -> list[Problem]:
         theme_from_data,
         typo_hint,
     )
-    from .palette import flat_palette
 
     file = Path(os.fspath(path))
     try:

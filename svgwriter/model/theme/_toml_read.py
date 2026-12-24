@@ -302,7 +302,7 @@ def typo_hint(key: str, value: object) -> str:
 
 def read_data(table: Mapping[str, Any]) -> dict[str, object]:
     """The tables and keys of your own of a file, as dotted keys to values: text, numbers, true or false, lists."""
-    from .data import flat_data
+    from ._data import flat_data
 
     return {key: read_data_value(key, value) for key, value in flat_data(table).items()}
 
@@ -334,8 +334,8 @@ def _typed_value(where: str, value: object) -> object:
 def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> dict[str, Any]:
     """The ``palette``, ``fonts``, ``roles``, ``motion`` and ``dimensions`` tables of *data* as ``Theme.replace``
     keywords."""
+    from ._palette import flat_palette
     from ._standard import flat_table
-    from .palette import flat_palette
 
     try:
         return {

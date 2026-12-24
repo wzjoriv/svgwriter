@@ -62,7 +62,7 @@ def reference_lookup(theme: Theme, where: str, local: tuple[str, Callable[[str],
                                  "tables that uses dimensions")
             raise ThemeError(f"{where}: unknown reference {{{path}}}{_close(path, [f'{section}.{k}' for k in values])}")
         if path in theme._data_sources:
-            from .data import data_reference
+            from ._data import data_reference
 
             return data_reference(theme, path)
         raise ThemeError(f"{where}: unknown reference {{{path}}}{_close(path, list(theme._data_sources))}")
