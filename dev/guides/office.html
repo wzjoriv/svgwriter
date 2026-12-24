@@ -494,10 +494,30 @@
         <article role="main" id="furo-main-content">
           <section id="office-files">
 <span id="powerpoint-word-and-excel"></span><h1>PowerPoint, Word and Excel<a class="headerlink" href="#office-files" title="Link to this heading">¶</a></h1>
-<p>Write a drawing or a deck of drawings as native, editable Office shapes, text boxes, equations and slide effects,
-and read slides, Word documents and Excel sheets back as drawings. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> adds the three formats;
-without the extra they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command. Filters and masks become pictures
-(see <a class="reference internal" href="export.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Pictures where an effect has no shape</span></a>).</p>
+<p>Save a drawing as a <code class="docutils literal notranslate"><span class="pre">.pptx</span></code>, <code class="docutils literal notranslate"><span class="pre">.docx</span></code> or <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> file and it opens in Office as shapes, text boxes and
+connectors you can edit, not as a picture. Opening those files gives a drawing back:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Quarterly"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+<span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">arrow</span><span class="p">())</span>   <span class="c1"># a connector glued to both</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.pptx"</span><span class="p">)</span>                  <span class="c1"># one slide</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.docx"</span><span class="p">)</span>                  <span class="c1"># shapes floating in a Word page</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.xlsx"</span><span class="p">)</span>                  <span class="c1"># shapes on the first sheet</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.pptx"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-office-0-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> adds the three formats; without the extra they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code>
+that names the install command. The writers take two options: filters and masks have no Office shape, so
+an element with one is drawn as a picture at <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> (192 by default), or kept as shapes without the effect
+with <code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> (see <a class="reference internal" href="export.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Pictures where an effect has no shape</span></a>).
+What each Office format keeps of every feature is in the <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">export guide’s table</span></a>,
+and a list of documents makes a deck (<a class="reference internal" href="export.html#pages-and-slides"><span class="std std-ref">Pages and slides</span></a>).</p>
 <section id="powerpoint">
 <h2>PowerPoint<a class="headerlink" href="#powerpoint" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code> gets one slide per drawing (a list gives a deck), each outline an editable PowerPoint shape
@@ -514,8 +534,10 @@ glued to the shapes at their ends and kept in drawing order; their arrowheads, d
 PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line’s color,
 and other markers are drawn as shapes. Horizontal and vertical guides become the slide’s guides, with
 their labels and colors.</p>
-<p>Reading a deck gives the shapes, pictures, text boxes and effects of a slide (<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;deck.pptx&quot;,</span> <span class="pre">slide=2)</span></code>) as native SVG elements and
-presets, with the same paints and links. Groups come back as groups (moved, resized, turned and
+<p>Reading a deck gives the shapes, pictures, text boxes and effects of a slide as native SVG elements and
+presets, with the same paints and links. <code class="docutils literal notranslate"><span class="pre">slide=</span></code> picks one, counted from 0 (the first by default);
+<code class="docutils literal notranslate"><span class="pre">svg.Document.open_all(&quot;deck.pptx&quot;)</span></code> reads every slide, and a slide past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>
+(<code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">deck</span> <span class="pre">has</span> <span class="pre">2</span> <span class="pre">slides,</span> <span class="pre">not</span> <span class="pre">slide</span> <span class="pre">2</span></code>). Groups come back as groups (moved, resized, turned and
 flipped as PowerPoint shows them), shapes keep their flips, names (as <code class="docutils literal notranslate"><span class="pre">label</span></code>), titles, alt text and
 hidden state, and freeforms keep their arcs and PowerPoint’s even-odd fill.</p>
 <p>Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
@@ -539,20 +561,20 @@ keeps text you can edit and reflow in PowerPoint:</p>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Reef fish gather where the current brings plankton past the coral heads."</span><span class="p">,</span>
-                      <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+                      <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pptx"</span><span class="p">)</span>   <span class="c1"># one wrapping text box, 8 px insets</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-office-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-office-1-0.svg" />
 </figure>
 </section>
 <section id="word">
 <h2>Word<a class="headerlink" href="#word" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">.docx</span></code> gets the drawing as native Word shapes floating in one paragraph as tall as the drawing,
 with the same outlines, paints, text outlines, pictures, names, alt text and links as the PowerPoint
-export. A drawing wider or taller than the page’s text area gets a page that fits it (landscape when
+export. A list of documents is not a Word format: save each drawing on its own. A drawing wider or taller than the page’s text area gets a page that fits it (landscape when
 it is wider than tall).</p>
 <p>Reading a Word file gives paragraphs, headings (<code class="docutils literal notranslate"><span class="pre">Title</span></code>, <code class="docutils literal notranslate"><span class="pre">Heading</span> <span class="pre">1</span></code>-<code class="docutils literal notranslate"><span class="pre">6</span></code>), bulleted and numbered lists and line breaks laid out top to
 bottom like Markdown, with each run’s bold, italics, underline, strike-through, size, color and
@@ -570,8 +592,10 @@ pictures, equations, links and named groups as a PowerPoint slide, gathered in o
 cell A1 at the drawing’s natural size. Slide effects and guides have no place on a sheet and are left
 out (and reported).</p>
 <p>Reading a workbook gives the shapes, pictures and text boxes drawn on a sheet
-(<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;book.xlsx&quot;,</span> <span class="pre">sheet=1)</span></code>), read as from a slide and placed by their cell anchors
-with the sheet’s column widths and row heights. Cell values are not read.</p>
+(<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;book.xlsx&quot;,</span> <span class="pre">sheet=1)</span></code>, counted from 0; a sheet past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>), read
+as from a slide and placed by their cell anchors with the sheet’s column widths and row heights. Cell values
+are not read; for a chart of cell data, read the cells with a spreadsheet library and draw it with
+<a class="reference internal" href="charts.html"><span class="doc">Charts</span></a>.</p>
 </section>
 <section id="equations">
 <h2>Equations<a class="headerlink" href="#equations" title="Link to this heading">¶</a></h2>
@@ -587,13 +611,13 @@ comes back as its characters.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">slide</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">slide</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\int_0^1 x^2\,dx = \frac</span><span class="si">{1}{3}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">slide</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\int_0^1 x^2\,dx = \frac</span><span class="si">{1}{3}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">slide</span><span class="p">)</span>
 <span class="n">slide</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"formula.pptx"</span><span class="p">)</span>      <span class="c1"># an editable equation, not shapes</span>
 <span class="n">slide</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-office-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-office-2-0.svg" />
 </figure>
 </section>
 <section id="slide-effects">

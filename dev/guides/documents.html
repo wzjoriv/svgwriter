@@ -519,6 +519,33 @@ connect its elements, and read or write it as SVG text. Showing a drawing while 
 <p><code class="docutils literal notranslate"><span class="pre">doc.width</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.height</span></code> read and set the canvas size (a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> that matched the old size follows,
 so the drawing keeps its scale), and <code class="docutils literal notranslate"><span class="pre">doc.clone()</span></code> is an independent copy with its definitions, theme and
 metadata.</p>
+<section id="where-new-elements-go">
+<h3>Where new elements go<a class="headerlink" href="#where-new-elements-go" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code> and the other shortcuts add to the insertion point, <code class="docutils literal notranslate"><span class="pre">doc.current</span></code>: the root, or the
+innermost container opened with <code class="docutils literal notranslate"><span class="pre">with</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.group(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.layer(...)</span></code> open one they make;
+<code class="docutils literal notranslate"><span class="pre">doc.nest(element)</span></code> adds any container (a link, a layout, a group you built) and opens it the same way.
+<code class="docutils literal notranslate"><span class="pre">svg.Document.writing(path,</span> <span class="pre">width=...,</span> <span class="pre">height=...)</span></code> builds a document in a block and saves it when the
+block ends:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">writing</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">badge</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">badge</span><span class="o">.</span><span class="n">nest</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">))</span> <span class="k">as</span> <span class="n">link</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">current</span> <span class="ow">is</span> <span class="n">link</span><span class="p">)</span>                  <span class="c1"># True: shortcuts now go into the link</span>
+        <span class="n">ring</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+    <span class="n">badge</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>        <span class="c1"># back at the root</span>
+<span class="n">badge</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
+  <a xlink:href="https://example.com">
+    <circle cx="30" cy="30" r="20" fill="gold"/>
+  </a>
+  <text transform="translate(58.6875 35.4258)">Docs</text>
+</svg>
+</div></figure>
+</section>
 <section id="short-forms">
 <h3>Short forms<a class="headerlink" href="#short-forms" title="Link to this heading">¶</a></h3>
 <p>The number of positional numbers decides what they mean, and a shape without a position sits at the origin:
@@ -535,7 +562,7 @@ other containers; a wrong count raises a <code class="docutils literal notransla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-2-0.svg" />
 </figure>
 </section>
 <section id="shared-attributes">
@@ -555,7 +582,7 @@ alone. <code class="docutils literal notranslate"><span class="pre">svg.types.St
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-3-0.svg" />
 </figure>
 </section>
 </section>
@@ -599,7 +626,7 @@ rect
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
 </figure>
 </section>
 <section id="removing">
@@ -618,7 +645,7 @@ parent’s side. The element still exists, so you can add it somewhere else.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
 </figure>
 </section>
 <section id="drawing-order">
@@ -647,7 +674,7 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
 </figure>
 <p>Each new circle covers the one before it, and all three cover the label. Reorder them:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">z_index</span> <span class="o">=</span> <span class="mi">1</span>                         <span class="c1"># the gold circle (doc[0] is the label): in front of the others</span>
@@ -657,7 +684,7 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
 </figure>
 <p>A few things stay put: text nodes, and children that are not drawn (<code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code>), so <code class="docutils literal notranslate"><span class="pre">to_back()</span></code> never moves anything in front of the definitions. In a layout
@@ -677,10 +704,28 @@ references them is in the document:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">doc.define(gradient)</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.defs</span> <span class="pre">+=</span></code> add a definition without drawing it. <code class="docutils literal notranslate"><span class="pre">doc.add(gradient)</span></code> (or a
-filter, pattern or marker) draws a small sample that uses it, which is what a notebook shows for one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.define(gradient)</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.defs</span> <span class="pre">+=</span></code> add a definition without drawing it, giving it an id.
+<code class="docutils literal notranslate"><span class="pre">doc.linear_gradient(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.radial_gradient(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.clip_path(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.symbol(...)</span></code> build
+one straight into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.add(gradient)</span></code> (or a filter, pattern or marker) draws a small sample
+that uses it, which is what a notebook shows for one.</p>
+<p>A shape defined once can be drawn many times with <code class="docutils literal notranslate"><span class="pre">doc.use(shape,</span> <span class="pre">point,</span> <span class="pre">**attributes)</span></code>: each <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code>
+shows the definition, moved and painted on its own, and editing the definition changes every copy. The
+copies place like any element:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">row</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" />
+</figure>
+<p>A fill on a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> paints its copy where the definition leaves the fill open; a value set on the
+definition itself wins for every copy (<a class="reference internal" href="themes.html#element-values-beat-roles"><span class="std std-ref">Element values beat roles</span></a>).</p>
 </section>
 <section id="sharing-between-documents">
 <h2>Sharing between documents<a class="headerlink" href="#sharing-between-documents" title="Link to this heading">¶</a></h2>
@@ -698,13 +743,13 @@ Drawn elements live in one place: adding a shape that is already in another docu
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-10-0.svg" />
 </figure>
 </section>
 <section id="auto-size">
 <h2>Auto-size<a class="headerlink" href="#auto-size" title="Link to this heading">¶</a></h2>
 <p>A document created without a size takes it from its content whenever it is written, rendered or
-displayed; <code class="docutils literal notranslate"><span class="pre">fit_to_content()</span></code> makes that permanent.</p>
+displayed (<code class="docutils literal notranslate"><span class="pre">doc.auto_size</span></code> is then <code class="docutils literal notranslate"><span class="pre">True</span></code>); <code class="docutils literal notranslate"><span class="pre">fit_to_content()</span></code> makes that permanent.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
@@ -715,7 +760,7 @@ displayed; <code class="docutils literal notranslate"><span class="pre">fit_to_c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-9-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-11-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">content_bbox()</span></code> is the painted bounds: strokes, markers and effects included, as the canvas needs.
@@ -743,7 +788,7 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-13-0.svg" />
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
 </section>
@@ -761,7 +806,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -777,9 +822,42 @@ make a file’s styling uniform before saving.</p>
 teal
 </pre></div>
 </div>
+<section id="stylesheets">
+<h3>Stylesheets<a class="headerlink" href="#stylesheets" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.add_style(css)</span></code> adds a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet near the top of the document, and <code class="docutils literal notranslate"><span class="pre">class_=</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">el.classes</span></code>) puts elements in its classes. Rendering and every export apply it, so a class styles a
+PNG, a PDF or a slide the same as the SVG:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">add_style</span><span class="p">(</span><span class="s2">".accent { fill: crimson } .quiet { fill: #cbd5e1 }"</span><span class="p">)</span>
+<span class="n">dot</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">class_</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="n">sheet</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">class_</span><span class="o">=</span><span class="s2">"quiet"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">dot</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dot</span><span class="o">.</span><span class="n">computed</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">))</span>                    <span class="c1"># crimson, from the sheet</span>
+<span class="n">sheet</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>crimson
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-documents-16-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Colors that follow a theme are better written as roles (<code class="docutils literal notranslate"><span class="pre">.as_role(&quot;accent&quot;)</span></code>), which the theme turns
+into a stylesheet of its own (<a class="reference internal" href="themes.html"><span class="doc">Themes</span></a>).</p>
+</section>
+<section id="title-and-description">
+<h3>Title and description<a class="headerlink" href="#title-and-description" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">doc.accessible_title(&quot;...&quot;)</span></code> adds the <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> that screen readers announce and browsers show as a
+tooltip, and <code class="docutils literal notranslate"><span class="pre">doc.accessible_description(&quot;...&quot;)</span></code> a <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> with a longer text. Exports carry them: they
+become the PDF’s title and subject, the PowerPoint file’s title and comments, and the page title of an HTML
+file. <code class="docutils literal notranslate"><span class="pre">doc.title(&quot;...&quot;)</span></code> is different: visible title text styled by the theme (<a class="reference internal" href="text.html"><span class="doc">Text</span></a>).</p>
+</section>
 </section>
 <section id="parsing-and-writing">
 <h2>Parsing and writing<a class="headerlink" href="#parsing-and-writing" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_string()</span></code> is the SVG text and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_string(text)</span></code> reads it back (any format it
+recognizes, in fact; see <a class="reference internal" href="export.html#opening-files-how-the-format-is-chosen"><span class="std std-ref">Opening files</span></a>).
+<code class="docutils literal notranslate"><span class="pre">doc.save(path)</span></code> writes a file and <code class="docutils literal notranslate"><span class="pre">svg.Document.open(path)</span></code> reads one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
 <span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">,</span> <span class="n">pretty</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -787,8 +865,10 @@ teal
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
 </figure>
+<p><a class="reference internal" href="export.html#svg-files"><span class="std std-ref">SVG files</span></a> lists every writing option (<code class="docutils literal notranslate"><span class="pre">pretty</span></code>, <code class="docutils literal notranslate"><span class="pre">precision</span></code>, <code class="docutils literal notranslate"><span class="pre">plain</span></code>, …) and the
+reading options (<code class="docutils literal notranslate"><span class="pre">strictness</span></code>, <code class="docutils literal notranslate"><span class="pre">plain</span></code>, <code class="docutils literal notranslate"><span class="pre">theme</span></code>).</p>
 </section>
 <section id="layers">
 <h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
@@ -816,7 +896,7 @@ True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
 </figure>
 <p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds these properties:
@@ -838,7 +918,7 @@ their layers as <code class="docutils literal notranslate"><span class="pre">Lay
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-16-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-documents-19-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
@@ -873,7 +953,7 @@ formats leave them out.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" />
 </figure>
 </section>
 <section id="connectors">
@@ -915,7 +995,7 @@ ends when they are the line’s color, and other markers stay shapes of their ow
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-21-0.svg" />
 </figure>
 </section>
 <section id="links">
@@ -1030,6 +1110,7 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
             <ul>
 <li><a class="reference internal" href="#">Build and edit documents</a><ul>
 <li><a class="reference internal" href="#building">Building</a><ul>
+<li><a class="reference internal" href="#where-new-elements-go">Where new elements go</a></li>
 <li><a class="reference internal" href="#short-forms">Short forms</a></li>
 <li><a class="reference internal" href="#shared-attributes">Shared attributes</a></li>
 </ul>
@@ -1041,7 +1122,11 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
 <li><a class="reference internal" href="#sharing-between-documents">Sharing between documents</a></li>
 <li><a class="reference internal" href="#auto-size">Auto-size</a></li>
 <li><a class="reference internal" href="#documents-inside-documents">Documents inside documents</a></li>
-<li><a class="reference internal" href="#attributes">Attributes</a></li>
+<li><a class="reference internal" href="#attributes">Attributes</a><ul>
+<li><a class="reference internal" href="#stylesheets">Stylesheets</a></li>
+<li><a class="reference internal" href="#title-and-description">Title and description</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>
 <li><a class="reference internal" href="#layers">Layers</a></li>
 <li><a class="reference internal" href="#guides">Guides</a></li>

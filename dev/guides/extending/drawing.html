@@ -548,6 +548,49 @@
   <text x="5" y="55" font-family="Brand Serif">Brand</text>
 </svg>
 </div></figure>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Registered as</p></th>
+<th class="head"><p>Used as</p></th>
+<th class="head"><p>More</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>shape</p></td>
+<td><p>a function returning an element</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape.get(name)(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">draw</span> <span class="pre">NAME</span></code></p></td>
+<td><p><a class="reference internal" href="../paths.html#several-shapes-in-one-path"><span class="std std-ref">Several shapes in one path</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>size</p></td>
+<td><p>a name, width and height</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(size=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code>, a project’s <code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p><a class="reference internal" href="../export.html#page-sizes"><span class="std std-ref">Page sizes</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>pattern</p></td>
+<td><p>a function of keyword options returning an <code class="docutils literal notranslate"><span class="pre">svg.Pattern</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.patterns.&lt;name&gt;(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code></p></td>
+<td><p><a class="reference internal" href="../presets.html#your-own-pattern"><span class="std std-ref">Your own pattern</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>interaction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;(...)</span></code></p></td>
+<td><p><a class="reference internal" href="../animation.html#started-by-a-click-or-hover"><span class="std std-ref">Started by a click or hover</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>font</p></td>
+<td><p>a file, folder or bytes, with <code class="docutils literal notranslate"><span class="pre">name=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">font_family=name</span></code>; it returns the families it added</p></td>
+<td><p><a class="reference internal" href="../text.html#registering-fonts-by-name"><span class="std std-ref">Registering fonts by name</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>theme</p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Document(theme=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes.get(name)</span></code></p></td>
+<td><p><a class="reference internal" href="#themes">Themes</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <section id="element-classes">
 <h2>Element classes<a class="headerlink" href="#element-classes" title="Link to this heading">¶</a></h2>
 <p>A component or a new element subclasses an element class (see <a class="reference internal" href="../components.html"><span class="doc">Reusable components</span></a>). These class-level

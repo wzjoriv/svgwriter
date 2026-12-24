@@ -12,5 +12,4 @@
   <circle cx="80" cy="25" r="15" fill="navy" stroke="black" stroke-width="2"/>
   <circle cx="120" cy="25" r="15" fill="tomato" stroke="none" stroke-width="2"/>
   <rect x="150" y="10" width="30" height="30" stroke="black" stroke-width="2"/>
-  <rect id="s231183_logo" x="150" y="68" width="40" height="24" fill="tomato"/>
 </svg>

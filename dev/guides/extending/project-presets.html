@@ -494,27 +494,55 @@
         <article role="main" id="furo-main-content">
           <section id="project-presets">
 <h1>Project presets<a class="headerlink" href="#project-presets" title="Link to this heading">¶</a></h1>
-<p>A project preset is a starter folder that <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span> <span class="pre">NAME</span></code> copies; see
-<a class="reference internal" href="../projects.html"><span class="doc">Projects: a folder per design</span></a> for what a project holds.</p>
+<p>A project preset is a starter folder that <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span> <span class="pre">NAME</span></code> copies, so a team can start every
+design from its own layout, theme and components; see <a class="reference internal" href="../projects.html"><span class="doc">Projects: a folder per design</span></a> for what a project holds and the
+presets that come built in. Register a folder with <code class="docutils literal notranslate"><span class="pre">svg.Project.Preset(name,</span> <span class="pre">description,</span> <span class="pre">folder)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">extends=</span></code> lays it over another preset, so the folder holds only what differs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"badge-preset"</span><span class="p">)</span>
 <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"# {{ project_name }}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A round badge"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"badge"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">presets</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"svgwriter.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'[project]</span><span class="se">\n</span><span class="s1">name = "{{ project_name }}"</span><span class="se">\n</span><span class="s1">size = "icon"</span><span class="se">\n</span><span class="s1">'</span>
+                                       <span class="s1">'[outputs]</span><span class="se">\n</span><span class="s1">formats = ["svg", "png"]</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"# {{ project_name }}</span><span class="se">\n\n</span><span class="s2">Started from the {{ preset }} preset.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A 512 x 512 app icon"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
+
+<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-badge"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>      <span class="c1"># svgwriter new my-badge --preset badge</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">badge</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">badge</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['.gitignore', 'README.md', 'animations', 'assets', 'components', 'main.py', 'svgwriter.toml', 'theme.toml']
+# my-badge
+
+Started from the badge preset.
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Preset(name='badge',
-       description='A round badge',
+       description='A 512 x 512 app icon',
        directory=PosixPath('badge-preset'),
        extends='blank')
+</pre></div>
+</div>
+<p>The new project gets the <code class="docutils literal notranslate"><span class="pre">blank</span></code> preset’s files (<code class="docutils literal notranslate"><span class="pre">main.py</span></code>, <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">components/</span></code>, …) with the
+badge’s <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">README.md</span></code> over them. In a preset folder:</p>
+<ul class="simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">-tpl</span></code> suffix is dropped from file names (<code class="docutils literal notranslate"><span class="pre">main.py-tpl</span></code> becomes <code class="docutils literal notranslate"><span class="pre">main.py</span></code>), so templates are not
+importable modules while they sit in your package;</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">dot-</span></code> prefix becomes a dot (<code class="docutils literal notranslate"><span class="pre">dot-gitignore</span></code> becomes <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>), so packaging tools keep the file;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">project_name</span> <span class="pre">}}</span></code> and <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">preset</span> <span class="pre">}}</span></code> are replaced in text files.</p></li>
+</ul>
+<p>The description is the line <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--help</span></code> show. Registering checks that the
+folder exists and that <code class="docutils literal notranslate"><span class="pre">extends</span></code> names a registered preset; a misspelled name in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> or
+<code class="docutils literal notranslate"><span class="pre">svg.Project.new</span></code> raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ProjectError</span></code> with the closest names. <code class="docutils literal notranslate"><span class="pre">svg.Project.presets.list()</span></code> lists
+every preset and <code class="docutils literal notranslate"><span class="pre">svg.Project.presets.get(name)</span></code> gives one, with its <code class="docutils literal notranslate"><span class="pre">directory</span></code> and <code class="docutils literal notranslate"><span class="pre">extends</span></code>.</p>
+<p>A package ships presets through the <code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code> entry-point group, naming a <code class="docutils literal notranslate"><span class="pre">Preset</span></code> whose
+folder is inside the package (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>):</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.project_preset"</span><span class="k">]</span>
+<span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_presets:BADGE"</span><span class="w">     </span><span class="c1"># BADGE = svg.Project.Preset("badge", "...", Path(__file__).parent / "badge")</span>
 </pre></div>
 </div>
 </section>
