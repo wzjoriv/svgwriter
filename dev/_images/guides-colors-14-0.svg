@@ -1,14 +1,413 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="38.806" viewBox="-13 -13 134 26" version="1.1">
-  <g>
-    <circle cx="0" cy="0" r="5" fill="#08306b"/>
-    <circle cx="12" cy="0" r="5" fill="#194b83"/>
-    <circle cx="24" cy="0" r="5" fill="#2e679a"/>
-    <circle cx="36" cy="0" r="5" fill="#4583b2"/>
-    <circle cx="48" cy="0" r="5" fill="#5e9fca"/>
-    <circle cx="60" cy="0" r="5" fill="#7cb6db"/>
-    <circle cx="72" cy="0" r="5" fill="#9dc7e5"/>
-    <circle cx="84" cy="0" r="5" fill="#bcd8ef"/>
-    <circle cx="96" cy="0" r="5" fill="#dae9f7"/>
-    <circle cx="108" cy="0" r="5" fill="#f7fbff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="505.1172" height="367.0283" viewBox="0 0 505.1172 367.0283" version="1.1">
+  <style id="s6b2fa2_svgwriter-theme" type="text/css">.s6b2fa2_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+  <defs>
+    <linearGradient id="s6b2fa2_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#440154"/>
+      <stop offset="0.1111" stop-color="#482878"/>
+      <stop offset="0.2222" stop-color="#3e4989"/>
+      <stop offset="0.3333" stop-color="#31688e"/>
+      <stop offset="0.4444" stop-color="#26828e"/>
+      <stop offset="0.5556" stop-color="#1f9e89"/>
+      <stop offset="0.6667" stop-color="#35b779"/>
+      <stop offset="0.7778" stop-color="#6ece58"/>
+      <stop offset="0.8889" stop-color="#b5de2b"/>
+      <stop offset="1" stop-color="#fde725"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient2" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#0d0887"/>
+      <stop offset="0.1111" stop-color="#46039f"/>
+      <stop offset="0.2222" stop-color="#7201a8"/>
+      <stop offset="0.3333" stop-color="#9c179e"/>
+      <stop offset="0.4444" stop-color="#bd3786"/>
+      <stop offset="0.5556" stop-color="#d8576b"/>
+      <stop offset="0.6667" stop-color="#ed7953"/>
+      <stop offset="0.7778" stop-color="#fb9f3a"/>
+      <stop offset="0.8889" stop-color="#fdca26"/>
+      <stop offset="1" stop-color="#f0f921"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient3" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#000004"/>
+      <stop offset="0.1111" stop-color="#1b0c41"/>
+      <stop offset="0.2222" stop-color="#4a0c6b"/>
+      <stop offset="0.3333" stop-color="#781c6d"/>
+      <stop offset="0.4444" stop-color="#a52c60"/>
+      <stop offset="0.5556" stop-color="#cf4446"/>
+      <stop offset="0.6667" stop-color="#ed6925"/>
+      <stop offset="0.7778" stop-color="#fb9b06"/>
+      <stop offset="0.8889" stop-color="#f7d13d"/>
+      <stop offset="1" stop-color="#fcffa4"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient4" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#000004"/>
+      <stop offset="0.1111" stop-color="#180f3d"/>
+      <stop offset="0.2222" stop-color="#440f76"/>
+      <stop offset="0.3333" stop-color="#721f81"/>
+      <stop offset="0.4444" stop-color="#9e2f7f"/>
+      <stop offset="0.5556" stop-color="#cd4071"/>
+      <stop offset="0.6667" stop-color="#f1605d"/>
+      <stop offset="0.7778" stop-color="#fd9668"/>
+      <stop offset="0.8889" stop-color="#feca8d"/>
+      <stop offset="1" stop-color="#fcfdbf"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient5" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#00224e"/>
+      <stop offset="0.1111" stop-color="#123570"/>
+      <stop offset="0.2222" stop-color="#3b496c"/>
+      <stop offset="0.3333" stop-color="#575d6d"/>
+      <stop offset="0.4444" stop-color="#707173"/>
+      <stop offset="0.5556" stop-color="#8a8678"/>
+      <stop offset="0.6667" stop-color="#a59c74"/>
+      <stop offset="0.7778" stop-color="#c3b369"/>
+      <stop offset="0.8889" stop-color="#e1cc55"/>
+      <stop offset="1" stop-color="#fee838"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient6" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#30123b"/>
+      <stop offset="0.1111" stop-color="#4662d7"/>
+      <stop offset="0.2222" stop-color="#36aaf9"/>
+      <stop offset="0.3333" stop-color="#1ae4b6"/>
+      <stop offset="0.4444" stop-color="#72fe5e"/>
+      <stop offset="0.5556" stop-color="#c8ef34"/>
+      <stop offset="0.6667" stop-color="#faba39"/>
+      <stop offset="0.7778" stop-color="#f66b19"/>
+      <stop offset="0.8889" stop-color="#ca2a04"/>
+      <stop offset="1" stop-color="#7a0403"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient7" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient8" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="0.125" stop-color="#c9dcf6"/>
+      <stop offset="0.25" stop-color="#a0c2f4"/>
+      <stop offset="0.375" stop-color="#7aa8ee"/>
+      <stop offset="0.5" stop-color="#588ce3"/>
+      <stop offset="0.625" stop-color="#3b71d3"/>
+      <stop offset="0.75" stop-color="#2456bd"/>
+      <stop offset="0.875" stop-color="#133ca2"/>
+      <stop offset="1" stop-color="#092482"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient9" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="0.125" stop-color="#c9e2cd"/>
+      <stop offset="0.25" stop-color="#9fcea6"/>
+      <stop offset="0.375" stop-color="#76b980"/>
+      <stop offset="0.5" stop-color="#4ea35c"/>
+      <stop offset="0.625" stop-color="#238c3b"/>
+      <stop offset="0.75" stop-color="#007419"/>
+      <stop offset="0.875" stop-color="#005c00"/>
+      <stop offset="1" stop-color="#004400"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient10" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="0.125" stop-color="#f9cfc8"/>
+      <stop offset="0.25" stop-color="#f8a99e"/>
+      <stop offset="0.375" stop-color="#f08277"/>
+      <stop offset="0.5" stop-color="#e25c55"/>
+      <stop offset="0.625" stop-color="#ce3336"/>
+      <stop offset="0.75" stop-color="#b5001b"/>
+      <stop offset="0.875" stop-color="#980001"/>
+      <stop offset="1" stop-color="#780000"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient11" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="0.125" stop-color="#f4d8c4"/>
+      <stop offset="0.25" stop-color="#f1bb95"/>
+      <stop offset="0.375" stop-color="#eb9e69"/>
+      <stop offset="0.5" stop-color="#e0813f"/>
+      <stop offset="0.625" stop-color="#d26509"/>
+      <stop offset="0.75" stop-color="#bf4a00"/>
+      <stop offset="0.875" stop-color="#a83200"/>
+      <stop offset="1" stop-color="#8e1e00"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient12" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="0.125" stop-color="#ddd5f1"/>
+      <stop offset="0.25" stop-color="#c5b6eb"/>
+      <stop offset="0.375" stop-color="#ad98e2"/>
+      <stop offset="0.5" stop-color="#947bd6"/>
+      <stop offset="0.625" stop-color="#7c60c5"/>
+      <stop offset="0.75" stop-color="#6446af"/>
+      <stop offset="0.875" stop-color="#4d2e95"/>
+      <stop offset="1" stop-color="#371778"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient13" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#800613"/>
+      <stop offset="0.1" stop-color="#a43a37"/>
+      <stop offset="0.2" stop-color="#c16761"/>
+      <stop offset="0.3" stop-color="#d79690"/>
+      <stop offset="0.4" stop-color="#e6c6c2"/>
+      <stop offset="0.5" stop-color="#f5f5f5"/>
+      <stop offset="0.6" stop-color="#bfd0e7"/>
+      <stop offset="0.7" stop-color="#87acdb"/>
+      <stop offset="0.8" stop-color="#5287c9"/>
+      <stop offset="0.9" stop-color="#1e62b1"/>
+      <stop offset="1" stop-color="#003e8f"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient14" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#305eb7"/>
+      <stop offset="0.1" stop-color="#4b79cf"/>
+      <stop offset="0.2" stop-color="#6c94dd"/>
+      <stop offset="0.3" stop-color="#93afe3"/>
+      <stop offset="0.4" stop-color="#bbcae4"/>
+      <stop offset="0.5" stop-color="#e7e4e3"/>
+      <stop offset="0.6" stop-color="#e2c0b9"/>
+      <stop offset="0.7" stop-color="#dd9c8e"/>
+      <stop offset="0.8" stop-color="#d37866"/>
+      <stop offset="0.9" stop-color="#c15643"/>
+      <stop offset="1" stop-color="#a83825"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient15" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#6d3800"/>
+      <stop offset="0.1" stop-color="#8e5929"/>
+      <stop offset="0.2" stop-color="#ab7d58"/>
+      <stop offset="0.3" stop-color="#c5a48a"/>
+      <stop offset="0.4" stop-color="#dcccc0"/>
+      <stop offset="0.5" stop-color="#f5f5f5"/>
+      <stop offset="0.6" stop-color="#bfd5d3"/>
+      <stop offset="0.7" stop-color="#85b7b3"/>
+      <stop offset="0.8" stop-color="#499893"/>
+      <stop offset="0.9" stop-color="#007873"/>
+      <stop offset="1" stop-color="#005854"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient16" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#63287a"/>
+      <stop offset="0.1" stop-color="#834c9a"/>
+      <stop offset="0.2" stop-color="#a174b6"/>
+      <stop offset="0.3" stop-color="#bd9ecc"/>
+      <stop offset="0.4" stop-color="#d8c9df"/>
+      <stop offset="0.5" stop-color="#f5f5f5"/>
+      <stop offset="0.6" stop-color="#c1d6c4"/>
+      <stop offset="0.7" stop-color="#8ab993"/>
+      <stop offset="0.8" stop-color="#549b65"/>
+      <stop offset="0.9" stop-color="#177b3b"/>
+      <stop offset="1" stop-color="#005b16"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient17" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#e68485"/>
+      <stop offset="0.0833" stop-color="#e08d5d"/>
+      <stop offset="0.1667" stop-color="#cc9c42"/>
+      <stop offset="0.25" stop-color="#a9ab4a"/>
+      <stop offset="0.3333" stop-color="#7bb76e"/>
+      <stop offset="0.4167" stop-color="#43bd99"/>
+      <stop offset="0.5" stop-color="#14bbc2"/>
+      <stop offset="0.5833" stop-color="#43b2e1"/>
+      <stop offset="0.6667" stop-color="#78a5ef"/>
+      <stop offset="0.75" stop-color="#a497ea"/>
+      <stop offset="0.8333" stop-color="#c68bd3"/>
+      <stop offset="0.9167" stop-color="#dd84af"/>
+      <stop offset="1" stop-color="#e68485"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient18" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#e4e4e4"/>
+      <stop offset="0.0625" stop-color="#abbbdc"/>
+      <stop offset="0.125" stop-color="#7993ce"/>
+      <stop offset="0.1875" stop-color="#506fb9"/>
+      <stop offset="0.25" stop-color="#32519e"/>
+      <stop offset="0.3125" stop-color="#203a7f"/>
+      <stop offset="0.375" stop-color="#192d5e"/>
+      <stop offset="0.4375" stop-color="#1b2640"/>
+      <stop offset="0.5" stop-color="#242424"/>
+      <stop offset="0.5625" stop-color="#3c1d1a"/>
+      <stop offset="0.625" stop-color="#561817"/>
+      <stop offset="0.6875" stop-color="#721c1d"/>
+      <stop offset="0.75" stop-color="#91312f"/>
+      <stop offset="0.8125" stop-color="#ae534e"/>
+      <stop offset="0.875" stop-color="#c77e78"/>
+      <stop offset="0.9375" stop-color="#d9afab"/>
+      <stop offset="1" stop-color="#e4e4e4"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient19" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#3a81d7"/>
+      <stop offset="0.1" stop-color="#eb883b"/>
+      <stop offset="0.1" stop-color="#eb883b"/>
+      <stop offset="0.2" stop-color="#25984d"/>
+      <stop offset="0.2" stop-color="#25984d"/>
+      <stop offset="0.3" stop-color="#bb8aef"/>
+      <stop offset="0.3" stop-color="#bb8aef"/>
+      <stop offset="0.4" stop-color="#ca5551"/>
+      <stop offset="0.4" stop-color="#ca5551"/>
+      <stop offset="0.5" stop-color="#ca9d33"/>
+      <stop offset="0.5" stop-color="#ca9d33"/>
+      <stop offset="0.6" stop-color="#0099a3"/>
+      <stop offset="0.6" stop-color="#0099a3"/>
+      <stop offset="0.7" stop-color="#e97ab2"/>
+      <stop offset="0.7" stop-color="#e97ab2"/>
+      <stop offset="0.8" stop-color="#6f8d2a"/>
+      <stop offset="0.8" stop-color="#6f8d2a"/>
+      <stop offset="0.9" stop-color="#808080"/>
+      <stop offset="0.9" stop-color="#808080"/>
+      <stop offset="1" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient20" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#e69f00"/>
+      <stop offset="0.125" stop-color="#56b4e9"/>
+      <stop offset="0.125" stop-color="#56b4e9"/>
+      <stop offset="0.25" stop-color="#009e73"/>
+      <stop offset="0.25" stop-color="#009e73"/>
+      <stop offset="0.375" stop-color="#f0e442"/>
+      <stop offset="0.375" stop-color="#f0e442"/>
+      <stop offset="0.5" stop-color="#0072b2"/>
+      <stop offset="0.5" stop-color="#0072b2"/>
+      <stop offset="0.625" stop-color="#d55e00"/>
+      <stop offset="0.625" stop-color="#d55e00"/>
+      <stop offset="0.75" stop-color="#cc79a7"/>
+      <stop offset="0.75" stop-color="#cc79a7"/>
+      <stop offset="0.875" stop-color="#000000"/>
+      <stop offset="0.875" stop-color="#000000"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="s6b2fa2_linearGradient21" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#b6d7ff"/>
+      <stop offset="0.1" stop-color="#f9c9a9"/>
+      <stop offset="0.1" stop-color="#f9c9a9"/>
+      <stop offset="0.2" stop-color="#b4e2bc"/>
+      <stop offset="0.2" stop-color="#b4e2bc"/>
+      <stop offset="0.3" stop-color="#dfc9fa"/>
+      <stop offset="0.3" stop-color="#dfc9fa"/>
+      <stop offset="0.4" stop-color="#ffc3bd"/>
+      <stop offset="0.4" stop-color="#ffc3bd"/>
+      <stop offset="0.5" stop-color="#e9d1a0"/>
+      <stop offset="0.5" stop-color="#e9d1a0"/>
+      <stop offset="0.6" stop-color="#9de3e6"/>
+      <stop offset="0.6" stop-color="#9de3e6"/>
+      <stop offset="0.7" stop-color="#f9c2db"/>
+      <stop offset="0.7" stop-color="#f9c2db"/>
+      <stop offset="0.8" stop-color="#caddab"/>
+      <stop offset="0.8" stop-color="#caddab"/>
+      <stop offset="0.9" stop-color="#d4d4d4"/>
+      <stop offset="0.9" stop-color="#d4d4d4"/>
+      <stop offset="1" stop-color="#d4d4d4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(7.1172 20.1562)">
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">colormap (21)</text>
+    <g>
+      <g transform="translate(14 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient1) #54896e"/>
+      </g>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">viridis</text>
+    </g>
+    <g>
+      <g transform="translate(98 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient2) #b3576e"/>
+      </g>
+      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">plasma</text>
+    </g>
+    <g>
+      <g transform="translate(182 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient3) #a25447"/>
+      </g>
+      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">inferno</text>
+    </g>
+    <g>
+      <g transform="translate(266 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient4) #a0536d"/>
+      </g>
+      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">magma</text>
+    </g>
+    <g>
+      <g transform="translate(350 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient5) #7d7e68"/>
+      </g>
+      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cividis</text>
+    </g>
+    <g>
+      <g transform="translate(434 40.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient6) #8b9465"/>
+      </g>
+      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">turbo</text>
+    </g>
+    <g>
+      <g transform="translate(14 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient7) #808080"/>
+      </g>
+      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grays</text>
+    </g>
+    <g>
+      <g transform="translate(98 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient8) #668cd5"/>
+      </g>
+      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">blues</text>
+    </g>
+    <g>
+      <g transform="translate(182 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient9) #59a164"/>
+      </g>
+      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">greens</text>
+    </g>
+    <g>
+      <g transform="translate(266 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient10) #d36060"/>
+      </g>
+      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">reds</text>
+    </g>
+    <g>
+      <g transform="translate(350 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient11) #d58451"/>
+      </g>
+      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">oranges</text>
+    </g>
+    <g>
+      <g transform="translate(434 124.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient12) #957fca"/>
+      </g>
+      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">purples</text>
+    </g>
+    <g>
+      <g transform="translate(14 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient13) #9b8ca4"/>
+      </g>
+      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">red_blue</text>
+    </g>
+    <g>
+      <g transform="translate(98 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient14) #ab96ac"/>
+      </g>
+      <text x="126" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cool_warm</text>
+    </g>
+    <g>
+      <g transform="translate(182 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient15) #8f9d8c"/>
+      </g>
+      <text x="210" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">brown_teal</text>
+    </g>
+    <g>
+      <g transform="translate(266 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient16) #8f9a9e"/>
+      </g>
+      <text x="294" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">purple_green</text>
+    </g>
+    <g>
+      <g transform="translate(350 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient17) #97a09f"/>
+      </g>
+      <text x="378" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">phase</text>
+    </g>
+    <g>
+      <g transform="translate(434 208.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient18) #6e5a71"/>
+      </g>
+      <text x="462" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">day_night</text>
+    </g>
+    <g>
+      <g transform="translate(14 292.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient19) #8f8677"/>
+      </g>
+      <text x="42" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">categories</text>
+    </g>
+    <g>
+      <g transform="translate(98 292.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient20) #6b7a5f"/>
+      </g>
+      <text x="126" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">colorblind</text>
+    </g>
+    <g>
+      <g transform="translate(182 292.2667) scale(0.4667)">
+        <rect x="0" y="0" width="120" height="16" rx="8" fill="url(#s6b2fa2_linearGradient21) #d8d2ca"/>
+      </g>
+      <text x="210" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b2fa2_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">pastel</text>
+    </g>
   </g>
 </svg>

@@ -494,9 +494,12 @@
         <article role="main" id="furo-main-content">
           <section id="make-a-font">
 <h1>Make a font<a class="headerlink" href="#make-a-font" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.FontBuilder</span></code> turns drawings into a font: letters from paths, strokes or text outlines, icons on
-private-use code points, color glyphs from colored drawings, kerning pairs, and files in OpenType (<code class="docutils literal notranslate"><span class="pre">.otf</span></code>), TrueType (<code class="docutils literal notranslate"><span class="pre">.ttf</span></code>) and web formats
-(<code class="docutils literal notranslate"><span class="pre">.woff</span></code>, <code class="docutils literal notranslate"><span class="pre">.woff2</span></code>). Compiling needs the <code class="docutils literal notranslate"><span class="pre">fonts</span></code> extra:</p>
+<p>Turn your drawings into a font file: a handwritten alphabet, an icon font for a web page, a set of color
+badges. <code class="docutils literal notranslate"><span class="pre">svg.FontBuilder</span></code> makes letters from paths, strokes or text outlines, icons on private-use code
+points, color glyphs from colored drawings and kerning pairs, and writes OpenType (<code class="docutils literal notranslate"><span class="pre">.otf</span></code>), TrueType (<code class="docutils literal notranslate"><span class="pre">.ttf</span></code>)
+and web formats (<code class="docutils literal notranslate"><span class="pre">.woff</span></code>, <code class="docutils literal notranslate"><span class="pre">.woff2</span></code>). The font is usable in svgwriter at once, so text, measurement, PNG and
+PDF output draw with it. Setting text in fonts you already have is in <a class="reference internal" href="text.html#typography"><span class="std std-ref">Text</span></a>.
+Compiling needs the <code class="docutils literal notranslate"><span class="pre">fonts</span></code> extra; without it, compiling raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming the install command:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
@@ -543,8 +546,35 @@ such as a space needs it.</p></li>
 joins), groups merge their children, and overlaps are removed, so hand-drawn strokes may cross freely.
 Text works too: <code class="docutils literal notranslate"><span class="pre">svg.text(&quot;Ж&quot;,</span> <span class="pre">font_size=1000)</span></code> brings a glyph from another font.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">cap_height=</span></code>, <code class="docutils literal notranslate"><span class="pre">x_height=</span></code> and <code class="docutils literal notranslate"><span class="pre">line_gap=</span></code> fill the font’s metrics. <code class="docutils literal notranslate"><span class="pre">fb.kern(left,</span> <span class="pre">right,</span> <span class="pre">value)</span></code> takes
-characters or icon names; negative values pull the pair together.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cap_height=</span></code>, <code class="docutils literal notranslate"><span class="pre">x_height=</span></code> and <code class="docutils literal notranslate"><span class="pre">line_gap=</span></code> fill the font’s metrics, and <code class="docutils literal notranslate"><span class="pre">version=</span></code> the version string
+font managers show. <code class="docutils literal notranslate"><span class="pre">family</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code> and <code class="docutils literal notranslate"><span class="pre">weight</span></code> are what font matching reads, so a bold font built with
+<code class="docutils literal notranslate"><span class="pre">weight=700</span></code> and the same family joins the regular one as its bold face. <code class="docutils literal notranslate"><span class="pre">fb.kern(left,</span> <span class="pre">right,</span> <span class="pre">value)</span></code> takes
+characters or icon names; negative values pull the pair together. <code class="docutils literal notranslate"><span class="pre">fb.advance(char)</span></code> reads a glyph’s advance
+width back in font units.</p>
+<p>Mistakes raise at once, saying what to do:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fb.glyph(&quot;</span> <span class="pre">&quot;)</span></code> without <code class="docutils literal notranslate"><span class="pre">advance=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: the glyph has no outline; give it an advance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fb.glyph(&quot;ab&quot;,</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: <code class="docutils literal notranslate"><span class="pre">glyph()</span></code> takes one character</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fb.kern(&quot;a&quot;,</span> <span class="pre">&quot;z&quot;,</span> <span class="pre">-10)</span></code> before both glyphs exist</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KeyError</span></code>: add the glyph with <code class="docutils literal notranslate"><span class="pre">glyph()</span></code> or <code class="docutils literal notranslate"><span class="pre">icon()</span></code> first</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fb.save(&quot;font.svgfont&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: unknown font format; expected otf, ttf, woff or woff2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="using-the-font-at-once">
 <h2>Using the font at once<a class="headerlink" href="#using-the-font-at-once" title="Link to this heading">¶</a></h2>
@@ -558,7 +588,8 @@ characters or icon names; negative values pull the pair together.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-fonts-1-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">fb.to_bytes(&quot;.ttf&quot;)</span></code> returns the file’s content without writing it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fb.to_bytes(&quot;.ttf&quot;)</span></code> returns the file’s content without writing it. Characters the font has no glyph for
+fall back to other fonts, as in any text, which is why “hello” shows above with only <code class="docutils literal notranslate"><span class="pre">l</span></code> and <code class="docutils literal notranslate"><span class="pre">o</span></code> drawn.</p>
 <p>To reach the font by name everywhere, register the file (or its bytes) as a font preset; a plugin can
 ship it through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group (see <a class="reference internal" href="text.html#registering-fonts-by-name"><span class="std std-ref">Typography</span></a>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">family</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">fb</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="s2">".ttf"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"My Hand"</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -644,8 +675,8 @@ every color-font renderer reads; linear and radial gradients need version 1.</p>
 <span class="n">badge</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"sun"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">disc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fff7ed"</span><span class="p">)))</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">glyph</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># one color, kept on purpose</span>
 <span class="n">badges</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">typeface</span><span class="p">()</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">emoji</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">icons</span><span class="p">[</span><span class="s2">"sun"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">badges</span><span class="p">)</span>                <span class="c1"># the layers back as shapes</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">sun</span><span class="p">,</span> <span class="n">disc</span><span class="p">)</span>
+<span class="n">layers</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">emoji</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">icons</span><span class="p">[</span><span class="s2">"sun"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">badges</span><span class="p">)</span>       <span class="c1"># the layers back as shapes</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">layers</span><span class="p">,</span> <span class="n">badge</span><span class="o">.</span><span class="n">cheatsheet</span><span class="p">())</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

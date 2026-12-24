@@ -1,69 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="90" viewBox="0 0 700 90" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s84c0a3_filtered-1{filter:url(#s84c0a3_filter2)}.s84c0a3_filtered-2{filter:url(#s84c0a3_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="220" height="60" viewBox="0 0 220 60" version="1.1">
   <defs>
-    <linearGradient id="s84c0a3_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#e0fbfc"/>
-      <stop offset="0.1" stop-color="#d0f0f4"/>
-      <stop offset="0.2" stop-color="#c1e4ed"/>
-      <stop offset="0.3" stop-color="#b2d9e6"/>
-      <stop offset="0.4" stop-color="#a4cddf"/>
-      <stop offset="0.5" stop-color="#98c1d9"/>
-      <stop offset="0.6" stop-color="#8cb7d1"/>
-      <stop offset="0.7" stop-color="#80adc8"/>
-      <stop offset="0.8" stop-color="#74a3c0"/>
-      <stop offset="0.9" stop-color="#6899b8"/>
-      <stop offset="1" stop-color="#5c8fb0"/>
-    </linearGradient>
-    <filter id="s84c0a3_filter1" x="0.2242" y="-0.7091" width="0.2897" height="2.206" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s84c0a3_feGaussianBlur1" in="SourceGraphic" stdDeviation="8.078 0" result="feGaussianBlur1-out"/>
-      <feOffset id="s84c0a3_feOffset1" in="feGaussianBlur1-out" dx="-10.098" dy="0" result="feOffset1-out">
-        <animate attributeName="dx" values="-6.059;-16.156;-6.059" dur="1.6s" repeatCount="indefinite"/>
-      </feOffset>
-      <feColorMatrix id="s84c0a3_feColorMatrix1" in="feOffset1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
-      <feMerge>
-        <feMergeNode in="feColorMatrix1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <linearGradient id="s84c0a3_linearGradient2" x1="0.5" y1="1" x2="0.5" y2="0">
-      <stop offset="0" stop-color="#fff3b0"/>
-      <stop offset="0.05" stop-color="#fde898"/>
-      <stop offset="0.1" stop-color="#fddd7f"/>
-      <stop offset="0.15" stop-color="#fdd163"/>
-      <stop offset="0.2" stop-color="#fec543"/>
-      <stop offset="0.25" stop-color="#ffb703"/>
-      <stop offset="0.3" stop-color="#ffa500"/>
-      <stop offset="0.35" stop-color="#ff9200"/>
-      <stop offset="0.4" stop-color="#ff7f00"/>
-      <stop offset="0.45" stop-color="#ff6b00"/>
-      <stop offset="0.5" stop-color="#fb5607"/>
-      <stop offset="0.55" stop-color="#f04a11"/>
-      <stop offset="0.6" stop-color="#e43e16"/>
-      <stop offset="0.65" stop-color="#d9311a"/>
-      <stop offset="0.7" stop-color="#cd231d"/>
-      <stop offset="0.75" stop-color="#c1121f"/>
-      <stop offset="0.8" stop-color="#af0f1c"/>
-      <stop offset="0.85" stop-color="#9d0b19"/>
-      <stop offset="0.9" stop-color="#8c0816"/>
-      <stop offset="0.95" stop-color="#7b0612"/>
-      <stop offset="1" stop-color="#6a040f"/>
-    </linearGradient>
-    <filter id="s84c0a3_filter2" x="0.6948" y="-0.9" width="0.3741" height="2.8" color-interpolation-filters="sRGB">
-      <feTurbulence id="s84c0a3_feTurbulence1" baseFrequency="0.0156 0.039" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
-        <animate attributeName="baseFrequency" values="0.0156 0.039;0.0187 0.0507;0.014 0.0453;0.0156 0.039" dur="1.2s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap id="s84c0a3_feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.845" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
-      <feGaussianBlur id="s84c0a3_feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="5.127" result="feGaussianBlur2-out"/>
-      <feFlood id="s84c0a3_feFlood1" flood-color="#ff7b00" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="s84c0a3_feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feDisplacementMap1-out"/>
-      </feMerge>
-    </filter>
+    <marker id="sc77096_marker1" viewBox="2.4943 3.4905 19.0113 17.0095" fill="currentColor" refX="12" refY="11.9953" orient="auto" markerWidth="5" markerHeight="4.4735" color="#be123c">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;filled&quot;:true}" svgwriter:hash="2dfd8d6c8310fec5">
+        <use width="24" height="24" xlink:href="#sc77096_icon-ui-heart-filled"/>
+      </g>
+    </marker>
+    <symbol id="sc77096_icon-ui-heart-filled" viewBox="0 0 24 24">
+      <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z" fill="currentColor"/>
+    </symbol>
+    <marker id="sc77096_marker2" viewBox="-1 -1 2 2" fill="currentColor" refX="0" refY="0" orient="auto" markerWidth="5" markerHeight="5" color="#be123c">
+      <circle cx="0" cy="0" r="1"/>
+    </marker>
+    <marker id="sc77096_marker3" viewBox="0 0 6 6" refX="6" refY="3" orient="auto" markerWidth="4" markerHeight="4">
+      <polygon points="0,0 6,3 0,6" fill="teal"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="700" height="90" fill="#0f172a"/>
-  <text x="15" y="60" fill="white" font-size="44">A bitter <tspan visibility="hidden">Wind</tspan> carried <tspan visibility="hidden">sparks</tspan></text>
-  <text x="15" y="60" fill="url(#s84c0a3_linearGradient2) #dc6826" font-size="44" class="s84c0a3_filtered-1"><tspan visibility="hidden">A bitter Wind carried </tspan>sparks</text>
-  <text x="15" y="60" fill="url(#s84c0a3_linearGradient1) #9ac3d7" font-size="44" class="s84c0a3_filtered-2"><tspan visibility="hidden">A bitter </tspan>Wind<tspan visibility="hidden"> carried sparks</tspan></text>
+  <path d="M10 50 C60 0 120 60 200 14" marker-end="url(#sc77096_marker1)" marker-start="url(#sc77096_marker2)" fill="none" stroke="#be123c" stroke-width="2"/>
+  <line x1="10" y1="56" x2="200" y2="56" marker-end="url(#sc77096_marker3)" stroke="teal" stroke-width="1.5"/>
 </svg>

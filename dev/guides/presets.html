@@ -494,7 +494,8 @@
         <article role="main" id="furo-main-content">
           <section id="presets-patterns-gradients-markers-and-effects">
 <h1>Presets: patterns, gradients, markers and effects<a class="headerlink" href="#presets-patterns-gradients-markers-and-effects" title="Link to this heading">¶</a></h1>
-<p>svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
+<p>Paint a shape with stripes or a sunset, end a line with an arrowhead, or give text a fire or glass look in
+one call. svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
 markers and effects. Each catalog is a module of functions that build an ordinary element, so the
 result is plain SVG you can inspect and edit, and each is open to presets of your own.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -579,6 +580,36 @@ gradient presets sample extra stops in OKLCH, so <code class="docutils literal n
 <code class="docutils literal notranslate"><span class="pre">angle=</span></code> sets the direction (0 left to right, 90 top to bottom). Gradients are in bounding-box units and
 stretch to the shape; <code class="docutils literal notranslate"><span class="pre">mesh</span></code> layers a radial blend from each corner. Stop colors are numbers, so theme
 defaults come from the current theme when the gradient is built (<code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">svg.themes.get(&quot;default&quot;).dark:</span></code>).</p>
+<section id="gradients-of-your-own">
+<h3>Gradients of your own<a class="headerlink" href="#gradients-of-your-own" title="Link to this heading">¶</a></h3>
+<p>For colors of your own, build the gradient directly. <code class="docutils literal notranslate"><span class="pre">svg.LinearGradient.horizontal(*colors)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.vertical(*colors)</span></code> space the colors evenly, <code class="docutils literal notranslate"><span class="pre">from_stops</span></code> takes <code class="docutils literal notranslate"><span class="pre">(offset,</span> <span class="pre">color)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">(offset,</span> <span class="pre">color,</span> <span class="pre">opacity)</span></code> tuples, and <code class="docutils literal notranslate"><span class="pre">from_colors(colors,</span> <span class="pre">offsets=)</span></code> takes a list or a color array.
+A linear gradient runs from <code class="docutils literal notranslate"><span class="pre">(x1,</span> <span class="pre">y1)</span></code> to <code class="docutils literal notranslate"><span class="pre">(x2,</span> <span class="pre">y2)</span></code> and a radial one from its focus <code class="docutils literal notranslate"><span class="pre">(fx,</span> <span class="pre">fy)</span></code> out to the
+circle <code class="docutils literal notranslate"><span class="pre">(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code>, all in fractions of the shape’s box unless <code class="docutils literal notranslate"><span class="pre">gradient_units=&quot;userSpaceOnUse&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">spread_method=&quot;reflect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;repeat&quot;</span></code> continues the colors past the ends:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fades</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"horizontal"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"navy"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span>
+    <span class="s2">"vertical"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f0f9ff"</span><span class="p">),</span>
+    <span class="s2">"from_stops"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">from_stops</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"crimson"</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"crimson"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"crimson"</span><span class="p">)]),</span>
+    <span class="s2">"radial, focus"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">),</span> <span class="n">fx</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">fy</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>
+    <span class="s2">"reflect"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">spread_method</span><span class="o">=</span><span class="s2">"reflect"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">chips</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">gradient</span><span class="p">)</span> <span class="k">for</span> <span class="n">gradient</span> <span class="ow">in</span> <span class="n">fades</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">chips</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fades</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                  <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">sheet</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-presets-2-0.svg" />
+</figure>
+<p>Gradients are colors in a line of values, so a gradient also works as a colormap (<code class="docutils literal notranslate"><span class="pre">gradient.at(t)</span></code>), and a
+<code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code> draws as one (<code class="docutils literal notranslate"><span class="pre">colormap.gradient()</span></code>; see <a class="reference internal" href="colors.html#colormaps"><span class="std std-ref">Colormaps</span></a>). A pattern of
+your own is <code class="docutils literal notranslate"><span class="pre">svg.Pattern(*shapes,</span> <span class="pre">width=,</span> <span class="pre">height=,</span> <span class="pre">pattern_units=&quot;userSpaceOnUse&quot;)</span></code>
+(<a class="reference internal" href="images.html#patterns"><span class="std std-ref">Patterns</span></a>), or a registered preset (<a class="reference internal" href="#your-own-pattern">Your own pattern</a>).</p>
+</section>
 </section>
 <section id="filters">
 <h2>Filters<a class="headerlink" href="#filters" title="Link to this heading">¶</a></h2>
@@ -595,7 +626,7 @@ defaults come from the current theme when the gradient is built (<code class="do
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-presets-2-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-presets-3-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-3-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/filter_catalog.svg" alt="Every built-in filter" style="aspect-ratio:788.336/1310.06;width:100%;max-width:788px"></p><p>Every filter, its options and the gallery of each one on the same sample are in
@@ -610,13 +641,13 @@ defaults come from the current theme when the gradient is built (<code class="do
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-4-0.svg" />
 </figure>
 <p>A marker can be given by its preset name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>; an unknown name suggests the closest), and equal definitions are written once: three lines with <code class="docutils literal notranslate"><span class="pre">marker_end=svg.markers.arrow()</span></code> share one <code class="docutils literal notranslate"><span class="pre">&lt;marker&gt;</span></code>. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an <code class="docutils literal notranslate"><span class="pre">id=</span></code>, stay separate.</p>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/marker_catalog.svg" alt="Every built-in marker" style="aspect-ratio:420/530;width:100%;max-width:420px"></p><p>The catalog: <code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">open_arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">hollow_arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">swept_arrow</span></code> and <code class="docutils literal notranslate"><span class="pre">harpoon</span></code> heads, <code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">square</span></code>,
 <code class="docutils literal notranslate"><span class="pre">diamond</span></code>, <code class="docutils literal notranslate"><span class="pre">hollow_diamond</span></code>, <code class="docutils literal notranslate"><span class="pre">bar</span></code> and <code class="docutils literal notranslate"><span class="pre">cross</span></code> ends, and <code class="docutils literal notranslate"><span class="pre">crow_foot</span></code> for the “many” end of a diagram link.</p>
-<p>Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
-(<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>. An arrowhead covers
+<p>Markers are sized in stroke widths, so a thicker line gets a larger head (<code class="docutils literal notranslate"><span class="pre">size=</span></code> sets how many, 5 by
+default for <code class="docutils literal notranslate"><span class="pre">arrow</span></code>), and turn with the line (<code class="docutils literal notranslate"><span class="pre">orient=&quot;auto&quot;</span></code>). They take the theme role <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">color=</span></code>. An arrowhead covers
 the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
 about one stroke width past the line’s end. At the start of a line the arrowheads point backwards,
 away from the line. A marker given by name (<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code>) is drawn in the line’s stroke color
@@ -636,7 +667,7 @@ line, or a point), <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-5-0.svg" />
 </figure>
 </section>
 <section id="effects">
@@ -651,7 +682,7 @@ line, or a point), <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-6-0.svg" />
 </figure>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/effects.svg" alt="Smoke, metal, wind, fire and snow on one sentence" style="aspect-ratio:940/150;width:100%;max-width:800px"></p><p><code class="docutils literal notranslate"><span class="pre">fire</span></code>, <code class="docutils literal notranslate"><span class="pre">ice</span></code>, <code class="docutils literal notranslate"><span class="pre">smoke</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">wind</span></code>, <code class="docutils literal notranslate"><span class="pre">snow</span></code> and <code class="docutils literal notranslate"><span class="pre">neon</span></code> each set a gradient or color, a
 filter and a small SMIL animation (<code class="docutils literal notranslate"><span class="pre">animate=False</span></code> leaves it still), on any element: a shape, group, image
@@ -683,7 +714,7 @@ are built the same way.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-7-0.svg" />
 </figure>
 <p class="gallery-figure"><img class="gallery-svg" src="../gallery/effect_looks.svg" alt="Glass, embossed metal, sticker, retro print and spotlight sweep" style="aspect-ratio:820/482.328;width:100%;max-width:800px"></p><div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -717,8 +748,9 @@ are built the same way.</p>
 <h2>Exporting<a class="headerlink" href="#exporting" title="Link to this heading">¶</a></h2>
 <p>Every preset renders to PNG and the raster formats through skia, and animated ones to GIF and video.
 PDF keeps patterns, gradients, markers and text and draws filtered elements as images. PowerPoint keeps
-patterns, gradients, markers and the text itself, and skips filters and the filter animations with a
-warning naming them.</p>
+gradients and the text itself, draws patterns and markers as shapes and filtered elements as pictures, and
+drops animations, with a warning naming what changed. The feature-by-format table is in
+<a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">What each format keeps</span></a>.</p>
 </section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
@@ -749,7 +781,7 @@ and <code class="docutils literal notranslate"><span class="pre">svgwriter.effec
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-presets-7-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-7-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-presets-8-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-8-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -776,7 +808,7 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-presets-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-presets-9-0.svg" />
 </figure>
 </section>
 <section id="your-own-gradient">
@@ -797,7 +829,7 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-presets-9-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-presets-10-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -820,7 +852,7 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-presets-10-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-10-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-presets-11-0.svg"><img alt="What the code above draws" src="../_images/guides-presets-11-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Filters are registered the same way; see <a class="reference internal" href="filters.html#your-own-filter"><span class="std std-ref">Your own filter</span></a>.</p>
@@ -888,7 +920,10 @@ event-started animations, and answer as <code class="docutils literal notranslat
             <ul>
 <li><a class="reference internal" href="#">Presets: patterns, gradients, markers and effects</a><ul>
 <li><a class="reference internal" href="#patterns">Patterns</a></li>
-<li><a class="reference internal" href="#gradients">Gradients</a></li>
+<li><a class="reference internal" href="#gradients">Gradients</a><ul>
+<li><a class="reference internal" href="#gradients-of-your-own">Gradients of your own</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#filters">Filters</a></li>
 <li><a class="reference internal" href="#markers">Markers</a></li>
 <li><a class="reference internal" href="#effects">Effects</a><ul>

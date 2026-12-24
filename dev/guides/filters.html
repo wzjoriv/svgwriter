@@ -497,6 +497,27 @@
 <p>Blur, shadows, glows, lighting and photo looks: use a ready-made filter (<a class="reference internal" href="#ready-made-filters">Ready-made filters</a>),
 chain and tune them, or build your own from SVG filter primitives. Effects that combine a filter with paint and
 animation are in the <a class="reference internal" href="presets.html#effects"><span class="std std-ref">Presets guide</span></a>.</p>
+<p>A filter is a value you give an element’s <code class="docutils literal notranslate"><span class="pre">filter</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>      <span class="c1"># or set it afterwards</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-filters-0-0.svg" />
+</figure>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code> goes into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> by itself, and equal filters are written once. <code class="docutils literal notranslate"><span class="pre">el.filter</span> <span class="pre">=</span> <span class="pre">None</span></code> removes
+it. Give the filter itself, not its name: <code class="docutils literal notranslate"><span class="pre">filter=&quot;glow&quot;</span></code> is written into the file as it is, which no viewer
+reads as the preset; when the name is data, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code> looks it up (an unknown name suggests the
+closest).</p>
+<p>Filters are pixels at heart: SVG viewers, PNG and PDF draw them, while PowerPoint, Word, EPS and the other
+vector formats draw a filtered element as a picture, and TikZ and the plotter formats drop the filter (see
+<a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">What each format keeps</span></a> and
+<a class="reference internal" href="export.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Pictures where an effect has no shape</span></a>).</p>
 <section id="ready-made-filters">
 <h2>Ready-made filters<a class="headerlink" href="#ready-made-filters" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> holds ready-made filters, each callable with no arguments and tuned by a leading amount and
@@ -550,17 +571,17 @@ values: <code class="docutils literal notranslate"><span class="pre">grayscale</
 <code class="docutils literal notranslate"><span class="pre">contrast</span></code> and <code class="docutils literal notranslate"><span class="pre">opacity</span></code> a factor where 1 changes nothing, <code class="docutils literal notranslate"><span class="pre">hue_rotate</span></code> an angle in degrees (or an
 <code class="docutils literal notranslate"><span class="pre">svg.Angle</span></code>, or text such as <code class="docutils literal notranslate"><span class="pre">&quot;0.5turn&quot;</span></code>). Where the CSS default would change nothing, the preset’s default
 is a visible amount instead (<code class="docutils literal notranslate"><span class="pre">saturate(2)</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness(1.5)</span></code>, <code class="docutils literal notranslate"><span class="pre">hue_rotate(90)</span></code>, …).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">photo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">sepia</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="s2">"0.25turn"</span><span class="p">),</span>
-                              <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vintage</span><span class="p">()]):</span>
-    <span class="n">photo</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">sunset</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="n">look</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">looks</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"none"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"sepia()"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">sepia</span><span class="p">(),</span> <span class="s2">"hue_rotate('0.25turn')"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="s2">"0.25turn"</span><span class="p">),</span>
+         <span class="s2">"vintage()"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vintage</span><span class="p">()}</span>
+<span class="n">tiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">sunset</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="n">look</span><span class="p">)</span> <span class="k">for</span> <span class="n">look</span> <span class="ow">in</span> <span class="n">looks</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">photo</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">tiles</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">looks</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+                  <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="n">photo</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-1-0.svg" />
 </figure>
 <p>They combine with the operators above: <code class="docutils literal notranslate"><span class="pre">svg.filters.sepia()</span> <span class="pre">&gt;&gt;</span> <span class="pre">svg.filters.grain()</span></code> is an old print and
 <code class="docutils literal notranslate"><span class="pre">svg.filters.noir().strength(0.5)</span></code> keeps half the color. A few have limits worth knowing:</p>
@@ -577,15 +598,17 @@ little with zoom.</p></li>
 </section>
 <section id="build-a-filter-from-primitives">
 <h2>Build a filter from primitives<a class="headerlink" href="#build-a-filter-from-primitives" title="Link to this heading">¶</a></h2>
-<p>A filter is a small graph of <code class="docutils literal notranslate"><span class="pre">fe*</span></code> primitives. Each primitive reads an input (<code class="docutils literal notranslate"><span class="pre">in_=</span></code>, and <code class="docutils literal notranslate"><span class="pre">in2=</span></code> for
-the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
+<p>A filter is a small graph of <code class="docutils literal notranslate"><span class="pre">fe*</span></code> primitives, the SVG 1.1 set under <code class="docutils literal notranslate"><span class="pre">svg.elements</span></code>: <code class="docutils literal notranslate"><span class="pre">FeGaussianBlur</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FeOffset</span></code>, <code class="docutils literal notranslate"><span class="pre">FeFlood</span></code>, <code class="docutils literal notranslate"><span class="pre">FeMerge</span></code>, <code class="docutils literal notranslate"><span class="pre">FeBlend</span></code>, <code class="docutils literal notranslate"><span class="pre">FeComposite</span></code>, <code class="docutils literal notranslate"><span class="pre">FeColorMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">FeComponentTransfer</span></code> (with
+<code class="docutils literal notranslate"><span class="pre">FeFuncR</span></code>, <code class="docutils literal notranslate"><span class="pre">FeFuncG</span></code>, <code class="docutils literal notranslate"><span class="pre">FeFuncB</span></code>, <code class="docutils literal notranslate"><span class="pre">FeFuncA</span></code>), <code class="docutils literal notranslate"><span class="pre">FeConvolveMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">FeMorphology</span></code>, <code class="docutils literal notranslate"><span class="pre">FeTurbulence</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FeDisplacementMap</span></code>, <code class="docutils literal notranslate"><span class="pre">FeImage</span></code>, <code class="docutils literal notranslate"><span class="pre">FeTile</span></code>, and the lighting primitives <code class="docutils literal notranslate"><span class="pre">FeDiffuseLighting</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FeSpecularLighting</span></code> with <code class="docutils literal notranslate"><span class="pre">FeDistantLight</span></code>, <code class="docutils literal notranslate"><span class="pre">FePointLight</span></code> or <code class="docutils literal notranslate"><span class="pre">FeSpotLight</span></code>. Each primitive reads an input
+(<code class="docutils literal notranslate"><span class="pre">in_=</span></code>, and <code class="docutils literal notranslate"><span class="pre">in2=</span></code> for the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
 the results for you; keywords such as <code class="docutils literal notranslate"><span class="pre">&quot;SourceAlpha&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;SourceGraphic&quot;</span></code> work too.</p>
 <p>Keyword choices (<code class="docutils literal notranslate"><span class="pre">in_=</span></code>, <code class="docutils literal notranslate"><span class="pre">type=</span></code>, <code class="docutils literal notranslate"><span class="pre">mode=</span></code>, <code class="docutils literal notranslate"><span class="pre">operator=</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_mode=</span></code>, channel selectors, …) take the Python
 spelling or the SVG one, and the file gets the SVG keyword: <code class="docutils literal notranslate"><span class="pre">in_=&quot;source_alpha&quot;</span></code> writes <code class="docutils literal notranslate"><span class="pre">in=&quot;SourceAlpha&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">type=&quot;fractal_noise&quot;</span></code> writes <code class="docutils literal notranslate"><span class="pre">type=&quot;fractalNoise&quot;</span></code>. An unknown keyword raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> listing the choices.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">blur</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="s2">"SourceAlpha"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">blur</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="s2">"SourceAlpha"</span><span class="p">)</span>
 <span class="n">shadow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeOffset</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">blur</span><span class="p">)</span>
 <span class="n">drop</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeMerge</span><span class="p">(</span><span class="n">shadow</span><span class="p">,</span> <span class="s2">"SourceGraphic"</span><span class="p">))</span>   <span class="c1"># blur and offset come along</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">drop</span><span class="o">.</span><span class="n">primitives</span><span class="p">])</span>
@@ -599,11 +622,15 @@ spelling or the SVG one, and the file gets the SVG keyword: <code class="docutil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-filters-1-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-1-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-filters-2-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-2-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Filter(...)</span></code> collects every primitive its primitives read, in dependency order, so you only name the
-last step. <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&gt;&gt;</span> <span class="pre">b</span></code> wires <code class="docutils literal notranslate"><span class="pre">b</span></code> to read <code class="docutils literal notranslate"><span class="pre">a</span></code> and returns <code class="docutils literal notranslate"><span class="pre">b</span></code>, which reads left to right:</p>
+last step.</p>
+<p>The filter draws inside its region, by default the element’s box grown by 10% on each side, so a blur or
+shadow that reaches further is cut off at the edge. Grow it with <code class="docutils literal notranslate"><span class="pre">x=</span></code>, <code class="docutils literal notranslate"><span class="pre">y=</span></code>, <code class="docutils literal notranslate"><span class="pre">width=</span></code> and <code class="docutils literal notranslate"><span class="pre">height=</span></code>
+(fractions or percentages of the element’s box, such as <code class="docutils literal notranslate"><span class="pre">x=&quot;-20%&quot;,</span> <span class="pre">width=&quot;140%&quot;</span></code>), or
+<code class="docutils literal notranslate"><span class="pre">filter_units=&quot;userSpaceOnUse&quot;</span></code> for user units. The ready-made filters size their regions themselves. <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&gt;&gt;</span> <span class="pre">b</span></code> wires <code class="docutils literal notranslate"><span class="pre">b</span></code> to read <code class="docutils literal notranslate"><span class="pre">a</span></code> and returns <code class="docutils literal notranslate"><span class="pre">b</span></code>, which reads left to right:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">step</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="s2">"SourceAlpha"</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeOffset</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="n">glow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeMerge</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="s2">"SourceGraphic"</span><span class="p">))</span>
 
@@ -614,7 +641,7 @@ last step. <code class="docutils literal notranslate"><span class="pre">a</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-filters-2-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-filters-3-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-3-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>SVG 1.1 gives an element a single <code class="docutils literal notranslate"><span class="pre">filter</span></code>, so effects stack by chaining whole filters: <code class="docutils literal notranslate"><span class="pre">f1</span> <span class="pre">&gt;&gt;</span> <span class="pre">f2</span></code> is
@@ -632,7 +659,7 @@ one filter that applies <code class="docutils literal notranslate"><span class="
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-4-0.svg" />
 </figure>
 </section>
 <section id="combining-filters">
@@ -694,7 +721,7 @@ to the right goes under the crisp element with <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-5-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">|</span></code> blends instead of stacking. Its mode is <code class="docutils literal notranslate"><span class="pre">screen</span></code>, which only lightens and gives the same picture
 in either order, so a glow or a light texture brightens what it falls on; plain stacking is already
@@ -714,7 +741,7 @@ picture turned into a filter (see <a class="reference internal" href="#images-as
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-6-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">f.strength(amount)</span></code> dials an effect down: a new filter mixing its result with the unfiltered
 element, from 0 (no effect) to 1 (the full effect).</p>
@@ -726,7 +753,7 @@ element, from 0 (no effect) to 1 (the full effect).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-7-0.svg" />
 </figure>
 <p>Operators build filters; elements take them with <code class="docutils literal notranslate"><span class="pre">el.filter</span> <span class="pre">=</span> <span class="pre">f</span></code> (in place) or <code class="docutils literal notranslate"><span class="pre">el.filtered(f)</span></code>
 (a new element, the original untouched). Adding a filter to an element (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">+</span> <span class="pre">f</span></code>) raises a
@@ -742,7 +769,7 @@ and <code class="docutils literal notranslate"><span class="pre">|</span></code>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
 </figure>
 </section>
 <section id="images-as-sources">
@@ -764,7 +791,7 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-filters-9-0.svg" />
 </figure>
 <p>Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: PNG/PDF export and Chromium draw it, Firefox does not.</p>
@@ -790,7 +817,7 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-filters-9-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-filters-10-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">replace=True</span></code>. Packages ship filters through the

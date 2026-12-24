@@ -1,23 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="120" height="24" viewBox="0 0 120 24" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="99.1612" height="20.5487" viewBox="0 0 99.1612 20.5487" version="1.1">
   <defs>
-    <symbol id="s4d9911_icon-weather-rain" viewBox="0 0 24 24">
+    <symbol id="s8a35a2_icon-weather-rain" viewBox="0 0 24 24">
       <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z"/>
       <path d="M8.75 18 l-1.25 3.5 M12.75 18 l-1.25 3.5 M16.75 18 l-1.25 3.5"/>
     </symbol>
   </defs>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(0 2)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
-    <use width="20" height="20" xlink:href="#s4d9911_icon-weather-rain"/>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(24 2)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
-    <use width="20" height="20" xlink:href="#s4d9911_icon-weather-rain"/>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(48 2)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
-    <use width="20" height="20" xlink:href="#s4d9911_icon-weather-rain"/>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(72 2)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
-    <use width="20" height="20" xlink:href="#s4d9911_icon-weather-rain"/>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(96 2)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
-    <use width="20" height="20" xlink:href="#s4d9911_icon-weather-rain"/>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:2,&quot;gap&quot;:4}" svgwriter:hash="ce9c37e4fc4efa99">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(-0.4877 -0.2013)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
+      <use width="20" height="20" xlink:href="#s8a35a2_icon-weather-rain"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(19.3446 -0.2013)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
+      <use width="20" height="20" xlink:href="#s8a35a2_icon-weather-rain"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(39.1768 -0.2013)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
+      <use width="20" height="20" xlink:href="#s8a35a2_icon-weather-rain"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(59.009 -0.2013)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
+      <use width="20" height="20" xlink:href="#s8a35a2_icon-weather-rain"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="steelblue" transform="translate(78.8413 -0.2013)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:20,&quot;color&quot;:&quot;steelblue&quot;}" svgwriter:hash="627f92c50e3c2c14">
+      <use width="20" height="20" xlink:href="#s8a35a2_icon-weather-rain"/>
+    </g>
   </g>
 </svg>

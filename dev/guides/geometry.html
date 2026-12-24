@@ -494,14 +494,30 @@
         <article role="main" id="furo-main-content">
           <section id="place-transform-and-measure">
 <h1>Place, transform and measure<a class="headerlink" href="#place-transform-and-measure" title="Link to this heading">¶</a></h1>
+<p>Put elements where you want them: beside, under or centered on other elements, turned, scaled or tipped in 3D,
+and measure where they ended up. To place many things at once, stacks and grids are in <a class="reference internal" href="layout.html"><span class="std std-doc">Layout</span></a>;
+outlines, boolean operations and measuring along paths are in <a class="reference internal" href="paths.html"><span class="std std-doc">Paths</span></a>.</p>
+<p>The quickest way to place something is next to something else:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-0-0.svg" />
+</figure>
+<p>The rest of this page explains what those calls change (the element’s transform), the anchor things turn
+about, and every way to move, align and measure.</p>
 <section id="local-geometry-one-transform">
 <h2>Local geometry, one transform<a class="headerlink" href="#local-geometry-one-transform" title="Link to this heading">¶</a></h2>
 <p>An element’s SVG coordinates (<code class="docutils literal notranslate"><span class="pre">cx</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>) are its <em>local</em> geometry and are written
 exactly as given. Everything that places the element afterwards edits its transform, <code class="docutils literal notranslate"><span class="pre">el.matrix</span></code>, an immutable
 affine <code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">c</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">c</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">cx</span><span class="p">)</span>          <span class="c1"># 50.0: the local geometry never changes</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">position</span><span class="p">)</span>    <span class="c1"># Point(x=70.0, y=50.0): where the anchor (center) is now</span>
@@ -517,7 +533,7 @@ rotate(90 60 60)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-1-0.svg" />
 </figure>
 </section>
 <section id="the-anchor">
@@ -527,7 +543,7 @@ is the center of the element’s bounding box and follows geometry edits; set it
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">)</span>        <span class="c1"># the original, for comparison</span>
 <span class="n">r</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>              <span class="c1"># Point(x=20.0, y=10.0)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>              <span class="c1"># Point(x=50.0, y=50.0): the center, in the rect's own coordinates</span>
 <span class="n">r</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>            <span class="c1"># pivot on the top-left corner from now on</span>
 <span class="n">r</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 <span class="n">r</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="kc">None</span>              <span class="c1"># back to the center</span>
@@ -539,7 +555,7 @@ is the center of the element’s bounding box and follows geometry edits; set it
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-1-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-1-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-2-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-2-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -559,7 +575,7 @@ screen whatever the current rotation. <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-2-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-3-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-3-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -583,7 +599,7 @@ screen whatever the current rotation. <code class="docutils literal notranslate"
 <td><p>shear</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flip_x()</span></code>, <code class="docutils literal notranslate"><span class="pre">flip_y()</span></code></p></td>
-<td><p>mirror about the anchor</p></td>
+<td><p>mirror about the anchor (or <code class="docutils literal notranslate"><span class="pre">about=</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply(M)</span></code></p></td>
 <td><p>compose any matrix</p></td>
@@ -593,6 +609,9 @@ screen whatever the current rotation. <code class="docutils literal notranslate"
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reset()</span></code></p></td>
 <td><p>drop the transform</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transformed(M)</span></code></p></td>
+<td><p>a new <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> with the transform and then <code class="docutils literal notranslate"><span class="pre">M</span></code> baked into its coordinates</p></td>
 </tr>
 </tbody>
 </table>
@@ -659,7 +678,7 @@ shrink.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-4-0.svg" />
 </figure>
 <p>The cards are: flat, turned 50 degrees without perspective, then with the eye 300 and 120 units away.</p>
 <p>SVG itself has no 3D transform, so with perspective svgwriter writes what the element looks like, the same
@@ -680,7 +699,7 @@ widths follow the average stretch rather than thinning towards the far edge.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" />
 </figure>
 <p>A card with two faces uses <code class="docutils literal notranslate"><span class="pre">backface_visible</span></code>: each face hides while it is turned away.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
@@ -693,7 +712,7 @@ widths follow the average stretch rather than thinning towards the far edge.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" />
 </figure>
 <p>3D turns animate like the 2D ones: <code class="docutils literal notranslate"><span class="pre">el.animate.rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate3d</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code> and
 <code class="docutils literal notranslate"><span class="pre">perspective</span></code>. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
@@ -709,7 +728,7 @@ video and animated GIF/APNG play the exact motion.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-6-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-7-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -732,7 +751,7 @@ video and animated GIF/APNG play the exact motion.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-8-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> never bake coordinates. To fold the transform into the geometry, convert:
 <code class="docutils literal notranslate"><span class="pre">el.to_path()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> whose <code class="docutils literal notranslate"><span class="pre">d</span></code> already includes the transform.</p>
@@ -765,7 +784,7 @@ BBox(x=21.715728759765625, y=21.715728759765625, width=56.56854248046875, height
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-8-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-8-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-9-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-9-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">el.visual_bbox</span></code> is the box of what you see: <code class="docutils literal notranslate"><span class="pre">bbox</span></code> grown by half the stroke width, markers and filter
@@ -790,12 +809,50 @@ same names to move by their bounds:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-9-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-9-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-10-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate (or a point: <code class="docutils literal notranslate"><span class="pre">place(a.center)</span></code>, which
 converts from <code class="docutils literal notranslate"><span class="pre">a</span></code>’s coordinate space like the setters below); <code class="docutils literal notranslate"><span class="pre">align(target,</span> <span class="pre">at,</span> <span class="pre">to=...)</span></code> moves it onto a
-point of another element, box or <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, so <code class="docutils literal notranslate"><span class="pre">a.align(b,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">to=&quot;bottom&quot;)</span></code> stacks <code class="docutils literal notranslate"><span class="pre">a</span></code> under <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
+point of another element, box or <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, so <code class="docutils literal notranslate"><span class="pre">a.align(b,</span> <span class="pre">&quot;top&quot;,</span> <span class="pre">to=&quot;bottom&quot;)</span></code> stacks <code class="docutils literal notranslate"><span class="pre">a</span></code> under <code class="docutils literal notranslate"><span class="pre">b</span></code>.
+The names are <code class="docutils literal notranslate"><span class="pre">center</span></code>, the corners <code class="docutils literal notranslate"><span class="pre">top_left</span></code>, <code class="docutils literal notranslate"><span class="pre">top_right</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom_left</span></code> and <code class="docutils literal notranslate"><span class="pre">bottom_right</span></code>, the edge
+middles <code class="docutils literal notranslate"><span class="pre">top_center</span></code>, <code class="docutils literal notranslate"><span class="pre">center_left</span></code>, <code class="docutils literal notranslate"><span class="pre">center_right</span></code> and <code class="docutils literal notranslate"><span class="pre">bottom_center</span></code>, and the edges <code class="docutils literal notranslate"><span class="pre">top</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span></code>,
+<code class="docutils literal notranslate"><span class="pre">left</span></code> and <code class="docutils literal notranslate"><span class="pre">right</span></code> (each edge’s middle). Text adds <code class="docutils literal notranslate"><span class="pre">baseline_left</span></code>, <code class="docutils literal notranslate"><span class="pre">baseline_center</span></code> and <code class="docutils literal notranslate"><span class="pre">baseline_right</span></code>,
+on the line its letters sit on, so <code class="docutils literal notranslate"><span class="pre">label.place(x,</span> <span class="pre">y,</span> <span class="pre">at=&quot;baseline_left&quot;)</span></code> puts text the way SVG’s <code class="docutils literal notranslate"><span class="pre">x</span></code>
+and <code class="docutils literal notranslate"><span class="pre">y</span></code> do. An unknown name raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> listing the names.</p>
+<section id="beside-another-element">
+<h3>Beside another element<a class="headerlink" href="#beside-another-element" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">right_of</span></code>, <code class="docutils literal notranslate"><span class="pre">left_of</span></code>, <code class="docutils literal notranslate"><span class="pre">below</span></code> and <code class="docutils literal notranslate"><span class="pre">above</span></code> put an element next to another one (or a box), <code class="docutils literal notranslate"><span class="pre">gap=</span></code> units away
+from its edge. <code class="docutils literal notranslate"><span class="pre">align=</span></code> lines them up across: <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code> beside,
+<code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code> above and below. Beside text, <code class="docutils literal notranslate"><span class="pre">align=&quot;baseline&quot;</span></code> sets two texts on one line whatever
+their sizes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tag</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">tag</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">price</span> <span class="o">=</span> <span class="n">tag</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"42"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">unit</span> <span class="o">=</span> <span class="n">tag</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"EUR"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">price</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"baseline"</span><span class="p">)</span>   <span class="c1"># sits on price's baseline</span>
+<span class="n">tag</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-11-0.svg" />
+</figure>
+<p>These moves happen once: moving <code class="docutils literal notranslate"><span class="pre">card</span></code> later leaves the badge where it was. With <code class="docutils literal notranslate"><span class="pre">keep=True</span></code> (on <code class="docutils literal notranslate"><span class="pre">place</span></code>,
+<code class="docutils literal notranslate"><span class="pre">align</span></code>, <code class="docutils literal notranslate"><span class="pre">right_of</span></code> and the others) the placement is kept, and the element follows its target whenever the
+target moves, until the document is written or measured:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pinned</span> <span class="o">=</span> <span class="n">tag</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">box</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>                         <span class="c1"># the green dot moves along</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pinned</span><span class="o">.</span><span class="n">top</span> <span class="o">-</span> <span class="n">box</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span>               <span class="c1"># 4.0</span>
+<span class="n">tag</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>4.0
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-12-0.svg" />
+</figure>
+<p>To scale an element into a box, <code class="docutils literal notranslate"><span class="pre">el.fit(box,</span> <span class="pre">mode=)</span></code> keeps its aspect and centers it (<a class="reference internal" href="layout.html#figures-graphs-pictures-and-documents"><span class="std std-ref">Layout</span></a>).
+Drawing order (which element paints over which) is in <a class="reference internal" href="documents.html#drawing-order"><span class="std std-ref">Drawing order</span></a>.</p>
 <p>Elements also have the box’s edges and points as attributes. Reading one gives the edge (a number) or
 point of the element’s bounds; assigning one moves the element so that edge or point lands there:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightsteelblue"</span><span class="p">)</span>
@@ -814,9 +871,10 @@ point of the element’s bounds; assigning one moves the element so that edge or
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-10-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-10-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-13-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-13-0.svg" style="width: 160px;" />
 </a>
 </figure>
+</section>
 </section>
 <section id="coordinate-spaces">
 <h2>Coordinate spaces<a class="headerlink" href="#coordinate-spaces" title="Link to this heading">¶</a></h2>
@@ -824,7 +882,7 @@ point of the element’s bounds; assigning one moves the element so that edge or
 edges and <code class="docutils literal notranslate"><span class="pre">bbox</span></code> are measured in its parent’s space. Points and edges read from an element remember
 that space, and assigning them to another element converts them, so things line up on the page even
 when they sit in differently transformed groups:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">g1</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">())</span>
 <span class="n">g1</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">g2</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">())</span>
@@ -843,7 +901,8 @@ when they sit in differently transformed groups:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-11-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-14-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-14-0.svg" style="width: 160px;" />
+</a>
 </figure>
 <ul class="simple">
 <li><p>Arithmetic keeps the space: <code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">+</span> <span class="pre">(0,</span> <span class="pre">8)</span></code> and <code class="docutils literal notranslate"><span class="pre">a.bottom</span> <span class="pre">+</span> <span class="pre">4</span></code> still convert, with the offset
@@ -920,7 +979,7 @@ each, like numpy broadcasting. Colors can be names, one color, or an <code class
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-16-0.svg" />
 </figure>
 <p>See <a class="reference internal" href="batches.html"><span class="std std-doc">Performance and batches</span></a> for every factory.</p>
 </section>
@@ -930,16 +989,16 @@ each, like numpy broadcasting. Colors can be names, one color, or an <code class
 
 <span class="n">m</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span> <span class="o">@</span> <span class="n">svg</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">m</span> <span class="o">@</span> <span class="n">points</span><span class="p">)</span>                    <span class="c1"># maps (..., 2) arrays in one step</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">points</span><span class="p">))</span>   <span class="c1"># the same as a method: a point, a pair or an array</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">m</span> <span class="o">@</span> <span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>         <span class="c1"># maps (..., 2) arrays in one step</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>   <span class="c1"># the same as a method: a point, a pair or an array</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># rotate about a point, like el.rotate(about=)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>           <span class="c1"># (3, 3) homogeneous matrix</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[[ 1.2246468e-16  2.0000000e+00]
- [-2.0000000e+00  1.2246468e-16]]
-Point(x=1.2246467991473532e-16, y=2.0) [[ 1.2246468e-16  2.0000000e+00]
- [-2.0000000e+00  1.2246468e-16]]
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[[ 0.  2.]
+ [-2.  0.]]
+Point(x=1.2246467991473532e-16, y=2.0) [[ 0.  2.]
+ [-2.  0.]]
 Point(x=5.000000000000001, y=10.0)
 (3, 3)
 </pre></div>
@@ -1009,7 +1068,10 @@ Point(x=5.000000000000001, y=10.0)
 <li><a class="reference internal" href="#d-transforms">3D transforms</a></li>
 <li><a class="reference internal" href="#operators">Operators</a></li>
 <li><a class="reference internal" href="#bounds">Bounds</a></li>
-<li><a class="reference internal" href="#placing-and-aligning">Placing and aligning</a></li>
+<li><a class="reference internal" href="#placing-and-aligning">Placing and aligning</a><ul>
+<li><a class="reference internal" href="#beside-another-element">Beside another element</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#coordinate-spaces">Coordinate spaces</a></li>
 <li><a class="reference internal" href="#typing-your-own-helpers">Typing your own helpers</a></li>
 <li><a class="reference internal" href="#units-and-angles">Units and angles</a></li>

@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40.9127" viewBox="-8.0938 7.6875 199.2812 40.7656" version="1.1">
-  <text x="0" y="40" font-family="DejaVu Sans" font-size="32">Total: 42 &#176;C</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="673.0605" height="50.8398" viewBox="0 0 673.0605 50.8398" version="1.1">
+  <g>
+    <svg x="0" y="0" width="329.0312" height="50.8398" viewBox="-6.0137 4.6484 329.0312 50.8398" version="1.1">
+      <text x="0" y="40" font-family="Calibri" font-size="36">office affine fluffy</text>
+    </svg>
+    <svg x="345.0312" y="0" width="328.0293" height="50.8398" viewBox="-6.0137 44.6484 328.0293 50.8398" version="1.1">
+      <text x="0" y="80" style="font-variant-ligatures:normal" font-family="Calibri" font-size="36" font-variant-ligatures="normal">office affine fluffy</text>
+    </svg>
+  </g>
 </svg>

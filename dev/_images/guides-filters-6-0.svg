@@ -1,21 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1">
-  <style type="text/css">.sd96594_filtered-1{filter:url(#sd96594_filter1)}.sd96594_filtered-2{filter:url(#sd96594_filter2)}.sd96594_filtered-3{filter:url(#sd96594_filter3)}</style>
-  <defs>
-    <filter id="sd96594_filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sd96594_feGaussianBlur1" stdDeviation="5" in="SourceGraphic" result="feGaussianBlur1-out"/>
-      <feComposite in="feGaussianBlur1-out" in2="SourceGraphic" operator="arithmetic" k2="0.25" k3="0.75"/>
-    </filter>
-    <filter id="sd96594_filter2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sd96594_feGaussianBlur2" stdDeviation="5" in="SourceGraphic" result="feGaussianBlur2-out"/>
-      <feComposite in="feGaussianBlur2-out" in2="SourceGraphic" operator="arithmetic" k2="0.5" k3="0.5"/>
-    </filter>
-    <filter id="sd96594_filter3" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sd96594_feGaussianBlur3" stdDeviation="5" in="SourceGraphic" result="feGaussianBlur3-out"/>
-      <feComposite in="feGaussianBlur3-out" in2="SourceGraphic" operator="arithmetic" k2="1" k3="0"/>
-    </filter>
-  </defs>
-  <rect x="0" y="0" width="240" height="60" fill="#1e293b"/>
-  <circle cx="40" cy="30" r="16" fill="gold" class="sd96594_filtered-1"/>
-  <circle cx="120" cy="30" r="16" fill="gold" class="sd96594_filtered-2"/>
-  <circle cx="200" cy="30" r="16" fill="gold" class="sd96594_filtered-3"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="456" height="200" viewBox="0 0 456 200" version="1.1">
+  <style type="text/css">.s72e65b_filtered-1{filter:url(#s72e65b_filter1)}.s72e65b_filtered-2{filter:url(#s72e65b_filter1)}.s72e65b_filtered-3{filter:url(#s72e65b_filter2)}.s72e65b_filtered-4{filter:url(#s72e65b_filter3)}.s72e65b_filtered-5{filter:url(#s72e65b_filter4)}</style>
+  <g>
+    <svg x="0" y="0" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+      <g>
+        <filter id="s72e65b_filter1" x="0" y="0" width="1" height="1">
+          <feImage xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none"/>
+        </filter>
+        <rect x="0" y="0" width="80" height="80" fill="none"/>
+        <circle cx="40" cy="40" r="20" fill="steelblue" class="s72e65b_filtered-1"/>
+        <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s72e65b_filtered-2">Aa</text>
+      </g>
+    </svg>
+    <svg x="216" y="0" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+      <defs>
+        <filter id="s72e65b_filter2" x="0%" y="0%" width="100%" height="100%">
+          <feImage id="s72e65b_feImage1" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage1-out"/>
+          <feBlend in="feImage1-out" in2="SourceGraphic" mode="screen"/>
+        </filter>
+        <filter id="s72e65b_filter3" x="0%" y="0%" width="100%" height="100%">
+          <feImage id="s72e65b_feImage2" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage2-out"/>
+          <feBlend in="feImage2-out" in2="SourceGraphic" mode="multiply"/>
+        </filter>
+        <filter id="s72e65b_filter4" x="0%" y="0%" width="100%" height="100%">
+          <feImage id="s72e65b_feImage3" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAABHNCSVQICAgIfAhkiAAAAB9JREFUGJVj/D9T6j8DHsDIwMCAVwHL/5lS+OSHhgkAYKEL1QeDTVAAAAAASUVORK5CYII=" preserveAspectRatio="none" result="feImage3-out"/>
+          <feBlend in="feImage3-out" in2="SourceGraphic" mode="color-dodge"/>
+        </filter>
+      </defs>
+      <rect x="0" y="0" width="240" height="60" fill="#f1f5f9"/>
+      <rect x="10" y="10" width="60" height="40" fill="#2563eb" class="s72e65b_filtered-3"/>
+      <rect x="90" y="10" width="60" height="40" fill="#2563eb" class="s72e65b_filtered-4"/>
+      <rect x="170" y="10" width="60" height="40" fill="#2563eb" class="s72e65b_filtered-5"/>
+    </svg>
+  </g>
 </svg>
