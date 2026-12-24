@@ -130,8 +130,8 @@ class TestOverlay:
         assert (fill.bbox.width, fill.bbox.height) == (50, 30)
 
     def test_unknown_align(self):
-        with pytest.raises(ValueError):
-            svg.Overlay(align="middle")
+        with pytest.raises(ValueError, match="unknown point 'upper_left'"):
+            svg.Overlay(align="upper_left")
 
 
 class TestPin:

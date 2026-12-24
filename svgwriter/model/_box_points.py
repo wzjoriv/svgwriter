@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from .._internal._typing import Self
     from ..types import PaddingLike
 
-__all__ = ["BOX_POINTS", "CENTER_SPELLINGS", "BoxPoints", "point_name"]
+__all__ = ["AXIS_SIDES", "BOX_POINTS", "CENTER_SPELLINGS", "BoxPoints", "point_name", "side_choice"]
 
 BOX_POINTS: Final[dict[str, tuple[float, float]]] = {
     "center": (0.5, 0.5),
@@ -295,3 +295,63 @@ def _sides(by: PaddingLike) -> tuple[float, float, float, float]:
         return sides[0], sides[1], sides[2], sides[3]
     raise ValueError(f"padding is one length, (vertical, horizontal) or (top, right, bottom, left), not "
                      f"{len(sides)} values")
+
+
+AXIS_SIDES: Final = (("left", "right"), ("top", "bottom"))
+"""The sides at the start and the end of each axis: x runs from left to right, y from top to bottom."""
+
+_ACROSS: Final = ("a horizontal side", "a vertical side")
+
+
+def side_choice(value: str, axis: int, choices: tuple[str, ...], owner: str, keyword: str = "align") -> str:
+    """*value* spelled as *choices* spells it, where ``"start"`` and ``"end"`` and the sides of *axis* are one word.
+
+    So ``"left"`` and ``"start"`` name the same edge of x, ``"top"`` and ``"start"`` of y; hyphens read as
+    underscores. The error names every choice with its other spelling, and says when the word belongs to the
+    other axis.
+
+    Parameters
+    ----------
+    value : str
+        The word given.
+    axis : int
+        0 for x (left to right), 1 for y (top to bottom).
+    choices : tuple of str
+        The accepted words in their stored spelling.
+    owner : str
+        What takes the word, for the message (``"VStack"``, ``"right_of()"``).
+    keyword : str, optional
+        The keyword, for the message. Defaults to ``"align"``.
+
+    Returns
+    -------
+    str
+        The word from *choices*.
+
+    Raises
+    ------
+    ValueError
+        If the word is none of the choices or their other spellings.
+
+    Examples
+    --------
+    >>> from svgwriter.model._box_points import side_choice
+    >>> side_choice("left", 0, ("start", "center", "end"), "VStack")
+    'start'
+    >>> side_choice("end", 1, ("center", "top", "bottom"), "right_of()")
+    'bottom'
+    >>> side_choice("top", 0, ("start", "center", "end"), "VStack")
+    Traceback (most recent call last):
+    ...
+    ValueError: VStack takes align='start' (or 'left'), 'center', 'end' (or 'right'), not 'top', which is a vertical side
+    """
+    word = value.replace("-", "_") if isinstance(value, str) else value
+    start, end = AXIS_SIDES[axis]
+    other = {"start": start, start: "start", "end": end, end: "end"}
+    if word in choices:
+        return word
+    if other.get(word) in choices:
+        return other[word]
+    listing = ", ".join(f"{choice!r} (or {other[choice]!r})" if choice in other else repr(choice) for choice in choices)
+    why = f", which is {_ACROSS[1 - axis]}" if word in AXIS_SIDES[1 - axis] else ""
+    raise ValueError(f"{owner} takes {keyword}={listing}, not {value!r}{why}")

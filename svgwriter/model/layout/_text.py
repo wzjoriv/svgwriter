@@ -10,6 +10,7 @@ from ..._internal._component import component
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._typography._variations import run_axes
+from .._box_points import side_choice
 from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
 from ..theme.theme import Theme
@@ -18,7 +19,6 @@ from ._constants import CENTER, ELLIPSIS, END, TEXT_ALIGN, TEXT_ALIGNS, TOLERANC
 from ._layout import Layout
 from ._lengths import edges, user_scale
 from ._measure import _text_box
-from ._stack import check_choice
 
 if TYPE_CHECKING:
     from ...types import Child, PaintLike
@@ -76,7 +76,8 @@ class TextBlock(Layout, BaselinePoints):
         Distance between baselines as a multiple of the font size. Defaults to None, the theme's
         ``text.line_height`` dimension (1.2 in ``default``).
     align : {"start", "center", "end"}, optional
-        Placement of each line across the block. Defaults to ``"start"``.
+        Placement of each line across the block; ``"left"`` and ``"right"`` say ``"start"`` and ``"end"``.
+        Defaults to ``"start"``.
     text_fill, text_stroke : str, Color or paint, optional
         Paint of the text itself (its ``fill`` and ``stroke``). Defaults to None (inherited).
     **kwargs
@@ -123,7 +124,7 @@ class TextBlock(Layout, BaselinePoints):
         max_lines: int | None = None,
         ellipsis: str = ELLIPSIS,
         line_height: float | None = None,
-        align: Literal["start", "center", "end"] = TEXT_ALIGN,
+        align: Literal["start", "center", "end", "left", "right"] = TEXT_ALIGN,
         text_fill: PaintLike = None,
         text_stroke: PaintLike = None,
         **kwargs: Any,
@@ -278,7 +279,7 @@ class TextBlock(Layout, BaselinePoints):
 
     @text_align.setter
     def text_align(self, value: str) -> None:
-        self._text_align = check_choice(value, TEXT_ALIGNS, "align")
+        self._text_align = side_choice(value, 0, TEXT_ALIGNS, type(self).__name__)
 
     @property
     def lines(self) -> list[str]:

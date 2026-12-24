@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar
 
 from ..._internal._component import listed
+from .._box_points import side_choice
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import (
@@ -85,14 +86,18 @@ class Stack(Layout, StackFlow):
     gap : length, optional
         Space between neighbors. Defaults to 0.
     align : {"start", "center", "end", "stretch", "baseline"}, optional
-        Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,
+        Placement across the axis, like CSS ``align-items``. The sides across the axis say the same:
+        ``"left"`` and ``"right"`` for a :class:`VStack`, ``"top"`` and ``"bottom"`` for an :class:`HStack`
+        (stored as ``"start"`` and ``"end"``). ``"stretch"`` resizes rects,
         images and layout groups to the stack's cross size; other children stay at the start.
         ``"baseline"`` (an :class:`HStack` only) lines the first baseline of text children up, so labels of
         different sizes or with descenders sit on one line; children without text sit on that line with their
         bottom edge. Defaults to ``"start"``.
     justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional
         Distribution of free space along the axis when the stack is larger than its content,
-        like CSS ``justify-content``. Defaults to ``"start"``.
+        like CSS ``justify-content``; the sides along the axis say ``"start"`` and ``"end"`` too
+        (``"left"``/``"right"`` in an :class:`HStack`, ``"top"``/``"bottom"`` in a :class:`VStack`). Defaults to
+        ``"start"``.
     sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
@@ -124,8 +129,8 @@ class Stack(Layout, StackFlow):
         self,
         *children: Child | Document,
         gap: LayoutLength = 0,
-        align: Literal["start", "center", "end", "stretch", "baseline"] = STACK_ALIGN,
-        justify: Literal["start", "center", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly"] = START,
+        align: Literal["start", "center", "end", "stretch", "baseline", "left", "right", "top", "bottom"] = STACK_ALIGN,
+        justify: Literal["start", "center", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly", "left", "right", "top", "bottom"] = START,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
@@ -157,6 +162,9 @@ class Stack(Layout, StackFlow):
     def align_items(self) -> str:
         """Placement across the axis (the `align` argument): start, center, end, stretch or baseline.
 
+        Assigning a side across the axis (``"left"`` on a :class:`VStack`, ``"bottom"`` on an :class:`HStack`)
+        stores it as ``"start"`` or ``"end"``.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -164,12 +172,15 @@ class Stack(Layout, StackFlow):
         >>> column.align_items = "end"
         >>> column[1].bbox.x
         10.0
+        >>> column.align_items = "left"
+        >>> column.align_items, column[1].bbox.x
+        ('start', 0.0)
         """
         return self._align
 
     @align_items.setter
     def align_items(self, value: str) -> None:
-        choice = check_choice(value, STACK_ALIGNMENTS, "align")
+        choice = side_choice(value, 1 - self.axis, STACK_ALIGNMENTS, type(self).__name__)
         if choice == BASELINE and self.axis != 0:
             raise ValueError("align='baseline' lines up the text of a row: use it on an HStack")
         self._align = choice
@@ -190,7 +201,7 @@ class Stack(Layout, StackFlow):
 
     @justify_content.setter
     def justify_content(self, value: str) -> None:
-        self._justify = check_choice(value, DISTRIBUTIONS, "justify")
+        self._justify = side_choice(value, self.axis, DISTRIBUTIONS, type(self).__name__, "justify")
 
     @staticmethod
     def _baseline_drops(entries: list[list[Any]]) -> list[float]:

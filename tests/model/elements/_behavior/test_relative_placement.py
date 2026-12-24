@@ -243,3 +243,24 @@ class TestKeep:
         a.translate(100, 0)
         doc.to_string()
         assert (_box(b).x, _box(c).x) == (115, 130)
+
+
+class TestAlignWords:
+    @pytest.mark.parametrize(("method", "word", "side"), [("below", "start", "left"), ("below", "end", "right"),
+                                                          ("above", "start", "left"), ("above", "end", "right"),
+                                                          ("right_of", "start", "top"), ("right_of", "end", "bottom"),
+                                                          ("left_of", "start", "top"), ("left_of", "end", "bottom")])
+    def test_start_and_end_are_the_sides_across(self, frame, method, word, side) -> None:
+        by_word = getattr(svg.rect(0, 0, 10, 4), method)(frame, gap=3, align=word)
+        by_side = getattr(svg.rect(0, 0, 10, 4), method)(frame, gap=3, align=side)
+        assert box(by_word) == box(by_side)
+
+    def test_the_same_words_as_a_stack(self, frame) -> None:
+        tag = svg.rect(0, 0, 10, 4).below(frame, align="end")
+        column = svg.VStack(svg.rect(0, 0, 40, 20), svg.rect(0, 0, 10, 4), align="end")
+        assert tag.bbox.right == frame.bbox.right and column[1].bbox.right == column[0].bbox.right
+
+    @pytest.mark.parametrize(("method", "wrong"), [("right_of", "left"), ("below", "bottom")])
+    def test_a_side_of_the_other_axis_says_so(self, frame, method, wrong) -> None:
+        with pytest.raises(ValueError, match=rf"{method}\(\) takes align=.*not '{wrong}', which is a"):
+            getattr(svg.rect(0, 0, 1, 1), method)(frame, align=wrong)
