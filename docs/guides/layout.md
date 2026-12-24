@@ -32,13 +32,28 @@ A stack's main axis runs along its children; the cross axis runs across them.
 | --- | --- | --- |
 | `gap` | length | space between neighbors |
 | `padding` | length, `(vertical, horizontal)` or `(top, right, bottom, left)` | space inside the edges, as in CSS |
-| `align` | `"start"`, `"center"`, `"end"`, `"stretch"` | placement across the axis (CSS `align-items`) |
+| `align` | `"start"`, `"center"`, `"end"`, `"stretch"` (or the sides across the axis) | placement across the axis (CSS `align-items`) |
 | `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`) |
 | `width`, `height` | length or None | fixed outer size; None fits the content |
 | `fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow` | see [the box](#the-box-fill-stroke-radius-and-shadow) | the rect behind the children, sized to the stack |
 
 `"stretch"` resizes rects, images and nested layouts to the stack's cross size; other shapes keep their
 size and sit at the start. A stretched child goes back to its own size when the stack shrinks.
+
+The sides of an axis say the same as `"start"` and `"end"`: `"left"` and `"right"` across a `VStack` (and
+along an `HStack`, in `justify`), `"top"` and `"bottom"` across an `HStack`. They are stored as `"start"` and
+`"end"`; a side of the wrong axis (`VStack(align="top")`) raises an error naming the choices. The same words
+work in `Grid(align=, justify=)`, `TextBlock(align=)` and the placers (`below(card, align="right")`). After
+building, the settings are `align_items` and `justify_content` (`align` is the placement method, so
+`column.align = "end"` raises and names `align_items`):
+
+```python
+column = svg.VStack(svg.text("Total", font_size=12), svg.text("1 280", font_size=22),
+                    padding=8, gap=2, align="right", fill="box")
+print(column.align_items)          # end
+column.align_items = "left"
+column
+```
 
 `svg.Spacer()` takes the free space along the axis, so a toolbar pushes its last buttons to the right
 edge. Spacers share the space by their `grow` weight:

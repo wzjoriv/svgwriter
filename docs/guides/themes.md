@@ -8,8 +8,7 @@ decides how each role looks. Changing the theme restyles the whole drawing. This
 ```python
 import svgwriter as svg
 
-doc = svg.Document(240, 100, color_scheme="dark")
-doc.rect(0, 0, 240, 100).as_role("background")
+doc = svg.Document(240, 100, color_scheme="dark", background=True)
 doc.text("Results", x=16, y=34).as_role("title")
 doc.rect(16, 50, 90, 34, rx=6).as_role("box")
 doc += svg.paths.star(200, 60, 20, 8)          # builder shapes carry roles already
@@ -114,8 +113,7 @@ duo = svg.themes.get("paper").replace(name="duo", dark={
 })
 pictures = []
 for scheme in ("light", "dark"):
-    doc = svg.Document(220, 110, theme=duo, color_scheme=scheme)
-    doc.rect(0, 0, 220, 110).as_role("background")
+    doc = svg.Document(220, 110, theme=duo, color_scheme=scheme, background=True)
     doc.rect(16, 16, 110, 78, rx=8).as_role("box")
     doc.circle(170, 55, 30).as_role("shape")
     doc.text(duo.side(scheme).label, x=30, y=60).as_role("title")
@@ -155,8 +153,7 @@ phone. Both are also keywords of every element (`svg.group(..., color_scheme="da
 ```python
 import svgwriter as svg
 
-doc = svg.Document(420, 140)
-doc.rect(0, 0, 420, 140).as_role("background")
+doc = svg.Document(420, 140, background=True)
 day = doc.group(svg.rect(16, 16, 180, 108, rx=10).as_role("box"),
                 svg.text("Day", x=32, y=56).as_role("title"), svg.text("plain text", x=32, y=96))
 night = doc.group(svg.rect(224, 16, 180, 108, rx=10).as_role("box"),
@@ -310,8 +307,7 @@ ratio 1.25; `paper` and `print` use a gentler 1.2, `brutalist` a louder 1.333.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(360, 250)
-doc.rect(0, 0, 360, 250).as_role("background")
+doc = svg.Document(360, 250, background=True)
 for level, y in zip(range(1, 7), (42, 80, 110, 136, 157, 175)):
     doc.heading(f"Heading {level}", level=level, x=12, y=y)
 doc.body("Body text at the base size", x=12, y=200)

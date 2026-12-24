@@ -239,12 +239,47 @@ middles `top_center`, `center_left`, `center_right` and `bottom_center`, and the
 on the line its letters sit on, so `label.place(x, y, at="baseline_left")` puts text the way SVG's `x`
 and `y` do. An unknown name raises a `ValueError` listing the names.
 
+A document's page has the same edges and points: `doc.view_box` is a `ViewBox`, read like a `BBox`
+(`doc.view_box.center`, `doc.view_box.top_right`, `doc.view_box.point("bottom")`), and `align(doc, ...)`
+lines an element up with the page.
+
+On a turned, skewed or mirrored element, `place(..., at=)` reads the name on the element's own box and
+carries it along, the way `rotate(about=)` does: `at="top_left"` is the corner that was the top-left before
+it turned, so a tilted sign hangs from its own corner. `align`, `right_of` and the point attributes use the
+upright `bbox` instead:
+
+```python
+yard = svg.Document(160, 120)
+post = yard.rect(70, 20, 8, 90, fill="sienna")
+sign = yard.rect(0, 0, 60, 18, rx=3, fill="gold").rotate(15).place(post.top_right, at="top_left")
+yard.circle(*post.top_right, 2.5, fill="tomato")
+yard
+```
+
+### Margins and insets
+
+`box.inset(d)` moves every edge of a box inwards and `box.grow(d)` outwards, with `d` written like CSS
+padding: one distance, `(vertical, horizontal)` or `(top, right, bottom, left)`. Both return a box of the
+same kind, so `doc.view_box.inset(20)` is the page inside a 20-unit margin. `fit(box, padding=)` keeps that
+space clear when scaling into a box (or into a document's page):
+
+```python
+poster = svg.Document(240, 140)
+frame = poster.rect(*poster.view_box.inset(10), rx=8, fill="none", stroke="steelblue", stroke_width=2)
+art = poster.add(svg.paths.star(5, 30, 12, fill="gold")).fit(poster, padding=(22, 60, 46, 60))
+label = poster.text("Sale", font_size=14).place(poster.view_box.bottom_center + (0, -24), at="baseline_center")
+poster.rect(*label.bbox.grow((2, 6)), rx=4, fill="tomato").to_back()
+poster
+```
+
 ### Beside another element
 
 `right_of`, `left_of`, `below` and `above` put an element next to another one (or a box), `gap=` units away
 from its edge. `align=` lines them up across: `"center"` (the default), `"top"` or `"bottom"` beside,
-`"left"` or `"right"` above and below. Beside text, `align="baseline"` sets two texts on one line whatever
-their sizes:
+`"left"` or `"right"` above and below. `"start"` and `"end"` name the same edges (the top or left, the
+bottom or right), the words stacks use, so `below(card, align="end")` and `VStack(..., align="right")` both
+line up right edges; a side of the other axis (`below(align="top")`) raises an error saying so. Beside text,
+`align="baseline"` sets two texts on one line whatever their sizes:
 
 ```python
 tag = svg.Document(200, 70)
@@ -265,7 +300,7 @@ print(pinned.top - box.bottom)               # 4.0
 tag
 ```
 
-To scale an element into a box, `el.fit(box, mode=)` keeps its aspect and centers it ([Layout](layout.md#figures-graphs-pictures-and-documents)).
+To scale an element into a box, `el.fit(box, mode=, padding=)` keeps its aspect and centers it ([Layout](layout.md#figures-graphs-pictures-and-documents)).
 Drawing order (which element paints over which) is in [Drawing order](documents.md#drawing-order).
 
 Elements also have the box's edges and points as attributes. Reading one gives the edge (a number) or
@@ -282,6 +317,40 @@ print(heading.top_left, pin.center)
 sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
 sheet
+```
+
+## Points as vectors
+
+A `Point` is also a vector: `+` and `-` add and subtract, `*` scales, `p.length` (or `abs(p)`) is its
+length, `p.angle` its direction (0 to the right, 90 down the page, as `rotate` turns), `p.normalize()` the
+same direction at length 1 and `p.rotate(degrees, about=)` a turned copy. Together they build things from
+proportions instead of coordinates:
+
+```python
+clock = svg.Document(160, 160)
+face = clock.circle(*clock.view_box.center, 60, fill="white", stroke="black", stroke_width=3)
+hub = face.center
+for hour in range(12):
+    tick = hub + svg.Point(0, -60).rotate(hour * 30)
+    clock.line(*(hub + (tick - hub) * 0.85), *tick, stroke="black", stroke_width=2)
+hand = hub + (face.at_angle(-60) - hub).normalize() * 40
+clock.line(*hub, *hand, stroke="tomato", stroke_width=4, stroke_linecap="round")
+clock
+```
+
+### A point on the outline at an angle
+
+`el.at(t)` walks an outline by length; `el.at_angle(degrees)` aims instead: it casts a ray from the
+element's center (or from `about=`) and returns where the ray leaves the outline, on any shape, text or
+`PathData`. It is exact for circles, ellipses, curves and arcs, under any transform, so labels and
+connectors can sit around a shape at even angles:
+
+```python
+wheel = svg.Document(220, 160)
+blob = wheel.ellipse(110, 80, 70, 40, fill="lightsteelblue").rotate(-15)
+for degrees in range(0, 360, 45):
+    wheel.circle(*blob.at_angle(degrees), 4, fill="tomato")
+wheel
 ```
 
 ## Coordinate spaces
