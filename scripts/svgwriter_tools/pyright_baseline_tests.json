@@ -131,7 +131,7 @@
   "reportArgumentType": 5
  },
  "tests/formats/export/_scene/test_excalidraw.py": {
-  "reportIndexIssue": 2
+  "reportIndexIssue": 1
  },
  "tests/formats/export/_vector/test_pdf_cmyk.py": {
   "reportArgumentType": 3,
