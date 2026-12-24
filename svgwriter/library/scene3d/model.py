@@ -213,3 +213,8 @@ def _read(source: PathLike | bytes, format: str | None) -> Node:
     from .formats import load
 
     return load(source, format)
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

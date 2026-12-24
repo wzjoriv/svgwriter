@@ -64,13 +64,12 @@ def pictured_models(document: Document, view3d: View3DExport, scale: float | Non
     >>> picture.tag, (picture.x, picture.y, picture.width, picture.height), len(models)
     ('image', (40.0, 5.0, 120.0, 90.0), 1)
     """
-    from ....document import Document
     from ....model.elements import Group, Rect
 
     models = model_views(document, view3d)
     if not models:
         return document, []
-    copy = Document(root=document.root.clone(), theme=document.theme)
+    copy = type(document)(root=document.root.clone(), theme=document.theme)
     twins = dict(zip(map(id, document.root.iter()), copy.root.iter(), strict=True))
     for number, (element, model) in enumerate(models):
         twin = twins[id(element)]
