@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
+from tests.conftest import make
 
 
 class TestAttributeAccess:
@@ -129,3 +130,58 @@ def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
     with pytest.raises(AttributeError) as raised:
         _ = Badge().label_width
     assert "missing_helper" in str(raised.value) and "label_width" not in str(raised.value)
+
+
+def _renamed_keywords():
+    layouts = [svg.VStack(), svg.HStack(), svg.Grid(columns=1), svg.Overlay(), svg.TextBlock("x"), svg.Callout("x"),
+               svg.ui.Card("x")]
+    for layout in layouts:
+        for klass in type(layout).__mro__:
+            for name, (attribute, _) in klass.__dict__.get("_parameters", {}).items():
+                if attribute != name and not attribute.startswith("_"):
+                    yield pytest.param(layout, name, attribute, id=f"{type(layout).__name__}.{name}")
+
+
+@pytest.mark.parametrize(("layout", "name", "attribute"), list(_renamed_keywords()))
+def test_assigning_a_keyword_stored_under_another_name_names_it(layout, name, attribute) -> None:
+    before = getattr(layout, attribute)
+    with pytest.raises(AttributeError, match=rf"the {name}= argument is stored as {attribute}: assign {attribute}"):
+        setattr(layout, name, before)
+    assert getattr(layout, attribute) == before
+    setattr(layout, attribute, before)
+
+
+@pytest.mark.parametrize(("make_layout", "keyword", "value", "attribute"), [
+    (svg.VStack, "align", "end", "align_items"), (svg.HStack, "justify", "center", "justify_content"),
+    (lambda: svg.TextBlock("x"), "align", "center", "text_align")])
+def test_a_layout_keeps_its_align_method_after_a_wrong_assignment(make_layout, keyword, value, attribute) -> None:
+    layout = make_layout()
+    with pytest.raises(AttributeError):
+        setattr(layout, keyword, value)
+    assert callable(layout.align)
+    setattr(layout, attribute, value)
+    assert getattr(layout, attribute) == value
+
+
+def test_assigning_any_element_method_is_refused(any_tag: str) -> None:
+    element = make(any_tag)
+    with pytest.raises(AttributeError, match=r"clone\(\) method; call it"):
+        element.clone = None
+    assert callable(element.clone)
+
+
+def test_a_method_that_is_also_an_attribute_points_to_set() -> None:
+    rect = svg.rect(0, 0, 1, 1)
+    with pytest.raises(AttributeError, match=r"\.set\('clip', value\)"):
+        rect.clip = "auto"
+    assert rect.set("clip", "auto").get("clip") == "auto"
+
+
+def test_a_users_own_subclass_may_still_override_its_methods() -> None:
+    class Badge(svg.Group):
+        def label(self) -> str:
+            return "own"
+
+    badge = Badge()
+    badge.label = lambda: "patched"  # type: ignore[method-assign]
+    assert badge.label() == "patched"
