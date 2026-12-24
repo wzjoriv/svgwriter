@@ -4,9 +4,11 @@ DrawingML paints and line styles: SVG gradients, dashes, caps and joins to and f
 
 from __future__ import annotations
 
+import itertools
 import math
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._losses import lost
 from ._constants import A_NS, ALPHA_SCALE, ANGLE_UNIT, CAPS, JOINS, MITER_SCALE
 
 if TYPE_CHECKING:
@@ -15,7 +17,7 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....model.pathdata.data import BBox
 
-__all__ = ["gradient_xml", "line_style", "read_gradient", "read_line_style", "shapes_radial"]
+__all__ = ["gradient_xml", "line_style", "offset_dashes", "read_gradient", "read_line_style", "shapes_radial"]
 
 Rgba = tuple[float, float, float, float]
 
@@ -161,8 +163,12 @@ def _hex(color: Rgba) -> str:
     return "".join(f"{round(channel * 255):02X}" for channel in color[:3])
 
 
-def line_style(line: Any, width: float, dashes: tuple[float, ...], cap: str, join: str, miter: float) -> None:
+def line_style(line: Any, width: float, dashes: tuple[float, ...], cap: str, join: str, miter: float,
+               offset: float = 0.0) -> None:
     """Add dashes, cap and join to an ``<a:ln>`` that already holds its fill.
+
+    DrawingML dashes start at the line's start, so a dash offset turns the pattern instead (see
+    :func:`offset_dashes`); an offset that starts the line inside a gap of a capped line is reported.
 
     Parameters
     ----------
@@ -176,6 +182,8 @@ def line_style(line: Any, width: float, dashes: tuple[float, ...], cap: str, joi
         ``stroke-linecap`` and ``stroke-linejoin``.
     miter : float
         ``stroke-miterlimit``.
+    offset : float, optional
+        ``stroke-dashoffset``, in the units of *dashes*. Defaults to 0.
 
     Examples
     --------
@@ -188,7 +196,10 @@ def line_style(line: Any, width: float, dashes: tuple[float, ...], cap: str, joi
     """
     line.set("cap", CAPS.get(cap, "flat"))
     if dashes and width > 0:
-        pattern = list(dashes) * (2 if len(dashes) % 2 else 1)
+        pattern, exact = offset_dashes(dashes, offset, cap)
+        if not exact:
+            lost("dash offset approximated (the line starts with a dot)",
+                 "dash offsets approximated (the lines start with a dot)")
         custom = line.makeelement(_a("custDash"), {})
         for dash, space in zip(pattern[::2], pattern[1::2], strict=True):
             custom.append(line.makeelement(_a("ds"), {"d": str(round(dash / width * ALPHA_SCALE)),
@@ -197,6 +208,49 @@ def line_style(line: Any, width: float, dashes: tuple[float, ...], cap: str, joi
     tag = JOINS.get(join, "miter")
     attributes = {"lim": str(round(miter * MITER_SCALE))} if tag == "miter" else {}
     line.append(line.makeelement(_a(tag), attributes))
+
+
+def offset_dashes(dashes: tuple[float, ...], offset: float, cap: str = "butt") -> tuple[list[float], bool]:
+    """A dash and gap list turned so it starts *offset* along the pattern, as DrawingML (no dash offset) takes it.
+
+    Parameters
+    ----------
+    dashes : tuple of float
+        SVG dash lengths; an odd count repeats once, as SVG does.
+    offset : float
+        ``stroke-dashoffset``.
+    cap : str, optional
+        ``stroke-linecap``. Defaults to "butt".
+
+    Returns
+    -------
+    tuple of (list of float, bool)
+        Dash and gap lengths in pairs, and whether they draw exactly: an offset that starts inside a gap
+        becomes a zero-length dash, invisible only with butt caps.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._office._drawingml import offset_dashes
+    >>> offset_dashes((10.0, 5.0), 3.0)
+    ([7.0, 5.0, 3.0, 0], True)
+    >>> offset_dashes((10.0, 5.0), 12.0, "round")
+    ([0, 3.0, 10.0, 2.0], False)
+    """
+    pattern = list(dashes) * (2 if len(dashes) % 2 else 1)
+    period = sum(pattern)
+    shift = offset % period if period > 0 else 0.0
+    if not shift:
+        return pattern, True
+    ends = list(itertools.accumulate(pattern))
+    index = next((number for number, end in enumerate(ends) if shift < end), len(pattern) - 1)
+    length = pattern[index]
+    into = shift - (ends[index] - length)
+    rest, done = pattern[index + 1:], pattern[:index]
+    if index % 2 == 0:
+        turned = [length - into, *rest, *done, into]
+        return turned + ([0] if len(turned) % 2 else []), True
+    turned = [0, length - into, *rest, *done, into]
+    return turned + ([0] if len(turned) % 2 else []), cap == "butt"
 
 
 def read_line_style(path: Element, line: Any, width: float) -> None:

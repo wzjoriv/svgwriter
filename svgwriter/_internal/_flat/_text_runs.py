@@ -173,7 +173,8 @@ def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, co
         Keep emoji in the runs. Defaults to True.
     fonts : bool, optional
         Look up the font of each character as the renderer does, splitting runs where it changes and
-        setting :attr:`TextRun.font`. Defaults to False.
+        setting :attr:`TextRun.font`; an emoji's characters (joiners, modifiers) stay in one run.
+        Defaults to False.
 
     Returns
     -------
@@ -195,7 +196,7 @@ def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, co
     runs: list[TextRun] = []
     current: list[Any] = []
     face: Any = None
-    skip = 0
+    skip = joined = 0
 
     def close() -> None:
         if current:
@@ -213,6 +214,11 @@ def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, co
             close()
             current = []
             continue
+        if joined and current:
+            joined -= 1
+            current.append(box)
+            continue
+        joined = len(box.color.text) - 1 if box.color is not None else 0
         font = _box_font(box, rules) if fonts else None
         if current and (not _continues(current[-1], box) or not _same_font(face, font)):
             close()

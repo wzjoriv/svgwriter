@@ -91,7 +91,7 @@ def connector(slide: Any, item: Item, place: Place) -> Any:
         paint(shape.line.fill, item.stroke, item.stroke_opacity)
         shape.line.width = round(item.stroke_width * place.scale)
         line_style(element.spPr.find(_a("ln")), item.stroke_width, item.dashes, item.linecap, item.linejoin,
-                   item.miter_limit)
+                   item.miter_limit, item.dash_offset)
     return shape
 
 

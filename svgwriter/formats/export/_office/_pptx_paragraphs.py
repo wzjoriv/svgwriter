@@ -69,6 +69,10 @@ class TextRun:
         Pair kerning on; False for ``font-kerning: none``.
     decorations : tuple of str
         ``"line-through"`` and ``"underline"`` when the run has them, sorted.
+    outline : Color or None
+        Color of the letters' outline (PowerPoint's text outline), or None for none.
+    outline_width : float
+        Width of that outline in user units.
 
     Examples
     --------
@@ -85,6 +89,8 @@ class TextRun:
     fill: Color | None = None
     kerning: bool = True
     decorations: tuple[str, ...] = ()
+    outline: Color | None = None
+    outline_width: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -209,7 +215,8 @@ def scaled(paragraph: TextParagraph, factor: float) -> TextParagraph:
     >>> scaled(TextParagraph((TextRun("a", 10),), space_before=2), 2).runs[0].size
     20
     """
-    return replace(paragraph, runs=tuple(replace(run, size=run.size * factor) for run in paragraph.runs),
+    return replace(paragraph, runs=tuple(replace(run, size=run.size * factor, outline_width=run.outline_width * factor)
+                                         for run in paragraph.runs),
                    line_points=None if paragraph.line_points is None else paragraph.line_points * factor,
                    space_before=paragraph.space_before * factor, space_after=paragraph.space_after * factor,
                    margin=paragraph.margin * factor, indent=paragraph.indent * factor, size=paragraph.size * factor)

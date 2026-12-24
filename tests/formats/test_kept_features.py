@@ -37,7 +37,7 @@ ICON_SCORE = {"text": 8}
 FITTED_WIDTH = ("docx",)
 # Formats that keep each structure as elements of the drawing they read back.
 KEEPS = {
-    "a": ("svg", "svgz", "html", "pdf", "pptx", "excalidraw", "drawio"),
+    "a": ("svg", "svgz", "html", "pdf", "pptx", "docx", "excalidraw", "drawio"),
     "animate": ("svg", "svgz", "html", "pptx"),
     "linearGradient": ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx"),
     "image": rt.VECTOR,

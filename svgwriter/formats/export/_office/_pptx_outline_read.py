@@ -5,11 +5,19 @@ PowerPoint shape geometry in: preset and custom outlines with their theme-aware 
 from __future__ import annotations
 
 import colorsys
+import math
 import warnings
 from typing import Any
 
 from ...._internal._numbers import clamp01
-from ._constants import ALPHA_SCALE, EMU_PER_UNIT, ROUND_RECT_ADJUST, SCHEME_ALIASES, STYLE_LINE_WIDTH
+from ._constants import (
+    ALPHA_SCALE,
+    ANGLE_UNIT,
+    EMU_PER_UNIT,
+    ROUND_RECT_ADJUST,
+    SCHEME_ALIASES,
+    STYLE_LINE_WIDTH,
+)
 from ._drawingml import _a, read_gradient, read_line_style
 from ._pptx_curved import preset_data
 from ._pptx_presets import preset_points
@@ -59,19 +67,24 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
         return None
     parts = data if isinstance(data, list) else [data]
     path = Path(parts[0])
+    if custom is not None and sum(command.letter == "M" for command in parts[0]) > 1:
+        path.set("fill-rule", "evenodd")
     fill, stroke = solid_color(properties.find(_a("solidFill")), scheme), None
     shade = properties.find(_a("gradFill"))
     if fill is None and shade is not None:
         fill = read_gradient(shade, left, top, width, height)
     if fill is None and shade is None and properties.find(_a("noFill")) is None and style is not None:
-        fill = solid_color(style.find(_a("fillRef")), scheme)
+        fill = solid_color(_painting(style.find(_a("fillRef"))), scheme)
     line = properties.find(_a("ln"))
     if line is None and style is not None:
-        stroke = solid_color(style.find(_a("lnRef")), scheme)
+        stroke = solid_color(_painting(style.find(_a("lnRef"))), scheme)
         if stroke is not None:
             path.set("stroke-width", STYLE_LINE_WIDTH)
     if line is not None and line.find(_a("noFill")) is None:
         stroke = solid_color(line.find(_a("solidFill")), scheme)
+        line_shade = line.find(_a("gradFill"))
+        if stroke is None and line_shade is not None:
+            stroke = read_gradient(line_shade, left, top, width, height)
         if stroke is not None:
             stroke_width = int(line.get("w", EMU_PER_UNIT)) / EMU_PER_UNIT
             path.set("stroke-width", stroke_width)
@@ -162,6 +175,8 @@ def _custom_path(geometry: Any, left: float, top: float, width: float, height: f
                 builder.curve_to(*points[0], *points[1], *points[2])
             elif name == "quadBezTo":
                 builder.quad_to(*points[0], *points[1])
+            elif name == "arcTo":
+                _arc(builder, command, scale_x, scale_y)
             elif name == "close":
                 builder.close()
     data = builder.build()
@@ -200,3 +215,33 @@ def _preset_path(name: str | None, left: float, top: float, width: float, height
         warnings.warn(f"PowerPoint shape {name!r} is not supported yet; drawn as its box", stacklevel=6)
         return Rect(left, top, width, height).local_outline()
     return Polygon(points).local_outline()
+
+
+def _painting(reference: Any) -> Any:
+    """A style's fill or line reference, or None when it is ``idx="0"`` (no fill, no line)."""
+    return None if reference is None or reference.get("idx") == "0" else reference
+
+
+def _arc(builder: Any, command: Any, scale_x: float, scale_y: float) -> None:
+    """An ``<a:arcTo>``: the arc of the ellipse with radii ``wR``, ``hR`` from the pen, by its start and swing angles.
+
+    DrawingML angles are visual angles on the ellipse; they are turned into its parametric angles first.
+    Arcs whose sizes are guide names rather than numbers are skipped.
+    """
+    try:
+        rx, ry = abs(int(command.get("wR")) * scale_x), abs(int(command.get("hR")) * scale_y)
+        start, swing = (math.radians(int(command.get(name)) / ANGLE_UNIT) for name in ("stAng", "swAng"))
+    except (TypeError, ValueError):
+        return
+    if not rx or not ry or not swing:
+        return
+    first = math.atan2(rx * math.sin(start), ry * math.cos(start))
+    last = math.atan2(rx * math.sin(start + swing), ry * math.cos(start + swing))
+    turns = round((swing - (last - first)) / math.tau)
+    last += turns * math.tau
+    x, y = builder.current_point
+    center_x, center_y = x - rx * math.cos(first), y - ry * math.sin(first)
+    pieces = max(1, math.ceil(abs(last - first) / math.pi - 1e-9))
+    for piece in range(1, pieces + 1):
+        angle = first + (last - first) * piece / pieces
+        builder.arc_to(rx, ry, 0, False, swing > 0, center_x + rx * math.cos(angle), center_y + ry * math.sin(angle))

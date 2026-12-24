@@ -1,22 +1,19 @@
 """
-Office files through the optional ``pysvgwriter[office]`` extra: PowerPoint and Word shapes and text out and in, Excel pictures out.
+Office files through the optional ``pysvgwriter[office]`` extra: PowerPoint, Word and Excel shapes and text out and in.
 """
 
 from __future__ import annotations
 
 import importlib
-import io
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import PX_PER_INCH
 from ...._internal._platform import missing
 from ....errors import OfficeExtraError
 from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY, XLSX_PART
 from ..._format import Format
 from ..._sniff import zip_names
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale
-from ._constants import PICTURE_SCALE
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -138,16 +135,6 @@ def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document
     return read(data, slide)
 
 
-def _picture(document: Document) -> tuple[bytes, float, float]:
-    """The drawing as PNG bytes plus its size in inches at 96 user units per inch."""
-    from ....ops._render import page_size
-
-    width, height = page_size(document)
-    png = document.export("png", scale=PICTURE_SCALE)
-    assert isinstance(png, bytes)
-    return png, width / PX_PER_INCH, height / PX_PER_INCH
-
-
 def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
     """A Word document holding the drawing as native, editable Word shapes at its natural size.
 
@@ -202,13 +189,23 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     return write_docx(document, effect_scale=effect_scale(fallback, dpi))
 
 
-def xlsx(document: Document) -> bytes:
-    """An Excel workbook with the drawing as a picture anchored at cell A1.
+def xlsx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+    """An Excel workbook with the drawing as editable Excel shapes on its first sheet, one group anchored at A1.
+
+    Excel draws the same shapes as PowerPoint, so the sheet gets what a slide gets: outlines with their
+    fills and lines, text boxes, pictures, equations, links, and groups and layers named like the
+    drawing's, all at the drawing's natural size. Slide effects and slide guides have no place on a
+    sheet and are left out.
 
     Parameters
     ----------
     document : Document
         The drawing.
+    fallback : {"image", "drop"}, optional
+        What happens to filters and masks, which Excel cannot draw: ``"image"`` places a picture of the
+        element as it looks, ``"drop"`` keeps it as a shape without the effect. Defaults to "image".
+    dpi : float, optional
+        Resolution of those pictures. Defaults to 192.
 
     Returns
     -------
@@ -218,27 +215,59 @@ def xlsx(document: Document) -> bytes:
     Raises
     ------
     OfficeExtraError
-        If ``openpyxl`` (with Pillow) is not installed.
+        If ``openpyxl`` or ``python-pptx`` is not installed.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.Document(40, 20).export("xlsx")[:2]
-    b'PK'
+    >>> doc = svg.Document(40, 20)
+    >>> _ = doc.circle(20, 10, 8, fill="red")
+    >>> drawing = svg.formats.reader("xlsx").read(doc.export("xlsx"))[0]
+    >>> drawing.label, [e.tag for e in drawing]
+    ('Drawing', ['path'])
     """
-    workbook_module = require("openpyxl")
-    drawing = require("openpyxl.drawing.image")
-    png, _, _ = _picture(document)
-    book = workbook_module.Workbook()
-    picture = drawing.Image(io.BytesIO(png))
-    picture.width, picture.height = picture.width / PICTURE_SCALE, picture.height / PICTURE_SCALE
-    book.active.add_image(picture, "A1")
-    buffer = io.BytesIO()
-    from ._stable import stable_zip, stamp_properties
+    from ._xlsx import write_xlsx
 
-    stamp_properties(book.properties)
-    book.save(buffer)
-    return stable_zip(buffer.getvalue())
+    return write_xlsx(document, effect_scale=effect_scale(fallback, dpi))
+
+
+def read_xlsx(data: bytes, *, sheet: int = 0) -> Document:
+    """The shapes, pictures and text boxes drawn on a worksheet, placed where their cell anchors put them.
+
+    Shapes are read as on a PowerPoint slide (see :func:`read_pptx`): paths with their paints, pictures,
+    text boxes as text, groups as named groups. Anchors to cells are placed by the sheet's column widths
+    and row heights. Cell values are not read.
+
+    Parameters
+    ----------
+    data : bytes
+        The ``.xlsx`` file.
+    sheet : int, optional
+        Zero-based sheet number, in tab order. Defaults to 0.
+
+    Returns
+    -------
+    Document
+        The drawing, as large as the area from cell A1 to its farthest shape.
+
+    Raises
+    ------
+    OfficeExtraError
+        If ``python-pptx`` is not installed.
+    IndexError
+        If the workbook has no such sheet.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(40, 20)
+    >>> _ = doc.rect(0, 0, 40, 20, fill="teal")
+    >>> svg.formats.reader("xlsx").read(doc.export("xlsx")).root.get("width")
+    40.0
+    """
+    from ._xlsx import read_xlsx as read
+
+    return read(data, sheet=sheet)
 
 
 def read_docx(data: bytes) -> Document:
@@ -304,7 +333,7 @@ class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, pag
         return PPTX_PART in zip_names(data)
 
 
-class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
+class DocxFormat(Format, name="docx", extensions=(".docx",), links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """A Word document holding the drawing as native, editable Word shapes at its natural size."""
         return docx(document, fallback=fallback, dpi=dpi)
@@ -318,11 +347,15 @@ class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_B
         return DOCX_PART in zip_names(data)
 
 
-class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):
-    def write(self, document: Document) -> bytes:
-        """An Excel workbook with the drawing as a picture anchored at cell A1."""
-        return xlsx(document)
+class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",), links=True, priority=PRIORITY_BINARY):
+    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
+        """An Excel workbook with the drawing as editable Excel shapes on its first sheet, one group anchored at A1."""
+        return xlsx(document, fallback=fallback, dpi=dpi)
+
+    def read(self, data: bytes, *, sheet: int = 0) -> Document:
+        """The shapes, pictures and text boxes drawn on a worksheet, placed where their cell anchors put them."""
+        return read_xlsx(data, sheet=sheet)
 
     def recognizes(self, data: bytes) -> bool:
-        """A ZIP archive holding ``xl/workbook.xml``, so reading one says the format is write-only."""
+        """A ZIP archive holding ``xl/workbook.xml``."""
         return XLSX_PART in zip_names(data)
