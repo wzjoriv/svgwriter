@@ -12,7 +12,7 @@ import numpy as np
 from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
-from ._constants import RASTER_LIMITS
+from ._constants import ANIMATION_OPTIONS, NO_ANIMATION, RASTER_LIMITS
 
 if TYPE_CHECKING:
     from ...._internal._codecs._tiff import TiffPage
@@ -116,6 +116,8 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
 class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".tiff"), raster=True, priority=PRIORITY_BINARY, multipage=True,
                  limits=RASTER_LIMITS):
     """TIFF: lossless RGBA or CMYK pages, with their resolution, name and description."""
+
+    refused_options = dict.fromkeys(ANIMATION_OPTIONS, NO_ANIMATION)
 
     def write(self, document: Document | list[Document], *, scale: float | None = None,
               pixels: tuple[int, int] | int | None = None, padding: float = 0.0, background: ColorLike | None = None,

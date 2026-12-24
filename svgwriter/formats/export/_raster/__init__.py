@@ -25,9 +25,9 @@ from ..._format import FORMATS, Format
 
 # Import to register the TIFF format
 from . import _tiff  # noqa: F401
-from ._constants import DEFAULT_GIF_FPS, RASTER_LIMITS, RENAMED_RASTER_FORMATS
+from ._constants import DEFAULT_GIF_FPS, NO_ICC, RASTER_LIMITS, RENAMED_RASTER_FORMATS
 from ._read import page_document, read_pnm, read_raster
-from ._write import gif, raster_writer
+from ._write import gif, raster_writer, refusals
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -56,6 +56,7 @@ class JpegFormat(Format, name="jpeg", mime="image/jpeg", mimes=("image/jpg", "im
     """JPEG: lossy pixels on a white background, at ``quality``."""
 
     write = staticmethod(raster_writer("jpeg"))
+    refused_options = refusals("jpeg")
 
     def read(self, data: bytes) -> Document:
         """A JPEG at its physical size, embedded as its own bytes until its pixels change."""
@@ -70,6 +71,7 @@ class WebpFormat(Format, name="webp", mime="image/webp", extensions=(".webp",), 
     """WebP: lossy or (``quality=100``) lossless pixels, an animated WebP with ``animate=True``."""
 
     write = staticmethod(raster_writer("webp"))
+    refused_options = refusals("webp")
 
     def read(self, data: bytes, *, frame: int | None = None) -> Document:
         """A WebP image; an animated one as one image per frame."""
@@ -84,6 +86,7 @@ class BmpFormat(Format, name="bmp", mime="image/bmp", mimes=("image/x-bmp", "ima
     """BMP: 32-bit pixels with transparency."""
 
     write = staticmethod(raster_writer("bmp"))
+    refused_options = refusals("bmp")
 
     def read(self, data: bytes) -> Document:
         """A BMP image at its physical size."""
@@ -97,6 +100,8 @@ class BmpFormat(Format, name="bmp", mime="image/bmp", mimes=("image/x-bmp", "ima
 
 class GifFormat(Format, name="gif", mime="image/gif", extensions=(".gif",), animated=True, limits=RASTER_LIMITS, raster=True, priority=PRIORITY_BINARY):
     """GIF: a still image, or an animated GIF of the document's SMIL animation."""
+
+    refused_options = {"icc": NO_ICC}
 
     def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
               padding: float = 0.0, background: ColorLike | None = None, animate: bool | None = None,
@@ -122,6 +127,7 @@ class PnmFormat(Format, name="pnm", mime="image/x-portable-anymap", mimes=("imag
     """Netpbm: PPM out (PGM when the drawing is gray), PBM, PGM and PPM in."""
 
     write = staticmethod(raster_writer("ppm"))
+    refused_options = refusals("ppm")
 
     def read(self, data: bytes) -> Document:
         """A PBM, PGM or PPM file as a document holding one embedded ``<image>`` at its pixel size."""

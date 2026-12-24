@@ -25,6 +25,8 @@ __all__ = [
     "ICC_FORMATS",
     "ANIMATED_FORMATS",
     "ANIMATION_OPTIONS",
+    "NO_ANIMATION",
+    "NO_ICC",
     "RENAMED_RASTER_FORMATS",
     "ICO_ENTRY",
     "ICO_HEADER",
@@ -54,6 +56,10 @@ ICC_FORMATS: Final = ("png", "jpeg")
 ANIMATED_FORMATS: Final = ("png", "webp")
 """Raster formats whose ``animate=True`` writes the SMIL animation (GIF has its own writer)."""
 ANIMATION_OPTIONS: Final = ("animate", "fps", "duration", "loop", "processes")
+NO_ICC: Final = "cannot embed an ICC profile; use one of png, jpeg or tiff"
+"""Why a raster format without a profile slot refuses ``icc=``."""
+NO_ANIMATION: Final = "holds one still image; animate with gif, png (animate=True) or webp (animate=True)"
+"""Why a still raster format refuses the animation options."""
 """Raster formats whose ``icc=`` option converts the pixels and embeds the profile."""
 DEFAULT_GIF_FPS: Final = 12.0
 RIFF_HEADER: Final = 12

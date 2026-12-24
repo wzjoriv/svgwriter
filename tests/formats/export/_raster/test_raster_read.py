@@ -127,7 +127,7 @@ def test_an_unedited_jpeg_keeps_its_own_bytes() -> None:
 
 @pytest.mark.parametrize("fmt", ["jpeg", "bmp", "pnm", "tiff"])
 def test_still_formats_refuse_animation_options(fmt: str) -> None:
-    with pytest.raises(TypeError, match="animate"):
+    with pytest.raises(ValueError, match=f"{fmt} holds one still image; animate with gif"):
         _badge().export(fmt, animate=True)
 
 

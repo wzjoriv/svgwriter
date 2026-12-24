@@ -9,7 +9,14 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import DEFAULT_QUALITY, PX_PER_INCH
 from .._units import dpi_scale, unit_scale
-from ._constants import ANIMATED_FORMATS, ANIMATION_OPTIONS, DEFAULT_GIF_FPS, ICC_FORMATS
+from ._constants import (
+    ANIMATED_FORMATS,
+    ANIMATION_OPTIONS,
+    DEFAULT_GIF_FPS,
+    ICC_FORMATS,
+    NO_ANIMATION,
+    NO_ICC,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -19,7 +26,7 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....types import ColorLike
 
-__all__ = ["described", "gif", "raster_scale", "raster_writer", "resolution"]
+__all__ = ["described", "gif", "raster_scale", "raster_writer", "refusals", "resolution"]
 
 
 def raster_writer(format: str) -> Callable[..., bytes]:
@@ -53,8 +60,6 @@ def raster_writer(format: str) -> Callable[..., bytes]:
         from ...._internal._codecs._rgba import to_uint8
         from ....ops._render import encode_image
 
-        if icc is not None and format not in ICC_FORMATS:
-            raise ValueError(f"{format} cannot embed an ICC profile; use one of {', '.join(ICC_FORMATS)} or tiff")
         if format == "jpeg" and background is None:
             background = "white"
         scale = raster_scale(document, scale, pixels, dpi, units_per_inch)
@@ -95,6 +100,20 @@ def raster_writer(format: str) -> Callable[..., bytes]:
                                           "animation" if format in ("png", "webp") else "")
                         + (f"; the file keeps {kept[format]}" if format in kept else "") + ".")
     return exporter
+
+
+def refusals(format: str) -> dict[str, str]:
+    """The options the raster writer of *format* knows but refuses, with the reason: ``Format.refused_options``.
+
+    Examples
+    --------
+    >>> sorted(refusals("jpeg")), list(refusals("webp"))
+    (['animate', 'duration', 'fps', 'loop', 'processes'], ['icc'])
+    """
+    refused: dict[str, str] = dict.fromkeys(() if format in ANIMATED_FORMATS else ANIMATION_OPTIONS, NO_ANIMATION)
+    if format not in ICC_FORMATS:
+        refused["icc"] = NO_ICC
+    return refused
 
 
 def gif(document: Document, *, scale: float | None = None, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,

@@ -218,7 +218,9 @@ class Format:
     unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
     value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of
     earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a
-    ``TypeError`` naming the current one.
+    ``TypeError`` naming the current one. A class attribute ``refused_options`` maps options the format knows of
+    but cannot honor to the reason (``{"icc": "cannot embed an ICC profile; use png, jpeg or tiff"}``); using
+    one raises a ``ValueError`` saying why, rather than calling it a typo.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -261,6 +263,7 @@ class Format:
     priority: ClassVar[int] = DEFAULT_PRIORITY
     limits: ClassVar[dict[str, OptionLimit]] = {}
     renamed_options: ClassVar[Mapping[str, Rename]] = {}
+    refused_options: ClassVar[Mapping[str, str]] = {}
     _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
     _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
@@ -383,7 +386,8 @@ class Format:
             If an option is unknown; the message names the format, the closest option and every option.
             An option in ``renamed_options`` names its current spelling instead.
         ValueError
-            If a value is outside its limit.
+            If a value is outside its limit, or the option is one the format refuses (``refused_options``),
+            with the reason.
 
         Examples
         --------
@@ -398,9 +402,17 @@ class Format:
         ... except ValueError as error:
         ...     print(error)
         jpeg: quality must be from 0 to 100, not 500
+        >>> try:
+        ...     svg.formats.get("webp").check_options({"icc": "srgb"})
+        ... except ValueError as error:
+        ...     print(error)
+        webp cannot embed an ICC profile; use one of png, jpeg or tiff
         """
         if not self.renamed_options.keys().isdisjoint(options):
             raise renamed_keyword(self.name, self.renamed_options, options)
+        refused = next((name for name in options if name in self.refused_options), None)
+        if refused is not None:
+            raise ValueError(f"{self.name} {self.refused_options[refused]}")
         names = self.option_names(way)
         if names is not None:
             for name in options:
