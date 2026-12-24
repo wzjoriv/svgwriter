@@ -542,8 +542,8 @@
 <tr class="row-even"><td><p>Sprite</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.sprite.svg</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
-<td class="text-center"><p></p></td>
-<td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>; opening one gives its first icon, <code class="docutils literal notranslate"><span class="pre">open_all</span></code> every icon (<code class="docutils literal notranslate"><span class="pre">page=</span></code> picks one), each with its <code class="docutils literal notranslate"><span class="pre">id</span></code>; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain <code class="docutils literal notranslate"><span class="pre">.svg</span></code> opens as the SVG sheet</p></td>
 </tr>
 <tr class="row-odd"><td><p>PNG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code> <code class="docutils literal notranslate"><span class="pre">.apng</span></code></p></td>
@@ -615,7 +615,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-color.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
+<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; the document’s <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> become the PDF title and subject, both ways; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-color.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>EMF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.emf</span></code></p></td>
@@ -627,13 +627,13 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter</p></td>
+<td><p>text kept as text (ASCII in standard fonts); clips kept as PostScript clips; the <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> as <code class="docutils literal notranslate"><span class="pre">%%Title</span></code>; no transparency; import is a small PostScript interpreter</p></td>
 </tr>
 <tr class="row-odd"><td><p>TikZ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> <code class="docutils literal notranslate"><span class="pre">.tex</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> is a <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> to <code class="docutils literal notranslate"><span class="pre">\input</span></code>; <code class="docutils literal notranslate"><span class="pre">.tex</span></code> (or <code class="docutils literal notranslate"><span class="pre">standalone=True</span></code>) a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.tikz</span></code> is a <code class="docutils literal notranslate"><span class="pre">tikzpicture</span></code> to <code class="docutils literal notranslate"><span class="pre">\input</span></code>; <code class="docutils literal notranslate"><span class="pre">.tex</span></code> (or <code class="docutils literal notranslate"><span class="pre">standalone=True</span></code>) a compilable document; text kept as <code class="docutils literal notranslate"><span class="pre">\node</span></code>; clips kept as <code class="docutils literal notranslate"><span class="pre">\clip</span></code> scopes; import reads <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, <code class="docutils literal notranslate"><span class="pre">\clip</span></code>, nodes, grids, shadings, <code class="docutils literal notranslate"><span class="pre">\foreach</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>DXF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
@@ -687,7 +687,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> <code class="docutils literal notranslate"><span class="pre">.htm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>standalone page with the SVG inline (text kept as text), <code class="docutils literal notranslate"><span class="pre">css=</span></code>, <code class="docutils literal notranslate"><span class="pre">handlers=</span></code>; import reads the first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code></p></td>
+<td><p>standalone page with the SVG inline (text kept as text), <code class="docutils literal notranslate"><span class="pre">css=</span></code>, <code class="docutils literal notranslate"><span class="pre">handlers=</span></code>; import reads the first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> (nested ones included), with the SVG reader’s options</p></td>
 </tr>
 <tr class="row-odd"><td><p>PowerPoint</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code></p></td>
@@ -967,8 +967,8 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
-<td><p>shapes</p></td>
-<td><p>shapes</p></td>
+<td><p>yes (<code class="docutils literal notranslate"><span class="pre">clip</span></code>), both ways</p></td>
+<td><p>yes (<code class="docutils literal notranslate"><span class="pre">\clip</span></code>), both ways</p></td>
 <td><p>shapes</p></td>
 <td><p>shapes</p></td>
 <td><p>picture</p></td>
@@ -1297,12 +1297,12 @@ same but are shapes. Only raster formats turn text into pixels.</p>
 <td><p>gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, …)</p></td>
 </tr>
 <tr class="row-even"><td><p>TikZ</p></td>
-<td><p>everything, as <code class="docutils literal notranslate"><span class="pre">\node</span></code> with size, family kind (serif, sans, monospace; a named font in a trailing <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">font-family:</span></code> comment, read back), weight, style, color, opacity and rotation</p></td>
-<td><p>nothing</p></td>
+<td><p>plain-colored, unstroked text in the characters LaTeX sets with its standard fonts (Latin letters with accents, common punctuation, <code class="docutils literal notranslate"><span class="pre">€</span></code>), as <code class="docutils literal notranslate"><span class="pre">\node</span></code> with size, family kind (serif, sans, monospace; a named font in a trailing <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">font-family:</span></code> comment, read back), weight, style, color, opacity and rotation</p></td>
+<td><p>stroked, decorated or gradient-painted text, other scripts (Greek, CJK, …), filters and masks</p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS</p></td>
-<td><p>ASCII text in Helvetica, Times or Courier</p></td>
-<td><p>other characters</p></td>
+<td><p>ASCII text in Helvetica, Times or Courier, filled and stroked</p></td>
+<td><p>other characters, decorated or gradient-painted text</p></td>
 </tr>
 <tr class="row-even"><td><p>PowerPoint</p></td>
 <td><p>everything, as text boxes with font, size, weight, style, color, opacity and rotation</p></td>
@@ -1344,22 +1344,27 @@ comes from the font’s name. Axial and radial shadings become gradients and til
 whose alternate is an ICC profile listing the same inks comes back as a color in that profile, so a spot
 color saved to PDF reopens as the same <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>; other spot inks are shown through their tint
 transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, <code class="docutils literal notranslate"><span class="pre">arc</span></code>, painting,
-colors, line styles, <code class="docutils literal notranslate"><span class="pre">gsave</span></code>/<code class="docutils literal notranslate"><span class="pre">grestore</span></code>, transforms, <code class="docutils literal notranslate"><span class="pre">image</span></code>/<code class="docutils literal notranslate"><span class="pre">colorimage</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">shfill</span></code>, <code class="docutils literal notranslate"><span class="pre">show</span></code> with
-<code class="docutils literal notranslate"><span class="pre">findfont</span></code>, and procedures and dictionaries with <code class="docutils literal notranslate"><span class="pre">def</span></code>. It honors <code class="docutils literal notranslate"><span class="pre">%%BoundingBox</span></code> and ignores
+colors, line styles, <code class="docutils literal notranslate"><span class="pre">gsave</span></code>/<code class="docutils literal notranslate"><span class="pre">grestore</span></code>, transforms, <code class="docutils literal notranslate"><span class="pre">image</span></code>/<code class="docutils literal notranslate"><span class="pre">colorimage</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">shfill</span></code>, <code class="docutils literal notranslate"><span class="pre">show</span></code> and
+<code class="docutils literal notranslate"><span class="pre">charpath</span></code> with <code class="docutils literal notranslate"><span class="pre">findfont</span></code>, and procedures and dictionaries with <code class="docutils literal notranslate"><span class="pre">def</span></code>. It honors <code class="docutils literal notranslate"><span class="pre">%%BoundingBox</span></code> and <code class="docutils literal notranslate"><span class="pre">%%Title</span></code> and ignores
 operators it does not know. The TikZ reader takes <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, <code class="docutils literal notranslate"><span class="pre">\filldraw</span></code> and <code class="docutils literal notranslate"><span class="pre">\path</span></code> with
 <code class="docutils literal notranslate"><span class="pre">--</span></code>, <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">controls</span> <span class="pre">..</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle</span></code>, <code class="docutils literal notranslate"><span class="pre">rectangle</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code> and <code class="docutils literal notranslate"><span class="pre">grid</span></code>. It also reads colors from <code class="docutils literal notranslate"><span class="pre">\definecolor</span></code>
 and xcolor mixes, the common line options, shadings (<code class="docutils literal notranslate"><span class="pre">top</span> <span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">inner</span> <span class="pre">color</span></code> and the like), nodes (with shapes and names), <code class="docutils literal notranslate"><span class="pre">\tikzset</span></code> styles,
-<code class="docutils literal notranslate"><span class="pre">scope</span></code> and <code class="docutils literal notranslate"><span class="pre">\foreach</span></code>. Other macros are not expanded.</p>
+<code class="docutils literal notranslate"><span class="pre">scope</span></code>, <code class="docutils literal notranslate"><span class="pre">\clip</span></code> and <code class="docutils literal notranslate"><span class="pre">\foreach</span></code>. Other macros are not expanded. CMYK colors (<code class="docutils literal notranslate"><span class="pre">setcmykcolor</span></code>, <code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>,
+xcolor’s <code class="docutils literal notranslate"><span class="pre">cmyk</span></code> model) come back as ink, <code class="docutils literal notranslate"><span class="pre">svg.Color([c,</span> <span class="pre">m,</span> <span class="pre">y,</span> <span class="pre">k],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code>, so they show and print as the
+ink colors svgwriter writes.</p>
 <p>A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
 circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> with the
 same outline, transforms already applied, and the same fill and stroke color, opacity, width, caps, joins,
-miter limit, dash pattern and dash offset. Markers and clipped shapes come back as the shapes they draw. Text
+miter limit, dash pattern and dash offset. Markers come back as the shapes they draw; clip paths (on a shape,
+a group or a nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> viewport) are written as <code class="docutils literal notranslate"><span class="pre">\clip</span></code> scopes and come back as <code class="docutils literal notranslate"><span class="pre">clip-path</span></code>. Text
 comes back as <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> at the same baseline start (a centered or end-anchored line keeps its place, as
 <code class="docutils literal notranslate"><span class="pre">text-anchor=&quot;start&quot;</span></code>), with its size, serif/sans/mono family, weight, style, color, opacity and rotation,
-one <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> per line. Two- and three-color gradients come back as gradients. Sizes in <code class="docutils literal notranslate"><span class="pre">mm</span></code> and other units
+one <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> per line, in its place in the paint order. Text LaTeX cannot set as it looks (stroked, decorated,
+painted with a gradient, or in other scripts) is written as its glyph outlines, so the file always compiles
+and looks the same. Two- and three-color gradients come back as gradients. Sizes in <code class="docutils literal notranslate"><span class="pre">mm</span></code> and other units
 come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.</p>
 <p>What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
-and masks, the overlap of a group’s opacity (each shape gets it on its own), text strokes, and gradients
+and masks, the overlap of a group’s opacity (each shape gets it on its own), and gradients
 with more than three colors, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
 colors) or translucent stops (shadings are opaque). The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> lists each of these, apart from ids, classes and groups, which do
 not change the picture.</p>
