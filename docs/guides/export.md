@@ -22,7 +22,9 @@ again
 
 `save(path, format="pdf")` names the format when the extension does not, and `doc.export(name)` returns
 what `save` would write. `svg.formats.writers()` and `svg.formats.readers()` list the format names, and
-`svg.formats.get("png").option_names()` the options of one ({doc}`../reference/formats`). The table says
+`svg.formats.get("png").option_names()` the options of one ({doc}`../reference/formats`). Every format
+also takes `seconds=`, which exports an animated drawing as it looks at that time, and in a browser page
+`await doc.save_async(path)` saves with the same formats and options without blocking the page. The table says
 what each format is for and which options it takes; the sections after it go through the options that
 need more than a line.
 
