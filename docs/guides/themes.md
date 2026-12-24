@@ -39,7 +39,10 @@ svg.show(doc, dark)
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
-  `theme.palette.primary` gives a single color, and `theme.is_dark` says whether its background is dark.
+  `theme.palette.primary` gives a single color (`theme.palette.tiger.shade` one of a
+  [group](custom-themes.md#palette-groups)), and `theme.is_dark` says whether its background is dark.
+- `theme.data` holds the [tables of your own](custom-themes.md#tables-of-your-own) a theme file carries, such
+  as `theme.data.frame.size` for a `[frame]` table.
 - `svg.Theme.of(x)` turns a `Theme`, a registered name or None (the current theme) into a theme, for
   functions of your own that take any of them.
 
@@ -96,7 +99,9 @@ are [expressions](custom-themes.md#expressions) or references to the others:
 | `on_primary` | `=readable({palette.primary}, {palette.background}, {palette.foreground})` |
 | `link` | `{palette.secondary}` |
 
-The [theme key reference](../reference/theme-keys.md) lists every palette, dimension and motion key with its
+A theme can add colors of its own, and group them: `[palette.tiger]` with `base`, `shade` and `light` gives
+`tiger.shade` and the rest (see [Palette groups](custom-themes.md#palette-groups)). The
+[theme key reference](../reference/theme-keys.md) lists every palette, dimension and motion key with its
 default, kind and range.
 
 ## Light and dark
@@ -390,7 +395,7 @@ roles, so an imported document restyles with `doc.theme = ...`.
 | `UnknownNameError: theme 'noir' is now theme='paper', color_scheme='dark'` | the old single-side names are sides of a family now; use what the message says |
 | `ValueError: color_scheme must be one of 'auto', 'light', 'dark', got 'night'; ...` | one of the three, or None |
 | `ThemeError: as_role('boxx'): theme 'default' has no role 'boxx'; did you mean 'box'?` | a [standard role](#standard-roles), or add the role to your theme |
-| `AttributeError: unknown palette role 'primaryy'` | the palette roles are listed [above](#built-in-themes) |
+| `AttributeError: unknown palette role 'primaryy'; did you mean 'primary'?` | the palette roles are listed [above](#built-in-themes); your own colors and [groups](custom-themes.md#palette-groups) are in the theme's file |
 
 Errors in themes you write, and in theme files, are in [Make your own theme](custom-themes.md#errors-and-safety).
 The [theme reference](../reference/theme.md) lists `Theme` and the catalog.

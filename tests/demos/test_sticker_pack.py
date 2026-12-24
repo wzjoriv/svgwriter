@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 import svgwriter as svg
+from svgwriter.model.theme import Palette
 
 DEMO = Path(__file__).resolve().parents[2] / "demos" / "sticker-pack"
 STICKERS = list(csv.DictReader((DEMO / "assets" / "data" / "stickers.csv").open(encoding="utf-8")))
@@ -29,8 +30,8 @@ def parts(monkeypatch: pytest.MonkeyPatch):
 
 
 @pytest.fixture
-def palette() -> dict[str, svg.Color]:
-    return dict(svg.Theme.open(DEMO / "theme.toml").palette)
+def palette() -> Palette:
+    return svg.Theme.open(DEMO / "theme.toml").palette
 
 
 @pytest.mark.parametrize("row", STICKERS, ids=[row["name"] for row in STICKERS])

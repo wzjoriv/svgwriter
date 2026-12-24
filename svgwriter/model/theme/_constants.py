@@ -31,6 +31,7 @@ __all__ = [
     "CONDITIONAL",
     "CSS_COLOR_WORDS",
     "CSS_FILTER_FUNCTIONS",
+    "DATA_LENGTH_RE",
     "DARK_HOSTS",
     "DARK_KEYS",
     "DARK_MEDIA",
@@ -77,6 +78,7 @@ __all__ = [
     "PAINT_KINDS",
     "PAINT_PROPERTIES",
     "PAINT_SPEC_PROPERTIES",
+    "PALETTE_BASE",
     "PATH_EFFECT_KEY",
     "PATH_EFFECT_LIBRARY",
     "PLAIN_FUNCTIONS",
@@ -89,6 +91,7 @@ __all__ = [
     "REFERENCE_RE",
     "RELATIVE_UNITS",
     "REMOVED_THEMES",
+    "RESERVED_ROLE_KEYS",
     "RENAMED_ROLES",
     "ROLE_ATTRIBUTES",
     "ROLE_FILTER_KEY",
@@ -105,6 +108,7 @@ __all__ = [
     "SHEET_THEME_NAME",
     "SIDE_KEYS",
     "STYLE_ID",
+    "TABLE_FILE_KEYS",
     "THEME_FILE_SUFFIX",
     "TYPED_SECTIONS",
     "TYPED_UNITS",
@@ -129,6 +133,12 @@ ROLE_NAME_RE: Final = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*")
 REFERENCE_RE: Final = re.compile(r"\{([a-z_][a-z0-9_]*(?:\.[a-z0-9_]+)+)\}")
 FILE_KEYS: Final = frozenset({"name", "label", "extends", "palette", "fonts", "roles", "motion", "dimensions", "dark",
                               "light"})
+TABLE_FILE_KEYS: Final = ("palette", "fonts", "roles", "motion", "dimensions", "dark", "light")
+"""The known tables of a theme file: a table of your own named close to one of them warns of a typo."""
+PALETTE_BASE: Final = "base"
+"""The key of a palette group holding the group's own color: ``[palette.tiger] base`` is the color ``tiger``."""
+DATA_LENGTH_RE: Final = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|pt|pc|mm|cm|in|Q|em|ex|%)")
+"""Text of your own tables read as a :class:`~svgwriter.Length`: a number with a CSS length unit (``"20in"``)."""
 PACKAGE_KEYS: Final = frozenset({"include", "schema"})
 """File keys only the built-in theme files and component fragments may use."""
 FRAGMENT_KEYS: Final = frozenset({"roles", "dimensions", "schema"})
@@ -194,6 +204,9 @@ PAINT_KINDS: Final = {"gradient": "svgwriter.library.gradients", "pattern": "svg
 """Preset kinds a role paint can name (``fill = {gradient = "theme"}``), with the module defining the built-ins."""
 PAINT_SPEC_PROPERTIES: Final = frozenset({"fill", "stroke"})
 """Role properties that take a gradient or pattern as well as a color."""
+RESERVED_ROLE_KEYS: Final = ("effect", "path-effect", "path_effect", "fill", "stroke")
+"""Role keys whose table value is the key's own options, never a child role: a role cannot have a child of these
+names."""
 ARRAY_CHANNELS: Final = (3, 4)
 ARRAY_INTEGER_MAX: Final = 255
 
