@@ -1,6 +1,6 @@
 """
 The ``"open3d"`` renderer: the raster renderer with Open3D's ray casting finding the nearest faces (the
-``[open3d]`` extra).
+``[3d]`` extra, where Open3D installs).
 
 One ray per sample goes from the camera through the sample into the triangles (Open3D's ray-casting scene,
 on the processor, so it needs no graphics card); the hits come back as triangle numbers and corner weights,

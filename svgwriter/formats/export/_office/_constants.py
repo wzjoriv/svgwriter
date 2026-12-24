@@ -20,16 +20,16 @@ __all__ = [
     "JUSTIFIED",
 
     "GUIDE_DIGITS", "TEXT_INSETS", "OS2_TABLE", "WIN_METRICS", "THEME_BODY_TYPEFACE", "SHARE_CACHE", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
-    "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
+    "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "GROUP_KEY", "XDR_NS", "SHEET_DRAWING", "DEFAULT_COLUMN_CHARS", "DEFAULT_ROW_POINTS",
+    "DIGIT_WIDTH", "COLUMN_PADDING", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "R_NS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "Z_ORDER_BASE", "GENERIC_FONTS",
     "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "WORD_LIGATURES", "W14_NS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
-    "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
+    "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL", "GRADIENT_PIXELS", "GRADIENT_SCALE", "BLOCK_PIXELS", "BLOCK_SCALE",
     "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_SIZES", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
 
-PICTURE_SCALE: Final = 2.0
 GRADIENT_PIXELS: Final = 1024
 """Pixels along the longer side of a gradient PowerPoint gets as a picture because DrawingML can't shape it."""
 GRADIENT_SCALE: Final = 4.0
@@ -124,6 +124,20 @@ PAGE_SIZE_URI: Final = "{8F1D2B7C-5E0A-4C1F-9B6E-3D7A2C4E5F60}"
 """Extension URI of that record; the slide may be scaled to fit PowerPoint's size limits."""
 ANIMATION_KEY: Final = "data-svgwriter-animation"
 """Attribute tying animated elements of an export copy to the shapes drawn from them."""
+XDR_NS: Final = "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing"
+"""Namespace of Excel worksheet drawings."""
+SHEET_DRAWING: Final = "xl/worksheets/sheet1.xml"
+"""The first worksheet of a workbook openpyxl writes, which holds the drawing."""
+DEFAULT_COLUMN_CHARS: Final = 8.43
+"""Width of a worksheet column that sets none, in characters of the default font."""
+DEFAULT_ROW_POINTS: Final = 15.0
+"""Height of a worksheet row that sets none, in points."""
+DIGIT_WIDTH: Final = 7
+"""Width in pixels of a digit of Excel's default font (Calibri 11), the unit of column widths."""
+COLUMN_PADDING: Final = 5
+"""Pixels Excel adds to a column's characters for its margins."""
+GROUP_KEY: Final = "data-svgwriter-group"
+"""Attribute numbering the groups of an export copy, so shapes drawn from flattened copies know their groups."""
 TRIGGER_KEY: Final = "data-svgwriter-trigger"
 """Attribute marking elements whose click starts animations, tying them to the shapes drawn from them."""
 CLICK_EVENTS: Final = frozenset({"click", "mousedown", "mouseup"})

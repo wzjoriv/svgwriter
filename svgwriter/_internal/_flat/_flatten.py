@@ -100,6 +100,8 @@ class Item:
         ``stroke-dashoffset`` in page units.
     shading : Shading or None
         The gradient behind the fill, for formats that can write gradients.
+    stroke_shading : Shading or None
+        The gradient behind the stroke, for formats that can write gradient lines.
     link : str or None
         The ``href`` of the nearest enclosing ``<a>``, for formats that keep links.
     source : Element or None
@@ -136,6 +138,7 @@ class Item:
     dashes: tuple[float, ...]
     dash_offset: float = 0.0
     shading: Shading | None = None
+    stroke_shading: Shading | None = None
     link: str | None = None
     source: Element | None = field(default=None, compare=False, repr=False)
     layer: LayerRef | None = None
@@ -165,6 +168,10 @@ class Scene:
         (flattening with ``effect_scale``).
     text_at : list of int
         Flattening with ``keep_text``: for each run in :attr:`texts`, the number of items painted before it.
+    clips : dict of int to PathData
+        Flattening with ``native_clips``: the clip region in page coordinates of each clipped element drawn
+        (by ``id()`` of the item's :attr:`Item.source`, the ``<image>`` or the ``<text>``); elements with the
+        same clips share one region object, so consecutive items can share one clip.
 
     See Also
     --------
@@ -188,6 +195,7 @@ class Scene:
     layers: list[LayerRef] = field(default_factory=list)
     fallbacks: frozenset[int] = frozenset()
     text_at: list[int] = field(default_factory=list)
+    clips: dict[int, PathData] = field(default_factory=dict)
 
     def painted(self) -> Iterator[Item | tuple[Any, Any]]:
         """Items and ``(image, matrix)`` pairs in paint order."""
@@ -323,8 +331,12 @@ def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int
     return list(dropped.items()), link
 
 
-def _effects_as_images(root: Element, scale: float) -> frozenset[int]:
-    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids."""
+def _effects_as_images(root: Element, scale: float, editable_text: tuple[type, ...] = ()) -> frozenset[int]:
+    """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids.
+
+    With *editable_text* (the element classes that draw), the texts under the effect stay text: the
+    picture leaves them out, and they follow it in place (inherited styles and transforms kept) without
+    the effect."""
     effects = [attribute for attributes in DROPPED_EFFECTS.values() for attribute in attributes]
     pictures: set[int] = set()
     for element in list(root.iter()):
@@ -332,17 +344,58 @@ def _effects_as_images(root: Element, scale: float) -> frozenset[int]:
             continue
         if any(node.tag in EFFECT_FREE for node in ancestors(element)):
             continue
+        texts = ([node for node in element.iter() if node.tag == "text" and node.get("display") != "none"]
+                 if editable_text else [])
+        if texts:
+            _hide(texts)
+            if not _has_drawing(element, editable_text):
+                _keep_only(element, texts, effects)
+                continue
         try:
             picture = element.to_image(scale=scale)  # type: ignore[attr-defined]
         except Exception:  # noqa: BLE001 - what cannot be rendered keeps its effect dropped, as before
+            if texts:
+                _keep_only(element, texts, effects)
             continue
         parent = element.parent
         parent.insert(parent.children.index(element), picture)
-        parent.remove(element)
+        if texts:
+            _keep_only(element, texts, effects)
+        else:
+            parent.remove(element)
         pictures.add(id(picture))
     lost("element with filters or masks drawn as an image (fallback='drop' keeps it as shapes)",
          "elements with filters or masks drawn as images (fallback='drop' keeps them as shapes)", len(pictures))
     return frozenset(pictures)
+
+
+def _hide(texts: list[Element]) -> None:
+    for node in texts:
+        node.set("display", "none")
+
+
+def _has_drawing(element: Element, drawable: tuple[type, ...]) -> bool:
+    """Whether *element* draws anything besides hidden text: an instance of *drawable* shown."""
+    return any(isinstance(node, drawable) and node.get("display") != "none"
+               and not any(parent.tag == "text" for parent in ancestors(node))
+               for node in element.iter() if node.tag != "text")
+
+
+def _keep_only(element: Element, texts: list[Element], effects: list[str]) -> None:
+    """Leave only *texts* drawn in *element*, shown again, and drop the effects on the way to them."""
+    keep = {id(node) for text in texts for node in (text, *ancestors(text))}
+    inside = {id(node) for text in texts for node in text.iter()}
+    for node in list(element.iter()):
+        if id(node) in inside:
+            continue
+        if id(node) not in keep:
+            node.set("display", "none")
+            continue
+        for name in effects:
+            if node.get(name):
+                node.set(name, None)
+    for text in texts:
+        text.set("display", None)
 
 
 def _effect_texts(root: Element) -> int:
@@ -355,7 +408,8 @@ def _effect_texts(root: Element) -> int:
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
             color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False,
-            keep_text: Callable[[Any], bool] | None = None, patterns: bool = True) -> Scene:
+            keep_text: Callable[[Any], bool] | None = None, patterns: bool = True,
+            native_clips: bool = False) -> Scene:
     """Reduce *document* to :class:`Item` paths in its user space (``viewBox`` applied).
 
     Parameters
@@ -364,7 +418,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         The document to flatten.
     text : bool, optional
         Leave ``<text>`` out of the outlines and return it as :attr:`Scene.texts`
-        runs, for formats that write real text. Defaults to False.
+        runs, for formats that write real text. With ``keep_text``, it keeps text editable: text under a
+        filter or mask stays text without the effect (reported) instead of going into the effect's
+        picture, and runs are not split where the renderer's font changes (the format picks its own
+        fallback fonts). Defaults to False.
     handled : frozenset of str, optional
         Tags the caller draws itself (``{"image"}`` for formats that embed
         pictures), left out of the warning. Defaults to an empty set.
@@ -383,11 +440,15 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     keep_text : callable, optional
         Texts of the render tree it accepts become :attr:`Scene.texts` runs in paint order
         (:attr:`Scene.text_at`), each with the font the renderer uses; the rest are outlined like
-        shapes. Unlike ``text``, text reached through ``<use>`` is placed as drawn and text under a
-        filter or mask goes into the effect's picture. Defaults to None.
+        shapes. Unlike ``text`` alone, text reached through ``<use>`` is placed as drawn, and text under a
+        filter or mask goes into the effect's picture unless ``text`` is also set. Defaults to None.
     patterns : bool, optional
         Expand pattern fills into their tiles cut to the outline; False leaves them as one item (for
         callers that paint patterns themselves from :attr:`Item.source`). Defaults to True.
+    native_clips : bool, optional
+        Leave outlines whole and give each clipped element's clip region in :attr:`Scene.clips`, for formats that
+        clip natively (strokes, text and images then clip exactly). Defaults to False: every outline is cut
+        to the clip paths on it and on its ancestors.
 
     Returns
     -------
@@ -431,9 +492,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         width, height = page_size(document)
         view = view_matrix(document, width, height)
         source = document.root
-        if text and keep_text is None:
+        if text:
             lost("text effect dropped (the text stays editable)", "text effects dropped (the text stays editable)",
                  _effect_texts(source))
+        if text and keep_text is None:
             source = source.clone()
             expand_batches(source, keep_shapes=True)
             for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
@@ -441,7 +503,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                     element.parent.remove(element)
         layers = color_glyphs and not text and keep_text is None and _has_emoji(document)
         root = renderable_copy(source, keep_text=keep_text, pad_spreads=True, color_layers=layers)
-        fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
+        drawable = (PathOperand, Image) if text else ()
+        fallbacks = (_effects_as_images(root, effect_scale, drawable) if effect_scale and "image" in handled
+                     else frozenset())
         if patterns:
             _expand_patterns(root)
     rules = rules_of(root)
@@ -453,9 +517,14 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     text_at: list[int] = []
     kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
+    regions = _ClipRegions(root, view, PathOperand)
+    clips: dict[int, PathData] = {}
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
             continue
+        region = regions.of(leaf, own=native_clips) if native_clips else None
+        if region is not None:
+            clips[id(leaf)] = region
         if isinstance(leaf, Image) and "image" in handled:
             if leaf.pixels is not None:
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
@@ -467,7 +536,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             skipped.append(f"<{leaf.tag}>")
             continue
         try:
-            outline = leaf.outline()
+            outline = _unclipped(leaf) if native_clips else leaf.outline()
         except TypeError as exc:
             skipped.append(str(exc))
             continue
@@ -479,8 +548,11 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         opacity *= float(leaf.get("opacity", 1.0))
         stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
         dashes = computed(leaf, "stroke-dasharray", NONE, rules)
+        data = outline.transformed(matrix)
+        if not native_clips and (around := regions.of(leaf, own=False)) is not None:
+            data = _cut(data, around)
         items.append(Item(
-            data=outline.transformed(matrix),
+            data=data,
             fill=_paint(leaf, "fill", "black", rules),
             fill_opacity=opacity * _number(leaf, "fill-opacity", 1.0, rules),
             evenodd=str(computed(leaf, "fill-rule", "nonzero", rules)) == "evenodd",
@@ -494,6 +566,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 v * stretch for v in (float(p) for p in str(dashes).replace(",", " ").split())),
             dash_offset=_number(leaf, "stroke-dashoffset", 0.0, rules) * stretch,
             shading=_shading(leaf, matrix @ leaf.matrix, rules),
+            stroke_shading=_shading(leaf, matrix @ leaf.matrix, rules, "stroke"),
             link=link,
             source=leaf,
             layer=_layer_of(leaf, refs),
@@ -504,7 +577,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         with document._prepared():
             for leaf, at in kept:
                 placement, opacity = ancestry(leaf, root)
-                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=not text)
                 texts += runs
                 text_at += [at] * len(runs)
     if layers:
@@ -515,7 +588,88 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
-    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks, text_at)
+    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks, text_at, clips)
+
+
+class _ClipRegions:
+    """The clip regions of a render tree in page coordinates, worked out once per element and shared."""
+
+    def __init__(self, root: Element, view: Any, shapes: type) -> None:
+        self.root = root
+        self.view = view
+        self.shapes = shapes
+        self.placed: dict[int, Any] = {}
+        self.regions: dict[int, PathData | None] = {}
+
+    def of(self, element: Element, *, own: bool) -> PathData | None:
+        """The region the clip paths of *element*'s ancestors (and its own, with *own*) leave, or None."""
+        parent = element.parent
+        around = self._region(parent) if parent is not None and parent is not self.root else None
+        if not own:
+            return around
+        clip = self._clip(element)
+        return around if clip is None else clip if around is None else _cut(clip, around)
+
+    def _region(self, node: Element) -> PathData | None:
+        if id(node) not in self.regions:
+            parent = node.parent
+            around = self._region(parent) if parent is not None and parent is not self.root else None
+            clip = self._clip(node)
+            self.regions[id(node)] = around if clip is None else clip if around is None else _cut(clip, around)
+        return self.regions[id(node)]
+
+    def _clip(self, node: Element) -> PathData | None:
+        """*node*'s own clip path in page coordinates, or None."""
+        from .._tree import clip_outline
+
+        if node.attributes.get("clip-path") in (None, NONE):
+            return None
+        local = _group_clip(node) if self._bounding_box_units(node) else clip_outline(node)
+        return None if local is None else local.transformed(self._placed(node))
+
+    def _placed(self, node: Element) -> Any:
+        """The matrix from *node*'s user space (its own transform applied) to the page."""
+        from .._render._layers import ancestry
+
+        if id(node) not in self.placed:
+            self.placed[id(node)] = self.view @ ancestry(node, self.root)[0]
+        return self.placed[id(node)]
+
+    def _bounding_box_units(self, node: Element) -> bool:
+        """Whether *node* is a container whose clip path is in ``objectBoundingBox`` units."""
+        from .._tree import resolve
+
+        clip = resolve(node, node.attributes.get("clip-path"))
+        return (clip is not None and not isinstance(node, self.shapes)
+                and str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox")
+
+
+def _group_clip(node: Element) -> PathData | None:
+    """A container's ``objectBoundingBox`` clip path, laid over the box of what it holds."""
+    from .._tree import resolve
+
+    clip = resolve(node, node.attributes.get("clip-path"))
+    box = getattr(node, "local_bbox", None)
+    if clip is None or box is None:
+        return None
+    return clip.outline().transformed(  # type: ignore[attr-defined]
+        f"matrix({box.width!r} 0 0 {box.height!r} {box.x!r} {box.y!r})")
+
+
+def _cut(data: PathData, region: PathData) -> PathData:
+    from .._providers import provider
+
+    return provider("boolean").intersection(data, region)
+
+
+def _unclipped(leaf: Element) -> PathData:
+    """*leaf*'s outline in its parent's coordinates, without its own clip path."""
+    clip = leaf.attributes.pop("clip-path", None)
+    try:
+        return leaf.outline()  # type: ignore[attr-defined]
+    finally:
+        if clip is not None:
+            leaf.attributes["clip-path"] = clip
 
 
 def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:

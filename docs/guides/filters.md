@@ -50,6 +50,7 @@ photo = svg.Document(240, 60)
 for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
                               svg.filters.vintage()]):
     photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
+photo
 ```
 
 They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain()` is an old print and
@@ -84,6 +85,7 @@ print([p.tag for p in drop.primitives])
 
 doc = svg.Document(80, 60)
 doc.rect(10, 10, 50, 30, fill="gold", filter=drop)       # the filter lands in <defs>
+doc
 ```
 
 `Filter(...)` collects every primitive its primitives read, in dependency order, so you only name the
@@ -96,6 +98,7 @@ glow = svg.Filter(svg.elements.FeMerge(step, "SourceGraphic"))
 lit = svg.Document(80, 60)
 lit.rect(0, 0, 80, 60, fill="#334155")
 lit.rect(10, 10, 50, 30, fill="gold", filter=glow)
+lit
 ```
 
 SVG 1.1 gives an element a single `filter`, so effects stack by chaining whole filters: `f1 >> f2` is
@@ -108,6 +111,7 @@ print(len(stacked.primitives))
 
 blurred = svg.Document(80, 60)
 blurred.rect(10, 10, 50, 30, fill="gold", filter=stacked)       # blur first, then the shadow
+svg.show(soft, blurred)
 ```
 
 ## Combining filters
@@ -138,6 +142,7 @@ layered.rect(0, 0, 240, 60, fill="#1e293b")
 layered.circle(30, 30, 16, fill="gold", filter=ghost + element)
 layered.circle(110, 30, 16, fill="gold", filter=element + ghost)
 layered.circle(190, 30, 16, fill="gold", filter=svg.filters.drop_shadow(4, 4, blur=2) + ghost + element)
+svg.show(element, ghost, layered)
 ```
 
 `|` blends instead of stacking. Its mode is `screen`, which only lightens and gives the same picture
@@ -156,6 +161,7 @@ blended.rect(0, 0, 240, 60, fill="#f1f5f9")
 blended.rect(10, 10, 60, 40, fill="#2563eb", filter=element | lines)
 blended.rect(90, 10, 60, 40, fill="#2563eb", filter=element.blend(lines, mode="multiply"))
 blended.rect(170, 10, 60, 40, fill="#2563eb", filter=element.blend(lines, mode="color_dodge"))
+svg.show(lines, blended)
 ```
 
 `f.strength(amount)` dials an effect down: a new filter mixing its result with the unfiltered
@@ -166,6 +172,7 @@ dialed = svg.Document(240, 60)
 dialed.rect(0, 0, 240, 60, fill="#1e293b")
 for x, amount in [(40, 0.25), (120, 0.5), (200, 1.0)]:
     dialed.circle(x, 30, 16, fill="gold", filter=svg.filters.blur(5).strength(amount))
+dialed
 ```
 
 Operators build filters; elements take them with `el.filter = f` (in place) or `el.filtered(f)`
@@ -177,6 +184,7 @@ and `|`.
 card = svg.rect(10, 10, 60, 40, fill="gold")
 softened = card.filtered(svg.filters.blur(2))   # card itself stays sharp
 print(card.get("filter"), softened.get("filter").element.tag)
+svg.show(card, softened)
 ```
 
 ## Images as sources
@@ -196,6 +204,7 @@ pictured = svg.Document(240, 60)
 pictured.rect(10, 10, 60, 40, fill="gold", filter=backdrop)                                  # the picture
 pictured.circle(120, 30, 18, fill="gold", filter=backdrop + element)                         # element on top
 pictured.rect(170, 10, 60, 40, fill="gold", filter=(backdrop + dot) >> svg.filters.blur(1))  # then blurred
+svg.show(dot, pictured)
 ```
 
 Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
@@ -217,6 +226,7 @@ scene.circle(40, 30, 20, fill="#0ea5e9", filter=svg.filters.haze(1))
 scene.circle(90, 30, 20, fill="#0ea5e9").effect.haze(3)
 print("haze" in svg.filters.list())
 svg.registry.filter.unregister("haze")
+scene
 ```
 
 A taken name raises `ValueError` unless you pass `replace=True`. Packages ship filters through the

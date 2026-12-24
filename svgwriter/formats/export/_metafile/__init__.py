@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ..._format import Format
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale
+from ._constants import EMF_HEADER, EMF_SIGNATURE_BYTES
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -51,7 +52,11 @@ def emf(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBA
     return to_emf(document, effect_scale=effect_scale(fallback, dpi))
 
 
-class EmfFormat(Format, name="emf", extensions=(".emf",)):
+class EmfFormat(Format, name="emf", mime="image/emf", mimes=("image/x-emf",), extensions=(".emf",)):
     def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """Windows enhanced metafile: vector outlines, text as text and pictures, no transparency."""
         return emf(document, fallback=fallback, dpi=dpi)
+
+    def recognizes(self, data: bytes) -> bool:
+        """An ``EMR_HEADER`` record carrying the `` EMF`` signature, so reading one says the format is write-only."""
+        return data[:4] == EMF_HEADER and data[40:44] == EMF_SIGNATURE_BYTES

@@ -23,6 +23,14 @@ for radius in (10, 20, 30):
 svg.show(doc, svg.charts.Bar([3, 1, 2]))     # side by side
 ```
 
+A row that would grow wider than 960 user units wraps into a grid, each column as wide as its widest
+picture. `columns=` sets how many pictures go in each row:
+
+```python
+colors = ["tomato", "gold", "teal", "steelblue", "orchid", "slategray"]
+svg.show(*(svg.circle(0, 0, 20, fill=color) for color in colors), columns=3)
+```
+
 Where the picture goes depends on where the code runs:
 
 - **in a notebook** (Jupyter, VS Code, Colab) it appears in the cell's output, also from the middle of a
@@ -97,4 +105,5 @@ doc = svg.Document(width=200, height=80)
 doc.rect(10, 10, 80, 60, rx=8, fill="teal", filter=svg.filters.drop_shadow())
 doc.circle(140, 40, 25, fill="gold").rotate(20)
 wire = doc.wireframe(bounds=True)        # the original is unchanged
+svg.show(doc, wire)
 ```

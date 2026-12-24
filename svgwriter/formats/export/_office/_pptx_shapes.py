@@ -13,6 +13,7 @@ from . import require
 from ._constants import (
     A_NS,
     ALPHA_SCALE,
+    ANGLE_UNIT,
     BLOCK_PIXELS,
     BLOCK_SCALE,
     GRADIENT_PIXELS,
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....model.elements.structure import Image
     from ....model.pathdata.data import BBox, PathData
-    from ....model.transform.matrix import Matrix
+    from .._pictures import Picture
 
 
 @dataclass(frozen=True)
@@ -61,7 +62,7 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
     width, height = max(box.width * scale, 1.0), max(box.height * scale, 1.0)
     geometry = geometry_xml(data, box.x, box.y, scale, round(width), round(height))
     if item.shading is not None and not shapes_radial(item.shading):
-        image = slide.shapes.add_picture(io.BytesIO(_shading_png(item.shading, box, item.fill_opacity)), left, top,
+        image = slide.shapes.add_picture(io.BytesIO(shading_png(item.shading, box, item.fill_opacity)), left, top,
                                          round(width), round(height))
         frame = image._element.spPr
         frame.replace(frame.find(_a("prstGeom")), oxml.parse_xml(geometry))
@@ -85,12 +86,16 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
     else:
         paint(shape.line.fill, item.stroke, item.stroke_opacity)
         shape.line.width = round(item.stroke_width * scale)
-        line_style(properties.find(_a("ln")), item.stroke_width, item.dashes, item.linecap, item.linejoin,
-                   item.miter_limit)
+        line = properties.find(_a("ln"))
+        solid_line = line.find(_a("solidFill"))
+        if item.stroke_shading is not None and solid_line is not None and shapes_radial(item.stroke_shading):
+            line.replace(solid_line, oxml.parse_xml(gradient_xml(item.stroke_shading, box, item.stroke_opacity)))
+        line_style(line, item.stroke_width, item.dashes, item.linecap, item.linejoin, item.miter_limit,
+                   item.dash_offset)
     return shape
 
 
-def _shading_png(shading: Shading, box: BBox, opacity: float) -> bytes:
+def shading_png(shading: Shading, box: BBox, opacity: float) -> bytes:
     """The gradient *shading* painted over the page box *box* as PNG bytes, for fills DrawingML can't shape."""
     from ....document import Document
     from ....model.color.color import Color
@@ -107,7 +112,7 @@ def _shading_png(shading: Shading, box: BBox, opacity: float) -> bytes:
               f'fy="{fy}" gradientTransform="matrix({m.a} {m.b} {m.c} {m.d} {m.e - box.x} {m.f - box.y})">{stops}'
               f'</radialGradient></defs><rect width="{box.width}" height="{box.height}" fill="url(#g)"/></svg>')
     side = max(box.width, box.height) or 1.0
-    pixels = Document.from_string(markup).rasterize(scale=min(GRADIENT_PIXELS / side, GRADIENT_SCALE))
+    pixels = Document.from_string(markup, "svg").rasterize(scale=min(GRADIENT_PIXELS / side, GRADIENT_SCALE))
     return Image(pixels, 0, 0, box.width, box.height).encode("png")
 
 
@@ -164,17 +169,53 @@ def glue_targets(glued: dict[str, Any], shape: Any, source: Any) -> None:
         node = node.parent
 
 
-def picture(slide: Any, image: Image, matrix: Matrix, place: Place) -> Any:
-    """An image as a picture, or as a movie with the image as its poster when it is a video PowerPoint can play."""
-    from ...._internal._render._layers import pixel_box
-
-    area = pixel_box(image, matrix)
-    box = place.emu(*area)
+def picture(slide: Any, placed: Picture, place: Place) -> Any:
+    """A placed image as a picture (turned, mirrored, clipped to its outline and faded as drawn), or as a movie
+    with the image as its poster when it is a video PowerPoint can play."""
+    oxml = require("pptx.oxml")
+    image = placed.image
+    box = place.emu(placed.x, placed.y, placed.width, placed.height)
     movie = _movie_file(image)
     if movie is not None:
-        return slide.shapes.add_movie(str(movie[0]), *box, poster_frame_image=io.BytesIO(image.encode("png")),
-                                      mime_type=movie[1])
-    return slide.shapes.add_picture(io.BytesIO(_blocky_png(image, area.width, area.height)), *box)
+        shape = slide.shapes.add_movie(str(movie[0]), *box, poster_frame_image=io.BytesIO(image.encode("png")),
+                                       mime_type=movie[1])
+    else:
+        shape = slide.shapes.add_picture(io.BytesIO(_blocky_png(image, placed.width, placed.height)), *box)
+    properties = shape._element.spPr
+    turn(properties, placed.angle, placed.flip_x, placed.flip_y)
+    outline = placed.local_clip
+    if outline is not None:
+        geometry = geometry_xml(outline, 0.0, 0.0, place.scale, max(box[2], 1), max(box[3], 1))
+        properties.replace(properties.find(_a("prstGeom")), oxml.parse_xml(geometry))
+    if placed.opacity < 1:
+        blip = shape._element.find(f".//{{{A_NS}}}blip")
+        if blip is not None:
+            blip.insert(0, blip.makeelement(_a("alphaModFix"), {"amt": str(round(placed.opacity * ALPHA_SCALE))}))
+    return shape
+
+
+def turn(properties: Any, angle: float, flip_x: bool, flip_y: bool) -> None:
+    """Set the rotation and flips of a shape's ``<a:xfrm>``.
+
+    Examples
+    --------
+    >>> from lxml import etree
+    >>> from svgwriter.formats.export._office._pptx_shapes import turn
+    >>> sp = etree.fromstring('<p:spPr xmlns:p="urn:p" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+    ...                       '<a:xfrm/></p:spPr>')
+    >>> turn(sp, 90.0, True, False)
+    >>> dict(sp[0].attrib)
+    {'rot': '5400000', 'flipH': '1'}
+    """
+    transform = properties.find(_a("xfrm"))
+    if transform is None:
+        return
+    if angle:
+        transform.set("rot", str(round(angle * ANGLE_UNIT)))
+    if flip_x:
+        transform.set("flipH", "1")
+    if flip_y:
+        transform.set("flipV", "1")
 
 
 def _blocky_png(image: Image, width: float, height: float) -> bytes:

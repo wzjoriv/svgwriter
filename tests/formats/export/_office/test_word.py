@@ -78,7 +78,10 @@ def test_quotes_lists_and_links_take_text_roles():
     paragraph._p.append(link)
     texts = _texts(READ(_saved(word)))
     assert [t.classes for t in texts] == [["role-quote"], ["role-list"], ["role-body"]]
-    assert texts[2].text_content == "see here" and texts[2].children[1].classes == ["role-link"]
+    linked = texts[2].children[1]
+    assert isinstance(linked, svg.A)
+    assert texts[2].text_content == "see here" and linked.href == "https://x.org"
+    assert [child.classes for child in linked.children if isinstance(child, svg.Element)] == [["role-link"]]
 
 
 def test_pictures_keep_their_place_in_the_flow():

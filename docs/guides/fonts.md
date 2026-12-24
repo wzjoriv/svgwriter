@@ -60,6 +60,7 @@ hand = fb.typeface()                                  # svg.Typeface.from_files(
 doc = svg.Document(400, 100)
 doc.text("hello", x=20, y=70, font_family=hand, font_size=64)
 doc.embed_fonts()                                     # the SVG carries the font
+doc
 ```
 
 `fb.to_bytes(".ttf")` returns the file's content without writing it.
@@ -93,6 +94,7 @@ icons.save("Icons.woff")                             # .woff2 with brotli instal
 icons.save_css("icons.css", font="Icons.woff")
 sheet = icons.cheatsheet()
 sheet.save("icons.svg")
+sheet
 ```
 
 Each icon gets the next private-use code point from U+E000 in the order it is added, and adding a name
@@ -130,6 +132,7 @@ badge.icon("sun", svg.group(disc, svg.circle(0, 0, 4, fill="#fff7ed")))
 badge.glyph("A", svg.text("A", font_size=900, fill="navy"), color=True)   # one color, kept on purpose
 badges = badge.typeface()
 svg.fonts.emoji(badge.icons["sun"], size=96, font=badges)                # the layers back as shapes
+svg.show(sun, disc)
 ```
 
 `color=None` (the default) decides from the drawing; `color=True` keeps even a one-color drawing in its

@@ -26,7 +26,7 @@ from ._constants import (
     FIT_MARGIN,
     FIT_STEPS,
 )
-from ._math import as_point_3d, frame_at
+from ._math import as_point_3d, frame_at, world_length
 from .world import Node, mesh_points
 
 if TYPE_CHECKING:
@@ -112,7 +112,7 @@ class Camera(Node):
         --------
         >>> from svgwriter import scene3d
         >>> scene3d.OrthographicCamera(position=(0, 5, 0), up=(0, 0, -1)).look_at((0, 0, 0)).position
-        (0.0, 5.0, 0.0)
+        Point3D(x=0.0, y=5.0, z=0.0)
         """
         point = as_point_3d(target, "target")
         if up is not None:
@@ -146,10 +146,10 @@ class Camera(Node):
         --------
         >>> from svgwriter import scene3d
         >>> scene3d.PerspectiveCamera().orbit(azimuth=90, distance=3).position
-        (3.0, 0.0, 0.0)
+        Point3D(x=3.0, y=0.0, z=0.0)
         """
         center = as_point_3d(self.target if target is None else target, "target")
-        radius = float(np.linalg.norm(np.asarray(self.position) - center)) if distance is None else float(distance)
+        radius = float(np.linalg.norm(np.asarray(self.position) - center)) if distance is None else world_length(distance, "distance")
         if not radius > EPSILON:
             raise ValueError(f"orbit needs a positive distance, got {radius}")
         turn, rise = math.radians(azimuth), math.radians(elevation)

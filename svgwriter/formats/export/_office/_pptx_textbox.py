@@ -201,20 +201,24 @@ def _paragraph_xml(paragraph: TextParagraph, scale: float) -> str:
         inner += f'<a:buAutoNum type="{paragraph.numbering}"{start}/>'
     else:
         inner += "<a:buNone/>"
-    runs = "".join(_run_xml(run, points) for run in paragraph.runs)
+    runs = "".join(_run_xml(run, points, scale) for run in paragraph.runs)
     last = next((run.family for run in reversed(paragraph.runs) if run.family), None)
     typeface = f'<a:latin typeface="{escape_quoted(office_family(last))}"/>' if last else ""
     end = f'<a:endParaRPr lang="en-US" sz="{points(paragraph.size)}" dirty="0">{typeface}</a:endParaRPr>'
     return f'<a:p xmlns:a="{A_NS}"><a:pPr{attributes}>{inner}</a:pPr>{runs}{end}</a:p>'
 
 
-def _run_xml(run: TextRun, points: Any) -> str:
+def _run_xml(run: TextRun, points: Any, scale: float) -> str:
     """One ``<a:r>`` (or ``<a:br>`` for a line break) with its font."""
     tag = "br" if run.text == "\n" else "r"
     flags = (' b="1"' if run.bold else "") + (' i="1"' if run.italic else "")
     flags += (f' u="{UNDERLINE_SINGLE}"' if "underline" in run.decorations else "") + (
         f' strike="{STRIKE_SINGLE}"' if "line-through" in run.decorations else "")
     inner = ""
+    if run.outline is not None and run.outline_width > 0:
+        alpha = f'<a:alpha val="{round(run.outline.a * ALPHA_SCALE)}"/>' if run.outline.a < 1 else ""
+        inner += (f'<a:ln w="{round(run.outline_width * scale)}"><a:solidFill><a:srgbClr val="{srgb_hex(run.outline)}">'
+                  f"{alpha}</a:srgbClr></a:solidFill></a:ln>")
     if run.fill is not None:
         alpha = f'<a:alpha val="{round(run.fill.a * ALPHA_SCALE)}"/>' if run.fill.a < 1 else ""
         inner += f'<a:solidFill><a:srgbClr val="{srgb_hex(run.fill)}">{alpha}</a:srgbClr></a:solidFill>'

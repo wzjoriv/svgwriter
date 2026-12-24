@@ -8,7 +8,8 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_PT
 from ....model.transform.matrix import Matrix
-from ._constants import ENCRYPT_RE, HEADER_WINDOW, LINK_SLACK, PDF_HEADER
+from .._metadata import described
+from ._constants import ENCRYPT_RE, HEADER_WINDOW, LINK_SLACK, PDF_HEADER, TRAILER_INFO_RE
 from ._pdf_objects import _content, _inherited, _media_box, _objects, _pages, _resolve
 from ._pdf_painter import _Painter
 from ._reading import to_document, to_elements
@@ -67,7 +68,8 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     patterns become ``<pattern>`` elements. Soft masks (``/SMask`` in an
     ``/ExtGState``, luminosity or alpha) become ``<mask>`` elements over a
     group, and a gradient faded by a mask of the same geometry comes back
-    as one gradient with stop opacities. Blend modes, mesh shadings and
+    as one gradient with stop opacities. The ``/Title`` and ``/Subject`` of the document information
+    become the document's ``<title>`` and ``<desc>``. Blend modes, mesh shadings and
     ``/Rotate`` are ignored. ``/Link`` annotations with a ``/URI`` action wrap the elements inside their
     rectangle in ``<a>``.
 
@@ -95,7 +97,20 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     for target, box in _links(objects, leaf):
         _wrap_link(document, target, ((box[0] - x0) * PX_PER_PT, (y1 - box[3]) * PX_PER_PT,
                                       (box[2] - x0) * PX_PER_PT, (y1 - box[1]) * PX_PER_PT))
-    return document
+    return described(document, *_information(data, objects))
+
+
+def _information(data: bytes, objects: dict[int, Any]) -> tuple[str | None, str | None]:
+    """The ``/Title`` and ``/Subject`` of the file's document information dictionary."""
+    from ._pdf_objects import pdf_text
+
+    found = list(TRAILER_INFO_RE.finditer(data))
+    info = objects.get(int(found[-1].group(0).split()[1])) if found else None
+    if not isinstance(info, dict):
+        return None, None
+    texts = [_resolve(objects, info.get(key)) for key in ("Title", "Subject")]
+    title, subject = (pdf_text(value) if isinstance(value, bytes) else None for value in texts)
+    return title, subject
 
 
 def _layered(objects: dict[int, Any], painter: _Painter) -> list[Any]:

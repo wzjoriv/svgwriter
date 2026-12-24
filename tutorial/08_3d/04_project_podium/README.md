@@ -42,7 +42,7 @@ def stage() -> scene3d.World:
     for name, _, height, medal in WINNERS:
         step = steps.add(scene3d.box(1, height, 1, name=name, material=scene3d.Lambert("#e2e8f0")))
         step.add(scene3d.sphere(0.2, segments=20, rings=10, material=scene3d.Lambert(medal))).translate(0, height / 2 + 0.2, 0)
-    (_, floor, _), _ = steps.bounds
+    floor = steps.bbox.bottom
     world.add(scene3d.plane(7, 7, material=scene3d.Lambert("#1e293b", double_sided=True))).translate(0, floor, 0)
     lamps = scene3d.Arc3D(*(scene3d.sphere(0.08, segments=8, rings=4, material=scene3d.Flat("#fde68a"))
                             for _ in range(16)), radius=2.6, span=360)
@@ -59,9 +59,9 @@ world
 The scene draws the stage once in `build` and, at each moment, `step` turns the camera a little further
 round and renders a new view in its place. A view renders once, when made, so the old one is cleared
 from its group and a new one added. The names are flat text, moved with `project` to a point over each
-medal, and the place numbers sit on the front of the steps. A step's `world_bounds` are its lowest and
-highest corners in the world, wherever the stack it stands in has put it (its `bounds` are in the stack's
-coordinates).
+medal, and the place numbers sit on the front of the steps. A step's `world_bbox` is its box in the world,
+wherever the stack it stands in has put it (its `bbox` is in the stack's coordinates), and the box's named
+points (`top_center`, `bottom_center_front`) are where the labels go.
 
 ```python
 class Podium(svg.video.Scene):
@@ -74,14 +74,13 @@ class Podium(svg.video.Scene):
         self.stage = doc.group()
         self.labels = []
         for name, place, _, _ in WINNERS:
-            (low_x, bottom, low_z), (high_x, top, high_z) = self.world[name].world_bounds
-            middle_x, middle_z = (low_x + high_x) / 2, (low_z + high_z) / 2
+            box = self.world[name].world_bbox
             label = doc.text(name, font_size=16, font_weight="bold", fill=INK, font_family=FONT,
                              text_anchor="middle")
             number = doc.text(place, font_size=22, font_weight="bold", fill=NIGHT, font_family=FONT,
                               text_anchor="middle", dominant_baseline="central")
-            self.labels.append((label, (middle_x, top + 0.15, middle_z)))
-            self.labels.append((number, (middle_x, bottom + 0.25, high_z)))
+            self.labels.append((label, box.top_center + (0, 0.15, 0)))
+            self.labels.append((number, box.bottom_center_front + (0, 0.25, 0)))
         doc.text("Science fair winners", x=WIDTH / 2, y=30, font_size=20, fill=INK, font_family=FONT,
                  text_anchor="middle")
 

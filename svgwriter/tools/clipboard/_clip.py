@@ -12,6 +12,9 @@ from ..._internal._errors import ClipboardError
 from ..._internal._pictured import Pictured
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ...formats import Format
     from ._backends import Backend
     from ._format import ClipboardFormat
 
@@ -57,8 +60,8 @@ class Clip(Pictured):
 
     Nothing is read or converted until asked for: ``clip[mime]`` reads one format (once; later reads
     reuse it) and :meth:`to` converts the richest format that can become the type asked for, through the
-    converters each :class:`~svgwriter.tools.clipboard.ClipboardFormat` registers. A format svgwriter does
-    not know is still there under the system's name for it.
+    :class:`~svgwriter.formats.Format` with its MIME type. A format svgwriter does not know is still there
+    under the system's name for it.
 
     Examples
     --------
@@ -132,10 +135,17 @@ class Clip(Pictured):
     def to(self, target: type[T], mime: str | None = None) -> T:
         """The clipboard as *target*: the richest format that converts to it (``svg.Document``, ``svg.Image``, ``str``).
 
+        A format becomes a Document through the :class:`~svgwriter.formats.Format` with its MIME type (after
+        the entry's ``unwrap``), an Image when that Format is a raster one, and a ``str`` when it is text.
+        Text in a slot several formats share (the plain-text slot Excalidraw and draw.io data travel in)
+        becomes a Document through the format its content shows (``svg.formats.detect``). An entry with a
+        ``read`` of its own gives what that returns.
+
         Parameters
         ----------
         target : type
-            What to make: any type a clipboard format's ``converts`` names, or a base class of one.
+            What to make: ``svg.Document``, ``svg.Image``, ``str``, what an entry's ``read`` returns, or a base
+            class of one.
         mime : str, optional
             Convert this format only. Defaults to None, which tries the formats on offer by rank.
 
@@ -161,28 +171,22 @@ class Clip(Pictured):
         ...     clip.to(svg.Image).shape
         (20, 30)
         """
-        from ._format import CLIPBOARD_FORMATS
-
         if mime is not None:
             self[mime]  # noqa: B018 - raises KeyError naming what is on offer
-            names = [mime]
-        else:
-            ranked = [entry.mime for entry in CLIPBOARD_FORMATS.ranked()]
-            names = sorted(self._entries, key=lambda name: ranked.index(name) if name in ranked else len(ranked))
+        names = [mime] if mime is not None else list(self._entries)
         failures = []
         for name in names:
             entry = self._entries[name][1]
-            convert = _converter(entry, target)
+            convert = None if entry is None else _converter(entry, target, self._backend.platform)
             if convert is None:
                 continue
             try:
-                data = self[name]
-                return convert(data)  # type: ignore[no-any-return]
+                return convert(self[name])  # type: ignore[no-any-return]
             except ClipboardError:
                 raise
             except Exception as error:  # noqa: BLE001 - try the next format, report every failure at the end
                 failures.append(f"{name} failed ({error})")
-        offer = "; ".join(f"{name} -> {', '.join(entry.becomes()) if entry and entry.converts else 'raw bytes only'}"
+        offer = "; ".join(f"{name} -> {', '.join(entry.becomes() if entry else ()) or 'raw bytes only'}"
                           for name, (_, entry) in self._entries.items()) or "nothing"
         tried = f"; {'; '.join(failures)}" if failures else ""
         raise ClipboardError(f"nothing on the clipboard becomes {getattr(target, '__name__', target)}{tried}. "
@@ -212,11 +216,84 @@ class Clip(Pictured):
         return f"Clip({', '.join(self._entries)})"
 
 
-def _converter(entry: ClipboardFormat | None, target: type) -> Any:
-    """The converter of *entry* to *target* or to a subclass of it, or None."""
-    if entry is None:
+def _converter(entry: ClipboardFormat, target: type, platform: str) -> Callable[[bytes], Any] | None:
+    """How *entry*'s bytes become *target* (or a subclass of it), or None when they can't."""
+    from ...document import Document
+    from ...model.elements.structure import Image
+
+    def makes(kind: type) -> bool:
+        return isinstance(target, type) and issubclass(kind, target)
+
+    if makes(str) and entry.textual:
+        return _text
+    read = entry.read
+    if read is not None:
+        return lambda data: _made(read(data), target)
+    if not (makes(Document) or makes(Image)):
         return None
-    for kind, convert in entry.converts.items():
-        if kind is target or (isinstance(kind, type) and isinstance(target, type) and issubclass(kind, target)):
-            return convert
-    return None
+    pictures = not makes(Document)
+    fmt = entry.target
+    if fmt is not None:
+        if not fmt.readable or (pictures and not fmt.raster):
+            return None
+        return lambda data: _made(_read(fmt, entry, data), target)
+    if not entry.textual:
+        return None
+    return lambda data: _made(_recognized(entry, data, platform, pictures), target)
+
+
+def _text(data: bytes) -> str:
+    return data.decode("utf-8-sig", "replace").rstrip("\x00")
+
+
+def _made(made: Any, target: type) -> Any:
+    """*made* as *target*: itself, the first page of a list, or the picture a document holds."""
+    from ...model.elements.structure import Image
+
+    if isinstance(made, list) and made:
+        made = made[0]
+    if isinstance(made, target):
+        return made
+    if isinstance(target, type) and issubclass(Image, target):
+        root = getattr(made, "root", None)
+        found = next((child for child in getattr(root, "children", ()) if isinstance(child, Image)), None)
+        if found is not None:
+            return found
+    raise TypeError(f"it gives {type(made).__name__}, not {getattr(target, '__name__', target)}")
+
+
+def _read(fmt: Format, entry: ClipboardFormat, data: bytes) -> Any:
+    """What *fmt* reads from *data*, taken out of *entry*'s envelope."""
+    from ...document import Document
+
+    if entry.unwrap is not None:
+        data = entry.unwrap(data)
+    if not fmt.binary:
+        data = data.rstrip(b"\x00")
+    return Document.from_string(data, fmt.name)
+
+
+def _recognized(entry: ClipboardFormat, data: bytes, platform: str, pictures: bool) -> Any:
+    """The drawing in a slot several formats share: a variant whose unwrapped bytes its Format recognizes,
+    else the format the content shows."""
+    from ...document import Document
+    from ...formats import detect
+    from ._format import CLIPBOARD_FORMATS
+
+    text = data.rstrip(b"\x00")
+    shared = set(entry.names(platform))
+    for variant in CLIPBOARD_FORMATS.ranked():
+        fmt = variant.target
+        if (variant.unwrap is None or fmt is None or not fmt.readable or (pictures and not fmt.raster)
+                or not shared.intersection(variant.names(platform))):
+            continue
+        try:
+            inner = variant.unwrap(text)
+        except Exception:  # noqa: BLE001, S112 - bytes of another format in the shared slot
+            continue
+        if fmt.recognizes(inner):
+            return Document.from_string(inner, fmt.name)
+    fmt = detect(text, mime=entry.mime)
+    if fmt is None or (pictures and not fmt.raster):
+        raise ValueError("no format recognizes it")
+    return _read(fmt, entry, text)

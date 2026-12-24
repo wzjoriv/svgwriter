@@ -75,6 +75,7 @@ moved_anchors = {
 }
 myst_heading_anchors = 3
 
+copybutton_selector = "div:not(.snippet-output) > div.highlight pre"
 copybutton_prompt_text = r">>> |\.\.\. |\$ "
 copybutton_prompt_is_regexp = True
 copybutton_only_copy_prompt_lines = False
