@@ -97,7 +97,7 @@ def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, 
 
 def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float,
          glow: svg.Color | None = None) -> svg.VStack:
-    """The case: the badge strip above the key well, on a rounded body with a darker rim.
+    """The case: the badge strip above the key well, on a rounded body with a darker rim, raised off the desk.
 
     A *glow* color lights the well from below the keys, as a backlight would.
     """
@@ -108,7 +108,7 @@ def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float
     body = svg.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", sizing="geometry",
                       fill="case", corner_radius=radius)
     return svg.VStack(body, padding=(0, 0, padding * 0.25, 0), sizing="geometry",
-                      fill="case_edge", corner_radius=radius)
+                      fill="case_edge", corner_radius=radius, shadow="raised")
 
 
 def badge(brand: str, *, size: float, font: str, lights: tuple[svg.Color, svg.Color]) -> svg.HStack:

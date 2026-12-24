@@ -42,3 +42,6 @@ fill = "{palette.primary}"
 fill = "{palette.background}"
 font-family = "{fonts.family}"
 font-weight = "bold"
+
+[roles.stardust]   # the faint stars behind every slide
+fill = "{palette.foreground}"
