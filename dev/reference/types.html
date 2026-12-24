@@ -360,6 +360,7 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/maps.html">Maps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams.html">Diagrams and graphs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/python-objects.html">Python objects in and out</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Thousands of elements: batches</a></li>
@@ -695,6 +696,18 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code> takes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.CRSLike">
+<span class="sig-name descname"><span class="pre">CRSLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">pyproj.CRS'</span></span><a class="headerlink" href="#svgwriter.types.CRSLike" title="Link to this definition">¶</a></dt>
+<dd><p>text such as <code class="docutils literal notranslate"><span class="pre">&quot;EPSG:32633&quot;</span></code> or a PROJ string, an EPSG code, or a
+<code class="docutils literal notranslate"><span class="pre">pyproj.CRS</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A coordinate reference system</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1164,6 +1177,19 @@ named for what layouts take it for.</p>
 <dt class="sig sig-object py" id="svgwriter.types.LengthLike">
 <span class="sig-name descname"><span class="pre">LengthLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.LengthLike" title="Link to this definition">¶</a></dt>
 <dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Length</span></code>, a number of user units, or a length string (<code class="docutils literal notranslate"><span class="pre">&quot;5mm&quot;</span></code>).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.LegendEntries">
+<span class="sig-name descname"><span class="pre">LegendEntries</span></span><a class="headerlink" href="#svgwriter.types.LegendEntries" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">role,</span> <span class="pre">swatch)</span></code> triples, the swatch an <code class="docutils literal notranslate"><span class="pre">&quot;area&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> or a
+<code class="docutils literal notranslate"><span class="pre">&quot;point&quot;</span></code> drawn in the role’s style.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.geo.Legend</span></code> lists</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterable</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘area’, ‘line’, ‘point’]]]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -2219,6 +2245,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 </li>
 <li><a class="reference internal" href="#svgwriter.types.ColorSpaceName"><code class="docutils literal notranslate"><span class="pre">ColorSpaceName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Copyable"><code class="docutils literal notranslate"><span class="pre">Copyable</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.CRSLike"><code class="docutils literal notranslate"><span class="pre">CRSLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.DataFrameLike"><code class="docutils literal notranslate"><span class="pre">DataFrameLike</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.types.DataFrameLike.columns"><code class="docutils literal notranslate"><span class="pre">DataFrameLike.columns</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.DataFrameLike.itertuples"><code class="docutils literal notranslate"><span class="pre">DataFrameLike.itertuples()</span></code></a></li>
@@ -2268,6 +2295,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.LengthAdjust"><code class="docutils literal notranslate"><span class="pre">LengthAdjust</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LigatureKeyword"><code class="docutils literal notranslate"><span class="pre">LigatureKeyword</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthLike"><code class="docutils literal notranslate"><span class="pre">LengthLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.LegendEntries"><code class="docutils literal notranslate"><span class="pre">LegendEntries</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MarkerLike"><code class="docutils literal notranslate"><span class="pre">MarkerLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MarkerOrient"><code class="docutils literal notranslate"><span class="pre">MarkerOrient</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MeshShading"><code class="docutils literal notranslate"><span class="pre">MeshShading</span></code></a></li>

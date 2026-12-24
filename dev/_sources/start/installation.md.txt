@@ -41,7 +41,7 @@ the install commands and what works in the browser:
 | `clipboard` | `svg.clipboard` on macOS |
 | `code` | syntax highlighting in code blocks |
 | `fonts` | making and subsetting fonts, WOFF2, web fonts in `@font-face` |
-| `geo` | shapely geometries in and out |
+| `geo` | maps from OpenStreetMap (osmnx, geopandas), map projections, contours, shapely geometries in and out |
 | `graph` | networkx, igraph and rustworkx graphs |
 | `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |

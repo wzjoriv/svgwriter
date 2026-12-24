@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="316" height="246.4847" viewBox="-8 -8 316 246.4847" version="1.1">
+  <style id="s9726ce_svgwriter-theme" type="text/css">.s9726ce_role-geo-area { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
+.s9726ce_role-map-background { fill:#f6f3eb;stroke:none }</style>
+  <defs>
+    <clipPath id="s9726ce_clipPath1">
+      <rect x="0" y="0" width="300" height="230.4847"/>
+    </clipPath>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#s9726ce_clipPath1)">
+    <g inkscape:groupmode="layer" inkscape:label="Background" data-rank="0">
+      <rect x="0" y="0" width="300" height="230.4847" fill="#f6f3eb" stroke="none" class="s9726ce_role-map-background"/>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Data" data-rank="8">
+      <path d="M0 230.48 L300 230.48 L150 0 L0 230.48 Z" fill-rule="evenodd" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px" class="s9726ce_role-geo-area"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="40.2574" viewBox="-11.2698 -18.6797 153.9082 30.9797" version="1.1">
+  <style id="s7c74ca_svgwriter-theme" type="text/css">.s7c74ca_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.s7c74ca_role-map-furniture { fill:#1f2933;stroke:#1f2933;stroke-width:1px }
+.s7c74ca_role-map-furniture-light { fill:#ffffff;stroke:#1f2933;stroke-width:1px }</style>
+  <g svgwriter:component="geo.scale_bar" svgwriter:params="{&quot;distance&quot;:500,&quot;unit&quot;:&quot;m&quot;,&quot;size&quot;:120,&quot;segments&quot;:4}" svgwriter:hash="54a7a8d21538d127">
+    <g>
+      <rect x="0" y="0" width="30" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="s7c74ca_role-map-furniture" stroke-width="0.6"/>
+      <rect x="30" y="0" width="30" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="s7c74ca_role-map-furniture-light" stroke-width="0.6"/>
+      <rect x="60" y="0" width="30" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="s7c74ca_role-map-furniture" stroke-width="0.6"/>
+      <rect x="90" y="0" width="30" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="s7c74ca_role-map-furniture-light" stroke-width="0.6"/>
+    </g>
+    <g>
+      <text x="0" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="s7c74ca_role-map-text">0</text>
+      <text x="120" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="s7c74ca_role-map-text">500 m</text>
+    </g>
+  </g>
+</svg>

@@ -359,6 +359,7 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/maps.html">Maps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/diagrams.html">Diagrams and graphs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/python-objects.html">Python objects in and out</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guides/batches.html">Thousands of elements: batches</a></li>
@@ -543,6 +544,7 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">lcms2</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyproj</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathOperand</span>
@@ -572,6 +574,7 @@
     <span class="s2">"ColorSpaceDefinition"</span><span class="p">,</span>
     <span class="s2">"ColorSpaceName"</span><span class="p">,</span>
     <span class="s2">"Copyable"</span><span class="p">,</span>
+    <span class="s2">"CRSLike"</span><span class="p">,</span>
     <span class="s2">"DataFrameLike"</span><span class="p">,</span>
     <span class="s2">"TableRows"</span><span class="p">,</span>
     <span class="s2">"TimelineEvents"</span><span class="p">,</span>
@@ -612,6 +615,7 @@
     <span class="s2">"LengthAdjust"</span><span class="p">,</span>
     <span class="s2">"LigatureKeyword"</span><span class="p">,</span>
     <span class="s2">"LengthLike"</span><span class="p">,</span>
+    <span class="s2">"LegendEntries"</span><span class="p">,</span>
     <span class="s2">"MarkerLike"</span><span class="p">,</span>
     <span class="s2">"MarkerOrient"</span><span class="p">,</span>
     <span class="s2">"MeshShading"</span><span class="p">,</span>
@@ -808,6 +812,13 @@
 <span class="p">)</span>
 <span class="sd">"""What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,</span>
 <span class="sd">or one mapping of dates to titles."""</span>
+
+<span class="n">CRSLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | int | pyproj.CRS"</span>
+<span class="sd">"""A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a</span>
+<span class="sd">``pyproj.CRS``."""</span>
+<span class="n">LegendEntries</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="s2">"point"</span><span class="p">]]]</span>
+<span class="sd">"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a</span>
+<span class="sd">``"point"`` drawn in the role's style."""</span>
 
 <span class="n">Anchor</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
 <span class="sd">"""A text anchor: where the text sits against its ``x``."""</span>

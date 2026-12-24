@@ -360,6 +360,7 @@
 </li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" checked="" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">Maps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Python objects in and out</a></li>
 <li class="toctree-l2"><a class="reference internal" href="batches.html">Thousands of elements: batches</a></li>
@@ -504,7 +505,8 @@ array or a picture another library can use. Files and bytes are formats (<code c
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="diagrams.html#graphs"><span class="std std-ref">Graphs</span></a>); PIL
 images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
 protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing; shapely
-and geopandas geometries are drawn as shapes (see <a class="reference internal" href="#maps-and-geometry">Maps and geometry</a>).
+and geopandas geometries are drawn as shapes (see <a class="reference internal" href="#maps-and-geometry">Maps and geometry</a>), and osmnx street
+graphs and GeoDataFrames with a CRS as maps (see <a class="reference internal" href="maps.html"><span class="std std-doc">Maps</span></a>).
 <code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.
 An object no converter reads raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> (<code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">converter</span> <span class="pre">reads</span> <span class="pre">object</span></code>), and so does <code class="docutils literal notranslate"><span class="pre">add</span></code> with an
 object it cannot draw; give your class a <a class="reference internal" href="#your-own-classes"><code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> method</a>, or register a
@@ -697,6 +699,9 @@ negated and north stays up; <code class="docutils literal notranslate"><span cla
 degrees and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes (<code class="docutils literal notranslate"><span class="pre">name</span></code> also as the label). The colors are the theme’s
 <code class="docutils literal notranslate"><span class="pre">geo.area</span></code>, <code class="docutils literal notranslate"><span class="pre">geo.line</span></code> and <code class="docutils literal notranslate"><span class="pre">geo.point</span></code> roles; colors set on the drawn elements win over them.</p>
+<p>Data that knows where on Earth it is, an osmnx street graph or a GeoDataFrame with a <code class="docutils literal notranslate"><span class="pre">crs</span></code>, is drawn as a map
+instead: projected onto the page, north up, each kind of feature in its own layer
+(<a class="reference internal" href="maps.html"><span class="std std-doc">Maps</span></a>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within <code class="docutils literal notranslate"><span class="pre">tolerance=</span></code> user units; it takes the same <code class="docutils literal notranslate"><span class="pre">flip=</span></code> and <code class="docutils literal notranslate"><span class="pre">scale=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">svg.geo.geometry(doc)</span></code> gives the same as a GeoJSON mapping without shapely.</p>

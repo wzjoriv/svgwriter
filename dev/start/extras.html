@@ -360,6 +360,7 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/maps.html">Maps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams.html">Diagrams and graphs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/python-objects.html">Python objects in and out</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Thousands of elements: batches</a></li>
@@ -617,7 +618,14 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
 </div>
 </div>
 </li>
-<li><p><strong>geo</strong>: <code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> and drawing shapely geometries through <a class="reference external" href="https://shapely.readthedocs.io/">shapely</a>; GeoJSON and WKT need nothing extra.</p>
+<li><p><strong>geo</strong>: maps (<a class="reference internal" href="../guides/maps.html"><span class="std std-doc">Maps</span></a>): <code class="docutils literal notranslate"><span class="pre">svg.geo.place(&quot;Heidelberg,</span> <span class="pre">Germany&quot;,</span> <span class="pre">dist=900)</span></code> fetches a town from
+OpenStreetMap through <a class="reference external" href="https://osmnx.readthedocs.io/">osmnx</a>, which also brings geopandas; projections between
+coordinate systems through <a class="reference external" href="https://pyproj4.github.io/pyproj/">pyproj</a>, contour lines through
+<a class="reference external" href="https://contourpy.readthedocs.io/">contourpy</a>, and <code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> through
+<a class="reference external" href="https://shapely.readthedocs.io/">shapely</a>. GeoJSON, WKT and maps of lon / lat data in svgwriter’s own local
+projection need nothing extra.
+<strong>Not in Pyodide</strong>: osmnx downloads through <code class="docutils literal notranslate"><span class="pre">requests</span></code>, which cannot open connections from a browser page;
+shapely, pyproj and contourpy have Pyodide builds, so maps of data you already have work there.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
 <label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-12">
