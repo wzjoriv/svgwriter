@@ -54,7 +54,11 @@ class Problem:
 
 
 def _problem(key: str, error: ThemeError) -> Problem:
+    """The problem *error* reports for *key*, or for the key inside it that the message names (``roles.box.fil``)."""
     message = str(error)
+    inner, colon, rest = message.partition(": ")
+    if colon and inner.startswith(f"{key}.") and " " not in inner:
+        key, message = inner, rest
     for prefix in (f"{key}: ", f"{key.partition('.')[0]}: "):
         if message.startswith(prefix):
             message = message[len(prefix):]
