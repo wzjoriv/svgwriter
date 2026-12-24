@@ -400,10 +400,11 @@ class Image(
 
     @property
     def color(self) -> Color:
-        """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, as :attr:`Pixels.color`.
+        """The pixels as a ``(H, W)`` :class:`~svgwriter.Color` in the image's space with their alpha, as :attr:`Pixels.color`.
 
-        Assign a ``(H, W)`` color in any space to replace the pixels; its alpha replaces theirs when it has
-        one. Raw numbers come from ``np.asarray(img.color)`` or :meth:`to_array`.
+        Assign a ``(H, W)`` color in any space to replace the pixels: the image takes its channels and its
+        space, so ``img.color = img.color.to("oklch")`` looks the same and edits then happen in OKLCH. Its
+        alpha replaces theirs when it has one. Raw numbers come from ``np.asarray(img.color)`` or :meth:`to_array`.
 
         Raises
         ------
@@ -421,6 +422,9 @@ class Image(
         >>> img.color = img.color.lighten(1.0)
         >>> float(img.to_array().min())
         1.0
+        >>> img.color = img.color.to("oklch")
+        >>> img.color.space, img.to_array("srgb").round(3).tolist()
+        ('oklch', [[[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]])
         """
         return self._require().color
 
@@ -455,14 +459,20 @@ class Image(
 
     @property
     def shape(self) -> tuple[int, int]:
-        """Pixel ``(rows, columns)``.
+        """The pixel grid ``(rows, columns)``, the shape of :attr:`color`.
+
+        Unlike a numpy array's shape it leaves out the channels: their count depends on the color space
+        (one for gray, three for RGB, four for CMYK) and alpha is kept apart, so the grid is the one shape
+        that stays fixed through conversions. :attr:`channels` gives the count and ``to_array().shape``
+        the full ``(H, W, C)``.
 
         Examples
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> svg.Image(np.zeros((2, 3))).shape
-        (2, 3)
+        >>> img = svg.Image(np.zeros((2, 3, 3)))
+        >>> img.shape, img.channels, img.to_array().shape
+        ((2, 3), 3, (2, 3, 3))
         """
         return self._require().shape
 
