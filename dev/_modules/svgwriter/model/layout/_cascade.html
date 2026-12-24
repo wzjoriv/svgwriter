@@ -494,6 +494,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHILD_STATES</span><span class="p">,</span> <span class="n">component</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CASCADE_OFFSET</span><span class="p">,</span> <span class="n">SEED_RANGE</span><span class="p">,</span> <span class="n">TOLERANCE</span>
@@ -688,7 +689,8 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        list of float</span>
-<span class="sd">            Degrees, clockwise.</span>
+<span class="sd">            Degrees, clockwise, to the decimals an SVG file is written with, so a saved cascade</span>
+<span class="sd">            reopens to the same digits.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -701,9 +703,9 @@
 <span class="sd">        """</span>
         <span class="n">rotate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rotate</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rotate</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-            <span class="k">return</span> <span class="p">[</span><span class="n">rotate</span><span class="p">]</span> <span class="o">*</span> <span class="n">count</span>
+            <span class="k">return</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">rotate</span><span class="p">,</span> <span class="n">DEFAULT_PRECISION</span><span class="p">)]</span> <span class="o">*</span> <span class="n">count</span>
         <span class="n">pick</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_seed</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">pick</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">*</span><span class="n">rotate</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">)]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">pick</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">*</span><span class="n">rotate</span><span class="p">),</span> <span class="n">DEFAULT_PRECISION</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">)]</span></div>
 
 
 <div class="viewcode-block" id="Cascade.arrange">
