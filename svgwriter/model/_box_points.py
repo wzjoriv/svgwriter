@@ -46,7 +46,7 @@ def side_choice(value: str, axis: int, choices: tuple[str, ...], owner: str, key
     """*value* spelled as *choices* spells it, where ``"start"`` and ``"end"`` and the sides of *axis* are one word.
 
     So ``"left"`` and ``"start"`` name the same edge of x, ``"top"`` and ``"start"`` of y; hyphens read as
-    underscores. The error names every choice with its other spelling, and says when the word belongs to the
+    underscores, and ``"middle"`` and ``"centre"`` read as ``"center"``. The error names every choice with its other spelling, and says when the word belongs to the
     other axis.
 
     Parameters
@@ -79,12 +79,16 @@ def side_choice(value: str, axis: int, choices: tuple[str, ...], owner: str, key
     'start'
     >>> side_choice("end", 1, ("center", "top", "bottom"), "right_of()")
     'bottom'
+    >>> side_choice("middle", 1, ("center", "top", "bottom"), "right_of()")
+    'center'
     >>> side_choice("top", 0, ("start", "center", "end"), "VStack")
     Traceback (most recent call last):
     ...
     ValueError: VStack takes align='start' (or 'left'), 'center', 'end' (or 'right'), not 'top', which is a vertical side
     """
     word = value.replace("-", "_") if isinstance(value, str) else value
+    if word in CENTER_SPELLINGS:
+        word = "center"
     start, end = AXIS_SIDES[axis]
     other = {"start": start, start: "start", "end": end, end: "end"}
     if word in choices:

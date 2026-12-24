@@ -98,7 +98,7 @@ class Points(_Host):
             point._origin = (weakref.ref(self), name, 0.0, 0.0)  # type: ignore[attr-defined]
         return point
 
-    def below(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
+    def below(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element under *target*, *gap* units below its bottom edge.
 
         Parameters
@@ -150,7 +150,7 @@ class Points(_Host):
         side = side_choice(align, 0, ACROSS_COLUMNS, "below()")
         return self.align(target, f"top_{side}", to=f"bottom_{side}", offset=(0.0, gap), keep=keep)
 
-    def above(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
+    def above(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element over *target*, *gap* units above its top edge.
 
         Parameters
@@ -196,7 +196,7 @@ class Points(_Host):
         side = side_choice(align, 0, ACROSS_COLUMNS, "above()")
         return self.align(target, f"bottom_{side}", to=f"top_{side}", offset=(0.0, -gap), keep=keep)
 
-    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
+    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units right of its right edge.
 
         Parameters
@@ -246,7 +246,7 @@ class Points(_Host):
         side = side_choice(align, 1, ACROSS_ROWS, "right_of()")
         return self.align(target, f"{side}_left", to=f"{side}_right", offset=(gap, 0.0), keep=keep)
 
-    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
+    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units left of its left edge.
 
         Parameters

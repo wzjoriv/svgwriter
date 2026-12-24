@@ -275,7 +275,7 @@ poster
 ### Beside another element
 
 `right_of`, `left_of`, `below` and `above` put an element next to another one (or a box), `gap=` units away
-from its edge. `align=` lines them up across: `"center"` (the default), `"top"` or `"bottom"` beside,
+from its edge. `align=` lines them up across: `"center"` (the default; `"middle"` and `"centre"` say the same), `"top"` or `"bottom"` beside,
 `"left"` or `"right"` above and below. `"start"` and `"end"` name the same edges (the top or left, the
 bottom or right), the words stacks use, so `below(card, align="end")` and `VStack(..., align="right")` both
 line up right edges; a side of the other axis (`below(align="top")`) raises an error saying so. Beside text,

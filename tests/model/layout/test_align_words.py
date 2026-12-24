@@ -39,6 +39,14 @@ def test_a_side_of_the_wrong_axis_is_named_as_the_problem(kind, keyword):
         stack(kind, **{keyword: wrong})
 
 
+@pytest.mark.parametrize("kind", [svg.VStack, svg.HStack])
+@pytest.mark.parametrize("word", ["middle", "centre"])
+def test_middle_and_centre_are_center_in_every_stack_keyword(kind, word):
+    spelled = stack(kind, align=word, justify=word)
+    assert (spelled.align_items, spelled.justify_content) == ("center", "center")
+    assert spelled[1].bbox == stack(kind, align="center", justify="center")[1].bbox
+
+
 def test_grid_align_is_vertical_and_justify_horizontal():
     def grid(**options):
         return svg.Grid(svg.rect(0, 0, 4, 4), columns=[10], rows=[10], **options)

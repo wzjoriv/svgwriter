@@ -54,8 +54,14 @@ class TestSides:
             getattr(svg.rect(0, 0, 1, 1), method)(frame, align="top")
 
     def test_rejects_unknown_choice(self, frame) -> None:
-        with pytest.raises(ValueError, match="'middle'"):
-            svg.rect(0, 0, 1, 1).right_of(frame, align="middle")
+        with pytest.raises(ValueError, match="'upper'"):
+            svg.rect(0, 0, 1, 1).right_of(frame, align="upper")  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize(("method", "word"), [("below", "middle"), ("above", "centre"), ("right_of", "middle"),
+                                                  ("left_of", "centre")])
+    def test_middle_and_centre_mean_center(self, frame, method, word) -> None:
+        assert box(getattr(svg.rect(0, 0, 2, 2), method)(frame, align=word)) == \
+            box(getattr(svg.rect(0, 0, 2, 2), method)(frame, align="center"))
 
     def test_baseline_needs_text(self, frame) -> None:
         with pytest.raises(ValueError, match="no text"):
