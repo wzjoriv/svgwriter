@@ -1,22 +1,34 @@
-"""The cat: a round gray face with pointed ears and whiskers."""
+"""The cat: a round gray face with pointed ears, a white muzzle and whiskers."""
 
 import svgwriter as svg
 
 from ._colors import INK, WHITE
+from ._parts import arc, pair, shade
 
 
 def draw(doc: svg.Group) -> None:
-    """Draw a cat's face: a round gray head, pointed ears, green eyes with slit pupils and whiskers."""
-    gray, pink, green = "#94a3b8", "#f9a8d4", "#84cc16"
-    doc.polygon([(22, 50), (26, 8), (58, 32)], fill=gray)
-    doc.polygon([(98, 50), (94, 8), (62, 32)], fill=gray)
-    doc.polygon([(30, 40), (31, 20), (48, 32)], fill=pink)
-    doc.polygon([(90, 40), (89, 20), (72, 32)], fill=pink)
-    doc.circle(60, 68, 42, fill=gray)
-    for x in (44, 76):
-        doc.ellipse(x, 62, 8, 10, fill=green)
-        doc.ellipse(x, 62, 2.5, 8, fill=INK)
-    doc.polygon([(54, 78), (66, 78), (60, 85)], fill=pink)
-    for side in (-1, 1):
-        for dy in (-8, 8):
-            doc.line(60 + side * 12, 88, 60 + side * 36, 88 + dy, stroke=WHITE, stroke_width=2, stroke_linecap="round")
+    """Draw a cat's face: a round gray head with forehead stripes, pointed ears, slit-eyed green eyes, whiskers."""
+    gray, stripe, pink, green = "#94a3b8", "#64748b", "#f9a8d4", "#84cc16"
+    head = svg.circle(60, 66, 40)
+    ear = svg.polygon([head.at(0.56), head.at(0.63) + (-head.r * 0.14, -head.r * 0.7), head.at(0.72)])
+    ears = pair(ear.round_corners(2.5), head)
+    inner = pair(ear.offset(-6) - head.offset(-6), head)
+    stripes = head & svg.group(*(svg.rect(0, 0, 5, head.r * 0.45, rx=2.5).place(head.top_center + (dx, -2), at="top_center")
+                                 for dx in (-11, 0, 11)))
+    eye = svg.ellipse(head.center + (-head.r * 0.4, -head.r * 0.12), 8.5, 10)
+    lens = eye.copy().update(rx=eye.ry)
+    pupil = lens.copy().translate(eye.rx * 0.75, 0) & lens.copy().translate(-eye.rx * 0.75, 0)
+    cheek = svg.circle(head.center + (-head.r * 0.17, head.r * 0.4), head.r * 0.22)
+    muzzle = pair(cheek, head)
+    nose = svg.polygon([(-5, 0), (5, 0), (0, 5)]).round_corners(1.5).place(muzzle.top_center + (0, 2), at="top_center")
+    smile = svg.circle(cheek.center + (0, -cheek.r * 0.35), cheek.r * 0.55)
+    whisker = svg.group(*(svg.line(*(cheek.center_left + (cheek.r * 0.3, dy * 0.3)),
+                                   *(cheek.center_left + (-head.r * 0.6, dy)),
+                                   stroke=WHITE, stroke_width=1.8, stroke_linecap="round") for dy in (-6, 3)))
+    doc.add(svg.path(ears, fill=gray), svg.path(inner, fill=pink), head.update(fill=gray),
+            svg.path(stripes, fill=stripe), shade(head, fill=stripe, fill_opacity=0.3),
+            svg.path(muzzle, fill=WHITE), svg.path(pair(eye, head), fill=green),
+            svg.path(pair(pupil, head), fill=INK),
+            nose.update(fill=pink), arc(smile, 0.1, 0.4, INK, 1.8),
+            arc(smile.copy().flip_x(about=head.center), 0.1, 0.4, INK, 1.8),
+            whisker, whisker.copy().flip_x(about=head.center))
