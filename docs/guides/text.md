@@ -50,8 +50,8 @@ sheet
 `dominant_baseline` (`"middle"`, `"hanging"`, `"central"`, ...) which line of it sits on `y`. To put text
 beside other elements without working out coordinates, place it by its named points: `baseline_left`,
 `baseline_center` and `baseline_right` lie on its baseline, and `right_of(..., align="baseline")` sets two
-texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and the
-exports apply all of these; `svg.ops.text_width` measures the plain string, so measure spaced text by its
+texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and PNG
+output apply all of these; `svg.ops.text_width` measures the plain string, so measure spaced text by its
 `bbox`.
 
 ## Titles, headings and body text
