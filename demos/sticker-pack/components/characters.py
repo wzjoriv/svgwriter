@@ -4,6 +4,7 @@ is sized as a share of that shape and placed on it: on a point of its outline, a
 one of its corners. Each is about 100 units across, centered on the origin, colored from the theme's palette,
 and lit the same way: a shade along the edge away from the light and a soft shine along the edge facing it."""
 
+import math
 from collections.abc import Callable
 from itertools import pairwise
 
@@ -42,23 +43,27 @@ def tiger(palette: Palette) -> svg.Group:
 
 
 def cloud(palette: Palette) -> svg.Group:
-    """A fluffy cloud of three puffs on a flat bottom, one rounded stubby arm raised to wave hello, two
-    strokes of motion beside its hand."""
-    puffs = [svg.circle(0, 0, SIZE * share) for share in (0.18, 0.28, 0.19)]
+    """A fluffy cloud of three puffs on a flat bottom, waving hello: an arm tucked behind its side, bent at
+    the elbow, with a round mitten of a hand, its thumb a small circle on the mitten's edge, and two strokes of motion beside it."""
+    puffs = [svg.circle(0, 0, SIZE * share) for share in (0.16, 0.26, 0.17)]
     for before, puff in pairwise(puffs):
         puff.right_of(before, gap=-before.r * 0.8, align="bottom")
     first, last = puffs[0].bbox, puffs[-1].bbox
     base = svg.rect(first.center.x, first.center.y, last.center.x - first.center.x, first.bottom - first.center.y)
-    thick = SIZE * 0.09
-    shoulder = puffs[-1].at(0.95) - puffs[-1].normal_at(0.95) * thick
-    arm = svg.rect(*shoulder - (0, thick / 2), SIZE * 0.26, thick, rx=thick / 2).rotate(-62, about=shoulder)
-    body = base.union(*puffs, arm)
-    hand = arm.bbox.top_right + (-thick / 2, thick / 2)
-    wave = svg.group(*(svg.paths.Arc(*hand, SIZE * reach, SIZE * reach, start=-50, end=10, kind="arc",
+    body = base.union(*puffs)
+    thick = SIZE * 0.1
+    shoulder = puffs[-1].at(0.06) - puffs[-1].normal_at(0.06) * thick * 0.5
+    elbow = shoulder + svg.Point(SIZE * 0.12, SIZE * 0.03)
+    wrist = elbow + svg.Point(SIZE * 0.04, -SIZE * 0.19)
+    mitten = svg.circle(*wrist, thick * 0.85)
+    thumb = svg.circle(*mitten.at(0.55), thick * 0.38)
+    arm = _limb(shoulder, elbow, thick).union(_limb(elbow, wrist, thick), mitten, thumb)
+    wave = svg.group(*(svg.paths.Arc(*wrist, SIZE * reach, SIZE * reach, start=-65, end=-5, kind="arc",
                                      fill="none", stroke=palette["cloud_line"], stroke_width=LINE,
-                                     stroke_linecap="round") for reach in (0.09, 0.14)))
+                                     stroke_linecap="round") for reach in (0.13, 0.18)))
     middle = puffs[1].center + (0, puffs[1].r * 0.4)
-    return svg.group(_lit(body, palette["cloud"], palette["cloud_shade"], outline=palette["cloud_line"]), wave,
+    return svg.group(_lit(arm, palette["cloud"], palette["cloud_shade"], outline=palette["cloud_line"]), wave,
+                     _lit(body, palette["cloud"], palette["cloud_shade"], outline=palette["cloud_line"]),
                      face(middle, size=SIZE * 0.46, palette=palette, smile="grin")).place(ORIGIN, at="center")
 
 
@@ -213,3 +218,10 @@ def _stripe(head: svg.Ellipse, t: float, length: float, width: float) -> svg.Ell
     """A slim oval *length* long across the edge of *head* at *t* of the way around it, pointing inward."""
     frame = head.frame_at(t)
     return svg.ellipse(*frame.point, width, length).rotate(frame.angle, about=frame.point)
+
+
+def _limb(start: svg.Point, end: svg.Point, thick: float) -> svg.Rect:
+    """A round-ended bar *thick* wide from *start* to *end*, as an arm or a leg is drawn."""
+    reach = end - start
+    bar = svg.rect(*start - (thick / 2, thick / 2), abs(reach) + thick, thick, rx=thick / 2)
+    return bar.rotate(math.degrees(math.atan2(reach.y, reach.x)), about=start)
