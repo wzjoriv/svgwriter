@@ -10,6 +10,7 @@ doc = svg.Document(320, 120)
 doc.add(svg.math.latex(r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}", display=True)).scale(2).place(160, 40)
 doc.add(svg.math.asciimath("x = (-b +- sqrt(b^2 - 4ac))/(2a)").update(fill="#1d4ed8")).scale(1.6).place(160, 95)
 doc.save("formulas.svg")
+doc
 ```
 
 ## Three ways in
@@ -57,6 +58,7 @@ output and in browsers, and its characters can be selected, copied and searched.
 
 ```python
 formula = svg.math.latex(r"\left(\frac{a}{b}\right)^2", display=True, as_text=True)
+formula
 ```
 
 ## Sources, conversion and accessibility
@@ -70,6 +72,7 @@ eq = svg.math.asciimath("a/sqrt(b)")
 eq.notation      # 'asciimath'
 eq.to_latex()    # '\\frac{a}{\\sqrt{b}}'
 eq.to_mathml()   # '<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac>...'
+eq
 ```
 
 `to_omml()` gives Office Math. Each equation carries a `<title>`, `role="img"` and an `aria-label`

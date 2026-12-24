@@ -15,6 +15,7 @@ with doc.group(stroke="black", fill="gold") as g:     # shortcuts inside go into
     doc.rect(100, 30, 40, 40)
 doc += svg.circle(170, 50, 10)                         # or add elements directly
 doc += [svg.line(0, 99, 200, 99, stroke="gray")]
+doc
 ```
 
 `add` takes one element or several: `doc.add(x)` returns `x`, `doc.add(a, b, c)` returns them as a list, and
@@ -38,6 +39,7 @@ other containers; a wrong count raises a `TypeError` that lists them.
 doc.rect(40, 20, fill="tomato")           # 0, 0, 40, 20
 doc.circle(8, fill="navy")                # centered at 0, 0
 doc.ellipse((60, 40), 12, 6)              # a point for the center
+doc
 ```
 
 ### Shared attributes
@@ -55,6 +57,7 @@ with doc.defaults(fill="tomato", **look):
         doc.circle(80, 25, 15)                      # navy, black outline
     doc.circle(120, 25, 15, stroke="none")          # tomato, no outline
 doc.rect(150, 10, 30, 30, **look)                   # the same dict works in any builder call
+doc
 ```
 
 ## Finding elements
@@ -73,6 +76,7 @@ for element in doc:
     print(element.tag)
 for element in doc.root.iter("circle"):     # walk the whole tree
     print(element.cx)
+doc
 ```
 
 ## Removing
@@ -86,6 +90,7 @@ keep = doc.circle(50, 50, 30, fill="teal")
 gone = doc.rect(110, 20, 60, 60, fill="tomato", id="box")
 gone.remove()                    # or doc.root.remove(gone)
 print(len(doc), gone.parent)     # 1 None
+svg.show(doc, gone)
 ```
 
 ## Drawing order
@@ -112,6 +117,7 @@ doc = svg.Document(220, 90)
 label = doc.text("Behind?", x=20, y=52, font_size=28, font_weight="bold")
 for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
     doc.circle(x, 45, 30, fill=color)
+doc
 ```
 
 Each new circle covers the one before it, and all three cover the label. Reorder them:
@@ -120,6 +126,7 @@ Each new circle covers the one before it, and all three cover the label. Reorder
 doc[1].z_index = 1                         # the gold circle (doc[0] is the label): in front of the others
 doc.sort(key="z_index")                       # gold moves to the front; the rest keep their order
 label.to_front()                        # the text was drawn first; now it is on top of everything
+doc
 ```
 
 A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<style>`, `<title>`,
@@ -138,6 +145,7 @@ references them is in the document:
 fade = svg.LinearGradient.horizontal("white", "black")
 doc.rect(0, 0, 200, 100, fill=fade)          # fade is now in doc.defs, with an id
 doc.defs += svg.Symbol(id="spare")           # or add definitions explicitly
+doc
 ```
 
 `doc.define(gradient)` and `doc.defs +=` add a definition without drawing it. `doc.add(gradient)` (or a
@@ -157,6 +165,7 @@ badge = light.rect(0, 0, 100, 50, fill=sky)
 dark.rect(0, 0, 100, 50, fill=sky)
 sky[0].stop_color = "white"               # both documents show the new color
 dark.add(badge.clone())                     # dark.add(badge) would raise
+svg.show(light, dark)
 ```
 
 ## Auto-size
@@ -192,6 +201,7 @@ icon = svg.Document(24, 24)
 icon.circle(12, 12, 10, fill="teal")
 sheet = svg.Document(200, 100)
 sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change sheet
+svg.show(icon, sheet)
 ```
 
 Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
@@ -205,6 +215,7 @@ custom attributes go through `attributes={...}`, `data_*` keywords or `el.set(na
 r = svg.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")
 r.stroke_linejoin = "round"
 print(r.stroke_linejoin, r.width, r.computed("fill", "black"))
+r
 ```
 
 Presentation attributes (`fill`, `stroke`, `opacity`, ...) can live as attributes or inside the `style`
@@ -225,6 +236,7 @@ print(r.get("fill"))                          # teal
 text = doc.to_string()
 back = svg.Document.from_string(text)
 doc.save("figure.svg", pretty=True, precision=3)
+back
 ```
 
 ## Layers
@@ -248,6 +260,7 @@ with doc.layer("Shapes"):
         doc.text("A", x=46, y=55)
 print(list(doc.layers))                 # ['Background', 'Shapes', 'Labels']
 print(isinstance(doc.layers["Shapes"], svg.Layer))   # True
+doc
 ```
 
 A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
@@ -265,6 +278,7 @@ with doc.layer("Notes"):
     doc.text("draft", x=10, y=50)
 doc.layers["Notes"].visible = False       # hidden in Inkscape and in every export
 print({name: (layer.visible, layer.locked) for name, layer in doc.layers.items()})
+doc
 ```
 
 Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
@@ -295,6 +309,7 @@ doc.guide(100, 50, angle=45, color="#ff0000")
 print([(g.x, g.y, g.angle) for g in doc.guides])
 for x1, y1, x2, y2 in [(20, 0, 20, 100), (0, 50, 200, 50), (50, 0, 150, 100)]:     # guides are for the editor:
     doc.line(x1, y1, x2, y2, stroke="red", stroke_width=0.5, stroke_dasharray="4 2")   # sketched here as dashed lines
+doc
 ```
 
 ## Connectors
@@ -329,6 +344,7 @@ b = doc.circle(160, 70, 20, fill="teal")
 wire = doc.path(a, b, stroke="crimson", stroke_width=3, fill="none", label="next")
 print(wire.source is a, wire.target is b, wire.kind)
 b.translate(0, -30)                      # the wire follows when the document is saved or shown
+doc
 ```
 
 
@@ -348,6 +364,7 @@ target = doc.rect(120, 40, 40, 40, fill="teal")
 doc.link(svg.Text("Docs", x=10, y=30), href="https://example.com")
 doc.link(svg.Text("Jump", x=10, y=70), href=target)
 doc.save("links.pdf")
+doc
 ```
 
 To link an element that is already drawn, call `el.link(href, target=None)`. It wraps the element in an
@@ -359,4 +376,5 @@ updates the same `A`, and `el.unlink()` puts the element back.
 button = doc.rect(10, 80, 60, 15, fill="gold").link("https://example.com", target="_blank")
 target.link("https://example.org")
 button.unlink()
+doc
 ```

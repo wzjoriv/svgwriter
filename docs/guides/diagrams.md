@@ -94,6 +94,7 @@ doc.line(ask, done, stroke="black", marker_end="arrow")
 doc.save("flow.drawio")          # open it in draw.io and move the boxes: the arrow follows
 doc.save("flow.drawio.svg")      # an SVG picture that draw.io also opens as the diagram
 again = svg.Document.open("flow.drawio")
+svg.show(doc, again)
 ```
 
 What the writer makes of each part:
@@ -147,7 +148,7 @@ doc.line(ask, done, stroke="#1e1e1e", marker_end="arrow", label="yes")
 
 doc.save("flow.excalidraw")       # drag a box in Excalidraw: the arrow stays bound
 again = svg.Document.open("flow.excalidraw")
-again
+svg.show(doc, again)
 ```
 
 - Rectangles (corners up to a quarter of the shorter side rounded), ellipses and diamonds stay Excalidraw

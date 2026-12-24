@@ -8,8 +8,9 @@ from typing import TYPE_CHECKING
 
 from ...._internal._constants import PX_PER_PT
 from ....model.transform.matrix import Matrix
+from .._metadata import described
 from ._eps_machine import _Machine
-from ._eps_syntax import _bounding_box, _parse, _postscript
+from ._eps_syntax import _bounding_box, _parse, _postscript, _title
 from ._reading import to_document
 
 if TYPE_CHECKING:
@@ -85,4 +86,4 @@ def read_eps(data: bytes) -> Document:
     machine = _Machine(Matrix(PX_PER_PT, 0.0, 0.0, -PX_PER_PT, -llx * PX_PER_PT, ury * PX_PER_PT))
     machine.execute(_parse(data))
     view = None if box is None else (0.0, 0.0, (urx - llx) * PX_PER_PT, (ury - lly) * PX_PER_PT)
-    return to_document(machine.shapes, view)
+    return described(to_document(machine.shapes, view), _title(data))

@@ -24,6 +24,7 @@ pixels = np.zeros((20, 40, 4))
 pixels[..., 0] = pixels[..., 3] = 1               # a red strip
 strip = svg.Document.from_object(pixels)
 print(strip.root.width, strip.root.height)        # 40.0 20.0
+strip
 ```
 
 ## Out to Python objects
@@ -76,6 +77,7 @@ fig, ax = plt.subplots()
 ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
 artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
 fig.savefig("plot.pdf")                           # the badge stays vector
+badge
 ```
 
 `doc.to_object("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
@@ -119,6 +121,7 @@ class Network:
 
 doc = svg.Document(200, 150)
 doc.add(Network([3, 5, 2]))
+doc
 ```
 
 The IPython display protocol works the same way for a class that already has `_repr_svg_`:
@@ -129,6 +132,7 @@ class Badge:
         return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="9" fill="tomato"/></svg>'
 
 doc.add(Badge()).translate(150, 10).scale(0.5)
+doc
 ```
 
 ## matplotlib, both ways
@@ -161,6 +165,7 @@ doc.add(road)
 doc.fit_to_content()
 print(doc.to_object("shapely").geom_type)                # GeometryCollection
 print(svg.geo.draw(field, scale=2).tag)           # path
+doc
 ```
 
 Files go through the `geojson` and `wkt` formats ([Export](export.md)), which need no shapely:

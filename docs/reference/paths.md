@@ -33,6 +33,7 @@ doc.paths.heart(180, 40, 50, fill="crimson")
 doc.paths.wave(10, 100, 220, amplitude=6, wavelength=40, stroke="steelblue")
 badge = paths.regular_polygon(180, 85, 14, 6, corner_radius=3, fill="gold")
 cutout = badge - paths.cross(180, 85, 14)
+svg.show(doc, badge, cutout)
 ```
 
 `rounded_rect` takes one `radius` for every corner or four, `(top_left, top_right, bottom_right,
@@ -46,6 +47,7 @@ doc = svg.Document(200, 60)
 card = doc.paths.rounded_rect(10, 10, 80, 40, corner_radius=8, fill="white", stroke="black")
 tab = doc.paths.rounded_rect(110, 10, 80, 40, corner_radius=(12, 12, 0, 0), fill="steelblue")
 pill = doc.paths.rounded_rect(10, 52, 180, 6, corner_radius=100, fill="gold")
+doc
 ```
 
 Presets carry a [theme role](../guides/themes.md), so they follow the document theme: registered shapes
@@ -79,6 +81,7 @@ wheel.teeth = 10
 pie = doc.paths.Arc(100, 80, 15, 15, start=0, end=270, fill="tomato")
 pie.kind = "chord"
 print(star.points, round(star.angle), hexagon.flatsided, wheel.to_params())
+doc
 ```
 
 `Star` and `Arc` store their parameters under Inkscape's names too, so they stay editable with Inkscape's

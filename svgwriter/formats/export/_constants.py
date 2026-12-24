@@ -33,6 +33,9 @@ __all__ = [
     "SANS",
     "SCRIPT",
     "SPRITE_ID",
+    "SPRITE_ID_RE",
+    "SPRITE_PARTS",
+    "ID_ATTRIBUTE_RE",
     "SERIALIZE_OPTIONS",
     "SVG_READ_OPTIONS",
     "GEO_MODULE",
@@ -44,6 +47,7 @@ __all__ = [
     "FCM_READ_MODULE",
     "SPACES_PER_LEVEL",
     "SVG_RE",
+    "XML_TAG_RE",
 ]
 
 SERIALIZE_OPTIONS: Final = ("options", "svgwriter.formats.io.options:SerializeOptions")
@@ -60,7 +64,8 @@ DXF_WRITE_MODULE: Final = "svgwriter.formats.export._plotter._dxf_write"
 FCM_MODULE: Final = "svgwriter.formats.export._plotter._fcm"
 FCM_READ_MODULE: Final = "svgwriter.formats.export._plotter._fcm_read"
 
-SVG_RE: Final = re.compile(r"<svg[\s>].*?</svg\s*>", re.S | re.I)
+SVG_RE: Final = re.compile(r"<(/?)svg(?=[\s>/])[^>]*?(/?)>", re.I)
+"""An ``<svg>`` start tag, end tag (group 1 ``/``) or empty tag (group 2 ``/``), for finding a whole inline SVG."""
 PAGE: Final = """<!doctype html>
 <html lang="en">
 <head>
@@ -313,3 +318,13 @@ for (const drawing of document.querySelectorAll("[data-svgwriter-model3d]")) {
 })();
 </script>
 """
+SPRITE_ID_RE: Final = re.compile(r"symbol-\d+")
+"""The symbol names a sprite makes up for documents without a root ``id``."""
+XML_TAG_RE: Final = re.compile(
+    r"""<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[?!][^>]*>|<(/?)([\w:.-]+)(?:[^>"']|"[^"]*"|'[^']*')*?(/?)>""",
+    re.DOTALL)
+"""A comment, CDATA section, prolog item or tag: group 1 ``/`` closes, 2 the name, 3 ``/`` self-closes."""
+SPRITE_PARTS: Final = frozenset({"symbol", "style", "defs", "title", "desc", "metadata"})
+"""What an icon sprite's root holds: its symbols and what they share."""
+ID_ATTRIBUTE_RE: Final = re.compile(r"\sid\s*=")
+"""An ``id`` attribute in a tag's text."""

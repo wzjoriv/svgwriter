@@ -902,7 +902,8 @@ MESH_FORMAT_LIBRARY: Final = "svgwriter.library.scene3d.formats"
 """The module that registers the built-in 3D model file formats of ``svg.registry.mesh_format``."""
 RENDERER_3D_LIBRARY: Final = "svgwriter.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``svg.registry.renderer3d``."""
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
+OPS_PROVIDERS: Final = MappingProxyType({"boolean": "svgwriter.ops.boolean", "offset": "svgwriter.ops.offset",
+                                         "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""

@@ -19,6 +19,7 @@ doc.save("badges.svg")
 
 badge = svg.Document.open("badges.svg")[0]
 print(type(badge).__name__)  # Badge
+svg.show(doc, badge)
 ```
 
 That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
@@ -72,6 +73,7 @@ doc.line(110, 30, 170, 30, stroke="teal", stroke_width=2, marker_end="arrow")
 doc.add(svg.icon("arrows.right", size=32, color="teal")).translate(190, 14)
 doc.line(240, 30, 280, 30, stroke="crimson", stroke_width=2,
          marker_end=svg.icon("heart", filled=True))
+doc
 ```
 
 ## A shape with a property
@@ -98,6 +100,7 @@ class Square(svg.Rect):
 tile = Square(10, 10, 40, fill="gold")
 tile.size = 60            # width and height are both 60
 tile.explore(size=(10, 200))   # a slider that edits the square through its property
+tile
 ```
 
 `element.explore()` gives controls for the attributes the element holds and edits the element as they move;
@@ -123,6 +126,7 @@ doc.add(badge("Sale", color="crimson")).place(75, 5, at="top_left")
 doc.save("labels.svg")
 
 opened = svg.Document.open("labels.svg")   # each badge is badge("New") and badge("Sale", color=...) again
+opened
 ```
 
 `@svg.component` without a name saves the function's module path (`"mypkg.labels.badge"`);
@@ -144,6 +148,7 @@ def tag(text: str) -> dict:
 
 sale = tag("Sale")
 sale.parts.plate.fill = "crimson"     # saved and reopened with the call
+sale
 ```
 
 The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Overlay`, `Cascade`, `TextBlock`,
@@ -160,6 +165,7 @@ card = svg.Document.open("card.svg")[0]
 star = card.slots[0]
 star.tips = 7          # still a Star: it redraws with seven tips
 card.gap = 10           # still a VStack: it lays out again
+svg.show(doc, card)
 ```
 
 ## What gets saved
@@ -219,6 +225,7 @@ gauge.value = 70          # redrawn now
 doc = svg.Document(100, 20)
 doc.add(gauge)
 doc.save("gauge.svg")     # opens as Gauge(value=70, width=80)
+doc
 ```
 
 A class without its own `__init__` gets a constructor taking the parameters in order or by name, plus the
@@ -239,6 +246,7 @@ class Thumb(svg.Image):
 
 thumb = Thumb(48, href="logo.png")
 thumb.size = 64           # width and height follow
+thumb
 ```
 
 On a layout, `draw()` fills it while its box stays. Give the class a constructor that takes its
@@ -260,6 +268,7 @@ class Deck(svg.Cascade):
 
 deck = Deck(4, offset=(6, 3), padding=4, fill="#f1f5f9")
 deck.count = 5            # five cards, same box
+deck
 ```
 
 A component with its own constructor draws once that constructor returns, and saves its current
@@ -302,6 +311,7 @@ print(type(svg.Document.from_string(doc.to_string())[0]).__name__)  # Meter, val
 
 flat = meter.plain()               # plain elements: edit freely, it no longer redraws
 del flat[0]
+svg.show(doc, flat)
 ```
 
 A class with its own `__init__` works too: its arguments are recorded when the object is made and passed
@@ -336,6 +346,7 @@ load.animate.value(0.9, 1, ease="ease-out").value(0.5, 0.5, begin=1.5)
 print(doc.snapshot(1.0)[0][1].get("width"))               # 72: the end of the first tween
 chart = svg.charts.Bar([3, 1, 2])
 chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink into place
+svg.show(doc, chart)
 ```
 
 Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
@@ -353,6 +364,7 @@ leaves. One component animates its parameters either on the clock or after one e
 ```python
 card = doc.add(Load(0.3))
 card.animate.on("hover").value(1.0, 0.4)             # fills while the pointer is over it
+doc
 ```
 
 In a [scene](scenes-and-video.md) that owns the component, the scene redraws it every frame instead, so
@@ -417,6 +429,7 @@ every group has it too:
 doc = svg.Document(240, 160)
 chart = doc.components.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
 badge = doc.components.Star(200, 30, 20, fill="gold")
+doc
 ```
 
 A component can be as small as a styled shape, but `svg.paths.dot` and `dashed_line` are plain functions that

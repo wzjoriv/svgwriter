@@ -9,6 +9,7 @@ doc = svg.Document(300, 80)
 title = doc.text("Hello ", x=10, y=50, font_size=32, font_family="Georgia, serif")
 title.span("world", fill="crimson", font_weight="bold")
 print(title.characters)          # 'Hello world'
+doc
 ```
 
 Fonts come from the computed style: attributes on the text and its `tspan`s, inherited values from
@@ -31,6 +32,7 @@ doc.heading("Revenue", level=2, x=16, y=74)
 doc.body("Up 12% on the last quarter.", x=16, y=98)
 doc.heading("Outlook", level=3, x=16, y=126)
 doc.body("Steady.", x=16, y=144)
+doc
 ```
 
 The `<title>` element that screen readers announce is `doc.accessible_title("...")`; a longer
@@ -52,6 +54,7 @@ for i, glyph in enumerate(t):
     glyph.translate(0, (-1) ** i * 3)
 t[5:].rotate(-10)
 print(len(t), t[0].char, t[0].position)
+wavy
 ```
 
 Setting a presentation attribute on a range wraps it in a `<tspan>`:
@@ -61,6 +64,7 @@ note = svg.text("Status: OK", x=0, y=20)
 note[8:].fill = "green"
 note[0:6].wrap(font_weight="bold")
 print(note)
+note
 ```
 
 A list of positions, a mask with one bool per character, or a stepped slice picks several runs at
@@ -71,6 +75,7 @@ word = svg.text("Mississippi", x=0, y=20)
 word[[c == "s" for c in word.characters]].fill = "crimson"   # every s
 word[[0, -1]].font_weight = "bold"                           # first and last letters
 print(word[::2].chars)
+word
 ```
 
 Ranges and selections take the same accessors as elements. `effect`, `animate` and `interact` move the
@@ -89,6 +94,7 @@ line[9:13].animate.fade_in(1)                     # the same layer, now animated
 line[14:19].interact.hover(fill="crimson")        # only "night" reacts to the pointer
 line[[0, 1, 2, 3]].animate.spin(4)                # a selection animates every run
 scribble = line[0:4].path_effect.roughen(seed=1)  # a new <path>
+svg.show(banner, scribble)
 ```
 
 Scaling or skewing one character has no SVG text form; those calls raise and point to
@@ -97,6 +103,7 @@ Scaling or skewing one character has no SVG text form; those calls raise and poi
 ```python
 outlines = svg.text("BIG", x=0, y=40, font_size=40).glyphs()
 outlines[1].scale(1.5)
+outlines
 ```
 
 ## Outlines and measurement
@@ -107,6 +114,7 @@ path = word.to_path()                       # glyph outlines as a <path>
 path.update(fill="none", stroke="crimson", stroke_width=1.5)      # drawn as outlines only
 print(word.exact_bbox)
 print(svg.ops.text_width("Outline", font_family="sans-serif", font_size=36))
+svg.show(word, path)
 ```
 
 `role=` measures in a theme role's font: its family, size, weight and style in the theme in effect, or
@@ -130,6 +138,7 @@ sit closer than their plain advances and measured widths match what a browser dr
 tight = svg.text("AVATAR", x=0, y=40, font_size=36)
 loose = svg.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
 print(svg.ops.text_width("AVATAR", font_size=36) < svg.ops.text_width("AVATAR", font_size=36, font_kerning="none"))
+svg.show(tight, loose)
 ```
 
 Ligatures join letters such as `fi`, `ffl` and `ff` into one glyph in fonts that have them (Calibri,
@@ -145,6 +154,7 @@ one by one at the same width; `text_width` and `text_outline` take the keyword t
 plain = svg.text("office affine fluffy", x=0, y=40, font_family="Calibri", font_size=36)
 joined = svg.text("office affine fluffy", x=0, y=80, font_family="Calibri", font_size=36,
                   font_variant_ligatures="normal")
+svg.show(plain, joined)
 ```
 
 ## Fonts and scripts
@@ -170,6 +180,7 @@ the family.
 ```python
 label = svg.text("Total: 42 °C", x=0, y=40, font_family="DejaVu Sans", font_size=32)
 print(label.bbox.width > 0)
+label
 ```
 
 In the browser no fonts are installed, so DejaVu Sans is the default there: it draws unstyled text,
@@ -206,6 +217,7 @@ card = doc.rect(0, 0, 240, 120, rx=16, fill="#fef3c7")
 fox = doc.add(svg.fonts.emoji("🦊", size=72)).place(card.center, at="center")
 fox[0].set("fill", "#94a3b8")                     # recolor one layer
 label = doc.text("fox", font_size=14).place(fox.bottom_center + (0, 4), at="top_center")
+doc
 ```
 
 What a layer becomes depends on the font's color table:
@@ -261,6 +273,7 @@ sans = svg.Typeface("sans-serif")      # an installed family; generic names pick
 doc = svg.Document(240, 60)
 doc.text("Regular", x=10, y=25, font_family=sans, font_size=18)
 doc.text("Bold italic", x=10, y=50, font=sans, font_size=18, font_weight="bold", font_style="italic")
+doc
 ```
 
 `from_files` reads each face's family, weight (OS/2 weight class), style and width from inside the
@@ -308,6 +321,7 @@ doc.text("Bold and narrow", x=10, y=60, font_family=family, font_size=22,
 doc.text("Caption at its own optical size", x=10, y=85, font_family=family, font_size=9)
 doc.text("Caption with the default optical size", x=170, y=85, font_family=family, font_size=9,
          font_optical_sizing="none")
+doc
 ```
 
 Both properties inherit and cascade like the other font properties: set them on a group, a `tspan`
@@ -378,6 +392,7 @@ data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, f
 label = svg.text("Hello", x=0, y=40, font_family=family, font_size=32)
 print(svg.ops.text_width("Hello", font_family=family, font_size=32) > 0)
 svg.registry.font.unregister("Brand Sans")
+label
 ```
 
 Packages ship fonts through the `svgwriter.font` entry-point group: the object is a path, a list of

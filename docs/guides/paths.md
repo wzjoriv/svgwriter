@@ -12,6 +12,7 @@ p = (svg.path(stroke="black", fill="none")
      .arc_to(20, 20, 90, 50, clockwise=True)
      .close())
 print(p.d)
+p
 ```
 
 Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to`, `smooth_curve_to`,
@@ -42,6 +43,7 @@ def diamond(cx: float, cy: float, r: float, **kwargs) -> svg.Polygon:
 
 print(svg.path().diamond(0, 0, 5).d)
 svg.registry.shape.unregister("diamond")
+badges
 ```
 
 A path has one style, so shape methods take geometry only: `svg.path().star(0, 0, 10, fill="red")` raises
@@ -64,6 +66,7 @@ print(row.tag, len(row.d.subpaths()))         # path 5
 dots = svg.path(fill="teal").circle(np.linspace(0, 100, 11), 0, 2)
 grid = svg.path().rect(np.arange(3)[:, None] * 12, np.arange(3) * 12, 10, 10)   # 3 x 3 squares
 print(len(grid.d.subpaths()))                 # 9
+svg.show(row, dots, grid)
 ```
 
 Shapes registered with `@svg.registry.shape` broadcast the same way: parameters annotated `float`, `int` or
@@ -82,6 +85,7 @@ icon = svg.rect(0, 0, 20, 20, fill="navy") + svg.circle(10, 10, 6) + svg.paths.s
 print(icon.tag, len(icon.d.subpaths()))      # path 3
 moved = svg.circle(0, 0, 5) + (10, 0)        # still a moved circle
 print(moved.tag)
+svg.show(icon, moved)
 ```
 
 ## Ready-made shapes
@@ -114,6 +118,7 @@ row.fit_to_content(padding=6)
 star = svg.paths.Star(0, 0, 10)
 star.tips = 6                            # redrawn with six tips
 print(star.points)
+svg.show(row, star)
 ```
 
 ## Nodes as arrays
@@ -131,6 +136,7 @@ wave.nodes = wave.nodes + np.column_stack([np.zeros(11), 5 * np.sin(np.arange(11
 rng = np.random.default_rng(0)
 poly = svg.polyline(np.column_stack([np.linspace(0, 100, 50), rng.random(50) * 10]), fill="none", stroke="black")
 print(poly.points.shape)        # (50, 2), read-only
+svg.show(wave, poly)
 ```
 
 One node at a time, `path[i]` is a live `PathNode`: the anchor `point` (or `x`, `y`) and the curve handles
@@ -148,6 +154,7 @@ handles = [svg.circle(*point, 3, fill="#7c3aed") for node in swoosh for point in
            if point is not None]
 sketch = svg.Document(190, 80)
 sketch += [swoosh, tail, *handles]
+sketch
 ```
 
 ## Boolean operations
@@ -170,6 +177,7 @@ labels = [(union, "a | b", "steelblue"), (inter, "a & b", "tomato"), (cut, "a - 
 for x, (shape, label, color) in zip([175, 275, 375, 475, 605, 725], labels):
     row.add(shape.update(fill=color).place(x, 45))
     row.text(label, x=x, y=104, font_size=11, text_anchor="middle")
+row
 ```
 
 Results are `<path>` elements carrying the left operand's style. `simplify()` removes overlaps, and
@@ -196,6 +204,7 @@ operands = svg.Group(a.update(opacity=0.6), b.update(opacity=0.6))
 row = svg.Document(350, 50)
 row += svg.HStack(operands, *results, gap=30, padding=5)          # the operands, then the three results
 
+row
 ```
 
 ## Measurement
@@ -208,6 +217,7 @@ print(ring.contains(50, 50), ring.contains(15, 50))
 print(ring.exact_bbox)
 marked = svg.Document(100, 100)               # the ring with the point 10 units along it marked
 marked += [ring.update(fill="steelblue"), svg.circle(*ring.at_length(10), 3, fill="tomato")]
+marked
 ```
 
 ## Walking along a path
@@ -225,6 +235,7 @@ ticks = svg.ops.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wav
 board = svg.Document(100, 100)
 board += [wave, middle.update(stroke="crimson", stroke_width=6), *ticks, first.update(stroke="orange", stroke_width=6)]
 board += [svg.circle(x, y, 3, fill="gold", stroke="black") for x, y in points]
+board
 ```
 
 `normal_at` is the tangent turned a quarter counter-clockwise on screen, which points outwards on
@@ -266,6 +277,7 @@ label = svg.text("downstream", font_size=12, fill="#334155").place_along(spine, 
 
 river = svg.Document(320, 180)
 river += [*rails, ribbon, *stripes, arrow, label]
+svg.show(spine, river)
 ```
 
 To turn an element yourself, `rotate(frame.angle, about=frame.point)` turns it about the point on the path;
@@ -289,6 +301,7 @@ outline = face.silhouette(holes=False)
 border = outline.offset(10, join="round").update(fill="white")          # the white edge around the art
 cut = outline.offset(14, join="round").update(fill="none", stroke="magenta")   # where the blade runs
 sticker = svg.group(cut, border, face)
+svg.show(outline, sticker)
 ```
 
 `svg.ops.silhouette(item, holes=)` is the same outline as path data.
@@ -310,6 +323,7 @@ shapes = [shape.update(stroke="black") for shape in (tri, soft, blunt, one)]
 labels = [svg.text(label, font_size=12) for label in ("tri", "soft", "blunt", "one")]
 row = svg.Document(340, 90)                                   # the four side by side, labels underneath
 row += svg.Grid(*shapes, *labels, columns=4, gap=(24, 6), padding=10, justify="center")
+row
 ```
 
 ## Smooth curves through points
@@ -333,6 +347,7 @@ blob = svg.polygon([(300, 20), (370, 40), (350, 100), (290, 90)]).smooth().updat
 
 doc = svg.Document(400, 120)
 doc += [land.update(fill="#dcfce7"), line, curve, tight, blob]
+doc
 ```
 
 The land keeps its four outer corners square (vertices 0, 1 and 2, and the last) while the shore between
@@ -364,6 +379,7 @@ cards = svg.Document(width=420, height=80)
 for index, name in enumerate(["wiggle", "zigzag", "scallop", "sketch", "dotted"]):
     card = svg.rect(12 + index * 82, 15, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
     cards.add(card.path_effect(name))
+svg.show(cards, card)
 ```
 
 ```python
@@ -373,6 +389,7 @@ doc.add(svg.circle(210, 60, 40, fill="none", stroke="#0ea5e9", stroke_width=3).d
 doc.add(svg.path("M290 90 C320 20 350 140 400 60", fill="#e11d48")
         .stamp(svg.Polygon([(-4, -4), (5, 0), (-4, 4)]), 14))      # an arrowhead every 14 units
 doc.add(svg.path("M20 125 L400 125", fill="#334155").stamp(svg.rect(-1, -6, 2, 12), 10))
+doc
 ```
 
 Each effect has one name and one set of parameters in three places: the element method (`el.dash(6, 4)`),
@@ -397,6 +414,7 @@ def thicken(data: svg.PathData, *, width: float = 4) -> svg.PathData:
 
 bar = svg.line(20, 100, 200, 100, stroke="#0f766e", fill="#0f766e").path_effect("thicken", width=12)
 svg.registry.path_effect.unregister("thicken")
+svg.show(brush, bar)
 ```
 
 ## Clipping
@@ -408,6 +426,7 @@ art = doc.rect(0, 0, 100, 100, fill="teal").clip(svg.circle(50, 50, 40))
 print(art.clip_region)                  # the <clipPath>, defined automatically
 flat = art.flatten_clip()               # one path with the clip applied
 art.clone().unclip()                    # the square again, on a copy
+svg.show(doc, flat)
 ```
 
 The clip shapes are in the element's local coordinates, so the clip moves with the element.

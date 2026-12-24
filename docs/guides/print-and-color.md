@@ -23,6 +23,7 @@ a4 = svg.Document(210 * svg.mm, 297 * svg.mm)   # user units are millimeters thr
 a4.rect(20, 30, 170, 30, fill="tomato")
 a4.text("A4", x=30, y=52, font_size=20, fill="white")
 a4.save("a4.pdf")                               # prints at 100% on A4
+a4
 ```
 
 Readers work the other way: a PDF or EPS point reads as 4/3 of a unit and a TikZ `1cm` as
@@ -40,6 +41,7 @@ chart.rect(0, 0, 144, 72, fill="aliceblue", stroke="black")
 chart.text("2 × 1 in", x=72, y=42, font_size=18, text_anchor="middle")
 chart.save("chart.pdf", units_per_inch=72)          # 144 x 72 pt
 chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
+chart
 ```
 
 ## Color profiles
@@ -57,6 +59,7 @@ swatch.rect(0, 0, 80, 40, fill="#00c853")        # a saturated green: it shifts 
 swatch.save("swatch.png", icc="srgb")               # tagged sRGB, pixels unchanged
 swatch.save("swatch.png", icc="display-p3")         # pixels converted to Display P3, profile in iCCP
 swatch.save("swatch.jpg", icc="display-p3")         # profile in APP2 segments
+swatch
 ```
 
 Wide-gamut colors (`oklch(...)`, `color(display-p3 ...)`) keep their own space through theme
@@ -92,6 +95,7 @@ card.save("card.pdf", icc=press)                      # CMYK PDF, ready for the 
 card.save("card.tif", icc=press, dpi=300)             # CMYK TIFF at print resolution
 preview = card.proof(press, gamut_warning=True)       # what the paper will show, unprintable colors in magenta
 preview.save("card-proof.png")
+svg.show(card, preview)
 ```
 
 The PDF is written in the press's ink: every fill, stroke and gradient becomes CMYK values, images are
@@ -171,6 +175,7 @@ plates.rect(0, 0, 30, 30, fill=svg.Color([0, 0.6, 0.9, 0], space="cmyk"))
 plates.rect(30, 0, 30, 30, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))   # a 40% black tint
 plates.save("plates.pdf", icc=press)                   # written as 0 0.6 0.9 0 k and 0 0 0 0.4 k
 plates.save("plates-screen.pdf")                       # DeviceCMYK on screen too
+plates
 ```
 
 | Output | Ink and profile colors |

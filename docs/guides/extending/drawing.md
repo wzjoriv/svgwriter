@@ -37,6 +37,7 @@ doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and r
 for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "pavers"),
                    ("interaction", "glow"), ("font", "Brand Serif")]:
     getattr(svg.registry, kind).unregister(name)
+doc
 ```
 
 
@@ -73,5 +74,6 @@ doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")          # the brand's primary color, by role
 doc.text("Brand", x=60, y=36, text_anchor="middle", font_size=20).as_role("title")
 svg.registry.theme.unregister("brand")
+doc
 ```
 

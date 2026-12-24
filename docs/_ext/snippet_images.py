@@ -1,8 +1,10 @@
 """
-Sphinx extension: under each Python block or docstring example that draws something, the picture it draws.
+Sphinx extension: under each Python block, what a notebook shows for it; under each docstring example that
+draws something, the picture it draws.
 
-The pictures come from ``scripts/svgwriter_tools/_snippets.py``: guide pages' blocks are run once when the build
-starts, and each documented object's examples (``>>>`` blocks) when its page is read.
+The outputs come from ``scripts/svgwriter_tools/_snippets.py``: guide pages' blocks are run once when the build
+starts, as cells of one notebook (printed text, ``show()`` pictures, the value of a last bare expression), and
+each documented object's examples (``>>>`` blocks) when its page is read.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from sphinx import addnodes
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = "_snippets"
 ALT = "What the code above draws"
+OUTPUT_CLASS = "snippet-output"
 MIN_SIDE = 160
 MAX_ZOOM = 6
 _SIZE = re.compile(r'<svg\s[^>]*?\bwidth="([\d.]+)(?:px)?"[^>]*?\bheight="([\d.]+)(?:px)?"')
@@ -65,7 +68,7 @@ def _figure(app: Any, names: list[str]) -> Any:
     svgs = [(Path(app.srcdir) / FOLDER / name).read_text(encoding="utf-8") for name in names]
     sizes = [_size(svg) for svg in svgs]
     zoom = _zoom(sizes)
-    for name, svg, size in zip(names, svgs, sizes):
+    for name, svg, size in zip(names, svgs, sizes, strict=True):
         width = round(size[0] * zoom) if size and zoom > 1 else None
         if tool.is_interactive(svg):
             markup = tool.inline_markup(svg, ALT)
@@ -79,8 +82,31 @@ def _figure(app: Any, names: list[str]) -> Any:
     return figure
 
 
-def _after(block: Any, figure: Any) -> None:
-    block.parent.insert(block.parent.index(block) + 1, figure)
+def _text(text: str) -> Any:
+    """Printed text or a value under a block, set like a notebook cell's output."""
+    return nodes.literal_block(text, text, language="none", classes=[OUTPUT_CLASS])
+
+
+def _outputs(app: Any, outputs: list[Any]) -> list[Any]:
+    """A block's outputs in order: each run of pictures one figure (side by side), each text one block."""
+    placed: list[Any] = []
+    pictures: list[str] = []
+    for kind, value in [*outputs, ("text", None)]:
+        if kind == "svg":
+            pictures.append(value)
+            continue
+        if pictures:
+            placed.append(_figure(app, pictures))
+            pictures = []
+        if value is not None:
+            placed.append(_text(value))
+    return placed
+
+
+def _after(block: Any, *placed: Any) -> None:
+    at = block.parent.index(block) + 1
+    for offset, node in enumerate(placed):
+        block.parent.insert(at + offset, node)
 
 
 def _guide_blocks(app: Any, doctree: Any) -> None:
@@ -88,7 +114,7 @@ def _guide_blocks(app: Any, doctree: Any) -> None:
     blocks = [node for node in doctree.findall(nodes.literal_block) if node.get("language") == "python"]
     for index, block in enumerate(blocks):
         if found.get(index):
-            _after(block, _figure(app, found[index]))
+            _after(block, *_outputs(app, found[index]))
 
 
 def _docstring_examples(app: Any, doctree: Any) -> None:
@@ -103,7 +129,7 @@ def _docstring_examples(app: Any, doctree: Any) -> None:
     slug = app.env.docname.replace("/", "-")
     for number, blocks in enumerate(groups.values()):
         sources = [tool.doctest_source(block.astext()) for block in blocks]
-        for index, pictures in tool.render_blocks(sources, app.env.docname).items():
+        for index, pictures in tool.render_examples(sources, app.env.docname).items():
             names = []
             for count, picture in enumerate(pictures):
                 name = f"api-{slug}-{number}-{index}-{count}.svg"
@@ -126,4 +152,4 @@ def _attach(app: Any, doctree: Any) -> None:
 def setup(app: Any) -> dict[str, Any]:
     app.connect("builder-inited", _render)
     app.connect("doctree-read", _attach, priority=400)
-    return {"parallel_read_safe": False, "env_version": 2}
+    return {"parallel_read_safe": False, "env_version": 3}

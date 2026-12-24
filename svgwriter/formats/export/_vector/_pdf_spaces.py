@@ -12,7 +12,7 @@ from ...._internal._numbers import clamp01
 from ._constants import DEVICE_SPACES, PDF_MAX_DEPTH
 from ._pdf_functions import pdf_function
 from ._pdf_objects import Name, Stream, _decode, _resolve
-from ._reading import cmyk_to_rgb
+from ._reading import cmyk_color
 
 if TYPE_CHECKING:
     from ....model.color.color import Color
@@ -38,7 +38,7 @@ class Space:
     --------
     >>> from svgwriter.formats.export._vector._pdf_spaces import color_space
     >>> color_space({}, {}, "DeviceCMYK").read([0, 0, 0, 1])
-    (0, 0, 0)
+    Color([0.0, 0.0, 0.0, 1.0], space="cmyk")
     """
 
     size: int
@@ -46,8 +46,8 @@ class Space:
     initial: tuple[float, ...]
 
 
-def device_color(values: list[float]) -> RGB:
-    """An RGB color from 1 (gray), 3 (RGB) or 4 (CMYK) values, as in DeviceGray/RGB/CMYK.
+def device_color(values: list[float]) -> RGB | Color:
+    """An RGB color from 1 (gray) or 3 (RGB) values, or an ink color from 4 (CMYK), as in DeviceGray/RGB/CMYK.
 
     Examples
     --------
@@ -60,7 +60,7 @@ def device_color(values: list[float]) -> RGB:
     if len(values) == 3:
         return (values[0], values[1], values[2])
     if len(values) == 4:
-        return cmyk_to_rgb(*values)
+        return cmyk_color(*values)
     raise ValueError("unsupported color operands")
 
 

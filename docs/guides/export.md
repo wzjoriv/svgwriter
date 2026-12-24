@@ -16,13 +16,14 @@ doc.save("figure.tex", standalone=True)
 data = doc.export("eps")                      # bytes or str, without a file
 again = svg.Document.open("figure.svg")
 print(svg.formats.writers(), svg.formats.readers())
+again
 ```
 
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
 | SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
-| Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
+| Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>`; opening one gives its first icon, `open_all` every icon (`page=` picks one), each with its `id`; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain `.svg` opens as the SVG sheet |
 | PNG | `.png` `.apng` | ✓ | ✓ | `scale`, `dpi`, `pixels`, `padding`, `background`, `icc`; text becomes pixels; the resolution, title and description are written in; import is an `<image>` at the stated physical size, with the title and description |
 | JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`, `dpi` (written in); import is an `<image>` at the stated physical size, embedded as the file's own bytes until edited |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |
@@ -34,10 +35,10 @@ print(svg.formats.writers(), svg.formats.readers())
 | TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi`, title and description written in; a list of documents gives one page each; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` in sRGB through its embedded profile (CMYK kept as ink), `page=` (`page=None` reads every page) |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
-| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
+| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; the document's `<title>` and `<desc>` become the PDF title and subject, both ways; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
 | EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended at their opacity (turned or clipped ones drawn upright); no transparency (translucent shapes written opaque, reported) and gradients as their average color and text outlines dropped (both reported); `fallback=`, `dpi=` |
-| EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
-| TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
+| EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); clips kept as PostScript clips; the `<title>` as `%%Title`; no transparency; import is a small PostScript interpreter |
+| TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; clips kept as `\clip` scopes; import reads `\draw`, `\fill`, `\clip`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
@@ -46,7 +47,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
-| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `svg.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` |
+| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `svg.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` (nested ones included), with the SVG reader's options |
 | PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways (`view3d="model"` makes every `View3D` one) |
 | Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways |
 | Excel | `.xlsx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet's shapes by their cell anchors, `sheet=` |
@@ -93,6 +94,7 @@ with doc.layer("Shapes"):
     doc.rect(10, 10, 30, 20)
 doc.save("figure.svg")                  # <g inkscape:groupmode="layer" inkscape:label="Shapes">
 doc.save("figure-plain.svg", plain=True)  # <g>, with no inkscape or sodipodi namespace
+doc
 ```
 
 Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
@@ -113,6 +115,7 @@ data = doc.export("pdf")
 svg.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
 again = svg.Document.from_string(data)                # no format needed for bytes or text
 chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
+svg.show(again, chart)
 ```
 
 `Document.open(path)` and `Document.open_all` choose like this:
@@ -152,7 +155,7 @@ in its `ExportLossWarning`.
 | caps, joins | yes | yes | yes | yes | yes | yes | yes | picture | round | draw.io's own | no |
 | fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | yes | no |
 | group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | per shape | no |
-| clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes | shapes |
+| clipping | yes | yes | yes | yes (`clip`), both ways | yes (`\clip`), both ways | shapes | shapes | picture | shapes | shapes | shapes |
 | masks | yes | yes | yes (pixels), read back as masks | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
 | filters | yes | yes | yes (pixels) | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
 | text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text, regular face (bold and italic reported) | text and shape labels | outlines; DXF text with `text=True` |
@@ -218,6 +221,7 @@ card = svg.Document(width=200, height=100)
 card.rect(10, 10, 80, 50, rx=8, fill="teal", filter=svg.filters.drop_shadow())
 # card.save("card.pptx")                   # the shadowed card becomes a picture
 # card.save("card.pptx", fallback="drop")  # an editable card without its shadow
+card
 ```
 
 ## CAD, plotters and machines
@@ -239,6 +243,7 @@ doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), label="G
 doc.save("panel.dxf")
 doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})
 doc.save("panel.hpgl", pens={"Engrave": 2})
+doc
 ```
 
 **DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
@@ -285,6 +290,7 @@ with doc.layer("Cut", operation="cut"):
 
 doc.save("badge-print.svg", cutter="print-then-cut")   # art grouped with its cut line, for print then cut
 doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, for cutting vinyl or card
+doc
 ```
 
 The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
@@ -334,8 +340,8 @@ same but are shapes. Only raster formats turn text into pixels.
 | --- | --- | --- |
 | SVG, SVGZ, HTML | everything | nothing |
 | PDF | plain-colored text in scripts that need no shaper (Latin, Greek, Cyrillic, CJK, ...), in an embedded font subset | gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, ...) |
-| TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, color, opacity and rotation | nothing |
-| EPS | ASCII text in Helvetica, Times or Courier | other characters |
+| TikZ | plain-colored, unstroked text in the characters LaTeX sets with its standard fonts (Latin letters with accents, common punctuation, `€`), as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, color, opacity and rotation | stroked, decorated or gradient-painted text, other scripts (Greek, CJK, ...), filters and masks |
+| EPS | ASCII text in Helvetica, Times or Courier, filled and stroked | other characters, decorated or gradient-painted text |
 | PowerPoint | everything, as text boxes with font, size, weight, style, color, opacity and rotation | nothing |
 | Excalidraw | everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil); a text centered on a shape, or a connector's label, bound to it | nothing |
 | draw.io | everything, as text cells with font, size, weight, style, color, opacity and rotation; a text centered on a shape as its label | nothing |
@@ -350,6 +356,7 @@ memo.text("Selectable text", x=80, y=30, font_size=16, text_anchor="middle", fil
 memo.save("memo.pdf")                  # selectable text
 memo.save("memo.pdf", text=False)      # glyph outlines only
 memo.save("memo.tex")
+memo
 ```
 
 PDF, EPS and TikZ read back as filled and stroked `<path>` elements with solid colors or gradients,
@@ -364,24 +371,29 @@ comes from the font's name. Axial and radial shadings become gradients and tilin
 whose alternate is an ICC profile listing the same inks comes back as a color in that profile, so a spot
 color saved to PDF reopens as the same `svg.Color`; other spot inks are shown through their tint
 transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, `arc`, painting,
-colors, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` with
-`findfont`, and procedures and dictionaries with `def`. It honors `%%BoundingBox` and ignores
+colors, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` and
+`charpath` with `findfont`, and procedures and dictionaries with `def`. It honors `%%BoundingBox` and `%%Title` and ignores
 operators it does not know. The TikZ reader takes `\draw`, `\fill`, `\filldraw` and `\path` with
 `--`, `.. controls ..`, `cycle`, `rectangle`, `circle` and `grid`. It also reads colors from `\definecolor`
 and xcolor mixes, the common line options, shadings (`top color`, `inner color` and the like), nodes (with shapes and names), `\tikzset` styles,
-`scope` and `\foreach`. Other macros are not expanded.
+`scope`, `\clip` and `\foreach`. Other macros are not expanded. CMYK colors (`setcmykcolor`, `DeviceCMYK`,
+xcolor's `cmyk` model) come back as ink, `svg.Color([c, m, y, k], space="cmyk")`, so they show and print as the
+ink colors svgwriter writes.
 
 A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
 circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a `<path>` with the
 same outline, transforms already applied, and the same fill and stroke color, opacity, width, caps, joins,
-miter limit, dash pattern and dash offset. Markers and clipped shapes come back as the shapes they draw. Text
+miter limit, dash pattern and dash offset. Markers come back as the shapes they draw; clip paths (on a shape,
+a group or a nested `<svg>` viewport) are written as `\clip` scopes and come back as `clip-path`. Text
 comes back as `<text>` at the same baseline start (a centered or end-anchored line keeps its place, as
 `text-anchor="start"`), with its size, serif/sans/mono family, weight, style, color, opacity and rotation,
-one `<text>` per line. Two- and three-color gradients come back as gradients. Sizes in `mm` and other units
+one `<text>` per line, in its place in the paint order. Text LaTeX cannot set as it looks (stroked, decorated,
+painted with a gradient, or in other scripts) is written as its glyph outlines, so the file always compiles
+and looks the same. Two- and three-color gradients come back as gradients. Sizes in `mm` and other units
 come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.
 
 What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
-and masks, the overlap of a group's opacity (each shape gets it on its own), text strokes, and gradients
+and masks, the overlap of a group's opacity (each shape gets it on its own), and gradients
 with more than three colors, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
 colors) or translucent stops (shadings are opaque). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
 not change the picture.
@@ -389,6 +401,7 @@ not change the picture.
 ```python
 page = svg.Document.open("memo.pdf", page=0)
 picture = svg.Document.open("memo.tex")
+svg.show(page, picture)
 ```
 
 ## Page sizes
@@ -412,6 +425,7 @@ typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
 svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
 print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
 svg.registry.size.unregister("poster-50x70")
+svg.show(poster, wide, slide, typed)
 ```
 
 `svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
@@ -449,6 +463,7 @@ svg.Document.save_all([cover, body], "report.pdf")            # two pages, each 
 svg.Document.save_all([cover, body], "deck.pptx")             # two slides
 pages = svg.Document.open_all("report.pdf")             # [Document, Document]
 second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
+svg.show(cover, body, second)
 ```
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
@@ -501,6 +516,7 @@ for size in (16, 32, 64, 256):
 light.save("favicon.ico", sizes=(16, 32, 48))
 light.save("logo.icns")
 logo(color_scheme="dark").save("logo-dark.svg")
+light
 ```
 
 Variants are themes and their sides ([Themes](themes.md)): `logo(color_scheme="dark")`, `logo("mono")`, or any
@@ -538,6 +554,7 @@ zigzag.add(svg.polyline([(10, 50), (40, 10), (70, 50), (100, 10)], fill="none", 
 zigzag.save("zigzag.lines")
 again = svg.Document.open("zigzag.lines")
 svg.registry.format.unregister("lines")                      # plugins and tests can clean up
+svg.show(zigzag, again)
 ```
 
 `binary=True` (the default) means `write` returns `bytes`; `multipage=True` means `write` also takes a

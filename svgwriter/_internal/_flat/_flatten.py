@@ -168,6 +168,10 @@ class Scene:
         (flattening with ``effect_scale``).
     text_at : list of int
         Flattening with ``keep_text``: for each run in :attr:`texts`, the number of items painted before it.
+    clips : dict of int to PathData
+        Flattening with ``native_clips``: the clip region in page coordinates of each clipped element drawn
+        (by ``id()`` of the item's :attr:`Item.source`, the ``<image>`` or the ``<text>``); elements with the
+        same clips share one region object, so consecutive items can share one clip.
 
     See Also
     --------
@@ -191,6 +195,7 @@ class Scene:
     layers: list[LayerRef] = field(default_factory=list)
     fallbacks: frozenset[int] = frozenset()
     text_at: list[int] = field(default_factory=list)
+    clips: dict[int, PathData] = field(default_factory=dict)
 
     def painted(self) -> Iterator[Item | tuple[Any, Any]]:
         """Items and ``(image, matrix)`` pairs in paint order."""
@@ -403,7 +408,8 @@ def _effect_texts(root: Element) -> int:
 
 def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: bool = False,
             color_glyphs: bool = True, effect_scale: float | None = None, hidden_layers: bool = False,
-            keep_text: Callable[[Any], bool] | None = None, patterns: bool = True) -> Scene:
+            keep_text: Callable[[Any], bool] | None = None, patterns: bool = True,
+            native_clips: bool = False) -> Scene:
     """Reduce *document* to :class:`Item` paths in its user space (``viewBox`` applied).
 
     Parameters
@@ -439,6 +445,10 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     patterns : bool, optional
         Expand pattern fills into their tiles cut to the outline; False leaves them as one item (for
         callers that paint patterns themselves from :attr:`Item.source`). Defaults to True.
+    native_clips : bool, optional
+        Leave outlines whole and give each clipped element's clip region in :attr:`Scene.clips`, for formats that
+        clip natively (strokes, text and images then clip exactly). Defaults to False: every outline is cut
+        to the clip paths on it and on its ancestors.
 
     Returns
     -------
@@ -507,9 +517,14 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     text_at: list[int] = []
     kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
+    regions = _ClipRegions(root, view, PathOperand)
+    clips: dict[int, PathData] = {}
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
             continue
+        region = regions.of(leaf, own=native_clips) if native_clips else None
+        if region is not None:
+            clips[id(leaf)] = region
         if isinstance(leaf, Image) and "image" in handled:
             if leaf.pixels is not None:
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
@@ -521,7 +536,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             skipped.append(f"<{leaf.tag}>")
             continue
         try:
-            outline = leaf.outline()
+            outline = _unclipped(leaf) if native_clips else leaf.outline()
         except TypeError as exc:
             skipped.append(str(exc))
             continue
@@ -533,8 +548,11 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         opacity *= float(leaf.get("opacity", 1.0))
         stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
         dashes = computed(leaf, "stroke-dasharray", NONE, rules)
+        data = outline.transformed(matrix)
+        if not native_clips and (around := regions.of(leaf, own=False)) is not None:
+            data = _cut(data, around)
         items.append(Item(
-            data=outline.transformed(matrix),
+            data=data,
             fill=_paint(leaf, "fill", "black", rules),
             fill_opacity=opacity * _number(leaf, "fill-opacity", 1.0, rules),
             evenodd=str(computed(leaf, "fill-rule", "nonzero", rules)) == "evenodd",
@@ -570,7 +588,88 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         from ._text_runs import text_runs
 
         texts = text_runs(document, color_glyphs=color_glyphs)
-    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks, text_at)
+    return Scene(width, height, items, skipped, texts, images, list(refs.values()), fallbacks, text_at, clips)
+
+
+class _ClipRegions:
+    """The clip regions of a render tree in page coordinates, worked out once per element and shared."""
+
+    def __init__(self, root: Element, view: Any, shapes: type) -> None:
+        self.root = root
+        self.view = view
+        self.shapes = shapes
+        self.placed: dict[int, Any] = {}
+        self.regions: dict[int, PathData | None] = {}
+
+    def of(self, element: Element, *, own: bool) -> PathData | None:
+        """The region the clip paths of *element*'s ancestors (and its own, with *own*) leave, or None."""
+        parent = element.parent
+        around = self._region(parent) if parent is not None and parent is not self.root else None
+        if not own:
+            return around
+        clip = self._clip(element)
+        return around if clip is None else clip if around is None else _cut(clip, around)
+
+    def _region(self, node: Element) -> PathData | None:
+        if id(node) not in self.regions:
+            parent = node.parent
+            around = self._region(parent) if parent is not None and parent is not self.root else None
+            clip = self._clip(node)
+            self.regions[id(node)] = around if clip is None else clip if around is None else _cut(clip, around)
+        return self.regions[id(node)]
+
+    def _clip(self, node: Element) -> PathData | None:
+        """*node*'s own clip path in page coordinates, or None."""
+        from .._tree import clip_outline
+
+        if node.attributes.get("clip-path") in (None, NONE):
+            return None
+        local = _group_clip(node) if self._bounding_box_units(node) else clip_outline(node)
+        return None if local is None else local.transformed(self._placed(node))
+
+    def _placed(self, node: Element) -> Any:
+        """The matrix from *node*'s user space (its own transform applied) to the page."""
+        from .._render._layers import ancestry
+
+        if id(node) not in self.placed:
+            self.placed[id(node)] = self.view @ ancestry(node, self.root)[0]
+        return self.placed[id(node)]
+
+    def _bounding_box_units(self, node: Element) -> bool:
+        """Whether *node* is a container whose clip path is in ``objectBoundingBox`` units."""
+        from .._tree import resolve
+
+        clip = resolve(node, node.attributes.get("clip-path"))
+        return (clip is not None and not isinstance(node, self.shapes)
+                and str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox")
+
+
+def _group_clip(node: Element) -> PathData | None:
+    """A container's ``objectBoundingBox`` clip path, laid over the box of what it holds."""
+    from .._tree import resolve
+
+    clip = resolve(node, node.attributes.get("clip-path"))
+    box = getattr(node, "local_bbox", None)
+    if clip is None or box is None:
+        return None
+    return clip.outline().transformed(  # type: ignore[attr-defined]
+        f"matrix({box.width!r} 0 0 {box.height!r} {box.x!r} {box.y!r})")
+
+
+def _cut(data: PathData, region: PathData) -> PathData:
+    from .._providers import provider
+
+    return provider("boolean").intersection(data, region)
+
+
+def _unclipped(leaf: Element) -> PathData:
+    """*leaf*'s outline in its parent's coordinates, without its own clip path."""
+    clip = leaf.attributes.pop("clip-path", None)
+    try:
+        return leaf.outline()  # type: ignore[attr-defined]
+    finally:
+        if clip is not None:
+            leaf.attributes["clip-path"] = clip
 
 
 def _report(skipped: list[str], effect_owners: dict[str, set[int]], handled: frozenset[str]) -> None:
