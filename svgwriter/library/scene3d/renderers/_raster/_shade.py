@@ -16,7 +16,7 @@ from ._rasterize import covered, depth_test, winding
 
 if TYPE_CHECKING:
     from ...camera import Camera
-    from ...world import Ground
+    from ...ground import Ground
     from .. import RenderJob
     from ._triangles import Triangles
 

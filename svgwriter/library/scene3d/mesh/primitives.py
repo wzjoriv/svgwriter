@@ -1,34 +1,28 @@
 """
-Built-in mesh primitives: ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude``, ``text``, ``cylinder``,
+Built-in mesh primitives: ``arrow``, ``box``, ``sphere``, ``plane``, ``surface``, ``prism``, ``extrude``, ``text``, ``cylinder``,
 ``cone``, ``pyramid``, ``torus`` and ``capsule`` (also ``svg.registry.shape3d``).
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
 from .._constants import PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
-from .._math import face_normals
+from .._math import face_normals, positive_lengths, world_length
 from ..materials import Lambert, Material
 from . import Mesh, as_face_colors
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ....types import ArrayLike, ColorLike, Geometry
+    from ....types import ArrayLike, ColorLike, LengthLike
 
-__all__ = ["box", "capsule", "cone", "cylinder", "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
+__all__ = ["arrow", "box", "capsule", "cone", "cylinder", "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _BOX_FACES = np.array([[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]])
-
-
-def _positive(*sizes: float) -> None:
-    for size in sizes:
-        if not size > 0:
-            raise ValueError(f"sizes are positive, got {size}")
 
 
 def _outward(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
@@ -39,7 +33,7 @@ def _outward(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
 
 
 @SHAPES3D.register
-def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, radius: float = 0.0,
+def box(width: LengthLike = 1.0, height: LengthLike = 1.0, depth: LengthLike = 1.0, *, radius: LengthLike = 0.0,
         segments: int = ROUND_SEGMENTS, material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A box: six square-cornered faces, or with its edges and corners rounded.
 
@@ -80,7 +74,8 @@ def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, radius: 
     >>> soft.vertices.max(axis=0).tolist(), len(soft.faces)
     ([1.0, 0.5, 0.5], 114)
     """
-    _positive(width, height, depth)
+    width, height, depth = positive_lengths(width, height, depth)
+    radius = world_length(radius, "radius")
     if not 0 <= radius <= min(width, height, depth) / 2:
         raise ValueError(f"radius is between 0 and half the smallest size, got {radius}")
     if segments < 1:
@@ -121,7 +116,7 @@ def _rounded_box(width: float, height: float, depth: float, radius: float, segme
 
 
 @SHAPES3D.register
-def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
+def sphere(radius: LengthLike = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
            material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A globe of latitude rings and longitude segments.
 
@@ -155,7 +150,7 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
     >>> ball.faces.shape, float(abs(ball.vertices).max())
     ((32, 4), 2.0)
     """
-    _positive(radius)
+    radius, = positive_lengths(radius)
     if segments < 3 or rings < 2:
         raise ValueError(f"a sphere needs segments >= 3 and rings >= 2, got {segments} and {rings}")
     latitude = np.linspace(-np.pi / 2, np.pi / 2, rings + 1)[:, None]
@@ -171,7 +166,7 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
 
 
 @SHAPES3D.register
-def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
+def plane(width: LengthLike = 1.0, depth: LengthLike = 1.0, *, material: Material | str | None = None,
           name: str | None = None) -> Mesh:
     """A flat rectangle on the ground (the xz plane), facing up; a floor or a card.
 
@@ -203,7 +198,7 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
     >>> np.ptp(floor.vertices, axis=0).tolist(), floor.material.double_sided
     ([10.0, 0.0, 6.0], True)
     """
-    _positive(width, depth)
+    width, depth = positive_lengths(width, depth)
     half_x, half_z = width / 2, depth / 2
     vertices = np.array([[-half_x, 0, half_z], [half_x, 0, half_z], [half_x, 0, -half_z], [-half_x, 0, -half_z]])
     return Mesh(vertices, [[0, 1, 2, 3]], material=Lambert(double_sided=True) if material is None else material,
@@ -211,7 +206,7 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
 
 
 @SHAPES3D.register
-def surface(heights: ArrayLike, width: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
+def surface(heights: ArrayLike, width: LengthLike = 1.0, depth: LengthLike = 1.0, *, material: Material | str | None = None,
             face_colors: Sequence[ColorLike] | ArrayLike | None = None, name: str | None = None) -> Mesh:
     """A height field: a grid of heights over the ground (the xz plane), facing up; terrain, a sea, a plot.
 
@@ -253,7 +248,7 @@ def surface(heights: ArrayLike, width: float = 1.0, depth: float = 1.0, *, mater
     >>> scene3d.surface([[0, 1], [1, 2]], face_colors=["teal"]).face_colors.shape
     (2, 3)
     """
-    _positive(width, depth)
+    width, depth = positive_lengths(width, depth)
     grid = np.array(heights, dtype=float)
     if grid.ndim != 2 or min(grid.shape) < 2:
         raise ValueError(f"heights is a grid of at least 2 by 2, got shape {grid.shape}")
@@ -271,7 +266,7 @@ def surface(heights: ArrayLike, width: float = 1.0, depth: float = 1.0, *, mater
 
 
 @SHAPES3D.register
-def prism(sides: int = PRISM_SIDES, radius: float = 0.5, height: float = 1.0, *, material: Material | str | None = None,
+def prism(sides: int = PRISM_SIDES, radius: LengthLike = 0.5, height: LengthLike = 1.0, *, material: Material | str | None = None,
           name: str | None = None) -> Mesh:
     """A column whose ends are regular polygons, standing along y: a triangular, square or hexagonal prism.
 
@@ -312,7 +307,7 @@ def prism(sides: int = PRISM_SIDES, radius: float = 0.5, height: float = 1.0, *,
     >>> [round(value, 6) for value in hexagon.vertices[:, 1].tolist()][:2], round(float(hexagon.vertices[:, 0].max()), 6)
     ([-1.0, -1.0], 1.0)
     """
-    _positive(radius, height)
+    radius, height = positive_lengths(radius, height)
     if sides < 3:
         raise ValueError(f"a prism has at least 3 sides, got {sides}")
     angle = 2 * np.pi * (np.arange(sides) + 0.5) / sides
@@ -325,138 +320,9 @@ def prism(sides: int = PRISM_SIDES, radius: float = 0.5, height: float = 1.0, *,
     return Mesh(vertices, faces, material=material, name=name)
 
 
-@SHAPES3D.register
-def extrude(outline: Geometry | ArrayLike, depth: float = 1.0, *, material: Material | str | None = None,
-            name: str | None = None) -> Mesh:
-    """A solid made by pushing a flat outline back and front along z: a letter, a logo, a keycap in plan.
-
-    Parameters
-    ----------
-    outline : shape, PathData, str or array_like
-        The outline. Points ``(N, 2)`` are one closed outline in the world's xy plane, y up; a shape, path
-        data or a path string is read as drawn on the page, y down, so it stands upright facing the front,
-        and may have several pieces and holes (a ring, the letters of a word), its curves cut into
-        straight pieces.
-    depth : float, optional
-        Thickness along z, centered on ``z = 0``. Defaults to 1.
-    material : Material or str, optional
-        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
-    name : str, optional
-        A name to find the mesh by. Defaults to None.
-
-    Returns
-    -------
-    Mesh
-        For each piece, a polygon facing the front (+z), one facing the back and a quad per edge of its
-        outline and of its holes; the outline keeps its x and y.
-
-    Raises
-    ------
-    ValueError
-        If the depth is not positive, or the outline has fewer than three distinct corners or encloses no area.
-
-    See Also
-    --------
-    prism : A regular polygon extruded along y.
-    text : Words as a solid.
-
-    Notes
-    -----
-    A contour inside an odd number of others is a hole (the even-odd rule), whatever its direction. Each
-    hole is joined to its piece by a cut of no width, so a front or back is one polygon however many holes
-    it has.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter import scene3d
-    >>> wedge = scene3d.extrude([(0, 0), (2, 0), (0, 1)], depth=0.5)
-    >>> wedge.face_sizes.tolist(), wedge.vertices[:, 2].max().item()
-    ([3, 3, 4, 4, 4], 0.25)
-    >>> key = scene3d.extrude(svg.rect(0, 0, 1, 1, rx=0.2), depth=0.3)
-    >>> key.vertices[:, 1].min().item(), key.vertices[:, 1].max().item()
-    (-1.0, 0.0)
-
-    A frame: a square with a square hole has a front, a back and eight walls:
-
-    >>> frame = scene3d.extrude("M0 0 H4 V4 H0 Z M1 1 H3 V3 H1 Z", depth=0.5)
-    >>> len(frame.faces)
-    10
-    """
-    from .._outlines import nest, outline_contours, solid
-
-    _positive(depth)
-    contours = outline_contours(outline)
-    if sum(len(contour) for contour in contours) < 3:
-        raise ValueError(f"an outline to extrude has at least 3 distinct corners, got {sum(map(len, contours))}")
-    pieces = nest(contours)
-    if not pieces:
-        raise ValueError("the outline to extrude encloses no area")
-    vertices, faces = solid(pieces, depth)
-    return Mesh(vertices, faces, material=material, name=name)
-
-
-@SHAPES3D.register
-def text(content: str, depth: float = 0.2, *, size: float = 1.0, material: Material | str | None = None,
-         name: str | None = None, **properties: Any) -> Mesh:
-    """Words as a solid: the outlines of the text's letters pushed back and front along z.
-
-    Parameters
-    ----------
-    content : str
-        The words, one line.
-    depth : float, optional
-        Thickness along z, centered on ``z = 0``. Defaults to 0.2.
-    size : float, optional
-        The font size in world units (about the height of a line). Defaults to 1.
-    material : Material or str, optional
-        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
-    name : str, optional
-        A name to find the mesh by. Defaults to None.
-    **properties
-        Font attributes of the text in Python spelling (``font_family``, ``font_weight``, ``font_style``,
-        ``letter_spacing``...), as for :class:`~svgwriter.Text`.
-
-    Returns
-    -------
-    Mesh
-        The letters, reading along +x and standing up along +y, facing the front (+z), their box centered on
-        the origin.
-
-    Raises
-    ------
-    ValueError
-        If the depth or size is not positive, or the text draws nothing (empty or only spaces).
-
-    See Also
-    --------
-    extrude : Any outline as a solid.
-    Label3D : Flat text that faces the camera.
-
-    Examples
-    --------
-    >>> from svgwriter import scene3d
-    >>> word = scene3d.text("Hi", depth=0.25)
-    >>> word.vertices[:, 2].max().item()
-    0.125
-    >>> low, high = word.bounds
-    >>> [round(a + b, 6) for a, b in zip(low, high)]
-    [0.0, 0.0, 0.0]
-    """
-    from ....model.elements import Text
-    from .._outlines import nest, outline_contours, solid
-
-    _positive(depth, size)
-    outline = Text(content, font_size=float(size), **properties).outline()
-    pieces = nest(outline_contours(outline))
-    if not pieces:
-        raise ValueError(f"the text {content!r} draws nothing")
-    vertices, faces = solid(pieces, depth)
-    middle = (vertices.max(axis=0) + vertices.min(axis=0)) / 2
-    return Mesh(vertices - (middle[0], middle[1], 0.0) + 0.0, faces, material=material, name=name)
-
-
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
+from ._arrow import arrow  # noqa: E402
+from ._extrude import extrude, text  # noqa: E402
 
 __dir__ = _public_dir(globals())
 
@@ -472,7 +338,7 @@ def _clean(vertices: np.ndarray) -> np.ndarray:
 
 
 @SHAPES3D.register
-def cylinder(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS,
+def cylinder(radius: LengthLike = 0.5, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS,
              material: Material | str | None = None, name: str | None = None) -> Mesh:
     """An upright round column, standing along y: a can, a pillar, a coin (with a small height).
 
@@ -516,12 +382,12 @@ def cylinder(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE
     return prism(segments, radius, height, material=material, name=name)
 
 
-def _cone(sides: int, radius: float, height: float, material: Material | str | None, name: str | None) -> Mesh:
-    _positive(radius, height)
+def _cone(sides: int, radius: LengthLike, height: LengthLike, material: Material | str | None, name: str | None) -> Mesh:
+    across, tall = positive_lengths(radius, height)
     if sides < 3:
         raise ValueError(f"a cone or pyramid has at least 3 sides, got {sides}")
-    base = _ring(sides, radius, -height / 2)
-    vertices = _clean(np.concatenate([base, [[0.0, height / 2, 0.0]]]))
+    base = _ring(sides, across, -tall / 2)
+    vertices = _clean(np.concatenate([base, [[0.0, tall / 2, 0.0]]]))
     order = np.arange(sides)
     following = (order + 1) % sides
     faces = [order[::-1].tolist(), *np.stack([order, following, np.full(sides, sides)], axis=-1).tolist()]
@@ -529,7 +395,7 @@ def _cone(sides: int, radius: float, height: float, material: Material | str | N
 
 
 @SHAPES3D.register
-def cone(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS,
+def cone(radius: LengthLike = 0.5, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS,
          material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A round base narrowing to a point straight above it, standing along y.
 
@@ -571,7 +437,7 @@ def cone(radius: float = 0.5, height: float = 1.0, *, segments: int = SPHERE_SEG
 
 
 @SHAPES3D.register
-def pyramid(sides: int = 4, radius: float = 0.5, height: float = 1.0, *, material: Material | str | None = None,
+def pyramid(sides: int = 4, radius: LengthLike = 0.5, height: LengthLike = 1.0, *, material: Material | str | None = None,
             name: str | None = None) -> Mesh:
     """A regular polygon base rising to a point, standing along y: square by default.
 
@@ -608,7 +474,7 @@ def pyramid(sides: int = 4, radius: float = 0.5, height: float = 1.0, *, materia
 
 
 @SHAPES3D.register
-def torus(radius: float = 0.5, tube: float = 0.2, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
+def torus(radius: LengthLike = 0.5, tube: LengthLike = 0.2, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
           material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A ring doughnut lying flat on the ground (the xz plane), its hole along y.
 
@@ -645,7 +511,7 @@ def torus(radius: float = 0.5, tube: float = 0.2, *, segments: int = SPHERE_SEGM
     >>> ring.faces.shape, np.ptp(ring.vertices, axis=0).round(6).tolist()
     ((64, 4), [2.5, 0.5, 2.5])
     """
-    _positive(radius, tube)
+    radius, tube = positive_lengths(radius, tube)
     if tube >= radius:
         raise ValueError(f"the tube ({tube}) must be thinner than the ring's radius ({radius})")
     if segments < 3 or rings < 3:
@@ -668,7 +534,7 @@ def torus(radius: float = 0.5, tube: float = 0.2, *, segments: int = SPHERE_SEGM
 
 
 @SHAPES3D.register
-def capsule(radius: float = 0.25, height: float = 1.0, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
+def capsule(radius: LengthLike = 0.25, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
             material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A column with half a ball at each end, standing along y: a pill, a rounded post.
 
@@ -709,7 +575,7 @@ def capsule(radius: float = 0.25, height: float = 1.0, *, segments: int = SPHERE
     >>> pill.faces.shape, np.ptp(pill.vertices, axis=0).round(6).tolist()
     ((40, 4), [1.0, 3.0, 1.0])
     """
-    _positive(radius, height)
+    radius, height = positive_lengths(radius, height)
     if height < 2 * radius:
         raise ValueError(f"a capsule is at least twice its radius tall, got height {height} and radius {radius}")
     if segments < 3 or rings < 2:

@@ -26,10 +26,11 @@ from ._constants import (
     LAYOUT_ALIGN,
     STACK_AXIS,
 )
+from ._math import world_length
 from .world import Group3D, Node, mesh_points
 
 if TYPE_CHECKING:
-    from ...types import ArrayLike
+    from ...types import ArrayLike, LengthLike
 
 __all__ = ["Arc3D", "Grid3D", "Layout3D", "Stack3D"]
 
@@ -95,24 +96,24 @@ class Layout3D(Group3D):
     def __init__(self, *children: Node, align: Align = LAYOUT_ALIGN, name: str | None = None,
                  visible: bool = True) -> None:
         super().__init__(name=name, visible=visible)
-        self.align = align
+        self.align_items = align
         for child in children:
             self.add(child)
 
     @property
-    def align(self) -> Align:
-        """Where each child sits in its room: ``"start"``, ``"center"`` or ``"end"``.
+    def align_items(self) -> Align:
+        """Where each child sits in its room: ``"start"``, ``"center"`` or ``"end"`` (the ``align=`` argument).
 
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Stack3D(align="start").align
+        >>> scene3d.Stack3D(align="start").align_items
         'start'
         """
         return self._align
 
-    @align.setter
-    def align(self, value: Align) -> None:
+    @align_items.setter
+    def align_items(self, value: Align) -> None:
         self._align: Align = _choice(value, ALIGNMENTS, "align")  # type: ignore[assignment]
 
     def settings(self) -> dict[str, Any]:
@@ -124,7 +125,7 @@ class Layout3D(Group3D):
         >>> scene3d.Stack3D(gap=0.2, axis="y").settings()
         {'align': 'center', 'axis': 'y', 'gap': 0.2}
         """
-        return {name: getattr(self, name) for name in self._settings}
+        return {name: getattr(self, "align_items" if name == "align" else name) for name in self._settings}
 
     def arrange(self, extents: list[tuple[np.ndarray, np.ndarray]]) -> list[np.ndarray]:
         """The ``(4, 4)`` offset of each child, from the box each child takes up before it is placed.
@@ -153,8 +154,8 @@ class Layout3D(Group3D):
         return self.arrange([_extent(child) for child in self.children])
 
     def _cross(self, low: np.ndarray, high: np.ndarray, room: np.ndarray, start: np.ndarray) -> np.ndarray:
-        """The offset that puts the box *low*..*high* at :attr:`align` in the room *start*..*start* + *room*."""
-        return start + ALIGN_SHARE[self.align] * (room - (high - low)) - low
+        """The offset that puts the box *low*..*high* at :attr:`align_items` in the room *start*..*start* + *room*."""
+        return start + ALIGN_SHARE[self.align_items] * (room - (high - low)) - low
 
 
 class Stack3D(Layout3D):
@@ -193,21 +194,21 @@ class Stack3D(Layout3D):
     --------
     >>> from svgwriter import scene3d
     >>> row = scene3d.Stack3D(scene3d.box(1, 1, 1), scene3d.box(1, 2, 1), gap=0.5, align="start")
-    >>> row.bounds
-    ((-1.25, -1.0, -0.5), (1.25, 1.0, 0.5))
-    >>> row.children[0].bounds
-    ((-1.25, -1.0, -0.5), (-0.25, 0.0, 0.5))
+    >>> row.bbox
+    BBox3D(x=-1.25, y=-1.0, z=-0.5, width=2.5, height=2.0, depth=1.0)
+    >>> row.children[0].bbox.high
+    Point3D(x=-0.25, y=0.0, z=0.5)
     >>> pile = scene3d.Stack3D(scene3d.box(), scene3d.box(), axis="y")
-    >>> pile.children[1].bounds[0][1]
+    >>> pile.children[1].bbox.bottom
     0.0
     """
 
     _settings = ("align", "axis", "gap")
 
-    def __init__(self, *children: Node, axis: Axis = STACK_AXIS, gap: float = 0.0, align: Align = LAYOUT_ALIGN,
+    def __init__(self, *children: Node, axis: Axis = STACK_AXIS, gap: LengthLike = 0.0, align: Align = LAYOUT_ALIGN,
                  name: str | None = None, visible: bool = True) -> None:
         self.axis = axis
-        self.gap = gap
+        self.gap = world_length(gap, "gap")
         super().__init__(*children, align=align, name=name, visible=visible)
 
     @property
@@ -301,17 +302,17 @@ class Grid3D(Layout3D):
     --------
     >>> from svgwriter import scene3d
     >>> legs = scene3d.Grid3D(*(scene3d.box(0.1, 0.8, 0.1) for _ in range(4)), columns=2, gap=(1.8, 0.8))
-    >>> [round(value, 6) for value in legs.bounds[1]]
+    >>> [round(value, 6) for value in legs.bbox.high]
     [1.0, 0.4, 0.5]
     """
 
     _settings = ("align", "columns", "gap", "plane")
 
-    def __init__(self, *children: Node, columns: int, gap: float | tuple[float, float] = 0.0,
+    def __init__(self, *children: Node, columns: int, gap: LengthLike | tuple[LengthLike, LengthLike] = 0.0,
                  plane: Literal["xz", "xy"] = GRID_PLANE, align: Align = LAYOUT_ALIGN, name: str | None = None,
                  visible: bool = True) -> None:
         self.columns = columns
-        self.gap = gap
+        self.gap = tuple(world_length(value, "gap") for value in gap) if isinstance(gap, tuple) else world_length(gap, "gap")  # type: ignore[assignment]
         self.plane = plane
         super().__init__(*children, align=align, name=name, visible=visible)
 
@@ -397,7 +398,7 @@ class Grid3D(Layout3D):
             start[down] = tops[row] if flip > 0 else -tops[row] - depths[row]
             offset = self._cross(low, high, cell, start)
             if flip < 0:
-                share = ALIGN_SHARE[self.align]
+                share = ALIGN_SHARE[self.align_items]
                 offset[down] = start[down] + (1 - share) * (cell[down] - (high[down] - low[down])) - low[down]
             offsets.append(_translation(offset))
         return offsets
@@ -461,16 +462,16 @@ class Arc3D(Layout3D):
     _frames: ClassVar[dict[str, tuple[int, int, float]]] = {"y": (2, 0, 1.0), "z": (1, 0, -1.0), "x": (1, 2, 1.0)}
     """For each axis: the radial axis, the tangent axis and the turn direction that moves along +tangent."""
 
-    def __init__(self, *children: Node, radius: float = ARC_RADIUS, axis: Axis = ARC_AXIS, gap: float = 0.0,
+    def __init__(self, *children: Node, radius: LengthLike = ARC_RADIUS, axis: Axis = ARC_AXIS, gap: LengthLike = 0.0,
                  span: float | None = None, step: float | None = None, face: bool = True,
                  align: Align = LAYOUT_ALIGN, name: str | None = None, visible: bool = True) -> None:
         if span is not None and step is not None:
             raise ValueError("give an arc a span or a step, not both")
-        if radius <= 0:
+        self.radius = world_length(radius, "radius")
+        if self.radius <= 0:
             raise ValueError(f"an arc's radius must be above 0, got {radius!r}")
-        self.radius = radius
         self.axis = axis
-        self.gap = gap
+        self.gap = world_length(gap, "gap")
         self.span = span
         self.step = step
         self.face = face
@@ -552,7 +553,7 @@ class Arc3D(Layout3D):
         """
         radial, tangent, sign = self._frames[self.axis]
         index = AXES.index(self.axis)
-        share = ALIGN_SHARE[self.align]
+        share = ALIGN_SHARE[self.align_items]
         offsets = []
         for (low, high), angle in zip(extents, self.angles(extents), strict=True):
             middle = (low + high) / 2

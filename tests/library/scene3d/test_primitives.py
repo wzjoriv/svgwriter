@@ -80,13 +80,16 @@ def test_extrude_takes_pieces_and_holes() -> None:
 def test_text_is_a_solid_of_the_letters() -> None:
     pytest.importorskip("skia", reason="letter outlines need skia")
     word = scene3d.text("oil", depth=0.5, size=2, font_family=FONT)
-    low, high = word.bounds  # type: ignore[misc]
+    box = word.bbox
+    assert box is not None
+    low, high = box.low, box.high
     assert np.allclose(np.add(low, high), 0) and high[2] == 0.25
     assert np.subtract(high, low)[:2] == pytest.approx((2.0371, 1.5479), abs=1e-4)
     assert len(word.face_list()[0]) > len(set(word.face_list()[0]))
     assert len(scene3d.text("oil", size=4, font_family=FONT).vertices) == len(word.vertices)
-    bold, regular = (scene3d.text("oil", font_weight=weight, font_family=FONT).bounds for weight in ("bold", "normal"))
-    assert bold[1][0] > regular[1][0] and bold[1][1] == pytest.approx(regular[1][1])  # type: ignore[index]
+    bold, regular = (scene3d.text("oil", font_weight=weight, font_family=FONT).bbox for weight in ("bold", "normal"))
+    assert bold is not None and regular is not None
+    assert bold.right > regular.right and bold.top == pytest.approx(regular.top)
     assert svg.registry.shape3d.get("text") is scene3d.text
     with pytest.raises(ValueError, match="draws nothing"):
         scene3d.text("   ")

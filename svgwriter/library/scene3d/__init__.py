@@ -18,16 +18,24 @@ Mesh
 PerspectiveCamera, OrthographicCamera, Camera
     Where a view looks from; ``orbit`` and ``look_at`` aim them.
 Flat, Lambert, Material
-    How faces are painted: one color, or matte under the key light.
+    How faces are painted: one color, or matte under the key light. Ready finishes (``clay``, ``plastic``,
+    ``paper``, ``chalk``, ``rubber``, ``slate``, ``glass``, ``ghost``, ``silhouette``) and the catalog
+    (``list()``, ``get(name)``, ``swatches()``) are in ``scene3d.materials``.
 View3D
-    The rendered element: paths per face (``renderer="vector"``) or one picture (``renderer="raster"``).
+    The rendered element: paths per face (``renderer="vector"``) or one picture (``renderer="raster"``),
+    with optional edge lines (``edges=``) and ``silhouette()``.
 Stack3D, Grid3D, Arc3D, Layout3D
-    Groups that place their children from their bounds: a line, rows and columns, a fan or a circle.
+    Groups that place their children from their boxes: a line, rows and columns, a fan or a circle.
+BBox3D, Point3D
+    A node's box (``node.bbox``, ``node.world_bbox``) with its 27 named points, and a point in space.
 
 Functions
 ---------
-box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, torus, capsule
-    Mesh primitives (also ``svg.registry.shape3d``): centered on the origin, or an outline or words pushed along z.
+box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, torus, capsule, arrow
+    Mesh primitives (also ``svg.registry.shape3d``): centered on the origin, an outline or words pushed
+    along z, or an arrow from one point to another.
+distribute
+    Spread nodes along an axis with even gaps.
 
 Modules
 -------
@@ -36,8 +44,9 @@ materials, renderers
 
 Notes
 -----
-Nothing here is imported until first used. Faces are ordered by the painter's sort (farthest corner
-first, then farthest center) after back-face culling; faces crossing the camera's near limit are dropped.
+Nothing here is imported until first used. With the vector renderer, after back-face culling, faces are cut to the camera's view
+and painted back to front; by default the order is exact (faces are split along each other's planes
+where needed), and ``View3D(visibility="sort")`` paints by farthest corner instead.
 
 Examples
 --------
@@ -58,12 +67,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from ._placement import distribute
+    from .bbox import BBox3D, Point3D
     from .camera import Camera, OrthographicCamera, PerspectiveCamera
+    from .ground import Ground
     from .label import Label3D
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
     from .materials import Flat, Lambert, Material
     from .mesh import Mesh
     from .mesh.primitives import (
+        arrow,
         box,
         capsule,
         cone,
@@ -78,22 +91,23 @@ if TYPE_CHECKING:
         torus,
     )
     from .view import View3D
-    from .world import Ground, Group3D, Node, World
+    from .world import Group3D, Node, World
 
-__all__ = ["Arc3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
+__all__ = ["Arc3D", "BBox3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
            "Node",
-           "OrthographicCamera", "PerspectiveCamera", "Stack3D", "View3D", "World", "box", "capsule", "cone", "cylinder",
-           "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
+           "OrthographicCamera", "PerspectiveCamera", "Point3D", "Stack3D", "View3D", "World", "arrow", "box", "capsule", "cone", "cylinder",
+           "distribute", "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
-    "Mesh": "mesh", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
+    "Mesh": "mesh", "arrow": "mesh.primitives", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
     "prism": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives", "text": "mesh.primitives",
     "capsule": "mesh.primitives", "cone": "mesh.primitives", "cylinder": "mesh.primitives", "pyramid": "mesh.primitives",
     "torus": "mesh.primitives",
     "Arc3D": "layout", "Grid3D": "layout", "Layout3D": "layout", "Stack3D": "layout",
-    "View3D": "view", "Ground": "world", "Group3D": "world", "Node": "world", "World": "world", "Label3D": "label",
+    "BBox3D": "bbox", "Point3D": "bbox", "distribute": "_placement",
+    "View3D": "view", "Ground": "ground", "Group3D": "world", "Node": "world", "World": "world", "Label3D": "label",
 }
 
 

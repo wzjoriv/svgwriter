@@ -69,8 +69,7 @@ def day(km: float) -> scene3d.Mesh:
 runs = scene3d.World(background="#fafaf9")
 chart = runs.add(scene3d.Grid3D(*(day(km) for week in KILOMETERS for km in week), columns=7, gap=0.3,
                                 align="start"))
-(_, lowest, _), _ = chart.bounds
-chart.translate(0, -lowest, 0)
+chart.translate(0, -chart.bbox.bottom, 0)
 runs.add(scene3d.plane(6.4, 4, material=scene3d.Lambert("#d6d3d1", double_sided=True)))
 camera = scene3d.PerspectiveCamera(fov=35).orbit(azimuth=-25, elevation=30, distance=9, target=(0, 0.5, 0))
 chart_view = scene3d.View3D(runs, camera, width=480, height=300)
@@ -79,8 +78,8 @@ chart_view
 
 <p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Layout in 3D" width="480"></p>
 
-`chart.bounds` gives the lowest and highest corners of everything in the layout; moving the chart up
-by its lowest point sets every bar on the floor.
+`chart.bbox` is the box around everything in the layout; moving the chart up by its `bottom` sets
+every bar on the floor.
 
 ## Arcs
 
