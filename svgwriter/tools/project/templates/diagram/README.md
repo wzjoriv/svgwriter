@@ -13,9 +13,9 @@ svgwriter build      # output/{{ project_name }}.svg, .png and .pdf
 | Path | What it holds |
 |---|---|
 | `svgwriter.toml` | Size, theme, entry and outputs |
-| `main.py` | The entry, `build(doc)`: places a box per step and an arrow per link |
+| `main.py` | The entry, `build(doc)`: puts a box per step on a grid and an arrow per link |
 | `flow.py` | Reads `assets/data/flow.toml` into steps and links |
-| `components/boxes.py` | `box` (returns its center and size) and `link` (an arrow between two boxes) |
+| `components/boxes.py` | `box` (a rounded box that fits its label) and `link` (an arrow that joins two boxes and follows them) |
 | `theme.toml` | Palette, fonts and the `box`, `text` and arrow roles |
 | `assets/data/flow.toml` | The diagram itself: steps with grid places, and links |
 | `output/` | Build results (not committed) |

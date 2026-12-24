@@ -9,20 +9,30 @@ from .base import MARGIN, Slide
 
 
 class Cover(Slide):
-    """The deck's name, fading in, beside a product shot drawn with shapes, floating on a pale disc."""
+    """The deck's name, fading in, beside a product shot drawn with shapes, floating on a pale disc.
+
+    The product is a few shapes, each sized from the disc and placed on the points of the one it belongs
+    to: the body on the disc's center, the ring near the body's top, the light near its foot.
+    """
 
     def draw(self, doc: svg.Document) -> None:
-        doc.text("INTRODUCING", x=MARGIN, y=self.height / 2 - 100).as_role("eyebrow")
-        heading = title_block("{{ project_name }}", "Made with svgwriter", x=MARGIN, y=self.height / 2 + 40, gap=72)
+        heading = title_block("{{ project_name }}", "Made with svgwriter", gap=24)
         heading.title.update(font_size=112)
-        doc += heading.group
+        words = doc.add(svg.VStack(svg.text("INTRODUCING").as_role("eyebrow"), heading.group, gap=28, align="start"))
+        words.place(self.page.center_left + (MARGIN, 0), at="center_left")
         heading.group.animate.fade_in(1)
-        x, y = self.width - 330, self.height / 2
-        doc.circle(x, y, 250).as_role("surface")
-        doc.ellipse(x, y + 212, 130, 14).as_role("shadow")
-        product = doc.group()
-        product += svg.rect(x - 110, y - 200, 220, 400, rx=100).as_role("shape")
-        product += svg.rect(x - 86, y - 110, 22, 250, rx=11).as_role("sheen")
-        product += svg.ellipse(x, y - 160, 64, 13).as_role("ring")
-        product += svg.circle(x, y + 150, 6).as_role("accent")
+
+        disc = doc.circle(0, 0, self.page.height * 0.35).as_role("surface")
+        disc.place(self.page.center_right - (MARGIN * 0.8, 0), at="center_right")
+        body = svg.rect(0, 0, disc.r * 0.88, disc.r * 1.6, rx=disc.r * 0.4).as_role("shape")
+        body.place(disc.center)
+        shadow = doc.ellipse(0, 0, body.width * 0.6, disc.r * 0.06).as_role("shadow")
+        shadow.place(body.bottom_center + (0, disc.r * 0.05))
+        sheen = svg.rect(0, 0, body.width * 0.1, body.height * 0.62, rx=body.width * 0.05).as_role("sheen")
+        sheen.place(body.center_left + (body.width * 0.11, body.height * 0.06), at="center_left")
+        ring = svg.ellipse(0, 0, body.width * 0.29, body.width * 0.06).as_role("ring")
+        ring.place(body.top_center + (0, body.height * 0.1))
+        light = svg.circle(0, 0, body.width * 0.03).as_role("accent")
+        light.place(body.bottom_center - (0, body.height * 0.125))
+        product = doc.group(body, sheen, ring, light)
         product.animate.pipe(rise, height=16)

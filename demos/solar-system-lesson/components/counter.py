@@ -4,25 +4,26 @@ import svgwriter as svg
 
 
 class Counter:
-    """*places* digit wheels at (x, y), each showing one digit through a window *size* tall.
+    """*places* digit wheels behind a window *size* tall; :attr:`group` is the window, ready to place or stack.
 
     :meth:`show` turns the wheels to a value; a higher wheel turns only while the wheel below it rolls
-    from 9 to 0, as on an odometer.
+    from 9 to 0, as on an odometer. The wheels below the window are clipped away, so layouts measure only
+    the window.
     """
 
-    def __init__(self, doc: svg.Document, *, x: float, y: float, places: int, size: float) -> None:
+    def __init__(self, *, places: int, size: float) -> None:
         self.size = size
         width = size * 0.62
-        window = doc.clip_path(svg.rect(x, y - size * 0.8, width * places, size))
-        self.group = doc.group(clip_path=window)
+        self.group = svg.Group()
         self.wheels = []
         for place in range(places):
             wheel = svg.Group()
             for digit in range(11):
-                wheel += svg.text(str(digit % 10), x=x + width * (places - 0.5 - place), y=y + digit * size,
+                wheel += svg.text(str(digit % 10), x=width * (places - 0.5 - place), y=size * (0.8 + digit),
                                   font_size=size, text_anchor="middle").as_role("title")
             self.group += wheel
             self.wheels.append(wheel)
+        self.group.clip(svg.rect(0, 0, width * places, size))
 
     def show(self, value: float) -> None:
         """Turn the wheels to *value*; fractions roll the lowest wheel part of the way."""
