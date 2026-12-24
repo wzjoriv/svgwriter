@@ -10,15 +10,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
 from ._constants import AIM_GROUP_TAGS, AIM_OUTLINE_TAGS, AIM_RINGS, AIM_TOLERANCE, MATRIX_3D
 from ._frames import space_matrix
+from ._lazy import lazy_numpy
 from ._tree import settle_parent
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ..model.elements.core import Element
     from ..model.transform.matrix import Matrix
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["outline_hit", "outline_rings"]
 
