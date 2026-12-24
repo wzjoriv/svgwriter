@@ -28,6 +28,7 @@ __all__ = [
     "GENERIC_CANDIDATES",
     "LINUX",
     "MAC_FALLBACK_FAMILIES",
+    "METRIC_ALIASES",
     "MACOS",
     "MANAGER_OF",
     "NIX",
@@ -253,6 +254,19 @@ GENERIC_CANDIDATES: Final = {
     "fantasy": ("Impact", "Papyrus", "Luminari"),
 }
 """Concrete families tried for each CSS generic family, Windows faces first, then macOS, then Linux."""
+
+METRIC_ALIASES: Final = {
+    "arial": ("Liberation Sans", "Arimo"),
+    "helvetica": ("Arial", "Liberation Sans", "Arimo", "Nimbus Sans", "TeX Gyre Heros"),
+    "times new roman": ("Liberation Serif", "Tinos"),
+    "times": ("Times New Roman", "Liberation Serif", "Tinos", "Nimbus Roman", "TeX Gyre Termes"),
+    "courier new": ("Liberation Mono", "Cousine"),
+    "courier": ("Courier New", "Liberation Mono", "Cousine", "Nimbus Mono PS", "TeX Gyre Cursor"),
+    "calibri": ("Carlito",),
+    "cambria": ("Caladea",),
+}
+"""Installed families that stand in for a named family that is missing, with the same advance widths, as Linux
+font configuration substitutes them: a list naming Helvetica or Arial lays out alike on every system."""
 
 MAC_FALLBACK_FAMILIES: Final = (
     "Helvetica Neue", "Arial Unicode MS", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo",

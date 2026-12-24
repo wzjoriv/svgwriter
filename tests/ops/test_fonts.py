@@ -1,4 +1,6 @@
 
+import warnings
+
 import pytest
 import skia
 
@@ -95,3 +97,11 @@ def test_text_width_of_a_role_without_font_size_takes_the_theme_text_size():
     theme = svg.themes.get("default")
     plain = svg.ops.text_width("Hello", font_family=str(theme.fonts.family), font_size=theme.fonts.sizes["text"])
     assert svg.ops.text_width("Hello", role="ui.text", theme=theme) == plain
+
+
+@pytest.mark.parametrize(("named", "generic"), [("Arial", "sans-serif"), ("Times New Roman", "serif")])
+def test_a_missing_named_family_takes_a_stand_in_of_the_same_widths(named, generic):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        width = svg.ops.text_width("Hamburgefonts", font_family=named, font_size=50)
+    assert width == svg.ops.text_width("Hamburgefonts", font_family=generic, font_size=50)

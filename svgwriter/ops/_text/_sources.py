@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._backend import lazy_backend
-from ..._internal._platform import generic_candidates
+from ..._internal._platform import generic_candidates, metric_aliases
 from ..._internal._typography._font_constants import BASE64_MARKER, DATA_URI, REGULAR_SUBFAMILY, SUGGESTIONS
 from ..._internal._typography._font_match import describe
 from ..._internal._typography._font_names import face_count, family_names
@@ -90,12 +90,13 @@ def _belongs(typeface: Any, family: str) -> bool:
 
 
 def installed_faces(name: str) -> tuple[str, list[Face]]:
-    """The concrete family and its installed faces; generic names pick the first installed candidate.
+    """The concrete family and its installed faces; generic names pick the first installed candidate, and a
+    missing named family its first installed :func:`~svgwriter._internal._platform.metric_aliases` stand-in.
 
     The font manager names each style; faces whose name table names another family are dropped.
     """
     manager = sk.FontMgr.RefDefault()
-    for family in (*generic_candidates(name), name):
+    for family in (*generic_candidates(name), name, *metric_aliases(name)):
         styles = manager.matchFamily(family)
         if styles.count():
             faces = []

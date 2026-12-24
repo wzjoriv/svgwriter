@@ -30,7 +30,7 @@ from .._constants import (
     PERCENT,
     SUGGESTIONS,
 )
-from .._platform import fallback_families, generic_candidates, scans_fallback
+from .._platform import fallback_families, generic_candidates, metric_aliases, scans_fallback
 from .._presets import FONTS
 from ._embedded import document_faces
 from ._emoji_font import fallback_emoji
@@ -152,7 +152,10 @@ def family_list(font_family: str) -> list[str]:
 
 
 def _listed_face(family: str, weight: int, italic: bool) -> Any:
-    """The typeface one family of a list names, registered or installed (a generic family always), else None."""
+    """The typeface one family of a list names, registered or installed (a generic family always), else None.
+
+    A named family that is not installed takes an installed :func:`metric_aliases` stand-in, as viewers do.
+    """
     face = registered_face(family, weight, italic)
     if face is not None:
         return face
@@ -165,6 +168,10 @@ def _listed_face(family: str, weight: int, italic: bool) -> Any:
     candidate = sk.Typeface(family, style)
     if family.lower() in GENERIC_FAMILIES or candidate.getFamilyName().lower() == family.lower():
         return candidate
+    for alias in metric_aliases(family):
+        match = sk.Typeface(alias, style)
+        if match.getFamilyName().lower() == alias.lower():
+            return match
     return None
 
 
