@@ -59,7 +59,7 @@ def test_attributes_walk_groups(theme: svg.Theme) -> None:
 def test_references_expressions_and_roles(theme: svg.Theme) -> None:
     assert theme.palette["tiger.shade"] == theme.palette["tiger"].darken(0.1)
     assert theme.style("stripe")["fill"] == theme.palette["tiger.shade"]
-    assert theme.style("stripe")["stroke"].hex == "#000080"
+    assert theme.style("stripe")["stroke"] == svg.Color("#000080")
     assert themed_properties(theme, "hover", {"fill": "tiger.light", "stroke": "tiger.eye"}) == {
         "fill": "#ffd8a8", "stroke": "#000080"}
 
