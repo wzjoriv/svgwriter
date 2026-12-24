@@ -16,18 +16,21 @@ from ._constants import (
     ARRAY_CHANNELS,
     ARRAY_INTEGER_MAX,
     DEFAULT_THEME,
+    EFFECT_KEY,
     EFFECT_TABLE_KEYS,
     FILE_FONT_KEYS,
     FILE_KEYS,
     FONT_TABLES,
     MAX_MAGNITUDE,
     PACKAGE_KEYS,
+    PAINT_KINDS,
     PAINT_SPEC_PROPERTIES,
     REMOVED_THEMES,
     SCHEMES,
     SIDE_KEYS,
     THEME_FILE_SUFFIX,
 )
+from ._specs import child_role_error
 
 if TYPE_CHECKING:
     import tomlkit
@@ -93,6 +96,11 @@ def read_property(where: str, key: str, value: object) -> object:
     """One role property from a file: a value, or for ``effect``, ``path-effect``, ``fill`` and ``stroke`` an inline
     table."""
     if isinstance(value, Mapping) and (key in EFFECT_TABLE_KEYS or key in PAINT_SPEC_PROPERTIES):
+        effect = key in EFFECT_TABLE_KEYS
+        if not any(marker in value for marker in (("name",) if effect else PAINT_KINDS)):
+            example = ('{name = "drop_shadow"}' if key == EFFECT_KEY else '{name = "roughen"}') if effect \
+                else '{gradient = "theme"}'
+            raise child_role_error(where, "name" if effect else " or ".join(PAINT_KINDS), example)
         return {name: _option(f"{where}.{name}", item) for name, item in value.items()}
     return read_value(where, value)
 
@@ -294,10 +302,12 @@ def _changes(data: Mapping[str, Any], folder: Path | None, prefix: str = "") -> 
     """The ``palette``, ``fonts``, ``roles``, ``motion`` and ``dimensions`` tables of *data* as ``Theme.replace``
     keywords."""
     from ._standard import flat_table
+    from .palette import flat_palette
 
     try:
         return {
-            "palette": {k: read_value(f"palette.{k}", v) for k, v in _table("palette", data.get("palette", {})).items()},
+            "palette": {k: read_value(f"palette.{k}", v)
+                        for k, v in flat_palette(_table("palette", data.get("palette", {}))).items()},
             "fonts": _fonts(_table("fonts", data.get("fonts", {})), folder),
             "roles": read_roles(_table("roles", data.get("roles", {}))),
             "motion": {k: _typed_value(f"motion.{k}", v) for k, v in _table("motion", data.get("motion", {})).items()},

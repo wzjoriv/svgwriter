@@ -142,6 +142,7 @@ def check_file(path: PathLike) -> list[Problem]:
         side_changes,
         theme_from_data,
     )
+    from .palette import flat_palette
 
     file = Path(os.fspath(path))
     try:
@@ -168,7 +169,8 @@ def check_file(path: PathLike) -> list[Problem]:
     for section in ("palette", *TYPED_SECTIONS):
         table = _table(checker, data, section)
         try:
-            flat = flat_table(table, section) if section == "dimensions" else dict(table)
+            flat = flat_table(table, section) if section == "dimensions" else flat_palette(table) \
+                if section == "palette" else dict(table)
         except ThemeError as error:
             checker.fail(_problem(section, error))
             continue

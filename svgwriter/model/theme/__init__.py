@@ -10,10 +10,10 @@ and ``sketch``. They ship as TOML files in ``svgwriter/model/theme/builtin``.
 from __future__ import annotations
 
 from .fonts import Fonts
-from .palette import Palette
+from .palette import Palette, PaletteGroup
 from .theme import Theme
 
-__all__ = ["Fonts", "Palette", "Theme"]
+__all__ = ["Fonts", "Palette", "PaletteGroup", "Theme"]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

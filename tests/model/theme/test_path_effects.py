@@ -52,7 +52,8 @@ def test_validation_suggests_names_and_options() -> None:
         LIGHT.replace(roles={"box": {"path_effect": "roughn"}})
     with pytest.raises(ThemeError, match=r"has no option 'deviaton'; did you mean 'deviation'"):
         _rough(deviaton=2)
-    with pytest.raises(ThemeError, match="needs a name"):
+    with pytest.raises(ThemeError, match=r"path-effect: this table has no name key, so it looks like a child role; .*"
+                                         r"like \{name = \"roughen\", deviation = 2\}"):
         LIGHT.replace(roles={"box": {"path_effect": {"deviation": 2}}})
     with pytest.raises(ThemeError, match="state cannot add an effect"):
         LIGHT.replace(roles={"button": {"fill": "red"}, "button.hover": {"path_effect": "roughen"}})

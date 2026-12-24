@@ -15,14 +15,14 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._constants import ROLE_CLASS_PREFIX
 from ..._internal._messages import suggest
 from ...errors import ThemeError
-from ._constants import EFFECT_LIBRARY, PAINT_KINDS, PATH_EFFECT_LIBRARY
+from ._constants import EFFECT_LIBRARY, PAINT_KINDS, PATH_EFFECT_LIBRARY, RESERVED_ROLE_KEYS
 
 if TYPE_CHECKING:
     from ..elements.core import Element
     from .theme import Theme
 
-__all__ = ["RoleEffect", "RolePaint", "RolePathEffect", "is_paint_spec", "resolved_options", "paint_id", "role_effect",
-           "role_paint", "role_path_effect"]
+__all__ = ["RoleEffect", "RolePaint", "RolePathEffect", "child_role_error", "is_paint_spec", "resolved_options",
+           "paint_id", "role_effect", "role_paint", "role_path_effect"]
 
 _NAME = "name"
 _NONE = "none"
@@ -172,6 +172,8 @@ def _named(where: str, value: object, example: str) -> tuple[str, dict[str, obje
         name = options.pop(_NAME, None)
         if isinstance(name, str):
             return name, options
+        if _NAME not in value:
+            raise child_role_error(where, "name", example)
         raise ThemeError(f"{where}: an effect table needs a name, like {example}")
     raise ThemeError(f"{where}: expected an effect name or a table with a name, got {value!r}")
 
@@ -219,6 +221,8 @@ def role_paint(where: str, value: object) -> RolePaint:
         raise ThemeError(f"{where}: expected a color, a gradient or a pattern, got {value!r}")
     options = dict(value)
     kinds = [kind for kind in PAINT_KINDS if kind in options]
+    if not kinds:
+        raise child_role_error(where, " or ".join(PAINT_KINDS), '{gradient = "theme"}')
     if len(kinds) != 1:
         raise ThemeError(f"{where}: a paint table names one preset, like {{gradient = \"theme\"}} or "
                          f"{{pattern = \"dots\"}}; got keys {sorted(options)}")
@@ -234,6 +238,25 @@ def role_paint(where: str, value: object) -> RolePaint:
     options = {key: _option_value(f"{where}.{key}", item) for key, item in options.items()}
     _options(where, preset, f"{kind} {name!r}", options, 0)
     return RolePaint(kind, name, MappingProxyType(options))
+
+
+def child_role_error(where: str, wanted: str, example: str) -> ThemeError:
+    """The error for a table under a reserved role key (*where* ends with it) that holds no *wanted* key: it reads
+    like a child role, which those keys cannot name.
+
+    Examples
+    --------
+    >>> from svgwriter.model.theme._specs import child_role_error
+    >>> message = str(child_role_error("roles.box.fill", "gradient or pattern", '{gradient = "theme"}'))
+    >>> message.split(";")[0]
+    'roles.box.fill: this table has no gradient or pattern key, so it looks like a child role'
+    >>> message.split(". ")[-1]
+    "The reserved keys are 'effect', 'path-effect', 'path_effect', 'fill', 'stroke'; give the child role another name"
+    """
+    key = where.rpartition(".")[2]
+    return ThemeError(f"{where}: this table has no {wanted} key, so it looks like a child role; but {key!r} is a "
+                      f"reserved role key whose table holds its own options, like {example}. The reserved keys are "
+                      f"{', '.join(map(repr, RESERVED_ROLE_KEYS))}; give the child role another name")
 
 
 def paint_id(role: str, prop: str) -> str:

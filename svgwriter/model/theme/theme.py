@@ -51,7 +51,7 @@ from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
 from ._validate import renamed_role, role_hint
 from .fonts import Fonts
-from .palette import Palette
+from .palette import Palette, flat_palette, merged_sources
 
 if TYPE_CHECKING:
     from ...types import FontStyle, FontWeight, PaletteSource, RoleSource, StyleLike
@@ -204,7 +204,9 @@ def _merged_side(old: dict[str, Any] | None, new: Theme | str | Mapping[str, Any
         checked = _side_source(scheme, new) or {}
         for key, value in checked.items():
             current = kept.get(key)
-            if key in ("palette", "motion") and isinstance(current, Mapping):
+            if key == "palette" and isinstance(current, Mapping):
+                kept[key] = {**flat_palette(current), **flat_palette(value)}
+            elif key == "motion" and isinstance(current, Mapping):
                 kept[key] = {**current, **value}
             elif key == "fonts" and isinstance(current, Mapping) and isinstance(value, Mapping):
                 kept[key] = {**current, **{k: {**current.get(k, {}), **v} if isinstance(v, Mapping) else v
@@ -341,7 +343,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         sources = palette.sources if isinstance(palette, Palette) else palette or {}
         object.__setattr__(self, "_name", str(name))
         object.__setattr__(self, "_label", None if label is None else str(label))
-        object.__setattr__(self, "_palette", Palette({**base.palette, **sources}))
+        object.__setattr__(self, "_palette", Palette(merged_sources(base.palette, sources)))
         object.__setattr__(self, "_fonts", fonts if fonts is not None else Fonts())
         object.__setattr__(self, "_resolving", Resolving())
         object.__setattr__(self, "_dimension_sources",
@@ -1006,7 +1008,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         if isinstance(fonts, Mapping):
             fonts = self._fonts.replace(**fonts)
         renamed = name is not None and name != self._name
-        sources = _unset(self._palette.sources, palette, parent.palette.sources if parent is not None else standard().palette)
+        sources = merged_sources(self._palette.sources, palette or {},
+                                 parent.palette.sources if parent is not None else standard().palette)
         variant = Theme(name if name is not None else self._name, sources, fonts if fonts is not None else self._fonts,
                         merged, _unset(self._motion_sources, motion, parent._motion_sources if parent is not None
                                        else standard().motion),

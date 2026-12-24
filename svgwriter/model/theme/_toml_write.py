@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Final
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
-from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, PATH_EFFECT_KEY
+from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, PALETTE_BASE, PATH_EFFECT_KEY
 from ._resolve import resolve_value
 from ._specs import RolePaint, is_paint_spec, role_effect, role_paint, role_path_effect
 from ._toml_read import parse_document, read_property
@@ -161,9 +161,19 @@ def _write_palette(theme: Theme, base: Theme | None, palette: _Table) -> None:
     from ._standard import standard
 
     base_sources = base.palette.sources if base is not None else standard().palette
-    for key, source in theme.palette.sources.items():
+    sources = theme.palette.sources
+    for key in sorted(sources, key=lambda name: "." in name):
+        source = sources[key]
         value = _plain(theme.palette[key] if callable(source) else source)
-        palette.put(key, source, value, base_sources.get(key, _MISSING))
+        implicit = base_sources.get(key, base_sources.get(key.removesuffix(f".{PALETTE_BASE}"), _MISSING))
+        _nested(palette, key).put(key.rpartition(".")[2], source, value, implicit)
+
+
+def _nested(table: _Table, key: str) -> _Table:
+    """The table holding the dotted *key*: ``tiger.shade`` lives in ``[palette.tiger]``."""
+    for part in key.split(".")[:-1]:
+        table = table.child(part, super_table=True)
+    return table
 
 
 def _write_fonts(theme: Theme, base: Theme | None, fonts: _Table) -> None:
@@ -271,7 +281,7 @@ def theme_to_toml(theme: Theme) -> str:
     if theme._label is not None:
         root.put("label", theme._label, theme._label, base.label if base is not None and base.name == theme.name
                  else _MISSING)
-    _write_palette(theme, base, root.child("palette"))
+    _write_palette(theme, base, root.child("palette", super_table=True))
     _write_fonts(theme, base, root.child("fonts", super_table=True))
     _write_motion(theme, base, root.child("motion"))
     _write_typed(theme, base, "dimensions", root.child("dimensions"))
@@ -315,7 +325,7 @@ def _write_side(theme: Theme, base: Theme | None, root: _Table, scheme: str) -> 
     table = root.child(scheme, super_table=True)
     if side.label != f"{theme.label} {scheme.title()}":
         table.put("label", side.label, side.label)
-    _write_palette(side, own, table.child("palette"))
+    _write_palette(side, own, table.child("palette", super_table=True))
     _write_fonts(side, own, table.child("fonts", super_table=True))
     _write_motion(side, own, table.child("motion"))
     _write_roles(side, own, table.child("roles", super_table=True))
