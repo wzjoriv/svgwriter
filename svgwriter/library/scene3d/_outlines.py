@@ -5,21 +5,55 @@ piece by a zero-width cut so a cap is one polygon, and the solid built from the 
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ._constants import CURVE_STEPS, EPSILON
+from ._constants import CURVE_MAX_SEGMENTS, CURVE_SEGMENTS, EPSILON
 
 if TYPE_CHECKING:
+    from ...model.elements import Path
     from ...types import ArrayLike, Geometry
 
-__all__ = ["caps", "nest", "outline_contours", "solid"]
+__all__ = ["caps", "flat_path", "nest", "outline_contours", "signed_area", "solid"]
 
 
-def _area(points: np.ndarray) -> float:
+def signed_area(points: np.ndarray) -> float:
+    """The area of a closed polygon ``(N, 2)``: positive when its corners run counter-clockwise (y up).
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter.library.scene3d._outlines import signed_area
+    >>> signed_area(np.array([[0, 0], [2, 0], [0, 1]])), signed_area(np.array([[0, 0], [0, 1], [2, 0]]))
+    (1.0, -1.0)
+    """
     x, y = points[:, 0], points[:, 1]
     return float((x * np.roll(y, -1) - np.roll(x, -1) * y).sum() / 2)
+
+
+def flat_path(loops: list[np.ndarray], *, close: bool) -> Path:
+    """A path with one subpath per array of points ``(K, 2)``, closed when *close*, filled even-odd.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter.library.scene3d._outlines import flat_path
+    >>> str(flat_path([np.array([[0, 0], [1, 0], [0, 1]])], close=True).d)
+    'M0 0 L1 0 L0 1 Z'
+    """
+    from ...model.elements import Path
+    from ...model.pathdata import PathData
+
+    parts = []
+    for loop in loops:
+        rounded = np.round(np.asarray(loop, dtype=float), 9) + 0.0
+        text = " ".join(f"{x:.9g} {y:.9g}" for x, y in rounded.tolist())
+        head, _, rest = text.partition(" ")
+        first, _, tail = rest.partition(" ")
+        parts.append(f"M{head} {first}L{tail}" + ("Z" if close else ""))
+    return Path(d=PathData("".join(parts)) if parts else "", fill_rule="evenodd")
 
 
 def _inside(point: np.ndarray, polygon: np.ndarray) -> bool:
@@ -46,8 +80,9 @@ def nest(contours: list[np.ndarray]) -> list[tuple[np.ndarray, list[np.ndarray]]
     >>> [(len(outer), len(holes)) for outer, holes in nest([square, square / 4 + 1])]
     [(4, 1)]
     """
-    kept = [contour for contour in contours if len(contour) >= 3 and abs(_area(contour)) > EPSILON]
-    areas = [abs(_area(contour)) for contour in kept]
+    least = EPSILON * _size(contours) ** 2
+    kept = [contour for contour in contours if len(contour) >= 3 and abs(signed_area(contour)) > least]
+    areas = [abs(signed_area(contour)) for contour in kept]
     around = [[other for other in range(len(kept)) if other != index and areas[other] > areas[index]
                and _inside(kept[index][0], kept[other])] for index in range(len(kept))]
     pieces: dict[int, list[np.ndarray]] = {}
@@ -61,26 +96,27 @@ def nest(contours: list[np.ndarray]) -> list[tuple[np.ndarray, list[np.ndarray]]
                 pieces[min(parents, key=lambda number: areas[number])].append(index)  # type: ignore[arg-type]
     result = []
     for index, holes in pieces.items():
-        outer = kept[index] if _area(kept[index]) > 0 else kept[index][::-1]
-        result.append((outer, [kept[hole] if _area(kept[hole]) < 0 else kept[hole][::-1] for hole in holes]))  # type: ignore[index]
+        outer = kept[index] if signed_area(kept[index]) > 0 else kept[index][::-1]
+        result.append((outer, [kept[hole] if signed_area(kept[hole]) < 0 else kept[hole][::-1] for hole in holes]))  # type: ignore[index]
     return result
 
 
-def _crosses(start: np.ndarray, end: np.ndarray, here: np.ndarray, there: np.ndarray) -> bool:
-    """Whether the segment *start*-*end* crosses any edge *here*-*there* away from their ends."""
+def _crosses(start: np.ndarray, end: np.ndarray, here: np.ndarray, there: np.ndarray, epsilon: float) -> bool:
+    """Whether the segment *start*-*end* crosses any edge *here*-*there* away from their ends (*epsilon* a
+    distance that counts as touching)."""
     def side(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
         return (b[..., 0] - a[..., 0]) * (c[..., 1] - a[..., 1]) - (b[..., 1] - a[..., 1]) * (c[..., 0] - a[..., 0])
 
-    shared = ((np.abs(here - start).max(axis=1) < EPSILON) | (np.abs(here - end).max(axis=1) < EPSILON)
-              | (np.abs(there - start).max(axis=1) < EPSILON) | (np.abs(there - end).max(axis=1) < EPSILON))
+    shared = ((np.abs(here - start).max(axis=1) < epsilon) | (np.abs(here - end).max(axis=1) < epsilon)
+              | (np.abs(there - start).max(axis=1) < epsilon) | (np.abs(there - end).max(axis=1) < epsilon))
     one, two = side(start, end, here), side(start, end, there)
     three, four = side(here, there, start), side(here, there, end)
     if (~shared & (one * two < 0) & (three * four < 0)).any():
         return True
     span = end - start
-    along = (here - start) @ span / max(float(span @ span), EPSILON)
-    away = np.abs(side(start, end, here)) / max(float(np.hypot(*span)), EPSILON)
-    return bool(((along > EPSILON) & (along < 1 - EPSILON) & (away < EPSILON)).any())
+    along = (here - start) @ span / max(float(span @ span), epsilon * epsilon)
+    away = np.abs(side(start, end, here)) / max(float(np.hypot(*span)), epsilon)
+    return bool(((along > epsilon) & (along < 1 - epsilon) & (away < epsilon)).any())
 
 
 def caps(points: np.ndarray, outer: np.ndarray, holes: list[np.ndarray]) -> list[int]:
@@ -98,6 +134,7 @@ def caps(points: np.ndarray, outer: np.ndarray, holes: list[np.ndarray]) -> list
     [0, 1, 6, 7, 4, 5, 6, 1, 2, 3]
     """
     loop = [int(index) for index in outer]
+    epsilon = EPSILON * _size([points])
     waiting = sorted(holes, key=lambda hole: -points[hole, 0].max())
     for number, hole in enumerate(waiting):
         start = int(np.argmax(points[hole, 0]))
@@ -107,11 +144,11 @@ def caps(points: np.ndarray, outer: np.ndarray, holes: list[np.ndarray]) -> list
         there = np.concatenate([np.roll(part, -1, axis=0) for part in others])
         ring = np.asarray(loop)
         distance = np.linalg.norm(points[ring] - corner, axis=1)
-        distance[points[ring, 0] < corner[0] - EPSILON] = np.inf
+        distance[points[ring, 0] < corner[0] - epsilon] = np.inf
         order = np.argsort(distance, kind="stable").tolist()
         place = order[0]
         for choice in order:
-            if not _crosses(corner, points[ring[choice]], here, there):
+            if not _crosses(corner, points[ring[choice]], here, there, epsilon):
                 place = choice
                 break
         turned = [int(index) for index in np.roll(hole, -start)]
@@ -153,10 +190,29 @@ def solid(pieces: list[tuple[np.ndarray, list[np.ndarray]]], depth: float) -> tu
     return vertices, faces
 
 
-def outline_contours(outline: Geometry | ArrayLike) -> list[np.ndarray]:
-    """The closed contours ``(N, 2)`` of an outline in the world's xy plane, curves cut into straight pieces."""
+def outline_contours(outline: Geometry | ArrayLike, *, segments: int | None = None,
+                     tolerance: float | None = None) -> list[np.ndarray]:
+    """The closed contours ``(N, 2)`` of an outline in the world's xy plane, curves cut into straight pieces.
+
+    Each curve becomes *segments* pieces, or as many as keep it within *tolerance* of the straight pieces
+    (at most ``CURVE_MAX_SEGMENTS``), or ``CURVE_SEGMENTS`` when neither is given.
+
+    Raises
+    ------
+    ValueError
+        If the points have the wrong shape, *segments* is below 1, *tolerance* is not positive or both are given.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d._outlines import outline_contours
+    >>> [len(contour) for contour in outline_contours("M0 0 Q 5 10 10 0 Z", segments=4)]
+    [5]
+    >>> [len(contour) for contour in outline_contours("M0 0 Q 5 10 10 0 Z", tolerance=0.01)]
+    [24]
+    """
     from ...model.pathdata import PathData
 
+    pieces = _pieces(segments, tolerance)
     if not isinstance(outline, (str, PathData)) and not hasattr(outline, "outline"):
         points = np.array(outline, dtype=float)
         if points.ndim != 2 or points.shape[1] != 2:
@@ -166,17 +222,48 @@ def outline_contours(outline: Geometry | ArrayLike) -> list[np.ndarray]:
         data = PathData(outline) if isinstance(outline, str) else outline
         if not isinstance(data, PathData):
             data = data.outline()  # type: ignore[union-attr]
-        contours = [_flatten(piece) * (1.0, -1.0) for piece in data.subpaths() if len(piece.normalize()) > 1]
-    return [contour[np.any(np.abs(contour - np.roll(contour, 1, axis=0)) > EPSILON, axis=1)] for contour in contours]
+        contours = [_flatten(piece, pieces) * (1.0, -1.0) for piece in data.subpaths() if len(piece.normalize()) > 1]
+    epsilon = EPSILON * _size(contours)
+    return [contour[np.any(np.abs(contour - np.roll(contour, 1, axis=0)) > epsilon, axis=1)] for contour in contours]
 
 
-def _flatten(data: object) -> np.ndarray:
-    """The corners of path data, each curve cut into ``CURVE_STEPS`` straight pieces."""
+def _pieces(segments: int | None, tolerance: float | None) -> int | float:
+    """How curves are cut: a count of pieces each, or (as a negative number) the largest allowed error."""
+    if segments is not None and tolerance is not None:
+        raise ValueError("give segments= or tolerance=, not both")
+    if tolerance is not None:
+        if not tolerance > 0:
+            raise ValueError(f"tolerance is a positive distance, got {tolerance}")
+        return -float(tolerance)
+    count = CURVE_SEGMENTS if segments is None else int(segments)
+    if count < 1:
+        raise ValueError(f"segments is at least 1, got {segments}")
+    return count
+
+
+def _count(pieces: int | float, bend: float) -> int:
+    """Pieces for a curve: *pieces* when it is a count, else enough that a curve bending by *bend* (the
+    largest second difference of its control points, scaled for its kind) stays within the tolerance."""
+    if pieces > 0:
+        return int(pieces)
+    return max(1, min(CURVE_MAX_SEGMENTS, math.ceil(math.sqrt(bend / (8.0 * -pieces)))))
+
+
+def _size(contours: list[np.ndarray]) -> float:
+    """The largest extent of *contours*, at least the smallest positive float (scales tolerances)."""
+    sizes = [float(np.ptp(contour, axis=0).max()) for contour in contours if len(contour)]
+    return max([*sizes, 1e-300])
+
+
+def _flatten(data: object, pieces: int | float) -> np.ndarray:
+    """The corners of path data, each curve cut into straight pieces (see :func:`_pieces`)."""
     from ...model.pathdata import endpoint_to_center
     from ...model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, QuadTo
     from ...model.transform import Point
 
-    steps = np.linspace(0.0, 1.0, CURVE_STEPS + 1)[1:, None]
+    def steps(count: int) -> np.ndarray:
+        return np.linspace(0.0, 1.0, count + 1)[1:, None]
+
     points: list[np.ndarray] = []
     current = np.zeros(2)
     for command in data.normalize():  # type: ignore[attr-defined]
@@ -187,14 +274,20 @@ def _flatten(data: object) -> np.ndarray:
             points.append(end[None])
         elif isinstance(command, CurveTo):
             one, two = np.array([command.x1, command.y1]), np.array([command.x2, command.y2])
-            t = steps
+            bend = 6.0 * max(float(np.hypot(*(current - 2 * one + two))), float(np.hypot(*(one - 2 * two + end))))
+            t = steps(_count(pieces, bend))
             points.append((1 - t) ** 3 * current + 3 * (1 - t) ** 2 * t * one + 3 * (1 - t) * t ** 2 * two + t ** 3 * end)
         elif isinstance(command, QuadTo):
-            one, t = np.array([command.x1, command.y1]), steps
+            one = np.array([command.x1, command.y1])
+            t = steps(_count(pieces, 2.0 * float(np.hypot(*(current - 2 * one + end)))))
             points.append((1 - t) ** 2 * current + 2 * (1 - t) * t * one + t ** 2 * end)
         elif isinstance(command, ArcTo):
             arc = endpoint_to_center(Point(*current), Point(*end), command.rx, command.ry, command.rotation,
                                      command.large_arc, command.sweep)
-            points.append(end[None] if arc is None else arc.sample(CURVE_STEPS)[1:])
+            if arc is None:
+                points.append(end[None])
+            else:
+                radius = max(abs(arc.rx), abs(arc.ry))
+                points.append(arc.sample(_count(pieces, radius * arc.sweep * arc.sweep))[1:])
         current = end
     return np.concatenate(points)

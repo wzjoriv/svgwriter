@@ -107,7 +107,7 @@
  },
  "tests/formats/export/_office/test_word.py": {
   "reportArgumentType": 6,
-  "reportAttributeAccessIssue": 9,
+  "reportAttributeAccessIssue": 8,
   "reportOptionalMemberAccess": 1,
   "reportOptionalOperand": 1,
   "reportPrivateImportUsage": 1
@@ -131,7 +131,7 @@
   "reportArgumentType": 5
  },
  "tests/formats/export/_scene/test_excalidraw.py": {
-  "reportIndexIssue": 2
+  "reportIndexIssue": 1
  },
  "tests/formats/export/_vector/test_pdf_cmyk.py": {
   "reportArgumentType": 3,

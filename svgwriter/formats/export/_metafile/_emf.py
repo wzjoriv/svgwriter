@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 import struct
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
@@ -170,22 +171,29 @@ def _text(records: _Records, run: TextRun) -> None:
 
 
 def _picture(records: _Records, image: Any, matrix: Any) -> None:
-    """An image alpha-blended over its upright page box (premultiplied BGRA, bottom-up rows)."""
+    """An image alpha-blended over its page box at its opacity (premultiplied BGRA, bottom-up rows).
+
+    A turned, mirrored, skewed or clipped picture is drawn upright into its page box first: GDI only stretches.
+    """
     import numpy as np
 
-    from ...._internal._render._layers import pixel_box
+    from .._pictures import place_picture
 
+    placed = place_picture(image, matrix)
+    if placed.angle or placed.flip_x or placed.flip_y or placed.clip is not None:
+        image, box = replace(placed, opacity=1.0).upright()
+    else:
+        image, box = placed.image, placed.bbox
     rgba = np.clip(getattr(image, "pixels", image).rgba(), 0, 1)
     height, width = rgba.shape[:2]
     alpha = rgba[..., 3:4]
     bgra = np.concatenate([rgba[..., 2::-1] * alpha, alpha], axis=-1)[::-1]
     bits = np.rint(bgra * 255).astype(np.uint8).tobytes()
-    box = pixel_box(image, matrix)
     x, y, w, h = _u(box.x), _u(box.y), _u(box.width), _u(box.height)
     header = struct.pack("<IiiHHIIiiII", 40, width, height, 1, 32, 0, len(bits), 0, 0, 0, 0)
     fixed = 108
     records.add("ALPHABLEND", struct.pack("<4i4iBBBB2i6fIIIIIIii", x // SUBUNITS, y // SUBUNITS, (x + w) // SUBUNITS,
-                                          (y + h) // SUBUNITS, x, y, w, h, 0, 0, 255, AC_SRC_ALPHA, 0, 0,
+                                          (y + h) // SUBUNITS, x, y, w, h, 0, 0, round(placed.opacity * 255), AC_SRC_ALPHA, 0, 0,
                                           1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0, DIB_RGB_COLORS, fixed, len(header),
                                           fixed + len(header), len(bits), width, height) + header + bits)
 
@@ -228,18 +236,20 @@ def to_emf(document: Document, *, effect_scale: float | None = None) -> bytes:
     records.add("SETWINDOWEXTEX", struct.pack("<2i", _u(width), _u(height)))
     records.add("SETVIEWPORTEXTEX", struct.pack("<2i", round(width), round(height)))
     records.add("SETBKMODE", struct.pack("<I", TRANSPARENT_MODE))
-    translucent = shaded = 0
+    translucent = shaded = outlined = 0
     for entry in scene.painted_with_text():
         if isinstance(entry, tuple):
             _picture(records, *entry)
         elif isinstance(entry, TextRun):
             _text(records, entry)
+            outlined += entry.stroke is not None and entry.stroke_width > 0
         else:
             translucent += _shape(records, entry)
-            shaded += entry.shading is not None
+            shaded += (entry.shading is not None) + (entry.stroke_shading is not None and entry.stroke is not None)
     lost("translucent shape written opaque (EMF has no transparency)",
          "translucent shapes written opaque (EMF has no transparency)", translucent)
     lost("gradient drawn as its average color", "gradients drawn as their average colors", shaded)
+    lost("text outline dropped (EMF text has no outline)", "text outlines dropped (EMF text has no outline)", outlined)
     records.add("EOF", struct.pack("<III", 0, 16, 20))
     body = b"".join(records.parts)
     size = 108 + len(body)

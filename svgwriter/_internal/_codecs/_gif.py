@@ -233,7 +233,7 @@ def encode_gif_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int 
     fps : float
         Frames per second; GIF stores delays in hundredths of a second.
     loop : int, optional
-        Number of repeats; 0 loops forever. Defaults to 0.
+        How many times the animation plays; 0 loops forever. Defaults to 0.
 
     Returns
     -------
@@ -264,8 +264,9 @@ def encode_gif_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int 
     _check_gif_size(rows, columns)
     delay = max(round(GIF_CENTISECONDS / fps), 1)
     screen = struct.pack("<HHBBB", columns, rows, 0, 0, 0)
+    repeats = 0 if loop == 0 else loop - 1
     looping = (bytes([GIF_EXTENSION, GIF_APPLICATION, GIF_APPLICATION_SIZE]) + GIF_NETSCAPE
-               + struct.pack("<BBHB", GIF_LOOP_BLOCK_SIZE, 1, loop, 0))
+               + struct.pack("<BBHB", GIF_LOOP_BLOCK_SIZE, 1, repeats, 0)) if loop != 1 else b""
     parts = [GIF_HEADER, screen, looping]
     checked = [_check_rgba(frame) for frame in frames]
     for pixels in checked:

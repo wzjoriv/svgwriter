@@ -3,22 +3,31 @@
 # PowerPoint, Word and Excel
 
 Write a drawing or a deck of drawings as native, editable Office shapes, text boxes, equations and slide effects,
-and read slides and Word documents back as drawings. `pip install "pysvgwriter[office]"` adds the three formats;
+and read slides, Word documents and Excel sheets back as drawings. `pip install "pysvgwriter[office]"` adds the three formats;
 without the extra they raise an `ImportError` that names the install command. Filters and masks become pictures
 (see [Pictures where an effect has no shape](export.md#pictures-where-an-effect-has-no-shape)).
 
 ## PowerPoint
 
 `.pptx` gets one slide per drawing (a list gives a deck), each outline an editable PowerPoint shape
-(curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
-as editable text boxes, images as pictures and SMIL as slide effects. Connectors are native connectors
+(curves, solid or gradient fill, solid or gradient outline with dashes, dash offset, caps and joins,
+transparency, hyperlink), text as editable text boxes (with their outline), images as pictures and
+SMIL as slide effects, all in the drawing's paint order. Groups of several shapes and every
+`svg.Layer` become PowerPoint groups named like the element (its `label`, else its `id`), and a hidden
+layer stays in the deck as a hidden group you can show from the selection pane. Shapes take the same
+names, their `<title>` and `<desc>` become their title and alt text, and the drawing's own `<title>`
+and `<desc>` become the file's title and comments. Pictures keep their turn, mirror, clip path,
+`slice` crop and opacity as PowerPoint picture settings (a skewed picture is drawn upright into its
+box). Connectors are native connectors
 glued to the shapes at their ends and kept in drawing order; their arrowheads, dots and diamonds become
 PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line's color,
 and other markers are drawn as shapes. Horizontal and vertical guides become the slide's guides, with
 their labels and colors.
 
 Reading a deck gives the shapes, pictures, text boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
-presets, with the same paints and links.
+presets, with the same paints and links. Groups come back as groups (moved, resized, turned and
+flipped as PowerPoint shows them), shapes keep their flips, names (as `label`), titles, alt text and
+hidden state, and freeforms keep their arcs and PowerPoint's even-odd fill.
 
 Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
 lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
@@ -53,7 +62,9 @@ doc
 ## Word
 
 `.docx` gets the drawing as native Word shapes floating in one paragraph as tall as the drawing,
-with the same outlines, paints, text boxes and pictures as the PowerPoint export.
+with the same outlines, paints, text outlines, pictures, names, alt text and links as the PowerPoint
+export. A drawing wider or taller than the page's text area gets a page that fits it (landscape when
+it is wider than tall).
 
 Reading a Word file gives paragraphs, headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
 bottom like Markdown, with each run's bold, italics, underline, strike-through, size, color and
@@ -61,11 +72,19 @@ font as a styled `<tspan>`. Inline pictures and shapes take their place in the f
 keep their position, and their text boxes come back as text. Shape and text colors taken from the
 document's theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
 A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
-rightmost shape (Word records no width for it). Links are dropped, and reported.
+rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
+and shapes and pictures keep their turn, flips, clip, names and alt text.
 
 ## Excel
 
-`.xlsx` gets the drawing as a picture at its natural size. Excel files are not read.
+`.xlsx` gets the drawing as editable Excel shapes on the first sheet: the same shapes, text boxes,
+pictures, equations, links and named groups as a PowerPoint slide, gathered in one group anchored at
+cell A1 at the drawing's natural size. Slide effects and guides have no place on a sheet and are left
+out (and reported).
+
+Reading a workbook gives the shapes, pictures and text boxes drawn on a sheet
+(`svg.Document.open("book.xlsx", sheet=1)`), read as from a slide and placed by their cell anchors
+with the sheet's column widths and row heights. Cell values are not read.
 
 ## Equations
 

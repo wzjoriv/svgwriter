@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ..._internal._backend import lazy_backend
-from ..._internal._constants import CONTAINERS, NEAREST_RENDERING, VISIBLE_OVERFLOW
+from ..._internal._constants import CONTAINERS, HIDDEN_VISIBILITY, NEAREST_RENDERING, NONE, VISIBLE_OVERFLOW
 from ..._internal._render._layers import (
     ancestry,
     drawable_order,
@@ -20,7 +20,7 @@ from ..._internal._render._layers import (
     viewport_extent,
 )
 from ..._internal._tree import resolve
-from .._constants import CHANNEL_MAX, CONCEALED
+from .._constants import CHANNEL_MAX, CONCEALED, DISPLAY
 
 if TYPE_CHECKING:
     import skia
@@ -42,7 +42,9 @@ def layers(root: Element, atomic: Callable[[Element], bool] | None = None,
 
     Skia's SVG renderer cannot load images or draw text, so each run is painted by skia and the
     embedded image or ``<text>`` (left in a render copy only to be drawn as real glyphs) that ends
-    it is drawn separately, keeping z-order.
+    it is drawn separately, keeping z-order. Such an element that is not displayed (``display="none"``
+    on it or an ancestor, or for an image or text a computed ``visibility`` of ``hidden`` or ``collapse``)
+    is left out, since nothing draws it.
 
     Parameters
     ----------
@@ -78,12 +80,28 @@ def layers(root: Element, atomic: Callable[[Element], bool] | None = None,
     for leaf in drawable_order(root, atomic):
         if isinstance(leaf, Text) or (isinstance(leaf, Image) and leaf.pixels is not None) or (
                 atomic is not None and atomic(leaf)):
+            if not _shown(leaf, root, isinstance(leaf, (Text, Image))):
+                continue
             result.append((run, leaf))
             run = []
         else:
             run.append(leaf)
     result.append((run, None))
     return result
+
+
+def _shown(leaf: Element, root: Element, visible: bool) -> bool:
+    """Whether *leaf* is displayed under *root*, and when *visible* also not hidden by its ``visibility``."""
+    from ...model.attributes.cascade import computed
+
+    node: Element | None = leaf
+    while node is not None:
+        if str(computed(node, DISPLAY, "inline")) == NONE:
+            return False
+        if node is root:
+            break
+        node = node.parent
+    return not visible or str(computed(leaf, "visibility", "visible")) not in HIDDEN_VISIBILITY
 
 
 def _chain(image: Element, root: Element) -> list[Element]:

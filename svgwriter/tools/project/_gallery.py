@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from .._assets import asset
-from ._constants import GALLERY_SHEET, IMAGE_TYPES, KILOBYTE, VIDEO_TYPES
+from ._constants import BROWSER_IMAGES, BROWSER_VIDEOS, GALLERY_SHEET, KILOBYTE
 
 __all__ = ["Preview", "gallery"]
 
@@ -23,12 +23,13 @@ def _data_uri(mime: str, data: bytes) -> str:
 
 
 def _visuals(path: Path) -> list[str]:
-    """HTML showing *path*: the image or video itself, or each page read back as SVG."""
-    suffix = path.suffix.lower()
-    if suffix in IMAGE_TYPES:
-        return [f'<img src="{_data_uri(IMAGE_TYPES[suffix], path.read_bytes())}" alt="{html.escape(path.name)}">']
-    if suffix in VIDEO_TYPES:
-        return [f'<video src="{_data_uri(VIDEO_TYPES[suffix], path.read_bytes())}" autoplay loop muted controls></video>']
+    """HTML showing *path*: the image or video itself when browsers show it, else each page read back as SVG."""
+    data = path.read_bytes()
+    mime = _mime(path, data)
+    if mime in BROWSER_IMAGES:
+        return [f'<img src="{_data_uri(mime, data)}" alt="{html.escape(path.name)}">']
+    if mime in BROWSER_VIDEOS:
+        return [f'<video src="{_data_uri(mime, data)}" autoplay loop muted controls></video>']
     from ...document import Document
 
     try:
@@ -37,7 +38,7 @@ def _visuals(path: Path) -> list[str]:
             pages = Document.open_all(path)
     except (ValueError, ImportError, OSError):
         return []
-    return [f'<img src="{_data_uri(IMAGE_TYPES[".svg"], page.to_string().encode("utf-8"))}" '
+    return [f'<img src="{_data_uri(_SVG, page.to_string().encode("utf-8"))}" '
             f'alt="{html.escape(path.name)} page {index}">' for index, page in enumerate(pages, 1)]
 
 
@@ -84,3 +85,18 @@ class Preview:
 
     def _repr_html_(self) -> str:
         return gallery(self.paths, self.title)
+
+
+def _mime(path: Path, data: bytes) -> str | None:
+    """The MIME type of the file: its format's (as ``svg.formats.detect`` finds it), the alias the extension
+    names when the format has several (``video/webm``)."""
+    from ...formats import detect
+
+    found = detect(data, name=path)
+    if found is None or found.mime is None:
+        return None
+    subtype = "/" + path.suffix.lower().lstrip(".")
+    return next((kind for kind in found.mimes if kind.endswith(subtype)), found.mime)
+
+
+_SVG = "image/svg+xml"

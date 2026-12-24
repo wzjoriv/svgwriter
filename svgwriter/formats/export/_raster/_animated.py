@@ -32,7 +32,7 @@ def encode_apng(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> b
     fps : float
         Frames per second.
     loop : int, optional
-        Repeats; 0 loops forever. Defaults to 0.
+        How many times the animation plays; 0 loops forever. Defaults to 0.
 
     Returns
     -------
@@ -66,7 +66,7 @@ def encode_webp_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int
     fps : float
         Frames per second.
     loop : int, optional
-        Repeats; 0 loops forever. Defaults to 0.
+        How many times the animation plays; 0 loops forever. Defaults to 0.
 
     Returns
     -------
