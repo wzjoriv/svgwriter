@@ -788,10 +788,64 @@ higher <code class="docutils literal notranslate"><span class="pre">priority</sp
 </pre></div>
 </div>
 </section>
+<section id="renderers">
+<h2>Renderers<a class="headerlink" href="#renderers" title="Link to this heading">¶</a></h2>
+<p>A view hands its world, camera and options to a renderer, which makes the view’s children. Two are built in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">renderer=&quot;vector&quot;</span></code> is the one described above: a path per visible face, sharp at any zoom and editable
+in other programs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">renderer=&quot;raster&quot;</span></code> draws the faces as one picture (an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>) with a depth buffer: at every
+pixel the nearest face wins, so faces that pass through each other cut cleanly at any angle, and the
+time grows with the size of the picture more than with the number of faces. Materials light it the same
+way; meshes with vertex normals (from files) are shaded smoothly across their faces. See-through faces
+blend over what is behind them (the nearest four layers at each pixel), the ground’s shadows darken the
+ground, and labels with <code class="docutils literal notranslate"><span class="pre">on_top=True</span></code> stay paths over the picture, so their text stays sharp. <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>
+sets its resolution (192 by default: two pixels per user unit, sharp on high-density screens and in
+print-size exports).</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">201</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">201</span><span class="p">))</span>
+<span class="n">heights</span> <span class="o">=</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">z</span><span class="p">)</span>                  <span class="c1"># 200 x 200 squares: 80,000 triangles</span>
+<span class="n">terrain</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">surface</span><span class="p">(</span><span class="n">heights</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"#7a9a5a"</span><span class="p">))</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">terrain</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="s2">"raster"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">288</span><span class="p">)</span>
+<span class="n">view</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-16-0.svg" />
+</figure>
+<p>With <code class="docutils literal notranslate"><span class="pre">renderer=None</span></code> (the default) a view picks for you: vector up to <code class="docutils literal notranslate"><span class="pre">max_vector_faces</span></code> faces (20,000 by
+default), raster above. The switch is never silent: it warns once with an <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code>
+(<code class="docutils literal notranslate"><span class="pre">View3D:</span> <span class="pre">48,000</span> <span class="pre">faces,</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">raster;</span> <span class="pre">pass</span> <span class="pre">renderer=&quot;vector&quot;</span> <span class="pre">to</span> <span class="pre">keep</span> <span class="pre">paths</span></code>). Name a renderer, or
+raise <code class="docutils literal notranslate"><span class="pre">max_vector_faces=</span></code>, to keep paths. <code class="docutils literal notranslate"><span class="pre">view.renderer</span></code> says which one drew a view, and a saved view
+keeps the renderer it was given.</p>
+<p>Two more renderers draw the same picture with an optional library doing the depth buffer, and register
+themselves when it is installed: <code class="docutils literal notranslate"><span class="pre">renderer=&quot;opengl&quot;</span></code> on the graphics card (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[opengl]&quot;</span></code>),
+and <code class="docutils literal notranslate"><span class="pre">renderer=&quot;open3d&quot;</span></code> with Open3D’s ray casting (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[open3d]&quot;</span></code>). Materials, see-through
+faces, shadows and labels work as in the raster renderer, which they are tested against.</p>
+<p>The raster renderer needs only numpy, so it also runs in the browser. Measured on a laptop: a
+10,000-face sphere takes about 0.35 s at 800 by 600 pixels (vector: about 3 s), a 100,000-face sphere
+about 1.5 s at 1920 by 1080.</p>
+<p>Renderers are registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.renderer3d</span></code> and listed in <code class="docutils literal notranslate"><span class="pre">svg.scene3d.renderers</span></code>. A renderer
+of your own is a function that takes a <code class="docutils literal notranslate"><span class="pre">RenderJob</span></code> (the world, camera, size, options and <code class="docutils literal notranslate"><span class="pre">dpi</span></code>) and returns a
+<code class="docutils literal notranslate"><span class="pre">RenderResult</span></code> (the children, painted over the view’s background, plus attributes for the view’s group):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer3d</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"frame"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">frame</span><span class="p">(</span><span class="n">job</span><span class="p">:</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">RenderJob</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">RenderResult</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">RenderResult</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)])</span>
+
+<span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="s2">"frame"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-17-0.svg" />
+</figure>
+<p>Packages add renderers through the <code class="docutils literal notranslate"><span class="pre">svgwriter.renderer3d</span></code> entry-point group.</p>
+</section>
 <section id="saving-and-reopening">
 <h2>Saving and reopening<a class="headerlink" href="#saving-and-reopening" title="Link to this heading">¶</a></h2>
 <p>A saved view keeps its world (nodes, names, groups, transforms, meshes and materials), its camera and
-its options (<code class="docutils literal notranslate"><span class="pre">visibility</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden</span></code>, <code class="docutils literal notranslate"><span class="pre">seam</span></code>) next to the face paths, so opening the file gives a <code class="docutils literal notranslate"><span class="pre">View3D</span></code> again. Its <code class="docutils literal notranslate"><span class="pre">world</span></code> and
+its options (<code class="docutils literal notranslate"><span class="pre">visibility</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden</span></code>, <code class="docutils literal notranslate"><span class="pre">seam</span></code>, <code class="docutils literal notranslate"><span class="pre">renderer</span></code>) next to the face paths, so opening the file gives a <code class="docutils literal notranslate"><span class="pre">View3D</span></code> again. Its <code class="docutils literal notranslate"><span class="pre">world</span></code> and
 <code class="docutils literal notranslate"><span class="pre">camera</span></code> are live: move them and make a new view to see the change.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -800,9 +854,9 @@ its options (<code class="docutils literal notranslate"><span class="pre">visibi
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-16-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-16-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-18-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-18-2.svg" />
 </figcaption>
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
@@ -875,6 +929,7 @@ registered name, so a material class of your own needs <code class="docutils lit
 <li><a class="reference internal" href="#cameras-and-the-view">Cameras and the view</a></li>
 <li><a class="reference internal" href="#labels-and-shadows">Labels and shadows</a></li>
 <li><a class="reference internal" href="#visibility">Visibility</a></li>
+<li><a class="reference internal" href="#renderers">Renderers</a></li>
 <li><a class="reference internal" href="#saving-and-reopening">Saving and reopening</a></li>
 </ul>
 </li>

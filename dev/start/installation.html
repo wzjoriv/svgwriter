@@ -529,7 +529,7 @@ the install commands and what works in the browser:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">3d</span></code></p></td>
-<td><p>3D worlds drawn as vector SVG</p></td>
+<td><p>3D worlds drawn as vector SVG, or as one picture by the raster renderer</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code></p></td>
 <td><p>arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code></p></td>
@@ -558,6 +558,12 @@ the install commands and what works in the browser:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">office</span></code></p></td>
 <td><p>PowerPoint, Word and Excel files</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open3d</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">&quot;open3d&quot;</span></code> 3D renderer: nearest faces by Open3D’s ray casting</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">opengl</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">&quot;opengl&quot;</span></code> 3D renderer: the depth buffer on the graphics card</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
 <td><p>matplotlib figures and mathtext, ziaplot plots</p></td>
 </tr>
@@ -570,7 +576,8 @@ the install commands and what works in the browser:</p>
 </tbody>
 </table>
 </div>
-<p>To have every optional feature, install the <code class="docutils literal notranslate"><span class="pre">full</span></code> extra, which holds all of the above:</p>
+<p>To have every optional feature, install the <code class="docutils literal notranslate"><span class="pre">full</span></code> extra, which holds all of the above except the <code class="docutils literal notranslate"><span class="pre">opengl</span></code> and
+<code class="docutils literal notranslate"><span class="pre">open3d</span></code> renderers (add those for your machine):</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">

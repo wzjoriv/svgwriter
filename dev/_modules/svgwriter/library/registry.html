@@ -484,8 +484,8 @@
 <span></span><span class="sd">"""Registries of presets, one per kind, each preset found by name.</span>
 
 <span class="sd">Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,</span>
-<span class="sd">effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``) and</span>
-<span class="sd">materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with</span>
+<span class="sd">effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``),</span>
+<span class="sd">materials and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with</span>
 <span class="sd">the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call</span>
 <span class="sd">(``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call</span>
 <span class="sd">(``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call</span>
@@ -497,7 +497,7 @@
 <span class="sd">purpose. Registered patterns, filters, gradients, markers and effects join their catalogs</span>
 <span class="sd">(``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the</span>
 <span class="sd">built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and</span>
-<span class="sd">``svg.formats``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.&lt;kind&gt;`` entry-point groups (see</span>
+<span class="sd">``svg.formats``; registered 3D renderers join ``svg.scene3d.renderers``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.&lt;kind&gt;`` entry-point groups (see</span>
 <span class="sd">:class:`~svgwriter.registry.Registry`).</span>
 
 <span class="sd">Example</span>
@@ -551,6 +551,7 @@
 <span class="n">colormap</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_COLORMAPS</span>
 <span class="n">shape3d</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_presets</span><span class="o">.</span><span class="n">SHAPES3D</span>
 <span class="n">material</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_presets</span><span class="o">.</span><span class="n">MATERIALS</span>
+<span class="n">renderer3d</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_presets</span><span class="o">.</span><span class="n">RENDERERS3D</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormatRegistry</span>
@@ -572,7 +573,7 @@
                 <span class="s2">"shape3d"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">,</span> <span class="s2">"theme"</span><span class="p">),</span>
     <span class="s2">"effects"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"animation"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">,</span> <span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"interpolator"</span><span class="p">,</span> <span class="s2">"path_effect"</span><span class="p">),</span>
     <span class="s2">"platform"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"clipboard_format"</span><span class="p">,</span> <span class="s2">"color_space"</span><span class="p">,</span> <span class="s2">"converter"</span><span class="p">,</span> <span class="s2">"font"</span><span class="p">,</span> <span class="s2">"format"</span><span class="p">,</span> <span class="s2">"profile"</span><span class="p">,</span> <span class="s2">"renderer"</span><span class="p">,</span>
-                 <span class="s2">"video_backend"</span><span class="p">),</span>
+                 <span class="s2">"renderer3d"</span><span class="p">,</span> <span class="s2">"video_backend"</span><span class="p">),</span>
 <span class="p">}</span>
 <span class="sd">"""The kinds of registry by tag."""</span>
 
@@ -652,6 +653,7 @@
     <span class="s2">"project_preset"</span><span class="p">,</span>
     <span class="s2">"colormap"</span><span class="p">,</span>
     <span class="s2">"renderer"</span><span class="p">,</span>
+    <span class="s2">"renderer3d"</span><span class="p">,</span>
     <span class="s2">"shape"</span><span class="p">,</span>
     <span class="s2">"shape3d"</span><span class="p">,</span>
     <span class="s2">"size"</span><span class="p">,</span>
