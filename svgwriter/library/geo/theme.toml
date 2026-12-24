@@ -114,8 +114,11 @@ stroke = "=alpha(mix({palette.foreground}, #8a5a2b, 0.6), 0.55)"
 stroke-width = 1.0
 
 [roles."map.contour.label"]
-fill = "=alpha(mix({palette.foreground}, #8a5a2b, 0.6), 0.8)"
-stroke = "none"
+fill = "=mix({palette.foreground}, #8a5a2b, 0.2)"
+stroke = "=alpha({palette.background}, 0.85)"
+stroke-width = 2
+stroke-linejoin = "round"
+paint-order = "stroke"
 font-family = "{fonts.family}"
 font-size = 7
 
@@ -140,20 +143,29 @@ stroke-width = 1.5
 
 [roles."map.label"]
 fill = "{palette.foreground}"
-stroke = "none"
+stroke = "=alpha({palette.background}, 0.85)"
+stroke-width = 2.5
+stroke-linejoin = "round"
+paint-order = "stroke"
 font-family = "{fonts.family}"
 font-size = "{fonts.sizes.caption}"
 font-weight = "{fonts.weights.bold}"
 
 [roles."map.text"]
 fill = "{palette.foreground}"
-stroke = "none"
+stroke = "=alpha({palette.background}, 0.85)"
+stroke-width = 2
+stroke-linejoin = "round"
+paint-order = "stroke"
 font-family = "{fonts.family}"
 font-size = 9
 
 [roles."map.attribution"]
-fill = "=mix({palette.foreground}, {palette.background}, 0.55)"
-stroke = "none"
+fill = "{palette.muted}"
+stroke = "=alpha({palette.background}, 0.85)"
+stroke-width = 2
+stroke-linejoin = "round"
+paint-order = "stroke"
 font-family = "{fonts.family}"
 font-size = 8
 

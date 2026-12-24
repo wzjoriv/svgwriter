@@ -182,7 +182,9 @@ doc
 | `map.route`, `map.route.halo`, `map.marker`, `map.label` | routes and their halos; markers and their names |
 | `map.text`, `map.attribution`, `map.furniture`, `map.furniture.light`, `map.panel` | scale bar, legend and credit text; the dark and light blocks of the scale bar and north arrow; the legend's panel |
 
-Untagged data takes the `geo.area`, `geo.line` and `geo.point` roles. A theme file changes any of them
+Map text keeps the contrast of body text against the theme's background and sits on a thin halo of that
+background, so it stays readable over water, parks and relief. Untagged data takes the `geo.area`, `geo.line`
+and `geo.point` roles. A theme file changes any of them
 ([Custom themes](custom-themes.md)), and so does `role=` on `add_layer`:
 
 ```toml
