@@ -105,7 +105,7 @@ class SceneOutput:
         >>> footage = Grow().to_video()  # doctest: +SKIP
         >>> footage.save("grow.mp4")  # doctest: +SKIP
         """
-        return render_video(self.document, fps=fps or self.fps, duration=duration or self.duration,
+        return render_video(self.document, fps=fps or self.fps, duration=duration or self.duration or None,
                             renderer=renderer or self._renderer(), update=self._advance, format=format,
                             encoder=encoder, cache=cache)
 

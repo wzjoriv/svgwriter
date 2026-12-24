@@ -81,24 +81,28 @@ class _Characters(RangeEffects):
         return self.text.glyph_boxes()[self.start:self.stop]
 
     @property
-    def bbox(self) -> BBox | None:
+    def bbox(self) -> BBox:
         """Tight box of these characters in the text's parent coordinates.
 
         Returns
         -------
-        BBox or None
-            ``None`` when the characters have no outline (for example spaces).
+        BBox
+            The box; :attr:`BBox.empty` at the first character's pen position when the characters have
+            no outline (for example spaces).
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.text("Hi", x=0, y=20)[0].bbox is not None
-        True
+        >>> svg.text("Hi", x=0, y=20)[0].bbox.empty, svg.text("a b", x=0, y=20)[1].bbox.empty
+        (False, True)
         """
-        from ...pathdata.data import PathData
+        from ...pathdata.data import BBox, PathData
 
-        data = sum((b.placed(color_glyphs=True) for b in self._boxes()), PathData())
-        return data.transformed(self.text.matrix).bbox if len(data) else None
+        boxes = self._boxes()
+        data = sum((b.placed(color_glyphs=True) for b in boxes), PathData())
+        if len(data):
+            return data.transformed(self.text.matrix).bbox
+        return BBox.empty_at(*self.text.matrix.map(boxes[0].x, boxes[0].y) if boxes else self.text.matrix.map(0.0, 0.0))
 
     def _shift(self, name: str, amount: float) -> None:
         count = len(self.text.characters)

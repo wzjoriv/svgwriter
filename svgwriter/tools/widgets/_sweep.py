@@ -146,7 +146,7 @@ class Sweep(Scene):
         >>> fade.values_at(1.0)
         {'tone': '#808080'}
         """
-        progress = clamp01(seconds / self.duration)  # type: ignore[operator]
+        progress = clamp01(seconds / self.duration)
         if self.ease is not None:
             progress = self.ease(progress)
         return {**self.fixed, **{name: track(progress) for name, track in self.tracks.items()}}
@@ -154,9 +154,9 @@ class Sweep(Scene):
     def _bounds(self, first: Any) -> BBox | None:
         boxes = [first.content_bbox()]
         for index in range(1, BOUNDS_SAMPLES):
-            seconds = self.duration * index / (BOUNDS_SAMPLES - 1)  # type: ignore[operator]
+            seconds = self.duration * index / (BOUNDS_SAMPLES - 1)
             boxes.append(draw(self.function, self.values_at(seconds)).content_bbox())
-        found = [box for box in boxes if box is not None]
+        found = [box for box in boxes if not box.empty]
         if not found:
             return None
         left, top = min(box.x for box in found), min(box.y for box in found)

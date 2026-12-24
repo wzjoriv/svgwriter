@@ -11,7 +11,7 @@ from svgwriter.ops import offset, silhouette
 
 def _box(item: svg.PathData | svg.Element) -> svg.BBox:
     found = item.bbox
-    assert found is not None
+    assert not found.empty
     return found
 
 

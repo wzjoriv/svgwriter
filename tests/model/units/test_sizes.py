@@ -204,4 +204,4 @@ def test_a_size_draws_as_its_page_outline() -> None:
     page = doc.root.find(svg.Rect)
     assert page is not None
     box = page.bbox
-    assert box is not None and box.height > box.width
+    assert not box.empty and box.height > box.width

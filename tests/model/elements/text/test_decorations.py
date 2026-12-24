@@ -19,7 +19,7 @@ def test_underline_bridges_letter_spacing() -> None:
     text = svg.Text("AV", x=5, y=20, font_size=16, letter_spacing=6, decoration="underline")
     boxes = text.glyph_boxes()
     lines = text.run_outlines()[1].bbox
-    assert lines is not None
+    assert not lines.empty
     assert lines.width == pytest.approx(boxes[-1].x + boxes[-1].advance - boxes[0].x)
 
 

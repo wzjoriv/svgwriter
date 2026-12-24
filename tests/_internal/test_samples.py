@@ -15,7 +15,7 @@ REGISTRIES = [svg.registry.shape, svg.registry.path_effect, svg.registry.callout
                          ids=lambda value: value if isinstance(value, str) else value.kind)
 def test_every_preview_draws_something(registry, name: str) -> None:
     box = _registry_sample(registry, name).visual_bbox
-    assert box is not None and box.width > 1 and box.height > 1
+    assert not box.empty and box.width > 1 and box.height > 1
 
 
 def test_entries_without_defaults_declare_samples() -> None:

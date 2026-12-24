@@ -101,12 +101,12 @@ class Stage:
             z += PLANK
         return seams
 
-    def at(self, point: Sequence[float]) -> Vector:
+    def at(self, point: Iterable[float]) -> Vector:
         """Where the world *point* shows in the picture."""
         projected = self.view.project(tuple(float(value) for value in point))
         return vec(projected.x, projected.y)
 
-    def outline(self, points: Iterable[Sequence[float]]) -> list[tuple[float, float]]:
+    def outline(self, points: Iterable[Iterable[float]]) -> list[tuple[float, float]]:
         """The world *points* projected, for a polygon or polyline in the picture."""
         return [(float(p[0]), float(p[1])) for p in (self.at(point) for point in points)]
 

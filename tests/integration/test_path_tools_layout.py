@@ -26,7 +26,7 @@ def test_distributed_group_is_laid_out_by_its_bounds():
     label = svg.text("Dots", font_size=10)
     stack = svg.VStack(label, row, gap=4)
     row_box, label_box, stack_box = row.bbox, label.bbox, stack.bbox
-    assert row_box is not None and label_box is not None and stack_box is not None
+    assert not row_box.empty and not label_box.empty and not stack_box.empty
     assert row_box.y >= label_box.y + label_box.height + 4
     assert stack_box.width == pytest.approx(row_box.width)
 

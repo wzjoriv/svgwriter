@@ -34,7 +34,7 @@ def test_text_without_a_font_size_stacks_at_the_default_size():
     a, b = svg.text("one"), svg.text("two")
     svg.VStack(a, b, gap=2)
     a_box, b_box = a.bbox, b.bbox
-    assert a_box is not None and b_box is not None
+    assert not a_box.empty and not b_box.empty
     assert b_box.y > a_box.y + a_box.height
 
 
@@ -43,7 +43,7 @@ def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
     bar = stack[2]
     before = bar.bbox
-    assert before is not None
+    assert not before.empty
     doc.theme = theme
     text = doc.to_string()
     assert theme.palette.surface.hex in text
@@ -82,5 +82,5 @@ def test_bounds_before_output_agree_with_the_output():
     assert title.bbox.height > height
     written = svg.io.parse(doc.to_string()).find(svg.Rect)
     box = stack.box.bbox
-    assert box is not None
+    assert not box.empty
     assert (float(written.get("width")), float(written.get("height"))) == pytest.approx((box.width, box.height), abs=1e-3)

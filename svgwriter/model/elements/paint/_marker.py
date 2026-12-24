@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal
 
+from ...._internal._boxes import measured_box
 from .._behavior import (
     CoreAttributes,
     ExternalResourcesAttribute,
@@ -156,7 +157,7 @@ class Marker(
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -274,7 +275,7 @@ class Marker(
             raise ValueError(f"a marker's size is a positive number of stroke widths, got {size!r}")
         box = None
         for child in self.children:
-            part = getattr(child, "visual_bbox", None)
+            part = measured_box(getattr(child, "visual_bbox", None))
             if part is not None:
                 box = part if box is None else box.union(part)
         if box is None or box.width <= 0 or box.height <= 0:

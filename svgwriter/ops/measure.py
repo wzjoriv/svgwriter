@@ -51,7 +51,7 @@ def exact_bbox(item: Geometry) -> BBox:
     Returns
     -------
     BBox
-        The smallest axis-aligned box around the outline.
+        The smallest axis-aligned box around the outline; :attr:`BBox.empty` at the origin for an empty one.
 
     Examples
     --------
@@ -59,8 +59,12 @@ def exact_bbox(item: Geometry) -> BBox:
     >>> box = exact_bbox("M0 0 L10 20")
     >>> (box.width, box.height)
     (10.0, 20.0)
+    >>> exact_bbox("").empty
+    True
     """
     path = _skia_path(item)
+    if path.countPoints() == 0:
+        return BBox.empty_at()
     rect = path.computeTightBounds()
     return BBox(rect.left(), rect.top(), rect.width(), rect.height())
 

@@ -58,6 +58,6 @@ def model_data(view: View3D) -> dict[str, Any]:
               "ortho": None if perspective else float(getattr(camera, "height", 1.0)),
               "near": camera.near, "far": camera.far, "light": view._options.get("light"), "key": list(KEY_LIGHT),
               "size": [float(value) for value in view._size],
-              "corners": None if box is None else [list(map(float, box.low)), list(map(float, box.high))],
+              "corners": None if box.empty else [list(map(float, box.low)), list(map(float, box.high))],
               "backed": isinstance(first, Rect) and str(first.get("fill", "none")) != "none"}
     return {"glb": glb, "viewer": viewer}

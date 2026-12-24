@@ -35,11 +35,11 @@ class ViewportPlacement(Points, _Host):
 
     if TYPE_CHECKING:
         @property
-        def bbox(self) -> BBox | None: ...
+        def bbox(self) -> BBox: ...
 
     def _named_point(self, name: str) -> Point:
         box = self.bbox
-        if box is None:
+        if box.empty:
             raise unsized_error(self, f", so it has no {name!r} point")
         return Point(*box.point(name))
 
@@ -54,7 +54,7 @@ class ViewportPlacement(Points, _Host):
 
     def _edge(self, side: str) -> float:
         box = self.bbox
-        if box is None:
+        if box.empty:
             raise unsized_error(self, f", so it has no {side} edge")
         return {"left": box.x, "top": box.y, "right": box.x + box.width, "bottom": box.y + box.height}[side]
 

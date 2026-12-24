@@ -42,5 +42,5 @@ def kept(node: scene3d.Node) -> MeshSource:
 def bbox(node: scene3d.Node) -> scene3d.BBox3D:
     """Return the box of *node* in world space, checked to be there."""
     box = node.world_bbox
-    assert box is not None
+    assert not box.empty
     return box

@@ -125,7 +125,7 @@ def kept_images(documents: Iterable[Document], *, ink_only: bool = False) -> dic
     kept: dict[bytes, Any] = {}
     for document in documents:
         for element in document.root.iter():
-            pixels = element.pixels if isinstance(element, Image) else None
+            pixels = element.pixels if isinstance(element, Image) and element.has_pixels else None
             if pixels is None:
                 continue
             space = pixels.color.space

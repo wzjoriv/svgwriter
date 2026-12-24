@@ -106,7 +106,9 @@ class _Anchor:
 class BBox3D(NamedTuple):
     """An axis-aligned 3D box: its lowest corner and its size.
 
-    A named tuple, so it unpacks as ``x, y, z, width, height, depth``. Its 27 named points (corners, edge
+    A named tuple, so it unpacks as ``x, y, z, width, height, depth``. A node that shows nothing has an
+    *empty* box at its origin: zero size, :attr:`empty` true and a false truth value; unions skip it.
+    Its 27 named points (corners, edge
     middles, face middles and the center) read as properties named ``vertical_horizontal_depth``:
     ``top_left_front``, ``bottom_center_back``...; the nine 2D names without a depth (``top_center``,
     ``center_left``, ``center``) are at middle depth, as in a 2D box seen from the front.
@@ -140,6 +142,36 @@ class BBox3D(NamedTuple):
     height: float
     depth: float
 
+    _empty = False
+
+    @classmethod
+    def empty_at(cls, x: float = 0.0, y: float = 0.0, z: float = 0.0) -> BBox3D:
+        """An empty box at a point: what a node that shows nothing reports.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> box = scene3d.BBox3D.empty_at(1, 2, 3)
+        >>> box.empty, box.size, bool(box)
+        (True, (0.0, 0.0, 0.0), False)
+        """
+        return _EmptyBBox3D(float(x), float(y), float(z), 0.0, 0.0, 0.0)
+
+    @property
+    def empty(self) -> bool:
+        """Whether nothing was measured: the node shows no mesh, so the box only marks its origin.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Group3D().bbox.empty, scene3d.box().bbox.empty
+        (True, False)
+        """
+        return self._empty
+
+    def __bool__(self) -> bool:
+        return not self._empty
+
     @classmethod
     def from_points(cls, points: Iterable[Point3DLike]) -> BBox3D:
         """The smallest box around *points*.
@@ -152,7 +184,7 @@ class BBox3D(NamedTuple):
         Returns
         -------
         BBox3D
-            The box; an empty input gives a zero box at the origin.
+            The box; an empty input gives an empty box at the origin.
 
         Examples
         --------
@@ -164,7 +196,7 @@ class BBox3D(NamedTuple):
 
         array = np.asarray(list(points) if not isinstance(points, np.ndarray) else points, dtype=float).reshape(-1, 3)
         if not len(array):
-            return cls(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+            return BBox3D.empty_at()
         return cls.from_corners(array.min(axis=0), array.max(axis=0))
 
     @classmethod
@@ -281,15 +313,19 @@ class BBox3D(NamedTuple):
         return Point3D(*(a + share * span + 0.0 for a, span, share in zip(low, size, shares, strict=True)))
 
     def union(self, *others: BBox3D) -> BBox3D:
-        """The smallest box around this one and *others*.
+        """The smallest box around this one and *others*; empty boxes add nothing.
 
         Examples
         --------
         >>> from svgwriter import scene3d
         >>> scene3d.BBox3D(0, 0, 0, 1, 1, 1).union(scene3d.BBox3D(2, 0, 0, 1, 1, 1)).width
         3.0
+        >>> scene3d.BBox3D(2, 0, 0, 1, 1, 1).union(scene3d.BBox3D.empty_at()).x
+        2
         """
-        boxes = (self, *others)
+        boxes = tuple(box for box in (self, *others) if not box.empty)
+        if len(boxes) <= 1:
+            return boxes[0] if boxes else self
         return BBox3D.from_corners(tuple(min(box.low[i] for box in boxes) for i in range(3)),  # type: ignore[arg-type]
                                    tuple(max(box.high[i] for box in boxes) for i in range(3)))
 
@@ -378,6 +414,23 @@ def anchor_shares(name: str) -> tuple[float, float, float]:
         seen.add(axis)
         shares[axis] = share
     return (shares[0], shares[1], shares[2])
+
+
+class _EmptyBBox3D(BBox3D):
+    """The box of a node that shows nothing: zero size at its origin (``BBox3D.empty_at``)."""
+
+    __slots__ = ()
+
+    _empty = True
+
+    def __repr__(self) -> str:
+        return f"BBox3D.empty_at({self.x!r}, {self.y!r}, {self.z!r})"
+
+    def __reduce__(self) -> Any:
+        return BBox3D.empty_at, (self.x, self.y, self.z)
+
+    def _replace(self, **fields: float) -> BBox3D:
+        return BBox3D(*self)._replace(**fields)
 
 
 def _places(where: tuple[str | float, ...]) -> tuple[float, float, float]:

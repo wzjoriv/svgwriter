@@ -193,6 +193,21 @@ class TestErrors:
         with pytest.raises(ProjectError, match="main.py has no 'build'"):
             project.build()
 
+    def test_a_main_imported_elsewhere_does_not_stand_in(self, tmp_path: Path,
+                                                         monkeypatch: pytest.MonkeyPatch) -> None:
+        import sys
+        import types
+
+        elsewhere = types.ModuleType("main")
+        elsewhere.__file__ = str(tmp_path / "other" / "main.py")
+        elsewhere.build = lambda doc: doc  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "main", elsewhere)
+        project = svg.Project.new(tmp_path / "broken")
+        (project.root / "main.py").unlink()
+        with pytest.raises(ProjectError, match="no module 'main'"):
+            project.build()
+        assert sys.modules["main"] is elsewhere
+
     def test_entry_of_the_wrong_kind(self, tmp_path: Path) -> None:
         project = svg.Project.new(tmp_path / "odd")
         (project.root / "main.py").write_text("build = 42\n", encoding="utf-8")

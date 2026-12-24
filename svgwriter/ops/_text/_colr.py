@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._backend import lazy_backend
+from ..._internal._boxes import measured_box
 from ..._internal._typography._color_constants import (
     FOREGROUND_INDEX,
     FULL_TURN,
@@ -246,7 +247,7 @@ class _Painter:
         spread = SPREADS.get(int(paint.ColorLine.Extend), "pad")
         place = self.frame @ space
         inverse = place.inverse()
-        box = region.bbox
+        box = measured_box(region.bbox)
         corners = [] if box is None else [inverse.map(x, y) for x in (box.x, box.x + box.width)
                                           for y in (box.y, box.y + box.height)]
         reach = 2 * max((math.hypot(p.x - paint.centerX, p.y - paint.centerY) for p in corners), default=1.0) + 1

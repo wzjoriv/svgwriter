@@ -39,7 +39,7 @@ def test_the_cut_line_is_one_edge_around_the_whole_sticker(parts, palette, row: 
     sticker = parts.sticker(row["character"], palette, row["caption"], border=9)
     assert len(sticker.cut.subpaths()) == 1
     art, cut = svg.ops.silhouette(sticker.art).bbox, sticker.cut.bbox
-    assert art is not None and cut is not None
+    assert not art.empty and not cut.empty
     assert cut.x == pytest.approx(art.x - 9, abs=0.1) and cut.y == pytest.approx(art.y - 9, abs=0.1)
     assert cut.width == pytest.approx(art.width + 18, abs=0.1)
     assert cut.height == pytest.approx(art.height + 18, abs=0.1)

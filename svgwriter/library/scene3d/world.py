@@ -301,7 +301,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
         return matrix
 
     @property
-    def bbox(self) -> BBox3D | None:
+    def bbox(self) -> BBox3D:
         """The smallest box around the node's visible meshes, in its parent's coordinates.
 
         The box includes the node's transform and, inside a layout such as :class:`~svgwriter.scene3d.Stack3D`,
@@ -310,8 +310,8 @@ class Node(NodeMoves, NodePlacement, Pictured):
 
         Returns
         -------
-        BBox3D or None
-            The box, or None when nothing visible is at or below the node.
+        BBox3D
+            The box; :attr:`BBox3D.empty` at the node's origin when nothing visible is at or below it.
 
         See Also
         --------
@@ -325,14 +325,15 @@ class Node(NodeMoves, NodePlacement, Pictured):
         BBox3D(x=-1.0, y=0.0, z=-0.5, width=2.0, height=1.0, depth=1.0)
         >>> crate.bbox.top_center
         Point3D(x=0.0, y=1.0, z=0.0)
-        >>> scene3d.Group3D().bbox is None
-        True
+        >>> scene3d.Group3D().translate(1, 0, 0).bbox
+        BBox3D.empty_at(1.0, 0.0, 0.0)
         """
         slot = None if self.parent is None else self.parent._slot(self)
-        return _box(mesh_points(self, np.eye(4) if slot is None else slot))
+        placed = np.eye(4) if slot is None else slot
+        return _box(mesh_points(self, placed), placed @ np.asarray(self.t))
 
     @property
-    def world_bbox(self) -> BBox3D | None:
+    def world_bbox(self) -> BBox3D:
         """The smallest box around the node's visible meshes, in world coordinates.
 
         :attr:`bbox` is in the parent's coordinates; this one follows every ancestor's transform and
@@ -340,8 +341,8 @@ class Node(NodeMoves, NodePlacement, Pictured):
 
         Returns
         -------
-        BBox3D or None
-            The box, or None when nothing visible is at or below the node.
+        BBox3D
+            The box; :attr:`BBox3D.empty` at the node's origin when nothing visible is at or below it.
 
         Examples
         --------
@@ -358,11 +359,12 @@ class Node(NodeMoves, NodePlacement, Pictured):
             return self.bbox
         slot = parent._slot(self)
         base = np.asarray(parent.world_matrix)
-        return _box(mesh_points(self, base if slot is None else base @ slot))
+        placed = base if slot is None else base @ slot
+        return _box(mesh_points(self, placed), placed @ np.asarray(self.t))
 
-    def _local_bbox(self) -> BBox3D | None:
+    def _local_bbox(self) -> BBox3D:
         """The box in the node's own coordinates, before its transform."""
-        return _box(mesh_points(self, np.linalg.inv(np.asarray(self.t))))
+        return _box(mesh_points(self, np.linalg.inv(np.asarray(self.t))), np.eye(4))
 
     def clone(self: N) -> N:
         """A copy of the node and everything below it, with no parent.
@@ -566,8 +568,11 @@ def mesh_points(node: Node, matrix: np.ndarray) -> np.ndarray | None:
     return np.concatenate(clouds) if clouds else None
 
 
-def _box(points: np.ndarray | None) -> BBox3D | None:
-    return None if points is None else BBox3D.from_corners(points.min(axis=0), points.max(axis=0))
+def _box(points: np.ndarray | None, origin: np.ndarray) -> BBox3D:
+    """The box around *points*; without points, the empty box where *origin* (a 4x4 matrix) puts the node's origin."""
+    if points is None:
+        return BBox3D.empty_at(*(float(v) for v in origin[:3, 3] / origin[3, 3]))
+    return BBox3D.from_corners(points.min(axis=0), points.max(axis=0))
 
 
 _RENAMED: Final = {"bounds": "bbox (a BBox3D)", "world_bounds": "world_bbox (a BBox3D)",

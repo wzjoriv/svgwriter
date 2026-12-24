@@ -46,7 +46,7 @@ def test_missing_and_remote_links_are_skipped_and_document_unchanged(tmp_path) -
     doc = svg.Document.open(tmp_path / "doc.svg")
     assert doc.rasterize()[..., 3].max() == 0
     remote = svg.Document.from_string(page("https://example.org/x.png"))
-    assert remote.rasterize()[..., 3].max() == 0 and remote.root.find(svg.Image).pixels is None
+    assert remote.rasterize()[..., 3].max() == 0 and not remote.root.find(svg.Image).has_pixels
 
 
 def test_links_relative_to_cwd_for_documents_built_in_code(tmp_path, monkeypatch) -> None:
@@ -54,7 +54,7 @@ def test_links_relative_to_cwd_for_documents_built_in_code(tmp_path, monkeypatch
     monkeypatch.chdir(tmp_path)
     doc = svg.Document(8, 8)
     doc.add(svg.Image("c.png", 0, 0, 8, 8))
-    assert doc.rasterize()[4, 4, 3] == pytest.approx(1) and doc[0].pixels is None
+    assert doc.rasterize()[4, 4, 3] == pytest.approx(1) and not doc[0].has_pixels
 
 
 def test_percentage_image_size_fills_the_viewport(tmp_path) -> None:

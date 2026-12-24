@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
+from ._boxes import measured_box
 from ._constants import MARKABLE
 
 if TYPE_CHECKING:
@@ -355,11 +356,11 @@ def clipped_box(element: Element, box: BBox | None) -> BBox | None:
     region = resolve(element, element.attributes["clip-path"])
     if region is None or region.tag != "clipPath":
         return box
-    clip = region.bbox  # type: ignore[attr-defined]
+    clip = measured_box(region.bbox)  # type: ignore[attr-defined]
     if clip is None:
         return type(box)(box.x, box.y, 0.0, 0.0)
     if str(region.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox":
-        own = element.local_bbox  # type: ignore[attr-defined]
+        own = measured_box(element.local_bbox)  # type: ignore[attr-defined]
         if own is None:
             return box
         clip = type(box)(own.x + clip.x * own.width, own.y + clip.y * own.height, clip.width * own.width,

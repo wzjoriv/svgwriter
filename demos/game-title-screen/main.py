@@ -58,7 +58,7 @@ def effect_choice(label: str) -> svg.widgets.Dropdown:
 def title_screen(doc: svg.Document, *, title: str = "Ember Keep", first: str = "fire", second: str = "metal",
                  banner: str = "#c0392b") -> svg.Document:
     """Draw the scene, the title with an effect on each word, the menu with the knight, and the prompt."""
-    width, height = doc.width - 2 * INSET, doc.height - 2 * INSET
+    width, height = doc.view_box.width - 2 * INSET, doc.view_box.height - 2 * INSET
     doc.background = True
     grass = snap(height * GRASS, 4)
     doc += scene(width, height, grass).translate(INSET, INSET)
@@ -66,7 +66,7 @@ def title_screen(doc: svg.Document, *, title: str = "Ember Keep", first: str = "
     block = svg.VStack(ui.title(title, first=first, second=second, tagline="One knight. One banner. One long night."),
                        window, ui.prompt(), gap=30, align="center", sizing="geometry")
     doc += block
-    block.place(doc.width / 2, doc.height / 2, at="center")
+    block.place(doc.view_box.width / 2, doc.view_box.height / 2, at="center")
     frame = svg.rect(INSET, INSET, width, height)
     knight = doc.add(sprites.knight(banner)).left_of(window, gap=28, keep=True)
     knight.place(knight.bbox.center.x, frame.y + grass + 4, at="bottom_center")

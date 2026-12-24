@@ -8,6 +8,7 @@ import math
 from numbers import Real
 from typing import TYPE_CHECKING, Any, Literal
 
+from ...._internal._boxes import measured_box
 from ...._internal._constants import MATRIX_3D
 from ...._internal._page import split_length
 from ...transform.matrix import Matrix, Point
@@ -50,7 +51,7 @@ def fitted_box(box: Any, current: Any, mode: str, at: str, padding: PaddingLike 
         target = box
     elif _is_document(box):
         target = _area(box)
-    elif (bbox := getattr(box, "bbox", None)) is not None:
+    elif (bbox := measured_box(getattr(box, "bbox", None))) is not None:
         target = bbox
     else:
         raise TypeError(f"fit() takes a BBox, a ViewBox, a document, an element or (width, height), not "
@@ -145,7 +146,7 @@ class TransformMethods(SpaceMethods, _Host):
         """Translate by split lengths ``(now, deferred)`` (see ``split_length``)."""
         return self._compose(Matrix.translate(x[0], y[0]), False, pivot=False, late=(x[1], y[1]))
 
-    def translate(self, dx: float, dy: float = 0.0, *, local: bool = False) -> Self:
+    def translate(self, dx: LengthLike, dy: LengthLike = 0.0, *, local: bool = False) -> Self:
         """Move by ``(dx, dy)`` and return ``self``.
 
         The offset is added to the transform, in the parent frame unless *local*.
@@ -407,7 +408,7 @@ class TransformMethods(SpaceMethods, _Host):
         BBox(x=20.0, y=10.0, width=160.0, height=80.0)
         """
         current = self.bbox  # type: ignore[attr-defined]
-        if current is None:
+        if current.empty:
             from ._viewport import unsized_error
 
             raise unsized_error(self, " to fit")  # type: ignore[arg-type]
@@ -585,11 +586,11 @@ class TransformMethods(SpaceMethods, _Host):
     def __itruediv__(self, divisor: float | tuple[float, float]) -> Self:
         return self._transformed_by("/", divisor, in_place=True)
 
-    def __matmul__(self, operand: TransformLike | float) -> Self:
+    def __matmul__(self, operand: TransformLike | float | Angle) -> Self:
         """``el @ degrees`` rotates a copy about the anchor; ``el @ M`` applies *M* in the local frame."""
         return self._transformed_by("@", operand, in_place=False)
 
-    def __imatmul__(self, operand: TransformLike | float) -> Self:
+    def __imatmul__(self, operand: TransformLike | float | Angle) -> Self:
         return self._transformed_by("@", operand, in_place=True)
 
     def __rmatmul__(self, transform: TransformLike) -> Self:

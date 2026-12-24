@@ -107,7 +107,7 @@ def test_models_read_back_as_model3d_seen_the_same_way(name: str) -> None:
     assert _fov(found) == pytest.approx(40, abs=1e-3)
     assert np.allclose(found.camera.position, camera.position, atol=1e-4)
     assert np.allclose(found.camera.target, camera.target, atol=1e-4)
-    assert found.bbox is not None and model.bbox is not None
+    assert not found.bbox.empty and not model.bbox.empty
     assert np.allclose(tuple(found.bbox), tuple(model.bbox), atol=0.5)
 
 

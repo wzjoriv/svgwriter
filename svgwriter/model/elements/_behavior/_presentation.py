@@ -147,7 +147,7 @@ class StyleKeywords(PresentationKeywords, total=False):
     stroke_linecap: LineCap | None
     stroke_linejoin: LineJoin | None
     stroke_miterlimit: float | None
-    stroke_dasharray: Sequence[float] | str | None
+    stroke_dasharray: float | Sequence[float] | str | None
     stroke_dashoffset: LengthLike | None
     opacity: Opacity | None
     display: Display | None

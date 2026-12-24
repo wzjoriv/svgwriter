@@ -196,7 +196,7 @@ def character(name: str, palette: Palette) -> svg.Group:
     return drawn.place(ORIGIN, at="center")
 
 
-def _lit(shape: svg.Element, colors: PaletteGroup) -> svg.Group:
+def _lit(shape: svg.elements.Shape, colors: PaletteGroup) -> svg.Group:
     """*shape* in the group of *colors* of a character, lit from :data:`LIGHT`: filled with their ``base``; the
     part of it a copy moved toward the light leaves uncovered is its ``shade``, and a thin band just inside the
     edge that faces the light, what one copy moved away from the light keeps of another moved further, is its

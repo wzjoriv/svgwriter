@@ -144,7 +144,7 @@ class TestPathOperators:
     def test_arc_bbox_survives_rotation(self) -> None:
         d = PathData("M0 0 A10 5 0 0 1 20 0")
         box = (Transform.rotate(90) @ d).bbox
-        assert box is not None and math.isclose(box.height, 20, abs_tol=1e-6) and math.isclose(box.width, 5, abs_tol=0.1)
+        assert not box.empty and math.isclose(box.height, 20, abs_tol=1e-6) and math.isclose(box.width, 5, abs_tol=0.1)
 
     def test_transform_handles_every_command(self) -> None:
         d = PathData("M0 0 h1 v1 c1 1 2 2 3 3 s1 1 2 2 q1 1 2 2 t1 1 a1 1 0 0 1 1 1 z")

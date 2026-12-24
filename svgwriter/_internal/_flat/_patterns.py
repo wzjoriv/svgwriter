@@ -7,6 +7,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
+from .._boxes import measured_box
+
 if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.pathdata.data import PathData
@@ -40,7 +42,7 @@ def _expand_patterns(root: Element) -> None:
         pattern = resolve(leaf, fill) if fill is not None and "url(" in str(fill) else None
         if not isinstance(pattern, Pattern) or not isinstance(leaf, PathOperand):
             continue
-        box = leaf.local_bbox
+        box = measured_box(leaf.local_bbox)
         if box is None:
             continue
         try:

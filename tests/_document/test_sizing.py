@@ -8,9 +8,8 @@ THEMES = svg.themes.list()
 
 
 def page(doc: svg.Document) -> svg.Rect:
-    rect = doc.background
-    assert rect is not None
-    return rect
+    assert doc.has_background
+    return doc.background
 
 
 def _rgb(theme: str, scheme: str | None = None) -> tuple[float, float, float]:
@@ -60,7 +59,7 @@ def test_an_auto_sized_page_gets_a_background_the_size_of_its_content() -> None:
 
 def test_an_empty_auto_sized_page_waits_for_content() -> None:
     doc = svg.Document(background=True)
-    assert doc.background is not None
+    assert doc.has_background
     doc.circle(0, 0, 5)
     assert page(doc).bbox == (-5, -5, 10, 10)
 
@@ -97,7 +96,31 @@ def test_reassigning_restyles_the_same_rect_and_none_removes_it() -> None:
     doc.background = "surface"
     assert rect.classes == ["page", "role-surface"] and rect.fill is None
     doc.background = False
-    assert doc.background is None and "data-svgwriter-background" not in doc.to_string()
+    assert not doc.has_background and "data-svgwriter-background" not in doc.to_string()
+
+
+def test_an_off_background_is_the_undrawn_page_box_and_keeps_its_style() -> None:
+    doc = svg.Document(100, 50)
+    spare = doc.background
+    assert not doc.has_background and spare.parent is None
+    assert spare.bbox == (0, 0, 100, 50) and spare.bottom_center == (50, 50)
+    spare.rx = 12
+    doc.width = 200
+    assert doc.background is spare and spare.bbox == (0, 0, 200, 50)
+    assert "data-svgwriter-background" not in doc.to_string() and len(doc.root) == len(svg.Document(200, 50).root)
+    doc.background = "white"
+    assert doc.has_background and page(doc) is spare and spare.rx == 12 and str(spare.fill) == "white"
+    doc.background = None
+    doc.background = True
+    assert page(doc) is spare and spare.rx == 12 and spare.classes == ["role-background"]
+
+
+def test_a_clone_keeps_an_off_background_apart() -> None:
+    doc = svg.Document(100, 50)
+    doc.background.rx = 4
+    twin = doc.clone()
+    twin.background = True
+    assert twin.background.rx == 4 and twin.background is not doc.background and not doc.has_background
 
 
 def test_the_background_is_drawn_first_but_is_not_content() -> None:
@@ -118,7 +141,7 @@ def test_the_background_comes_back_on_reopen(tmp_path, fmt) -> None:
     path = tmp_path / f"card.{fmt}"
     doc.save(path)
     again = svg.Document.open(path)
-    assert again.background is not None and page(again).rx == 8
+    assert again.has_background and page(again).rx == 8
     assert page(again).classes == ["role-background"] and len(again) == 1
     again.width = 240
     assert page(again).bbox == (0, 0, 240, 80)

@@ -153,6 +153,14 @@ if TYPE_CHECKING:
 
     def _joining(cls: Callable[P, R]) -> _Joining[P, R]: ...
 
+    class _Settable(Protocol[P, R]):
+        """A shortcut named like an SVG attribute: called, it adds the element; assigned, it sets the attribute."""
+
+        def __get__(self, owner: Any, owner_type: type | None = None) -> Callable[P, R]: ...
+        def __set__(self, owner: Any, value: str | Element | None) -> None: ...
+
+    def _settable(cls: Callable[P, R]) -> _Settable[P, R]: ...
+
 
 class ElementFactory:
     """Shortcut methods shared by :class:`~svgwriter.Document` and containers.
@@ -282,10 +290,10 @@ class ElementFactory:
         linear_gradient = _typed(LinearGradient)
         radial_gradient = _typed(RadialGradient)
         pattern = _typed(Pattern)
-        clip_path = _typed(ClipPath)
-        mask = _typed(Mask)
+        clip_path = _settable(ClipPath)
+        mask = _settable(Mask)
         marker = _typed(Marker)
-        filter = _typed(Filter)
+        filter = _settable(Filter)
         symbol = _typed(Symbol)
     else:
         for _name, (_module, _cls) in PLACED.items():

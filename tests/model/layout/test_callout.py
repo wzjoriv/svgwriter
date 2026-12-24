@@ -82,7 +82,7 @@ def test_every_preset_is_listed() -> None:
 def test_every_preset_reaches_its_tail(shape: str, tail: tuple[float, float]) -> None:
     bubble = svg.paths.callout(0, 0, 110, 45, tail=tail, shape=shape)
     box = bubble.bbox
-    assert box is not None
+    assert not box.empty
     assert box.x <= tail[0] + 1 and box.y <= tail[1] + 1
     assert box.x + box.width >= tail[0] - 1 and box.y + box.height >= tail[1] - 1
 
@@ -193,7 +193,7 @@ class TestCalloutTarget:
 def test_tail_takes_a_point_like_the_paths_callout() -> None:
     say = svg.Callout("Point", tail=(-30, 60), stroke="#334155")
     bubble = say.parts.bubble.bbox
-    assert bubble is not None
+    assert not bubble.empty
     assert (bubble.x, bubble.y + bubble.height) == (-30, 60)
     width, height = say._size
     assert say.parts.bubble.d == svg.paths.callout(0, 0, width, height, tail=(-30, 60)).d

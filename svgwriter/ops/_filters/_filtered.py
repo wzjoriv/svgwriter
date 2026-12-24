@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._backend import lazy_backend, supports
+from ..._internal._boxes import measured_box
 from ..._internal._constants import LINEAR_RGB, NONE, OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import (
@@ -84,7 +85,7 @@ def _embeds_image(element: Element) -> bool:
     """Whether *element* is or holds an embedded image, which skia's SVG renderer cannot draw."""
     from ...model.elements.structure import Image
 
-    return any(isinstance(node, Image) and node.pixels is not None for node in element.iter())
+    return any(isinstance(node, Image) and node.has_pixels for node in element.iter())
 
 
 def _image_masked(element: Element) -> bool:
@@ -135,7 +136,7 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
     for run, item in layers(element, needs_engine):
         if run:
             paint_svg(canvas, layer_markup(root, wrap, hidden(root, run, atomic=needs_engine)), width, height)
-        if isinstance(item, Image) and item.pixels is not None:
+        if isinstance(item, Image) and item.has_pixels:
             draw_image(canvas, item, root, view)
         elif item is not None and needs_engine(item):
             draw_filtered(canvas, item, root, wrap, size, view)
@@ -152,7 +153,7 @@ def _paint_items(canvas: skia.Canvas, root: Element, items: list[Element], wrap:
     run: list[Element] = []
     for item in [*items, None]:
         special = item is None or needs_engine(item) or isinstance(item, Text) or (
-            isinstance(item, Image) and item.pixels is not None)
+            isinstance(item, Image) and item.has_pixels)
         if not special:
             run.append(item)  # type: ignore[arg-type]
             continue
@@ -233,7 +234,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         return
     matrix = view @ ancestry(element, root)[0]
     try:
-        box = getattr(element, "local_bbox", None)
+        box = measured_box(getattr(element, "local_bbox", None))
     except (TypeError, ValueError):
         box = None
     viewport = viewport_extent(element)

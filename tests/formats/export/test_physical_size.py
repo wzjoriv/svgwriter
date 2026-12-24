@@ -37,14 +37,17 @@ def test_a_letter_document_is_a_letter_pdf_page():
 def test_every_pdf_page_keeps_its_own_size_and_a_valid_xref_table():
     data = svg.Document.export_all([a4(), svg.Document(8.5 * svg.inch, 11 * svg.inch), a4()], "pdf")
     assert media_boxes(data) == [pytest.approx(A4_PT, abs=0.01), pytest.approx(LETTER_PT), pytest.approx(A4_PT, abs=0.01)]
-    assert int(re.search(rb"startxref\s+(\d+)", data).group(1)) == data.rfind(b"\nxref") + 1
+    startxref = re.search(rb"startxref\s+(\d+)", data)
+    assert startxref and int(startxref.group(1)) == data.rfind(b"\nxref") + 1
     for offset in re.findall(rb"(?m)^(\d{10}) \d{5} n", data):
         assert re.match(rb"\d+ 0 obj", data[int(offset):])
 
 
 def test_an_a4_eps_has_an_a4_bounding_box():
     text = a4().export("eps").decode()
-    width, height = map(float, re.search(r"%%HiResBoundingBox: 0 0 ([\d.]+) ([\d.]+)", text).groups())
+    box = re.search(r"%%HiResBoundingBox: 0 0 ([\d.]+) ([\d.]+)", text)
+    assert box
+    width, height = map(float, box.groups())
     assert (width, height) == pytest.approx(A4_PT, abs=0.01)
     assert "%%BoundingBox: 0 0 596 842" in text
 

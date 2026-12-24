@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..._internal._boxes import measured_box
 from ..._internal._lazy import lazy_numpy
 from ..pathdata.data import BBox, PathData
 from ._constants import HALF
@@ -67,7 +68,7 @@ class ItemMeasures:
     def _item_boxes(self) -> np.ndarray | None:
         if self._kind.boxes is not None:
             return self._kind.boxes(self._geometry())
-        found = [getattr(shape, "bbox", None) for shape in self.shapes] if self._kind is INSTANCES else []
+        found = [measured_box(getattr(shape, "bbox", None)) for shape in self.shapes] if self._kind is INSTANCES else []
         boxes = [box for box in found if box is not None]
         if not boxes or len(boxes) < len(found):
             return None
@@ -91,7 +92,7 @@ class ItemMeasures:
             return super()._local_bbox()  # type: ignore[misc, no-any-return]
         boxes = self._item_boxes()
         if boxes is None:
-            return self.clone().expand().local_bbox  # type: ignore[attr-defined, no-any-return]
+            return measured_box(self.clone().expand().local_bbox)  # type: ignore[attr-defined]
         m = self._matrices()  # type: ignore[attr-defined]
         xs = np.stack([boxes[:, 0], boxes[:, 2], boxes[:, 2], boxes[:, 0]], axis=1)
         ys = np.stack([boxes[:, 1], boxes[:, 1], boxes[:, 3], boxes[:, 3]], axis=1)

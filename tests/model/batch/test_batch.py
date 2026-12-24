@@ -193,7 +193,7 @@ def test_clones_share_nothing_mutable():
 
 def test_empty_batch():
     batch = svg.batch.circles([], [], 1)
-    assert len(batch) == 0 and batch.bbox is None
+    assert len(batch) == 0 and batch.bbox.empty
     assert batch.to_string(pretty=False, xml_declaration=False) == "<g/>"
 
 

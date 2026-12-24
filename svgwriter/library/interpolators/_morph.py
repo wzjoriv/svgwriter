@@ -108,7 +108,7 @@ def _correspond(a: PathData, b: PathData) -> list[Pair]:
 def _contours(data: PathData) -> list[tuple[np.ndarray, bool, str]]:
     """Flattened subpaths with a role (``outer``, ``hole`` or ``open``), closed ones wound by role."""
     box = data.bbox
-    size = math.hypot(box.width, box.height) if box is not None else 1.0
+    size = math.hypot(box.width, box.height) if not box.empty else 1.0
     raw = [(np.array(points, dtype=float), closed) for points, closed in polylines(data, MORPH_FLATNESS * (size or 1))]
     rings = [p[:-1] if closed and len(p) > 1 and np.allclose(p[0], p[-1]) else p for p, closed in raw]
     result: list[tuple[np.ndarray, bool, str]] = []

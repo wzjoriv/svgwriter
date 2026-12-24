@@ -7,7 +7,7 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ...._internal._boxes import cached_box, cached_shape_box, shape_bounded
+from ...._internal._boxes import cached_box, cached_shape_box, measured_box, shape_bounded
 from ...._internal._constants import MATRIX_3D
 from ...._internal._generation import moved
 from ...._internal._lazy import lazy_numpy
@@ -87,7 +87,7 @@ def children_bbox(element: Element) -> BBox | None:
         if isinstance(child, str):
             continue
         if isinstance(child, Transformable):
-            box = child.bbox
+            box = measured_box(child.bbox)
         elif child.tag == "svg":
             box = positioned_bbox(child)
         else:
@@ -190,26 +190,28 @@ class Transformable(Placement, TransformMethods, Element):
         self.matrix = value
 
     @property
-    def local_bbox(self) -> BBox | None:
-        """Bounding box in local coordinates (before :attr:`t`), if known.
+    def local_bbox(self) -> BBox:
+        """Bounding box in local coordinates (before :attr:`t`).
 
         Kept until anything changes, so repeated reads cost nothing.
 
         Returns
         -------
-        BBox or None
-            The box, or None when the element has no known extent.
+        BBox
+            The box; :attr:`BBox.empty` at the local origin when the element has no extent.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.rect(1, 2, 3, 4).local_bbox
         BBox(x=1.0, y=2.0, width=3.0, height=4.0)
+        >>> svg.group().local_bbox.empty
+        True
         """
-        if shape_bounded(self):
-            return cached_shape_box(self, "local", self._local_bbox)
-        return cached_box(self, "local", self._local_bbox)
+        box = (cached_shape_box(self, "local", self._local_bbox) if shape_bounded(self)
+               else cached_box(self, "local", self._local_bbox))
+        return box if box is not None else BBox.empty_at()
 
     def _local_bbox(self) -> BBox | None:
-        """Compute :attr:`local_bbox`; subclasses with an extent override this."""
+        """Compute :attr:`local_bbox`; subclasses with an extent override this, returning None for no extent."""
         return None

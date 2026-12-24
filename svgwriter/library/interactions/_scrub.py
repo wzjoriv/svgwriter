@@ -55,7 +55,7 @@ def _animated(animation: Element) -> Element | None:
 def _page_box(element: Element) -> BBox:
     """*element*'s box in page coordinates (the user space of the outermost ``<svg>``)."""
     box = element.local_bbox
-    if box is None:
+    if box.empty:
         raise ValueError(f"the scrub {element.tag} has nothing to measure; give it a size")
     matrix = element.page_matrix  # type: ignore[attr-defined]
     corners = [matrix.map(x, y) for x in (box.left, box.right) for y in (box.top, box.bottom)]

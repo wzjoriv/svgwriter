@@ -61,7 +61,7 @@ def test_view_fit_frames_the_world_before_drawing() -> None:
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=80)
     view = scene3d.View3D(world, camera, width=200, height=100, fit=True)
     box = view.bbox
-    assert box is not None
+    assert not box.empty
     assert box.width == pytest.approx(180, abs=0.5) or box.height == pytest.approx(90, abs=0.5)
     reopened = scene3d.View3D.from_params(view.to_params())  # type: ignore[arg-type]
     assert reopened.bbox == view.bbox

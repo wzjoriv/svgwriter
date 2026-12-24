@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast, overload
 
+from ...._internal._boxes import measured_box
 from ...._internal._constants import DEFAULT_MITER_LIMIT, MATRIX_3D
 from ...._internal._frames import spaced_box
 from ...._internal._page import to_page
@@ -218,6 +219,8 @@ class Measurement(_Host):
         from ....ops.measure import exact_bbox
 
         box = cached_box(cast("_Host", self), "exact", lambda: exact_bbox(cast("PathOperand", self)))
+        if box is None or box.empty:
+            box = self._empty_bbox() if hasattr(self, "_empty_bbox") else BBox.empty_at()
         return spaced_box(box, self.parent)  # type: ignore[no-any-return]
 
     @overload
@@ -437,10 +440,10 @@ class Measurement(_Host):
     def _ray_origin(self, outline: PathData) -> Point:
         """The center of the element's own box where it is drawn: the point it turns about by default."""
         space = self.__dict__.get(MATRIX_3D)
-        box = self.local_bbox  # type: ignore[attr-defined]
+        box = measured_box(self.local_bbox)  # type: ignore[attr-defined]
         if box is None or (space is not None and not space.is_affine):
             drawn = outline.bbox
-            return drawn.center if drawn is not None else Point(0.0, 0.0)
+            return drawn.center if not drawn.empty else Point(0.0, 0.0)
         return self.matrix.map(*box.center)  # type: ignore[attr-defined, no-any-return]
 
     def frame_at_length(self, distance: float) -> PathFrame:

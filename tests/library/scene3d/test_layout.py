@@ -14,7 +14,7 @@ def _cube(size: float = 1.0) -> scene3d.Mesh:
 
 def _bounds(node: scene3d.Node) -> tuple[np.ndarray, np.ndarray]:
     box = node.bbox
-    assert box is not None
+    assert not box.empty
     return np.array(box.low), np.array(box.high)
 
 
@@ -69,7 +69,7 @@ def test_world_matrix_and_rendering_see_the_layout() -> None:
 def test_empty_nodes_take_up_a_point() -> None:
     stack = scene3d.Stack3D(scene3d.Node(), scene3d.Node(), scene3d.Node(), gap=2)
     assert [np.asarray(node.world_matrix)[0, 3] for node in stack] == pytest.approx([-2, 0, 2])
-    assert scene3d.Stack3D().bbox is None
+    assert scene3d.Stack3D().bbox.empty
 
 
 def test_a_grid_fills_rows_with_columns_as_wide_as_their_widest_child() -> None:
@@ -137,13 +137,13 @@ def test_world_boxes_and_points_follow_ancestors_and_layouts() -> None:
     assert right.bbox == (0.5, -1.0, -0.5, 1.0, 2.0, 1.0)
     box = right.world_bbox
     assert box == (0.5, 4.0, -0.5, 1.0, 2.0, 1.0)
-    assert box is not None and box.point("center", "end", "center") == (1.0, 6.0, 0.0) == box.top_center
+    assert not box.empty and box.point("center", "end", "center") == (1.0, 6.0, 0.0) == box.top_center
     assert box.point("start", 0.25, "end") == (0.5, 4.5, 0.5)
     assert right.world_position == (1.0, 5.0, 0.0) and row.world_bbox == row.bbox
     spot = row.add(scene3d.Node())
-    assert spot.world_bbox is None and spot.bbox is None
+    assert spot.world_bbox.empty and spot.bbox.empty
     hidden = world.add(scene3d.Group3D())
-    assert hidden.world_bbox is None
+    assert hidden.world_bbox.empty
     with pytest.raises(ValueError, match="y is one of"):
         box.point("start", "top", "end")
     for old in ("bounds", "world_bounds", "world_point"):

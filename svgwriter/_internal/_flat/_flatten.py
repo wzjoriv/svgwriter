@@ -8,6 +8,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from .._boxes import measured_box
 from .._constants import (
     DEFAULT_MITER,
     DROPPED_EFFECTS,
@@ -526,7 +527,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         if region is not None:
             clips[id(leaf)] = region
         if isinstance(leaf, Image) and "image" in handled:
-            if leaf.pixels is not None:
+            if leaf.has_pixels:
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
             continue
         if keep_text is not None and isinstance(leaf, Text):
@@ -649,7 +650,7 @@ def _group_clip(node: Element) -> PathData | None:
     from .._tree import resolve
 
     clip = resolve(node, node.attributes.get("clip-path"))
-    box = getattr(node, "local_bbox", None)
+    box = measured_box(getattr(node, "local_bbox", None))
     if clip is None or box is None:
         return None
     return clip.outline().transformed(  # type: ignore[attr-defined]

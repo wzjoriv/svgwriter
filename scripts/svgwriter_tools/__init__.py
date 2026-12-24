@@ -10,7 +10,7 @@ python scripts/dev.py svgwriter signatures write|check
 python scripts/dev.py svgwriter component-names write|check
 python scripts/dev.py svgwriter order check|write [PATHS...]
 python scripts/dev.py svgwriter demo-notebooks build|check
-python scripts/dev.py svgwriter typing sources [--update] | stubs
+python scripts/dev.py svgwriter typing sources|tests|user [--update] | stubs
 python scripts/dev.py svgwriter inkscape-install [--dry-run] [--target DIR]
 python scripts/dev.py svgwriter inkscape-menus write|check
 python scripts/dev.py svgwriter theme-keys write|check
@@ -128,16 +128,16 @@ def signatures(action: str = typer.Argument(..., help="write: regenerate; check:
 
 
 @app.command("typing")
-def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs; tests: the test files against their own baseline."),
-           update: bool = typer.Option(False, help="sources, tests: rewrite the baseline with the current counts."),
+def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs; tests: the test files against their own baseline; user: the demos, tutorial, docs blocks and scripts against the generated stubs and their own baseline."),
+           update: bool = typer.Option(False, help="sources, tests, user: rewrite the baseline with the current counts."),
            show: bool = typer.Option(False, help="List every error, not only the counts that changed.")) -> None:
-    """Run pyright (basic): the sources and the tests may not add errors over their baselines; the generated stubs may have none."""
+    """Run pyright (basic): the sources, the tests and the user-facing code may not add errors over their baselines; the generated stubs may have none."""
     import json
 
     from ._typing import BASELINES, compare, counts, describe, run
 
-    if kind not in ("sources", "stubs", "tests"):
-        raise typer.BadParameter("use sources, stubs or tests", param_hint="KIND")
+    if kind not in ("sources", "stubs", "tests", "user"):
+        raise typer.BadParameter("use sources, stubs, tests or user", param_hint="KIND")
     found = run(kind)
     if show or kind == "stubs":
         for diagnostic in found:

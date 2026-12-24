@@ -125,6 +125,8 @@ jobs:
         run: python scripts/dev.py svgwriter typing sources
       - name: Tests add no type errors over the baseline
         run: python scripts/dev.py svgwriter typing tests
+      - name: Demos, tutorial, docs and scripts add no type errors over the baseline
+        run: python scripts/dev.py svgwriter typing user
       - name: Notebooks match their scripts
         run: python scripts/dev.py notebooks check
       - name: Demo notebooks match their scripts

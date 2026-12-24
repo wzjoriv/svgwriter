@@ -118,12 +118,12 @@ class Rect(RectConstructors, Shape, tag="rect"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"x", "y", "width", "height", "rx", "ry"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("x", "y"),)
-    x = LengthAttr()
-    y = LengthAttr()
-    width = LengthAttr()
-    height = LengthAttr()
-    rx = LengthAttr()
-    ry = LengthAttr()
+    x: LengthAttr[float] = LengthAttr(default=0.0)
+    y: LengthAttr[float] = LengthAttr(default=0.0)
+    width: LengthAttr[float] = LengthAttr(default=0.0)
+    height: LengthAttr[float] = LengthAttr(default=0.0)
+    rx: LengthAttr[None] = LengthAttr()
+    ry: LengthAttr[None] = LengthAttr()
 
     @overload
     def __init__(
@@ -146,7 +146,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -239,7 +239,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -332,7 +332,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -424,7 +424,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -515,7 +515,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -608,7 +608,7 @@ class Rect(RectConstructors, Shape, tag="rect"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,

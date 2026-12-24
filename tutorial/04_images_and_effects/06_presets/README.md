@@ -5,6 +5,8 @@ You will build: picture sheets of every ready-made pattern, gradient, filter and
 Run it from this folder with ``python presets.py``, or open ``presets.ipynb``.
 
 ```python
+from collections.abc import Mapping
+
 import svgwriter as svg
 ```
 
@@ -19,7 +21,7 @@ theme.
 CELL, GAP = 96, 16
 
 
-def sheet(samples: dict[str, svg.Element], columns: int, background: str = "white") -> svg.Document:
+def sheet(samples: Mapping[str, svg.Element], columns: int, background: str = "white") -> svg.Document:
     """A document with each sample above its name, in a grid of *columns*."""
     doc = svg.Document()
     doc += svg.Grid(*(svg.VStack(sample, svg.text(name, font_size=12, fill="#475569"), gap=4, align="center",
@@ -36,7 +38,7 @@ patterns.save("06_patterns.svg")
 patterns
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Presets" width="480"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Presets" width="480"></p>
 
 Gradients blend colors smoothly, so `blend("red", "blue")` stays vivid through the middle.
 

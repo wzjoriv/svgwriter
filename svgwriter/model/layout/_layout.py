@@ -21,7 +21,6 @@ from ._lengths import edges
 from ._pass import MADE
 
 if TYPE_CHECKING:
-    from ...document import Document
     from ...types import Child, LayoutLength, PaddingLike, PaintLike, RadiusLike, SizingMode
 
 __all__ = ["Layout"]
@@ -45,8 +44,8 @@ class Layout(LayoutBounds):
 
     Parameters
     ----------
-    *children : Element
-        The content, in order.
+    *children : Element or drawable
+        The content, in order: elements, documents and anything else :meth:`Document.add <svgwriter.Document.add>` draws.
     padding : length or sequence of lengths, optional
         Space inside the edges, like CSS: one length, ``(vertical, horizontal)`` or
         ``(top, right, bottom, left)``. Defaults to 0.
@@ -134,7 +133,7 @@ class Layout(LayoutBounds):
 
     def __init__(
         self,
-        *children: Child | Document,
+        *children: object,
         padding: PaddingLike = 0,
         width: LayoutLength | None = None,
         height: LayoutLength | None = None,

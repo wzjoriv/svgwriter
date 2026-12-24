@@ -35,8 +35,8 @@ city
 text, centered on the photo, so the city shows only through the letters.
 
 ```python
-BOLD = {"font_family": "Arial, Helvetica, sans-serif", "font_weight": "bold"}
-word = svg.text("TOKYO", font_size=200, **BOLD)
+FONT = "Arial, Helvetica, sans-serif"
+word = svg.text("TOKYO", font_size=200, font_family=FONT, font_weight="bold")
 word.center = city.center
 
 filled = svg.Document(COLUMNS, ROWS)
@@ -54,7 +54,7 @@ the holes. The mountain photo is a little taller, so only its top rows, as many 
 
 ```python
 sky = svg.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
-title = svg.text("FUJI", font_size=210, **BOLD)
+title = svg.text("FUJI", font_size=210, font_family=FONT, font_weight="bold")
 title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)
 poster += svg.Image((sky - title) | city.pixels)

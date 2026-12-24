@@ -196,11 +196,11 @@ def _name(element: Element, number: int, taken: Container[str], prefix: str = "n
 def _centered(element: Element, texts: Sequence[Element]) -> Element | None:
     """The text whose box center lies in the middle of *element*'s box, if any."""
     box = element.bbox
-    if box is None or box.width <= 0 or box.height <= 0:
+    if box.empty or box.width <= 0 or box.height <= 0:
         return None
     for text in texts:
         own = text.bbox
-        if own is None:
+        if own.empty:
             continue
         x, y = own.center
         if abs(x - box.center.x) <= box.width / 4 and abs(y - box.center.y) <= box.height / 4:

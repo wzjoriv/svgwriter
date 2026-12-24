@@ -243,10 +243,10 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
         cap.settle()
         face = cap.children[-1]
         frame = face.bbox
-        assert frame is not None and frame.height == pytest.approx(54 * (1 - 0.04 - 0.2))
+        assert not frame.empty and frame.height == pytest.approx(54 * (1 - 0.04 - 0.2))
         for legend in (child for child in face.children if isinstance(child, svg.Text)):
             box = legend.bbox
-            assert box is not None
+            assert not box.empty
             assert box.x >= 0 and box.y >= 0, label
             assert box.x + box.width <= frame.width and box.y + box.height <= frame.height, label
     monkeypatch.delitem(sys.modules, "components", raising=False)

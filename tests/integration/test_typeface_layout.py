@@ -30,7 +30,7 @@ def test_vstack_measures_with_the_face_metrics(typeface):
     stack = svg.VStack(regular, bold, gap=GAP)
     line = (ASCENT + DESCENT) * SIZE
     stack_box, bold_box, regular_box = stack.bbox, bold.bbox, regular.bbox
-    assert stack_box is not None and bold_box is not None and regular_box is not None
+    assert not stack_box.empty and not bold_box.empty and not regular_box.empty
     assert stack_box.height == pytest.approx(2 * line + GAP, abs=FONT_ENGINE_SLACK)
     assert stack_box.width == pytest.approx(2 * advance(BOLD_GLYPH), abs=FONT_ENGINE_SLACK)
     assert bold_box.width == pytest.approx(advance(BOLD_GLYPH) + BOLD_GLYPH * SIZE / EM, abs=FONT_ENGINE_SLACK)
@@ -68,6 +68,6 @@ def test_to_path_of_laid_out_text_keeps_the_placed_outline(typeface):
     stack = svg.VStack(svg.rect(0, 0, 30, 12), text, gap=GAP).translate(5, 5)
     outline = text.to_path()
     assert outline.bbox == text.bbox
-    assert outline.bbox is not None
+    assert not outline.bbox.empty
     assert outline.bbox.y == pytest.approx(12 + GAP + (ASCENT - 0.7) * SIZE, abs=FONT_ENGINE_SLACK)
     assert stack.bbox.y == 5

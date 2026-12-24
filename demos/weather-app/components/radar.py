@@ -24,7 +24,7 @@ def to_screen(x: float, z: float) -> tuple[float, float]:
     return width / 2 + x * width * 0.44, height * 0.47 + z * height * 0.36
 
 
-def coast(shore: float) -> svg.Path:
+def coast(shore: float) -> svg.elements.Shape:
     """The land: everything above a wavy coastline, a smooth curve through points along the shore.
 
     *shore* is how far down the map the coast runs (-1 to 1); from 1 on the land fills the map.

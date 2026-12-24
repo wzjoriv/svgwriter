@@ -128,7 +128,7 @@ def _repaint(element: Any, paint: Repaint) -> None:
     from ....model.elements.structure import Pixels
 
     for node in element.iter():
-        if node.tag == "image" and node.pixels is not None:
+        if node.tag == "image" and node.has_pixels:
             rgba = node.to_array(mode="rgba")
             rgb, alpha = paint(rgba[..., :3], rgba[..., 3:])
             node.attributes[XLINK_HREF] = Pixels.from_array(np.concatenate([rgb, alpha], axis=2))

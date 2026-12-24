@@ -260,7 +260,7 @@ def _shape_run(number: int, item: Item, parse_xml: Any, part: Any, link: str | N
 
     data = from_skia(to_skia(item.data))
     box = data.bbox
-    if box is None:
+    if box.empty:
         return []
     width, height = max(box.width, 1 / EMU_PER_UNIT), max(box.height, 1 / EMU_PER_UNIT)
     geometry = geometry_xml(data, box.x, box.y, EMU_PER_UNIT, round(width * EMU_PER_UNIT),

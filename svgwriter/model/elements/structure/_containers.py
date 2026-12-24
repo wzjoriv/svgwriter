@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ...._internal._constants import LAYER_OPERATIONS, OPERATION_KEY
 from ...pathdata.data import BBox, PathData
@@ -101,7 +101,7 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -202,6 +202,25 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
         )
         super().__init__(*args, **kwargs)
     # endregion
+
+    def plain(self) -> Group:
+        """A copy made of SVG element classes only: a plain ``<g>`` holding the plain copies of the children.
+
+        Layouts, charts and other group components arrange themselves first, so the copy draws the same.
+
+        Returns
+        -------
+        Group
+            The plain copy.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> flat = svg.VStack(svg.rect(0, 0, 10, 4), svg.circle(r=2), gap=2).plain()
+        >>> type(flat).__name__, len(flat)
+        ('Group', 2)
+        """
+        return cast("Group", super().plain())
 
     def _local_bbox(self) -> BBox | None:
         """Box around the group's children.
@@ -399,7 +418,7 @@ class Defs(GraphicsElement, GraphicsContainer, tag="defs", category=Category.CON
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,

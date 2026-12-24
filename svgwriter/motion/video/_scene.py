@@ -58,8 +58,9 @@ class Scene(SceneMotion, SceneOutput):
         :data:`~svgwriter.sizes`); it sets `width` and `height`. Default None.
     fps : float
         Frames per second. Default 30.0.
-    duration : float or None
-        Seconds to render. Default None, the end of the SMIL animations.
+    duration : float
+        Seconds to render. Default 0: until the SMIL animations end. A scene may also set it per instance
+        (``self.duration = 4 / speed`` in ``__init__``).
     loop : bool
         Repeat forever once baked into SMIL (a saved ``.svg`` or ``.html``, :meth:`bake`, a notebook), for a
         scene whose motion ends where it starts. Default False.
@@ -117,7 +118,7 @@ class Scene(SceneMotion, SceneOutput):
     height: ClassVar[float] = SCENE_HEIGHT
     size: ClassVar[str | PageSize | None] = None
     fps: ClassVar[float] = DEFAULT_FPS
-    duration: ClassVar[float | None] = None
+    duration: float = 0.0
     loop: ClassVar[bool] = False
     renderer: ClassVar[Renderer | str] = SCENE_RENDERER
     theme: ClassVar[Theme | str | None] = None
@@ -293,7 +294,7 @@ class Scene(SceneMotion, SceneOutput):
         >>> [(f.width, f.height) for f in Blank().frames(fps=2)]
         [(8, 6), (8, 6)]
         """
-        return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
+        return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration or None,
                                renderer=renderer or self._renderer(), update=self._advance)
 
     def snapshot(self, seconds: float | None = None, *, progress: float | None = None) -> Document:

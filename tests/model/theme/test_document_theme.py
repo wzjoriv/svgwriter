@@ -85,7 +85,7 @@ class TestLikeAWithBlock:
         words = svg.TextBlock("hi")
         callout = doc.add(svg.Callout(words))
         content = words.bbox
-        assert callout.bbox is not None and content is not None
+        assert not callout.bbox.empty and not content.empty
         assert callout.bbox.width - content.width == pytest.approx(60)
 
     def test_given_values_win(self, name: str) -> None:

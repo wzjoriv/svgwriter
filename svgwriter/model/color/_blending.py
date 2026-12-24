@@ -19,7 +19,7 @@ from ._spaces import Triple, color_space, convert
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from ...types import ColorLike, ColorSpaceName, HueMethod
+    from ...types import ColorLike, ColorSpaceName, HueMethod, NumbersLike
     from .color import Color
 
 __all__ = ["ColorBlending", "hue_pair"]
@@ -180,7 +180,7 @@ class ColorBlending(ColorChannels):
         """
         return self.lighten(-amount)
 
-    def mix(self, other: ColorLike, weight: Opacity = 0.5, *, space: ColorSpaceName | None = None,
+    def mix(self, other: ColorLike, weight: NumbersLike = 0.5, *, space: ColorSpaceName | None = None,
             hue: HueMethod = "shorter") -> Color:
         """Blend with another color in a chosen space, as CSS ``color-mix()`` does.
 
@@ -188,8 +188,9 @@ class ColorBlending(ColorChannels):
         ----------
         other : Color or str or sequence of float
             The color to mix in.
-        weight : float, optional
-            Share of `other` in the result, from 0 to 1. Defaults to 0.5.
+        weight : float or array of float, optional
+            Share of `other` in the result, from 0 to 1. Defaults to 0.5. An array of weights gives one
+            color per weight (``red.mix("blue", np.linspace(0, 1, 5))`` is a five-color ramp).
         space : str, optional
             Where to interpolate, by its CSS ``color-mix()`` name (``-`` or ``_``): ``"srgb"`` channels,
             ``"srgb-linear"`` (physically even blending of light), ``"display-p3"``, ``"a98-rgb"``,
@@ -251,6 +252,7 @@ class ColorBlending(ColorChannels):
             from ._vector import mix
 
             return mix(cast("Color", self), other, weight, space, hue)
+        weight = cast("float", weight)
         other = as_color(other)
         target = color_space(space)
         method = hue.replace("_", "-") if isinstance(hue, str) else hue

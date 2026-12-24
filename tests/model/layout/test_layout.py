@@ -14,7 +14,7 @@ def boxes(*sizes):
 
 def corner(element):
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return (round(box.x, 6), round(box.y, 6))
 
 
@@ -75,7 +75,7 @@ def test_padding_forms(padding, expected):
     (a,) = boxes((10, 10))
     stack = svg.VStack(a, padding=padding)
     box = stack.bbox
-    assert box is not None
+    assert not box.empty
     assert (*corner(a), box.width, box.height) == expected
 
 

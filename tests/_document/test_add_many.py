@@ -31,7 +31,7 @@ def test_layout_slots_every_child() -> None:
     row = svg.HStack()
     _, second = row.add(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4))
     bbox = second.bbox
-    assert bbox is not None and bbox.x == 4.0
+    assert not bbox.empty and bbox.x == 4.0
 
 
 def test_batch_expands_for_several() -> None:

@@ -76,7 +76,7 @@ class TestAutoSize:
 
     def test_explicit_size_wins_and_empty_document(self) -> None:
         assert not svg.Document(5, 5).auto_size
-        assert svg.Document().content_bbox() is None and "viewBox" not in svg.Document().to_string()
+        assert svg.Document().content_bbox().empty and "viewBox" not in svg.Document().to_string()
 
 
 class TestNotebook:
@@ -247,7 +247,7 @@ def test_attribute_typos_suggest() -> None:
 
 def test_root_svg_bbox_is_content_and_nested_svg_is_viewport():
     doc = svg.Document(200, 200)
-    assert doc.root.bbox is None
+    assert doc.root.bbox.empty
     doc.rect(10, 20, 30, 40, stroke="black", stroke_width=4)
     assert doc.root.bbox == svg.BBox(10, 20, 30, 40)
     assert doc.content_bbox() == svg.BBox(8, 18, 34, 44)

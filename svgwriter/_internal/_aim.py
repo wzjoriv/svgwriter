@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ._boxes import measured_box
 from ._constants import AIM_GROUP_TAGS, AIM_OUTLINE_TAGS, AIM_RINGS, AIM_TOLERANCE, MATRIX_3D
 from ._frames import space_matrix
 from ._lazy import lazy_numpy
@@ -133,7 +134,7 @@ def _collect(element: Element, outer: Matrix | None, rings: list[np.ndarray]) ->
                 _collect(child, outer, rings)
         if len(rings) > before:
             return
-    box = getattr(element, "local_bbox", None)
+    box = measured_box(getattr(element, "local_bbox", None))
     if box is None:
         return
     matrix = _into(element, outer)

@@ -48,7 +48,7 @@ def _number(value: Any) -> float:
 
 def _box(element: svg.elements.Element) -> tuple[float, ...]:
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return tuple(round(value, 3) for value in (box.x, box.y, box.width, box.height))
 
 
@@ -176,7 +176,7 @@ def test_bitmap_glyphs_have_no_silhouette_but_measure() -> None:
     face = fonts.typeface(fonts.sbix())
     text = svg.Text("A", x=0, y=100, font_size=SIZE, font_family=face)
     assert len(text.local_outline()) == 0
-    assert text.bbox is not None
+    assert not text.bbox.empty
 
 
 def test_glyphs_give_each_emoji_its_layers_in_the_run_style(v1: svg.Typeface) -> None:

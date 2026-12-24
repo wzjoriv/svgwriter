@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._boxes import measured_box
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._visual import filter_box, painted_box
@@ -158,7 +159,7 @@ def _child_bbox(child: Element, measure: SizingMode = VISUAL) -> BBox | None:
     BBox(x=2.0, y=0.0, width=8.0, height=6.0)
     """
     if child.tag == "svg":
-        return child.bbox  # type: ignore[attr-defined]
+        return measured_box(child.bbox)  # type: ignore[attr-defined]
     if not isinstance(child, Transformable):
         return None
     if child.tag == "text":
@@ -167,8 +168,8 @@ def _child_bbox(child: Element, measure: SizingMode = VISUAL) -> BBox | None:
             box = filter_box(child, box, painted_box(child, box))
         return None if box is None else _transformed(box, child.matrix)
     if measure != VISUAL:
-        return child.bbox  # type: ignore[attr-defined]
-    return child.layout_bbox  # type: ignore[attr-defined]
+        return measured_box(child.bbox)  # type: ignore[attr-defined]
+    return measured_box(child.layout_bbox)  # type: ignore[attr-defined]
 
 
 def move(child: Element, box: BBox, x: float, y: float) -> None:
@@ -297,7 +298,7 @@ def resize(child: Element, box: BBox, width: float | None, height: float | None)
         child._stretch = (width, height)
         return
     local = child.local_bbox  # type: ignore[attr-defined]
-    if local is None:
+    if local.empty:
         return
     assigned = dict(child.__dict__.get(ASSIGNED, {}))
     for key, target, measured, own in zip(SIDES, (width, height), (geometry.width, geometry.height),

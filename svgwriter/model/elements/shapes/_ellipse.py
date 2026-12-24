@@ -100,10 +100,10 @@ class Ellipse(Shape, tag="ellipse"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"cx", "cy", "rx", "ry"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("cx", "cy"),)
-    cx = LengthAttr()
-    cy = LengthAttr()
-    rx = LengthAttr()
-    ry = LengthAttr()
+    cx: LengthAttr[float] = LengthAttr(default=0.0)
+    cy: LengthAttr[float] = LengthAttr(default=0.0)
+    rx: LengthAttr[float] = LengthAttr(default=0.0)
+    ry: LengthAttr[float] = LengthAttr(default=0.0)
 
     @overload
     def __init__(
@@ -124,7 +124,7 @@ class Ellipse(Shape, tag="ellipse"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -215,7 +215,7 @@ class Ellipse(Shape, tag="ellipse"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -306,7 +306,7 @@ class Ellipse(Shape, tag="ellipse"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -396,7 +396,7 @@ class Ellipse(Shape, tag="ellipse"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -487,7 +487,7 @@ class Ellipse(Shape, tag="ellipse"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,

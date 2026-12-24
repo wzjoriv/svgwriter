@@ -131,7 +131,7 @@ class LiveProject:
             return {}
         self._scope.enter_context(activated(self.config))
         self._scope.enter_context(working_directory(self.root))
-        self._scope.enter_context(project_scope(self.root))
+        self._scope.enter_context(project_scope(self.root, entry_parts(self.config)[0]))
         with self._theme if self._theme is not None else nullcontext():
             self._items = items_of(self.config, load_object(self.config))
         self._scenes = None

@@ -25,7 +25,7 @@ from ._points import Points
 if TYPE_CHECKING:
     from ...._internal._typing import Self
     from ....document import Document
-    from ....types import Pivot, PointLike
+    from ....types import LengthLike, Pivot, PointLike
     from ...transform.matrix import Matrix
     from ..core import Element
 
@@ -67,7 +67,7 @@ class Placement(Points, _Host):
         @property
         def matrix(self) -> Matrix: ...
         @property
-        def local_bbox(self) -> BBox | None: ...
+        def local_bbox(self) -> BBox: ...
 
     @property
     def anchor(self) -> Point:
@@ -132,8 +132,9 @@ class Placement(Points, _Host):
         return None
 
     def _pivot_box(self) -> BBox | None:
-        """The local box that named pivots and the default anchor are read on: the element's own box."""
-        return self.local_bbox
+        """The local box that named pivots and the default anchor are read on: the element's own box; None when empty."""
+        box = self.local_bbox
+        return None if box.empty else box
 
     def _local_point(self, name: str) -> Point:
         """A named pivot in local coordinates, read on the current local box."""
@@ -175,16 +176,16 @@ class Placement(Points, _Host):
     @overload
     def place(self, point: PointLike, /, *, at: str | None = None, keep: bool = False) -> Self: ...
     @overload
-    def place(self, x: float, y: float, /, *, at: str | None = None, keep: bool = False) -> Self: ...
-    def place(self, x: float | PointLike, y: float | None = None, /, *, at: str | None = None,
+    def place(self, x: LengthLike, y: LengthLike, /, *, at: str | None = None, keep: bool = False) -> Self: ...
+    def place(self, x: LengthLike | PointLike, y: LengthLike | None = None, /, *, at: str | None = None,
               keep: bool = False) -> Self:
         """Move the element so its anchor, or the named point of its bounds, lands on a point.
 
         Parameters
         ----------
-        x, y : float or point
-            Target position in parent coordinates, or one point in their
-            place (``place(a.center)``). A point read from another element
+        x, y : float, Length or point
+            Target position in parent coordinates (lengths count as for
+            :meth:`translate`), or one point in their place (``place(a.center)``). A point read from another element
             converts from that element's coordinate space, as the
             :attr:`position` and :attr:`center` setters do.
         at : str, optional
@@ -537,28 +538,32 @@ class Placement(Points, _Host):
         return Point(box.x + BASELINE_POINTS[name] * box.width, y)
 
     @property
-    def bbox(self) -> BBox | None:
+    def bbox(self) -> BBox:
         """Bounding box in parent coordinates (after :attr:`t`).
 
         Returns
         -------
-        BBox or None
-            The box enclosing the transformed local box, or None when unknown.
+        BBox
+            The box enclosing the transformed local box; :attr:`BBox.empty` at the element's origin when
+            it has no extent.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.rect(0, 0, 2, 2).translate(5, 5).bbox
         BBox(x=5.0, y=5.0, width=2.0, height=2.0)
+        >>> svg.group().translate(5, 5).bbox
+        BBox.empty_at(5.0, 5.0)
         """
-        return spaced_box(cached_box(self, "bbox", self._bbox), self.parent)  # type: ignore[arg-type, no-any-return]
+        box = cached_box(self, "bbox", self._bbox)
+        return spaced_box(box if box is not None else self._empty_bbox(), self.parent)  # type: ignore[arg-type, no-any-return]
 
     def _bbox(self) -> BBox | None:
-        """Compute :attr:`bbox`; elements measured differently override this."""
+        """Compute :attr:`bbox`, None for no extent; elements measured differently override this."""
         settle_parent(self)  # type: ignore[arg-type]
         follow_one(self)  # type: ignore[arg-type]
         box = self.local_bbox
-        if box is None:
+        if box.empty:
             return None
         corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                    (box.x + box.width, box.y + box.height)]
@@ -566,6 +571,10 @@ class Placement(Points, _Host):
         # a projective map keeps convex shapes convex, so the projected corners enclose the projected element
         m = space if space is not None and not space.is_affine else self.matrix
         return BBox.from_points(m.map(*p) for p in corners)
+
+    def _empty_bbox(self) -> BBox:
+        """The empty box at the element's origin, in parent coordinates: its box when nothing is measured."""
+        return BBox.empty_at(*self.matrix.map(0.0, 0.0))
 
 
 def _is_document(target: Any) -> bool:

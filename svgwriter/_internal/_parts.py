@@ -9,10 +9,19 @@ draws again and applies those differences to the new parts. The differences are 
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Mapping
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from ._constants import ANIMATION_TAGS
 from ._generation import attributes_stamp, generation
+
+if TYPE_CHECKING:
+    from ..model.elements import Group
+
+    class Assembly(Group):
+        """What a function component returning a mapping gives: a group with its named ``parts``."""
+
+        @property
+        def parts(self) -> Parts: ...
 
 __all__ = ["BASE", "DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "SAME", "Parts", "adopt", "apply_edits",
            "assembled", "capture", "edited", "fill", "part_map", "remember", "saved_edits", "unscoped"]

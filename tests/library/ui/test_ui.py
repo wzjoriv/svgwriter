@@ -17,7 +17,7 @@ AA_TEXT = 4.5
 
 def box(element: svg.Element) -> svg.BBox:
     found = element.bbox
-    assert found is not None
+    assert not found.empty
     return found
 
 

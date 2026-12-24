@@ -38,9 +38,9 @@ class NodeMoves:
         def position(self) -> Point3D: ...
 
         @property
-        def bbox(self) -> BBox3D | None: ...
+        def bbox(self) -> BBox3D: ...
 
-        def _local_bbox(self) -> BBox3D | None: ...
+        def _local_bbox(self) -> BBox3D: ...
 
     @chainable
     def translate(self, dx: LengthLike, dy: LengthLike = 0.0, dz: LengthLike = 0.0, *, local: bool = False) -> None:
@@ -335,7 +335,7 @@ class NodeMoves:
             point = as_point_3d(about, "pivot")
             return (float(point[0]), float(point[1]), float(point[2]))
         box = self._local_bbox() if local else self.bbox
-        if box is None:
+        if box.empty:
             from .bbox import anchor_shares
 
             anchor_shares(about)

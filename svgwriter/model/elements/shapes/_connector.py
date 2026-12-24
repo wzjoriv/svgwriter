@@ -9,6 +9,7 @@ import weakref
 from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._aim import outline_hit
+from ...._internal._boxes import measured_box
 from ...._internal._constants import (
     CONNECTION_END,
     CONNECTION_END_POINT,
@@ -365,7 +366,7 @@ class Connector(Path):
         return outer if inner is None else outer @ inner
 
     def _box(self, element: Element | None) -> tuple[BBox, Matrix | None] | None:
-        box = getattr(element, "bbox", None)
+        box = measured_box(getattr(element, "bbox", None))
         if element is None or box is None:
             return None
         frame = self._frame(element)

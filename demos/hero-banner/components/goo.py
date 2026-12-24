@@ -3,7 +3,8 @@
 import svgwriter as svg
 
 
-def goo(circles: list[svg.Circle], *, top: str, bottom: str, span: tuple[float, float], melt: float) -> svg.Group:
+def goo(circles: list[svg.Circle], *, top: svg.types.ColorLike, bottom: svg.types.ColorLike, span: tuple[float, float],
+        melt: float) -> svg.Group:
     """*circles* in one group under ``svg.filters.goo(melt)``: near circles bridge, far ones part.
 
     The blend runs from *top* at the first y of *span* to *bottom* at the second, in page units, so every

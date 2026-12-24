@@ -229,7 +229,7 @@ def test_loaded_models_render_in_a_view() -> None:
     model = scene3d.load(_scene().export("glb"))
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=8)
     drawn, expected = scene3d.View3D(model, camera), scene3d.View3D(_scene(), camera)
-    assert drawn.faces and drawn.bbox is not None and expected.bbox is not None
+    assert drawn.faces and not drawn.bbox.empty and not expected.bbox.empty
     assert np.allclose(tuple(drawn.bbox), tuple(expected.bbox), atol=0.01)
 
 

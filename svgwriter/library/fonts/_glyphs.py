@@ -139,7 +139,7 @@ def place(name: str, codepoint: int, shape: Element | None, advance: float | Non
 
     outline = silhouette(shape) if shape is not None else PathData()
     bounds = outline.bbox
-    if bounds is None:
+    if bounds.empty:
         if advance is None:
             raise ValueError(f"glyph {name!r} has no outline; give it an advance")
         return GlyphRecord(name, codepoint, outline, round(advance))

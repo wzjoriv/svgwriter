@@ -25,8 +25,7 @@ from ._spacer import Spacer
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
-    from ...document import Document
-    from ...types import Child, LayoutLength, SizingMode, TracksLike
+    from ...types import LayoutLength, SizingMode, TracksLike
 
 __all__ = ["Grid"]
 
@@ -69,7 +68,7 @@ class Grid(Layout):
 
     Parameters
     ----------
-    *children : Element
+    *children : Element or drawable
         The content, placed left to right then top to bottom; a :class:`Spacer` leaves a cell empty.
     columns : int, str or sequence
         A number of equal ``"1fr"`` columns, or one size per column: ``"auto"`` (fits its widest
@@ -113,7 +112,7 @@ class Grid(Layout):
 
     def __init__(
         self,
-        *children: Child | Document,
+        *children: object,
         columns: TracksLike,
         rows: TracksLike | None = None,
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,

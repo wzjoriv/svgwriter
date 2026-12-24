@@ -217,7 +217,7 @@ class TestClip:
 
 def _width(element):
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return box.width
 
 

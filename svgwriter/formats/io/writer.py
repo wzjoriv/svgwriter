@@ -8,6 +8,7 @@ import os
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._boxes import measured_box
 from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._color._sentinels import DeviceTable, active_table, takes_sentinel
 from ..._internal._constants import (
@@ -90,7 +91,7 @@ class Writer:
         if not isinstance(value, Matrix) or not text.startswith("rotate(") or not hasattr(element, "anchor"):
             return text
         return value.svg_value(self.options.precision, anchor=element.anchor,
-                               box=element.local_bbox)  # type: ignore[attr-defined]
+                               box=measured_box(element.local_bbox))  # type: ignore[attr-defined]
 
     def _open_tag(self, element: Element, extra: dict[str, str], names: dict[str, str], tag: str,
                   omit: frozenset[str] = frozenset()) -> str:

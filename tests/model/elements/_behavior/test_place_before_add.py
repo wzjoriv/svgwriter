@@ -12,7 +12,7 @@ def _gap(keep: bool) -> float:
     doc.add(anchor)
     doc.add(label)
     left, right = label.bbox, anchor.bbox
-    assert left is not None and right is not None
+    assert not left.empty and not right.empty
     return right.x - (left.x + left.width)
 
 

@@ -110,7 +110,7 @@ def test_the_editor_status_bar_takes_items_or_goes() -> None:
     custom = svg.mockups.Editor("x", status=["main", "Ln 1, Col 1"])
     assert {"main", "Ln 1, Col 1"} <= set(words(custom))
     gone = svg.mockups.Editor("x", status=False)
-    assert custom.bbox is not None and gone.bbox is not None
+    assert not custom.bbox.empty and not gone.bbox.empty
     assert custom.bbox.height - gone.bbox.height == pytest.approx(EDITOR_STATUS["height"])
 
 

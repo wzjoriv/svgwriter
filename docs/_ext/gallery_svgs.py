@@ -29,6 +29,8 @@ SIZE = re.compile(r'<svg[^>]*?\swidth="([\d.]+)[a-z]*"[^>]*?\sheight="([\d.]+)')
 def _build(app: Any) -> None:
     path = ROOT / "scripts" / "svgwriter_tools" / "_gallery.py"
     spec = importlib.util.spec_from_file_location("_svgwriter_gallery", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)

@@ -131,4 +131,4 @@ def test_d2_draws_what_it_wrote():
 def test_mermaid_draws_what_it_wrote():
     back = svg.Document.from_string(_quiet(_flow(), "mermaid").encode(), "mermaid")
     box = back.root.bbox
-    assert box is not None and box.width > 0
+    assert not box.empty and box.width > 0

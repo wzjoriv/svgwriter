@@ -142,7 +142,7 @@ class TestAnyElement:
         area = svg.effects.fire(tall).get("filter").element
         box = tall._local_visible_bbox
         assert area.get("filterUnits") is None   # relative to the text's own box: follows any font
-        assert box is not None and tall.local_bbox is not None
+        assert box is not None and not tall.local_bbox.empty
         assert area.get("height") == pytest.approx(2.8 * box.height / tall.local_bbox.height, abs=0.01)
 
     def test_text_region_is_relative_to_the_text(self) -> None:

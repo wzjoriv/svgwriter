@@ -20,7 +20,7 @@ from ._generation import LAYOUT_PASS, generation, shape_generation
 if TYPE_CHECKING:
     from ..model.elements.core import Element
 
-__all__ = ["BOXES", "PASS_BOXES", "SHAPE_BOXES", "cached_box", "cached_shape_box", "shape_bounded"]
+__all__ = ["BOXES", "PASS_BOXES", "SHAPE_BOXES", "cached_box", "cached_shape_box", "measured_box", "shape_bounded"]
 
 T = TypeVar("T")
 
@@ -36,6 +36,21 @@ LEAF_TAGS = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon
 
 _CONTEXT: list[Any] = []
 """Readers of the layout pass, the active theme and the static-fonts switch, bound on first use."""
+
+
+def measured_box(box: Any) -> Any:
+    """*box* when it measures something; None for None, a missing box or an empty one (:attr:`BBox.empty`).
+
+    Internal measuring keeps None for "nothing here"; this turns the always-present public boxes back into that.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._boxes import measured_box
+    >>> measured_box(svg.group().bbox) is None, measured_box(svg.rect(0, 0, 1, 1).bbox)
+    (True, BBox(x=0.0, y=0.0, width=1.0, height=1.0))
+    """
+    return None if box is None or getattr(box, "empty", False) else box
 
 
 def _context() -> list[Any]:

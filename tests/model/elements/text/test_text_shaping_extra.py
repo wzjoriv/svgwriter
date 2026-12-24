@@ -12,14 +12,14 @@ URDU = "\u06c1\u06cc\u0644\u0648"
 @pytest.mark.parametrize(("anchor", "side"), [("start", "right"), ("end", "left")])
 def test_rtl_anchor_follows_the_text_direction(anchor: str, side: str) -> None:
     box = svg.text(URDU, x=100, y=40, font_size=24, direction="rtl", text_anchor=anchor).bbox
-    assert box is not None
+    assert not box.empty
     center = box.x + box.width / 2
     assert (center < 100 - box.width / 4) if side == "right" else (center > 100 + box.width / 4)
 
 
 def test_ltr_anchor_is_unchanged() -> None:
     box = svg.text("abc", x=100, y=40, font_size=24).bbox
-    assert box is not None
+    assert not box.empty
     assert box.x + box.width / 2 > 100 + box.width / 4
 
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable, Iterable, Mapping
-from typing import Any, Final, Protocol, TypeVar, cast, overload
+from typing import TYPE_CHECKING, Any, Final, Protocol, TypeVar, cast, overload
 
 from ._component_behavior import give_parameters, has_parameters, unwrapped
 from ._component_registry import COMPONENTS, ComponentRegistry, describe_component, saved_name
@@ -38,6 +38,10 @@ from ._component_state import (
     renamed_parameters,
 )
 from ._follow import untrack
+
+if TYPE_CHECKING:
+    from ..model.elements.core import Element
+    from ._parts import Assembly
 from ._typing import P, dataclass_transform
 
 __all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "RENAMED_PARAMETERS", "ComponentRegistry", "Preview",
@@ -52,6 +56,8 @@ class _Decorator(Protocol):
     def __call__(self, target: C, /) -> C: ...
     @overload
     def __call__(self, target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
+    @overload
+    def __call__(self, target: Callable[P, Mapping[str, Element]], /) -> FunctionComponent[P, Assembly]: ...
 
 
 @overload
@@ -59,6 +65,8 @@ class _Decorator(Protocol):
 def component(target: C, /) -> C: ...
 @overload
 def component(target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
+@overload
+def component(target: Callable[P, Mapping[str, Element]], /) -> FunctionComponent[P, Assembly]: ...
 @overload
 def component(name: str | None = None, /, *, category: str | None = None, tags: Iterable[str] = (),
               preview: Preview = None, replace: bool = False) -> _Decorator: ...

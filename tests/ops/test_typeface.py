@@ -320,6 +320,6 @@ def test_generic_family_falls_back_when_no_candidate_is_installed(monkeypatch):
 
 def test_face_metrics_work_after_text_layout_touched_the_font_manager():
     box = svg.text("\u0627\u0631\u062f\u0648", x=100, y=40, font_size=24, direction="rtl").bbox
-    assert box is not None and box.width > 0
+    assert not box.empty and box.width > 0
     metrics = svg.Typeface("sans-serif").face().metrics
     assert metrics.ascent > metrics.x_height > 0

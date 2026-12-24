@@ -66,7 +66,7 @@ def test_matplotlib_figures_can_be_added() -> None:
     assert isinstance(group, svg.Group) and group.find(svg.Path) is not None
     assert doc.rasterize()[..., 3].max() == 1.0
     box = doc.content_bbox()
-    assert box is not None and math.isfinite(box.width) and box.x == 10
+    assert not box.empty and math.isfinite(box.width) and box.x == 10
 
 
 class TestImport:
@@ -78,7 +78,7 @@ class TestImport:
         back = svg.Document.open(path)
         original = doc.content_bbox()
         box = back.content_bbox()
-        assert len(back) == 2 and box is not None
+        assert len(back) == 2 and not box.empty
         assert box.width == pytest.approx(original.width, abs=1.5) and box.height == pytest.approx(original.height, abs=1.5)
 
     def test_dxf_colors_from_layers(self, tmp_path) -> None:

@@ -175,7 +175,7 @@ def _wrap_link(document: Document, target: str, box: tuple[float, float, float, 
         for element in list(parent):
             drawn = getattr(element, "tag", "") not in ("defs", "a") and not isinstance(element, Layer)
             found = getattr(element, "bbox", None) if drawn else None
-            if found is None:
+            if not found:
                 continue
             if min(found.left - left, found.top - top, right - found.right, bottom - found.bottom) >= -LINK_SLACK:
                 inside.append(element)

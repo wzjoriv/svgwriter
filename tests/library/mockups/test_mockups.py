@@ -18,13 +18,13 @@ def fitted_box(frame: svg.mockups.Mockup) -> svg.BBox:
     content = frame.content
     assert content is not None and content.parent is not None
     box = content.parent.bbox
-    assert box is not None
+    assert not box.empty
     return box
 
 
 def box_of(element: svg.Element) -> svg.BBox:
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return box
 
 

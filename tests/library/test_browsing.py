@@ -60,7 +60,7 @@ def test_long_names_never_reach_the_next_cell() -> None:
     rows: dict[float, list[svg.BBox]] = {}
     for text in sheet.find_all(svg.Text)[1:]:
         box = text.bbox
-        assert box is not None and float(str(text.get("font-size"))) >= 9 * 0.85 - 1e-6
+        assert not box.empty and float(str(text.get("font-size"))) >= 9 * 0.85 - 1e-6
         rows.setdefault(round(box.y), []).append(box)
     for boxes in rows.values():
         boxes.sort(key=lambda box: box.x)

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._boxes import measured_box
 from ...._internal._typing import Self
 from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...pathdata.data import BBox, PathData
@@ -161,7 +162,7 @@ class UseGeometry(_Host):
             inner.matrix = offset
         kept = {key: value for key, value in self.attributes.items() if key not in _USE_OWN}
         view = positioned_bbox(self) if target.tag == "symbol" else None
-        painted = inner.bbox if view is not None else None
+        painted = measured_box(inner.bbox) if view is not None else None
         clipped = (view is not None and painted is not None and view.union(painted) != view
                    and str(target.get("overflow") or "hidden") not in _VISIBLE)
         if not kept and self.matrix.is_identity and not clipped:  # type: ignore[attr-defined]
@@ -193,7 +194,7 @@ class UseGeometry(_Host):
         from .._behavior import Transformable
 
         target = self.referenced()
-        inner = target.bbox if isinstance(target, Transformable) else None
+        inner = measured_box(target.bbox) if isinstance(target, Transformable) else None
         if inner is None:
             return None
         return BBox(inner.x + user_units(self.get("x"), self, "x"), inner.y + user_units(self.get("y"), self, "y"), inner.width, inner.height)

@@ -9,6 +9,7 @@ import operator
 from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast, overload
 
+from ...._internal._boxes import measured_box
 from ...._internal._constants import COLOR_GLYPH_PROVIDER, ISOLATION_HIDE
 from ...._internal._typography._settled import settled_value
 from ...attributes.names import PRESENTATION_ATTRIBUTES
@@ -114,8 +115,8 @@ class TextAccess(_Host):
         Examples
         --------
         >>> from svgwriter.model.elements.text import Text
-        >>> Text("Hi", x=0, y=20).local_bbox is not None
-        True
+        >>> Text("Hi", x=0, y=20).local_bbox.empty
+        False
         """
         return settled_value(self, "bbox", self._glyph_bbox)
 
@@ -253,7 +254,7 @@ class TextAccess(_Host):
 
         if any(str(element.get("visibility", "")) == HIDDEN for element in cast("Element", self).iter()):
             return self._local_visible_bbox
-        return cast("Element", self).local_bbox  # type: ignore[attr-defined, no-any-return]
+        return measured_box(cast("Element", self).local_bbox)  # type: ignore[attr-defined]
 
     def _run_style(self, source: Element, *, authored: bool = False) -> dict[str, object]:
         """Presentation attributes that apply to glyphs coming from *source*.

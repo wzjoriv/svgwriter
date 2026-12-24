@@ -1,7 +1,7 @@
 """The product shot: the same keyboard in 3D, keycaps as rounded tapered blocks with their legends on top."""
 
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 import numpy as np
@@ -58,7 +58,7 @@ def rounded_block(width: float, depth: float, height: float, radius: float, *, i
 
 
 def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color, svg.Color, svg.Color]], *,
-                 style: Style, palette: dict[str, svg.Color], brand: str, lights: tuple[svg.Color, svg.Color],
+                 style: Style, palette: Mapping[str, svg.Color], brand: str, lights: tuple[svg.Color, svg.Color],
                  width: float, iso: bool = False, glow: svg.Color | None = None) -> svg.Group:
     """The keyboard of *layout* in 3D, *width* px wide, with a soft shadow where it meets the desk.
 

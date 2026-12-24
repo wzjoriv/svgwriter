@@ -26,7 +26,7 @@ def read_transform_centers(root: Element) -> None:
         if (CENTER_X not in attributes and CENTER_Y not in attributes) or not _placeable(element):
             continue
         box: Any = element.bbox  # type: ignore[attr-defined]
-        if box is None:
+        if box.empty:
             continue
         try:
             dx, dy = float(attributes.get(CENTER_X, 0)), float(attributes.get(CENTER_Y, 0))
@@ -43,7 +43,7 @@ def transform_center(element: Element) -> dict[str, float]:
     if getattr(element, "_anchor", None) is None or not _placeable(element):
         return {}
     box: Any = element.bbox  # type: ignore[attr-defined]
-    if box is None:
+    if box.empty:
         return {}
     pivot = element.matrix.map(*element.anchor)  # type: ignore[attr-defined]
     dx, dy = pivot.x - box.center.x, box.center.y - pivot.y

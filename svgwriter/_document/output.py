@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import skia
 
     from .._internal._color._icc_output import IccLike, RenderingIntent
+    from .._internal._typing import BinaryFormatName, TextFormatName
     from ..document import Document
     from ..model.attributes.protocols import TextSink
     from ..model.color import Color
@@ -551,7 +552,9 @@ class Output:
         return save(self, target, format, **options)  # type: ignore[arg-type]
 
     @overload
-    def export(self, format: Literal["png", "pdf"], **options: Any) -> bytes: ...
+    def export(self, format: BinaryFormatName, **options: Any) -> bytes: ...
+    @overload
+    def export(self, format: TextFormatName, **options: Any) -> str: ...
     @overload
     def export(self, format: FormatName, **options: Any) -> bytes | str: ...
     def export(self, format: FormatName, **options: Any) -> bytes | str:
@@ -630,6 +633,15 @@ class Output:
 
         return save(list(documents), target, format, **options)
 
+    @overload
+    @classmethod
+    def export_all(cls, documents: Iterable[Document], format: BinaryFormatName, **options: Any) -> bytes: ...
+    @overload
+    @classmethod
+    def export_all(cls, documents: Iterable[Document], format: TextFormatName, **options: Any) -> str: ...
+    @overload
+    @classmethod
+    def export_all(cls, documents: Iterable[Document], format: FormatName, **options: Any) -> bytes | str: ...
     @classmethod
     def export_all(cls, documents: Iterable[Document], format: FormatName, **options: Any) -> bytes | str:
         """Several documents in one multi-page *format* (``"pdf"``, ``"pptx"``, ``"sprite"``, ...).

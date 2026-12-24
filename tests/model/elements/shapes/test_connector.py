@@ -8,8 +8,9 @@ import svgwriter as svg
 
 
 def _box(element: svg.Element | None) -> svg.BBox:
-    box = None if element is None else element.bbox
-    assert box is not None
+    assert isinstance(element, svg.types.Drawable)
+    box = element.bbox
+    assert not box.empty
     return box
 
 

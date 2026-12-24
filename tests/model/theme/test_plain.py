@@ -25,7 +25,7 @@ def page(theme: svg.Theme | str | None = None) -> svg.Document:
 
 def width(element: svg.Element) -> float:
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return box.width
 
 

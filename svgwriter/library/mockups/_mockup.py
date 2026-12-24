@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator, Mapping
 from typing import Any, ClassVar, Generic, Literal, TypeVar, overload
 
+from ..._internal._boxes import measured_box
 from ..._internal._constants import ELEVATION_ROLES
 from ..._internal._messages import one_of, suggest
 from ..._internal._parts import BASE, EDITS, PARTS, adopt, capture, saved_edits
@@ -53,7 +54,7 @@ def content_size(size: str | PageSize | tuple[float, float] | None, content: Ele
     """
     if size is not None:
         return device_size(size)
-    box = None if content is None else content.bbox
+    box = None if content is None else measured_box(content.bbox)
     if box is None:
         return minimum if empty is None else empty
     return max(box.width, minimum[0]), max(box.height, minimum[1])
@@ -362,7 +363,7 @@ class Mockup(Layout):
         if shown is not None:
             holder.add(shown)
             drawn = holder.bbox
-            if drawn is not None and drawn.width > 0 and drawn.height > 0:
+            if not drawn.empty and drawn.width > 0 and drawn.height > 0:
                 if self.content_fit == "none":
                     holder.translate(box.x - drawn.x, box.y - drawn.y)
                 else:
@@ -423,7 +424,7 @@ class Mockup(Layout):
         """
         size = self.size
         if size is None:
-            box = None if shown is None else shown.bbox
+            box = None if shown is None else measured_box(shown.bbox)
             return (0.0, 0.0) if box is None else (box.width, box.height)
         return device_size(size)
 
