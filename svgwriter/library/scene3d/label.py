@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ._constants import LABEL_COLOR, LABEL_ORDER, LABEL_SIZE
+from ._math import world_length
 from .world import Node
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ class Label3D(Node):
     >>> _ = world.add(scene3d.box())
     >>> tag = world.add(scene3d.Label3D("box", size=0.3)).translate(0, 0.8, 0)
     >>> tag.text, tag.position
-    ('box', (0.0, 0.8, 0.0))
+    ('box', Point3D(x=0.0, y=0.8, z=0.0))
     >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=5)
     >>> view = scene3d.View3D(world, camera, width=200, height=150)
     >>> len(view.faces)   # the box's three faces and one path per letter
@@ -89,7 +90,7 @@ class Label3D(Node):
         if not size > 0:
             raise ValueError(f"a label's size is positive, got {size}")
         super().__init__(name=name, visible=visible)
-        pieces = nest(outline_contours(Text(str(text), font_size=float(size), **properties).outline()))
+        pieces = nest(outline_contours(Text(str(text), font_size=world_length(size, "label size"), **properties).outline()))
         if not pieces:
             raise ValueError(f"the label {text!r} draws nothing")
         flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])
@@ -104,7 +105,7 @@ class Label3D(Node):
         middle = (flat.max(axis=0) + flat.min(axis=0)) / 2
         vertices = np.column_stack([flat - middle, np.zeros(len(flat))]) + 0.0
         self._text = str(text)
-        self._size = float(size)
+        self._size = world_length(size, "label size")
         self._font = dict(properties)
         self._mesh: Mesh = Mesh(vertices, faces, material=Flat(color, double_sided=True, render_order=LABEL_ORDER))
         self.face_camera = bool(face_camera)

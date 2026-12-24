@@ -19,8 +19,9 @@ from .render.polygons import Polygons
 
 if TYPE_CHECKING:
     from .camera import Camera
+    from .ground import Ground
     from .mesh import Mesh
-    from .world import Ground, Node
+    from .world import Node
 
 __all__ = ["above_ground", "shadow_outlines"]
 

@@ -35,7 +35,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
-| EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); `fallback=`, `dpi=` |
+| EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended at their opacity (turned or clipped ones drawn upright); no transparency (translucent shapes written opaque, reported) and gradients as their average color and text outlines dropped (both reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
@@ -49,7 +49,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
 | PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations |
 | Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations |
-| Excel | `.xlsx` | ✓ | — | needs `pysvgwriter[office]`; the drawing as a picture |
+| Excel | `.xlsx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet's shapes by their cell anchors, `sheet=` |
 | Markdown | `.md` `.markdown` | — | ✓ | headings, lists, code and bold become `<text>` |
 | Plain text | `.txt` `.text` | — | ✓ | one `<text>` per line |
 | Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `SVGWRITER_DOT`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
@@ -566,4 +566,4 @@ svg.registry.format.unregister("dots")
 ```
 
 `svg.formats.get("png").option_names()` lists a format's write options (`option_names("read")` its read
-options). Reading a write-only format (`.xlsx`) or writing a read-only one (`.md`, `.dot`) says so by name.
+options). Reading a write-only format (`.emf`) or writing a read-only one (`.md`, `.dot`) says so by name.

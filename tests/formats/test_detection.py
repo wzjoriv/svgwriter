@@ -11,7 +11,7 @@ import svgwriter as svg
 from svgwriter.errors import UnknownNameError
 
 # Writer name -> the reader that reads its output back.
-READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
+READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx", "xlsx": "xlsx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "fcm": "fcm", "tiff": "tiff", "png": "png", "jpeg": "jpeg",
              "webp": "webp", "bmp": "bmp", "gif": "gif", "pnm": "pnm", "ico": "ico", "icns": "icns",
              "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}

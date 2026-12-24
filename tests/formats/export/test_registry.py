@@ -31,7 +31,7 @@ class TestRegistry:
         with pytest.raises(KeyError, match="did you mean .*'png'"):
             svg.formats.writer("pnf")
         with pytest.raises(svg.errors.UnknownNameError, match="no format can read"):
-            svg.formats.reader("x.xlsx")
+            svg.formats.reader("x.emf")
 
     def test_register_custom_and_duplicates(self) -> None:
         class Count(svg.formats.Format, name="count-test", extensions=(".cnt",), binary=False):

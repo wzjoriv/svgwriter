@@ -34,8 +34,16 @@ def test_unknown_option_suggests_and_lists() -> None:
     with pytest.raises(TypeError, match=r"png has no write option 'qualty'; did you mean 'quality'\? "
                                         r"\(png write options: scale, .*quality.*\)"):
         svg.Document(4, 4).export("png", qualty=80)
-    with pytest.raises(TypeError, match=r"xlsx takes no write options"):
-        svg.Document(4, 4).export("xlsx", dpi=3)
+
+    class Bare(svg.formats.Format, name="bare-options-test", binary=False):
+        def write(self, document):
+            return ""
+
+    try:
+        with pytest.raises(TypeError, match=r"bare-options-test takes no write options"):
+            svg.Document(4, 4).export("bare-options-test", dpi=3)
+    finally:
+        svg.registry.format.unregister("bare-options-test")
 
 
 def test_an_option_of_the_other_way_says_so() -> None:
