@@ -48,5 +48,5 @@ it to get a panel for the controls.
 
 ```console
 $ svgwriter preview    # the showcase with its controls
-$ svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet .pdf, .svg (print then cut) and .fcm, a .png per sticker, the font (.otf, .woff2)
+$ svgwriter build      # output/: the showcase (.svg, .png), sticker-pack-sheet .pdf, .svg (print then cut) and .fcm, an .svg and a .png per sticker, the font (.otf, .woff2)
 ```
