@@ -206,7 +206,7 @@ class BoxPoints:
         Raises
         ------
         ValueError
-            If `by` is a sequence of other than two or four distances.
+            If `by` is a sequence of other than two or four distances, or holds a percentage.
 
         See Also
         --------
@@ -242,7 +242,7 @@ class BoxPoints:
         Raises
         ------
         ValueError
-            If `by` is a sequence of other than two or four distances.
+            If `by` is a sequence of other than two or four distances, or holds a percentage.
 
         See Also
         --------
@@ -280,6 +280,9 @@ def _sides(by: PaddingLike) -> tuple[float, float, float, float]:
 
     def units(value: object) -> float:
         length = Length.from_string(value)  # type: ignore[arg-type]
+        if length.unit is Unit.PERCENT:
+            raise ValueError(f"a box moves its edges by lengths, not percentages ({value!r}); multiply its "
+                             "width or height instead")
         return length.value if length.unit is Unit.NONE else length.to_user_units()
 
     if isinstance(by, (str, Length)) or not isinstance(by, Sequence):

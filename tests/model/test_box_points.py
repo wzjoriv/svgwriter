@@ -78,3 +78,9 @@ def test_a_negative_inset_grows_and_an_overlarge_one_shrinks_to_the_middle(kind)
 def test_inset_rejects_a_padding_of_three(kind):
     with pytest.raises(ValueError, match="top, right, bottom, left"):
         kind(0, 0, 1, 1).inset((1, 2, 3))
+
+
+@pytest.mark.parametrize("kind", BOXES)
+def test_inset_names_percentages_as_the_problem(kind):
+    with pytest.raises(ValueError, match="not percentages"):
+        kind(0, 0, 10, 10).grow("10%")
