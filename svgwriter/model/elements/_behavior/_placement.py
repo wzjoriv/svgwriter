@@ -15,6 +15,7 @@ from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
 from ...attributes.viewbox import ViewBox
+from ...pathdata._box import BoxPoints
 from ...pathdata.data import BBox, point_name
 from ...transform.matrix import Point
 from ...units.lengths import Length
@@ -33,9 +34,9 @@ __all__ = ["Placement"]
 
 def _target_point(target: Any, name: str) -> Point:
     """The named point of an element's bounds, a box or a document's page, or a plain point as given."""
-    if isinstance(target, ViewBox) or _is_document(target):
+    if _is_document(target):
         target = _area(target)
-    if isinstance(target, BBox):
+    if isinstance(target, BoxPoints):
         return target.point(name)
     if isinstance(target, Points):
         return target._named_point(name)
@@ -327,9 +328,9 @@ class Placement(Points, _Host):
         return self
 
     def _align_to(self, target: Any, at: str, to: str | None, offset: Any) -> Any:
-        if isinstance(target, ViewBox) or _is_document(target):
+        if _is_document(target):
             target = _area(target)
-        if isinstance(target, (BBox, Points)):
+        if isinstance(target, (BoxPoints, Points)):
             goal = _target_point(target, to or at)
             if isinstance(target, Points) and target.parent is not self.parent:
                 goal = convert(spaced(goal, target.parent), self.parent)
@@ -547,10 +548,7 @@ def _is_document(target: Any) -> bool:
 
 
 def _area(target: Any) -> BBox:
-    """A ``viewBox`` as a box, or the page of a document in its user units: its ``viewBox``, or its width
-    and height."""
-    if isinstance(target, ViewBox):
-        return BBox(target.min_x, target.min_y, target.width, target.height)
+    """The page of a document in its user units: its ``viewBox``, or its width and height."""
     box = target.root.get("viewBox")
     if box is not None:
         return BBox(box.min_x, box.min_y, box.width, box.height)

@@ -11,15 +11,27 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured
+from ..pathdata._box import BoxPoints
 from ._constants import SEPARATORS
 
 __all__ = ["Align", "MeetOrSlice", "PreserveAspectRatio", "ViewBox"]
 
 
-class ViewBox(NamedTuple):
+class _ViewBoxFields(NamedTuple):
+    """The fields of :class:`ViewBox`."""
+
+    min_x: float
+    min_y: float
+    width: float
+    height: float
+
+
+class ViewBox(_ViewBoxFields, BoxPoints):
     """The ``viewBox`` rectangle in user units.
 
-    A named tuple, so it unpacks as ``min_x, min_y, width, height``.
+    A named tuple, so it unpacks as ``min_x, min_y, width, height``. It has the named points and edges of a
+    :class:`~svgwriter.BBox` (``center``, ``top_left``, ``right``, :meth:`point`), so a page is laid out with
+    the same words as an element's bounds.
 
     Parameters
     ----------
@@ -37,12 +49,12 @@ class ViewBox(NamedTuple):
     >>> from svgwriter.model.attributes import ViewBox
     >>> ViewBox(0, 0, 100, 50).svg_value()
     '0 0 100 50'
+    >>> page = ViewBox(0, 0, 100, 50)
+    >>> page.center, page.bottom_right, page.right
+    (Point(x=50.0, y=25.0), Point(x=100.0, y=50.0), 100)
     """
 
-    min_x: float
-    min_y: float
-    width: float
-    height: float
+    __slots__ = ()
 
     def __svgwriter__(self) -> Any:
         """The box dashed, with its origin and numbers (``doc.add(view_box)``, notebook display)."""
