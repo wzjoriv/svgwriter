@@ -31,7 +31,9 @@ IMAGINARY: Final = 1e-9
 
 def ray_direction(degrees: float) -> Point:
     """The unit vector at *degrees* (0 along +x, 90 along +y), exact on quarter turns."""
-    return Point(1.0, 0.0).rotate(degrees)
+    from ..units.angles import Angle
+
+    return Point(1.0, 0.0).rotate(Angle(degrees, "deg"))
 
 
 def farthest_hit(data: PathData, origin: Point, direction: Point) -> Point | None:
