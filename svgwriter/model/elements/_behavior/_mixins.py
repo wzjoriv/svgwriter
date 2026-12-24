@@ -245,7 +245,7 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
 
     fill = Attr["PaintLike", None](convert=parse_paint)
     stroke = Attr["PaintLike", None](convert=parse_paint)
-    stroke_width = LengthAttr()
+    stroke_width: LengthAttr[None] = LengthAttr()
     opacity = Attr[float, None](convert=float)
 
     def __init__(

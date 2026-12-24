@@ -118,12 +118,12 @@ class Rect(RectConstructors, Shape, tag="rect"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"x", "y", "width", "height", "rx", "ry"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("x", "y"),)
-    x = LengthAttr(default=0.0)
-    y = LengthAttr(default=0.0)
-    width = LengthAttr(default=0.0)
-    height = LengthAttr(default=0.0)
-    rx = LengthAttr()
-    ry = LengthAttr()
+    x: LengthAttr[float] = LengthAttr(default=0.0)
+    y: LengthAttr[float] = LengthAttr(default=0.0)
+    width: LengthAttr[float] = LengthAttr(default=0.0)
+    height: LengthAttr[float] = LengthAttr(default=0.0)
+    rx: LengthAttr[None] = LengthAttr()
+    ry: LengthAttr[None] = LengthAttr()
 
     @overload
     def __init__(

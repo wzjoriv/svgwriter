@@ -59,7 +59,7 @@ class Scene(SceneMotion, SceneOutput):
     fps : float
         Frames per second. Default 30.0.
     duration : float
-        Seconds to render. Default 0: the end of the SMIL animations. A scene may also set it per instance
+        Seconds to render. Default 0: until the SMIL animations end. A scene may also set it per instance
         (``self.duration = 4 / speed`` in ``__init__``).
     loop : bool
         Repeat forever once baked into SMIL (a saved ``.svg`` or ``.html``, :meth:`bake`, a notebook), for a
@@ -294,7 +294,7 @@ class Scene(SceneMotion, SceneOutput):
         >>> [(f.width, f.height) for f in Blank().frames(fps=2)]
         [(8, 6), (8, 6)]
         """
-        return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
+        return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration or None,
                                renderer=renderer or self._renderer(), update=self._advance)
 
     def snapshot(self, seconds: float | None = None, *, progress: float | None = None) -> Document:

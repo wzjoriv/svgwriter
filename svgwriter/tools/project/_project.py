@@ -412,7 +412,7 @@ class Project:
                 return run_notebook(self.config, self.root / target, chosen)
             with activated(self.config), working_directory(self.root):
                 return write_outputs(self.config, items_of(self.config, value), theme, chosen, values)
-        with activated(self.config), project_scope(self.root), working_directory(self.root):
+        with activated(self.config), project_scope(self.root, target), working_directory(self.root):
             with theme if theme is not None else nullcontext():
                 entry = load_object(self.config)
             return write_outputs(self.config, items_of(self.config, entry), theme, chosen, values)
@@ -440,10 +440,11 @@ class Project:
         ...     print(svg.Project.new(f"{folder}/card").controls())
         {}
         """
-        if entry_parts(self.config)[0].endswith(NOTEBOOK_SUFFIX):
+        target = entry_parts(self.config)[0]
+        if target.endswith(NOTEBOOK_SUFFIX):
             return {}
         found: dict[str, Control] = {}
-        with activated(self.config), project_scope(self.root), working_directory(self.root):
+        with activated(self.config), project_scope(self.root, target), working_directory(self.root):
             for item in items_of(self.config, load_object(self.config)):
                 if not isinstance(item, (Scene, type)):
                     found.update(controls_of(item, infer=False))

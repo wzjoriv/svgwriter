@@ -230,10 +230,10 @@ class Positioned(Element):
     3.0
     """
 
-    x = LengthAttr()
-    y = LengthAttr()
-    width = LengthAttr()
-    height = LengthAttr()
+    x: LengthAttr[None] = LengthAttr()
+    y: LengthAttr[None] = LengthAttr()
+    width: LengthAttr[None] = LengthAttr()
+    height: LengthAttr[None] = LengthAttr()
 
     def __init__(
         self,

@@ -107,14 +107,17 @@ def working_directory(root: Path) -> Generator[None, None, None]:
 
 
 @contextmanager
-def project_scope(root: Path) -> Generator[None, None, None]:
+def project_scope(root: Path, entry: str | None = None) -> Generator[None, None, None]:
     """Import from *root* without bytecode caches; afterwards forget its modules and the presets and sizes they registered.
 
     Cached bytecode is keyed on modification time and size, so an edit within the same second that keeps
-    the size would otherwise load the old code.
+    the size would otherwise load the old code. Modules already imported under the names of the folder's
+    files, or under the *entry* module's name, are hidden meanwhile, so a ``main`` imported from elsewhere
+    never stands in for a project's missing ``main.py``.
     """
     root = root.resolve()
-    shadowed = {name: sys.modules.pop(name) for name in _local_names(root) if name in sys.modules}
+    names = _local_names(root) | ({entry.partition(".")[0]} if entry else set())
+    shadowed = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     presets = [(registry, registry.state()) for registry in REGISTRIES]
     writes_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True

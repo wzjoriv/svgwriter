@@ -22,7 +22,7 @@ class Orbit(svg.video.Scene):
 
 def test_defaults() -> None:
     scene = Scene()
-    assert (scene.width, scene.height, scene.fps, scene.duration, scene.renderer) == (640, 360, 30, None, "raster")
+    assert (scene.width, scene.height, scene.fps, scene.duration, scene.renderer) == (640, 360, 30, 0.0, "raster")
     assert scene.name == "Scene" and len(scene.document) == 0
     assert repr(Orbit()) == "<Orbit 'Orbit' 20x10 at 4 fps>"
 

@@ -142,8 +142,8 @@ class Image(
     [1.0, 0.0, 0.0, 1.0]
     """
 
-    x = LengthAttr(default=0.0)
-    y = LengthAttr(default=0.0)
+    x: LengthAttr[float] = LengthAttr(default=0.0)
+    y: LengthAttr[float] = LengthAttr(default=0.0)
 
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("x", "y"),)
 

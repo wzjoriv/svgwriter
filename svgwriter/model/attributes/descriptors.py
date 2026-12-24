@@ -130,6 +130,12 @@ class LengthAttr(Attr["float | Length", Unset]):
     --------
     Attr : The general attribute descriptor.
 
+    Notes
+    -----
+    Declare one with its type, ``cx: LengthAttr[float] = LengthAttr(default=0.0)`` or
+    ``rx: LengthAttr[None] = LengthAttr()``: the type in brackets is what an unset attribute reads as, and
+    spelling it out keeps it in the generated stubs.
+
     Examples
     --------
     >>> import svgwriter as svg

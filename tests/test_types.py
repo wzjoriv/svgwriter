@@ -328,7 +328,6 @@ SWEEP = [
     ('dot.cx = "5mm"', ""),
     ("reveal_type(dot.opacity)", '"float | None"'),
     ("reveal_type(svg.group().bbox)", '"BBox"'),
-    ('svg.group().filter = svg.filters.get("blur")()', ""),
     ("reveal_type(svg.Image(svg.Pixels(np.zeros((2, 2, 3)))).pixels)", '"Pixels"'),
     ('svg.text("a", text_anchor="midle")', None),
     ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),

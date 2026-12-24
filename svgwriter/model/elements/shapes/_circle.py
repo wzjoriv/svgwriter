@@ -113,9 +113,9 @@ class Circle(Shape, tag="circle"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"cx", "cy", "r"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("cx", "cy"),)
-    cx = LengthAttr(default=0.0)
-    cy = LengthAttr(default=0.0)
-    r = LengthAttr(default=0.0)
+    cx: LengthAttr[float] = LengthAttr(default=0.0)
+    cy: LengthAttr[float] = LengthAttr(default=0.0)
+    r: LengthAttr[float] = LengthAttr(default=0.0)
 
     @overload
     def __init__(

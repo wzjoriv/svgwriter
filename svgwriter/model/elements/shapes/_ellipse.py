@@ -100,10 +100,10 @@ class Ellipse(Shape, tag="ellipse"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"cx", "cy", "rx", "ry"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("cx", "cy"),)
-    cx = LengthAttr(default=0.0)
-    cy = LengthAttr(default=0.0)
-    rx = LengthAttr(default=0.0)
-    ry = LengthAttr(default=0.0)
+    cx: LengthAttr[float] = LengthAttr(default=0.0)
+    cy: LengthAttr[float] = LengthAttr(default=0.0)
+    rx: LengthAttr[float] = LengthAttr(default=0.0)
+    ry: LengthAttr[float] = LengthAttr(default=0.0)
 
     @overload
     def __init__(

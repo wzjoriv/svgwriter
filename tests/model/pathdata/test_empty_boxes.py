@@ -74,4 +74,4 @@ def test_a_linked_image_has_no_pixels():
     linked = svg.Image(href="photo.png", width=10, height=10)
     assert not linked.has_pixels
     with pytest.raises(TypeError, match="pixels"):
-        linked.pixels
+        _ = linked.pixels

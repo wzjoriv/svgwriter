@@ -288,12 +288,12 @@ def test_preview_config(tmp_path: Path) -> None:
 def test_live_project_restores_folder_and_modules(root: Path) -> None:
     import sys
 
-    before = Path.cwd()
+    before, imported = Path.cwd(), sys.modules.get("main")
     live = LiveProject(root)
     assert list(live.load()) == ["size", "shape"] and Path.cwd() == root.resolve()
-    assert "main" in sys.modules
+    assert Path(sys.modules["main"].__file__ or "").parent == root.resolve()
     live.close()
-    assert Path.cwd() == before and "main" not in sys.modules
+    assert Path.cwd() == before and sys.modules.get("main") is imported
 
 
 TWO = '''import svgwriter as svg
