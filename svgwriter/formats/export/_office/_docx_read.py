@@ -12,6 +12,7 @@ from .._text import Figure, Line, stack
 from . import require
 from ._constants import (
     ALPHA_SCALE,
+    AM3D_NS,
     ASCENT,
     EMU_PER_UNIT,
     HALF_POINTS_PER_UNIT,
@@ -36,6 +37,7 @@ from ._constants import (
     WPS,
 )
 from ._drawingml import _a
+from ._model3d_read import read_model
 from ._pptx_outline_read import _custom_path, outline
 from ._pptx_read import read_scheme
 from ._xfrm import read_names, read_package, shape_matrix, text_angle
@@ -314,12 +316,15 @@ def _offset(anchor: Any, axis: str) -> float:
 
 
 def _items(holder: Any, reader: _Reader, x: float, y: float, width: float, height: float) -> list[Element]:
-    """The picture, shape and text-box text of one drawing at the given box, turned, named and linked as Word drew it."""
+    """The 3D model, picture, shape and text-box text of one drawing at the given box, turned, named and linked
+    as Word drew it."""
     from ....model.elements.structure import A
 
+    parts = reader.parts
     graphic = next(holder.iter(f"{{{PIC}}}pic", f"{{{WPS}}}wsp"), None)
-    shape = _picture(holder, reader.parts, x, y, width, height) or _shape(holder, reader.scheme, x, y, width, height)
-    if shape is not None and graphic is not None:
+    model = read_model(holder, lambda target: parts[target].blob if target in parts else None, x, y, width, height)
+    shape = model or _picture(holder, parts, x, y, width, height) or _shape(holder, reader.scheme, x, y, width, height)
+    if model is None and shape is not None and graphic is not None:
         placement = shape_matrix(graphic, x, y, width, height)
         if placement is not None:
             shape.transform = placement
@@ -349,7 +354,7 @@ def _picture(holder: Any, parts: Any, x: float, y: float, width: float, height: 
     from ....model.elements.shapes import Path
     from ....model.elements.structure import Image, Pixels
 
-    blip = next(holder.iter(_a("blip")), None)
+    blip = next(holder.iter(_a("blip"), f"{{{AM3D_NS}}}blip"), None)
     target = blip.get(f"{{{REL}}}embed") if blip is not None else None
     if blip is None or target is None or target not in parts:
         return None

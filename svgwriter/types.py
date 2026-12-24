@@ -133,6 +133,7 @@ __all__ = [
     "LegendEntries",
     "MarkerLike",
     "MarkerOrient",
+    "MeshShading",
     "NumbersLike",
     "Operator",
     "OpticalSizing",
@@ -169,6 +170,7 @@ __all__ = [
     "VideoBackendLike",
     "VideoBackendName",
     "ViewBoxLike",
+    "View3DExport",
     "Visibility3D",
     "TextAnchor",
     "DominantBaseline",
@@ -204,12 +206,16 @@ Visibility3D: TypeAlias = Literal["exact", "sort"]
 """How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
 HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
+View3DExport: TypeAlias = Literal["picture", "model"]
+"""How Office and HTML exports write a 3D view (``view3d=``): as its drawing, or as a model the reader can turn."""
 EdgeLines: TypeAlias = Literal["silhouette", "crease", "all"]
 """Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""
 HiddenEdges: TypeAlias = Literal["dashed"]
 """How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
+MeshShading: TypeAlias = Literal["flat", "smooth"]
+"""How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""
 LayerOperation: TypeAlias = Literal["cut", "draw"]
 """What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""
 Cutter: TypeAlias = Literal["print-then-cut", "cut-only"]

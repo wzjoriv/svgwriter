@@ -24,7 +24,7 @@ ALIASES = {
     "LengthAdjust", "LengthLike", "LegendEntries", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Pivot3D", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
-    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
+    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "View3DExport", "Visibility3D", "MeshShading",
     "TextAnchor", "DominantBaseline", "AlignmentBaseline", "Display", "Visibility", "Overflow", "PointerEvents", "Direction", "UnicodeBidi",
     "WritingMode", "FontVariant", "FontStretch", "ColorInterpolation", "RenderingHint", "ImageRendering", "ShapeRendering", "TextRendering", "Cursor",
     "FormatName", "RendererName", "VideoBackendName", "VideoBackendLike",

@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     import svgwriter.library.geo
     import svgwriter.library.mockups
     import svgwriter.library.paths
+    import svgwriter.library.scene3d.model
     import svgwriter.library.scene3d.view
     import svgwriter.library.ui
     import svgwriter.model.layout
@@ -119,6 +120,7 @@ if TYPE_CHECKING:
     class _Scene3DComponents:
         """The built-in components under ``scene3d.``."""
 
+        model: type[svgwriter.library.scene3d.model.Model3D]
         view: type[svgwriter.library.scene3d.view.View3D]
 
         def __getattr__(self, name: str) -> Any: ...

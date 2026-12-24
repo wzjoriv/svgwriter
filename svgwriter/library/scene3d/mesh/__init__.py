@@ -12,16 +12,18 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .._math import as_matrix_3d, face_normals, transform_points, unit
+from .._constants import CREASE_ANGLE, NORMAL_TOLERANCE, SHADINGS
+from .._math import as_matrix_3d, face_normals, transform_normals, transform_points, unit
 from ..materials import Material, as_material
 from ..world import Node
+from ._smooth import smooth_normals
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from ....model.elements import Path
     from ....model.transform.matrix3d import Matrix3D
-    from ....types import ArrayLike, ColorLike, LengthLike, Point3DLike
+    from ....types import ArrayLike, ColorLike, LengthLike, MeshShading, Point3DLike
     from ..bbox import Point3D
     from ._measures import Topology
 
@@ -56,12 +58,30 @@ class Mesh(Node):
         Which of two coplanar faces of different meshes shows: the higher order paints on top, so a
         decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.render_order`.
         Defaults to 0.
+    vertex_normals : array_like, optional
+        The direction the surface faces at each vertex, shape ``(N, 3)``, scaled to length 1, as a model
+        file gives them: the faces shade smoothly between them. Defaults to None.
+    shading : {"flat", "smooth"}, optional
+        ``"smooth"`` works the vertex normals out from the faces: each vertex's faces averaged by the angle
+        they make at it, so a rounded surface shades without visible facets while edges sharper than
+        *crease* stay sharp. Defaults to None: ``"smooth"`` when *vertex_normals* are given, else ``"flat"``,
+        each face one tone.
+    crease : float, optional
+        With smooth shading, the largest angle in degrees between neighbouring faces that still shade as one
+        surface. Defaults to 30.
 
     Raises
     ------
     ValueError
         If the arrays have the wrong shape, a face has fewer than three corners or names a missing vertex,
-        or the face colors do not match the faces.
+        the face colors do not match the faces, the normals do not match the vertices, both
+        *vertex_normals* and *shading* are given, or the crease is not between 0 and 180.
+
+    Notes
+    -----
+    Smooth shading copies each vertex where faces meet at more than the crease angle, one copy per side,
+    so :attr:`vertices` may hold more corners than were given; faces name the copies. Doing it again on
+    the result changes nothing, so a saved view keeps the rule, not the normals.
 
     Examples
     --------
@@ -77,11 +97,25 @@ class Mesh(Node):
     >>> house = scene3d.Mesh([[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [1, 3, 0]], [[0, 1, 2, 3], [3, 2, 4]])
     >>> house.face_sizes.tolist()
     [4, 3]
+
+    A triangle that bulges towards its first corner:
+
+    >>> bent = scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], vertex_normals=[[-1, -1, 1], [0, 0, 1], [0, 0, 1]])
+    >>> bent.vertex_normals[0].round(3).tolist()
+    [-0.577, -0.577, 0.577]
+
+    A box with smooth shading keeps its edges (they turn by 90 degrees), a looser crease rounds them:
+
+    >>> len(scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth").vertices)
+    24
+    >>> len(scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth", crease=100).vertices)
+    8
     """
 
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
                  name: str | None = None, face_colors: Sequence[ColorLike] | ArrayLike | None = None,
-                 visible: bool = True, render_order: int = 0) -> None:
+                 visible: bool = True, render_order: int = 0, vertex_normals: ArrayLike | None = None,
+                 shading: MeshShading | None = None, crease: float = CREASE_ANGLE) -> None:
         super().__init__(name=name, visible=visible)
         self.render_order: int = int(render_order)
         points = np.array(vertices, dtype=float)
@@ -90,6 +124,19 @@ class Mesh(Node):
         corners, sizes = _face_table(faces)
         if corners.size and (corners.min() < 0 or corners.max() >= len(points)):
             raise ValueError(f"faces name vertices 0 to {len(points) - 1} only")
+        if shading is not None and shading not in SHADINGS:
+            raise ValueError(f"shading is one of {', '.join(map(repr, SHADINGS))}, got {shading!r}")
+        if shading is not None and vertex_normals is not None:
+            raise ValueError("give vertex_normals or shading, not both: given normals shade smoothly")
+        if not 0 <= crease <= 180:
+            raise ValueError(f"crease is an angle from 0 to 180 degrees, got {crease}")
+        self._crease = float(crease)
+        self._derived = shading == "smooth"
+        derived = None
+        if self._derived and len(corners):
+            counts = np.full(len(corners), corners.shape[1], dtype=np.intp) if sizes is None else sizes
+            points, corners, derived = smooth_normals(points, corners, counts, self._crease)
+            derived.setflags(write=False)
         points.setflags(write=False)
         corners.setflags(write=False)
         self._vertices = points
@@ -97,6 +144,7 @@ class Mesh(Node):
         self._sizes = sizes
         self.material: Material = as_material(material)
         self._face_colors = None if face_colors is None else as_face_colors(face_colors, len(corners))
+        self._vertex_normals = derived if vertex_normals is None else _as_normals(vertex_normals, len(points))
         self._pieces: tuple[list[np.ndarray], np.ndarray] | None | bool = False
 
     def __repr__(self) -> str:
@@ -175,6 +223,49 @@ class Mesh(Node):
         True
         """
         return self._face_colors
+
+    @property
+    def vertex_normals(self) -> np.ndarray | None:
+        """Unit normals ``(N, 3)`` at the vertices in the mesh's own coordinates, or None for flat faces (read-only).
+
+        The given ones, or with ``shading="smooth"`` the ones worked out from the faces. To a parent's
+        coordinates they turn with the inverse transpose of the transform's linear part, so they stay at
+        right angles to the surface under uneven scales.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from svgwriter import scene3d
+        >>> ball = scene3d.sphere(2, segments=16, rings=8)
+        >>> outward = np.einsum("ij,ij->i", ball.vertex_normals, ball.vertices / 2)
+        >>> bool(outward.min() > 0.97), scene3d.box().vertex_normals is None
+        (True, True)
+        """
+        return self._vertex_normals
+
+    @property
+    def shading(self) -> MeshShading:
+        """``"smooth"`` when the mesh has vertex normals (given or worked out from its faces), else ``"flat"``.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.sphere().shading, scene3d.box().shading
+        ('smooth', 'flat')
+        """
+        return "flat" if self._vertex_normals is None else "smooth"
+
+    @property
+    def crease(self) -> float:
+        """The largest angle in degrees between neighbouring faces that smooth shading rounds over.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.sphere().crease
+        30.0
+        """
+        return self._crease
 
     @property
     def face_normals(self) -> np.ndarray:
@@ -382,11 +473,24 @@ class Mesh(Node):
         """
         grid = np.asarray(as_matrix_3d(matrix))
         points = transform_points(grid, self._vertices)
+        normals = None if self._vertex_normals is None or self._derived else transform_normals(grid, self._vertex_normals)
         faces: np.ndarray | list[list[int]] = self._faces
         if np.linalg.det(grid[:3, :3]) < 0:
             faces = [face[::-1] for face in self.face_list()] if self._sizes is not None else self._faces[:, ::-1]
         return Mesh(points, faces, material=self.material, name=self.name, face_colors=self._face_colors,
-                    visible=self.visible, render_order=self.render_order)
+                    visible=self.visible, render_order=self.render_order, vertex_normals=normals,
+                    shading="smooth" if self._derived else None, crease=self._crease)
+
+
+def _as_normals(values: ArrayLike, count: int) -> np.ndarray:
+    """*values* as read-only unit normals ``(count, 3)``; normals already of length 1 are kept to the last digit."""
+    normals = np.array(values, dtype=float)
+    if normals.shape != (count, 3):
+        raise ValueError(f"vertex_normals has one normal per vertex, shape ({count}, 3), got {normals.shape}")
+    if not np.allclose(np.linalg.norm(normals, axis=1), 1.0, rtol=0.0, atol=NORMAL_TOLERANCE):
+        normals = unit(normals)
+    normals.setflags(write=False)
+    return normals
 
 
 def _face_table(faces: ArrayLike | Sequence[Sequence[int]]) -> tuple[np.ndarray, np.ndarray | None]:
