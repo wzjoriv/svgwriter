@@ -1,22 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250" version="1.1">
-  <style id="sd84531_svgwriter-theme" type="text/css">.sd84531_role-background { fill:#ffffff;stroke:none }
-.sd84531_role-body { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }
-.sd84531_role-heading-1 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:34.1797px;font-weight:700 }
-.sd84531_role-heading-2 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:27.3438px;font-weight:700 }
-.sd84531_role-heading-3 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:21.875px;font-weight:700 }
-.sd84531_role-heading-4 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:17.5px;font-weight:700 }
-.sd84531_role-heading-5 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700 }
-.sd84531_role-heading-6 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11.2px;font-weight:700 }
-.sd84531_role-quote { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400;font-style:italic }
-.sd84531_role-footnote { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11.2px;font-weight:400 }</style>
-  <rect x="0" y="0" width="360" height="250" data-svgwriter-background="true" class="sd84531_role-background" fill="#ffffff" stroke="none"/>
-  <text x="12" y="42" class="sd84531_role-heading-1" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="34.1797px" font-weight="700">Heading 1</text>
-  <text x="12" y="80" class="sd84531_role-heading-2" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27.3438px" font-weight="700">Heading 2</text>
-  <text x="12" y="110" class="sd84531_role-heading-3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="21.875px" font-weight="700">Heading 3</text>
-  <text x="12" y="136" class="sd84531_role-heading-4" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17.5px" font-weight="700">Heading 4</text>
-  <text x="12" y="157" class="sd84531_role-heading-5" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14px" font-weight="700">Heading 5</text>
-  <text x="12" y="175" class="sd84531_role-heading-6" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.2px" font-weight="700">Heading 6</text>
-  <text x="12" y="200" class="sd84531_role-body" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14px" font-weight="400">Body text at the base size</text>
-  <text x="12" y="220" class="sd84531_role-quote" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14px" font-weight="400" font-style="italic">A quote, muted and italic</text>
-  <text x="12" y="238" class="sd84531_role-footnote" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.2px" font-weight="400">A footnote</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="259.7051" height="105.138" viewBox="0 0 259.7051 105.138" version="1.1" font-family="sans-serif">
+  <style id="s53c1cf_svgwriter-theme" type="text/css" svgwriter:sheet-theme="brutalist">.s53c1cf_role-card { fill:#ffffff;stroke:#000000;stroke-width:2px }
+.s53c1cf_role-overlay { fill:#fff9c4;stroke:#000000;stroke-width:2px }
+.s53c1cf_role-filter-shadow { flood-color:#000000 }
+.s53c1cf_role-caption { fill:#403e31;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:11px;font-weight:500 }
+.s53c1cf_role-heading-4 { fill:#000000;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:18.662px;font-weight:800 }</style>
+  <defs/>
+  <g>
+    <g transform="translate(17 17)">
+      <rect x="0" y="0" width="136.5645" height="71.138" class="s53c1cf_role-card" fill="#ffffff" stroke="#000000" stroke-width="2px"/>
+      <text class="s53c1cf_role-heading-4" transform="translate(16 32.8942)" fill="#000000" stroke="none" font-family="Inter, system-ui, sans-serif" font-size="18.662px" font-weight="800">Storage</text>
+      <text class="s53c1cf_role-caption" transform="translate(16 52.807)" fill="#403e31" stroke="none" font-family="Inter, system-ui, sans-serif" font-size="11px" font-weight="500">42 GB of 64 GB used</text>
+    </g>
+    <g transform="translate(179.5645 17)">
+      <rect x="0" y="0" width="63.1406" height="65.75" class="s53c1cf_role-overlay" fill="#fff9c4" stroke="#000000" stroke-width="2px"/>
+      <text transform="translate(12 26.4844)">Open</text>
+      <text transform="translate(12 50.3594)">Save</text>
+    </g>
+  </g>
 </svg>

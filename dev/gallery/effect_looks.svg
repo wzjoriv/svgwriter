@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="820" height="482.3281" viewBox="0 0 820 482.3281" version="1.1" font-family="sans-serif">
-  <style id="svgwriter-theme" type="text/css">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
     <linearGradient id="linearGradient1" x1="0.0302" y1="0.329" x2="0.9698" y2="0.671">
       <stop offset="0" stop-color="#1e1b4b"/>

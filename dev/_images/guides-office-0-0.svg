@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="656" height="180" viewBox="0 0 656 180" version="1.1" font-family="sans-serif">
-  <style id="s76cb07_svgwriter-theme" type="text/css">.s76cb07_role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <style id="s897759_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s897759_role-arrow-head { fill:#1f2933;stroke:none }</style>
   <g>
     <svg x="0" y="0" width="320" height="180" viewBox="0 0 320 180" version="1.1">
       <defs>
-        <marker id="s76cb07_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s76cb07_role-arrow-head" stroke="none"/>
+        <marker id="s897759_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <polygon points="0,0 10,5 0,10" fill="#1f2933" class="s897759_role-arrow-head" stroke="none"/>
         </marker>
       </defs>
-      <rect id="s76cb07_rect1" x="20" y="20" width="140" height="80" rx="10" fill="teal"/>
+      <rect id="s897759_rect1" x="20" y="20" width="140" height="80" rx="10" fill="teal"/>
       <text fill="white" font-size="18" transform="translate(52.5806 64.6538)">Quarterly</text>
-      <circle id="s76cb07_circle1" cx="0" cy="0" r="30" fill="gold" transform="translate(250 60)"/>
-      <path d="M160 60 L220 60" marker-end="url(#s76cb07_marker1)" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s76cb07_rect1" inkscape:connection-end="#s76cb07_circle1"/>
+      <circle id="s897759_circle1" cx="0" cy="0" r="30" fill="gold" transform="translate(250 60)"/>
+      <path d="M160 60 L220 60" marker-end="url(#s897759_marker1)" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s897759_rect1" inkscape:connection-end="#s897759_circle1"/>
     </svg>
     <svg x="336" y="0" width="320" height="180" viewBox="0 0 320 180" version="1.1">
       <path d="M30 20 L150 20 Q150.9849 20 151.9509 20.1921 Q152.9169 20.3843 153.8268 20.7612 Q154.7368 21.1382 155.5557 21.6854 Q156.3746 22.2324 157.0711 22.9289 Q157.7675 23.6254 158.3146 24.4443 Q158.8618 25.2632 159.2387 26.1731 Q159.6156 27.0831 159.8079 28.0491 Q160 29.0151 160 30 L160 90 Q160 90.9849 159.8079 91.9509 Q159.6156 92.9169 159.2387 93.8268 Q158.8618 94.7368 158.3146 95.5557 Q157.7675 96.3746 157.0711 97.0711 Q156.3746 97.7675 155.5557 98.3146 Q154.7368 98.8618 153.8268 99.2387 Q152.9169 99.6156 151.9509 99.8079 Q150.9849 100 150 100 L30 100 Q29.0151 100 28.0491 99.8079 Q27.0831 99.6156 26.1731 99.2387 Q25.2632 98.8618 24.4443 98.3146 Q23.6254 97.7675 22.9289 97.0711 Q22.2324 96.3746 21.6854 95.5557 Q21.1382 94.7368 20.7612 93.8268 Q20.3843 92.9169 20.1921 91.9509 Q20 90.9849 20 90 L20 30 Q20 29.0151 20.1921 28.0491 Q20.3843 27.0831 20.7612 26.1731 Q21.1382 25.2632 21.6854 24.4443 Q22.2324 23.6254 22.9289 22.9289 Q23.6254 22.2324 24.4443 21.6854 Q25.2632 21.1382 26.1731 20.7612 Q27.0831 20.3843 28.0491 20.1921 Q29.0151 20 30 20 Z" fill="#008080" inkscape:label="rect1"/>

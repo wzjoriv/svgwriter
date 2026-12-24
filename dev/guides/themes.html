@@ -523,9 +523,16 @@ decides how each role looks. Changing the theme restyles the whole drawing. This
 <section id="using-a-theme">
 <h2>Using a theme<a class="headerlink" href="#using-a-theme" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">svg.Document(theme=...)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Theme</span></code> or a registered name; <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> reads or changes it.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> makes a theme the default for documents created in the block. It is a context variable,
-so threads and async tasks each keep their own; outside any block the default is <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">svg.Document(theme=...)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Theme</span></code> or a registered name; <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> reads or changes it. The theme
+styles everything in the document, sizes and fonts of components and layouts included, just as a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code>
+block around building and writing it would.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> makes a theme the default for documents created in the block and for elements outside any
+document. A block opened inside a document’s life is a <a class="reference internal" href="#part-of-a-drawing-in-another-theme">scope</a> for what is
+built in it: its colors, fonts and <a class="reference internal" href="custom-themes.html#dimensions"><span class="std std-ref">sizes</span></a>. It is a context variable, so threads
+and async tasks each keep their own; outside any block the default is <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p></li>
+<li><p>One rule decides which theme draws an element: <strong>an element looks like the nearest theme around it.</strong> Nearest
+first, that is its own <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> or one an ancestor sets, a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block it was built in, the document’s
+theme, and outside any document the innermost <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>) picks a side of the theme; <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;paper&quot;).dark</span></code> is
 that side as a theme of its own (Noir). See <a class="reference internal" href="#light-and-dark">Light and dark</a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">theme.style(role)</span></code> gives a role’s resolved <code class="docutils literal notranslate"><span class="pre">Style</span></code>, for elements styled inline instead of by class;
@@ -756,7 +763,27 @@ drawn in after every scope around it and the document (<code class="docutils lit
 your own drawing code can pick colors and fonts from the theme that will show them.</p></li>
 <li><p><strong>Effects:</strong> role effects, path effects, role gradients and presets built from theme colors follow the scope
 too: a <code class="docutils literal notranslate"><span class="pre">card</span></code> in a dark scope gets the dark side’s shadow, a <code class="docutils literal notranslate"><span class="pre">sketch</span></code> scope wobbles only its own shapes.</p></li>
+<li><p><strong>With blocks:</strong> a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block opened inside a document’s life is a scope for what is built in it,
+the same as setting <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> on each of those elements. The block’s elements keep <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> at None; the
+scope is written with the file, so it opens as <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> set.</p></li>
 </ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">)</span>
+<span class="n">day</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Paper"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">))</span>
+<span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dracula"</span><span class="p">):</span>
+    <span class="n">night</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Dracula"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">))</span>
+<span class="n">night</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">night</span><span class="o">.</span><span class="n">theme</span><span class="p">,</span> <span class="n">night</span><span class="o">.</span><span class="n">shown_theme</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>None Dracula
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-themes-4-0.svg" />
+</figure>
 <p>The SVG keeps the classes: elements in a scope also carry its class (<code class="docutils literal notranslate"><span class="pre">theme-default-dark</span></code>, from the side’s label) and the sheet adds rules after
 the document’s own, such as <code class="docutils literal notranslate"><span class="pre">.theme-default-dark.theme-default-dark.role-box</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> (the class repeats so the rule outranks
 every document-wide one). Notebook viewers that drop the sheet get the scope’s values as attributes, images, PDF
@@ -774,6 +801,10 @@ PowerPoint, …) resolve the sheet. A themed file read back with <code class="do
 <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> replaces the rules on output. <code class="docutils literal notranslate"><span class="pre">theme.to_css()</span></code> is that sheet on its own (for a web page that
 styles inline SVG), <code class="docutils literal notranslate"><span class="pre">svg.Theme.class_name(&quot;arrow.head&quot;)</span></code> the class (<code class="docutils literal notranslate"><span class="pre">role-arrow-head</span></code>) and
 <code class="docutils literal notranslate"><span class="pre">svg.Theme.selector(&quot;button.hover&quot;)</span></code> a rule’s selector (<code class="docutils literal notranslate"><span class="pre">.role-button:hover</span></code>).</p>
+<p>Opening a file finds the theme that wrote its sheet. A file with components also names it on the sheet
+(<code class="docutils literal notranslate"><span class="pre">svgwriter:sheet-theme=&quot;paper&quot;</span></code>), so a registered theme is found by its name, one that differs from another only
+in its sizes included. Otherwise the theme in effect where the file opens, then the first registered theme, whose
+sheet is the same; a theme found nowhere comes back as the sheet’s role styles over the theme in effect.</p>
 <p>Corner radii and radius (<code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an <code class="docutils literal notranslate"><span class="pre">rx</span></code> set on the element wins):
 <code class="docutils literal notranslate"><span class="pre">theme.replace(roles={&quot;card&quot;:</span> <span class="pre">{&quot;rx&quot;:</span> <span class="pre">4}})</span></code> rounds every card less. <code class="docutils literal notranslate"><span class="pre">theme.attributes(role)</span></code> lists what a
@@ -800,7 +831,7 @@ values in its inline <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-5-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -952,7 +983,7 @@ elevation; with a <code class="docutils literal notranslate"><span class="pre">f
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-6-0.svg" />
 </figure>
 <p>Each theme decides what elevation looks like: soft shadows on <code class="docutils literal notranslate"><span class="pre">default</span></code>, darker ones on the dark sides,
 solid offset shadows on <code class="docutils literal notranslate"><span class="pre">mono</span></code>, <code class="docutils literal notranslate"><span class="pre">brutalist</span></code> and <code class="docutils literal notranslate"><span class="pre">sketch</span></code>, none on <code class="docutils literal notranslate"><span class="pre">print</span></code>. Change one level with
@@ -977,7 +1008,7 @@ ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-7-0.svg" />
 </figure>
 <p>Change the scale and every heading follows; a role entry still wins for one level:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -992,7 +1023,7 @@ ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-8-0.svg" />
 </figure>
 <p>In a theme file:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[fonts.scale]</span>

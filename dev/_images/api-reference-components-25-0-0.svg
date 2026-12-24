@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="135.3904" height="84.6745" viewBox="-9.3373 -9.3373 135.3904 84.6745" version="1.1">
-  <style id="sf8170a_svgwriter-theme" type="text/css">.sf8170a_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sf8170a_role-code-gutter { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sf8170a_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
-.sf8170a_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sf8170a_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <style id="s240b96_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s240b96_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s240b96_role-code-gutter { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s240b96_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
+.s240b96_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s240b96_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
   <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;x = 1&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:true,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:2,&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="30217dc694feb75f">
-    <g class="sf8170a_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
-      <rect x="0" y="0" width="87.2153" height="45" rx="6" class="sf8170a_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
-      <text x="20.4287" y="27.4" style="text-anchor:end" class="sf8170a_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">1</text>
-      <text x="33.0718" y="27.4" xml:space="preserve">x <tspan class="sf8170a_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="sf8170a_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan></text>
+    <g class="s240b96_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="87.2153" height="45" rx="6" class="s240b96_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+      <text x="20.4287" y="27.4" style="text-anchor:end" class="s240b96_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">1</text>
+      <text x="33.0718" y="27.4" xml:space="preserve">x <tspan class="s240b96_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="s240b96_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan></text>
     </g>
   </g>
 </svg>

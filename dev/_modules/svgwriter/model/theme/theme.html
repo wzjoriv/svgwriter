@@ -489,17 +489,28 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span><span class="p">,</span> <span class="n">Token</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span><span class="p">,</span> <span class="n">TracebackType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_CLASS_PREFIX</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_CLASS_PREFIX</span><span class="p">,</span> <span class="n">SCOPE_THEME_KEY</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">Registry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._theme_frames</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BOX_THEME</span><span class="p">,</span>
+    <span class="n">BUILDING</span><span class="p">,</span>
+    <span class="n">BUILT_IN</span><span class="p">,</span>
+    <span class="n">DRAWING</span><span class="p">,</span>
+    <span class="n">DRAWN_THEME</span><span class="p">,</span>
+    <span class="n">FRAMES</span><span class="p">,</span>
+    <span class="n">THEMED</span><span class="p">,</span>
+    <span class="n">DocumentTheme</span><span class="p">,</span>
+    <span class="n">Frame</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span><span class="p">,</span> <span class="n">StyleSheet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -533,8 +544,10 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">._schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeySpec</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._specs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleEffect</span><span class="p">,</span> <span class="n">RolePaint</span><span class="p">,</span> <span class="n">RolePathEffect</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"ResolvedRole"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"active_theme"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span>
-           <span class="s2">"note_theme_read"</span><span class="p">,</span> <span class="s2">"remember_effect"</span><span class="p">,</span> <span class="s2">"remember_redraw"</span><span class="p">,</span> <span class="s2">"role_font"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"set_document_scheme"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"theme_probe"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"ResolvedRole"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"active_theme"</span><span class="p">,</span> <span class="s2">"apply_effect"</span><span class="p">,</span> <span class="s2">"block_scopes"</span><span class="p">,</span> <span class="s2">"build_for"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span>
+           <span class="s2">"document_theme"</span><span class="p">,</span> <span class="s2">"drawing"</span><span class="p">,</span> <span class="s2">"follow_theme"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"note_theme_read"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span> <span class="s2">"remember_effect"</span><span class="p">,</span>
+           <span class="s2">"remember_redraw"</span><span class="p">,</span> <span class="s2">"role_font"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"scope_theme"</span><span class="p">,</span> <span class="s2">"set_document_scheme"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"styling"</span><span class="p">,</span> <span class="s2">"theme_for"</span><span class="p">,</span>
+           <span class="s2">"theme_probe"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_builtin_themes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -552,12 +565,10 @@
 <span class="n">_UNSET</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
 <span class="n">_LINK</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"link"</span>
 <span class="sd">"""The key of a side's source that holds the theme it links to (``dark = "paper"``)."""</span>
-<span class="n">_ACTIVE</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="n">_TOKENS</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Token</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_theme_tokens"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">())</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">active_theme</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The theme a ``with theme:`` block made active here, or None outside any.</span>
+<span class="w">    </span><span class="sd">"""The theme a ``with theme:`` block made active here (or the component being drawn draws in), or None.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -572,7 +583,8 @@
 <span class="sd">    ...     active_theme() is dark</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">theme</span> <span class="k">if</span> <span class="n">frames</span> <span class="k">else</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">role_state</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1550,6 +1562,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">current</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The theme in effect: the innermost ``with theme:`` block, else ``"default"``.</span>
 
+<span class="sd">        While a component draws or an effect styles an element, it is the theme in effect for that element (see</span>
+<span class="sd">        :func:`theme_for`), so a component in a document draws in the document's theme.</span>
+
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Theme</span>
@@ -1565,8 +1580,8 @@
 <span class="sd">        'paper'</span>
 <span class="sd">        """</span>
         <span class="n">note_theme_read</span><span class="p">()</span>
-        <span class="n">active</span> <span class="o">=</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">active</span> <span class="k">if</span> <span class="n">active</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DEFAULT_THEME</span><span class="p">)</span></div>
+        <span class="n">frames</span> <span class="o">=</span> <span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">theme</span> <span class="k">if</span> <span class="n">frames</span> <span class="k">else</span> <span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DEFAULT_THEME</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Theme.of">
@@ -1601,19 +1616,16 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
-        <span class="n">_TOKENS</span><span class="o">.</span><span class="n">set</span><span class="p">((</span><span class="o">*</span><span class="n">_TOKENS</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
+        <span class="n">FRAMES</span><span class="o">.</span><span class="n">set</span><span class="p">((</span><span class="o">*</span><span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span> <span class="n">Frame</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="ne">BaseException</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TracebackType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tokens</span> <span class="o">=</span> <span class="n">_TOKENS</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">tokens</span> <span class="ow">or</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="p">:</span>
-            <span class="n">inner</span> <span class="o">=</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="n">frames</span> <span class="o">=</span> <span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">frames</span> <span class="ow">or</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span> <span class="ow">or</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">drawing</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"leaving theme </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2"> out of order: "</span>
-                             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"the innermost active theme is </span><span class="si">{</span><span class="n">inner</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2">; leave it first"</span> <span class="k">if</span> <span class="n">tokens</span> <span class="ow">and</span> <span class="n">inner</span>
-                                <span class="k">else</span> <span class="s2">"it is not active"</span><span class="p">))</span>
-        <span class="o">*</span><span class="n">rest</span><span class="p">,</span> <span class="n">token</span> <span class="o">=</span> <span class="n">tokens</span>
-        <span class="n">_TOKENS</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">rest</span><span class="p">))</span>
-        <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+                             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"the innermost active theme is </span><span class="si">{</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2">; leave it first"</span>
+                                <span class="k">if</span> <span class="n">frames</span> <span class="k">else</span> <span class="s2">"it is not active"</span><span class="p">))</span>
+        <span class="n">FRAMES</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">frames</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Theme</span><span class="p">):</span>
@@ -1681,12 +1693,16 @@
     <span class="k">return</span> <span class="n">found</span>  <span class="c1"># type: ignore[return-value]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">set_document_theme</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Record *theme* as the chosen theme of the document whose root is *root*, so ``as_role`` can check early.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_document_theme</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">chosen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Record *theme* as the theme of the document whose root is *root*, from now on.</span>
 
-<span class="sd">    None records that no theme was chosen (the document fell back to the default), so checks wait.</span>
+<span class="sd">    *chosen* False records a fallback (no theme was given, so the document took the theme in effect): the theme</span>
+<span class="sd">    still styles the document, but ``as_role`` checks wait for output, since the theme may yet be set. The theme</span>
+<span class="sd">    the root already has keeps its place among the ``with`` blocks, so the blocks opened since still win.</span>
 <span class="sd">    """</span>
-    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">DOCUMENT_THEME_KEY</span><span class="p">,</span> <span class="n">theme</span><span class="p">)</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">order</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="n">theme</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">DOCUMENT_THEME_KEY</span><span class="p">,</span> <span class="n">DocumentTheme</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">chosen</span><span class="o">=</span><span class="n">chosen</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">))</span>
     <span class="n">bump</span><span class="p">()</span>
 
 
@@ -1695,9 +1711,234 @@
     <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">DOCUMENT_SCHEME_KEY</span><span class="p">]</span> <span class="o">=</span> <span class="n">scheme</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">scope_theme</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme of the nearest element, *element* included, that has a theme of its own, or None."""</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">_own_theme</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">document_theme</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme of the document whose root is *root*, or None for a tree outside any document."""</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">record</span><span class="o">.</span><span class="n">theme</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme in effect for *element*: the one its sizes, fonts and colors left at None come from.</span>
+
+<span class="sd">    The nearest of these wins, walking up from *element*: a theme of its own (:attr:`Element.theme</span>
+<span class="sd">    &lt;svgwriter.Element.theme&gt;`) or a ``with theme:`` block it was built in that opened after its document took its</span>
+<span class="sd">    theme. Then the document's theme. Outside a document: the theme of the component drawing it, else that of the</span>
+<span class="sd">    document a shortcut builds it for, else :meth:`Theme.current`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The element.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Theme</span>
+<span class="sd">        The theme.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.theme import theme_for</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(theme="paper")</span>
+<span class="sd">    &gt;&gt;&gt; note = doc.add(svg.TextBlock("hi"))</span>
+<span class="sd">    &gt;&gt;&gt; with svg.themes.mono:</span>
+<span class="sd">    ...     loud = doc.add(svg.TextBlock("hey"))</span>
+<span class="sd">    &gt;&gt;&gt; theme_for(note).name, theme_for(loud).name, theme_for(svg.TextBlock("x")).name</span>
+<span class="sd">    ('paper', 'mono', 'default')</span>
+<span class="sd">    """</span>
+    <span class="n">note_theme_read</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`theme_for` without counting as a read of the theme."""</span>
+    <span class="n">own</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">own</span> <span class="ow">or</span> <span class="n">BUILDING</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">record</span><span class="o">.</span><span class="n">order</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">_own_theme</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">BUILT_IN</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">frame</span><span class="o">.</span><span class="n">order</span> <span class="o">&gt;</span> <span class="n">after</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">frame</span><span class="o">.</span><span class="n">theme</span>  <span class="c1"># type: ignore[no-any-return]</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">if</span> <span class="n">own</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">own</span><span class="o">.</span><span class="n">theme</span>  <span class="c1"># type: ignore[no-any-return]</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">frames</span> <span class="ow">and</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">drawing</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">theme</span>
+    <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">record</span><span class="o">.</span><span class="n">theme</span>
+    <span class="k">return</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+
+
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Theme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Draw *element* in the theme in effect for it for the block: :meth:`Theme.current` gives that theme.</span>
+
+<span class="sd">    When the block read the theme, *element* remembers it, and :func:`follow_theme` draws it again once the theme</span>
+<span class="sd">    in effect for it changes.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">styling</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="k">as</span> <span class="n">theme</span><span class="p">,</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">read</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">theme</span>
+    <span class="k">if</span> <span class="n">read</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">element</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">DRAWN_THEME</span><span class="p">]</span> <span class="o">=</span> <span class="n">theme</span>
+        <span class="n">THEMED</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">element</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">DRAWN_THEME</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">styling</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Theme</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Style *element* in the theme in effect for it (:func:`theme_for`) for the block: :meth:`Theme.current` gives</span>
+<span class="sd">    that theme, and what the block builds follows it.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.theme import styling</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(theme="paper")</span>
+<span class="sd">    &gt;&gt;&gt; dot = doc.circle(5, 5, 2)</span>
+<span class="sd">    &gt;&gt;&gt; with styling(dot):</span>
+<span class="sd">    ...     svg.Theme.current().name</span>
+<span class="sd">    'paper'</span>
+<span class="sd">    """</span>
+    <span class="n">theme</span> <span class="o">=</span> <span class="n">_theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="n">outer</span> <span class="o">=</span> <span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">FRAMES</span><span class="o">.</span><span class="n">set</span><span class="p">((</span><span class="o">*</span><span class="n">outer</span><span class="p">,</span> <span class="n">Frame</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">drawing</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">theme</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">FRAMES</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">outer</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_effect</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">apply</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Element</span><span class="p">],</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run ``apply(element)``, an effect, in the theme in effect for *element* (see :func:`styling`).</span>
+
+<span class="sd">    When the effect read the theme, *element* follows a document's theme: the output styles it again from that</span>
+<span class="sd">    theme's palette.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.theme import apply_effect</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(theme="dracula")</span>
+<span class="sd">    &gt;&gt;&gt; dot = doc.circle(5, 5, 2)</span>
+<span class="sd">    &gt;&gt;&gt; apply_effect(dot, lambda element: element.set("fill", svg.Theme.current().palette.primary))</span>
+<span class="sd">    &gt;&gt;&gt; dot.fill.hex</span>
+<span class="sd">    '#bd93f9'</span>
+<span class="sd">    """</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">styling</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="k">as</span> <span class="n">theme</span><span class="p">,</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">:</span>
+        <span class="n">apply</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">themed</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">remember_effect</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">apply</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="n">theme</span><span class="o">.</span><span class="n">palette</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_for</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">make</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``make(*args, **kwargs)`` for *owner* (a document or an element in one): built in the theme it will join."""</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">BUILDING</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">owner</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">make</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">BUILDING</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">follow_theme</span><span class="p">(</span><span class="n">subtree</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draw again each component under *subtree* (included) that drew in a theme other than the one now in effect.</span>
+
+<span class="sd">    A component whose drawing was edited by hand keeps it. A layout whose box stroke names a palette color or role</span>
+<span class="sd">    paints it again from the theme now in effect, unless the stroke was edited by hand.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">THEMED</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">return</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">edited</span>
+
+    <span class="n">top</span> <span class="o">=</span> <span class="n">subtree</span><span class="o">.</span><span class="n">root</span>
+    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">subtree</span><span class="o">.</span><span class="n">iter</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">top</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">BOX_THEME</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
+            <span class="n">element</span><span class="o">.</span><span class="n">_follow_box</span><span class="p">(</span><span class="n">theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">))</span>  <span class="c1"># type: ignore[attr-defined]</span>
+        <span class="n">drawn</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DRAWN_THEME</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="n">drawn</span> <span class="ow">or</span> <span class="n">now</span> <span class="o">==</span> <span class="n">drawn</span> <span class="ow">or</span> <span class="n">edited</span><span class="p">(</span><span class="n">element</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">redraw</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="s2">"redraw"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">redraw</span><span class="p">):</span>
+            <span class="n">redraw</span><span class="p">()</span>
+
+
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">block_scopes</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Make each ``with theme:`` block inside the document whose root is *root* a theme scope, for the block.</span>
+
+<span class="sd">    An element built in a block that opened after the document took its theme, where another theme is in effect</span>
+<span class="sd">    around it, takes the block's theme as its own (:attr:`Element.theme &lt;svgwriter.Element.theme&gt;`) until the block</span>
+<span class="sd">    ends, so the output styles its roles from it as well. A tree that is not a document's is left alone.</span>
+<span class="sd">    """</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span>
+    <span class="n">marked</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+
+        <span class="n">after</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">order</span>
+        <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">Theme</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[(</span><span class="n">root</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">theme</span><span class="p">)]</span>
+        <span class="k">while</span> <span class="n">pending</span><span class="p">:</span>
+            <span class="n">node</span><span class="p">,</span> <span class="n">around</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">own</span> <span class="o">=</span> <span class="n">_own_theme</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">own</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">around</span> <span class="o">=</span> <span class="n">own</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">BUILT_IN</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">frame</span><span class="o">.</span><span class="n">order</span> <span class="o">&gt;</span> <span class="n">after</span> <span class="ow">and</span> <span class="n">frame</span><span class="o">.</span><span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">around</span> <span class="ow">and</span> <span class="n">frame</span><span class="o">.</span><span class="n">theme</span> <span class="o">!=</span> <span class="n">around</span><span class="p">:</span>
+                    <span class="n">stamp</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="p">,</span> <span class="s2">"stamp"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="n">marked</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">node</span><span class="p">,</span> <span class="n">stamp</span><span class="p">))</span>
+                    <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">SCOPE_THEME_KEY</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">theme</span>
+                    <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="n">stamp</span>  <span class="c1"># type: ignore[attr-defined]</span>
+                    <span class="n">around</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">theme</span>
+            <span class="n">pending</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">child</span><span class="p">,</span> <span class="n">around</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">marked</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">note_scope</span>
+
+        <span class="n">note_scope</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">stamp</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">marked</span><span class="p">):</span>
+            <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">SCOPE_THEME_KEY</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="n">stamp</span>  <span class="c1"># type: ignore[attr-defined]</span>
+
+
+<span class="n">DRAWING</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">drawing</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_own_theme</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The theme *node* sets for its subtree (:attr:`Element.theme`), or None; a name no theme has counts as none."""</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_THEME_KEY</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Theme</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">THEMES</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_scoped_role</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether a theme scope around *element* (itself included) has *role*, any side of it."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCOPE_SCHEME_KEY</span><span class="p">,</span> <span class="n">SCOPE_THEME_KEY</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCOPE_SCHEME_KEY</span>
 
     <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
     <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1712,7 +1953,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">check_roles</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">roles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Raise ThemeError for a role the known theme lacks: *element*'s chosen document theme, else a ``with`` theme.</span>
+<span class="w">    </span><span class="sd">"""Raise ThemeError for a role the known theme lacks: the one in effect for *element* in a document whose theme</span>
+<span class="sd">    was chosen, else a ``with`` theme.</span>
 
 <span class="sd">    With neither known the check waits for output, where the document theme is.</span>
 <span class="sd">    """</span>
@@ -1720,7 +1962,9 @@
         <span class="n">now</span> <span class="o">=</span> <span class="n">renamed_role</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"as_role(</span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2">): role </span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2"> is now </span><span class="si">{</span><span class="n">now</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">theme</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_ACTIVE</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_THEME_KEY</span><span class="p">)</span>
+    <span class="n">theme</span> <span class="o">=</span> <span class="n">theme_for</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">chosen</span> <span class="k">else</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">theme</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">FRAMES</span><span class="o">.</span><span class="n">get</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">frame</span><span class="o">.</span><span class="n">drawing</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>

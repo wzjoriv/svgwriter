@@ -6668,8 +6668,9 @@ given means 1, 6 and 1 CSS pixels.</p></li>
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">theme</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Layout.theme" title="Link to this definition">¶</a></dt>
 <dd><p>The theme this element and everything inside it are drawn in, or None to follow the theme around it.</p>
 <p>Assign a <code class="xref py py-class docutils literal notranslate"><span class="pre">Theme</span></code> or a registered name. Roles inside take this theme’s styles (a role it
-lacks keeps the document theme’s), and unstyled content draws in its foreground instead of black. Scopes
-nest: the nearest one wins. Every output follows it: SVG, the attributes written for notebook viewers,
+lacks keeps the document theme’s), unstyled content draws in its foreground instead of black, and
+components and layouts inside take the sizes and fonts they leave at None from it. Scopes nest: the
+nearest one wins. Every output follows it: SVG, the attributes written for notebook viewers,
 images, PDF and office formats, and the file opens with it again.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>

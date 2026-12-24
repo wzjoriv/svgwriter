@@ -1312,6 +1312,8 @@ follow its new palette.</p></li>
 <dt class="sig sig-object py" id="svgwriter.model.theme.Theme.current">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.theme.Theme"><span class="pre">Theme</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/theme.html#Theme.current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.Theme.current" title="Link to this definition">¶</a></dt>
 <dd><p>The theme in effect: the innermost <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block, else <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>.</p>
+<p>While a component draws or an effect styles an element, it is the theme in effect for that element (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">theme_for()</span></code>), so a component in a document draws in the document’s theme.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Theme</em> – The theme new documents use.</p>
@@ -1524,11 +1526,37 @@ Each selector starts with <em>prefix</em>, the classes of a theme scope, when on
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.theme.sheet.sheet_families">
+<span class="sig-name descname"><span class="pre">sheet_families</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.theme.Theme"><span class="pre">Theme</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#sheet_families"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.sheet_families" title="Link to this definition">¶</a></dt>
+<dd><p>The themes reading a theme sheet written by a theme named <em>name</em> tries, in order.</p>
+<p>Those named <em>name</em> come first: the current theme (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current()</span></code>), then the registered theme. Then the
+current theme and every registered theme.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – The name the sheet carries, or None for a sheet without one.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list of Theme</em> – The themes, either side of each counting.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">sheet_families</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">sheet_families</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]]</span>
+<span class="go">['paper', 'default']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.theme.sheet.sheet_theme">
 <span class="sig-name descname"><span class="pre">sheet_theme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#sheet_theme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.sheet_theme" title="Link to this definition">¶</a></dt>
 <dd><p>The theme that wrote the theme sheet of a parsed tree, so reopening a file keeps its look.</p>
-<p>A registered theme (or one side of it) that writes exactly that sheet is returned; otherwise the current theme
-with the sheet’s role styles, named <code class="docutils literal notranslate"><span class="pre">&quot;document&quot;</span></code>.</p>
+<p>A file with component data names the theme that wrote its sheet; a theme of that name, the current one
+(<code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current()</span></code>) or else the registered one, either side, is found first when it writes exactly that
+sheet, so a theme that differs from another only in its sizes is found too. Else the current theme, then the
+first registered theme that does; otherwise the current theme with the sheet’s role styles, named as the sheet
+names it (<code class="docutils literal notranslate"><span class="pre">&quot;document&quot;</span></code> when it does not). A notebook output’s sheet counts as well, its ids and classes read
+without the output’s prefix.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>root</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The root <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p>
@@ -1549,7 +1577,7 @@ with the sheet’s role styles, named <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-theme-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-38-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-theme-39-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-39-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1580,7 +1608,7 @@ name it takes the role’s paint for that property. Values are checked like a ro
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.theme.sheet.used_roles">
-<span class="sig-name descname"><span class="pre">used_roles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scopes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.theme.scopes.Scope" title="svgwriter.model.theme.scopes.Scope"><span class="pre">Scope</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#used_roles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.used_roles" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">used_roles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scopes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.theme.scopes.Scope" title="svgwriter.model.theme.scopes.Scope"><span class="pre">Scope</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/sheet.html#used_roles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.sheet.used_roles" title="Link to this definition">¶</a></dt>
 <dd><p>The roles of <em>theme</em> that elements under <em>root</em> carry, in theme order.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1590,6 +1618,8 @@ name it takes the role’s paint for that property. Values are checked like a ro
 <li><p><strong>scopes</strong> (<em>sequence</em><em> of </em><a class="reference internal" href="#svgwriter.model.theme.scopes.Scope" title="svgwriter.model.theme.scopes.Scope"><em>Scope</em></a><em>, </em><em>optional</em>) – The tree’s theme scopes: a role the theme lacks is fine on an element whose scope’s theme has it.
 Defaults to none.</p></li>
 <li><p><strong>strict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Raise for a role no theme defines; False leaves it out. Defaults to True.</p></li>
+<li><p><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A prefix the classes carry before <code class="docutils literal notranslate"><span class="pre">role-</span></code>, as in a notebook output (<code class="docutils literal notranslate"><span class="pre">s1a2b3c_role-box</span></code>). Defaults to
+none.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1608,7 +1638,7 @@ Defaults to none.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-theme-40-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-theme-41-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1718,7 +1748,7 @@ it. A scope that shows what is already in effect around it adds nothing.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-theme-41-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-theme-42-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1752,9 +1782,9 @@ holding the scope’s rules, in place of its theme and color scheme.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-theme-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-42-0-0.svg" style="width: 120px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-theme-43-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-43-0-0.svg" style="width: 120px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-theme-42-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-42-0-1.svg" style="width: 120px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-theme-43-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-theme-43-0-1.svg" style="width: 120px;" />
 </a>
 </figcaption>
 </figure>
@@ -1785,7 +1815,7 @@ inside it draws in the scope’s foreground.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.theme.scopes.set_theme">
 <span class="sig-name descname"><span class="pre">set_theme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/theme/scopes.html#set_theme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.theme.scopes.set_theme" title="Link to this definition">¶</a></dt>
-<dd><p>Give <em>element</em> its own theme, or None to follow the theme in effect around it.</p>
+<dd><p>Give <em>element</em> its own theme, or None to follow the theme in effect around it; its components follow.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1908,6 +1938,7 @@ and <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.role_css"><code class="docutils literal notranslate"><span class="pre">role_css()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.role_rules"><code class="docutils literal notranslate"><span class="pre">role_rules()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.sheet_css"><code class="docutils literal notranslate"><span class="pre">sheet_css()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.theme.sheet.sheet_families"><code class="docutils literal notranslate"><span class="pre">sheet_families()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.sheet_theme"><code class="docutils literal notranslate"><span class="pre">sheet_theme()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.themed_properties"><code class="docutils literal notranslate"><span class="pre">themed_properties()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.theme.sheet.unknown_role_message"><code class="docutils literal notranslate"><span class="pre">unknown_role_message()</span></code></a></li>

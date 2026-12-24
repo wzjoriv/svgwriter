@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="240" height="240" viewBox="0 0 240 240" version="1.1">
-  <style id="s24a56b_svgwriter-theme" type="text/css">.s24a56b_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s24a56b_role-mockup-screen { fill:#ffffff;stroke:none }
+  <style id="sc892c8_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sc892c8_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.sc892c8_role-mockup-screen { fill:#ffffff;stroke:none }
 /* theme scopes */
-.s24a56b_theme-default-dark.s24a56b_theme-default-dark.s24a56b_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.s24a56b_theme-default-dark.s24a56b_theme-default-dark.s24a56b_role-mockup-bezel { fill:#1f2937;stroke:#515662;stroke-width:1px }
-.s24a56b_theme-default-dark.s24a56b_theme-default-dark.s24a56b_role-mockup-screen { fill:#111827;stroke:none }</style>
+.sc892c8_theme-default-dark.sc892c8_theme-default-dark.sc892c8_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.sc892c8_theme-default-dark.sc892c8_theme-default-dark.sc892c8_role-mockup-bezel { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.sc892c8_theme-default-dark.sc892c8_theme-default-dark.sc892c8_role-mockup-screen { fill:#111827;stroke:none }</style>
   <defs>
-    <clipPath id="s24a56b_clipPath1">
+    <clipPath id="sc892c8_clipPath1">
       <rect x="14" y="14" width="180" height="180" rx="43.2"/>
     </clipPath>
   </defs>
-  <g svgwriter:color-scheme="dark" transform="translate(30 30)" class="s24a56b_role-scope s24a56b_theme-default-dark" fill="#e5e7eb" color="#e5e7eb" svgwriter:component="__docs__.Watch" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[1,1,0]},&quot;color_scheme&quot;:&quot;dark&quot;}" svgwriter:hash="3821198034056b63">
-    <rect x="0" y="0" width="208" height="208" rx="54" class="s24a56b_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <g clip-path="url(#s24a56b_clipPath1)">
-      <rect x="14" y="14" width="180" height="180" rx="43.2" class="s24a56b_role-mockup-screen" fill="#ffffff" stroke="none"/>
+  <g svgwriter:color-scheme="dark" transform="translate(30 30)" class="sc892c8_role-scope sc892c8_theme-default-dark" fill="#e5e7eb" color="#e5e7eb" svgwriter:component="__docs__.Watch" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[1,1,0]},&quot;color_scheme&quot;:&quot;dark&quot;}" svgwriter:hash="3821198034056b63">
+    <rect x="0" y="0" width="208" height="208" rx="54" class="sc892c8_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <g clip-path="url(#sc892c8_clipPath1)">
+      <rect x="14" y="14" width="180" height="180" rx="43.2" class="sc892c8_role-mockup-screen" fill="#ffffff" stroke="none"/>
       <g transform="matrix(18 0 0 18 14 14)">
         <rect x="0" y="0" width="10" height="10" fill="teal"/>
       </g>
