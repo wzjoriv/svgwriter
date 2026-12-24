@@ -29,7 +29,7 @@ def test_reopened_svg_keeps_roles_positions_fonts_and_theme(tmp_path, typeface, 
         assert tuple(child.bbox) == pytest.approx(tuple(box), abs=0.01)
     assert back.to_string() == doc.to_string()
     assert "@font-face" in back.to_string() and typeface.name in back.to_string()
-    assert back.theme == theme if theme.name == "default" else back.theme.name == "document"
+    assert back.theme == theme if theme.name == "default" else back.theme.name == theme.name
 
 
 def test_reopening_with_a_theme_restyles(tmp_path, typeface):

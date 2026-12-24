@@ -730,7 +730,7 @@ def test_a_layout_on_an_elevated_role_reopens_without_its_shadow_as_an_edit(layo
                                                "corners cannot be compared")) if reshaped_classes(svg.themes.get(name))
     else name for name in svg.themes.list()])
 def test_a_redraw_with_other_corner_radii_opens_plain(name: str) -> None:
-    doc = svg.Document(theme=name)
+    doc = svg.Document(theme=svg.themes.get(name).replace(name=f"{name}-unregistered"))
     doc += svg.charts.Bar({"a": 3, "b": 5}, width=160, height=90)
     text = doc.to_string()
     square = svg.themes.get(name).replace(name=f"{name}-square", dimensions={"chart.bar.radius": 0})

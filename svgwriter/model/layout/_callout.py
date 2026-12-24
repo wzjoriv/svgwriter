@@ -368,7 +368,7 @@ class Callout(Overlay):
             content = next(iter(self.slots), None)
             return {} if content is None else dict(content.attributes)
         fresh = Rect(0, 0, 1, 1)
-        style_box(fresh, self._box_options)
+        style_box(fresh, self._box_options, theme_for(self))
         fresh.attributes.pop("rx", None)
         return dict(fresh.attributes)
 
@@ -390,7 +390,7 @@ class Callout(Overlay):
         options = dict(self._box_options)
         if not any(name in options for name in ("fill", "stroke", "shadow")):
             options["fill"] = "surface"
-        style_box(bubble, options)
+        style_box(bubble, options, self._paint_theme())
         bubble.attributes.pop("rx", None)
 
     def _fit_box(self, rect: Any) -> None:

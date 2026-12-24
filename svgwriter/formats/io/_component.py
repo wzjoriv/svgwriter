@@ -671,7 +671,8 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         params = json.loads(text)
         if not opening:
             opening.append(_opening_theme(document_theme(element.root)))
-        target = scope_theme(element) or opening[0]
+        scope = scope_theme(element)
+        target = opening[0] if scope is None else _opening_scope(scope)
         try:
             written = _written(element, precision)
             original = canonical(written)
@@ -713,18 +714,31 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
 
 
 def _opening_theme(theme: Theme | None) -> Theme:
-    """The theme opening a file written in *theme* here finds from its sheet: the theme in effect or the first
-    registered theme with the same palette, fonts and roles (*theme* itself when it is one), else the theme in effect."""
-    from ...model.theme.theme import THEMES, Theme
+    """The theme opening a file written in *theme* here finds from its sheet: the first of
+    :func:`~svgwriter.model.theme.sheet.sheet_families` with the same palette, fonts and roles (*theme* itself when it
+    is one), else the theme in effect."""
+    from ...model.theme.sheet import sheet_families
+    from ...model.theme.theme import Theme
 
     current = Theme.current()
     if theme is not None:
         look = (theme.palette, theme.fonts.to_dict(), theme.roles)
-        for family in (current, *(THEMES.get(name) for name in THEMES.list())):
+        for family in sheet_families(theme.name):
             for side in (family, family.side("light" if family.is_dark else "dark")):
                 if side is theme or (side.palette, side.fonts.to_dict(), side.roles) == look:
                     return side
     return current
+
+
+def _opening_scope(theme: Theme) -> Theme:
+    """The theme opening a file finds for a scope written in *theme*: the registered theme of its name (*theme* when
+    it is one side of it), else the theme in effect with *theme*'s roles."""
+    from ...model.theme.theme import THEMES, Theme
+
+    found = THEMES.find(theme.name)
+    if found is None:
+        return Theme.current().replace(name=theme.name, roles=theme.roles)
+    return theme if theme in (found.side("light"), found.side("dark")) else found
 
 
 def _edited_note(label: str, core: str) -> str:

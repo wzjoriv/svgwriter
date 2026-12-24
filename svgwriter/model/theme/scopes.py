@@ -23,13 +23,12 @@ from ...errors import ThemeError
 from ._constants import (
     COLOR_SCHEMES,
     DOCUMENT_SCHEME_KEY,
-    DOCUMENT_THEME_KEY,
     SCOPE_CLASS_PREFIX,
     SCOPE_ROLE,
     SCOPE_SPECIFICITY,
 )
 from ._validate import suggest
-from .theme import Theme, role_state, themes
+from .theme import Theme, role_state, theme_for, themes
 
 if TYPE_CHECKING:
     from ..elements.core import Element
@@ -149,8 +148,8 @@ def shown_theme(theme: Theme, scheme: str | None) -> tuple[Theme, bool]:
 
 
 def drawn_side(element: Element) -> Theme:
-    """The theme side *element* is drawn in: the nearest scope's theme and side, else the document's, else the
-    theme in effect; ``"auto"`` gives the light side.
+    """The theme side *element* is drawn in: the nearest scope's theme and side, else the theme in effect for it
+    (:func:`~svgwriter.model.theme.theme.theme_for`); ``"auto"`` gives the light side.
 
     Examples
     --------
@@ -169,10 +168,8 @@ def drawn_side(element: Element) -> Theme:
         if side is None and attributes.get(SCOPE_SCHEME_KEY):
             side = str(attributes[SCOPE_SCHEME_KEY])
         node = node.parent
-    root = element.root.__dict__
-    record = root.get(DOCUMENT_THEME_KEY)
-    document: Theme = (Theme.current() if record is None else record.theme) if theme is None else theme
-    return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
+    around = theme_for(element) if theme is None else theme
+    return shown_theme(around, side or element.root.__dict__.get(DOCUMENT_SCHEME_KEY))[0]
 
 
 def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:
@@ -281,8 +278,10 @@ def scope_marks(scopes: list[Scope]) -> Generator[None, None, None]:
     def mark(element: Element, names: list[str]) -> None:
         old = element.attributes.get("class")
         own = str(old).split() if old else []
-        saved.append((element, old, getattr(element.attributes, "stamp", None)))
+        stamp = getattr(element.attributes, "stamp", None)
+        saved.append((element, old, stamp))
         element.attributes["class"] = " ".join(own + [name for name in names if name not in own])
+        element.attributes.stamp = stamp  # type: ignore[attr-defined]
 
     inked = {id(root) for scope in scopes for root in scope.roots
              if not isinstance(root, Shape) and computed(root, "fill", None) is None}

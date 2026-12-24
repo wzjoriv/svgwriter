@@ -18,11 +18,13 @@ from typing import TYPE_CHECKING, Any, Final
 if TYPE_CHECKING:
     from ..model.theme.theme import Theme
 
-__all__ = ["BUILDING", "BUILT_IN", "DRAWING", "DRAWN_THEME", "FRAMES", "THEMED", "UNKNOWN", "DocumentTheme", "Frame",
+__all__ = ["BOX_THEME", "BUILDING", "BUILT_IN", "DRAWING", "DRAWN_THEME", "FRAMES", "THEMED", "UNKNOWN", "DocumentTheme", "Frame",
            "built_in", "in_theme", "next_order"]
 
 BUILT_IN: Final = "_theme_frame"
 """Instance field: the frame of the ``with`` block an element was built in."""
+BOX_THEME: Final = "_box_theme"
+"""Instance field: the theme a layout's box took a palette color or role stroke from, so it is painted again."""
 DRAWN_THEME: Final = "_drawn_theme"
 """Instance field: the theme a component's last drawing read, so it draws again when the theme in effect changes."""
 THEMED: Final = [False]

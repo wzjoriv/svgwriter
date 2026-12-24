@@ -96,8 +96,9 @@ class Theming:
     def _prepared(self) -> Generator[None, None, None]:
         from ..model.layout import settle
         from ..model.theme.sheet import applied, role_rules
+        from ..model.theme.theme import block_scopes
 
-        with holding(self.root):
+        with holding(self.root), block_scopes(self.root):  # type: ignore[arg-type]
             refresh_shared(self.root)
             follow_strokes(self.root)
             scheme = self.color_scheme

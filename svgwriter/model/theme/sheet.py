@@ -9,7 +9,7 @@ from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
-from ..._internal._constants import NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX
+from ..._internal._constants import NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX, SHEET_THEME_KEY
 from ...errors import ThemeError
 from ..color.color import Color, parse_color
 from ._constants import (
@@ -26,7 +26,7 @@ from ._constants import (
 from ._expression import is_expression
 from ._resolve import resolve_role
 from ._validate import role_hint, suggest
-from .theme import Theme, role_state, themes
+from .theme import THEMES, Theme, role_state, themes
 
 _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
 
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from .scopes import Scope
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_families", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
@@ -415,7 +415,10 @@ def _role_instances(theme: Theme, roles: list[str], root: Element) -> Generator[
 def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | None,
            paired: bool, scoped: str = "") -> Generator[None, None, None]:
     """Hold the role style sheet in *root* for the block; *paired* adds the dark side's rules, *scoped* the rules
-    of theme scopes after a marker."""
+    of theme scopes after a marker.
+
+    The sheet holds *theme*'s name for the block, which a file with component data writes on it.
+    """
     from ..elements.structure import StyleTag, Title
     from .scopes import SCOPE_MARKER
 
@@ -424,28 +427,63 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
         css = "\n".join(part for part in (css, SCOPE_MARKER, scoped) if part)
     css = page_lengths(css, root)
     if isinstance(existing, StyleTag):
-        saved = existing.css
+        saved, named = existing.css, existing.attributes.pop(SHEET_THEME_KEY, None)
         existing.css = css
+        existing.__dict__[SHEET_THEME_KEY] = theme.name
         try:
             yield
         finally:
             existing.css = saved
+            existing.__dict__.pop(SHEET_THEME_KEY, None)
+            if named is not None:
+                existing.attributes[SHEET_THEME_KEY] = named
         return
     first = next(iter(root.children), None)
     sheet = root.insert(1 if isinstance(first, Title) else 0, StyleTag(css, id=STYLE_ID))
+    sheet.__dict__[SHEET_THEME_KEY] = theme.name
     try:
         yield
     finally:
         root.remove(sheet)
 
 
+def sheet_families(name: str | None) -> list[Theme]:
+    """The themes reading a theme sheet written by a theme named *name* tries, in order.
+
+    Those named *name* come first: the current theme (:meth:`Theme.current`), then the registered theme. Then the
+    current theme and every registered theme.
+
+    Parameters
+    ----------
+    name : str or None
+        The name the sheet carries, or None for a sheet without one.
+
+    Returns
+    -------
+    list of Theme
+        The themes, either side of each counting.
+
+    Examples
+    --------
+    >>> from svgwriter.model.theme.sheet import sheet_families
+    >>> [theme.name for theme in sheet_families("paper")[:2]]
+    ['paper', 'default']
+    """
+    current = Theme.current()
+    named = [] if name is None else [theme for theme in (current, THEMES.find(name)) if theme is not None
+                                     and theme.name == name]
+    return [*named, current, *(themes.get(entry) for entry in themes.list())]
+
+
 def sheet_theme(root: Element) -> Theme | None:
     """The theme that wrote the theme sheet of a parsed tree, so reopening a file keeps its look.
 
-    The current theme (:meth:`Theme.current`, either side) when it writes exactly that sheet, else the first
-    registered theme (or one side of it) that does; otherwise the current theme with the sheet's role styles, named
-    ``"document"``. Reopening a file inside the ``with theme:`` block that made it so keeps the theme's sizes too.
-    A notebook output's sheet counts as well, its ids and classes read without the output's prefix.
+    A file with component data names the theme that wrote its sheet; a theme of that name, the current one
+    (:meth:`Theme.current`) or else the registered one, either side, is found first when it writes exactly that
+    sheet, so a theme that differs from another only in its sizes is found too. Else the current theme, then the
+    first registered theme that does; otherwise the current theme with the sheet's role styles, named as the sheet
+    names it (``"document"`` when it does not). A notebook output's sheet counts as well, its ids and classes read
+    without the output's prefix.
 
     Parameters
     ----------
@@ -481,7 +519,8 @@ def sheet_theme(root: Element) -> Theme | None:
     if sheet is None:
         return None
     css = sheet.css.replace(scope, "") if scope else sheet.css
-    for family in (Theme.current(), *(themes.get(name) for name in themes.list())):
+    named = sheet.attributes.get(SHEET_THEME_KEY)
+    for family in sheet_families(None if named is None else str(named)):
         for theme in (family, family.side("light" if family.is_dark else "dark")):
             roles = used_roles(theme, root, strict=False, prefix=scope)
             if css in (theme.to_css(roles).to_css(), sheet_css(theme, roles)):
@@ -490,7 +529,7 @@ def sheet_theme(root: Element) -> Theme | None:
     roles = {rule.selector.removeprefix(prefix).replace("-", ".").replace(":", "."):
              {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
-    return Theme.current().replace(name=SHEET_THEME_NAME, roles=roles)
+    return Theme.current().replace(name=SHEET_THEME_NAME if named is None else str(named), roles=roles)
 
 
 def reshaped_classes(theme: Theme | None) -> frozenset[str]:

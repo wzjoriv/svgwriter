@@ -27,9 +27,12 @@ svg.show(doc, dark)
   styles everything in the document, sizes and fonts of components and layouts included, just as a `with theme:`
   block around building and writing it would.
 - `with theme:` makes a theme the default for documents created in the block and for elements outside any
-  document. A block opened inside a document's life sizes what is built in it (see
-  [dimensions](custom-themes.md#dimensions)). It is a context variable, so threads and async tasks each keep
-  their own; outside any block the default is `default`.
+  document. A block opened inside a document's life is a [scope](#part-of-a-drawing-in-another-theme) for what is
+  built in it: its colors, fonts and [sizes](custom-themes.md#dimensions). It is a context variable, so threads
+  and async tasks each keep their own; outside any block the default is `default`.
+- One rule decides which theme draws an element: **an element looks like the nearest theme around it.** Nearest
+  first, that is its own `el.theme` or one an ancestor sets, a `with theme:` block it was built in, the document's
+  theme, and outside any document the innermost `with theme:` block.
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
@@ -183,6 +186,21 @@ doc
   your own drawing code can pick colors and fonts from the theme that will show them.
 - **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
   too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
+- **With blocks:** a `with theme:` block opened inside a document's life is a scope for what is built in it,
+  the same as setting `el.theme` on each of those elements. The block's elements keep `el.theme` at None; the
+  scope is written with the file, so it opens as `el.theme` set.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(theme="paper")
+day = doc.add(svg.VStack(svg.text("Paper").as_role("title"), padding=12, fill="surface", stroke="primary"))
+with svg.themes.get("dracula"):
+    night = doc.add(svg.VStack(svg.text("Dracula").as_role("title"), padding=12, fill="surface", stroke="primary"))
+night.right_of(day, gap=12)
+print(night.theme, night.shown_theme.label)
+doc
+```
 
 The SVG keeps the classes: elements in a scope also carry its class (`theme-default-dark`, from the side's label) and the sheet adds rules after
 the document's own, such as `.theme-default-dark.theme-default-dark.role-box { ... }` (the class repeats so the rule outranks
@@ -200,6 +218,11 @@ The SVG gets one `<style id="svgwriter-theme">` holding a `.role-<name>` rule fo
 the file stays portable: browsers, editors and every svgwriter renderer and exporter (PNG, PDF, EPS,
 PowerPoint, ...) resolve the sheet. A themed file read back with `Document.open` keeps its sheet; setting
 `doc.theme` replaces the rules on output.
+
+Opening a file finds the theme that wrote its sheet. A file with components also names it on the sheet
+(`svgwriter:sheet-theme="paper"`), so a registered theme is found by its name, one that differs from another only
+in its sizes included. Otherwise the theme in effect where the file opens, then the first registered theme, whose
+sheet is the same; a theme found nowhere comes back as the sheet's role styles over the theme in effect.
 
 Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):

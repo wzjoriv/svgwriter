@@ -93,13 +93,14 @@ def remember_definition(element: Element, build: Callable[..., Element], args: t
         element.__dict__[RECIPE] = _Recipe(build, (args, dict(kwargs)), _current_palette())
 
 
-def remember_effect(element: Element, apply: Callable[[Element], None], before: dict[str, Any]) -> None:
-    """Mark *element*, styled by *apply* from the current theme, to follow a document's theme.
+def remember_effect(element: Element, apply: Callable[[Element], None], before: dict[str, Any],
+                    palette: Palette) -> None:
+    """Mark *element*, styled by *apply* from a theme with *palette*, to follow a document's theme.
 
     *before* holds its attributes as they were before the effect.
     """
     if not _QUIET.get():
-        element.__dict__[RECIPE] = _Recipe(apply, ((), {}), _current_palette(), before, dict(element.attributes))
+        element.__dict__[RECIPE] = _Recipe(apply, ((), {}), palette, before, dict(element.attributes))
 
 
 def remember_redraw(element: Element, redraw: Callable[[Element], None], *, always: bool = False) -> None:
