@@ -968,6 +968,8 @@ PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
+DEFAULT_ROLE: Final = "_default_role"
+"""Set by a shape preset on what it builds: its role's class and the paint it wrote with it, which ``as_role`` replaces."""
 ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})
 """Tags of the SMIL animation elements."""
 """Where an element keeps the properties ``interact.hover`` gave it (SVG names to value text)."""

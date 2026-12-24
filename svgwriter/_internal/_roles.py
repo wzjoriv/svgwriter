@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.theme.theme import Theme
 
-__all__ = ["role_name", "themed_role", "with_role"]
+__all__ = ["default_role", "drop_default_role", "role_name", "themed_role", "with_role"]
 
 E = TypeVar("E", bound="Element")
 
@@ -48,6 +48,40 @@ def with_role(element: E, role: str | None, given: Iterable[str], fallback: Mapp
             element.attributes[name] = value
     element.add_class(_theme().class_name(role))
     return element
+
+
+def default_role(element: E, role: str | None) -> E:
+    """Remember *role* as *element*'s builder default, with the plain paint the builder wrote beside it.
+
+    The caller's own values are in the inline style by now (see :func:`with_role`), so the presentation
+    attributes left are the builder's: ``fill="none"`` of a line shape. ``as_role`` replaces both.
+    """
+    from ..model.attributes.names import PRESENTATION_ATTRIBUTES
+    from ._constants import DEFAULT_ROLE
+
+    if role is None:
+        return element
+    painted = tuple((name, value) for name, value in element.attributes.items() if name in PRESENTATION_ATTRIBUTES)
+    element.__dict__[DEFAULT_ROLE] = (_theme().class_name(role), painted)
+    return element
+
+
+def drop_default_role(element: Element) -> None:
+    """Take off the builder's default role and the paint it wrote with it, unless changed since (``as_role``)."""
+    from ._constants import DEFAULT_ROLE
+
+    default = element.__dict__.pop(DEFAULT_ROLE, None)
+    if default is None:
+        return
+    name, painted = default
+    classes = [found for found in element.classes if found != name]  # type: ignore[attr-defined]
+    if classes:
+        element.attributes["class"] = " ".join(classes)
+    else:
+        element.attributes.pop("class", None)
+    for key, value in painted:
+        if key in element.attributes and element.attributes[key] == value:
+            del element.attributes[key]
 
 
 def themed_role(element: E, role: str, given: Iterable[str] = ()) -> E:

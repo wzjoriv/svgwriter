@@ -179,6 +179,10 @@ class StyleMethods(_Host):
         later with ``set``, ``update`` or assignment (``el.fill = ...``) go there too. Only fallbacks that
         library builders write as plain attributes, for viewers without the theme sheet, give way to the role.
 
+        The role a shape builder gives (``"box"`` of ``svg.paths.rounded_rect``, ``"line"`` of
+        ``svg.paths.wave``, with its ``fill="none"``) is a default: the first ``as_role`` replaces it, and
+        the paint that came with it, so the shape looks like the new role. Roles you give add up.
+
         Parameters
         ----------
         *roles : str
@@ -204,15 +208,23 @@ class StyleMethods(_Host):
         >>> box.fill = "gold"            # set after the role: still wins
         >>> box.style["fill"]
         'gold'
+        >>> wave = svg.paths.wave(0, 0, 40, amplitude=4, wavelength=20)
+        >>> wave.classes, wave.get("fill")
+        (['role-line'], 'none')
+        >>> filled = wave.clone().as_role("box")
+        >>> filled.classes, filled.get("fill")
+        (['role-box'], None)
         >>> doc = svg.Document(10, 10, color_scheme="dark")
         >>> doc += box
         >>> ".role-box" in doc.to_string()
         True
         """
+        from ...._internal._roles import drop_default_role
         from ...theme.theme import Theme, check_roles
 
         names = [Theme.class_name(role) for role in roles]
         check_roles(self, roles)
+        drop_default_role(self)  # type: ignore[arg-type]
         if isinstance(self, PresentationMethods):
             self.inline_style()
         self.add_class(*names)
