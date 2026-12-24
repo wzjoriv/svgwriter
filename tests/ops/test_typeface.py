@@ -163,6 +163,32 @@ def test_embed_fonts_writes_only_the_used_faces(family):
     assert svg.Document.from_string(doc.to_string()).export("png")
 
 
+def _embedded(style: Any) -> list[bytes]:
+    return [base64.b64decode(found) for found in re.findall(r"base64,([^)]+)\)", style.css)]
+
+
+def test_embed_fonts_subsets_to_the_characters_used():
+    sans = svg.Typeface("sans-serif")
+    doc = svg.Document(200, 60)
+    line = doc.text("Hello ", x=0, y=30, font=sans)
+    line.span("World", font_weight="normal")
+    (subset,) = _embedded(doc.embed_fonts(sans))
+    (whole,) = _embedded(doc.embed_fonts(sans, subset=False))
+    assert whole == sans.face().data and len(subset) < len(whole) / 10
+    font = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(subset)), 20)
+    assert all(font.textToGlyphs(char)[0] != 0 for char in "HelloWorldhEL ")
+    assert font.textToGlyphs("z")[0] == 0 and font.textToGlyphs("Q")[0] == 0
+
+
+def test_face_subset_keeps_a_font_skia_draws_the_same():
+    face = svg.Typeface("sans-serif").face()
+    subset = face.subset("Kerning AV")
+    original = skia.Font(face.typeface, 30)
+    cut = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(subset)), 30)
+    assert cut.measureText("AV Kern") == pytest.approx(original.measureText("AV Kern"))
+    assert face.to_css(text="Kerning").count("base64,") == 1
+
+
 def test_embed_fonts_sees_theme_roles(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwRole")
     doc = svg.Document(100, 40)

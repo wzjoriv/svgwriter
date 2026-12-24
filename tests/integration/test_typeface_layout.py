@@ -4,6 +4,7 @@ import base64
 import re
 
 import pytest
+import skia
 
 import svgwriter as svg
 
@@ -44,8 +45,12 @@ def test_embed_fonts_after_layout_writes_each_used_face_once(typeface, font_file
     sheet = doc.embed_fonts(typeface)
     text = doc.to_string()
     sources = re.findall(r"base64,([A-Za-z0-9+/=]+)", sheet.css)
-    assert text.count("@font-face") == 2
-    assert {base64.b64decode(s) for s in sources} == {path.read_bytes() for path in font_files}
+    assert text.count("@font-face") == 2 and len(sources) == 2
+    for source in sources:
+        font = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(base64.b64decode(source))), SIZE)
+        assert font.textToGlyphs("A")[0] != 0
+    whole = re.findall(r"base64,([A-Za-z0-9+/=]+)", doc.embed_fonts(typeface, subset=False).css)
+    assert {base64.b64decode(s) for s in whole} == {path.read_bytes() for path in font_files}
 
 
 def test_theme_font_family_picks_the_face_for_the_role_weight(typeface):

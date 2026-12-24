@@ -422,17 +422,20 @@ clear the cache.
 
 An SVG file names its fonts; viewers without them substitute others. `doc.embed_fonts()` adds a
 `<style>` with an `@font-face` rule per face the text actually uses, the font file inside as a data URI,
-so browsers draw the file with its own fonts. `doc.used_faces()` lists those faces and
-`typeface.to_css()` gives the rules of a whole family. The whole font file goes in, so the SVG grows by
-the size of each font (about a megabyte for a full system font); `typeface.to_css(embed=False)` refers to the fonts
-instead (`local(...)` for installed faces, the file path for file faces), for SVG kept next to its fonts.
+so browsers draw the file with its own fonts. Each font is cut down to the glyphs its text needs (both
+cases of every character, plus the ligatures and alternates the font reaches from them), so a title in a
+system font adds kilobytes rather than the megabyte of the whole file. `subset=False` embeds whole files,
+for text a script or the reader edits later; `face.subset(text)` gives the cut file itself.
+`doc.used_faces()` lists the faces and `typeface.to_css()` gives the rules of a whole family (`text=`
+subsets it too); `typeface.to_css(embed=False)` refers to the fonts instead (`local(...)` for installed
+faces, the file path for file faces), for SVG kept next to its fonts.
 
 ```python no-picture
 page = svg.Document(240, 40)
 page.text("Embedded", x=10, y=28, font_family=sans, font_size=18)
 print([face.family for face in page.used_faces()])   # the faces the text uses
-page.embed_fonts()                                    # one @font-face rule per face, the file inside
-print(page.to_string().count("@font-face"))
+page.embed_fonts()                                    # one @font-face rule per face, just its glyphs
+print(page.to_string().count("@font-face"), len(page.to_string()) < 100_000)
 ```
 
 Embed only fonts whose license allows it. For output that needs no fonts at all, convert text to
