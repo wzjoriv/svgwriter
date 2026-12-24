@@ -1,5 +1,5 @@
 """
-Named points and edges shared by every axis-aligned box: :class:`BBox` and :class:`~svgwriter.ViewBox`.
+Named points, edges, insets and margins shared by every axis-aligned box: :class:`BBox` and :class:`~svgwriter.ViewBox`.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from ._constants import BOX_POINTS, point_name
 
 if TYPE_CHECKING:
     from ..._internal._typing import Self
+    from ...types import PaddingLike
 
 __all__ = ["BoxPoints"]
 
@@ -162,3 +163,92 @@ class BoxPoints:
         except KeyError:
             raise ValueError(f"unknown box point {name!r}; choose one of {', '.join(BOX_POINTS)}") from None
         return Point(self[0] + fx * self[2], self[1] + fy * self[3])
+
+    def inset(self, by: PaddingLike) -> Self:
+        """The box with its edges moved inwards, as CSS ``padding`` makes a content box.
+
+        Parameters
+        ----------
+        by : float, str, Length or sequence of them
+            One distance for every side, ``(vertical, horizontal)`` or ``(top, right, bottom, left)``, in user
+            units (a length with a unit, ``"2mm"``, counts in CSS pixels). A negative distance moves that edge
+            outwards.
+
+        Returns
+        -------
+        BBox or ViewBox
+            A new box of the same kind. A side inset by more than the box holds shrinks to nothing, midway
+            between the moved edges.
+
+        Raises
+        ------
+        ValueError
+            If `by` is a sequence of other than two or four distances.
+
+        See Also
+        --------
+        grow : The same outwards.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.BBox(0, 0, 100, 60).inset(10)
+        BBox(x=10.0, y=10.0, width=80.0, height=40.0)
+        >>> svg.BBox(0, 0, 100, 60).inset((5, 20))
+        BBox(x=20.0, y=5.0, width=60.0, height=50.0)
+        >>> doc = svg.Document(200, 100)
+        >>> doc.view_box.inset(20)
+        ViewBox(min_x=20.0, min_y=20.0, width=160.0, height=60.0)
+        """
+        from ..layout._lengths import edges
+
+        sides = edges(by)
+        return self._moved(sides.top, sides.right, sides.bottom, sides.left)
+
+    def grow(self, by: PaddingLike) -> Self:
+        """The box with its edges moved outwards, for a margin or a highlight around something.
+
+        Parameters
+        ----------
+        by : float, str, Length or sequence of them
+            One distance for every side, ``(vertical, horizontal)`` or ``(top, right, bottom, left)``, as
+            :meth:`inset` takes them. A negative distance moves that edge inwards.
+
+        Returns
+        -------
+        BBox or ViewBox
+            A new box of the same kind.
+
+        Raises
+        ------
+        ValueError
+            If `by` is a sequence of other than two or four distances.
+
+        See Also
+        --------
+        inset : The same inwards.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> label = svg.text("Sale", x=10, y=30, font_size=16)
+        >>> halo = svg.rect(*label.bbox.grow((2, 6)), rx=4, fill="gold")
+        >>> halo.width == label.bbox.width + 12
+        True
+        >>> svg.BBox(10, 10, 20, 20).grow(5)
+        BBox(x=5.0, y=5.0, width=30.0, height=30.0)
+        """
+        from ..layout._lengths import edges
+
+        sides = edges(by)
+        return self._moved(-sides.top, -sides.right, -sides.bottom, -sides.left)
+
+    def _moved(self, top: float, right: float, bottom: float, left: float) -> Self:
+        """The box with each edge moved inwards by its distance (negative: outwards), never below zero size."""
+        x, y = self[0] + left, self[1] + top
+        width, height = self[2] - left - right, self[3] - top - bottom
+        if width < 0:
+            x, width = x + width / 2.0, 0.0
+        if height < 0:
+            y, height = y + height / 2.0, 0.0
+        return type(self)(x, y, width, height)  # type: ignore[call-arg]

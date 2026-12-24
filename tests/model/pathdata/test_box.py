@@ -51,3 +51,30 @@ def test_a_document_page_is_read_like_an_element_box():
     dot = doc.circle(0, 0, 5).place(doc.view_box.top_right, at="top_right")
     assert dot.bbox.top_right == (200, 0)
     assert svg.rect(0, 0, 10, 10).align(doc.view_box, "bottom_left").bbox.bottom_left == (0, 100)
+
+
+@pytest.mark.parametrize("kind", BOXES)
+@pytest.mark.parametrize(("by", "edges"), [(10, (10, 10, 10, 10)), ((5, 20), (5, 20, 5, 20)),
+                                            ((1, 2, 3, 4), (1, 2, 3, 4)), ("0.5in", (48, 48, 48, 48))])
+def test_inset_moves_each_edge_in_and_grow_moves_it_out(kind, by, edges):
+    top, right, bottom, left = edges
+    box = kind(0, 0, 200, 150)
+    inner, outer = box.inset(by), box.grow(by)
+    assert type(inner) is kind and type(outer) is kind
+    assert (inner.left, inner.top, inner.right, inner.bottom) == (left, top, 200 - right, 150 - bottom)
+    assert (outer.left, outer.top, outer.right, outer.bottom) == (-left, -top, 200 + right, 150 + bottom)
+    assert box.inset(by).grow(by) == box
+
+
+@pytest.mark.parametrize("kind", BOXES)
+def test_a_negative_inset_grows_and_an_overlarge_one_shrinks_to_the_middle(kind):
+    box = kind(0, 0, 20, 10)
+    assert box.inset(-5) == box.grow(5)
+    assert box.inset((0, 15)) == kind(10, 0, 0, 10)
+    assert box.inset((8, 0)) == kind(0, 5, 20, 0)
+
+
+@pytest.mark.parametrize("kind", BOXES)
+def test_inset_rejects_a_padding_of_three(kind):
+    with pytest.raises(ValueError, match="top, right, bottom, left"):
+        kind(0, 0, 1, 1).inset((1, 2, 3))

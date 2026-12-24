@@ -212,7 +212,7 @@ class Sizing:
                 box = part if box is None else box.union(part)
         if box is None:
             return None
-        return BBox(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
+        return box.grow(padding)
 
     def fit_to_content(self, *, padding: float = 0.0) -> Self:
         """Set ``viewBox``, ``width`` and ``height`` to the content bounds (plus *padding*) and return ``self``.
