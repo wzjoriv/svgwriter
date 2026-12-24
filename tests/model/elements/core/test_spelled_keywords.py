@@ -29,7 +29,7 @@ SAMPLE: dict[str, tuple[Any, ...]] = {
     "Breadcrumbs": (["a", "b"],), "ChatBubble": ("hi",), "CodeBlock": ("x = 1",), "ColorProfile": ("sRGB",), "Cross": (0, 0, 4),
     "Donut": ([1, 2],), "Gear": (0, 0, 4), "Grid": (2,), "HKern": (-10,), "Heart": (0, 0, 4),
     "Histogram": ([1, 2, 2],), "Kbd": (["Ctrl", "C"],), "KeyValueList": ({"a": "1"},), "Legend": (["a"],),
-    "Line": ([1, 2],), "Note": ("hi", 0, 0), "Pie": ([1, 2],), "PptxText": ([],), "RegularPolygon": (0, 0, 4, 5),
+    "Line": ([1, 2],), "Model3D": (svg.scene3d.box(),), "Note": ("hi", 0, 0), "Pie": ([1, 2],), "PptxText": ([],), "RegularPolygon": (0, 0, 4, 5),
     "RoundedRect": (0, 0, 4, 4), "Scatter": ([1, 2], [1, 2]), "Spiral": (0, 0, 2, 1, 4), "Star": (0, 0, 4),
     "Stat": ("12",), "Steps": (["a", "b"],), "Table": ([["a"]],), "Tabs": (["a", "b"],), "TextBlock": ("hi",),
     "Timeline": ([("2020", "a")],), "Title": ("hi",), "VKern": (5,), "Wave": (0, 0, 10, 2, 5),
