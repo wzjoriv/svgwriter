@@ -17,14 +17,14 @@ from svgwriter.model.elements._behavior._measure import Measurement
 from svgwriter.model.transform.matrix import Matrix
 
 ALIASES = {
-    "AlphaLike", "Anchor", "GroundShadow", "Cutter", "LayerOperation", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "DataFrameLike", "TableRows", "TimelineEvents",
+    "AlphaLike", "Anchor", "GroundShadow", "Cutter", "LayerOperation", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "CRSLike", "DataFrameLike", "TableRows", "TimelineEvents",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontFamilyLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
     "EdgeLines", "FrameData", "Geometry", "HiddenEdges", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
-    "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
+    "LengthAdjust", "LengthLike", "LegendEntries", "LigatureKeyword", "MarkerLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaintOrder", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Pivot3D", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
-    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
+    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "View3DExport", "Visibility3D", "MeshShading",
     "TextAnchor", "DominantBaseline", "AlignmentBaseline", "Display", "Visibility", "Overflow", "PointerEvents", "Direction", "UnicodeBidi",
     "WritingMode", "FontVariant", "FontStretch", "ColorInterpolation", "RenderingHint", "ImageRendering", "ShapeRendering", "TextRendering", "Cursor",
     "FormatName", "RendererName", "VideoBackendName", "VideoBackendLike",

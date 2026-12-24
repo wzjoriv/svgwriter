@@ -60,7 +60,8 @@ def test_bare_import_skips_heavy_modules() -> None:
     heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
              "svgwriter.motion.video", "svgwriter.tools.widgets", "skia", "numpy", "svgwriter.model.elements.text",
              "svgwriter.model.elements.animation", "svgwriter.model.elements._motion", "svgwriter.model.layout",
-             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess")
+             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess",
+             "svgwriter.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
 
 
@@ -239,7 +240,7 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 TOP_LEVEL = """
     A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
-    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D MPath Overlay PageSize Path PathData Pattern
+    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Model3D MPath Overlay PageSize Path PathData Pattern
     Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Set Spacer Stop Style StyleTag
     Svg Symbol TSpan Text TextBlock TextPath Theme Title Transform Typeface Unit Use VStack Video ViewBox a
     angle animate animate_motion animate_transform animations batch callouts capabilities charts circle

@@ -143,6 +143,7 @@ if TYPE_CHECKING:
     from .library.code import CodeBlock
     from .library.icons import icon
     from .library.math import latex
+    from .library.scene3d.model import Model3D
     from .model import batch as batch
     from .model import layout as _layout  # noqa: F401  (svgwriter.model.layout for annotations)
     from .model.elements import (
@@ -179,6 +180,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "types": ("types", None),
     "charts": ("library.charts", None),
     "CodeBlock": ("library.code", "CodeBlock"),
+    "Model3D": ("library.scene3d.model", "Model3D"),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
     "icons": ("library.icons", None),
@@ -340,6 +342,7 @@ __all__ = [
     "TSpan",
     "Use",
     "Video",
+    "Model3D",
     "Document",
     "Element",
     "Callout",

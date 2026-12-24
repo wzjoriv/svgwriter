@@ -19,7 +19,8 @@ class Orbits3D(LessonSlide):
     subtitle = "One flat plane, seen at a slant: distances on a square-root scale"
 
     def draw(self, doc: svg.Document) -> None:
-        self.orrery = Orrery(doc, read_planets(), x=self.width / 2, y=self.height / 2 + 100, width=self.width - 340,
+        below = (self.header.bottom + self.page.bottom) / 2
+        self.orrery = Orrery(doc, read_planets(), x=self.page.center.x, y=below, width=self.page.width * 0.74,
                              labeled=LABELED)
         self.orrery.rings.animate.stagger("fade_in", step=0.1, duration=0.6, begin=0.3)
 

@@ -562,7 +562,7 @@ def _area(target: Any) -> BBox:
         return BBox(box.min_x, box.min_y, box.width, box.height)
     width, height = target.size
     if width is None or height is None:
-        raise TypeError("align() needs a document with a size to align on its page")
+        raise TypeError("align() and fit() need a document with a size to place on its page")
     return BBox(0.0, 0.0, *(side.to_user_units() if isinstance(side, Length) else float(side)
                             for side in (width, height)))
 

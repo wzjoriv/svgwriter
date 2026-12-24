@@ -28,6 +28,8 @@ Stack3D, Grid3D, Arc3D, Layout3D
     Groups that place their children from their boxes: a line, rows and columns, a fan or a circle.
 BBox3D, Point3D
     A node's box (``node.bbox``, ``node.world_bbox``) with its 27 named points, and a point in space.
+MeshFormat, MeshSource
+    A 3D model file format (also ``svg.registry.mesh_format``), and the file a node was read from.
 
 Functions
 ---------
@@ -36,6 +38,8 @@ box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, toru
     along z, or an arrow from one point to another.
 distribute
     Spread nodes along an axis with even gaps.
+load
+    Read a 3D model file (glTF, GLB, OBJ, STL, PLY, OFF); ``node.save(path)`` writes one.
 
 Modules
 -------
@@ -70,6 +74,7 @@ if TYPE_CHECKING:
     from ._placement import distribute
     from .bbox import BBox3D, Point3D
     from .camera import Camera, OrthographicCamera, PerspectiveCamera
+    from .formats import MeshFormat, MeshSource, load
     from .ground import Ground
     from .label import Label3D
     from .layout import Arc3D, Grid3D, Layout3D, Stack3D
@@ -94,13 +99,14 @@ if TYPE_CHECKING:
     from .world import Group3D, Node, World
 
 __all__ = ["Arc3D", "BBox3D", "Camera", "Flat", "Grid3D", "Ground", "Group3D", "Label3D", "Lambert", "Layout3D", "Material", "Mesh",
-           "Node",
+           "MeshFormat", "MeshSource", "Node",
            "OrthographicCamera", "PerspectiveCamera", "Point3D", "Stack3D", "View3D", "World", "arrow", "box", "capsule", "cone", "cylinder",
-           "distribute", "extrude", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
+           "distribute", "extrude", "load", "plane", "prism", "pyramid", "sphere", "surface", "text", "torus"]
 
 _LAZY = {
     "Camera": "camera", "OrthographicCamera": "camera", "PerspectiveCamera": "camera",
     "Flat": "materials", "Lambert": "materials", "Material": "materials",
+    "MeshFormat": "formats", "MeshSource": "formats", "load": "formats",
     "Mesh": "mesh", "arrow": "mesh.primitives", "box": "mesh.primitives", "extrude": "mesh.primitives", "plane": "mesh.primitives",
     "prism": "mesh.primitives", "sphere": "mesh.primitives", "surface": "mesh.primitives", "text": "mesh.primitives",
     "capsule": "mesh.primitives", "cone": "mesh.primitives", "cylinder": "mesh.primitives", "pyramid": "mesh.primitives",
@@ -119,7 +125,7 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
         globals()[name] = value
         return value
-    if name in ("materials", "renderers"):
+    if name in ("formats", "materials", "renderers"):
         import importlib
 
         return importlib.import_module(f".{name}", __name__)
@@ -127,4 +133,4 @@ def __getattr__(name: str) -> Any:
 
 
 def __dir__() -> list[str]:
-    return sorted([*__all__, "materials", "renderers"])
+    return sorted([*__all__, "formats", "materials", "renderers"])

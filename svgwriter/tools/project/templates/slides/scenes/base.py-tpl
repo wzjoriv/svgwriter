@@ -4,15 +4,15 @@ from components import title_block
 
 import svgwriter as svg
 
-MARGIN = 112      # space from the slide's left edge to its text
-HEADING_Y = 250   # baseline of a slide's title
+MARGIN = 112      # space from the slide's edges to its text
 
 
 class Slide(svg.video.Scene):
     """A 16:9 slide on the theme's background with, when set, a small label above a bold heading.
 
-    Subclasses set `label`, `title` and `subtitle` and draw their content in :meth:`draw`; `dark` paints the
-    slide in the theme's primary color instead.
+    Subclasses set `label`, `title` and `subtitle` and draw their content in :meth:`draw`, placed from `page`
+    (the background, whose edges are the slide's) and `header` (the label and heading, or None); `dark`
+    paints the slide in the theme's primary color instead.
     """
 
     size = "slide-16:9"   # 1280 x 720, PowerPoint's default slide size
@@ -22,12 +22,15 @@ class Slide(svg.video.Scene):
     dark = False
 
     def build(self, doc: svg.Document) -> None:
-        doc.rect(0, 0, self.width, self.height).as_role("shape" if self.dark else "background")
+        self.page = doc.rect(0, 0, self.width, self.height).as_role("shape" if self.dark else "background")
+        parts = []
         if self.label:
-            eyebrow = "eyebrow.inverse" if self.dark else "eyebrow"
-            doc.text(self.label.upper(), x=MARGIN, y=HEADING_Y - 100).as_role(eyebrow)
+            parts.append(svg.text(self.label.upper()).as_role("eyebrow.inverse" if self.dark else "eyebrow"))
         if self.title:
-            doc += title_block(self.title, self.subtitle, x=MARGIN, y=HEADING_Y, gap=64).group
+            parts.append(title_block(self.title, self.subtitle, gap=20).group)
+        self.header = svg.VStack(*parts, gap=36, align="start") if parts else None
+        if self.header is not None:
+            doc += self.header.place(self.page.top_left + (MARGIN, MARGIN), at="top_left")
         self.draw(doc)
 
     def draw(self, doc: svg.Document) -> None:

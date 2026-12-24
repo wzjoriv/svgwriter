@@ -2,7 +2,7 @@
 
 import svgwriter as svg
 
-from .base import MARGIN, Slide
+from .base import Slide
 
 
 class Stat(Slide):
@@ -11,5 +11,7 @@ class Stat(Slide):
     label = "In one number"
 
     def draw(self, doc: svg.Document) -> None:
-        doc.text("3×", x=MARGIN - 12, y=500).as_role("hero")
-        doc.text("faster than last year, from idea to finished deck.", x=MARGIN, y=590).as_role("subtitle")
+        figure = doc.add(svg.VStack(svg.text("3×").as_role("hero"),
+                                    svg.text("faster than last year, from idea to finished deck.").as_role("subtitle"),
+                                    gap=28, align="start"))
+        figure.place(self.page.bottom_left + (self.header.left, -self.header.top), at="bottom_left")

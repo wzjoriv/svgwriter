@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import io
 from dataclasses import replace
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Final
 
 from ...._internal._escape import escape_quoted, escape_text, quote_attribute
 from .._pictures import place_picture
@@ -47,26 +47,30 @@ if TYPE_CHECKING:
     from ....document import Document
     from ....model.color.color import Color
     from ....model.elements.core import Element
+    from ....types import View3DExport
     from .._pictures import Picture
     from ._layout import Equation
 
-__all__ = ["write_docx"]
+__all__ = ["NAMESPACES", "anchored_drawing", "picture_graphic", "write_docx"]
 
-_NAMESPACES = (f'xmlns:w="{W_NS}" xmlns:wp="{WP}" xmlns:a="{A_NS}" xmlns:wps="{WPS}" xmlns:pic="{PIC}" '
-               f'xmlns:r="{REL}" xmlns:mc="{MC_NS}"')
+NAMESPACES: Final = (f'xmlns:w="{W_NS}" xmlns:wp="{WP}" xmlns:a="{A_NS}" xmlns:wps="{WPS}" xmlns:pic="{PIC}" '
+                      f'xmlns:r="{REL}" xmlns:mc="{MC_NS}"')
 
 
-def write_docx(document: Document, *, effect_scale: float | None = None) -> bytes:
+def write_docx(document: Document, *, effect_scale: float | None = None, view3d: View3DExport = "picture") -> bytes:
     """Write the Word file; see :func:`svgwriter.formats.export._office.docx`."""
     word = require("docx")
     from docx.oxml import parse_xml
 
     from ...._internal._flat._flatten import flatten
     from ...._internal._flat._text_runs import TextRun
+    from .._constants import MODEL_ATTRIBUTE
     from .._fallback import every_text
     from ._layout import split_equations
+    from ._model3d import docx_model_run, pictured_models
 
-    rest, equations = split_equations(document)
+    pictured, models = pictured_models(document, view3d, effect_scale)
+    rest, equations = split_equations(pictured)
     scene = flatten(rest, handled=frozenset({"image"}), text=True, keep_text=every_text, effect_scale=effect_scale)
     out = word.Document()
     drawn = list(scene.painted_with_text())
@@ -86,7 +90,12 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
                 image, matrix = entry
                 placed = place_picture(image, matrix)
                 identifier, _ = out.part.get_or_add_image(io.BytesIO(placed.image.encode("png")))
-                runs.append(_picture_run(len(runs) + 1, identifier, placed, image, links(link_of(image))))
+                marked = image.get(MODEL_ATTRIBUTE)
+                if marked is None:
+                    runs.append(_picture_run(len(runs) + 1, identifier, placed, image, links(link_of(image))))
+                else:
+                    runs.append(docx_model_run(out.part, len(runs) + 1, identifier, placed, image,
+                                               models[int(marked)]))
             elif isinstance(entry, TextRun):
                 runs.append(_text_run(len(runs) + 1, entry, links(link_of(entry.source))))
             else:
@@ -140,6 +149,69 @@ def fit_page(section: Any, width: float, height: float) -> None:
     section.orientation = WD_ORIENT.LANDSCAPE if section.page_width > section.page_height else WD_ORIENT.PORTRAIT
 
 
+def anchored_drawing(number: int, kind: str, box: tuple[float, float, float, float], graphic: str, *,
+                     uri: str | None = None, angle: float = 0.0, flips: tuple[bool, bool] = (False, False),
+                     source: Element | None = None, link: str | None = None, alt_text: str = "") -> str:
+    """A floating, unwrapped ``<w:drawing>`` of *graphic* over *box* (from the paragraph's top left).
+
+    *graphic* is the graphic data's content, where ``{xfrm}`` stands for the frame's transform, turned by
+    *angle* and mirrored by *flips*; *uri* names its kind (None for a picture or a Word shape, told apart
+    by the markup). The drawing is named, titled and linked from *source*.
+
+    Examples
+    --------
+    >>> drawing = anchored_drawing(1, "Picture", (0, 0, 10, 5), "<pic:pic>{xfrm}</pic:pic>")
+    >>> drawing.startswith("<w:drawing><wp:anchor"), 'cx="95250"' in drawing, 'name="Picture 1"' in drawing
+    (True, True, True)
+    """
+    x, y, width, height = box
+    left, top = round(x * EMU_PER_UNIT), round(y * EMU_PER_UNIT)
+    cx, cy = max(round(width * EMU_PER_UNIT), 1), max(round(height * EMU_PER_UNIT), 1)
+    rotation = f' rot="{round(angle * ANGLE_UNIT)}"' if angle else ""
+    rotation += ' flipH="1"' if flips[0] else ""
+    rotation += ' flipV="1"' if flips[1] else ""
+    content = graphic.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
+    kind_uri = uri if uri is not None else PIC if content.startswith("<pic:") else WPS
+    title, description = alt_texts(source)
+    naming = f' name={quote_attribute(name_of(source) or f"{kind} {number}")}'
+    naming += f" descr={quote_attribute(alt_text or description)}" if alt_text or description else ""
+    naming += f" title={quote_attribute(title)}" if title else ""
+    clicked = f'<a:hlinkClick r:id="{link}"/>' if link else ""
+    return (
+        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
+        f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
+        f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
+        f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
+        f'<wp:docPr id="{number}"{naming}>{clicked}</wp:docPr><wp:cNvGraphicFramePr/>'
+        f'<a:graphic><a:graphicData uri="{kind_uri}">{content}</a:graphicData></a:graphic></wp:anchor></w:drawing>')
+
+
+def picture_graphic(number: int, identifier: str, placed: Picture) -> str:
+    """The ``<pic:pic>`` showing the package image *identifier* as *placed* (clipped and faded), its frame left
+    as ``{xfrm}``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.export._pictures import place_picture
+    >>> from svgwriter._internal._render._layers import image_matrix
+    >>> image = svg.Image(np.zeros((4, 4, 4)), 0, 0, 20, 20)
+    >>> picture_graphic(3, "rId9", place_picture(image, image_matrix(image))).startswith('<pic:pic><pic:nvPicPr><pic:cNvPr id="3"')
+    True
+    """
+    outline = placed.local_clip
+    width, height = max(round(placed.width * EMU_PER_UNIT), 1), max(round(placed.height * EMU_PER_UNIT), 1)
+    geometry = (geometry_xml(outline, 0.0, 0.0, EMU_PER_UNIT, width, height) if outline is not None
+                else '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>')
+    geometry = geometry.replace(f' xmlns:a="{A_NS}"', "")
+    fade = f'<a:alphaModFix amt="{round(placed.opacity * ALPHA_SCALE)}"/>' if placed.opacity < 1 else ""
+    return (f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{number}" name="Picture {number}"/><pic:cNvPicPr/>'
+            f'</pic:nvPicPr><pic:blipFill><a:blip r:embed="{identifier}">{fade}</a:blip><a:stretch><a:fillRect/>'
+            f'</a:stretch></pic:blipFill><pic:spPr>{{xfrm}}{geometry}</pic:spPr></pic:pic>')
+
+
 class _Links:
     """External hyperlink relationships of a Word document part, made once per address."""
 
@@ -161,46 +233,18 @@ class _Links:
 def _anchor(number: int, kind: str, box: tuple[float, float, float, float], shape: str, *, angle: float = 0.0,
             flips: tuple[bool, bool] = (False, False), source: Element | None = None, link: str | None = None,
             alt_text: str = "") -> str:
-    """A run holding a floating, unwrapped drawing over *box* (from the paragraph's top left), turned by *angle*
-    and mirrored by *flips*, named, titled and linked from *source*."""
-    x, y, width, height = box
-    left, top = round(x * EMU_PER_UNIT), round(y * EMU_PER_UNIT)
-    cx, cy = max(round(width * EMU_PER_UNIT), 1), max(round(height * EMU_PER_UNIT), 1)
-    rotation = f' rot="{round(angle * ANGLE_UNIT)}"' if angle else ""
-    rotation += ' flipH="1"' if flips[0] else ""
-    rotation += ' flipV="1"' if flips[1] else ""
-    graphic = shape.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
-    uri = PIC if graphic.startswith("<pic:") else WPS
-    title, description = alt_texts(source)
-    naming = f' name={quote_attribute(name_of(source) or f"{kind} {number}")}'
-    naming += f" descr={quote_attribute(alt_text or description)}" if alt_text or description else ""
-    naming += f" title={quote_attribute(title)}" if title else ""
-    clicked = f'<a:hlinkClick r:id="{link}"/>' if link else ""
-    drawing = (
-        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
-        f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
-        f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
-        f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
-        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
-        f'<wp:docPr id="{number}"{naming}>{clicked}</wp:docPr><wp:cNvGraphicFramePr/>'
-        f'<a:graphic><a:graphicData uri="{uri}">{graphic}</a:graphicData></a:graphic></wp:anchor></w:drawing>')
-    if uri == WPS:
+    """A run holding a floating, unwrapped drawing over *box* (see :func:`anchored_drawing`)."""
+    drawing = anchored_drawing(number, kind, box, shape, angle=angle, flips=flips, source=source, link=link,
+                               alt_text=alt_text)
+    if not shape.startswith("<pic:"):
         drawing = f'<mc:AlternateContent><mc:Choice Requires="wps">{drawing}</mc:Choice></mc:AlternateContent>'
-    return f"<w:r {_NAMESPACES}>{drawing}</w:r>"
+    return f"<w:r {NAMESPACES}>{drawing}</w:r>"
 
 
 def _picture_run(number: int, identifier: str, placed: Picture, source: Element | None, link: str | None) -> str:
     """An anchored picture showing the package image *identifier* as *placed*: turned, mirrored, clipped and faded."""
-    outline = placed.local_clip
-    width, height = max(round(placed.width * EMU_PER_UNIT), 1), max(round(placed.height * EMU_PER_UNIT), 1)
-    geometry = (geometry_xml(outline, 0.0, 0.0, EMU_PER_UNIT, width, height) if outline is not None
-                else '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>')
-    geometry = geometry.replace(f' xmlns:a="{A_NS}"', "")
-    fade = f'<a:alphaModFix amt="{round(placed.opacity * ALPHA_SCALE)}"/>' if placed.opacity < 1 else ""
-    picture = (f'<pic:pic><pic:nvPicPr><pic:cNvPr id="{number}" name="Picture {number}"/><pic:cNvPicPr/>'
-               f'</pic:nvPicPr><pic:blipFill><a:blip r:embed="{identifier}">{fade}</a:blip><a:stretch><a:fillRect/>'
-               f'</a:stretch></pic:blipFill><pic:spPr>{{xfrm}}{geometry}</pic:spPr></pic:pic>')
-    return _anchor(number, "Picture", (placed.x, placed.y, placed.width, placed.height), picture, angle=placed.angle,
+    return _anchor(number, "Picture", (placed.x, placed.y, placed.width, placed.height),
+                   picture_graphic(number, identifier, placed), angle=placed.angle,
                    flips=(placed.flip_x, placed.flip_y), source=source, link=link)
 
 

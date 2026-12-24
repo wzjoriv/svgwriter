@@ -104,7 +104,7 @@ class WeatherApp(svg.video.Scene):
         header = svg.HStack(svg.VStack(brand, svg.text("A weather app concept, drawn with svgwriter", font_size=16)
                                        .as_role("caption"), gap=4),
                             svg.Spacer(), svg.text("Today  ·  7 days  ·  Radar", font_size=16).as_role("caption"),
-                            width=inner, align="center")
+                            width=inner, align="end")
         page = svg.VStack(header, phones, svg.HStack(charts, relief, gap=GAP, align="stretch"), gap=40,
                           align="center", width=self.width, padding=(40, SIDE))
         doc += page
