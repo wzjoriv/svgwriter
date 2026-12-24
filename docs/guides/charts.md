@@ -24,15 +24,25 @@ doc
 | `Bar(data, direction="vertical", stacked=False)` | bars on a zero baseline; several series side by side or stacked |
 | `Line(data, x=None, markers=False, curve="linear")` | one line per series, over categories or numeric `x`; NaN breaks a line; `curve="smooth"` curves it through the points |
 | `Area(data, stacked=False, curve="linear")` | lines with the space under them filled |
-| `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like |
-| `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges) |
-| `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from the top, named around the outside |
+| `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like; `name=` names the series for a legend |
+| `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges); `density=True` scales the bars to a density |
+| `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from `start=` degrees (the top), named around the outside unless `names=False`; a donut's hole is the theme's `chart.donut.hole` (0.6) unless `hole=` sets it |
 | `Plot(*layers, right=None)` | several of the charts above, plus `Rule`, `Band` and `Note`, on shared axes |
 
 Every chart takes `width=` and `height=` (360 by 220 by default) for the whole picture, labels included.
 Charts with axes take `x_label=`, `y_label=`, `ticks=` (about how many value ticks), `value_scale="log"` and
 `format=` (a format spec such as `",.0f"` or a template such as `"{:.0%}"`); `values=True` writes the value
-on each bar, point or slice.
+on each bar, point or slice. A scatter's axes are both value axes, so it takes `x_scale=`, `y_scale=`,
+`x_format=` and `y_format=` instead. `direction="horizontal"` lays a bar chart on its side, which suits long
+category names:
+
+```python
+import svgwriter as svg
+
+langs = svg.charts.Bar({"Python": 51, "JavaScript": 62, "TypeScript": 38, "Rust": 13}, direction="horizontal",
+                       values=True, height=160)
+langs
+```
 
 ```python
 import numpy as np
@@ -92,7 +102,10 @@ slant, and the plot makes room for them; labels too close to read, level or slan
 n-th category. `label_every=` sets the step yourself (`label_every=3` labels every third hour), on `Bar`,
 `Line`, `Area`, a category `Scatter`, a `Plot` and `svg.charts.Axis`.
 
-`svg.charts.Axis` draws an axis on its own, for diagrams of your own:
+`svg.charts.Axis` draws an axis on its own, for diagrams of your own. It takes a `(low, high)` domain or a
+list of category labels, a `size`, a `side` (`"bottom"`, `"left"`, `"top"` or `"right"`), `grid=` (the length
+of grid lines across the plot), `baseline=False` to leave out the axis line and `nice=False` to keep the ends
+exactly at the domain:
 
 ```python
 import svgwriter as svg
@@ -246,14 +259,18 @@ doc.add(board).translate(16, 16)
 doc
 ```
 
-`legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices.
+`legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices. A line chart's
+legend shows lines and a scatter's dots; `svg.charts.Legend(names, swatch="square")` builds one by hand, with
+`"square"`, `"line"` or `"dot"` swatches (one for all, or one per entry). `Title(..., width=, text_align=)`
+lines the title up across a width: `"start"`, `"middle"` or `"end"`.
 
 ### Color bars
 
 `svg.charts.ColorBar` is the key of a [colormap](colors.md#colormaps): a bar of its colors with tick
 labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
 registered colormap's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the colormap's
-own stops by default); `direction="vertical"` stands it up with the labels to its right. A scatter colored by
+own stops by default); `direction="vertical"` stands it up with the labels to its right, `size=` is its
+length, `thickness=` its width (10) and `ticks=` about how many labels it shows. A scatter colored by
 values gives its own bar with `chart.colorbar()`:
 
 ```python
@@ -344,3 +361,20 @@ chart
 
 Charts are plain shapes and text, so they export like any drawing: `doc.save("chart.png")`,
 `"chart.pdf"`, `"chart.pptx"` and every other [format](export.md), with the theme's colors applied.
+
+## When a chart complains
+
+Charts check their data and options when they are made:
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: Bar has 2 values per series but 1 labels` | one label per category |
+| `ValueError: Bar series must have the same length, got a: 2, b: 1` | pad short series with NaN, which leaves a gap |
+| `ValueError: Scatter has 2 x values but 1 y values` | as many `x` as `y` |
+| `ValueError: Pie values must be zero or above` | a pie shows shares; use a `Bar` for signed values |
+| `ValueError: Bar highlight 'zz' is not one of '1', '2'` | a category or series by name or index |
+| `ValueError: curve is one of 'linear', 'smooth', not 'spline'` | the message lists the choices (`direction`, `swatch` and the rest work the same way) |
+| `ValueError: Plot layers mix category and numeric x values; give every layer the same kind` | give every layer category labels, or numbers as `x` |
+| `TypeError: Plot layers are charts with axes or annotations, got Pie` | show a pie beside a plot, in a [layout](layout.md) |
+
+The [charts reference](../reference/charts.md) lists every chart and its parameters.

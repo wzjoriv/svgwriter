@@ -16,7 +16,7 @@ doc += svg.paths.arrow(110, 67, 160, 67)
 
 dark = doc.snapshot(0)                                  # a still of the dark one, to compare
 doc.theme = "paper"                               # restyle everything
-print(doc.to_string()[:200])
+print(doc.theme.name, doc.theme.style("title"))
 svg.show(doc, dark)
 ```
 
@@ -28,7 +28,9 @@ svg.show(doc, dark)
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
-  `theme.palette.primary` gives a single color.
+  `theme.palette.primary` gives a single color, and `theme.is_dark` says whether its background is dark.
+- `svg.Theme.of(x)` turns a `Theme`, a registered name or None (the current theme) into a theme, for
+  functions of your own that take any of them.
 
 ```python
 import svgwriter as svg
@@ -119,7 +121,7 @@ for scheme in ("light", "dark"):
     doc.text(duo.side(scheme).label, x=30, y=60).as_role("title")
     pictures.append(doc)
 print(duo.dark.label, duo.side("light").label)
-doc
+svg.show(*pictures)
 ```
 
 Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
@@ -192,11 +194,14 @@ The SVG gets one `<style id="svgwriter-theme">` holding a `.role-<name>` rule fo
 (`arrow.head` becomes `.role-arrow-head`), and elements get the matching class. Nothing else changes, so
 the file stays portable: browsers, editors and every svgwriter renderer and exporter (PNG, PDF, EPS,
 PowerPoint, ...) resolve the sheet. A themed file read back with `Document.open` keeps its sheet; setting
-`doc.theme` replaces the rules on output.
+`doc.theme` replaces the rules on output. `theme.to_css()` is that sheet on its own (for a web page that
+styles inline SVG), `svg.Theme.class_name("arrow.head")` the class (`role-arrow-head`) and
+`svg.Theme.selector("button.hover")` a rule's selector (`.role-button:hover`).
 
 Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
-`theme.replace(roles={"card": {"rx": 4}})` rounds every card less.
+`theme.replace(roles={"card": {"rx": 4}})` rounds every card less. `theme.attributes(role)` lists what a
+role writes that way, and `theme.effect(role)` the [effect](custom-themes.md#role-effects) it applies.
 
 Measuring sees the roles too. An element in a document is measured with the document's theme, and one
 not yet added with the theme in effect (an active `with theme:` block, else `default`), so a layout built
@@ -344,3 +349,16 @@ fill = "{palette.primary}"
 Role names may have number segments (`heading.1`); the CSS class is `role-heading-1`. The
 [Markdown and Word readers](export.md) mark headings, paragraphs, quotes, lists and links with these
 roles, so an imported document restyles with `doc.theme = ...`.
+
+## When a theme complains
+
+| Message | Fix |
+| --- | --- |
+| `UnknownNameError: unknown theme 'drakula'; did you mean 'dracula'?` | a name from `svg.themes.list()`, or register your theme ([Your own theme](custom-themes.md#your-own-theme)) |
+| `UnknownNameError: theme 'noir' is now theme='paper', color_scheme='dark'` | the old single-side names are sides of a family now; use what the message says |
+| `ValueError: color_scheme must be one of 'auto', 'light', 'dark', got 'night'; ...` | one of the three, or None |
+| `ThemeError: as_role('boxx'): theme 'default' has no role 'boxx'; did you mean 'box'?` | a [standard role](#standard-roles), or add the role to your theme |
+| `AttributeError: unknown palette role 'primaryy'` | the palette roles are listed [above](#built-in-themes) |
+
+Errors in themes you write, and in theme files, are in [Make your own theme](custom-themes.md#errors-and-safety).
+The [theme reference](../reference/theme.md) lists `Theme` and the catalog.

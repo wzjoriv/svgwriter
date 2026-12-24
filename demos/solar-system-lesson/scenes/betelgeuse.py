@@ -22,30 +22,35 @@ class Betelgeuse(LessonSlide):
 
     def draw(self, doc: svg.Document) -> None:
         palette = doc.theme.palette
-        center_x = self.width / 2
         radius = SUN * WIDER
-        top = self.height - VISIBLE
         glow = svg.gradients.blend(palette["star_surface"], palette["accent"], palette["star_core"],
-                                   gradient_units="userSpaceOnUse", x1=0, y1=top, x2=0, y2=self.height)
-        star = doc.circle(center_x, top + radius, radius, fill=glow)   # only its top shows: the gradient spans that
+                                   x1=0, y1=0, x2=0, y2=VISIBLE / (2 * radius))   # only its top shows
+        star = doc.circle(0, 0, radius, fill=glow)
+        star.place(self.page.bottom_center - (0, VISIBLE), at="top_center")
         star.filter = svg.filters.glow(24, color=palette["accent"], opacity=0.6)
         star.animate.breathe(amount=0.01, period=3)
         star.animate.fade_in(1.2, begin=0.3)
-        doc.text(f"Betelgeuse: {WIDER} Suns across, far wider than this slide", x=center_x, y=self.height - 60,
-                 text_anchor="middle", font_size=26).as_role("on_star")
-        self.row_y = self.height - 300
-        self.row_x = center_x - ROW * SUN
+        name = doc.text(f"Betelgeuse: {WIDER} Suns across, far wider than this slide", font_size=26).as_role("on_star")
+        name.place(self.page.bottom_center - (0, VISIBLE * 0.3))
+
+        self.row = svg.line(0, 0, 2 * SUN * ROW, 0)   # where the counted Suns go; never drawn
+        self.row.place(star.top_center - (0, VISIBLE * 0.15))
         self.suns = doc.group().as_role("sun")
-        doc.circle(self.row_x - 40, self.row_y, SUN).as_role("sun")
-        doc.text("1 Sun", x=self.row_x - 52, y=self.row_y + 6, text_anchor="end").as_role("caption")
-        doc.text(f"a row of {ROW} Suns", x=center_x, y=self.row_y - 24, text_anchor="middle").as_role("caption")
-        self.counter = Counter(doc, x=self.width - MARGIN - 3 * 40, y=MARGIN + 60, places=3, size=64)
-        doc.text("Suns in a row", x=self.width - MARGIN, y=MARGIN + 110, text_anchor="end").as_role("caption")
+        doc.text(f"a row of {ROW} Suns").as_role("caption").place(self.row.top_center - (0, 18), at="bottom_center")
+        one = doc.circle(0, 0, SUN).as_role("sun")
+        one.place(self.row.center_left - (40, 0))
+        doc.text("1 Sun").as_role("caption").left_of(one, gap=12)
+
+        self.counter = Counter(places=3, size=64)
+        tally = doc.add(svg.VStack(self.counter.group, svg.text("Suns in a row").as_role("caption"), gap=12,
+                                   align="end"))
+        tally.place((self.page.right - MARGIN, self.header.top), at="top_right")
 
     def step(self, seconds: float) -> None:
         start, length = COUNT
         counted = min(max((seconds * self.speed - start) / length, 0.0), 1.0) * ROW
+        left = self.row.center_left
         while len(self.suns.children) < int(counted):
             index = len(self.suns.children)
-            self.suns += svg.circle(self.row_x + 2 * SUN * index + SUN, self.row_y, SUN)
+            self.suns += svg.circle(left.x + 2 * SUN * index + SUN, left.y, SUN)
         self.counter.show(counted)

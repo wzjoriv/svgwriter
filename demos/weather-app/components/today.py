@@ -9,8 +9,10 @@ HOURS = 6
 """Hours the strip shows."""
 HERO = 116
 """Size of the big icon."""
-STREAKS = ((0.30, 0.0), (0.48, 0.35), (0.66, 0.7), (0.39, 0.55), (0.57, 0.2))
-"""Where each falling streak of the big icon starts across it, and its phase in the loop."""
+STREAKS = ((0.1, 0.0), (0.5, 0.35), (0.9, 0.7), (0.3, 0.55), (0.7, 0.2))
+"""Where each falling streak of the big icon starts across its drops, and its phase in the loop."""
+SLANT = 0.4
+"""How far a streak leans back for its length, the way rain blows."""
 
 
 def hour_cell(row: dict[str, str]) -> svg.VStack:
@@ -41,9 +43,13 @@ def today(info: dict[str, str], hours: list[dict[str, str]], *, low: str, high: 
     place = svg.text(info["city"], font_size=26, font_weight="bold").as_role("screen.text")
     place.link(href, target="_top")
     hero = icon(now["condition"], HERO)
-    streaks = [svg.line(HERO * x, HERO * 0.7, HERO * x - 6, HERO * 0.82, stroke_width=4).as_role("icon.rain")
-               for x, _ in STREAKS] if now["condition"] in ("rain", "storm") else []
-    if streaks:
+    streaks = []
+    if now["condition"] in ("rain", "storm"):
+        drops = hero["drops"].bbox
+        fall = drops.height * 0.9
+        for share, _ in STREAKS:
+            top = drops.top_left + (drops.width * share, -fall * 0.25)
+            streaks.append(svg.line(*top, *(top + (-fall * SLANT, fall)), stroke_width=4).as_role("icon.rain"))
         hero["drops"].remove()
     for streak in streaks:
         hero.add(streak)

@@ -111,6 +111,12 @@ class TestPointArithmetic:
         with pytest.raises(TypeError, match="pair"):
             Point(1, 2) + "ab"  # type: ignore[operator]
 
+    def test_normalize_keeps_the_direction_at_length_one(self) -> None:
+        assert Point(3, 4).normalize() == pytest.approx((0.6, 0.8))
+        assert abs(Point(-2, 7).normalize()) == pytest.approx(1)
+        with pytest.raises(ValueError, match="origin"):
+            Point(0, 0).normalize()
+
 
 VECTORS = [(3, 4), (-2, 5), (0, -7), (1e-3, 2e3), (-10, -10)]
 

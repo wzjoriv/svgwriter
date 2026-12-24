@@ -1,8 +1,6 @@
 """The play mat's markings: a zone for each pile and slot on both halves, their labels, the halfway line and the
 game's emblem in the middle, all drawn flat and projected onto the mat."""
 
-import math
-
 import numpy as np
 
 import svgwriter as svg
@@ -29,16 +27,14 @@ def zone(name: str, *, opponent: bool = False, y: float = MAT_TOP) -> Placement:
     return flat(-x, -z, y=y, turned=True) if opponent else flat(x, z, y=y)
 
 
-def _rounded(where: Placement, radius: float, steps: int = 5) -> list[np.ndarray]:
-    """The outline of the rectangle *where* with rounded corners, as world points."""
-    half_w, half_d = where.size[0] / 2 - radius, where.size[1] / 2 - radius
-    points = []
-    for (sx, sz), start in (((1, -1), -90), ((1, 1), 0), ((-1, 1), 90), ((-1, -1), 180)):
-        for step in range(steps + 1):
-            angle = math.radians(start + 90 * step / steps)
-            x, z = sx * half_w + radius * math.cos(angle), sz * half_d + radius * math.sin(angle)
-            points.append(where.center + where.across * x + where.down * z)
-    return points
+def _rounded(where: Placement, radius: float) -> list[np.ndarray]:
+    """The outline of the rectangle *where* with corners rounded by *radius*, as world points close enough together
+    that each corner keeps its curve."""
+    width, depth = where.size
+    corner = where.center - where.across * width / 2 - where.down * depth / 2
+    rounded = svg.rect(0, 0, width, depth, rx=radius)
+    outline = rounded.sample(int(rounded.length / (radius * 0.25)))
+    return [corner + where.across * x + where.down * z for x, z in outline]
 
 
 def _label(stage: Stage, text: str, where: Placement) -> svg.Element:

@@ -47,7 +47,30 @@ for row in svg.themes.get("paper").keys("dimensions.code"):
 ```
 
 On the command line, `svgwriter theme keys paper --prefix dimensions` and
-`svgwriter theme explain paper palette.muted --color-scheme dark` do the same.
+`svgwriter theme explain paper palette.muted --color-scheme dark` do the same. `theme.schema` holds the kind,
+unit, range and note of every key, as the [theme key reference](../reference/theme-keys.md) shows them.
+
+### From scratch
+
+`svg.Theme(name, palette=..., fonts=..., roles=..., motion=..., dark=..., dimensions=..., label=...)` builds a
+theme without starting from a variant. Whatever it leaves out comes from the standard keys: `border`, `muted`
+and `shadow` derive from `foreground` and `background`, `on_primary` from `primary`, and every standard role
+is there, so a palette of three colors is already a whole theme:
+
+```python
+import svgwriter as svg
+
+plain = svg.Theme("plain", palette={"background": "#fafafa", "foreground": "#111827", "primary": "#2563eb"})
+print(plain.palette.border, plain.style("box"))
+doc = svg.Document(160, 60, theme=plain)
+doc.rect(0, 0, 160, 60).as_role("background")
+card = doc.rect(10, 10, 60, 40, rx=6).as_role("box")
+doc.text("Plain").as_role("title").right_of(card, gap=12)
+doc
+```
+
+Prefer `replace` on a built-in theme when you want its look with a few changes: a variant saves as the few
+lines it changes, while a theme built directly is [written in full](#theme-files).
 
 ## Expressions
 
@@ -553,7 +576,17 @@ PNG and embedded in PDF; for SVG, `doc.embed_fonts()` writes it into the file (s
 Reading a theme file stops at its first problem. `svg.Theme.check(path)`, or `svgwriter theme check FILE` on
 the command line, reports every problem at once, one line per key: invalid TOML, unknown keys with the closest
 names, values of the wrong kind or out of range with the column of the expression, cycles, and the keys that
-use a broken key (`palette.accent: uses palette.primary, which has an error`).
+use a broken key:
+
+```python
+import svgwriter as svg
+
+with open("bad.toml", "w", encoding="utf-8") as file:
+    file.write('name = "bad"\n[palette]\nprimary = "#ff"\naccent = "=lighten({palette.primary}, 0.2)"\n'
+               '[roles.box]\nfil = "red"\n')
+for problem in svg.Theme.check("bad.toml"):
+    print(problem)
+```
 
 Role values are checked once they resolve, so theme files are safe to take from untrusted sources:
 

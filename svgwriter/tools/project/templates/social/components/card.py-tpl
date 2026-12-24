@@ -16,20 +16,31 @@ class Card(NamedTuple):
     group: svg.Group
     headline: svg.Text
     tagline: svg.Text
-    mark: svg.Circle
+    mark: svg.Path
 
 
 def card(post: Post, *, width: float, height: float) -> Card:
-    """*post* on a *width* x *height* card: eyebrow, headline, tagline, an accent band and a round mark."""
-    group = svg.Group()
+    """*post* on a *width* x *height* card: eyebrow, headline, tagline, a crescent mark and an accent band.
+
+    Every part is placed from the background's corners and edges, so the card reflows at any size.
+    """
     inset = min(width, height) * INSET
     scale = min(width / 1000, height / 630)   # type sizes are set for a 1000 x 630 card
-    group.rect(0, 0, width, height).as_role("background")
-    group.rect(0, height * (1 - BAND), width, height * BAND).as_role("accent")
-    mark = group.circle(width - inset - 40 * scale, inset + 40 * scale, 40 * scale).as_role("shape")
-    group.text(post.eyebrow.upper(), x=inset, y=inset + 30 * scale, font_size=26 * scale,
-               letter_spacing=3 * scale).as_role("eyebrow")
-    headline = group.text(post.headline, x=inset, y=height / 2 + 20 * scale, font_size=96 * scale).as_role("title")
-    tagline = group.text(post.tagline, x=inset, y=height / 2 + 90 * scale, font_size=34 * scale).as_role("subtitle")
-    group.text(post.handle, x=inset, y=height * (1 - BAND) - inset / 2, font_size=26 * scale).as_role("caption")
-    return Card(group, headline, tagline, mark)
+    page = svg.rect(0, 0, width, height).as_role("background")
+    band = svg.rect(0, 0, width, height * BAND).as_role("accent")
+    band.place(page.bottom_left, at="bottom_left")
+    corner = svg.circle(*page.bottom_right, min(width, height) * 0.5)
+    ring = corner - svg.circle(*corner.center, corner.r * 0.72)
+    disc = svg.circle(0, 0, 40 * scale)
+    bite = svg.circle(*(disc.center + (disc.r * 0.45, -disc.r * 0.3)), disc.r * 0.8)
+    mark = (disc - bite).as_role("shape")
+    mark.place(page.top_right + (-inset, inset), at="top_right")
+    eyebrow = svg.text(post.eyebrow.upper(), font_size=26 * scale, letter_spacing=3 * scale).as_role("eyebrow")
+    eyebrow.place(page.top_left + (inset, inset), at="top_left")
+    headline = svg.text(post.headline, font_size=96 * scale).as_role("title")
+    tagline = svg.text(post.tagline, font_size=34 * scale).as_role("subtitle")
+    words = svg.VStack(headline, tagline, gap=24 * scale, align="start")
+    words.place(page.center_left + (inset, 0), at="center_left")
+    handle = svg.text(post.handle, font_size=26 * scale).as_role("caption")
+    handle.place(band.top_left + (inset, -inset / 2), at="bottom_left")
+    return Card(svg.Group(page, ring.as_role("ring"), band, mark, eyebrow, words, handle), headline, tagline, mark)

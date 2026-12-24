@@ -1,6 +1,7 @@
 """The chat: a short conversation in a phone, its emoji drawn by the pack's font and its stickers sent as
 they are, with no bubble."""
 
+import math
 from collections.abc import Iterable, Mapping
 
 import svgwriter as svg
@@ -14,7 +15,10 @@ STATUS = 52
 SIDE = 14
 """Margin at the sides of the thread."""
 STICKER = 104
-"""How wide a sticker shows in the thread."""
+"""How large a sticker shows in the thread: it covers the area of a square this wide, so tall and wide
+stickers look alike, and neither side grows past :data:`STICKER_MOST`."""
+STICKER_MOST = 136
+"""The longest side a sticker may have in the thread."""
 EMOJI = 34
 """Font size of a message of emoji alone, shown large and with no bubble, as chat apps show them."""
 
@@ -36,7 +40,8 @@ def _message(row: Mapping[str, str], stickers: Mapping[str, Sticker], width: flo
     time = row["time"] or None
     if row["kind"] == "sticker":
         drawing = stickers[row["content"]].drawing()
-        drawing.scale(STICKER / drawing.bbox.width)
+        box = drawing.bbox
+        drawing.scale(min(STICKER / math.sqrt(box.width * box.height), STICKER_MOST / max(box.width, box.height)))
         return svg.ui.ChatBubble(drawing, side=row["side"], variant="ghost", time=time, width=width)
     if row["kind"] == "emoji":
         return svg.ui.ChatBubble(row["content"], side=row["side"], variant="ghost", time=time, width=width,

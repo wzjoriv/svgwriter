@@ -1,5 +1,6 @@
 """
-Constants for ``svgwriter.library.geo``: drawing defaults, GeoJSON type names and the WKT grammar.
+Constants for ``svgwriter.library.geo``: drawing defaults, GeoJSON type names, the WKT grammar, and maps:
+projections, OpenStreetMap tags, road widths, roles and layers.
 """
 
 from __future__ import annotations
@@ -9,6 +10,35 @@ from typing import Final
 
 __all__ = [
     "AREA_ROLE",
+    "ATTRIBUTION_ROLE",
+    "BACKGROUND_ROLE",
+    "CONTOUR_LABEL_ROLE",
+    "CONTOUR_MAJOR_ROLE",
+    "CONTOUR_ROLE",
+    "EARTH_RADIUS",
+    "FURNITURE_LIGHT_ROLE",
+    "FURNITURE_ROLE",
+    "LABEL_ROLE",
+    "LAYER_RANKS",
+    "LEGEND_NAMES",
+    "LOCAL_CRS",
+    "LONLAT",
+    "LONLAT_NAMES",
+    "MARKER_ROLE",
+    "NICE_STEPS",
+    "OSM_CREDIT",
+    "OSM_PLACE_TAGS",
+    "PANEL_ROLE",
+    "ROAD_CASING_ROLE",
+    "ROAD_CLASSES",
+    "ROAD_ROLES",
+    "ROAD_WIDTHS",
+    "ROLE_LAYERS",
+    "ROLE_RANKS",
+    "ROUTE_HALO_ROLE",
+    "ROUTE_ROLE",
+    "TAG_KEYS",
+    "TEXT_ROLE",
     "COLLECTION_TYPES",
     "DATA_PREFIX",
     "DEFAULT_RADIUS",
@@ -57,3 +87,88 @@ WKT_NAMES: Final = {name.upper(): name for name in (*GEOMETRY_TYPES, "LinearRing
 WKT_TOKEN_RE: Final = re.compile(r"\s*(?:([A-Za-z]+)|([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)|([(),;=]))")
 WKT_PRECISION: Final = 15
 """Significant digits of a written WKT coordinate."""
+
+EARTH_RADIUS: Final = 6371008.8
+"""Mean radius of the Earth in meters, the sphere of the local map projection."""
+LONLAT: Final = "EPSG:4326"
+"""Longitude and latitude in degrees on WGS 84, the CRS of GeoJSON and of data that names none."""
+LONLAT_NAMES: Final = frozenset({"EPSG:4326", "OGC:CRS84", "WGS84", "CRS84", "LONLAT"})
+"""Spellings of :data:`LONLAT`, upper case without spaces."""
+LOCAL_CRS: Final = "+proj=aeqd +lat_0={lat} +lon_0={lon} +R={radius} +units=m +no_defs"
+"""PROJ text of the local projection: azimuthal equidistant on a sphere, centered on the map."""
+NICE_STEPS: Final = (1.0, 2.0, 2.5, 5.0)
+"""Leading digits of a scale bar's length (times a power of ten)."""
+OSM_CREDIT: Final = "\u00a9 OpenStreetMap contributors"
+"""The credit OpenStreetMap data asks for wherever it is shown (ODbL)."""
+
+BACKGROUND_ROLE: Final = "map.background"
+ROAD_CASING_ROLE: Final = "map.road.casing"
+ROUTE_ROLE: Final = "map.route"
+ROUTE_HALO_ROLE: Final = "map.route.halo"
+MARKER_ROLE: Final = "map.marker"
+LABEL_ROLE: Final = "map.label"
+TEXT_ROLE: Final = "map.text"
+ATTRIBUTION_ROLE: Final = "map.attribution"
+FURNITURE_ROLE: Final = "map.furniture"
+FURNITURE_LIGHT_ROLE: Final = "map.furniture.light"
+PANEL_ROLE: Final = "map.panel"
+CONTOUR_ROLE: Final = "map.contour"
+CONTOUR_MAJOR_ROLE: Final = "map.contour.major"
+CONTOUR_LABEL_ROLE: Final = "map.contour.label"
+
+ROAD_CLASSES: Final = {
+    **dict.fromkeys(("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"), "major"),
+    **dict.fromkeys(("secondary", "secondary_link", "tertiary", "tertiary_link"), "secondary"),
+    **dict.fromkeys(("residential", "unclassified", "living_street", "service", "road", "busway", "bus_guideway",
+                     "raceway", "escape"), "minor"),
+    **dict.fromkeys(("footway", "path", "cycleway", "bridleway", "steps", "pedestrian", "track", "corridor",
+                     "sidewalk", "crossing", "elevator"), "path"),
+}
+"""OpenStreetMap ``highway`` values by the class their roads are drawn as; other values draw as minor roads."""
+ROAD_ROLES: Final = {kind: f"map.road.{kind}" for kind in ("path", "minor", "secondary", "major")}
+"""The role of each road class, from the bottom of the drawing up."""
+ROAD_WIDTHS: Final = {
+    "motorway": 18.0, "trunk": 16.0, "primary": 14.0, "secondary": 12.0, "tertiary": 10.0,
+    "motorway_link": 10.0, "trunk_link": 9.0, "primary_link": 8.0, "secondary_link": 7.0, "tertiary_link": 7.0,
+    "residential": 7.0, "unclassified": 6.0, "living_street": 6.0, "service": 4.5, "road": 6.0, "busway": 6.0,
+    "track": 3.0, "bus_guideway": 6.0, "escape": 5.0, "raceway": 10.0, "pedestrian": 6.0, "path": 2.0,
+    "footway": 2.0, "cycleway": 2.5, "bridleway": 2.5, "steps": 1.5, "corridor": 2.0,
+}
+"""Typical road widths in meters by ``highway`` value, for roads without a ``width`` tag (4 m otherwise)."""
+
+TAG_KEYS: Final = ("building", "building:part", "highway", "railway", "waterway", "natural", "water", "landuse",
+                   "leisure", "amenity", "place")
+"""The OpenStreetMap keys a feature's role is read from."""
+
+LAYER_RANKS: Final = {"Background": 0, "Relief": 1, "Land use": 2, "Water": 3, "Contours": 4, "Roads": 5,
+                      "Railways": 6, "Buildings": 7, "Data": 8, "Routes": 9, "Markers": 10, "Furniture": 11}
+"""The layers of a map from the bottom up; a layer of another name stacks with the layer of its first role."""
+ROLE_LAYERS: Final = {
+    BACKGROUND_ROLE: "Background", "map.landuse": "Land use", "map.sand": "Land use", "map.forest": "Land use",
+    "map.park": "Land use", "map.water": "Water", "map.waterway": "Water", CONTOUR_ROLE: "Contours",
+    CONTOUR_MAJOR_ROLE: "Contours", ROAD_CASING_ROLE: "Roads", **dict.fromkeys(ROAD_ROLES.values(), "Roads"),
+    "map.railway": "Railways", "map.building": "Buildings", "geo.area": "Data", "geo.line": "Data",
+    "geo.point": "Data", ROUTE_ROLE: "Routes", MARKER_ROLE: "Markers", LABEL_ROLE: "Markers",
+}
+"""The layer each role's features are drawn into."""
+ROLE_RANKS: Final = {role: rank for rank, role in enumerate(ROLE_LAYERS)}
+"""Drawing order of roles within one layer (land use under parks, water areas under waterways)."""
+LEGEND_NAMES: Final = {
+    "map.water": "Water", "map.waterway": "River", "map.park": "Park", "map.forest": "Forest", "map.sand": "Sand",
+    "map.landuse": "Land use", "map.building": "Building", "map.road.major": "Main road",
+    "map.road.secondary": "Road", "map.road.minor": "Street", "map.road.path": "Path", "map.railway": "Railway",
+    CONTOUR_ROLE: "Contour", ROUTE_ROLE: "Route", MARKER_ROLE: "Place",
+}
+"""What a map legend calls each role."""
+
+OSM_PLACE_TAGS: Final = {
+    "water": {"natural": ["water", "bay", "strait", "coastline"], "waterway": True,
+              "landuse": ["reservoir", "basin", "salt_pond"], "leisure": ["swimming_pool", "marina"]},
+    "green": {"leisure": ["park", "garden", "playground", "pitch", "golf_course", "nature_reserve",
+                          "recreation_ground", "common", "dog_park"],
+              "landuse": ["grass", "meadow", "forest", "recreation_ground", "village_green", "allotments",
+                          "cemetery", "orchard", "vineyard"],
+              "natural": ["wood", "scrub", "heath", "grassland", "wetland", "beach", "sand", "dune"]},
+    "buildings": {"building": True},
+}
+"""What :func:`svgwriter.geo.place` asks OpenStreetMap for, by layer (OSM tags; True is any value)."""
