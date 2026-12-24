@@ -31,11 +31,11 @@ def coast(shore: float) -> svg.Path:
     """
     width, height = SCREEN
     if shore >= 1:
-        return svg.rect(0, 0, width, height).as_role("map.land")
+        return svg.rect(0, 0, width, height).as_role("radar.land")
     shore = to_screen(0, shore)[1]
     points = [(width * step / 12, shore + 16 * math.sin(step * 1.3) + 6 * math.sin(step * 2.9 + 1)) for step in range(13)]
     land = svg.polygon([(0, 0), (width, 0), *reversed(points)])
-    return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("map.land")
+    return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("radar.land")
 
 
 def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:
@@ -77,22 +77,22 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
     """
     width, height = SCREEN
     where = {row["town"]: to_screen(float(row["x"]), float(row["z"])) for row in towns}
-    lines = [svg.line(*where[road["start"]], *where[road["end"]]).as_role("map.road") for road in roads]
+    lines = [svg.line(*where[road["start"]], *where[road["end"]]).as_role("radar.road") for road in roads]
     cells = [cell(float(row["x"]), float(row["z"]), float(row["radius"]), float(row["strength"])) for row in storms]
     weather = svg.Group(*cells, opacity=0.78)
     weather.filter = svg.filters.blur(5)
     labels = []
     for name, (x, y) in where.items():
-        dot = svg.circle(x, y, 4.5).as_role("map.town")
-        tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("map.label"), padding=(3, 7),
-                          corner_radius=7, fill="map.tag")
+        dot = svg.circle(x, y, 4.5).as_role("radar.town")
+        tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("radar.label"), padding=(3, 7),
+                          corner_radius=7, fill="radar.tag")
         tag.place(dot.top_center + (0, -dot.r), at="bottom_center")
         tag.translate(max(MARGIN - tag.bbox.left, 0) + min(width - MARGIN - tag.bbox.right, 0), 0)
         labels += [dot, tag]
     search = svg.HStack(svg.text(f"{info['city']} & region", font_size=15, font_weight="bold").as_role("screen.text"),
                         svg.Spacer(), svg.text("Rain radar", font_size=13).as_role("screen.muted"),
                         width=width - 2 * INSET, padding=(14, 18), corner_radius=20, fill="glass", align="center")
-    screen = svg.rect(0, 0, width, height).as_role("map.sea")
+    screen = svg.rect(0, 0, width, height).as_role("radar.sea")
     top = svg.rect(0, 0, width, STATUS_BAR).as_role("glass")
     search.place(top.bottom_center + (0, INSET * 0.6), at="top_center")
     panel = timeline(width - 2 * INSET)

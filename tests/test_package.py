@@ -60,7 +60,8 @@ def test_bare_import_skips_heavy_modules() -> None:
     heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
              "svgwriter.motion.video", "svgwriter.tools.widgets", "skia", "numpy", "svgwriter.model.elements.text",
              "svgwriter.model.elements.animation", "svgwriter.model.elements._motion", "svgwriter.model.layout",
-             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess")
+             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess",
+             "svgwriter.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
 
 

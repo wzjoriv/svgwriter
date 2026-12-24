@@ -116,7 +116,8 @@ class ConverterPresets(Registry[Converter]):
     :meth:`~svgwriter.formats.Converter.to`; ``doc.add(obj)`` and ``svg.Document.from_object(obj)`` ask each
     converter whether it :meth:`~svgwriter.formats.Converter.reads` the object, and ``doc.draw_on(target)`` whether
     it :meth:`~svgwriter.formats.Converter.draws_on` the target, yours first (newest first), then the built-in ones
-    in order. Built in: ``graph`` (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA array out,
+    in order. Built in: ``map`` (osmnx street graphs and geopandas data with a CRS in, as maps), ``graph``
+    (networkx, igraph and rustworkx graphs in), ``numpy`` (RGBA array out,
     pixel arrays in), ``matplotlib`` (draws onto axes and figures as artists; figures in), ``pil``
     (``PIL.Image`` out and in), ``skia`` (``skia.Picture`` out; draws onto a ``skia.Canvas``;
     ``skia.Picture`` and ``skia.Path`` in) and ``ipython``
@@ -127,7 +128,7 @@ class ConverterPresets(Registry[Converter]):
     --------
     >>> import svgwriter as svg
     >>> svg.registry.converter.list()
-    ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']
+    ['map', 'graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']
     >>> svg.Document(4, 2).to_object("numpy").shape
     (2, 4, 4)
     """
