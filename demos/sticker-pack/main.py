@@ -18,6 +18,7 @@ from functools import cache
 from components import FAMILY, Sticker, chat, grid, print_sheet, sticker, sticker_font
 
 import svgwriter as svg
+from svgwriter.model.theme import Palette
 
 WIDTH = 1280
 """The showcase's width; its height follows what is on it."""
@@ -40,9 +41,9 @@ def rows(name: str) -> list[dict[str, str]]:
 
 
 @cache
-def palette() -> dict[str, svg.Color]:
-    """The theme's colors by name, the cast's among them."""
-    return dict(svg.Project.current().theme.palette)
+def palette() -> Palette:
+    """The theme's colors by name, each character's in a group of its own (``palette.tiger.shade``)."""
+    return svg.Project.current().theme.palette
 
 
 def stickers(border: float = BORDER) -> dict[str, Sticker]:
