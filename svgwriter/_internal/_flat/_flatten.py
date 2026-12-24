@@ -51,6 +51,8 @@ class LayerRef:
         Whether the layer and every layer around it are visible.
     locked : bool
         Whether the layer or a layer around it is locked.
+    operation : {"cut", "draw"} or None
+        The operation of the innermost layer around the item that has one (``svg.Layer(operation=)``).
 
     See Also
     --------
@@ -63,12 +65,13 @@ class LayerRef:
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), label="Cut", locked=True))
     >>> flatten(doc).items[0].layer
-    LayerRef(name='Cut', visible=True, locked=True)
+    LayerRef(name='Cut', visible=True, locked=True, operation=None)
     """
 
     name: str
     visible: bool = True
     locked: bool = False
+    operation: str | None = None
 
 
 @dataclass
@@ -299,6 +302,7 @@ def _layer_refs(root: Element) -> dict[int, LayerRef]:
             name=f"{outer.name}{LAYER_SEPARATOR}{own}" if outer else own,
             visible=element.visible and (outer is None or outer.visible),
             locked=element.locked or (outer is not None and outer.locked),
+            operation=element.operation or (outer.operation if outer else None),
         )
     return refs
 
@@ -325,8 +329,9 @@ def _effects_and_link(leaf: Element, root: Element) -> tuple[list[tuple[str, int
 def _effects_as_images(root: Element, scale: float, editable_text: tuple[type, ...] = ()) -> frozenset[int]:
     """Replace each outermost element with a filter or mask by an ``<image>`` of how it looks, returning the pictures' ids.
 
-    With *editable_text* (the element classes that draw), the texts under the effect stay text: the picture leaves them out, and they follow
-    it in place (inherited styles and transforms kept) without the effect."""
+    With *editable_text* (the element classes that draw), the texts under the effect stay text: the
+    picture leaves them out, and they follow it in place (inherited styles and transforms kept) without
+    the effect."""
     effects = [attribute for attributes in DROPPED_EFFECTS.values() for attribute in attributes]
     pictures: set[int] = set()
     for element in list(root.iter()):
@@ -488,7 +493,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                     element.parent.remove(element)
         layers = color_glyphs and not text and keep_text is None and _has_emoji(document)
         root = renderable_copy(source, keep_text=keep_text, pad_spreads=True, color_layers=layers)
-        fallbacks = _effects_as_images(root, effect_scale, (PathOperand, Image) if text else ()) if effect_scale and "image" in handled else frozenset()
+        drawable = (PathOperand, Image) if text else ()
+        fallbacks = (_effects_as_images(root, effect_scale, drawable) if effect_scale and "image" in handled
+                     else frozenset())
         if patterns:
             _expand_patterns(root)
     rules = rules_of(root)
@@ -498,7 +505,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     images: list[tuple[int, Any, Any]] = []
     texts: list[Any] = []
     text_at: list[int] = []
-    kept: list[tuple[int, Any, Any, float]] = []
+    kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
@@ -508,8 +515,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
             continue
         if keep_text is not None and isinstance(leaf, Text):
-            placement, opacity = ancestry(leaf, root)
-            kept.append((len(items), leaf, view @ placement, opacity))
+            kept.append((leaf, len(items)))
             continue
         if not isinstance(leaf, PathOperand):
             skipped.append(f"<{leaf.tag}>")
@@ -551,8 +557,9 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         from ._text_runs import runs_of
 
         with document._prepared():
-            for at, leaf, placement, opacity in kept:
-                runs = runs_of(leaf, placement, opacity, rules, color_glyphs=color_glyphs, fonts=not text)
+            for leaf, at in kept:
+                placement, opacity = ancestry(leaf, root)
+                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=not text)
                 texts += runs
                 text_at += [at] * len(runs)
     if layers:

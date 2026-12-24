@@ -210,7 +210,10 @@ class TestExport:
         text = _text(svg.formats.get("drawio").write([one, two], compressed=True))
         names = [name for name, _ in diagram_models(text.encode())]
         assert names == ["First", "Page-2"] and "<mxGraphModel" not in text
-        assert len(svg.Document.from_string(text, "drawio", page=None)) == 2
+        back = svg.Document.from_string(text, "drawio", page=None)
+        assert len(back) == 2
+        again = _text(svg.formats.get("drawio").write(back))
+        assert [name for name, _ in diagram_models(again.encode())] == ["First", "Page-2"]
 
     def test_round_trip_looks_the_same(self) -> None:
         doc, start, end = _flow()
@@ -219,6 +222,44 @@ class TestExport:
         back = svg.Document.from_string(doc.export("drawio"))
         before, after = doc.rasterize(), back.rasterize()
         assert before.shape == after.shape and np.abs(before - after).mean() < 0.01
+
+    def test_a_connector_label_is_its_edge_label_both_ways(self) -> None:
+        doc, start, end = _flow()
+        wire = doc.line(start, end, stroke="black", marker_end="arrow", label=svg.Text("yes", font_size=11))
+        edge = next(cell for cell in _cells(doc.export("drawio")) if cell.get("edge") == "1")
+        style = parse_style(edge.get("style"))
+        assert edge.get("value") == "yes" and style["fontSize"] == "11" and style["labelBackgroundColor"] == "none"
+        assert not [cell for cell in _vertices(doc.export("drawio")) if cell.get("value") == "yes"]
+        back = svg.Document.from_string(doc.export("drawio"))
+        [read] = [element for element in back if isinstance(element, svg.Connector)]
+        assert read.label is not None and read.label.text_content == "yes"
+        assert wire.label is not None and read.label.bbox is not None and wire.label.bbox is not None
+        assert read.label.bbox.center.x == pytest.approx(wire.label.bbox.center.x, abs=0.5)
+        assert np.abs(doc.rasterize() - back.rasterize()).mean() < 0.01
+
+    def test_element_ids_are_the_cell_ids_both_ways(self) -> None:
+        doc, start, end = _flow()
+        start.id, end.id = "ask", "done"
+        doc.line(start, end, stroke="black", id="go")
+        cells = {cell.get("id"): cell for cell in _cells(doc.export("drawio"))}
+        assert (cells["go"].get("source"), cells["go"].get("target")) == ("ask", "done")
+        back = svg.Document.from_string(doc.export("drawio"))
+        wire = back.get_element_by_id("go")
+        assert isinstance(wire, svg.Connector) and wire.source is back.get_element_by_id("ask") and wire.target is back.get_element_by_id("done")
+        assert all(not str(element.id or "").startswith("svgw-") for element in back.root.iter())
+
+    def test_diamonds_are_rhombuses_and_rings_keep_their_holes(self) -> None:
+        doc = svg.Document(120, 60)
+        doc.polygon([(30, 5), (55, 30), (30, 55), (5, 30)], fill="gold", stroke="black")
+        doc.path("M70 30 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 Z M80 30 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z",
+                 fill="teal", fill_rule="evenodd")
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", ExportLossWarning)
+            text = doc.export("drawio")
+        styles = [parse_style(cell.get("style")) for cell in _vertices(text)]
+        assert "rhombus" in styles[0] and styles[1]["shape"].startswith("stencil(")
+        back = svg.Document.from_string(text)
+        assert np.abs(doc.rasterize(background="white") - back.rasterize(background="white")).mean() < 0.01
 
 
 class TestContainers:

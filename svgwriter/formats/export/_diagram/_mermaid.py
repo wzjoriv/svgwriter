@@ -27,7 +27,9 @@ from ._constants import (
     PADDING_Y,
     RANK_GAP,
     SHAPES,
+    STATEMENT_END_RE,
     SUBGRAPH_FILL,
+    SUBGRAPH_RE,
     SUBGRAPH_STROKE,
     SWEEPS,
 )
@@ -84,10 +86,15 @@ def _node(chart: Flowchart, text: str) -> str | None:
     node = chart.nodes.setdefault(node_id, Node(node_id, node_id))
     for opening, closing, shape in SHAPES:
         if rest.startswith(opening) and rest.endswith(closing) and len(rest) >= len(opening) + len(closing):
-            node.label = rest[len(opening):len(rest) - len(closing)].strip().strip('"')
+            node.label = _text(rest[len(opening):len(rest) - len(closing)])
             node.shape = shape
             break
     return node_id
+
+
+def _text(label: str) -> str:
+    """A label as written, without its quotes and with Mermaid's ``#quot;`` and ``<br>`` read back."""
+    return re.sub(r"<br\s*/?>", "\n", label.strip().strip('"').replace("#quot;", '"'))
 
 
 def _edge_style(arrow: str) -> tuple[str, bool, bool]:
@@ -123,7 +130,7 @@ def parse_flowchart(source: str) -> Flowchart:
     >>> [(e.source, e.target, e.label) for e in chart.edges]
     [('A', 'B', ''), ('B', 'C', 'yes')]
     """
-    lines = [line.split("%%", 1)[0] for line in re.split(r"[\n;]", source)]
+    lines = [part.split("%%", 1)[0] for line in source.splitlines() for part in STATEMENT_END_RE.split(line)]
     lines = [line for line in lines if line.strip()]
     if not lines or (header := HEADER_RE.match(lines[0])) is None:
         raise ValueError("not a Mermaid flowchart: it must start with 'graph' or 'flowchart' and a direction")
@@ -135,7 +142,9 @@ def parse_flowchart(source: str) -> Flowchart:
         if keyword in ("classdef", "class", "style", "click", "linkstyle", "direction"):
             continue
         if keyword == "subgraph":
-            stack.append((text[len("subgraph"):].strip().strip('"') or f"group {len(chart.subgraphs) + 1}", []))
+            titled = SUBGRAPH_RE.match(text)
+            title = titled.group("label") if titled else text[len("subgraph"):].strip().strip('"')
+            stack.append((title or f"group {len(chart.subgraphs) + 1}", []))
             continue
         if keyword == "end" and stack:
             chart.subgraphs.append(stack.pop())
@@ -155,7 +164,7 @@ def _statement(chart: Flowchart, text: str, stack: list[tuple[str, list[str]]]) 
                                          "==>" if match.group("label3") is not None else "-.->")
         label = next((g for g in (match.group("label"), match.group("label2"), match.group("label3"),
                                   match.group("label4")) if g), "")
-        links.append((arrow, label.strip().strip('"')))
+        links.append((arrow, _text(label)))
         position = match.end()
     groups.append(text[position:])
     del parts

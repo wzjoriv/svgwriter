@@ -24,7 +24,7 @@ REPORTED = {
 }
 # Mean pixel difference allowed between a read-back drawing and the original, by format (0 to 1).
 TOLERANCE = {"svg": 0.001, "svgz": 0.001, "html": 0.001, "pdf": 0.01, "eps": 0.01, "pptx": 0.01, "docx": 0.01,
-             "excalidraw": 0.03, "png": 0.001, "bmp": 0.001, "ppm": 0.001, "tiff": 0.001, "webp": 0.01,
+             "excalidraw": 0.03, "drawio": 0.03, "png": 0.001, "bmp": 0.001, "ppm": 0.001, "tiff": 0.001, "webp": 0.01,
              "jpeg": 0.02, "gif": 0.02}
 # Features a format draws differently by design, with the tolerance they get instead.
 LOOSER = {("pdf", "patterns"): 0.05, ("pdf", "text"): 0.025, ("eps", "text"): 0.025,
@@ -37,7 +37,7 @@ ICON_SCORE = {"text": 8}
 FITTED_WIDTH = ("docx",)
 # Formats that keep each structure as elements of the drawing they read back.
 KEEPS = {
-    "a": ("svg", "svgz", "html", "pdf", "pptx", "docx", "excalidraw"),
+    "a": ("svg", "svgz", "html", "pdf", "pptx", "docx", "excalidraw", "drawio"),
     "animate": ("svg", "svgz", "html", "pptx"),
     "linearGradient": ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx"),
     "image": rt.VECTOR,
