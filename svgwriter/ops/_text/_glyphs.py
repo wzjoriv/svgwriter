@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._boxes import measured_box
 from ..._internal._constants import ANCHOR_SHIFT
 from ..._internal._pictured import Pictured
 from ..._internal._typography._font_constants import KERNING_OFF
@@ -130,12 +131,12 @@ class GlyphBox:
         """
         colored = _color_bounds(self.color) if self.color is not None else None
         if self.angle:
-            found = self.placed().bbox
+            found = measured_box(self.placed().bbox)
             if colored is not None:
                 corners = PathData(f"M{colored.x} {colored.y}h{colored.width}v{colored.height}h{-colored.width}z")
-                found = _joined(found, corners.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle)).bbox)
+                found = _joined(found, measured_box(corners.transformed(Matrix.translate(self.x, self.y) @ Matrix.rotate(self.angle)).bbox))
             return found
-        found = _joined(self.outline.bbox, colored)
+        found = _joined(measured_box(self.outline.bbox), colored)
         return None if found is None else BBox(found.x + self.x, found.y + self.y, found.width, found.height)
 
 

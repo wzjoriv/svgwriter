@@ -12,6 +12,7 @@ import math
 from collections.abc import Iterable, Sequence
 from typing import Any
 
+from ._boxes import measured_box
 from ._constants import (
     ACCENT,
     ANIMATION_TAGS,
@@ -53,7 +54,7 @@ SAMPLE_FILL = "steelblue"
 
 def fit(parent: Any, picture: Any, x: float, y: float, width: float, height: float) -> float:
     """Add *picture* to *parent* scaled into the box at ``(x, y)``, centered across; return the bottom it reaches."""
-    box = getattr(picture, "visual_bbox", None)
+    box = measured_box(getattr(picture, "visual_bbox", None))
     holder = parent.group()
     holder.add(picture)
     if box is None or box.width <= 0 and box.height <= 0:
@@ -224,7 +225,7 @@ def metrics_picture(metrics: Any) -> Any:
         sample = group.text(METRICS_SAMPLE, x=LABEL_SIZE, y=0, font_family=face.family, font_size=METRICS_EM,
                             font_weight=f"{weight:g}", font_style=face.style, fill=OUTLINE, fill_opacity=0.85)
         box = sample.visual_bbox
-        if box is not None:
+        if not box.empty:
             width = max(width, box.x + box.width + LABEL_SIZE)
     background.set("width", width)
     for name, value in lines:

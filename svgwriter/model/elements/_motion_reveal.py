@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
+from ..._internal._boxes import measured_box
 from ..._internal._constants import WIPE_MASK, WIPE_SIDES, WRITE_LAG
 from ..theme.theme import motion_defaults
 from ._motion_parts import create_part, ink, longest_contour, parts, soft_window, texts
@@ -168,7 +169,7 @@ class RevealPresets:
         if soft < 0:
             raise ValueError(f"soft is a share of the element's size, 0 or more; got {soft}")
         element: Any = self.element
-        box = element._pivot_box() if hasattr(element, "_pivot_box") else element.local_bbox
+        box = element._pivot_box() if hasattr(element, "_pivot_box") else measured_box(element.local_bbox)
         if box is None:
             raise TypeError(f"<{self.element.tag}> has no size to wipe")
         clock = timing(duration, begin, repeat, freeze, ease)

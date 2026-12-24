@@ -63,7 +63,7 @@ def _measured(backend: str) -> tuple[object, ...]:
     glyphs = font.textToGlyphs("AB")
     metrics = font.getMetrics()
     box = _text().bbox
-    assert box is not None
+    assert not box.empty
     return (*box, *glyphs, *font.getWidths(glyphs), *(edge for rect in font.getBounds(glyphs) for edge in rect),
             metrics.fAscent, metrics.fDescent)
 
@@ -134,7 +134,7 @@ def test_with_nothing_registered_the_bundled_family_draws_text(canvaskit, clean_
     from svgwriter.model.theme._font_check import family_problem
 
     box = svg.Text("Hi", x=0, y=10).bbox
-    assert box is not None and box.width > 0
+    assert not box.empty and box.width > 0
     assert box == svg.Text("Hi", x=0, y=10, font_family=BUNDLED_FAMILY).bbox
     summary = font_summary()
     assert summary.families == 1

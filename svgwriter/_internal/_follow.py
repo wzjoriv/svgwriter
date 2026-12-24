@@ -20,6 +20,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
+from ._boxes import measured_box
 from ._constants import FOLLOW_KEY, FOLLOW_LEAF_TAGS, FOLLOW_LOST, FOLLOW_PARSED, FOLLOW_PASS
 from ._errors import FollowCycleError, FollowWarning
 from ._frames import space_matrix, top_space
@@ -227,7 +228,7 @@ def box_in(element: Element | None, space: Element | None) -> tuple[float, ...] 
     >>> box_in(g.rect(0, 0, 5, 5), doc.root), box_in(g[0], g)
     ((10.0, 0.0, 5.0, 5.0), (0.0, 0.0, 5.0, 5.0))
     """
-    box = getattr(element, "bbox", None)
+    box = measured_box(getattr(element, "bbox", None))
     if element is None or box is None:
         return None
     if element.parent is space:

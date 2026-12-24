@@ -44,7 +44,7 @@ def _one(doc: svg.Document, kind: type[T]) -> T:
 
 
 def _rgba(image: svg.Image) -> np.ndarray:
-    assert image.pixels is not None
+    assert image.has_pixels
     return image.pixels.rgba()
 
 

@@ -17,8 +17,7 @@ from ._sizing import constrain, prepare
 from ._spacer import Spacer
 
 if TYPE_CHECKING:
-    from ...document import Document
-    from ...types import Child
+    pass
 
 __all__ = ["Overlay"]
 
@@ -39,7 +38,7 @@ class Overlay(Layout):
 
     Parameters
     ----------
-    *children : Element
+    *children : Element or drawable
         The content, bottom first.
     align : str, optional
         Where each child sits in the box: ``"top_left"``, ``"top"``, ``"top_right"``,
@@ -72,7 +71,7 @@ class Overlay(Layout):
 
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {"align": ("align_items", BOX_ALIGN)}
 
-    def __init__(self, *children: Child | Document, align: str = BOX_ALIGN, **kwargs: Any) -> None:
+    def __init__(self, *children: object, align: str = BOX_ALIGN, **kwargs: Any) -> None:
         self.align_items = align
         super().__init__(*children, **kwargs)
 

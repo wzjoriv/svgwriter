@@ -212,7 +212,7 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         Shape of line corners. Defaults to None.
     stroke_miterlimit : float, optional
         Miter length limit. Defaults to None.
-    stroke_dasharray : sequence of float or str, optional
+    stroke_dasharray : float, sequence of float or str, optional
         Dash pattern. Defaults to None.
     stroke_dashoffset : length, optional
         Start of the dash pattern. Defaults to None.
@@ -243,10 +243,10 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
     ('red', 2.0)
     """
 
-    fill = Attr["PaintLike"](convert=parse_paint)
-    stroke = Attr["PaintLike"](convert=parse_paint)
+    fill = Attr["PaintLike", None](convert=parse_paint)
+    stroke = Attr["PaintLike", None](convert=parse_paint)
     stroke_width = LengthAttr()
-    opacity = Attr[float](convert=float)
+    opacity = Attr[float, None](convert=float)
 
     def __init__(
         self,
@@ -260,7 +260,7 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,

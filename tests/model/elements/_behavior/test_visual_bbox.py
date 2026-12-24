@@ -105,11 +105,11 @@ def test_markers_on_a_group_grow_only_the_shapes_that_take_markers():
     assert circle.visual_bbox == svg.BBox(64.5, 64.5, 11, 11)
     group.add(svg.line(10, 90, 50, 90))
     box = group.visual_bbox
-    assert box is not None and box.x + box.width >= 50 + 4
+    assert not box.empty and box.x + box.width >= 50 + 4
 
 
 def test_none_without_extent():
-    assert svg.group().visual_bbox is None
+    assert svg.group().visual_bbox.empty
 
 
 def test_document_fit_includes_the_shadow():

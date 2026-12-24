@@ -98,9 +98,11 @@ class TestBasicShapes:
         assert rect.x == Length(2, svg.Unit.MM)
         assert rect.width == 5.0 and isinstance(rect.width, float)
         assert rect.fill == PaintRef(svg.types.FuncIRI("#g"), Color(1, 0, 0))
-        assert rect.y is None
+        assert rect.y == 0.0 and rect.get("y") is None and rect.opacity is None
         del rect.x
-        assert rect.x is None
+        assert rect.x == 0.0 and rect.get("x") is None
+        rect.width = None
+        assert rect.width == 0.0 and "width" not in rect.attributes
 
 
 class TestKeywordForwarding:
@@ -454,7 +456,7 @@ def test_bbox_of_an_element_without_geometry_raises(element: Element) -> None:
     with pytest.raises(AttributeError, match="no geometry"):
         _ = element.bbox
     assert getattr(element, "bbox", None) is None
-    assert svg.group().bbox is None
+    assert svg.group().bbox.empty
 
 
 def test_preset_accessors_answer_attribute_and_call_forms() -> None:

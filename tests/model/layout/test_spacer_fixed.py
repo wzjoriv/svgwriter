@@ -6,7 +6,7 @@ from svgwriter.model.pathdata.data import BBox
 
 def _box(element: svg.Element) -> BBox:
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return box
 
 

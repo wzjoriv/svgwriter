@@ -97,9 +97,9 @@ def _press_ink(image: Image, target: Any) -> np.ndarray | None:
     """The ink of *image* as ``(H, W, 4)`` uint8 when it is CMYK for *target*'s press, else None."""
     from ...._internal._color._transforms import profile_key
 
-    pixels = image.pixels
-    if pixels is None:
+    if not image.has_pixels:
         return None
+    pixels = image.pixels
     space = pixels.color.space
     if not (space.device and space.size == 4) or space.profile is not None and space.key != profile_key(target.profile):
         return None

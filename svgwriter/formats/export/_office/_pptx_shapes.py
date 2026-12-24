@@ -55,7 +55,7 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
 
     data = from_skia(to_skia(item.data))
     box = data.bbox
-    if box is None:
+    if box.empty:
         return None
     scale = place.scale
     left, top, _, _ = place.emu(box.x, box.y, 0, 0)

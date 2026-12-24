@@ -81,7 +81,7 @@ def test_text_is_a_solid_of_the_letters() -> None:
     pytest.importorskip("skia", reason="letter outlines need skia")
     word = scene3d.text("oil", depth=0.5, size=2, font_family=FONT)
     box = word.bbox
-    assert box is not None
+    assert not box.empty
     low, high = box.low, box.high
     assert np.allclose(np.add(low, high), 0) and high[2] == 0.25
     assert np.subtract(high, low)[:2] == pytest.approx((2.0371, 1.5479), abs=1e-4)

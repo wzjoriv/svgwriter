@@ -28,6 +28,6 @@ def test_numbers_and_latin_inside_right_to_left_text_read_left_to_right(script: 
     left: dict[str, float] = {}
     for box in boxes:
         bbox = box.placed().bbox
-        if box.char in "12ab" and bbox is not None:
+        if box.char in "12ab" and not bbox.empty:
             left[box.char] = bbox.x
     assert left["1"] < left["2"] and left["a"] < left["b"]

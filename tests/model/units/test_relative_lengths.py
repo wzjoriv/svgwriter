@@ -34,7 +34,7 @@ def test_reads_never_fail_unhelpfully(where, kind):
     _, shape = _placed(where, SHAPES[kind]())
     resolvable = where in ("sized", "nested")
     for name in ("bbox", "local_bbox", "visual_bbox", "exact_bbox"):
-        assert (getattr(shape, name) is not None) is resolvable, name
+        assert getattr(shape, name).empty is not resolvable, name
     if resolvable:
         assert shape.center is not None
         shape.place(5, 5)
@@ -87,16 +87,16 @@ def test_auto_size_measures_only_resolvable_content():
 def test_auto_size_with_only_relative_content_still_saves():
     doc = svg.Document()
     doc.rect(0, 0, "100%", "100%", fill="red")
-    assert doc.content_bbox() is None
+    assert doc.content_bbox().empty
     assert doc.rasterize().shape[2] == 4
 
 
 def test_em_and_ex_use_the_inherited_font_size():
     group = svg.group(font_size=10)
     box = group.add(svg.rect(0, 0, "2em", "2ex"))
-    assert box.bbox is not None and (box.bbox.width, box.bbox.height) == (20.0, 10.0)
+    assert not box.bbox.empty and (box.bbox.width, box.bbox.height) == (20.0, 10.0)
     one_em = svg.rect(0, 0, "1em", 1).bbox
-    assert one_em is not None and one_em.width == 16.0
+    assert not one_em.empty and one_em.width == 16.0
 
 
 def test_percent_inside_layouts():

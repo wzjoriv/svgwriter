@@ -163,7 +163,7 @@ def test_a_role_with_uninherited_properties_stays_on_the_definition():
 
 def _height(element: svg.Element) -> float:
     box = element.bbox
-    assert box is not None
+    assert not box.empty
     return box.height
 
 

@@ -148,10 +148,10 @@ class TestPlaceAlong:
     def test_by_length_named_point_and_offset(self):
         road = svg.line(0, 0, 100, 0)
         sign = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="bottom_center", offset=3)
-        assert sign.bbox is not None
+        assert not sign.bbox.empty
         assert tuple(sign.bbox) == pytest.approx((25, -7, 10, 4), abs=1e-5)
         below = svg.rect(0, 0, 10, 4).place_along(road, 30, by="length", at="top_center", offset=-3)
-        assert below.bbox is not None
+        assert not below.bbox.empty
         assert tuple(below.bbox) == pytest.approx((25, 3, 10, 4), abs=1e-5)
         assert svg.circle(0, 0, 1).place_along(road, svg.px(40), by="length").position == pytest.approx((40, 0))
 

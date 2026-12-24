@@ -208,9 +208,13 @@ def spaced_box_type() -> type:
         _space: Any
 
         def __repr__(self) -> str:
+            if self._empty:
+                return f"BBox.empty_at({self.x!r}, {self.y!r})"
             return f"BBox(x={self.x!r}, y={self.y!r}, width={self.width!r}, height={self.height!r})"
 
         def __reduce__(self) -> Any:
+            if self._empty:
+                return BBox.empty_at, (self.x, self.y)
             return BBox, tuple(self)
 
         def point(self, name: str) -> Point:
@@ -253,6 +257,8 @@ def spaced_box(box: Any, space: Element | None) -> Any:
         return box
     marked = spaced_box_type()(*box)
     marked._space = weakref.ref(space)
+    if box.empty:
+        marked._empty = True
     return marked
 
 

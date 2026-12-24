@@ -8,6 +8,7 @@ import weakref
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
+from ._boxes import measured_box
 from ._typing import Stack
 
 if TYPE_CHECKING:
@@ -147,7 +148,7 @@ def clip_outline(element: Element) -> PathData | None:
         raise TypeError(f"clip-path refers to <{clip.tag}>, not a <clipPath>")
     data = clip.outline()
     if str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox":
-        box = element.local_outline().bbox if isinstance(element, PathOperand) else None
+        box = measured_box(element.local_outline().bbox) if isinstance(element, PathOperand) else None
         if box is None:
             return PathData()
         data = data.transformed(Matrix(box.width, 0, 0, box.height, box.x, box.y))

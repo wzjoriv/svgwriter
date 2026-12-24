@@ -12,6 +12,7 @@ import math
 import re
 from typing import Any
 
+from ._boxes import measured_box
 from ._constants import (
     ACCENT,
     ARC_RADIUS,
@@ -476,7 +477,7 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
             sample = _registry_sample(registry, name)
         except Exception:  # noqa: BLE001 - a preset that needs arguments still gets its name on the sheet
             sample = None
-        box = getattr(sample, "visual_bbox", None) if sample is not None else None
+        box = measured_box(getattr(sample, "visual_bbox", None)) if sample is not None else None
         if registry.kind == "component" and (box is None or box.width <= 0 or box.height <= 0):
             _placeholder(cell, x, y)
         elif sample is not None:

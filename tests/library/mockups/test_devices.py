@@ -38,7 +38,7 @@ def test_the_laptop_lid_sits_on_a_wider_base() -> None:
     frame = svg.mockups.Laptop(None)
     assert frame.screen.bbox == svg.BBox(LAPTOP_BEZEL["side"], LAPTOP_BEZEL["top"], 1440, 900)
     box = frame.bbox
-    assert box is not None
+    assert not box.empty
     lid = 1440 + 2 * LAPTOP_BEZEL["side"]
     assert box.x < 0 and box.right > lid
     assert box.bottom > 900 + LAPTOP_BEZEL["top"] + LAPTOP_BEZEL["bottom"]

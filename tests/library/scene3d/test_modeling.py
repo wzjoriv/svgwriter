@@ -45,7 +45,7 @@ def test_point3d_is_a_vector_like_point() -> None:
 def test_turns_about_a_named_point_keep_that_point_still(turn: str) -> None:
     node = scene3d.box(1, 2, 3).translate(5, 1, -2)
     before = node.bbox
-    assert before is not None
+    assert not before.empty
     pivot = before.bottom_left_back
     getattr(node, turn)(37, about="bottom_left_back")
     assert node._from_world(np.asarray(pivot)).tolist() == pytest.approx(list(pivot))
@@ -55,7 +55,7 @@ def test_turns_about_a_named_point_keep_that_point_still(turn: str) -> None:
 
 def test_pivots_take_points_and_local_frames() -> None:
     hinge = scene3d.box(2, 0.1, 1).rotate3d(1, 0, 0, -90, about=(0, 0, -0.5))
-    assert hinge.bbox is not None and hinge.bbox.back == pytest.approx(-0.55)
+    assert not hinge.bbox.empty and hinge.bbox.back == pytest.approx(-0.55)
     local = scene3d.Node().translate(1, 0, 0).rotate_y(90, about=(0, 0, 1), local=True)
     assert local.position == pytest.approx((0.0, 0.0, 1.0), abs=1e-12)
     grown = scene3d.box().translate(0, 0.5, 0).scale(2, about="bottom")
@@ -82,9 +82,9 @@ def test_placement_words_line_nodes_up_in_the_world() -> None:
     table = world.add(scene3d.Group3D()).translate(0, 1, 0)
     top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)
     cup = world.add(scene3d.cylinder(0.1, 0.3)).align(top, "bottom", to="top")
-    assert cup.world_bbox is not None and cup.world_bbox.bottom == pytest.approx(1.1)
+    assert not cup.world_bbox.empty and cup.world_bbox.bottom == pytest.approx(1.1)
     lamp = table.add(scene3d.sphere(0.2)).above(scene3d.BBox3D(0, 0, 0, 1, 1, 1), gap=0.5, align="front")
-    assert lamp.bbox is not None and lamp.bbox.bottom == pytest.approx(1.5) and lamp.bbox.front == pytest.approx(1)
+    assert not lamp.bbox.empty and lamp.bbox.bottom == pytest.approx(1.5) and lamp.bbox.front == pytest.approx(1)
     a = world.add(scene3d.box())
     for word, check in (("right_of", lambda box: box.left == pytest.approx(0.75)),
                         ("left_of", lambda box: box.right == pytest.approx(-0.75)),
@@ -180,7 +180,7 @@ def test_sections_and_projections_are_flat_paths() -> None:
     ring = scene3d.torus(1, 0.25, segments=24, rings=12).section("y", 0.1)
     assert len(ring.d.subpaths()) == 2 and ring.fill_rule == "evenodd"
     tilted = crate.section((0, 1, 1), 0)
-    assert tilted.bbox is not None and tilted.bbox.width == pytest.approx(2)
+    assert not tilted.bbox.empty and tilted.bbox.width == pytest.approx(2)
     assert crate.projection("front").bbox == pytest.approx((-1, -0.5, 2, 1))
     assert crate.projection("right").bbox == pytest.approx((-2, -0.5, 4, 1))
     assert scene3d.plane(2, 2).projection("bottom").bbox == pytest.approx((-1, -1, 2, 2))
@@ -209,7 +209,7 @@ def test_extrude_and_text_curves_follow_segments_or_tolerance_and_center() -> No
 def test_text_can_sit_on_its_baseline() -> None:
     pytest.importorskip("skia", reason="letter outlines need skia")
     word = scene3d.text("Hi", center=False)
-    assert word.bbox is not None and word.bbox.bottom == pytest.approx(0, abs=1e-6) and word.bbox.left >= 0
+    assert not word.bbox.empty and word.bbox.bottom == pytest.approx(0, abs=1e-6) and word.bbox.left >= 0
 
 
 def test_huge_and_tiny_outlines_keep_their_corners() -> None:

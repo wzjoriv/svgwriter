@@ -115,7 +115,7 @@ def test_layers_look_like_the_font() -> None:
     native = svg.Document(200, 100)
     text = native.text("ab", x=0, y=80, font_size=100, font_family=face)
     shapes = svg.Document(200, 100)
-    assert text.bbox is not None
+    assert not text.bbox.empty
     shapes.add(svg.fonts.emoji("ab", size=100, font=face)).place(text.bbox.top_left, at="top_left")
     assert np.abs(native.rasterize()[..., :3] - shapes.rasterize()[..., :3]).mean() < 0.01
 
@@ -142,7 +142,7 @@ def test_a_later_family_of_the_list_draws_the_characters_the_first_lacks(familie
     text = doc.text(f"x{TIGER}", x=0, y=80, font_size=100, font_family=families)
     assert "Test Colors" in str(text.get("font-family"))
     text_box, x_box = text.bbox, svg.text("x", font_size=100, font_family="sans-serif").bbox
-    assert text_box is not None and x_box is not None
+    assert not text_box.empty and not x_box.empty
     left = text_box.x + 0.5 * x_box.width
     reds = (doc.rasterize()[..., :3] == RED).all(axis=-1)
     assert reds[:, int(left) + 5:].any(), face.name
@@ -152,7 +152,7 @@ def test_a_list_of_families_and_typefaces_is_one_css_value() -> None:
     face = _builder().typeface()
     text = svg.text("a", font_family=["Segoe UI", face, "Noto Sans 3", "sans-serif"])
     assert text.get("font-family") == "Segoe UI, Test Colors, 'Noto Sans 3', sans-serif"
-    assert text.bbox is not None
+    assert not text.bbox.empty
 
 
 def test_the_cheatsheet_shows_color_glyphs_in_their_colors() -> None:

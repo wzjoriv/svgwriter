@@ -36,16 +36,16 @@ class NodePlacement:
         parent: Node | None
         t: Matrix3D
 
-        def _local_bbox(self) -> BBox3D | None: ...
+        def _local_bbox(self) -> BBox3D: ...
 
         @property
         def position(self) -> Point3D: ...
 
         @property
-        def bbox(self) -> BBox3D | None: ...
+        def bbox(self) -> BBox3D: ...
 
         @property
-        def world_bbox(self) -> BBox3D | None: ...
+        def world_bbox(self) -> BBox3D: ...
 
         def translate(self, dx: LengthLike, dy: LengthLike = 0.0, dz: LengthLike = 0.0, *,
                       local: bool = False) -> Any: ...
@@ -116,14 +116,14 @@ class NodePlacement:
 
         if isinstance(target, Node):
             box = target.world_bbox
-            if box is None:
+            if box.empty:
                 raise TypeError(f"align() needs a target that shows something, {target!r} has nothing to measure")
             goal = self._from_world(np.asarray(box.point(to or at)))
         elif isinstance(target, BBox3D):
             goal = np.asarray(target.point(to or at))
         else:
             goal = as_point_3d(target, "target")
-        if self.bbox is None:
+        if self.bbox.empty:
             raise TypeError(f"align() needs a node that shows something, {self!r} has nothing to measure")
         shift = goal + as_point_3d(offset, "offset") - np.asarray(self._point(at))
         self.translate(*shift.tolist())
@@ -278,7 +278,7 @@ class NodePlacement:
         here = np.zeros(3)
         if at is not None:
             box = self._local_bbox()
-            here = np.asarray(box.point(at)) if box is not None else here
+            here = np.asarray(box.point(at)) if not box.empty else here
         current = np.asarray(self.t)
         sizes = np.linalg.norm(current[:3, :3], axis=0)
         if orient:
@@ -299,7 +299,7 @@ class NodePlacement:
 
     def _point(self, name: str) -> Point3D:
         box = self.bbox
-        if box is None:
+        if box.empty:
             from .bbox import Point3D, anchor_shares
 
             anchor_shares(name)
@@ -364,7 +364,7 @@ def distribute(nodes: Sequence[N], axis: str = "x", *, gap: LengthLike | None = 
     boxes = []
     for node in nodes:
         box = node.bbox
-        if box is None:
+        if box.empty:
             raise TypeError(f"distribute() needs nodes that show something, {node!r} has nothing to measure")
         boxes.append(box)
     if len(boxes) < 2:

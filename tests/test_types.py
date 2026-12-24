@@ -322,16 +322,22 @@ SWEEP = [
     ("reveal_type(line[:5].translate(1))", '"CharacterRange"'),
     ("reveal_type(line[::2])", "CharacterSelection"),
     ("reveal_type(line[[0, 2]].translate(1, 2))", '"CharacterSelection"'),
-    ("reveal_type(line[[0, 2]].bbox)", '"BBox | None"'),
+    ("reveal_type(line[[0, 2]].bbox)", '"BBox"'),
     ("reveal_type(line[[0, 2]].isolate())", '"list[Text]"'),
-    ("reveal_type(dot.cx)", '"float | Length | None"'),
+    ("reveal_type(dot.cx)", '"float | Length"'),
     ('dot.cx = "5mm"', ""),
+    ("reveal_type(dot.opacity)", '"float | None"'),
+    ("reveal_type(svg.group().bbox)", '"BBox"'),
+    ('svg.group().filter = svg.filters.get("blur")()', ""),
+    ("reveal_type(svg.Image(svg.Pixels(np.zeros((2, 2, 3)))).pixels)", '"Pixels"'),
     ('svg.text("a", text_anchor="midle")', None),
     ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
     ('svg.text("a", font_family=svg.Document(1, 1).theme.fonts.family)', ""),
     ('svg.rect(0, 0, 1, 1).below(dot, align="upper")', None),
     ('svg.HStack(dot, justify="between")', None),
     ('svg.Document(1, 1).export("png")', ""),
+    ('reveal_type(svg.Document(1, 1).export("png"))', '"bytes"'),
+    ('reveal_type(svg.Document(1, 1).export("svg"))', '"str"'),
     ('reveal_type(svg.filters.get("blur")())', '"Filter"'),
     ('reveal_type(svg.markers.get("arrow")())', '"Marker"'),
     ('reveal_type(svg.fonts.get("x"))', '"Typeface"'),
@@ -389,6 +395,15 @@ def test_format_renderer_and_video_backend_names_match_their_registries():
     assert set(names) == set(svg.formats.list())
     assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)
     assert set(typing.get_args(typing.get_args(svg.types.VideoBackendName)[0])) == set(svg.registry.video_backend.list())
+
+
+def test_export_return_types_follow_each_format():
+    from svgwriter._internal._typing import BinaryFormatName, TextFormatName
+
+    binary, text = set(typing.get_args(BinaryFormatName)), set(typing.get_args(TextFormatName))
+    writers = {name: svg.formats.get(name).binary for name in svg.formats.writers() if name != "video"}
+    assert binary == {name for name, is_binary in writers.items() if is_binary}
+    assert text == {name for name, is_binary in writers.items() if not is_binary}
 
 
 @pytest.mark.parametrize("preset", ["filters.drop_shadow", "markers.arrow", "patterns.dots", "gradients.sunset"])

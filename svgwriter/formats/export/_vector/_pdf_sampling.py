@@ -46,7 +46,7 @@ def image_sampling(documents: Iterable[Document]) -> dict[bytes, list[bool]]:
     found: dict[bytes, list[bool]] = {}
     for document in documents:
         for element in document.root.iter():
-            pixels = element.pixels if isinstance(element, Image) else None
+            pixels = element.pixels if isinstance(element, Image) and element.has_pixels else None
             if pixels is None:
                 continue
             rgb = np.clip(np.rint(pixels.rgba()[..., :3] * 255.0), 0, 255).astype(np.uint8)

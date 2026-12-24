@@ -282,13 +282,13 @@ class CharacterSelection:
         return path
 
     @property
-    def bbox(self) -> BBox | None:
+    def bbox(self) -> BBox:
         """Tight box around every selected character, in the text's parent coordinates.
 
         Returns
         -------
-        BBox or None
-            ``None`` when no selected character has an outline.
+        BBox
+            The box; :attr:`BBox.empty` when no selected character has an outline.
 
         Examples
         --------
@@ -297,8 +297,10 @@ class CharacterSelection:
         >>> line[[0, 4]].bbox.width > line[0].bbox.width
         True
         """
-        boxes = [box for run in self.ranges if (box := run.bbox) is not None]
-        return functools.reduce(lambda total, box: total.union(box), boxes) if boxes else None
+        from ...pathdata.data import BBox
+
+        boxes = [run.bbox for run in self.ranges]
+        return functools.reduce(lambda total, box: total.union(box), boxes) if boxes else BBox.empty_at()
 
     def translate(self, dx: float, dy: float = 0.0) -> Self:
         """Move only the selected characters, as :meth:`CharacterRange.translate` does for each run.

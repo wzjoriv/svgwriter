@@ -266,7 +266,7 @@ class ChatBubble(Group):
         if isinstance(self.content, Element):
             shown = self.content.copy()
             box = shown.bbox
-            if box is None:
+            if box.empty:
                 return Group(shown), 0.0, 0.0
             return Group(shown.translate(-box.x, -box.y)), box.width, box.height
         if room <= size:

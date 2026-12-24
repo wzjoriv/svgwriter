@@ -14,7 +14,7 @@ def _edges(outline: object) -> tuple[float, float, float, float]:
     """The box of a glyph outline as ``(x, y, width, height)``."""
     assert isinstance(outline, PathData)
     box = outline.bbox
-    assert box is not None
+    assert not box.empty
     return box.x, box.y, box.width, box.height
 
 

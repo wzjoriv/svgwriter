@@ -179,7 +179,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         if not isinstance(pattern, Pattern):
             raise ValueError(f"<{self.tag}> is not filled with a <pattern>")
         box = self.local_bbox
-        if box is None:
+        if box.empty:
             from ._viewport import unsized_error
 
             raise unsized_error(self)  # type: ignore[arg-type]

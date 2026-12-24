@@ -154,7 +154,7 @@ class TestText:
         assert ops.text_width(content, font_family=FONT, font_size=20, **spacing) == pytest.approx(laid)
         outline = ops.text_outline(content, font_family=FONT, font_size=20, y=30, **spacing)
         drawn, shape = element.bbox, outline.bbox
-        assert drawn is not None and shape is not None and shape.width == pytest.approx(drawn.width, abs=1e-3)
+        assert not drawn.empty and not shape.empty and shape.width == pytest.approx(drawn.width, abs=1e-3)
         assert ops.text_width(content, font_family=FONT, font_size=20, **spacing) != pytest.approx(
             ops.text_width(content, font_family=FONT, font_size=20))
 

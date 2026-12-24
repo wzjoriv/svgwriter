@@ -18,8 +18,7 @@ from ._lengths import resolve
 from ._sizing import constrain, prepare
 
 if TYPE_CHECKING:
-    from ...document import Document
-    from ...types import Child, LayoutLength
+    from ...types import LayoutLength
 
 __all__ = ["Cascade"]
 
@@ -49,7 +48,7 @@ class Cascade(Layout):
 
     Parameters
     ----------
-    *children : Element
+    *children : Element or drawable
         The content, first at the start of the pile.
     offset : (length, length), optional
         Step from one child's center to the next, right and down; negative steps pile up or left.
@@ -98,7 +97,7 @@ class Cascade(Layout):
 
     def __init__(
         self,
-        *children: Child | Document,
+        *children: object,
         offset: tuple[LayoutLength, LayoutLength] = CASCADE_OFFSET,
         reverse: bool = False,
         rotate: float | tuple[float, float] = 0.0,

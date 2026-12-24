@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from .._boxes import measured_box
 from .._constants import NONE, PERCENT
 from .._numbers import clamp01
 from .._tree import resolve
@@ -127,7 +128,7 @@ def _shading(element: Element, to_page: Matrix, rules: list, name: str = "fill")
         return None
     matrix = to_page
     if str(server.get("gradientUnits", "objectBoundingBox")) != "userSpaceOnUse":
-        box = element.local_bbox  # type: ignore[attr-defined]
+        box = measured_box(element.local_bbox)  # type: ignore[attr-defined]
         if box is None or not box.width or not box.height:
             return None
         matrix = matrix @ Matrix(box.width, 0, 0, box.height, box.x, box.y)

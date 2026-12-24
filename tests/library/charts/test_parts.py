@@ -34,14 +34,14 @@ def test_a_vertical_bar_runs_bottom_to_top_with_labels_to_its_right() -> None:
     labels = bar.find_all("text")
     assert labels[0].text_content == "-10" and labels[0].bbox.y > labels[-1].bbox.y
     box = bar.bbox
-    assert box is not None and box.height == pytest.approx(150, abs=10) and box.width > 12
+    assert not box.empty and box.height == pytest.approx(150, abs=10) and box.width > 12
 
 
 def test_the_layout_box_holds_the_bar_and_itstexts() -> None:
     bar = svg.charts.ColorBar(HEAT, size=180, label="Temperature")
     stack = svg.VStack(svg.rect(0, 0, 10, 10), bar)
     box = stack.bbox
-    assert box is not None and box.height > 10 + svg.Theme.current().dimension("chart.colorbar.thickness") + 20
+    assert not box.empty and box.height > 10 + svg.Theme.current().dimension("chart.colorbar.thickness") + 20
 
 
 def test_an_unknown_direction_or_colormap_raises() -> None:

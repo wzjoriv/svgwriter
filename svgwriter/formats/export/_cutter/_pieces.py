@@ -71,7 +71,7 @@ def pieces(cuts: list[Item]) -> list[Piece]:
     >>> [len(piece.cuts) for piece in pieces(flatten(doc).items)]
     [2, 1]
     """
-    boxes = [(item.data, item.data.bbox) for item in cuts if item.data.bbox is not None]
+    boxes = [(item.data, item.data.bbox) for item in cuts if not item.data.bbox.empty]
     outer = [(data, box) for data, box in boxes
              if not any(other is not box and _area(other) > _area(box) and _inside(box, other) for _, other in boxes)]
     found = [Piece([data], box) for data, box in outer]
@@ -124,7 +124,9 @@ def place(found: list[Piece], box: BBox | None, entry: Any) -> bool:
 def item_box(item: Item) -> BBox | None:
     """The box *item* paints, its stroke included."""
     box = item.data.bbox
-    if box is None or item.stroke is None:
+    if box.empty:
+        return None
+    if item.stroke is None:
         return box
     return _grown(box, item.stroke_width / 2)
 

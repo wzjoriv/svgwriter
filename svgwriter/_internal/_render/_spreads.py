@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
+from .._boxes import measured_box
 from .._constants import NONE, OBJECT_BOUNDING_BOX, PAINT_PROPERTIES, PERCENT, SPREAD_PERIODS_MAX
 from .._tree import resolve
 from ._stops import stop_offset
@@ -37,7 +38,7 @@ def _corners(element: Element, gradient: Element) -> list[tuple[float, float]] |
     from ...model.transform.matrix import Matrix
 
     try:
-        box = getattr(element, "local_bbox", None)
+        box = measured_box(getattr(element, "local_bbox", None))
     except (TypeError, ValueError):
         return None
     if box is None:

@@ -26,7 +26,7 @@ def test_a_label_is_one_path_per_letter_centered_on_its_node() -> None:
     assert (high - low)[:2] == pytest.approx((1.1304, 0.3716), abs=1e-4)
     view = scene3d.View3D(label, _camera(), width=SIZE, height=SIZE)
     assert len(view.faces) == 4
-    assert label.bbox is not None and repr(label) == "<Label3D 'Mars'>"
+    assert not label.bbox.empty and repr(label) == "<Label3D 'Mars'>"
 
 
 @pytest.mark.parametrize("azimuth", [0, 70, 180, -120])

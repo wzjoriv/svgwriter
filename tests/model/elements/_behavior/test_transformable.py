@@ -103,7 +103,7 @@ class TestFrames:
     def test_skew(self) -> None:
         r = svg.Rect(0, 0, 2, 2).skew(45)
         box = r.bbox
-        assert box is not None
+        assert not box.empty
         assert math.isclose(box.width, 4) and close(r.position, (1, 1))
 
     def test_apply(self) -> None:
@@ -121,7 +121,7 @@ class TestPosition:
         assert close(svg.Rect(0, 0, 4, 4).rotate(30).place(0, 0).position, (0, 0))
 
     def test_no_bbox_bounds_is_none(self) -> None:
-        assert svg.Image("a.png").bbox is None and svg.Image("a.png").anchor == (0, 0)
+        assert svg.Image("a.png").bbox.empty and svg.Image("a.png").anchor == (0, 0)
 
     def test_image_and_use_bboxes(self) -> None:
         assert svg.Image("a.png", 1, 2, 3, 4).bbox == (1, 2, 3, 4)
@@ -328,7 +328,7 @@ class TestNumpy:
         assert p.points.tolist() == [[0, 0], [4, 0], [4, 3]] and p.area == 6
         with pytest.raises(ValueError, match=r"shape \(N, 2\)"):
             svg.Polygon([[1, 2, 3]])
-        assert svg.Polygon().points.shape == (0, 2) and svg.Polygon().bbox is None
+        assert svg.Polygon().points.shape == (0, 2) and svg.Polygon().bbox.empty
 
     def test_parsed_points_become_arrays_and_compare(self) -> None:
         p = svg.io.parse('<polygon points="1,2 3,4"/>')
@@ -379,34 +379,34 @@ class TestNamedPoints:
         assert svg.Use(svg.circle(0, 0, 2), x=10, y=20).bbox == (8, 18, 4, 4)
         assert svg.HStack(svg.rect(0, 0, 4, 4), svg.rect(0, 0, 4, 4), gap=2).bbox == (0, 0, 10, 4)
         text_box, first_box = svg.text("Hi", x=0, y=20).bbox, svg.text("Hi", x=0, y=20)[0].bbox
-        assert text_box is not None and first_box is not None
+        assert not text_box.empty and not first_box.empty
         assert text_box.width > 0 and first_box.width > 0
-        assert svg.Group().bbox is None
+        assert svg.Group().bbox.empty
 
     def test_exact_bbox_hugs_the_curves(self):
         ring = svg.circle(0, 0, 10).rotate(45, about=(0, 0))
         assert ring.exact_bbox == pytest.approx((-10, -10, 20, 20), abs=0.01)
-        assert ring.bbox is not None and ring.bbox.width > ring.exact_bbox.width
+        assert not ring.bbox.empty and ring.bbox.width > ring.exact_bbox.width
 
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
         r.place(0, 0, at="top_left")
         assert r.matrix.map(*r.local_bbox.top_left) == pytest.approx((0, 0))  # type: ignore[union-attr]
-        assert r.bbox is not None and r.bbox == pytest.approx((-2, 0, 2, 4))
+        assert not r.bbox.empty and r.bbox == pytest.approx((-2, 0, 2, 4))
         upright = svg.rect(0, 0, 4, 2).scale(2).place(0, 0, at="top_left")
         assert upright.bbox.top_left == pytest.approx((0, 0))  # type: ignore[union-attr]
 
     def test_align_edges_stack_and_offset(self):
         a = svg.rect(0, 0, 40, 10)
         b = svg.circle(0, 0, 5).align(a, "left")
-        assert b.bbox is not None and b.bbox.left == pytest.approx(0) and b.bbox.center.y == pytest.approx(5)
+        assert not b.bbox.empty and b.bbox.left == pytest.approx(0) and b.bbox.center.y == pytest.approx(5)
         c = svg.rect(100, 100, 10, 4).align(a, "top", to="bottom", offset=(0, 2))
         assert c.bbox == pytest.approx((15, 12, 10, 4))
 
     def test_align_to_point_and_groups(self):
         g = svg.group(svg.rect(0, 0, 2, 2), svg.rect(4, 4, 2, 2))
         g.align((10, 10), "center")
-        assert g.bbox is not None and g.bbox.center == pytest.approx((10, 10))
+        assert not g.bbox.empty and g.bbox.center == pytest.approx((10, 10))
 
     def test_align_on_a_documents_page_or_a_view_box(self):
         page = svg.Document(size="a5")
@@ -414,7 +414,7 @@ class TestNamedPoints:
         assert card.bbox == pytest.approx((108, 190, 40, 20))
         assert svg.rect(0, 0, 4, 4).align(svg.ViewBox(10, 10, 20, 20), "center").bbox == pytest.approx((18, 18, 4, 4))
         top = svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox
-        assert top is not None and top.top_center == (50, 25)
+        assert not top.empty and top.top_center == (50, 25)
         with pytest.raises(TypeError, match="need a document with a size"):
             svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
 
@@ -511,9 +511,9 @@ class TestPageLengths:
 ])
 def test_nothing_to_measure_gives_no_box(empty) -> None:
     element = empty().translate(5, 5)
-    assert element.local_bbox is None
-    assert element.bbox is None
-    assert element.visual_bbox is None
+    assert element.local_bbox.empty
+    assert element.bbox.empty
+    assert element.visual_bbox.empty
 
 
 @pytest.mark.parametrize("shape", [
@@ -534,7 +534,7 @@ def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:
     doc.fit_to_content()
     assert "<path" in str(doc.wireframe())
     stack = svg.HStack(svg.Path(), svg.rect(0, 0, 4, 2), gap=1)
-    assert stack.bbox is not None and stack.bbox.width == 4  # nothing to measure takes no slot
+    assert not stack.bbox.empty and stack.bbox.width == 4  # nothing to measure takes no slot
 
 
 @pytest.mark.parametrize("factory", [lambda: svg.rect(0, 0, 40, 20), lambda: svg.circle(5, 5, 10),

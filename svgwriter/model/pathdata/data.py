@@ -48,7 +48,9 @@ class _BBoxFields(NamedTuple):
 class BBox(_BBoxFields, BoxPoints):
     """Axis-aligned bounding box.
 
-    A named tuple, so it unpacks as ``x, y, width, height``.
+    A named tuple, so it unpacks as ``x, y, width, height``. Elements always have one: an element with
+    nothing to measure (an empty group or path, text without glyphs) has an *empty* box at its origin,
+    with zero width and height, :attr:`empty` true and a false truth value. Unions skip empty boxes.
 
     Parameters
     ----------
@@ -60,6 +62,7 @@ class BBox(_BBoxFields, BoxPoints):
     See Also
     --------
     PathData.bbox : The bounding box of path data.
+    empty_at : An empty box at a point.
 
     Examples
     --------
@@ -67,9 +70,56 @@ class BBox(_BBoxFields, BoxPoints):
     >>> x, y, w, h = BBox(1, 2, 3, 4)
     >>> w, h
     (3, 4)
+    >>> import svgwriter as svg
+    >>> svg.group().bbox
+    BBox.empty_at(0.0, 0.0)
     """
 
     __slots__ = ()
+
+    _empty = False
+
+    @classmethod
+    def empty_at(cls, x: float = 0.0, y: float = 0.0) -> BBox:
+        """Return an empty box at a point: what an element with nothing to measure reports.
+
+        Parameters
+        ----------
+        x, y : float, optional
+            Where the box sits, usually the element's origin. Defaults to 0.
+
+        Returns
+        -------
+        BBox
+            A box of zero width and height whose :attr:`empty` is true.
+
+        Examples
+        --------
+        >>> from svgwriter.model.pathdata import BBox
+        >>> box = BBox.empty_at(3, 4)
+        >>> box.empty, box.width, bool(box)
+        (True, 0.0, False)
+        >>> BBox(0, 0, 2, 2).union(box)
+        BBox(x=0, y=0, width=2, height=2)
+        """
+        return _EmptyBBox(float(x), float(y), 0.0, 0.0)
+
+    @property
+    def empty(self) -> bool:
+        """Whether nothing was measured: the element has no extent, so the box only marks its origin.
+
+        A zero-size box of a real point (a path of one point, a line of zero length) is not empty.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.group().bbox.empty, svg.line(0, 0, 0, 0).bbox.empty
+        (True, False)
+        """
+        return self._empty
+
+    def __bool__(self) -> bool:
+        return not self._empty
 
     @classmethod
     def from_points(cls, points: Iterable[Point | tuple[float, float]]) -> BBox:
@@ -83,17 +133,19 @@ class BBox(_BBoxFields, BoxPoints):
         Returns
         -------
         BBox
-            The enclosing box; an empty input gives a zero box at the origin.
+            The enclosing box; an empty input gives an empty box at the origin.
 
         Examples
         --------
         >>> from svgwriter.model.pathdata import BBox
         >>> BBox.from_points([(0, 0), (4, 2)])
         BBox(x=0, y=0, width=4, height=2)
+        >>> BBox.from_points([]).empty
+        True
         """
         pairs = list(points)
         if not pairs:
-            return cls(0.0, 0.0, 0.0, 0.0)
+            return BBox.empty_at()
         xs, ys = zip(*pairs, strict=True)
         return cls(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))
 
@@ -105,7 +157,7 @@ class BBox(_BBoxFields, BoxPoints):
         return box_picture(self)._repr_svg_()  # type: ignore[no-any-return]
 
     def union(self, other: BBox) -> BBox:
-        """Return the smallest box containing this box and another.
+        """Return the smallest box containing this box and another; an empty box adds nothing.
 
         Parameters
         ----------
@@ -115,18 +167,29 @@ class BBox(_BBoxFields, BoxPoints):
         Returns
         -------
         BBox
-            The combined box.
+            The combined box; empty only when both are.
 
         Examples
         --------
         >>> from svgwriter.model.pathdata import BBox
         >>> BBox(0, 0, 4, 2).union(BBox(10, 10, 1, 1))
         BBox(x=0, y=0, width=11, height=11)
+        >>> BBox(5, 5, 1, 1).union(BBox.empty_at(0, 0))
+        BBox(x=5, y=5, width=1, height=1)
         """
+        if other.empty:
+            return self
+        if self.empty:
+            return other
         return BBox.from_points(
             [(self.x, self.y), (self.x + self.width, self.y + self.height),
              (other.x, other.y), (other.x + other.width, other.y + other.height)]
         )
+
+    def _moved(self, top: float, right: float, bottom: float, left: float) -> Any:
+        if self._empty:
+            return self
+        return super()._moved(top, right, bottom, left)
 
 
 class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
@@ -221,26 +284,25 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         return f"PathData({str(self)!r})"
 
     @cached_property
-    def bbox(self) -> BBox | None:
-        """Exact bounding box, or ``None`` for empty data.
+    def bbox(self) -> BBox:
+        """Exact bounding box; empty data has an empty box at the origin.
 
         Computed from the segment ends and the analytic extremes of curves and arcs (:meth:`extremes`).
 
         Returns
         -------
-        BBox or None
-            The box around the outline, or ``None`` when there are no points.
+        BBox
+            The box around the outline; :attr:`BBox.empty` when there are no points.
 
         Examples
         --------
         >>> from svgwriter.model.pathdata import PathData
         >>> PathData("M0 0 L10 0 L10 10").bbox
         BBox(x=0.0, y=0.0, width=10.0, height=10.0)
-        >>> PathData().bbox is None
+        >>> PathData().bbox.empty
         True
         """
-        points = list(self.extremes())
-        return BBox.from_points(points) if points else None
+        return BBox.from_points(self.extremes())
 
     def at_angle(self, degrees: float | Angle | str, *, about: PointLike | None = None) -> Point:
         """The point of the outline at an angle from its center: where a ray from there leaves it.
@@ -282,7 +344,7 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         from ._rays import farthest_hit, ray_direction
 
         box = self.bbox
-        if box is None:
+        if box.empty:
             raise ValueError("empty path data has no outline to reach")
         origin = box.center if about is None else Point(float(about[0]), float(about[1]))
         turn = Angle.from_string(degrees).degrees
@@ -341,6 +403,24 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         return self.svg_value()
 
 
+class _EmptyBBox(BBox):
+    """The box of an element with nothing to measure: zero size at its origin (``BBox.empty_at``)."""
+
+    __slots__ = ()
+
+    _empty = True
+
+    def __repr__(self) -> str:
+        return f"BBox.empty_at({self.x!r}, {self.y!r})"
+
+    def __reduce__(self) -> Any:
+        return BBox.empty_at, (self.x, self.y)
+
+    def _replace(self, **fields: float) -> BBox:
+        return BBox(*self)._replace(**fields)
+
+
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+

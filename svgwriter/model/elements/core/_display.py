@@ -191,7 +191,7 @@ class Displayable(_Host):
         if hasattr(type(self), "__svgwriter__"):
             return True  # a definition that previews as a sample using it
         box = cast("Element", self).visual_bbox
-        return box is not None and (box.width > 0 or box.height > 0)
+        return not box.empty and (box.width > 0 or box.height > 0)
 
     def _repr_png_(self) -> bytes | None:
         """Jupyter display as PNG, for front ends that do not show SVG; None when there is nothing to draw."""

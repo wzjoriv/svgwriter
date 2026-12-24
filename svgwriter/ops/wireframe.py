@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from .._internal._boxes import measured_box
 from ._constants import (
     WIREFRAME_BOUNDS_DASH,
     WIREFRAME_COLOR,
@@ -68,7 +69,7 @@ def wireframe(target: Document | Element, *, stroke: str = WIREFRAME_COLOR, stro
     width = stroke_width
     if width is None:
         view = root.get("viewBox") if root.tag == "svg" else None
-        box = view if hasattr(view, "width") else (root.local_bbox if hasattr(root, "local_bbox") else None)
+        box = view if hasattr(view, "width") else (measured_box(root.local_bbox) if hasattr(root, "local_bbox") else None)
         sides = [float(box.width), float(box.height)] if box is not None else []
         width = max(sides) / WIREFRAME_WIDTH_SHARE if sides and max(sides) > 0 else WIREFRAME_WIDTH
     for element in list(root.iter()):
@@ -97,7 +98,7 @@ def wireframe(target: Document | Element, *, stroke: str = WIREFRAME_COLOR, stro
             element.style = style
             parent = element.parent
             if bounds and element.tag != "text" and parent is not None and parent.tag not in _DEFINITIONS:
-                found = getattr(element, "bbox", None)
+                found = measured_box(getattr(element, "bbox", None))
                 if found is not None:
                     box = Rect(found.x, found.y, found.width, found.height, fill="none", stroke=stroke,
                                stroke_width=width / 2, stroke_dasharray=WIREFRAME_BOUNDS_DASH)

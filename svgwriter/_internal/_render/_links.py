@@ -157,7 +157,7 @@ def resolve_links(root: Element) -> None:
     if entered is not None:
         _LOADING.add(entered)
     try:
-        for image in [e for e in root.iter() if isinstance(e, Image) and e.pixels is None] + effects:
+        for image in [e for e in root.iter() if isinstance(e, Image) and not e.has_pixels] + effects:
             href = image.attributes.get("xlink:href")
             if not isinstance(href, str):
                 continue

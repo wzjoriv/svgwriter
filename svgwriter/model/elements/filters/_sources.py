@@ -48,14 +48,14 @@ def image_link(source: object) -> Pixels | Element | str:
     from ..structure import Image
 
     if isinstance(source, Image):
-        return source.pixels if source.pixels is not None else str(source.get("xlink:href"))
+        return source.pixels if source.has_pixels else str(source.get("xlink:href"))
     if isinstance(source, np.ndarray):
-        return Image(source).pixels  # type: ignore[return-value]
+        return Image(source).pixels
     if isinstance(source, (str, os.PathLike)):
         if os.path.isfile(source):
-            return Image.open(source).pixels  # type: ignore[return-value]
+            return Image.open(source).pixels
         linked = Image(str(source))
-        return linked.pixels if linked.pixels is not None else str(source)
+        return linked.pixels if linked.has_pixels else str(source)
     if isinstance(source, Element):
         return source
     raise TypeError(f"Filter.from_image() takes an Image, a pixel array, a path or URL, or an element, "

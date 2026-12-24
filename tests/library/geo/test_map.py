@@ -232,7 +232,7 @@ def test_the_scale_bar_is_as_long_as_its_distance() -> None:
     assert (mile.distance, mile.unit) == (1.0, "mi")
     assert mile.size == pytest.approx(1609.344 * m.projection.scale, rel=1e-6)
     bbox = mile.bbox
-    assert bbox is not None and bbox.left == pytest.approx(svg.Theme.current().dimension("map.margin"))
+    assert not bbox.empty and bbox.left == pytest.approx(svg.Theme.current().dimension("map.margin"))
 
 
 def test_nice_distances() -> None:
@@ -258,7 +258,7 @@ def test_the_legend_lists_what_the_map_draws(streets, nature) -> None:
     names = [text.text_content for text in legend.parts.names]
     assert names == ["Water", "River", "Green", "Main road", "Street", "Walk"]
     bbox = legend.bbox
-    assert bbox is not None and bbox.left == pytest.approx(svg.Theme.current().dimension("map.margin"))
+    assert not bbox.empty and bbox.left == pytest.approx(svg.Theme.current().dimension("map.margin"))
 
 
 def test_maps_export_their_layers(streets, buildings, tmp_path) -> None:

@@ -116,7 +116,9 @@ class TestEditing:
 
     def test_linked_image_has_no_pixels(self) -> None:
         img = svg.Image("pic.png", 0, 0, 10, 10)
-        assert img.pixels is None and str(img.get("xlink:href")) == "pic.png"
+        assert not img.has_pixels and str(img.get("xlink:href")) == "pic.png"
+        with pytest.raises(TypeError, match="no embedded pixels"):
+            _ = img.pixels
         with pytest.raises(TypeError, match="Image.open"):
             _ = img.color
 
@@ -133,7 +135,7 @@ class TestRoundTrip:
     def test_unmodified_parsed_uri_is_written_verbatim(self) -> None:
         uri = svg.Image(np.zeros((1, 1, 3))).pixels.svg_value()
         img = svg.io.parse(f'<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{uri}"/>')
-        assert img.pixels is not None and img.pixels.svg_value() == uri
+        assert img.has_pixels and img.pixels.svg_value() == uri
 
     def test_open_file_and_encode(self, tmp_path) -> None:
         path = tmp_path / "x.png"

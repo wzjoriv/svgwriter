@@ -130,7 +130,7 @@ def outline(text: str, font: str, size: float, fill: str, output: str | None, co
 
     path = Path(text_outline(text, font_family=font, font_size=size), fill=fill)
     box = path.bbox
-    if box is None:
+    if box.empty:
         raise click.UsageError(f"{text!r} draws no glyphs")
     document = Document(box.width + 2 * TEXT_MARGIN, box.height + 2 * TEXT_MARGIN)
     document += path.translate(TEXT_MARGIN - box.x, TEXT_MARGIN - box.y)

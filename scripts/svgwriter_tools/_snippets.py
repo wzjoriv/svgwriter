@@ -422,7 +422,7 @@ def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
         boxes = [value.bbox for value, _ in drawn]
     except Exception:  # noqa: BLE001 - elements without bounds keep their own frames
         boxes = [None]
-    if any(box is None for box in boxes):
+    if any(box is None or box.empty for box in boxes):
         return [picture for _, picture in drawn]
     left, top = min(box.x for box in boxes), min(box.y for box in boxes)
     right, bottom = max(box.x + box.width for box in boxes), max(box.y + box.height for box in boxes)

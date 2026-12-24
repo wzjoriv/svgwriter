@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from ...._internal._boxes import measured_box
 from ...._internal._constants import SVG_NS, XLINK_NS
 from ...._internal._frames import spaced_box
 from ...._internal._raster_size import raster_size
@@ -253,7 +254,7 @@ class Convertible(Transformable):
         return region if isinstance(region, ClipPath) else None
 
     @property
-    def visual_bbox(self) -> BBox | None:
+    def visual_bbox(self) -> BBox:
         """Bounding box of what is painted, in parent coordinates: :attr:`bbox` plus the effects.
 
         The geometric box grows by half the stroke width, by markers and by the filter's effects
@@ -264,8 +265,9 @@ class Convertible(Transformable):
 
         Returns
         -------
-        BBox or None
-            The box, or None when :attr:`bbox` is unknown, no child paints or the clip hides everything.
+        BBox
+            The box; :attr:`BBox.empty` at the element's origin when it has no extent, no child paints or
+            the clip hides everything.
 
         See Also
         --------
@@ -291,10 +293,11 @@ class Convertible(Transformable):
         """
         from ...._internal._boxes import cached_box
 
-        return spaced_box(cached_box(self, "visual", self._visual_bbox), self.parent)  # type: ignore[no-any-return]
+        box = cached_box(self, "visual", self._visual_bbox)
+        return spaced_box(box if box is not None else self._empty_bbox(), self.parent)  # type: ignore[no-any-return]
 
     @property
-    def layout_bbox(self) -> BBox | None:
+    def layout_bbox(self) -> BBox:
         """The box a parent layout measures this element by, in parent coordinates.
 
         Stacks, grids and the other layouts place and space each child by this box. It is
@@ -305,8 +308,8 @@ class Convertible(Transformable):
 
         Returns
         -------
-        BBox or None
-            The box, or None when nothing is measured.
+        BBox
+            The box; :attr:`BBox.empty` at the element's origin when nothing is measured.
 
         See Also
         --------
@@ -325,11 +328,13 @@ class Convertible(Transformable):
         """
         from ...._internal._boxes import cached_box
 
-        return spaced_box(cached_box(self, "layout", self._layout_bbox), self.parent)  # type: ignore[no-any-return]
+        box = cached_box(self, "layout", self._layout_bbox)
+        return spaced_box(box if box is not None else self._empty_bbox(), self.parent)  # type: ignore[no-any-return]
 
     def _layout_bbox(self) -> BBox | None:
-        """Compute :attr:`layout_bbox`: :attr:`visual_bbox`, unless a class overrides this."""
-        return self.visual_bbox
+        """Compute :attr:`layout_bbox`, None when nothing is measured: :attr:`visual_bbox`, unless a class overrides this."""
+        box = self.visual_bbox
+        return None if box.empty else box
 
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
@@ -338,7 +343,7 @@ class Convertible(Transformable):
         from ...._internal._visual import CONTAINER_TAGS, clipped_box, filter_box, painted_box
 
         settle_parent(self)
-        geometry = self.local_bbox
+        geometry = measured_box(self.local_bbox)
         if self.tag in CONTAINER_TAGS:
             from ...layout import settled
 
@@ -350,7 +355,7 @@ class Convertible(Transformable):
                         continue
                     members = True
                     measure = "visual_bbox" if hasattr(type(child), "visual_bbox") else "bbox"
-                    part = getattr(child, measure, None)
+                    part = measured_box(getattr(child, measure, None))
                     if part is not None:
                         painted = part if painted is None else painted.union(part)
             if not members:
@@ -418,7 +423,7 @@ class Convertible(Transformable):
         'image'
         """
         box = self.visual_bbox
-        if box is None:
+        if box.empty:
             from ._viewport import unsized_error
 
             raise unsized_error(self, "; give it width and height or rasterize the document")  # type: ignore[arg-type]
@@ -489,7 +494,6 @@ def _to_image(element: Convertible, scale: float, padding: float, background: Co
 
     box = element.visual_bbox
     pixels = element.rasterize(scale=scale, padding=padding, background=background)
-    assert box is not None
     return Image(pixels, box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
 
 

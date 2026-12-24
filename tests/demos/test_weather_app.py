@@ -52,4 +52,4 @@ def test_radar_labels_stay_inside_the_screen(parts, slug: str) -> None:
     assert len(tags) >= len(rows(f"{slug}/towns"))
     for tag in tags:
         box = tag.bbox
-        assert box is not None and box.x >= 10 and box.x + box.width <= width - 10
+        assert not box.empty and box.x >= 10 and box.x + box.width <= width - 10

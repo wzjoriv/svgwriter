@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> None:
     icon.label = options.name.strip()
     if opacity < 1:
         icon.opacity = opacity
-    boxes = [box for box in (element.bbox for element in host.selected(doc, options.ids)) if box is not None]
+    boxes = [box for box in (element.bbox for element in host.selected(doc, options.ids)) if not box.empty]
     if boxes:
         left = min(box.x for box in boxes)
         top = min(box.y for box in boxes)

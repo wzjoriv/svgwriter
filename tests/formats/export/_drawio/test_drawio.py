@@ -61,7 +61,7 @@ def _vertices(data: bytes | str) -> list[ElementTree.Element]:
 def _flow() -> tuple[svg.Document, svg.Element, svg.Element]:
     doc = svg.Document(200, 80)
     start = doc.rect(10, 20, 50, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
-    assert start.bbox is not None
+    assert not start.bbox.empty
     end = doc.ellipse(start.bbox.right + 100, 40, 25, 20, fill="#d5e8d4", stroke="#82b366")
     return doc, start, end
 
@@ -162,7 +162,7 @@ class TestExport:
     def test_centered_text_becomes_the_shape_label(self) -> None:
         doc = svg.Document(120, 60)
         box = doc.rect(10, 10, 60, 40, fill="gold")
-        assert box.bbox is not None
+        assert not box.bbox.empty
         doc.text("Go", x=box.bbox.center[0], y=34, font_size=12, text_anchor="middle")
         doc.text("aside", x=80, y=34, font_size=12)
         cells = _vertices(doc.export("drawio"))
@@ -233,7 +233,7 @@ class TestExport:
         back = svg.Document.from_string(doc.export("drawio"))
         [read] = [element for element in back if isinstance(element, svg.Connector)]
         assert read.label is not None and read.label.text_content == "yes"
-        assert wire.label is not None and read.label.bbox is not None and wire.label.bbox is not None
+        assert wire.label is not None and not read.label.bbox.empty and not wire.label.bbox.empty
         assert read.label.bbox.center.x == pytest.approx(wire.label.bbox.center.x, abs=0.5)
         assert np.abs(doc.rasterize() - back.rasterize()).mean() < 0.01
 

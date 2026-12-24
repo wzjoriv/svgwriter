@@ -109,7 +109,7 @@ def test_latex_falls_back_to_mathtext_without_tex(monkeypatch):
     monkeypatch.setenv("PATH", "")
     monkeypatch.delenv("SVGWRITER_LATEX", raising=False)
     formula = svg.latex(r"\frac{a}{b}")
-    assert formula.tag == "g" and formula.bbox is not None
+    assert formula.tag == "g" and not formula.bbox.empty
 
 
 def test_latex_reports_missing_tools_without_any_fallback(monkeypatch):
@@ -139,7 +139,7 @@ def test_python_math_engines(engine):
     pytest.importorskip("ziamath" if engine == "ziamath" else "matplotlib")
     formula = svg.latex(r"\frac{a}{b}", display=True, engine=engine)
     box = formula.bbox
-    assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
+    assert formula.tag == "g" and not box.empty and box.height > box.width * 0.5
 
 
 def test_unknown_engine():

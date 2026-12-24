@@ -68,7 +68,7 @@ def test_text_length_stretches_to_the_given_advance(adjust, second_x, scale):
                     font_size=100)
     first, second, third = text.glyph_boxes()
     assert second.x == pytest.approx(second_x, abs=0.05)
-    assert first.outline.bbox is not None and first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
+    assert not first.outline.bbox.empty and first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
     assert third.x == pytest.approx(200, abs=0.05)
 
 
@@ -80,7 +80,7 @@ def test_text_width_reads_a_role_font_and_given_arguments_win():
     with theme:
         assert svg.ops.text_width("AA", role="label") == pytest.approx(70, abs=0.5)
         box = svg.ops.text_outline("AA", role="label").bbox
-        assert box is not None and box.height == pytest.approx(35, abs=0.5)
+        assert not box.empty and box.height == pytest.approx(35, abs=0.5)
     with pytest.raises(ValueError, match="role="):
         svg.ops.text_width("AA", theme=theme)
     with pytest.raises(svg.errors.ThemeError, match="no role"):

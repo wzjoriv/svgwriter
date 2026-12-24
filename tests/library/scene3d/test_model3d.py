@@ -37,7 +37,7 @@ def test_a_model_from_a_file_its_bytes_or_a_node(tmp_path: Path) -> None:
 def test_without_a_camera_it_frames_the_model_from_above_and_to_the_right() -> None:
     model = svg.Model3D(scene3d.box(4, 1, 1), width=200, height=100)
     box = model.bbox
-    assert box is not None and box.x >= 0 and box.y >= 0 and box.x + box.width <= 200 and box.y + box.height <= 100
+    assert not box.empty and box.x >= 0 and box.y >= 0 and box.x + box.width <= 200 and box.y + box.height <= 100
     assert max(box.width / 200, box.height / 100) > 0.85
     eye = np.asarray(model.camera.position)
     assert eye[0] > 0 and eye[1] > 0 and eye[2] > 0

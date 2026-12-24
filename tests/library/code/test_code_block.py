@@ -43,7 +43,7 @@ def test_line_numbers_count_from_start_and_widen_the_block() -> None:
     plain = svg.CodeBlock("a\nb\nc", language=None)
     numbered = svg.CodeBlock("a\nb\nc", language=None, line_numbers=True, start=9)
     assert texts(numbered) == ["9", "a", "10", "b", "11", "c"]
-    assert numbered.bbox is not None and plain.bbox is not None
+    assert not numbered.bbox.empty and not plain.bbox.empty
     assert numbered.bbox.width > plain.bbox.width
     assert "code.gutter" in roles(numbered)
 
@@ -52,7 +52,7 @@ def test_highlighted_lines_get_a_band_across_the_block() -> None:
     block = svg.CodeBlock("a\nb\nc", language=None, highlight=[2, 3], min_width=300)
     bands = [rect for rect in block.find_all("rect") if "role-code-highlight" in rect.classes]
     assert len(bands) == 2 and all(band.width == 300 for band in bands)
-    assert block.bbox is not None and block.bbox.width == pytest.approx(300)
+    assert not block.bbox.empty and block.bbox.width == pytest.approx(300)
 
 
 def test_setting_a_parameter_draws_the_block_again() -> None:
@@ -65,7 +65,7 @@ def test_setting_a_parameter_draws_the_block_again() -> None:
 
 def test_the_font_size_on_the_block_sets_the_lines() -> None:
     small, large = svg.CodeBlock("x = 1", language=None), svg.CodeBlock("x = 1", language=None, font_size=28)  # pyright: ignore[reportCallIssue]  # element attributes on class components are not typed yet (TODO)
-    assert small.bbox is not None and large.bbox is not None
+    assert not small.bbox.empty and not large.bbox.empty
     assert large.bbox.height > small.bbox.height and large.bbox.width > small.bbox.width
     assert "font-size:28" in large.to_string()
 

@@ -108,7 +108,7 @@ def _fitted(path: Path, cx: float, cy: float, width: float, height: float) -> Pa
 
     data = path.d
     box = None if data is None else data.bbox
-    if data is None or box is None or box.width <= 0 or box.height <= 0:
+    if data is None or box is None or box.empty or box.width <= 0 or box.height <= 0:
         return path
     matrix = (Matrix.translate(cx, cy) @ Matrix.scale(width / box.width, height / box.height)
               @ Matrix.translate(-box.x - box.width / 2, -box.y - box.height / 2))

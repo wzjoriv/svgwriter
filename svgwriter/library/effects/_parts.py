@@ -8,6 +8,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._boxes import measured_box
 from ..._internal._lazy import loaded_instance
 from ...model.elements import CompositeOperator, FeComposite, FeFlood, Filter, StandardInput
 from ...model.elements.core import Element
@@ -60,12 +61,12 @@ def fit(element: Element) -> Fit:
     element by the shorter side of its bounding box (the longer one for a line), as if it were a glyph that tall.
     """
     text = loaded_instance(element, "svgwriter.model.elements.text._text", "Text")
-    box = element._local_visible_bbox if text else element.local_bbox
+    box = element._local_visible_bbox if text else measured_box(element.local_bbox)
     extent = 0.0 if box is None else box.height if text else         min(box.width, box.height) or max(box.width, box.height)
     if box is None or extent <= 0:
         return Fit(1.0, {"x": REGION_MARGIN, "y": REGION_MARGIN, "width": REGION_EXTENT, "height": REGION_EXTENT})
     pad = REGION_PAD * extent
-    whole = element.local_bbox if text else None
+    whole = measured_box(element.local_bbox) if text else None
     if whole is not None and whole.width > 0 and whole.height > 0:
         # relative to the text's own box, so the region follows the glyphs in any font the viewer picks
         area = {"x": round((box.x - pad - whole.x) / whole.width, 4), "y": round((box.y - pad - whole.y) / whole.height, 4),

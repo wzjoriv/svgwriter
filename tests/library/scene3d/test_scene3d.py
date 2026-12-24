@@ -257,7 +257,7 @@ def test_translucent_faces_skip_the_seam_stroke() -> None:
 def test_previews(item: Any) -> None:
     assert item._repr_svg_().startswith("<svg")
     doc = svg.Document()
-    assert doc.add(item).visual_bbox is not None
+    assert not doc.add(item).visual_bbox.empty
 
 
 def test_surface_is_a_height_grid_facing_up() -> None:
@@ -299,7 +299,7 @@ def test_a_world_light_stays_put_as_the_camera_turns() -> None:
         view = scene3d.View3D(ball, _orbit(azimuth=azimuth, elevation=0), width=100, height=100, light=light)
         brightest = max(view.faces, key=lambda face: sum(svg.Color(str(face.fill)).rgb))
         box = brightest.bbox
-        assert box is not None
+        assert not box.empty
         return box.center.x - view.project((0, 0, 0)).x
 
     assert lit_side(0, (1, 0, 0)) > 0 and lit_side(180, (1, 0, 0)) < 0

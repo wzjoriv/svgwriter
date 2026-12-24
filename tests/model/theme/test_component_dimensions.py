@@ -19,7 +19,7 @@ class TestCodeBlock:
         with SOFT:
             soft = svg.CodeBlock("x = 1\ny = 2")
         small, large = plain.bbox, soft.bbox
-        assert small is not None and large is not None
+        assert not small.empty and not large.empty
         assert large.width - small.width == 16 and large.height - small.height == 16
         assert radii(plain) == {6.0} and radii(soft) == {12.0}
 
@@ -44,7 +44,7 @@ class TestLayout:
             given = svg.Callout(svg.Text("hi"), padding=2).bbox
         with tight:
             themed = svg.Callout(svg.Text("hi")).bbox
-        assert plain is not None and given is not None and themed is not None
+        assert not plain.empty and not given.empty and not themed.empty
         assert themed == given
         assert plain.width - themed.width == 12
 
@@ -54,7 +54,7 @@ class TestLayout:
             given = svg.TextBlock("a b c d e f", width=20, line_height=2).bbox
         with SOFT:
             soft = svg.TextBlock("a b c d e f", width=20).bbox
-        assert plain is not None and given is not None and soft is not None
+        assert not plain.empty and not given.empty and not soft.empty
         assert soft == given
         assert soft.height > plain.height
 
@@ -64,7 +64,7 @@ class TestLayout:
             plain = block.bbox
         with SOFT:
             soft = block.bbox
-        assert plain is not None and soft is not None and soft.height > plain.height
+        assert not plain.empty and not soft.empty and soft.height > plain.height
 
 
 class TestCharts:

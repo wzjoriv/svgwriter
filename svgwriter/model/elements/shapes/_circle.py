@@ -113,9 +113,9 @@ class Circle(Shape, tag="circle"):
 
     geometry_attributes: ClassVar[frozenset[str]] = frozenset({"cx", "cy", "r"})
     point_attributes: ClassVar[tuple[tuple[str, str], ...]] = (("cx", "cy"),)
-    cx = LengthAttr()
-    cy = LengthAttr()
-    r = LengthAttr()
+    cx = LengthAttr(default=0.0)
+    cy = LengthAttr(default=0.0)
+    r = LengthAttr(default=0.0)
 
     @overload
     def __init__(
@@ -135,7 +135,7 @@ class Circle(Shape, tag="circle"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -225,7 +225,7 @@ class Circle(Shape, tag="circle"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -315,7 +315,7 @@ class Circle(Shape, tag="circle"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -404,7 +404,7 @@ class Circle(Shape, tag="circle"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,
@@ -494,7 +494,7 @@ class Circle(Shape, tag="circle"):
         stroke_linecap: LineCap | None = None,
         stroke_linejoin: LineJoin | None = None,
         stroke_miterlimit: float | None = None,
-        stroke_dasharray: Sequence[float] | str | None = None,
+        stroke_dasharray: float | Sequence[float] | str | None = None,
         stroke_dashoffset: LengthLike | None = None,
         opacity: Opacity | None = None,
         display: Display | None = None,

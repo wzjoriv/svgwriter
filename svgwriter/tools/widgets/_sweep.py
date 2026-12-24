@@ -156,7 +156,7 @@ class Sweep(Scene):
         for index in range(1, BOUNDS_SAMPLES):
             seconds = self.duration * index / (BOUNDS_SAMPLES - 1)  # type: ignore[operator]
             boxes.append(draw(self.function, self.values_at(seconds)).content_bbox())
-        found = [box for box in boxes if box is not None]
+        found = [box for box in boxes if not box.empty]
         if not found:
             return None
         left, top = min(box.x for box in found), min(box.y for box in found)

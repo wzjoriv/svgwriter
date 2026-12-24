@@ -195,7 +195,7 @@ def test_bbox_edges_and_other_boxes_convert() -> None:
     _, g1, g2 = _two_groups()
     a = g1.add(svg.rect(10, 10))
     b = g2.add(svg.rect(4, 4))
-    assert a.bbox is not None and a.exact_bbox is not None and a.visual_bbox is not None
+    assert not a.bbox.empty and not a.exact_bbox.empty and not a.visual_bbox.empty
     b.top = a.bbox.bottom
     assert _close((b.to_page(b.top_center)[1],), (20,))
     b.center = a.exact_bbox.center

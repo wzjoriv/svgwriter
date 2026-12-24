@@ -136,7 +136,7 @@ class Sizing:
         if width is not None and height is not None:
             return ViewBox(0, 0, float(width), float(height))
         box = self.content_bbox()
-        if box is None:
+        if box.empty:
             raise ValueError("the canvas has no size and no content to measure yet; give the Document a "
                              "size or add content first")
         return ViewBox(box.x, box.y, box.width, box.height)
@@ -266,7 +266,7 @@ class Sizing:
         root = self.root
         return root.get("width") is None and root.get("height") is None and root.view_box is None
 
-    def content_bbox(self, *, padding: float = 0.0) -> BBox | None:
+    def content_bbox(self, *, padding: float = 0.0) -> BBox:
         """Union of the top-level content's stroke-inclusive bounds, grown by *padding*.
 
         Parameters
@@ -276,8 +276,8 @@ class Sizing:
 
         Returns
         -------
-        BBox or None
-            The bounds, or None when the content has no measurable shape.
+        BBox
+            The bounds; :attr:`BBox.empty` at the origin when the content has no measurable shape.
 
         See Also
         --------
@@ -288,19 +288,17 @@ class Sizing:
 
         >>> from svgwriter import Document, Rect
         >>> doc = Document()
-        >>> doc.content_bbox() is None
+        >>> doc.content_bbox().empty
         True
         >>> _ = doc.rect(10, 10, 20, 20)
         >>> doc.content_bbox(padding=2)
         BBox(x=8.0, y=8.0, width=24.0, height=24.0)
         """
-        box: BBox | None = None
+        box = BBox.empty_at()
         for element in self:
             part = getattr(element, "visual_bbox", None)
             if part is not None:
-                box = part if box is None else box.union(part)
-        if box is None:
-            return None
+                box = box.union(part)
         return box.grow(padding)
 
     def fit_to_content(self, *, padding: float = 0.0) -> Self:
@@ -330,7 +328,7 @@ class Sizing:
         ViewBox(min_x=8.0, min_y=8.0, width=24.0, height=24.0)
         """
         box = self.content_bbox(padding=padding)
-        if box is not None:
+        if not box.empty:
             self.root.view_box = (box.x, box.y, box.width, box.height)
             self.root.update(width=box.width, height=box.height)
             self._fit_background()

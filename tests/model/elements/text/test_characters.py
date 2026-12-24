@@ -296,7 +296,7 @@ class TestRangeAccessors:
         layer = line[first:last].isolate()
         spin = layer.children[-1]
         whole = line.clone().local_bbox
-        assert isinstance(spin, svg.Element) and whole is not None
+        assert isinstance(spin, svg.Element) and not whole.empty
         cx, cy = (float(v) for v in str(spin.get("from")).split()[1:])
         assert (cx, cy) == pytest.approx((expected.x, expected.y))
         assert layer.anchor == pytest.approx(expected)
@@ -307,7 +307,7 @@ class TestRangeAccessors:
         word = line[6:11]
         assert isinstance(word, CharacterRange)
         box = word.bbox
-        assert box is not None
+        assert not box.empty
         layer = word.animate.wipe_in("left", 1).element
         clip = layer.get("clip-path")
         assert clip is not None

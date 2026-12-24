@@ -9,6 +9,7 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from .._boxes import measured_box
 from .._color._profiles import resolve_profiles
 from .._constants import (
     COLOR_GLYPH_PROVIDER,
@@ -395,7 +396,7 @@ def page_box(document: Document, element: Element) -> tuple[BBox | None, float]:
     with document._prepared():
         width, height = page_size(document)
         matrix = view_matrix(document, width, height) @ ancestry(element, document.root)[0]
-    box = element.local_bbox  # type: ignore[attr-defined]
+    box = measured_box(element.local_bbox)  # type: ignore[attr-defined]
     scale = math.sqrt(abs(matrix.determinant))
     if box is None:
         return None, scale

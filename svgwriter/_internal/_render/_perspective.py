@@ -14,6 +14,7 @@ import math
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
+from .._boxes import measured_box
 from .._constants import (
     BACKFACE,
     MATRIX_3D,
@@ -130,7 +131,7 @@ def _bake_shape(element: Any, full: np.ndarray, splits: dict[int, list[int]] | N
         path.attributes["id"] = element.attributes["id"]
     stroke = computed(element, "stroke", "none")
     if stroke is not None and str(stroke) != "none":
-        box = element.local_bbox
+        box = measured_box(element.local_bbox)
         cx, cy = (box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)
         width = computed(element, "stroke-width", 1.0)
         try:
@@ -282,7 +283,7 @@ def bake(element: Any, outer: np.ndarray | None = None, *, keep_id: bool = True,
             elif child.tag not in TRANSFORM_ANIMATIONS:
                 copy.append(child.clone())
         return copy
-    if isinstance(element, Image) and element.pixels is not None:
+    if isinstance(element, Image) and element.has_pixels:
         picture = None if record is not None else warp_image(element, full, keep_id)
         if pairs is not None and picture is not None:
             pairs.append((element, picture))
@@ -300,7 +301,7 @@ def bake(element: Any, outer: np.ndarray | None = None, *, keep_id: bool = True,
     copy = element.clone()
     copy.__dict__.pop(MATRIX_3D, None)
     copy.__dict__.pop(BACKFACE, None)
-    box = getattr(element, "local_bbox", None)
+    box = measured_box(getattr(element, "local_bbox", None))
     cx, cy = (box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)
     w = full[2, 0] * cx + full[2, 1] * cy + full[2, 2]
     px, py = (full[0, 0] * cx + full[0, 1] * cy + full[0, 2]) / w, (full[1, 0] * cx + full[1, 1] * cy + full[1, 2]) / w

@@ -29,8 +29,7 @@ from ._sizing import clamp, constrain, explicit, limits, prepare, wraps
 from ._spacer import Spacer
 
 if TYPE_CHECKING:
-    from ...document import Document
-    from ...types import Child, LayoutLength, SizingMode
+    from ...types import LayoutLength, SizingMode
 
 __all__ = ["HStack", "Stack", "VStack", "check_choice"]
 
@@ -81,7 +80,7 @@ class Stack(Layout, StackFlow):
 
     Parameters
     ----------
-    *children : Element
+    *children : Element or drawable
         The content, in order; :class:`Spacer` children take the free space.
     gap : length, optional
         Space between neighbors. Defaults to 0.
@@ -127,7 +126,7 @@ class Stack(Layout, StackFlow):
 
     def __init__(
         self,
-        *children: Child | Document,
+        *children: object,
         gap: LayoutLength = 0,
         align: Literal["start", "center", "middle", "end", "stretch", "baseline", "left", "right", "top", "bottom"] = STACK_ALIGN,
         justify: Literal["start", "center", "middle", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly", "left", "right", "top", "bottom"] = START,

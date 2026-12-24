@@ -89,7 +89,7 @@ def test_silhouette_is_the_outline_the_view_shows() -> None:
     view = scene3d.View3D(world, scene3d.OrthographicCamera(height=10), width=100, height=100).translate(10, 20)
     assert view.silhouette(crate).bbox == pytest.approx((50, 60, 20, 20))
     both = view.silhouette()
-    assert both.bbox is not None and both.bbox.width > 20 and len(both.d.subpaths()) == 2
+    assert not both.bbox.empty and both.bbox.width > 20 and len(both.d.subpaths()) == 2
     assert str(view.silhouette(world.add(scene3d.Group3D())).d) == ""
     with pytest.raises(ValueError, match="not in the view's world"):
         view.silhouette(scene3d.box())

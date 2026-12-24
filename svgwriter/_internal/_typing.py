@@ -46,6 +46,7 @@ Matrix6: TypeAlias = tuple[float, float, float, float, float, float]
 __all__ = [
     "Align",
     "AttributeType",
+    "BinaryFormatName",
     "BlendModeName",
     "TurbulenceTypeName",
     "ColorMatrixTypeName",
@@ -76,6 +77,7 @@ __all__ = [
     "SpreadMethod",
     "Stack",
     "T",
+    "TextFormatName",
     "TransformKind",
     "CoordinateUnits",
     "ValueRange",
@@ -108,6 +110,12 @@ CoordinateUnits = Literal["userSpaceOnUse", "objectBoundingBox"]
 TransformKind = Literal["translate", "scale", "rotate", "skewX", "skewY"]
 SpreadMethod = Literal["pad", "reflect", "repeat"]
 Fallback = Literal["image", "drop"]
+BinaryFormatName = Literal["bmp", "docx", "emf", "eps", "fcm", "gif", "icns", "ico", "jpeg", "pdf", "png", "pnm", "pptx",
+                           "svgz", "tiff", "webp", "xlsx"]
+"""The built-in formats whose ``export`` is ``bytes``."""
+TextFormatName = Literal["d2", "dot", "drawio", "dxf", "excalidraw", "gcode", "geojson", "hpgl", "html", "mermaid", "sprite",
+                         "svg", "tikz", "wkt"]
+"""The built-in formats whose ``export`` is ``str``."""
 """What a vector export does with filters and masks: draw a picture of the element, or drop the effect."""
 BlendModeName = Literal[
     "normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light",

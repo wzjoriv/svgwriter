@@ -57,7 +57,7 @@ def test_syntax_errors(bad: str) -> None:
 
 def test_empty() -> None:
     assert len(PathData("")) == 0
-    assert PathData("").bbox is None
+    assert PathData("").bbox.empty
 
 
 def test_serialize_round_trip() -> None:
@@ -86,7 +86,7 @@ def test_normalize_reflects_smooth_controls() -> None:
 def test_bbox_lines_and_curves() -> None:
     assert PathData("M0 0 h10 v10 z").bbox == BBox(0, 0, 10, 10)
     bbox = PathData("M0 0 Q5 10 10 0").bbox
-    assert bbox is not None
+    assert not bbox.empty
     assert bbox.height == pytest.approx(5, abs=0.05)
 
 
@@ -101,7 +101,7 @@ def test_bbox_lines_and_curves() -> None:
 ])
 def test_bbox_is_exact(d: str, expected: tuple[float, float, float, float]) -> None:
     box = PathData(d).bbox
-    assert box is not None
+    assert not box.empty
     assert (box.x, box.y, box.width, box.height) == pytest.approx(expected, abs=1e-9)
 
 
@@ -109,7 +109,7 @@ def test_bbox_matches_dense_samples() -> None:
     data = PathData("M3 4 C40 -30 -20 60 50 10 Q90 -40 70 30 A20 35 30 1 0 10 40 Z")
     box = data.bbox
     dense = svg.path(str(data)).exact_bbox
-    assert box is not None
+    assert not box.empty
     assert (box.x, box.y, box.width, box.height) == pytest.approx(tuple(dense), abs=1e-3)
 
 
@@ -132,7 +132,7 @@ def test_arc_radius_scaling_and_degenerate() -> None:
 
 def test_circle_bbox_via_path() -> None:
     bbox = svg.path().circle(50, 50, 10).d.bbox
-    assert bbox is not None
+    assert not bbox.empty
     assert (bbox.x, bbox.y, bbox.width, bbox.height) == pytest.approx((40, 40, 20, 20), abs=0.1)
 
 

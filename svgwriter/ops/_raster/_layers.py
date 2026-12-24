@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ..._internal._backend import lazy_backend
+from ..._internal._boxes import measured_box
 from ..._internal._constants import CONTAINERS, HIDDEN_VISIBILITY, NEAREST_RENDERING, NONE, VISIBLE_OVERFLOW
 from ..._internal._render._layers import (
     ancestry,
@@ -78,7 +79,7 @@ def layers(root: Element, atomic: Callable[[Element], bool] | None = None,
     result: list[tuple[list[Element], Element | None]] = []
     run: list[Element] = []
     for leaf in drawable_order(root, atomic):
-        if isinstance(leaf, Text) or (isinstance(leaf, Image) and leaf.pixels is not None) or (
+        if isinstance(leaf, Text) or (isinstance(leaf, Image) and leaf.has_pixels) or (
                 atomic is not None and atomic(leaf)):
             if not _shown(leaf, root, isinstance(leaf, (Text, Image))):
                 continue
@@ -180,7 +181,7 @@ def clip_region(element: Element) -> skia.Path | None:
     if isinstance(clip, Transformable) and not clip.matrix.is_identity:
         region.transform(skia_matrix(clip.matrix))
     if str(clip.get("clipPathUnits", "userSpaceOnUse")) == "objectBoundingBox":
-        box = element.local_outline().bbox if isinstance(element, PathOperand) else None
+        box = measured_box(element.local_outline().bbox) if isinstance(element, PathOperand) else None
         if box is None:
             return sk.Path()
         region.transform(skia_matrix(Matrix(box.width, 0, 0, box.height, box.x, box.y)))
@@ -273,7 +274,7 @@ def concealed(leaves: list[Element]) -> Generator[None, None, None]:
 def local_box(element: Element) -> BBox | None:
     """*element*'s bounding box in its user space, or None when it has none."""
     try:
-        return getattr(element, "local_bbox", None)
+        return measured_box(getattr(element, "local_bbox", None))
     except (TypeError, ValueError):
         return None
 

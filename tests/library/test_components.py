@@ -363,7 +363,7 @@ def test_every_builtin_preview_paints(name: str) -> None:
     preview = COMPONENTS.preview(name)
     assert preview is not None, f"{name} has no working preview"
     box = preview.visual_bbox
-    assert box is not None and box.width > 0 and box.height > 0
+    assert not box.empty and box.width > 0 and box.height > 0
     def paints(node: svg.Element) -> bool:
         fill, stroke = node.computed("fill"), node.computed("stroke")
         return fill is None or str(fill) != "none" or (stroke is not None and str(stroke) != "none")

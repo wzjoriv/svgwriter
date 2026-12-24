@@ -91,7 +91,7 @@ def test_measuring_and_outlines_follow_the_keyword(family):
     assert width < text_width(SAMPLE, font_family=family, font_size=40)
     joined = text_outline(SAMPLE, font_family=family, font_size=40, font_variant_ligatures="normal").bbox
     plain = text_outline(SAMPLE, font_family=family, font_size=40).bbox
-    assert joined is not None and plain is not None and joined.width < plain.width
+    assert not joined.empty and not plain.empty and joined.width < plain.width
 
 
 def _document(family, **style):

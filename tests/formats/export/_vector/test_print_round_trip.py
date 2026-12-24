@@ -40,7 +40,7 @@ def _clipped_group() -> svg.Document:
 
 def _box(item):
     box = item.data.bbox
-    assert box is not None
+    assert not box.empty
     return box
 
 

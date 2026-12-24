@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from .._boxes import measured_box
 from .._constants import (
     OBJECT_BOUNDING_BOX,
     PAINT_PROPERTIES,
@@ -103,7 +104,7 @@ def user_space_patterns(root: Element) -> None:
             if pattern is None or pattern.tag != "pattern" or id(pattern) in rewritten:
                 continue
             try:
-                box = getattr(element, "local_bbox", None)
+                box = measured_box(getattr(element, "local_bbox", None))
             except (TypeError, ValueError):
                 box = None
             tile = _tile(pattern, box, viewport_extent(pattern))

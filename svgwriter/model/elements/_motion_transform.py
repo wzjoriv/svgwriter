@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._boxes import measured_box
 from ..._internal._constants import (
     BOUNCE_HEIGHT,
     BOUNCE_TIMES,
@@ -27,7 +28,7 @@ from .animation import AnimateTransform
 
 if TYPE_CHECKING:
     from ..._internal._typing import TransformKind
-    from ...types import EaseLike, Pivot
+    from ...types import EaseLike, LengthLike, Pivot
     from ._motion import Motion
     from .core import Element
 
@@ -91,7 +92,7 @@ class TransformPresets:
         """The pivot in the element's own coordinates, and its part waiting for a page."""
         element: Any = self.element
         if not hasattr(element, "_pivot_split"):
-            box = element.local_bbox if hasattr(element, "local_bbox") else None
+            box = measured_box(element.local_bbox) if hasattr(element, "local_bbox") else None
             return ((box.x + box.width / 2, box.y + box.height / 2) if box is not None else (0.0, 0.0)), (0.0, 0.0)
         point, late = element._pivot_split(about, True)
         if about is not None and not isinstance(about, str) and not local:
@@ -501,15 +502,16 @@ class TransformPresets:
             raise ValueError(f"perspective distance must be positive, got {distance}")
         return self._space("perspective", (float(distance),), about, local, duration, begin, repeat, freeze, ease)
 
-    def translate(self, dx: float, dy: float = 0.0, *, duration: float | None = None, local: bool = False,
+    def translate(self, dx: LengthLike, dy: LengthLike = 0.0, *, duration: float | None = None, local: bool = False,
                   begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                   ease: EaseLike | None = None) -> Motion:
         """Glide by ``(dx, dy)`` from wherever the element is.
 
         Parameters
         ----------
-        dx, dy : float
-            Offset along the parent's axes (the element's own with *local*).
+        dx, dy : float or Length
+            Offset along the parent's axes (the element's own with *local*); lengths count as for
+            :meth:`~svgwriter.Element.translate`.
             *dy* defaults to 0.
         duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
@@ -545,7 +547,7 @@ class TransformPresets:
         return self._transform("translate", "0 0", _pair(x, y), duration, begin, repeat, freeze, ease,
                                {"to": [[(x, late_x), (y, late_y)]]})
 
-    def place(self, x: float, y: float, *, duration: float | None = None, begin: float = 0.0,
+    def place(self, x: LengthLike, y: LengthLike, *, duration: float | None = None, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide so the element's anchor (its center unless set) ends at ``(x, y)`` in parent coordinates."""
         duration, ease = motion_defaults(self.element, duration, ease)
@@ -556,7 +558,7 @@ class TransformPresets:
         return self._translate((tx - here[0], late_x - mx), (ty - here[1], late_y - my), duration, False, begin, repeat,
                                freeze, ease)
 
-    def slide_in(self, side: str = "left", duration: float | None = None, *, distance: float = SLIDE_DISTANCE,
+    def slide_in(self, side: str = "left", duration: float | None = None, *, distance: LengthLike = SLIDE_DISTANCE,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Arrive from *distance* units toward a side (``left``, ``right``, ``top``, ``bottom``)."""

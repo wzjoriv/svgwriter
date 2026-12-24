@@ -25,7 +25,7 @@ def _center(doc: svg.Document, word: str) -> svg.Point:
     """The page position of the middle of the first text reading *word*."""
     text = next(text for text in doc.root.iter("text") if " ".join(text.text_content.split()) == word)
     box = text.local_bbox
-    assert box is not None, word
+    assert not box.empty, word
     return text.to_page((box.x + box.width / 2, box.y + box.height / 2))
 
 
@@ -117,5 +117,5 @@ def test_graphviz_syntax_error_is_reported() -> None:
 def test_latex_formula_becomes_outlines() -> None:
     formula = svg.latex(r"\frac{a}{b}", display=True, engine="tex")
     box = formula.bbox
-    assert formula.tag == "g" and box is not None and box.height > box.width * 0.5
+    assert formula.tag == "g" and not box.empty and box.height > box.width * 0.5
     assert not any(element.tag == "text" for element in formula.iter())

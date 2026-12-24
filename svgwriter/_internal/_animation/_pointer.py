@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from .._boxes import measured_box
 from .._constants import NONE, USE_NESTING
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ def _over(node: Element, chain: tuple[Element, ...], local: Point, outer: Point 
         if isinstance(node, Text):
             # SVG 1.1 hit-tests text by its character cells: their box, whether the glyphs are filled or stroked.
             use_fill = use_fill or use_stroke
-        box = node.local_bbox
+        box = measured_box(node.local_bbox)
         return (use_fill and box is not None and box.x <= local.x <= box.x + box.width
                 and box.y <= local.y <= box.y + box.height)
     if not isinstance(node, Shape):

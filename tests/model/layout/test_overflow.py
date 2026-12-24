@@ -90,7 +90,7 @@ def test_max_width_lets_wrapped_text_grow_the_free_height() -> None:
     card = svg.VStack(block, max_width=90, padding=5)
     assert _caught(lambda: card) == []
     box, inner = card.bbox, block.bbox
-    assert box is not None and inner is not None
+    assert not box.empty and not inner.empty
     assert box.height == pytest.approx(inner.height + 10)
 
 

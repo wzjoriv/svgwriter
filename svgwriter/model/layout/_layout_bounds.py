@@ -8,6 +8,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
+from ..._internal._boxes import measured_box
 from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
 from ._pass import layout_pass, open_pass
@@ -25,7 +26,7 @@ class LayoutBounds(LayoutArranging):
     """The boxes of :class:`Layout`."""
 
     @property
-    def visual_bbox(self) -> BBox | None:
+    def visual_bbox(self) -> BBox:
         """Bounding box of what is painted, in parent coordinates, leaving out pinned children.
 
         A layout that is :attr:`clipped` paints only inside its box. Pinned children float over
@@ -33,7 +34,7 @@ class LayoutBounds(LayoutArranging):
 
         Returns
         -------
-        BBox or None
+        BBox
             The box.
 
         Examples
@@ -103,7 +104,7 @@ class LayoutBounds(LayoutArranging):
         """What the layout's :attr:`box` paints in its coordinates, stroke and effects included; a parent
         layout gives the layout room for it."""
         box = self.box
-        return box.visual_bbox if box is not None else None
+        return measured_box(box.visual_bbox) if box is not None else None
 
     def _local_bbox(self) -> BBox:
         """The layout's box: its local origin to its outer size.

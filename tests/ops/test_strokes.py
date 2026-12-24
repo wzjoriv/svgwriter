@@ -57,7 +57,7 @@ def test_closed_outlines_close_after_a_whole_number_of_waves() -> None:
 def test_scallops_bulge_out_or_bite_in() -> None:
     square = svg.rect(0, 0, 40, 40)
     out, bitten = svg.ops.scallop(square, 10).bbox, svg.ops.scallop(square, 10, inward=True).bbox
-    assert out is not None and bitten is not None
+    assert not out.empty and not bitten.empty
     assert out.width == pytest.approx(50, abs=0.1)
     assert bitten.width == pytest.approx(40, abs=0.1)
 

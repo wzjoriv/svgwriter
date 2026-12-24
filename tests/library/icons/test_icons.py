@@ -49,7 +49,7 @@ def test_shapes_come_from_the_path_functions() -> None:
 def test_every_icon_fits_the_grid_in_the_current_color(name: str, filled: bool) -> None:
     drawn = svg.icon(name, filled=filled)
     box = drawn.visual_bbox
-    assert box is not None
+    assert not box.empty
     assert box.width > 0 and box.height > 0
     low, high = SAFE - 0.01, GRID - SAFE + 0.01
     assert box.x >= low and box.y >= low and box.x + box.width <= high and box.y + box.height <= high
@@ -62,7 +62,7 @@ def test_every_icon_fits_the_grid_in_the_current_color(name: str, filled: bool) 
 def test_size_scales_but_keeps_the_stroke_in_grid_units() -> None:
     drawn = svg.icon("ui.plus", size=48, stroke_width=1.5)
     box = drawn.bbox
-    assert box is not None and box.width == pytest.approx(28)
+    assert not box.empty and box.width == pytest.approx(28)
     assert str(drawn.get("stroke-width")) == "1.5"
 
 
@@ -113,7 +113,7 @@ def test_plugins_load_from_the_entry_point_group(entry_point: Callable[..., None
     entry_point(svg.registry.icon, "zz.plugin", lambda: [svg.line(4, 12, 20, 12)])
     try:
         box = svg.icon("zz.plugin").bbox
-        assert box is not None and box.width == pytest.approx(16)
+        assert not box.empty and box.width == pytest.approx(16)
     finally:
         svg.registry.icon.unregister("zz.plugin")
 
@@ -213,10 +213,10 @@ def test_icons_export_to_every_format(fmt: str) -> None:
 
 def test_an_icon_lays_out_and_fits_like_its_drawing() -> None:
     row = svg.HStack(svg.icon("rain"), svg.icon("sun"), gap=4)
-    assert row.bbox is not None and row.bbox.width > 40
+    assert not row.bbox.empty and row.bbox.width > 40
     target = svg.rect(0, 0, 96, 96)
     fitted = svg.icon("plus").fit(target)
-    assert fitted.bbox is not None and max(fitted.bbox.width, fitted.bbox.height) == pytest.approx(96)
+    assert not fitted.bbox.empty and max(fitted.bbox.width, fitted.bbox.height) == pytest.approx(96)
 
 
 @pytest.mark.parametrize(("name", "part", "whole"), [("ui.bell_off", "bell", "ui.bell"), ("ui.eye_off", "eye", "ui.eye"),
@@ -230,7 +230,7 @@ def test_struck_through_icons_break_their_lines_around_the_slash(name: str, part
     for x, y in svg.Path(str(drawn[part].get("d"))).sample(200):
         t = ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2)
         assert abs((x - x0) * (y1 - y0) - (y - y0) * (x1 - x0)) / (18 * 2 ** 0.5) >= SLASH_CLEARANCE - 0.05 or not 0 <= t <= 1
-    assert svg.icon(whole).visual_bbox is not None
+    assert not svg.icon(whole).visual_bbox.empty
 
 
 @pytest.mark.parametrize("name", ["ui.save", "communication.mail", "time.clock", "health.first_aid"])

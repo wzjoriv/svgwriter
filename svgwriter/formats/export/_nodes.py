@@ -91,7 +91,7 @@ def outline_of(item: Item) -> Outline:
         return Outline("path", None, 0, points, closed)
     box = _bounds(points)
     curved = item.data.bbox
-    if curved is not None and any(letter == "C" for letter, _ in ops):
+    if not curved.empty and any(letter == "C" for letter, _ in ops):
         box = (curved.x, curved.y, curved.width, curved.height)
     tag = getattr(item.source, "tag", "")
     single = sum(letter == "M" for letter, _ in ops) == 1
