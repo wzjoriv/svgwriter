@@ -5,7 +5,8 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Any
+from functools import partial
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
@@ -14,24 +15,27 @@ from ...model.elements import Group, Path, Rect
 from ._constants import (
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
+    MAX_VECTOR_FACES,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
     PREVIEW_FOV,
     PREVIEW_MARGIN,
     PREVIEW_SIZE,
+    RASTER_DPI,
     SEAM_WIDTH,
 )
 from ._math import as_point_3d, transform_points
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
 
     from ...model.elements.core import Element
     from ...model.transform import Point
     from ...types import ColorLike, HiddenFaces, Point3DLike, View3DExport, Visibility3D
     from .camera import Camera
     from .materials import Material
-    from .world import Ground, Node
+    from .renderers import RenderJob, RenderResult
+    from .world import Node
 
 __all__ = ["View3D"]
 
@@ -84,14 +88,26 @@ class View3D(Group):
         Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
         same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
         Defaults to False.
+    renderer : str, optional
+        How the faces become SVG: ``"vector"`` draws a path per visible face (sharp, editable), ``"raster"``
+        one picture of them at `dpi`, hidden surfaces resolved per pixel, with labels drawn on top as paths;
+        any name in ``svg.registry.renderer3d`` works. Defaults to None: vector for worlds of at most
+        `max_vector_faces` faces, raster above, with an :class:`~svgwriter.errors.ExportLossWarning` saying so.
+    max_vector_faces : int, optional
+        The most faces drawn as paths when `renderer` is None. Defaults to 20,000.
+    dpi : float, optional
+        Pixels per inch of the raster renderer's picture, 96 user units to the inch. Defaults to 192
+        (2 pixels per user unit).
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 
     Raises
     ------
     ValueError
-        If the size is not positive, the seam is negative, a mode is unknown, `fit` finds nothing to frame,
-        or the light direction is not three numbers.
+        If the size or `dpi` is not positive, the seam is negative, a mode is unknown, `fit` finds nothing to
+        frame, or the light direction is not three numbers.
+    UnknownNameError
+        If `renderer` names no registered renderer.
 
     Examples
     --------
@@ -129,62 +145,64 @@ class View3D(Group):
     _size: tuple[float, float]
     _background: ColorLike | None
     _options: dict[str, Any]
+    _renderer: str
 
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
+                 renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
-        from ._shadow import shadow_outlines
         from .materials import later_names
-        from .render import check_modes, render_shaded
-        from .render.emit import face_path
+        from .render import check_modes
+        from .renderers import RenderJob
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
         if not seam >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
+        if not dpi > 0:
+            raise ValueError(f"dpi is a positive number, got {dpi}")
         check_modes(visibility, hidden)
+        render = _renderer(renderer)
         if fit is not False:
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
+        name = renderer if renderer is not None else _automatic(world, max_vector_faces)
+        if renderer is None and name != "vector":
+            render = _renderer(name)
         paint = background if background is not None else getattr(world, "background", None)
-        ground: Ground | None = getattr(world, "ground", None)
-        level = ground.y if ground is not None and ground.shadow is not None else None
-        cast: tuple[list[np.ndarray], list[float]] = ([], [])
-        shadow: Group | None = None
+        job = RenderJob(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam), light=light,
+                        ground=getattr(world, "ground", None), dpi=float(dpi))
         with theme_probe() as themed, later_names() as waiting:
-            drawn = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam),
-                                  light=light, ground=level)
-            if ground is not None and level is not None:
-                cast = shadow_outlines(world, camera, across, down, ground, _light_in_world(camera, light))
-                if cast[0]:
-                    shadow = _shadow_group(cast[0], cast[1], ground)
-        faces = drawn.faces
-        if paint is not None or not faces:
-            self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
-        if seam > 0 and any(face.opacity >= 1 for face in faces):
-            self.attributes.setdefault("stroke-width", float(seam))
-            self.attributes.setdefault("stroke-linejoin", "round")
-        for number, face in enumerate(faces):
-            if number == drawn.under and shadow is not None:
-                self.add(shadow)
-            self.add(face_path(face, grouped=True))
-        if shadow is not None and drawn.under >= len(faces):
-            self.add(shadow)
-        self._shadow = shadow
+            drawn = render(job)
+        backdrop = None
+        if paint is not None or not drawn.children:
+            backdrop = self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        for key, value in drawn.attributes.items():
+            self.attributes.setdefault(key, value)
+        for child in drawn.children:
+            self.add(child)
+        self._shadow = drawn.shadow
         if themed[0]:
-            self._painted = (faces, drawn.sources, drawn.shade, cast, ground)
-            remember_redraw(self, _repaint, always=bool(waiting))
+            redraw = drawn.repaint or partial(_rerender, render, job, backdrop)
+            remember_redraw(self, cast("Callable[[Element], None]", redraw), always=bool(waiting))
         self._world = world
         self._camera = camera
         self._size = (across, down)
         self._background = background
+        self._renderer = name
         self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
         if light is not None:
             self._options["light"] = [float(value) for value in as_point_3d(light, "light direction")]
+        if renderer is not None:
+            self._options["renderer"] = renderer
+        if max_vector_faces != MAX_VECTOR_FACES:
+            self._options["max_vector_faces"] = int(max_vector_faces)
+        if dpi != RASTER_DPI:
+            self._options["dpi"] = float(dpi)
 
     def to_params(self) -> dict[str, Any] | None:
         """The world, camera, size, background and options as data (saved in SVG files, so the view opens as itself).
@@ -273,6 +291,18 @@ class View3D(Group):
         True
         """
         return self._camera
+
+    @property
+    def renderer(self) -> str:
+        """The name of the renderer that drew the view: the one asked for, or the one ``renderer=None`` picked.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer
+        'vector'
+        """
+        return self._renderer
 
     @property
     def faces(self) -> list[Path]:
@@ -368,68 +398,47 @@ class View3D(Group):
         return model_data(self) if view3d == "model" else None
 
 
-def _repaint(view: Element) -> None:
-    """Paint *view*'s faces again from their materials, under the theme in effect (a document's, as it is written).
+def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:
+    """The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones."""
+    from ..._internal._presets import RENDERERS3D
 
-    A view whose face paths were added or removed since it was drawn keeps its colors.
-    """
-    from dataclasses import replace
+    if name is not None and not isinstance(name, str):
+        raise TypeError(f"renderer is a registered renderer name, got {name!r}")
+    return RENDERERS3D.get("vector" if name is None else name)
 
-    from ...model.color import Color
+
+def _automatic(world: Node, limit: int) -> str:
+    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning once that the view switched."""
+    import warnings
+
+    from ..._internal._errors import ExportLossWarning
+    from ..._internal._losses import outside_stacklevel
+    from .render.project import face_count
+
+    count = face_count(world)
+    if count <= limit:
+        return "vector"
+    warnings.warn(f"View3D: {count:,} faces, drawn as raster; pass renderer=\"vector\" to keep paths",
+                  ExportLossWarning, stacklevel=outside_stacklevel())
+    return "raster"
+
+
+def _rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:
+    """Draw *view* again with *render* under the theme in effect, over its *backdrop* (the background rectangle)."""
     from ...model.elements.core import Element
-    from .render.emit import face_path
 
-    faces, sources, shade, cast, ground = view.__dict__["_painted"]
-    children = list(view.children)
-    places = [number for number, child in enumerate(children) if isinstance(child, Path)]
-    if len(places) != len(faces):
-        return
-    hexes = np.ravel(Color(shade()).hex)
-    for place, face, source in zip(places, faces, sources, strict=True):
-        children[place] = face_path(replace(face, fill=str(hexes[source])), grouped=True)
-    old = view.__dict__.get("_shadow")
-    if old is not None and any(child is old for child in children):
-        children[next(number for number, child in enumerate(children) if child is old)] = _shadow_group(cast[0], cast[1], ground)
+    drawn = render(job)
+    kept = [backdrop] if backdrop is not None else []
     for child in view.children:
         if isinstance(child, Element):
             child.parent = None
     view.children = []
-    for child in children:
+    for child in [*kept, *drawn.children]:
         view.add(child)
+    vars(view)["_shadow"] = drawn.shadow
 
 
-def _light_in_world(camera: Camera, light: Point3DLike | None) -> np.ndarray:
-    """The unit direction towards the light in world coordinates: *light*, or the key light that moves with *camera*."""
-    from ._constants import KEY_LIGHT
-    from ._math import unit
-
-    if light is not None:
-        return unit(as_point_3d(light, "light direction"))
-    return unit(np.asarray(camera.world_matrix)[:3, :3] @ np.asarray(KEY_LIGHT, dtype=float))
-
-
-def _shadow_group(outlines: list[np.ndarray], strengths: list[float], ground: Ground) -> Group:
-    """The shadows as a group: one path per strength, in the ground's color (read from the theme in effect),
-    its opacity and blur."""
-    from ...model.color import Color
-    from ..filters import blur
-    from .materials import Flat
-    from .render.emit import Face, face_path
-
-    color = Color(Flat(ground.color).rgb).hex
-    group = Group(fill=color, opacity=ground.opacity, stroke="none",
-                  filter=blur(ground.blur) if ground.blur > 0 else None)
-    for strength in sorted(set(strengths), reverse=True):
-        shapes = tuple(outline for outline, value in zip(outlines, strengths, strict=True) if value == strength)
-        path = face_path(Face(shapes, color, 1.0, seam=0.0))
-        path.attributes.pop("fill", None)
-        if strength < 1:
-            path.fill_opacity = round(strength, 4)
-        group.add(path)
-    return group
-
-
-def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
+def _framing(root: Node, size: float = PREVIEW_SIZE, renderer: str | None = None) -> View3D:
     """*root* from the preview angle, close enough that its meshes fill the view."""
     from .camera import PerspectiveCamera
     from .render.project import collect
@@ -441,7 +450,7 @@ def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
     distance = radius * PREVIEW_MARGIN / math.sin(math.radians(PREVIEW_FOV) / 2)
     camera = PerspectiveCamera(fov=PREVIEW_FOV).orbit(azimuth=PREVIEW_AZIMUTH, elevation=PREVIEW_ELEVATION,
                                                       distance=distance, target=center)
-    return View3D(root, camera, width=size, height=size)
+    return View3D(root, camera, width=size, height=size, renderer=renderer)
 
 
 def preview(node: Node) -> View3D:
@@ -479,6 +488,18 @@ def camera_preview(camera: Camera) -> View3D:
     True
     """
     return View3D(_sample_world(), camera, width=PREVIEW_SIZE, height=PREVIEW_SIZE)
+
+
+def renderer_preview(name: str) -> View3D:
+    """A floor, a box and a ball drawn by the renderer called *name*.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d.view import renderer_preview
+    >>> renderer_preview("vector").renderer
+    'vector'
+    """
+    return _framing(_sample_world(), renderer=name)
 
 
 def material_preview(material: Material) -> View3D:

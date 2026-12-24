@@ -208,7 +208,9 @@ def test_a_palette_name_only_the_document_theme_has_is_read_when_written() -> No
 
 def test_plain_colors_are_not_redrawn_for_another_theme() -> None:
     view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), _orbit())
-    assert "_painted" not in view.__dict__
+    assert "_theme_recipe" not in view.__dict__
+    themed = scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit())
+    assert "_theme_recipe" in themed.__dict__
 
 
 def test_view_is_a_group_sized_to_the_viewport() -> None:

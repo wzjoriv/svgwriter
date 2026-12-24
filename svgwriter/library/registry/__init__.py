@@ -2,7 +2,7 @@
 
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``),
-materials and 3D model file formats (``mesh_format``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
+materials, 3D model file formats (``mesh_format``) and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
@@ -14,7 +14,7 @@ taken name raises an error naming its owner, built-in presets included; ``replac
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
-``svg.formats``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
+``svg.formats``; registered 3D renderers join ``svg.scene3d.renderers``; registered colormaps join ``svg.colors.colormaps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
 :class:`~svgwriter.registry.Registry`).
 
 Example
@@ -69,6 +69,7 @@ colormap: Final = _COLORMAPS
 shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 mesh_format: Final = _presets.MESH_FORMATS
+renderer3d: Final = _presets.RENDERERS3D
 
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
@@ -90,7 +91,7 @@ _TAGS: Final = {
                 "shape3d", "size", "theme"),
     "effects": ("animation", "effect", "event", "filter", "interaction", "interpolator", "path_effect"),
     "platform": ("clipboard_format", "color_space", "converter", "font", "format", "mesh_format", "profile",
-                 "renderer", "video_backend"),
+                 "renderer", "renderer3d", "video_backend"),
 }
 """The kinds of registry by tag."""
 
@@ -168,6 +169,7 @@ __all__ = [
     "project_preset",
     "colormap",
     "renderer",
+    "renderer3d",
     "shape",
     "shape3d",
     "size",

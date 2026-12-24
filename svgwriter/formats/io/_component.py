@@ -46,12 +46,12 @@ from ..._internal._constants import (
     COMPONENT_NS_BASE,
     COMPONENT_VERSION,
     DEFAULT_PRECISION,
+    KEPT_ATTRIBUTES,
     NOTEBOOK_FILTER_CLASS_RE,
     NOTEBOOK_SCOPE_RE,
     RESHAPED_KEY,
     ROLE_CLASS_PREFIX,
     ROLE_FILTER_KEY,
-    SCOPE_ATTRIBUTES,
     SCOPE_CLASS_PREFIX,
     SCOPE_ROLE,
     SVG_NS,
@@ -693,10 +693,10 @@ def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
 
 
 def _strip(element: Element, prefixes: set[str]) -> None:
-    """Drop *element*'s component data; the attributes of a theme scope stay."""
+    """Drop *element*'s component data; the attributes of a theme scope and a layer's operation stay."""
     for key in [key for key in element.attributes
                 if (key.partition(":")[0] in prefixes or (key.startswith("{") and is_component_uri(key[1:])))
-                and split_name(key)[1] not in SCOPE_ATTRIBUTES]:
+                and split_name(key)[1] not in KEPT_ATTRIBUTES]:
         del element.attributes[key]
 
 

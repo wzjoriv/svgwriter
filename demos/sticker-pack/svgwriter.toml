@@ -12,11 +12,14 @@ formats = ["svg", "png", "pdf", "otf", "woff2"]
 [outputs.pages.showcase]
 formats = ["svg", "png"]
 
-# The print sheet: CMYK for the press, the cut lines on their own layer; a PNG to look at.
+# The print sheet: CMYK for the press, the cut lines on their own layer; a PNG to look at; a print-then-cut
+# SVG for Cricut Design Space and Silhouette Studio; the cut lines as a Brother ScanNCut FCM file.
 [outputs.pages.sheet]
-formats = ["pdf", "png"]
+formats = ["pdf", "png", "svg", "fcm"]
+fcm = { expected_losses = ["art elements left out"] }   # the machine cuts; the printer prints the art
 pdf = { icc = "coated-cmyk", standard = "pdf/x-4" }
 png = { scale = 4, background = "white" }   # the paper
+svg = { cutter = "print-then-cut", expected_losses = ["art elements on no cut piece"] }   # the title and note
 
 # Chat apps take stickers as 512-pixel squares with a clear background.
 [outputs.pages."sticker-*"]

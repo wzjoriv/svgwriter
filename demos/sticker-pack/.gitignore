@@ -6,3 +6,4 @@ output/*
 !output/*.png
 !output/*.otf
 !output/*.woff2
+!output/*.fcm

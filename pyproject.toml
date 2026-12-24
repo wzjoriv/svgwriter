@@ -17,7 +17,7 @@ dependencies = [
     "uharfbuzz>=0.40",
     "tomlkit>=0.12",
     "click>=8.1",
-    "python-lcms2>=0.10.1",
+    "python-lcms2>=0.11.0",
 ]
 keywords = [
     "svg",
@@ -80,6 +80,12 @@ fonts = [
     "numpy>=1.24",
     "pillow>=10",
 ]
+opengl = [
+    "moderngl>=5.8",
+]
+open3d = [
+    "open3d>=0.18",
+]
 widget = [
     "ipywidgets>=8",
 ]
@@ -100,6 +106,9 @@ notebook = [
     "nbclient>=0.7",
     "ipykernel>=6",
 ]
+full = [
+    "pysvgwriter[3d,cli,clipboard,code,fonts,geo,graph,math,notebook,office,plot,video,widget]",
+]
 test = [
     "pysvgwriter[office,plot,graph,geo,math,fonts,widget,cli,3d,code,video]",
     "pytest>=7",
@@ -116,7 +125,7 @@ docs = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.34.7",
+    "stubpy>=1.35.2",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",

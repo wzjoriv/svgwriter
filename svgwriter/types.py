@@ -94,6 +94,7 @@ __all__ = [
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
+    "Cutter",
     "Drawable",
     "EaseLike",
     "EaseName",
@@ -119,6 +120,7 @@ __all__ = [
     "HueMethod",
     "InterpolatorFunction",
     "Join",
+    "LayerOperation",
     "LayoutLength",
     "SizingMode",
     "LengthAdjust",
@@ -201,6 +203,11 @@ GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
 MeshShading: TypeAlias = Literal["flat", "smooth"]
 """How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""
+LayerOperation: TypeAlias = Literal["cut", "draw"]
+"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""
+Cutter: TypeAlias = Literal["print-then-cut", "cut-only"]
+"""The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut
+lines, or the cut lines alone."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
@@ -424,7 +431,7 @@ VideoBackendName: TypeAlias = Literal["ffmpeg", "pyav", "webcodecs", "builtin"] 
 VideoBackendLike: TypeAlias = "VideoBackend | VideoBackendName"
 """What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""
 FormatName: TypeAlias = Literal[
-    "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
+    "bmp", "d2", "docx", "dot", "drawio", "dxf", "emf", "eps", "excalidraw", "fcm", "gcode", "geojson", "gif", "hpgl", "html", "icns", "ico",
     "icon", "image", "jpeg", "markdown", "mermaid", "pdf", "plantuml", "png", "pnm", "ppm", "pptx", "sprite", "svg",
     "svgz", "text", "tiff", "tikz", "video", "webp", "wkt", "xlsx"] | str
 """A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format

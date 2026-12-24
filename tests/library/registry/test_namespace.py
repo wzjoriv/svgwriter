@@ -52,11 +52,15 @@ class _MeshFormat(svg.scene3d.MeshFormat):
     extensions = (".zz3d",)
 
 
+def _renderer_3d(job: Any) -> Any:
+    return svg.scene3d.renderers.RenderResult([svg.rect(0, 0, job.width, job.height)])
+
+
 ENTRIES: dict[str, Any] = {
     "animation": _animation, "shape": _element, "pattern": _definition,
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
     "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
-    "shape3d": _shape_3d, "material": _material, "mesh_format": _MeshFormat,
+    "shape3d": _shape_3d, "material": _material, "mesh_format": _MeshFormat, "renderer3d": _renderer_3d,
 }
 """A sample entry per decorator kind (sizes, fonts, events and interpolators register differently)."""
 

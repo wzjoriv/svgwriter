@@ -1,5 +1,6 @@
 """The sticker pack demo: each cut line is one edge around the whole sticker, the font draws every emoji, and the
-print sheet keeps its cut lines on their own layer in magenta ink."""
+print sheet keeps its cut lines on their own cut layer in magenta ink, and the cutter files hold one piece per
+sticker."""
 
 from __future__ import annotations
 
@@ -7,6 +8,7 @@ import csv
 import importlib
 import io
 import sys
+import warnings
 from pathlib import Path
 
 import pytest
@@ -55,6 +57,7 @@ def test_the_print_sheet_keeps_its_cut_lines_on_their_own_layer(parts, palette) 
     page = parts.print_sheet(svg.Document(size="a5"), stickers, title="Pack", note="Cut", margin=8, gap=4)
     layers = {layer.label: layer for layer in page.root.iter() if isinstance(layer, svg.Layer)}
     assert set(layers) == {"Art", "CutContour"}
+    assert (layers["Art"].operation, layers["CutContour"].operation) == (None, "cut")
     cuts = list(layers["CutContour"])
     assert len(cuts) == len(STICKERS)
     assert all(str(svg.Color.from_string(str(cut.get("stroke"))).space) == "cmyk" for cut in cuts)
@@ -73,3 +76,21 @@ def test_the_print_sheet_fills_the_page_inside_its_margin(parts, palette) -> Non
     assert max(box.y + box.height for box in boxes) <= 210 - 8 + 0.01
     heights = [box.height for box in boxes]
     assert min(heights) > 0.6 * max(heights)
+
+
+def test_the_cutter_files_hold_one_piece_per_sticker(parts, palette) -> None:
+    from svgwriter.errors import ExportLossWarning
+    from svgwriter.formats.export._plotter._fcm_read import parse_fcm
+
+    stickers = [parts.sticker(row["character"], palette, row["caption"]) for row in STICKERS]
+    doc = svg.Document(size="a5", theme=svg.Theme.open(DEMO / "theme.toml"))
+    page = parts.print_sheet(doc, stickers, title="Pack", note="Cut", margin=8, gap=4)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", ExportLossWarning)
+        ready = svg.Document.from_string(page.to_string(cutter="print-then-cut"))
+        data = page.export("fcm")
+    pieces = [child for child in ready.root if isinstance(child, svg.Element)]
+    assert [piece.get("id") for piece in pieces] == [f"piece-{n}" for n in range(1, len(STICKERS) + 1)]
+    assert (str(ready.root.get("width")), str(ready.root.get("height"))) == ("148mm", "210mm")
+    assert isinstance(data, bytes)
+    assert len({path.piece for path in parse_fcm(data)[1]}) == len(STICKERS)

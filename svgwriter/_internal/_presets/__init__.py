@@ -22,6 +22,7 @@ from .._constants import (
     MATERIAL_LIBRARY,
     MESH_FORMAT_LIBRARY,
     PATH_EFFECT_LIBRARY,
+    RENDERER_3D_LIBRARY,
     SHAPE_3D_LIBRARY,
 )
 from .._registry import Registry
@@ -64,6 +65,7 @@ __all__ = [
     "MATERIALS",
     "MESH_FORMATS",
     "PATTERNS",
+    "RENDERERS3D",
     "SHAPES",
     "SHAPES3D",
     "SIZES",
@@ -109,9 +111,11 @@ MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: im
 """3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
 MESH_FORMATS: Final[Registry[type]] = Registry("mesh_format", lambda: importlib.import_module(MESH_FORMAT_LIBRARY))
 """3D model file formats by name (``glb``, ``obj``, ``stl``): :class:`~svgwriter.scene3d.MeshFormat` subclasses."""
+RENDERERS3D: Final[Registry[Callable[..., Any]]] = Registry("renderer3d", lambda: importlib.import_module(RENDERER_3D_LIBRARY))
+"""3D renderers by name (``vector``, ``raster``): functions turning a view's render job into its children."""
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
     "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS,
-    "mesh_format": MESH_FORMATS}
+    "mesh_format": MESH_FORMATS, "renderer3d": RENDERERS3D}

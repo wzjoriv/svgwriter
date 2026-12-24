@@ -12,9 +12,11 @@ from ..._internal._component import component
 from ._constants import (
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
+    MAX_VECTOR_FACES,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
     PREVIEW_FOV,
+    RASTER_DPI,
     SEAM_WIDTH,
 )
 from .view import View3D
@@ -41,7 +43,8 @@ def _swatch() -> Model3D:
 class Model3D(View3D):
     """A 3D model on the page: drawn as shaded faces, and a model that turns where the format holds one.
 
-    The model draws as a :class:`~svgwriter.scene3d.View3D` does (vector faces in SVG, PDF and PNG). In
+    The model draws as a :class:`~svgwriter.scene3d.View3D` does, by one of ``svg.registry.renderer3d``
+    (vector faces in SVG, PDF and PNG, or one picture for big models). In
     PowerPoint and Word files written with ``view3d="model"`` it is a 3D model the reader can turn, with
     the drawing as its picture where the program shows none; an HTML page lets the reader turn it with
     the mouse, the drawing showing where the browser has no WebGL. A model read from a GLB file goes
@@ -72,6 +75,13 @@ class Model3D(View3D):
     fit : bool, Node or list of Node, optional
         Move the camera so the model (``True``) or the given nodes fill the drawing. Defaults to None: True
         without a `camera`, False with one.
+    renderer : str, optional
+        The renderer that draws the model (``"vector"``, ``"raster"`` or any name in
+        ``svg.registry.renderer3d``). Defaults to None: vector up to `max_vector_faces` faces, raster above.
+    max_vector_faces : int, optional
+        The most faces drawn as paths when `renderer` is None. Defaults to 20,000.
+    dpi : float, optional
+        Pixels per inch of a raster renderer's picture. Defaults to 192.
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling.
 
@@ -80,7 +90,8 @@ class Model3D(View3D):
     FileNotFoundError
         If `source` names a file that is not there.
     ValueError
-        If the file's format is unknown or the file is damaged, or for the reasons a View3D raises.
+        If the file's format is unknown or the file is damaged, or for the reasons a View3D raises (a
+        `renderer` that is not registered among them).
 
     See Also
     --------
@@ -110,7 +121,8 @@ class Model3D(View3D):
                  width: float = DEFAULT_WIDTH, height: float = DEFAULT_HEIGHT, format: str | None = None,
                  background: ColorLike | None = None, visibility: Visibility3D = "exact",
                  hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH, light: Point3DLike | None = None,
-                 fit: bool | Node | Iterable[Node] | None = None, **kwargs: Any) -> None:
+                 fit: bool | Node | Iterable[Node] | None = None, renderer: str | None = None,
+                 max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI, **kwargs: Any) -> None:
         from .camera import PerspectiveCamera
         from .world import Node
 
@@ -120,7 +132,8 @@ class Model3D(View3D):
         if camera is None:
             camera = PerspectiveCamera(fov=PREVIEW_FOV).orbit(azimuth=PREVIEW_AZIMUTH, elevation=PREVIEW_ELEVATION)
         super().__init__(world, camera, width=width, height=height, background=background, visibility=visibility,
-                         hidden=hidden, seam=seam, fit=fit, light=light, **kwargs)
+                         hidden=hidden, seam=seam, fit=fit, light=light, renderer=renderer,
+                         max_vector_faces=max_vector_faces, dpi=dpi, **kwargs)
 
     @classmethod
     def from_params(cls, params: dict[str, Any]) -> Model3D:

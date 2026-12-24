@@ -15,9 +15,10 @@ from ..model.pathdata.data import BBox
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from ..model.attributes.viewbox import ViewBox
     from ..model.elements.structure import Svg
     from ..model.units.lengths import Length
-    from ..types import LengthLike
+    from ..types import LengthLike, ViewBoxLike
 
 
 E = TypeVar("E", bound=Element)
@@ -40,7 +41,7 @@ class Sizing:
         ``viewBox`` is kept, so the drawing scales. None removes the attribute.
 
         On a page sized in a physical unit the width is a length; ``doc.width.to("mm").value`` is the number
-        of millimeters and ``doc.root.view_box.width`` the number of user units, while ``float(doc.width)`` is
+        of millimeters and ``doc.view_box.width`` the number of user units, while ``float(doc.width)`` is
         CSS pixels.
 
         Examples
@@ -55,7 +56,7 @@ class Sizing:
         >>> a4 = svg.Document(size="a4")
         >>> a4.width
         Length(value=210.0, unit=<Unit.MM: 'mm'>)
-        >>> a4.width.to("mm").value, a4.root.view_box.width, round(float(a4.width), 1)
+        >>> a4.width.to("mm").value, a4.view_box.width, round(float(a4.width), 1)
         (210.0, 210.0, 793.7)
         """
         return self.root.width
@@ -73,7 +74,7 @@ class Sizing:
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 50)
         >>> doc.height = 80
-        >>> doc.height, doc.root.view_box.height
+        >>> doc.height, doc.view_box.height
         (80.0, 80.0)
         """
         return self.root.height
@@ -97,6 +98,50 @@ class Sizing:
         (None, None)
         """
         return self.width, self.height
+
+    @property
+    def view_box(self) -> ViewBox:
+        """The area of user units the page shows, always a :class:`~svgwriter.ViewBox`.
+
+        It is the root's ``viewBox`` when one is set; else ``(0, 0, width, height)`` in CSS pixels when the
+        canvas has a size; else, on an auto-sized canvas, the content bounds the output will use. Use it to
+        lay things out against the page: ``doc.view_box.width`` is a number, never None. Setting it sets the
+        root's ``viewBox`` (None removes it).
+
+        Raises
+        ------
+        ValueError
+            When the canvas is auto-sized and has no measurable content yet.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Document(size="a4").view_box
+        ViewBox(min_x=0, min_y=0, width=210.0, height=297.0)
+        >>> svg.Document(100, 50).view_box.width
+        100
+        >>> doc = svg.Document()
+        >>> _ = doc.rect(10, 10, 20, 20)
+        >>> doc.view_box
+        ViewBox(min_x=10.0, min_y=10.0, width=20.0, height=20.0)
+        """
+        from ..model.attributes.viewbox import ViewBox
+
+        root = self.root
+        if root.view_box is not None:
+            return root.view_box
+        width, height = root.width, root.height
+        if width is not None and height is not None:
+            return ViewBox(0, 0, float(width), float(height))
+        box = self.content_bbox()
+        if box is None:
+            raise ValueError("the canvas has no size and no content to measure yet; give the Document a "
+                             "size or add content first")
+        return ViewBox(box.x, box.y, box.width, box.height)
+
+    @view_box.setter
+    def view_box(self, value: ViewBoxLike | None) -> None:
+        self.root.view_box = value
 
     def _resize(self, side: int, value: LengthLike | None) -> None:
         """Set the width (*side* 0) or height (1), moving a ``viewBox`` side that matched the old size."""

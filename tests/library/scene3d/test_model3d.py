@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import re
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -65,6 +67,19 @@ def test_a_saved_svg_opens_as_a_model3d_that_draws_the_same() -> None:
     opened = svg.Document.from_string(doc.to_string())[0]
     assert type(opened) is svg.Model3D
     assert opened.to_string() == model.to_string()
+
+
+def test_a_model_drawn_by_the_raster_renderer_is_one_picture_that_reopens_the_same() -> None:
+    model = svg.Model3D(_shop(), width=120, height=90, renderer="raster", dpi=96)
+    assert model.renderer == "raster" and [child.tag for child in model if child.tag == "image"] == ["image"]
+    again = svg.Model3D.from_params(model.to_params() or {})
+    assert again.renderer == "raster" and again.to_string() == model.to_string()
+    doc = svg.Document(120, 90)
+    doc.add(model)
+    data = doc.export("pptx", view3d="model")
+    assert isinstance(data, bytes)
+    with zipfile.ZipFile(io.BytesIO(data)) as deck:
+        assert [name for name in deck.namelist() if name.endswith(".glb")] == ["ppt/media/model3d1.glb"]
 
 
 def test_model3d_is_a_listed_component() -> None:

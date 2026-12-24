@@ -23,10 +23,6 @@
  "tests/_document/test_proof.py": {
   "reportArgumentType": 1
  },
- "tests/_document/test_size_and_clone.py": {
-  "reportArgumentType": 4,
-  "reportOptionalMemberAccess": 1
- },
  "tests/_internal/_animation/test_easing.py": {
   "reportArgumentType": 1,
   "reportAttributeAccessIssue": 7,
@@ -135,7 +131,7 @@
   "reportArgumentType": 5
  },
  "tests/formats/export/_scene/test_excalidraw.py": {
-  "reportIndexIssue": 2
+  "reportIndexIssue": 1
  },
  "tests/formats/export/_vector/test_pdf_cmyk.py": {
   "reportArgumentType": 3,
@@ -422,8 +418,7 @@
  },
  "tests/model/elements/_behavior/test_transformable.py": {
   "reportArgumentType": 8,
-  "reportOperatorIssue": 3,
-  "reportOptionalMemberAccess": 1
+  "reportOperatorIssue": 3
  },
  "tests/model/elements/_behavior/test_visual_bbox.py": {
   "reportAttributeAccessIssue": 1,
