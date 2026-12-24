@@ -125,3 +125,8 @@ def test_flushed_prints_stay_one_output() -> None:
 def test_fence_words_come_with_each_block() -> None:
     text = "```python\na = 1\n```\n\n```python no-picture\nb = 2\n```\n"
     assert tool.blocks_of(text) == [("", "a = 1\n"), ("no-picture", "b = 2\n")]
+
+
+def test_a_saved_path_shows_nothing() -> None:
+    cells = tool.render_blocks(["import svgwriter as svg\nprint('saved')\nsvg.Document(10, 10).save('a.svg')"], "test")
+    assert cells[0].outputs == [tool.Output("text", "saved")]

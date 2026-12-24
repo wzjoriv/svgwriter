@@ -23,7 +23,7 @@ import tempfile
 import warnings
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePath
 from typing import Any, Literal, NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -280,8 +280,12 @@ def _silenced(block: str, tail: ast.stmt) -> bool:
 
 
 def _show_value(cell: Cell, value: Any) -> None:
-    """Show a last expression's *value* as a notebook does: its picture, else its text; None shows nothing."""
-    if value is None:
+    """Show a last expression's *value* as a notebook does: its picture, else its text.
+
+    None shows nothing, and neither does a file path: the value of a last ``doc.save(...)`` is not what a
+    guide means to show.
+    """
+    if value is None or isinstance(value, PurePath):
         return
     picture = _repr_svg(value)
     if picture is not None:

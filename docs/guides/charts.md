@@ -80,6 +80,7 @@ if importlib.util.find_spec("pandas"):
     sales = pd.DataFrame({"north": [4, 7, 5], "south": [6, 3, 8]}, index=["Q1", "Q2", "Q3"])
     chart = svg.charts.Bar(sales)
     print(chart.labels, chart.series_names())   # ['Q1', 'Q2', 'Q3'] ['north', 'south']
+    chart.show()
 ```
 
 ## Axes and ticks
