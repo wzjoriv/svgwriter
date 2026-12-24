@@ -505,13 +505,8 @@ def fitted_lines(text: str, size: float, width: float) -> tuple[list[str], float
 
     Returns the lines and their font size, which never drops below ``SHEET_LABEL_MIN`` of *size*.
     """
-    from ..ops._text_ops import text_width
-
-    def measure(line: str, at: float) -> float:
-        return text_width(line, font_family=PREVIEW_FONT, font_size=at)
-
     smallest = size * SHEET_LABEL_MIN
-    full = measure(text, size)
+    full = _label_width(text, size)
     if full <= width:
         return [text], size
     if full * SHEET_LABEL_MIN <= width:
@@ -521,16 +516,22 @@ def fitted_lines(text: str, size: float, width: float) -> tuple[list[str], float
     if cuts:
         middle = min(cuts, key=lambda index: abs(index - len(text) / 2))
         lines = [text[:middle], text[middle:]]
-    widest = max(measure(line, size) for line in lines)
+    widest = max(_label_width(line, size) for line in lines)
     fitted = max(smallest, min(size, size * width / widest))
-    return [_shortened(line, fitted, width, measure) for line in lines], fitted
+    return [_shortened(line, fitted, width) for line in lines], fitted
 
 
-def _shortened(line: str, size: float, width: float, measure: Any) -> str:
+def _label_width(text: str, size: float) -> float:
+    """How wide *text* draws as a label of font size *size*."""
+    box = _label(_group(), text, 0.0, 0.0, size).local_bbox
+    return 0.0 if box is None else float(box.width)
+
+
+def _shortened(line: str, size: float, width: float) -> str:
     """*line* cut at the end with an ellipsis until it fits *width* at *size*."""
-    if measure(line, size) <= width:
+    if _label_width(line, size) <= width:
         return line
-    while len(line) > 1 and measure(line + ELLIPSIS, size) > width:
+    while len(line) > 1 and _label_width(line + ELLIPSIS, size) > width:
         line = line[:-1]
     return line.rstrip("-_. /") + ELLIPSIS
 
@@ -627,12 +628,7 @@ def _profile_card(profile: Any) -> Any:
     kind = str(getattr(profile.device_class, "value", profile.device_class))
     width = SHEET_CELL - 2 * SHEET_GAP
     inner = width - CARD_TEXT
-    from ..ops._text_ops import text_width
-
-    def measure(line: str, at: float) -> float:
-        return text_width(line, font_family=PREVIEW_FONT, font_size=at)
-
-    lines = [_shortened(str(profile.description or space), CARD_TEXT, inner, measure), f"{space} {kind}"]
+    lines = [_shortened(str(profile.description or space), CARD_TEXT, inner), f"{space} {kind}"]
     if space == "RGB" and kind != "link":
         try:
             lines.append(f"gamma {profile.estimate_gamma():.2g}")
@@ -642,7 +638,7 @@ def _profile_card(profile: Any) -> Any:
     group.rect(0, 0, width, CARD_TEXT * (1.3 * len(lines) + 1), rx=CARD_TEXT / 2, fill="none", stroke=OUTLINE,
                stroke_width=STROKE)
     for row, text in enumerate(lines):
-        _label(group, _shortened(text, CARD_TEXT, inner, measure), CARD_TEXT / 2, CARD_TEXT * (1.3 * row + 1.6),
+        _label(group, _shortened(text, CARD_TEXT, inner), CARD_TEXT / 2, CARD_TEXT * (1.3 * row + 1.6),
                size=CARD_TEXT)
     return group
 

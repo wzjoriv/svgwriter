@@ -56,12 +56,11 @@ def default_role(element: E, role: str | None) -> E:
     The caller's own values are in the inline style by now (see :func:`with_role`), so the presentation
     attributes left are the builder's: ``fill="none"`` of a line shape. ``as_role`` replaces both.
     """
-    from ..model.attributes.names import PRESENTATION_ATTRIBUTES
     from ._constants import DEFAULT_ROLE
 
     if role is None:
         return element
-    painted = tuple((name, value) for name, value in element.attributes.items() if name in PRESENTATION_ATTRIBUTES)
+    painted = tuple(getattr(element, "presentation", {}).items())
     element.__dict__[DEFAULT_ROLE] = (_theme().class_name(role), painted)
     return element
 
