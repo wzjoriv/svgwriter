@@ -20,8 +20,7 @@ same wobble.
 
 ```python
 PAPER, INK = "#f8fafc", "#78350f"
-doc = svg.Document(420, 260)
-doc.rect(0, 0, 420, 260, fill=PAPER)
+doc = svg.Document(420, 260, background=PAPER)
 island = svg.ellipse(200, 130, 150, 90, fill="#fde68a", stroke=INK, stroke_width=2.5)
 doc.add(island.roughen(12, 5, seed=3))
 doc
@@ -79,7 +78,7 @@ def spikes(data: svg.PathData, *, points: int = 8, depth: float = 0.5) -> svg.Pa
         r = radius if index % 2 == 0 else radius * depth
         angle = math.pi * index / points - math.pi / 2
         corners.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
-    return svg.polygon(corners).to_path().get("d")
+    return svg.polygon(corners).to_path().d
 
 
 compass = svg.circle(380, 48, 26, fill=INK).path_effect("spikes", points=8, depth=0.35)

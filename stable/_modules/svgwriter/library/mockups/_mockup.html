@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -488,6 +488,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">measured_box</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ELEVATION_ROLES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">one_of</span><span class="p">,</span> <span class="n">suggest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">BASE</span><span class="p">,</span> <span class="n">EDITS</span><span class="p">,</span> <span class="n">PARTS</span><span class="p">,</span> <span class="n">adopt</span><span class="p">,</span> <span class="n">capture</span><span class="p">,</span> <span class="n">saved_edits</span>
@@ -534,7 +535,7 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
-    <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">content</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">content</span><span class="o">.</span><span class="n">bbox</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">content</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">measured_box</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">minimum</span> <span class="k">if</span> <span class="n">empty</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">empty</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">minimum</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">minimum</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -856,7 +857,7 @@
         <span class="k">if</span> <span class="n">shown</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">holder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span>
             <span class="n">drawn</span> <span class="o">=</span> <span class="n">holder</span><span class="o">.</span><span class="n">bbox</span>
-            <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">drawn</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">drawn</span><span class="o">.</span><span class="n">height</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">drawn</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="n">drawn</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">drawn</span><span class="o">.</span><span class="n">height</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">content_fit</span> <span class="o">==</span> <span class="s2">"none"</span><span class="p">:</span>
                     <span class="n">holder</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">drawn</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">drawn</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
@@ -923,7 +924,7 @@
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
         <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">shown</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">shown</span><span class="o">.</span><span class="n">bbox</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">shown</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">measured_box</span><span class="p">(</span><span class="n">shown</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">device_size</span><span class="p">(</span><span class="n">size</span><span class="p">)</span></div>
 
@@ -1199,7 +1200,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

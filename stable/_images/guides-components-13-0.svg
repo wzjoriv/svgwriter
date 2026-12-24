@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="87.8984" height="115.0283" viewBox="0 0 87.8984 115.0283" version="1.1" font-family="sans-serif">
-  <style id="s0260eb_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s0260eb_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
-  <g transform="translate(6.4922 20.1562)">
-    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s0260eb_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">labels (1)</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="84.9219" height="114.4614" viewBox="0 0 84.9219 114.4614" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s6b77f8_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s6b77f8_role-lettering { fill:#1f2933 }
+.s6b77f8_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+  <g transform="translate(6.9219 19.5938)">
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s6b77f8_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">labels (1)</text>
     <g>
       <g transform="matrix(1.12 0 0 1.12 14 35.04)">
         <g svgwriter:component="brand.pill" svgwriter:params="{&quot;text&quot;:&quot;Draft&quot;}" svgwriter:hash="03b03d7198151286">
@@ -9,7 +10,7 @@
           <text x="25" y="12" text-anchor="middle">Draft</text>
         </g>
       </g>
-      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s0260eb_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">brand.pill</text>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s6b77f8_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">brand.pill</text>
     </g>
   </g>
 </svg>

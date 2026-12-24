@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160" version="1.1">
+  <ellipse cx="110" cy="80" rx="70" ry="40" fill="lightsteelblue" transform="rotate(-15 110 80)"/>
+  <circle cx="175.6139" cy="80" r="4" fill="tomato"/>
+  <circle cx="141.0155" cy="111.0155" r="4" fill="tomato"/>
+  <circle cx="110" cy="120.934" r="4" fill="tomato"/>
+  <circle cx="69.7943" cy="120.2057" r="4" fill="tomato"/>
+  <circle cx="44.3861" cy="80" r="4" fill="tomato"/>
+  <circle cx="78.9845" cy="48.9845" r="4" fill="tomato"/>
+  <circle cx="110" cy="39.066" r="4" fill="tomato"/>
+  <circle cx="150.2057" cy="39.7943" r="4" fill="tomato"/>
+</svg>

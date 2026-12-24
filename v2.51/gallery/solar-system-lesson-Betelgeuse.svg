@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1280" height="720" viewBox="0 0 1280 720" version="1.1">
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="solar-system-lesson">.role-background { fill:#05060f;stroke:none }
+.role-title { fill:#ffd166;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:64px;font-weight:700 }
+.role-subtitle { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:26px;font-weight:400 }
+.role-caption { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;font-weight:400 }
+.role-sun { fill:#ffd166 }
+.role-on_star { fill:#05060f;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-weight:bold }
+.role-stardust { fill:#e6e9f5 }</style>
+  <defs>
+    <linearGradient id="linearGradient1" x1="0" y1="0" x2="0" y2="0.1857">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset="0.1" stop-color="#fca65f"/>
+      <stop offset="0.2" stop-color="#fa9954"/>
+      <stop offset="0.3" stop-color="#f78b4a"/>
+      <stop offset="0.4" stop-color="#f37d42"/>
+      <stop offset="0.5" stop-color="#ef6f3c"/>
+      <stop offset="0.6" stop-color="#d75e34"/>
+      <stop offset="0.7" stop-color="#bf4e2c"/>
+      <stop offset="0.8" stop-color="#a83e23"/>
+      <stop offset="0.9" stop-color="#912e1b"/>
+      <stop offset="1" stop-color="#7a1f12"/>
+    </linearGradient>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="24" result="feGaussianBlur1-out"/>
+      <feFlood id="feFlood1" flood-color="#ef6f3c" flood-opacity="0.6" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="clipPath1">
+      <rect x="0" y="0" width="119.04" height="64"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" data-svgwriter-background="true" class="role-background"/>
+  <g class="role-stardust">
+    <circle cx="388.2222" cy="519.2762" r="0.6" opacity="0.37"/>
+    <circle cx="85.1393" cy="289.1455" r="0.6" opacity="0.56"/>
+    <circle cx="284.0681" cy="386.4096" r="0.6" opacity="0.27"/>
+    <circle cx="1058.3957" cy="188.4381" r="0.6" opacity="0.57"/>
+    <circle cx="1061.0177" cy="580.7897" r="0.6" opacity="0.51"/>
+    <circle cx="210.9674" cy="208.5413" r="0.6" opacity="0.54"/>
+    <circle cx="110.9994" cy="436.2134" r="0.9" opacity="0.45"/>
+    <circle cx="227.5714" cy="340.9833" r="0.6" opacity="0.19"/>
+    <circle cx="9.2305" cy="210.198" r="0.9" opacity="0.47"/>
+    <circle cx="1085.4964" cy="366.0281" r="0.9" opacity="0.34"/>
+    <circle cx="551.7351" cy="116.1508" r="0.9" opacity="0.29"/>
+    <circle cx="103.7766" cy="333.1222" r="0.6" opacity="0.6"/>
+    <circle cx="897.1248" cy="104.4452" r="1.3" opacity="0.45"/>
+    <circle cx="528.3772" cy="145.9228" r="0.6" opacity="0.43"/>
+    <circle cx="235.1407" cy="313.8655" r="0.9" opacity="0.41"/>
+    <circle cx="1157.5233" cy="72.7052" r="0.6" opacity="0.18"/>
+    <circle cx="355.1729" cy="419.1843" r="0.6" opacity="0.54"/>
+    <circle cx="423.7658" cy="127.8286" r="0.6" opacity="0.36"/>
+    <circle cx="457.0676" cy="59.4794" r="0.6" opacity="0.58"/>
+    <circle cx="940.6438" cy="691.1047" r="0.9" opacity="0.16"/>
+    <circle cx="411.7454" cy="110.0949" r="0.9" opacity="0.44"/>
+    <circle cx="375.5651" cy="137.8189" r="0.6" opacity="0.35"/>
+    <circle cx="320.0606" cy="431.143" r="0.6" opacity="0.22"/>
+    <circle cx="465.0558" cy="327.4454" r="0.6" opacity="0.31"/>
+    <circle cx="1276.3971" cy="411.4481" r="0.9" opacity="0.35"/>
+    <circle cx="542.6592" cy="149.7001" r="0.6" opacity="0.18"/>
+    <circle cx="943.5154" cy="428.7851" r="0.6" opacity="0.59"/>
+    <circle cx="699.1745" cy="419.5189" r="0.6" opacity="0.29"/>
+    <circle cx="156.5098" cy="381.0539" r="0.6" opacity="0.5"/>
+    <circle cx="834.0636" cy="144.1882" r="1.3" opacity="0.24"/>
+    <circle cx="525.5968" cy="26.5458" r="1.3" opacity="0.34"/>
+    <circle cx="828.7176" cy="308.0426" r="0.6" opacity="0.25"/>
+    <circle cx="40.5125" cy="183.1634" r="0.6" opacity="0.26"/>
+    <circle cx="988.564" cy="300.337" r="0.6" opacity="0.27"/>
+    <circle cx="65.6304" cy="668.1839" r="0.9" opacity="0.4"/>
+    <circle cx="1232.3267" cy="470.1366" r="1.3" opacity="0.54"/>
+    <circle cx="632.6887" cy="66.8942" r="0.6" opacity="0.24"/>
+    <circle cx="430.8347" cy="472.9745" r="0.6" opacity="0.51"/>
+    <circle cx="1042.9775" cy="380.1772" r="0.9" opacity="0.44"/>
+    <circle cx="433.3192" cy="282.3709" r="0.9" opacity="0.37"/>
+    <circle cx="1231.0705" cy="481.2134" r="0.9" opacity="0.17"/>
+    <circle cx="981.53" cy="193.9979" r="0.6" opacity="0.54"/>
+    <circle cx="880.4515" cy="334.4949" r="0.6" opacity="0.36"/>
+    <circle cx="1187.1756" cy="157.3499" r="1.3" opacity="0.15"/>
+    <circle cx="16.7812" cy="631.025" r="0.6" opacity="0.2"/>
+    <circle cx="1123.6837" cy="396.438" r="1.3" opacity="0.55"/>
+    <circle cx="207.2339" cy="437.9601" r="0.6" opacity="0.52"/>
+    <circle cx="1171.5006" cy="316.5425" r="1.3" opacity="0.19"/>
+    <circle cx="625.704" cy="622.5983" r="0.6" opacity="0.42"/>
+    <circle cx="52.9616" cy="57.3767" r="0.6" opacity="0.55"/>
+    <circle cx="380.0812" cy="249.7771" r="0.6" opacity="0.18"/>
+    <circle cx="487.8823" cy="566.919" r="1.3" opacity="0.29"/>
+    <circle cx="971.1509" cy="615.9418" r="0.6" opacity="0.33"/>
+    <circle cx="146.4974" cy="447.0924" r="0.6" opacity="0.55"/>
+    <circle cx="532.3428" cy="512.0888" r="1.3" opacity="0.35"/>
+    <circle cx="815.2793" cy="669.4198" r="0.6" opacity="0.37"/>
+    <circle cx="1021.8866" cy="120.5114" r="0.6" opacity="0.54"/>
+    <circle cx="904.6083" cy="235.1195" r="0.6" opacity="0.54"/>
+    <circle cx="693.5847" cy="650.9321" r="0.9" opacity="0.47"/>
+    <circle cx="829.5735" cy="87.0861" r="0.6" opacity="0.2"/>
+    <circle cx="673.6761" cy="374.9145" r="1.3" opacity="0.34"/>
+    <circle cx="456.6919" cy="552.0023" r="0.9" opacity="0.59"/>
+    <circle cx="866.2187" cy="438.8651" r="0.6" opacity="0.29"/>
+    <circle cx="1001.54" cy="409.2042" r="1.3" opacity="0.57"/>
+    <circle cx="784.6394" cy="318.2872" r="1.3" opacity="0.21"/>
+    <circle cx="1261.9468" cy="244.8317" r="0.9" opacity="0.35"/>
+    <circle cx="864.496" cy="447.9245" r="0.6" opacity="0.28"/>
+    <circle cx="252.7835" cy="571.6044" r="0.9" opacity="0.45"/>
+    <circle cx="98.6385" cy="464.8912" r="0.6" opacity="0.56"/>
+    <circle cx="837.4433" cy="235.2042" r="0.9" opacity="0.29"/>
+    <circle cx="772.8248" cy="377.2331" r="0.6" opacity="0.49"/>
+    <circle cx="1025.4137" cy="581.2201" r="0.6" opacity="0.58"/>
+    <circle cx="233.4739" cy="710.6669" r="0.6" opacity="0.45"/>
+    <circle cx="973.1224" cy="697.3008" r="0.6" opacity="0.2"/>
+    <circle cx="864.5075" cy="536.5452" r="1.3" opacity="0.43"/>
+    <circle cx="1091.5516" cy="495.1867" r="0.9" opacity="0.55"/>
+    <circle cx="1147.9996" cy="506.5844" r="0.6" opacity="0.29"/>
+    <circle cx="954.4616" cy="386.8032" r="0.6" opacity="0.39"/>
+    <circle cx="1150.7428" cy="288.1562" r="1.3" opacity="0.33"/>
+    <circle cx="363.2272" cy="296.3264" r="0.9" opacity="0.16"/>
+    <circle cx="1148.6472" cy="330.1453" r="0.6" opacity="0.4"/>
+    <circle cx="517.3711" cy="279.8253" r="0.9" opacity="0.16"/>
+    <circle cx="586.4902" cy="694.8438" r="0.6" opacity="0.43"/>
+    <circle cx="772.8686" cy="224.8105" r="0.9" opacity="0.19"/>
+    <circle cx="618.821" cy="460.756" r="0.9" opacity="0.36"/>
+    <circle cx="190.3706" cy="171.6116" r="0.6" opacity="0.28"/>
+    <circle cx="209.0491" cy="569.1185" r="0.6" opacity="0.46"/>
+    <circle cx="23.7149" cy="176.6777" r="0.9" opacity="0.49"/>
+    <circle cx="40.6387" cy="227.8932" r="0.6" opacity="0.2"/>
+    <circle cx="1124.7582" cy="463.2033" r="0.6" opacity="0.42"/>
+    <circle cx="936.0978" cy="471.7291" r="0.6" opacity="0.58"/>
+    <circle cx="716.7462" cy="499.5086" r="0.6" opacity="0.48"/>
+    <circle cx="643.263" cy="111.025" r="0.6" opacity="0.53"/>
+    <circle cx="649.7196" cy="270.6979" r="1.3" opacity="0.22"/>
+    <circle cx="658.991" cy="386.8941" r="0.9" opacity="0.29"/>
+    <circle cx="420.3803" cy="278.5" r="1.3" opacity="0.34"/>
+    <circle cx="356.6084" cy="486.8732" r="0.6" opacity="0.29"/>
+    <circle cx="109.8493" cy="83.4957" r="0.6" opacity="0.42"/>
+    <circle cx="296.9833" cy="398.5382" r="0.6" opacity="0.36"/>
+    <circle cx="1133.4013" cy="325.6622" r="0.6" opacity="0.48"/>
+    <circle cx="430.3746" cy="124.2535" r="1.3" opacity="0.39"/>
+    <circle cx="137.168" cy="445.8578" r="0.6" opacity="0.56"/>
+  </g>
+  <circle cx="0" cy="0" r="700" fill="url(#linearGradient1)" transform="translate(640 1160)" filter="url(#filter1)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur="1.2s" fill="freeze"/>
+  </circle>
+  <text style="font-size:26px" class="role-on_star" transform="translate(314.0445 648.9215)">Betelgeuse: 700 Suns across, far wider than this slide</text>
+  <g class="role-sun">
+    <circle cx="541" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.53333s" to="visible"/>
+    </circle>
+    <circle cx="543" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.56667s" to="visible"/>
+    </circle>
+    <circle cx="545" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.6s" to="visible"/>
+    </circle>
+    <circle cx="547" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.63333s" to="visible"/>
+    </circle>
+    <circle cx="549" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.66667s" to="visible"/>
+    </circle>
+    <circle cx="551" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.7s" to="visible"/>
+    </circle>
+    <circle cx="553" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.73333s" to="visible"/>
+    </circle>
+    <circle cx="555" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.76667s" to="visible"/>
+    </circle>
+    <circle cx="557" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.8s" to="visible"/>
+    </circle>
+    <circle cx="559" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.8s" to="visible"/>
+    </circle>
+    <circle cx="561" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.83333s" to="visible"/>
+    </circle>
+    <circle cx="563" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.86667s" to="visible"/>
+    </circle>
+    <circle cx="565" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.9s" to="visible"/>
+    </circle>
+    <circle cx="567" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.93333s" to="visible"/>
+    </circle>
+    <circle cx="569" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="1.96667s" to="visible"/>
+    </circle>
+    <circle cx="571" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2s" to="visible"/>
+    </circle>
+    <circle cx="573" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.03333s" to="visible"/>
+    </circle>
+    <circle cx="575" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.06667s" to="visible"/>
+    </circle>
+    <circle cx="577" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.1s" to="visible"/>
+    </circle>
+    <circle cx="579" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.1s" to="visible"/>
+    </circle>
+    <circle cx="581" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.13333s" to="visible"/>
+    </circle>
+    <circle cx="583" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.16667s" to="visible"/>
+    </circle>
+    <circle cx="585" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.2s" to="visible"/>
+    </circle>
+    <circle cx="587" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.23333s" to="visible"/>
+    </circle>
+    <circle cx="589" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.26667s" to="visible"/>
+    </circle>
+    <circle cx="591" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.3s" to="visible"/>
+    </circle>
+    <circle cx="593" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.33333s" to="visible"/>
+    </circle>
+    <circle cx="595" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.36667s" to="visible"/>
+    </circle>
+    <circle cx="597" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.4s" to="visible"/>
+    </circle>
+    <circle cx="599" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.4s" to="visible"/>
+    </circle>
+    <circle cx="601" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.43333s" to="visible"/>
+    </circle>
+    <circle cx="603" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.46667s" to="visible"/>
+    </circle>
+    <circle cx="605" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.5s" to="visible"/>
+    </circle>
+    <circle cx="607" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.53333s" to="visible"/>
+    </circle>
+    <circle cx="609" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.56667s" to="visible"/>
+    </circle>
+    <circle cx="611" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.6s" to="visible"/>
+    </circle>
+    <circle cx="613" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.63333s" to="visible"/>
+    </circle>
+    <circle cx="615" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.66667s" to="visible"/>
+    </circle>
+    <circle cx="617" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.7s" to="visible"/>
+    </circle>
+    <circle cx="619" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.7s" to="visible"/>
+    </circle>
+    <circle cx="621" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.73333s" to="visible"/>
+    </circle>
+    <circle cx="623" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.76667s" to="visible"/>
+    </circle>
+    <circle cx="625" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.8s" to="visible"/>
+    </circle>
+    <circle cx="627" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.83333s" to="visible"/>
+    </circle>
+    <circle cx="629" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.86667s" to="visible"/>
+    </circle>
+    <circle cx="631" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.9s" to="visible"/>
+    </circle>
+    <circle cx="633" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.93333s" to="visible"/>
+    </circle>
+    <circle cx="635" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="2.96667s" to="visible"/>
+    </circle>
+    <circle cx="637" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3s" to="visible"/>
+    </circle>
+    <circle cx="639" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3s" to="visible"/>
+    </circle>
+    <circle cx="641" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.03333s" to="visible"/>
+    </circle>
+    <circle cx="643" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.06667s" to="visible"/>
+    </circle>
+    <circle cx="645" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.1s" to="visible"/>
+    </circle>
+    <circle cx="647" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.13333s" to="visible"/>
+    </circle>
+    <circle cx="649" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.16667s" to="visible"/>
+    </circle>
+    <circle cx="651" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.2s" to="visible"/>
+    </circle>
+    <circle cx="653" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.23333s" to="visible"/>
+    </circle>
+    <circle cx="655" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.26667s" to="visible"/>
+    </circle>
+    <circle cx="657" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.3s" to="visible"/>
+    </circle>
+    <circle cx="659" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.3s" to="visible"/>
+    </circle>
+    <circle cx="661" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.33333s" to="visible"/>
+    </circle>
+    <circle cx="663" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.36667s" to="visible"/>
+    </circle>
+    <circle cx="665" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.4s" to="visible"/>
+    </circle>
+    <circle cx="667" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.43333s" to="visible"/>
+    </circle>
+    <circle cx="669" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.46667s" to="visible"/>
+    </circle>
+    <circle cx="671" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.5s" to="visible"/>
+    </circle>
+    <circle cx="673" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.53333s" to="visible"/>
+    </circle>
+    <circle cx="675" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.56667s" to="visible"/>
+    </circle>
+    <circle cx="677" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.6s" to="visible"/>
+    </circle>
+    <circle cx="679" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.6s" to="visible"/>
+    </circle>
+    <circle cx="681" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.63333s" to="visible"/>
+    </circle>
+    <circle cx="683" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.66667s" to="visible"/>
+    </circle>
+    <circle cx="685" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.7s" to="visible"/>
+    </circle>
+    <circle cx="687" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.73333s" to="visible"/>
+    </circle>
+    <circle cx="689" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.76667s" to="visible"/>
+    </circle>
+    <circle cx="691" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.8s" to="visible"/>
+    </circle>
+    <circle cx="693" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.83333s" to="visible"/>
+    </circle>
+    <circle cx="695" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.86667s" to="visible"/>
+    </circle>
+    <circle cx="697" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.9s" to="visible"/>
+    </circle>
+    <circle cx="699" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.9s" to="visible"/>
+    </circle>
+    <circle cx="701" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.93333s" to="visible"/>
+    </circle>
+    <circle cx="703" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="3.96667s" to="visible"/>
+    </circle>
+    <circle cx="705" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4s" to="visible"/>
+    </circle>
+    <circle cx="707" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.03333s" to="visible"/>
+    </circle>
+    <circle cx="709" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.06667s" to="visible"/>
+    </circle>
+    <circle cx="711" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.1s" to="visible"/>
+    </circle>
+    <circle cx="713" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.13333s" to="visible"/>
+    </circle>
+    <circle cx="715" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.16667s" to="visible"/>
+    </circle>
+    <circle cx="717" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.2s" to="visible"/>
+    </circle>
+    <circle cx="719" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.2s" to="visible"/>
+    </circle>
+    <circle cx="721" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.23333s" to="visible"/>
+    </circle>
+    <circle cx="723" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.26667s" to="visible"/>
+    </circle>
+    <circle cx="725" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.3s" to="visible"/>
+    </circle>
+    <circle cx="727" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.33333s" to="visible"/>
+    </circle>
+    <circle cx="729" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.36667s" to="visible"/>
+    </circle>
+    <circle cx="731" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.4s" to="visible"/>
+    </circle>
+    <circle cx="733" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.43333s" to="visible"/>
+    </circle>
+    <circle cx="735" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.46667s" to="visible"/>
+    </circle>
+    <circle cx="737" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.5s" to="visible"/>
+    </circle>
+    <circle cx="739" cy="421" r="1" visibility="hidden">
+      <set attributeName="visibility" begin="4.5s" to="visible"/>
+    </circle>
+  </g>
+  <text class="role-caption" transform="translate(573.1684 402.7986)">a row of 100 Suns</text>
+  <circle cx="0" cy="0" r="1" class="role-sun" transform="translate(500 421)"/>
+  <text class="role-caption" transform="translate(448.3551 426.7995)">1 Sun</text>
+  <g transform="translate(1082.283 80)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="2aec051f23a75286">
+    <g clip-path="url(#clipPath1)" transform="translate(-0.6519 -3.8875)">
+      <g>
+        <animateTransform attributeName="transform" values="0 0;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 -568.889;0 0;0 0" keyTimes="0;0.25;0.294444;0.3;0.344444;0.35;0.394444;0.4;0.444444;0.45;0.494444;0.5;0.544444;0.55;0.594444;0.6;0.644444;0.65;0.694444;0.7;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
+        <text x="99.2" y="51.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+        <text x="99.2" y="115.2" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+        <text x="99.2" y="179.2" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+        <text x="99.2" y="243.2" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+        <text x="99.2" y="307.2" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+        <text x="99.2" y="371.2" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+        <text x="99.2" y="435.2" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+        <text x="99.2" y="499.2" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+        <text x="99.2" y="563.2" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+        <text x="99.2" y="627.2" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+        <text x="99.2" y="691.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" values="0 0;0 0;0 -64;0 -64;0 -128;0 -128;0 -192;0 -192;0 -256;0 -256;0 -320;0 -320;0 -384;0 -384;0 -448;0 -448;0 -512;0 -512;0 -576;0 -576;0 0;0 0" keyTimes="0;0.294444;0.3;0.344444;0.35;0.394444;0.4;0.444444;0.45;0.494444;0.5;0.544444;0.55;0.594444;0.6;0.644444;0.65;0.694444;0.7;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
+        <text x="59.52" y="51.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+        <text x="59.52" y="115.2" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+        <text x="59.52" y="179.2" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+        <text x="59.52" y="243.2" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+        <text x="59.52" y="307.2" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+        <text x="59.52" y="371.2" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+        <text x="59.52" y="435.2" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+        <text x="59.52" y="499.2" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+        <text x="59.52" y="563.2" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+        <text x="59.52" y="627.2" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+        <text x="59.52" y="691.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" values="0 0;0 0;0 -64;0 -64" keyTimes="0;0.744444;0.75;1" additive="sum" begin="0s" dur="6s" fill="freeze" type="translate"/>
+        <text x="19.84" y="51.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+        <text x="19.84" y="115.2" style="font-size:64px;text-anchor:middle" class="role-title">1</text>
+        <text x="19.84" y="179.2" style="font-size:64px;text-anchor:middle" class="role-title">2</text>
+        <text x="19.84" y="243.2" style="font-size:64px;text-anchor:middle" class="role-title">3</text>
+        <text x="19.84" y="307.2" style="font-size:64px;text-anchor:middle" class="role-title">4</text>
+        <text x="19.84" y="371.2" style="font-size:64px;text-anchor:middle" class="role-title">5</text>
+        <text x="19.84" y="435.2" style="font-size:64px;text-anchor:middle" class="role-title">6</text>
+        <text x="19.84" y="499.2" style="font-size:64px;text-anchor:middle" class="role-title">7</text>
+        <text x="19.84" y="563.2" style="font-size:64px;text-anchor:middle" class="role-title">8</text>
+        <text x="19.84" y="627.2" style="font-size:64px;text-anchor:middle" class="role-title">9</text>
+        <text x="19.84" y="691.2" style="font-size:64px;text-anchor:middle" class="role-title">0</text>
+      </g>
+    </g>
+    <text class="role-caption" transform="translate(17.092 87.6125)">Suns in a row</text>
+  </g>
+  <g transform="translate(80 80)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="1bc0fc067910df69">
+    <text class="role-title" transform="translate(0 62)">700× wider</text>
+    <text class="role-subtitle" transform="translate(0 112.625)">Betelgeuse beside the Sun, to scale</text>
+    <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>
+  </g>
+</svg>

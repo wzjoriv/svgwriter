@@ -436,7 +436,7 @@ brush = svg.path("M20 80 C80 10 140 110 200 40", stroke="#1e3a8a").taper(0, 14, 
 
 @svg.registry.path_effect(fills=True)
 def thicken(data: svg.PathData, *, width: float = 4) -> svg.PathData:
-    return svg.path(data).stroked(width=width).get("d")
+    return svg.path(data).stroked(width=width).d
 
 
 bar = svg.line(20, 100, 200, 100, stroke="#0f766e", fill="#0f766e").path_effect("thicken", width=12)

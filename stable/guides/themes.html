@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<script>(function(){var m={"dimensions": "custom-themes.html", "errors-and-safety": "custom-themes.html", "expressions": "custom-themes.html", "font-families-are-checked": "custom-themes.html", "from-scratch": "custom-themes.html", "gradient-and-pattern-roles": "custom-themes.html", "hand-drawn-roles-path-effects": "custom-themes.html", "lengths-with-units": "custom-themes.html", "make-your-own-theme": "custom-themes.html", "motion": "custom-themes.html", "nested-roles-and-inheritance": "custom-themes.html", "role-effects": "custom-themes.html", "role-states": "custom-themes.html", "theme-files": "custom-themes.html", "variants": "custom-themes.html", "what-expressions-cannot-do": "custom-themes.html", "your-own-theme": "custom-themes.html"},h=location.hash,t=m[decodeURIComponent(h.slice(1))];if(t)location.replace(t+h);else if("")location.replace("");})();</script><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Make your own theme" href="custom-themes.html"><link rel="prev" title="Images and pixels" href="images.html">
+<script>(function(){var m={"dimensions": "custom-themes.html", "errors-and-safety": "custom-themes.html", "expressions": "custom-themes.html", "font-families-are-checked": "custom-themes.html", "from-scratch": "custom-themes.html", "gradient-and-pattern-roles": "custom-themes.html", "hand-drawn-roles-path-effects": "custom-themes.html", "lengths-with-units": "custom-themes.html", "make-your-own-theme": "custom-themes.html", "motion": "custom-themes.html", "nested-roles-and-inheritance": "custom-themes.html", "palette-groups": "custom-themes.html", "role-effects": "custom-themes.html", "role-states": "custom-themes.html", "tables-of-your-own": "custom-themes.html", "theme-files": "custom-themes.html", "variants": "custom-themes.html", "what-expressions-cannot-do": "custom-themes.html", "your-own-theme": "custom-themes.html"},h=location.hash,t=m[decodeURIComponent(h.slice(1))];if(t)location.replace(t+h);else if("")location.replace("");})();</script><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Make your own theme" href="custom-themes.html"><link rel="prev" title="Images and pixels" href="images.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -199,7 +199,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -529,10 +529,17 @@ and async tasks each keep their own; outside any block the default is <code clas
 <li><p>One rule decides which theme draws an element: <strong>an element looks like the nearest theme around it.</strong> Nearest
 first, that is its own <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> or one an ancestor sets, a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block it was built in, the document’s
 theme, and outside any document the innermost <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block.</p></li>
+<li><p>Plain content follows that theme too. Text without a fill draws in the theme’s text color (its <code class="docutils literal notranslate"><span class="pre">lettering</span></code>
+role, <code class="docutils literal notranslate"><span class="pre">foreground</span></code> unless a theme sets it) and text without a family in its <code class="docutils literal notranslate"><span class="pre">fonts.family</span></code>, measured that way
+as well; lines, polylines and open paths without a stroke draw in its <code class="docutils literal notranslate"><span class="pre">ink</span></code> role. A value of the element’s own,
+inherited from a group or given by a role wins.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>) picks a side of the theme; <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;paper&quot;).dark</span></code> is
 that side as a theme of its own (Noir). See <a class="reference internal" href="#light-and-dark">Light and dark</a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">theme.style(role)</span></code> gives a role’s resolved <code class="docutils literal notranslate"><span class="pre">Style</span></code>, for elements styled inline instead of by class;
-<code class="docutils literal notranslate"><span class="pre">theme.palette.primary</span></code> gives a single color, and <code class="docutils literal notranslate"><span class="pre">theme.is_dark</span></code> says whether its background is dark.</p></li>
+<code class="docutils literal notranslate"><span class="pre">theme.palette.primary</span></code> gives a single color (<code class="docutils literal notranslate"><span class="pre">theme.palette.tiger.shade</span></code> one of a
+<a class="reference internal" href="custom-themes.html#palette-groups"><span class="std std-ref">group</span></a>), and <code class="docutils literal notranslate"><span class="pre">theme.is_dark</span></code> says whether its background is dark.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">theme.data</span></code> holds the <a class="reference internal" href="custom-themes.html#tables-of-your-own"><span class="std std-ref">tables of your own</span></a> a theme file carries, such
+as <code class="docutils literal notranslate"><span class="pre">theme.data.frame.size</span></code> for a <code class="docutils literal notranslate"><span class="pre">[frame]</span></code> table.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">svg.Theme.of(x)</span></code> turns a <code class="docutils literal notranslate"><span class="pre">Theme</span></code>, a registered name or None (the current theme) into a theme, for
 functions of your own that take any of them.</p></li>
 </ul>
@@ -659,7 +666,9 @@ are <a class="reference internal" href="custom-themes.html#expressions"><span cl
 </tbody>
 </table>
 </div>
-<p>The <a class="reference internal" href="../reference/theme-keys.html"><span class="std std-doc">theme key reference</span></a> lists every palette, dimension and motion key with its
+<p>A theme can add colors of its own, and group them: <code class="docutils literal notranslate"><span class="pre">[palette.tiger]</span></code> with <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code> and <code class="docutils literal notranslate"><span class="pre">light</span></code> gives
+<code class="docutils literal notranslate"><span class="pre">tiger.shade</span></code> and the rest (see <a class="reference internal" href="custom-themes.html#palette-groups"><span class="std std-ref">Palette groups</span></a>). The
+<a class="reference internal" href="../reference/theme-keys.html"><span class="std std-doc">theme key reference</span></a> lists every palette, dimension and motion key with its
 default, kind and range.</p>
 </section>
 <section id="light-and-dark">
@@ -761,7 +770,8 @@ your own drawing code can pick colors and fonts from the theme that will show th
 too: a <code class="docutils literal notranslate"><span class="pre">card</span></code> in a dark scope gets the dark side’s shadow, a <code class="docutils literal notranslate"><span class="pre">sketch</span></code> scope wobbles only its own shapes.</p></li>
 <li><p><strong>With blocks:</strong> a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block opened inside a document’s life is a scope for what is built in it,
 the same as setting <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> on each of those elements. The block’s elements keep <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> at None; the
-scope is written with the file, so it opens as <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> set.</p></li>
+scope is written with the file, so it opens as <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> set. Setting <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> after the blocks overrides
+them: it counts as newer, so their elements take the document’s new theme.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -1056,8 +1066,8 @@ roles, so an imported document restyles with <code class="docutils literal notra
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ThemeError:</span> <span class="pre">as_role('boxx'):</span> <span class="pre">theme</span> <span class="pre">'default'</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">role</span> <span class="pre">'boxx';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'box'?</span></code></p></td>
 <td><p>a <a class="reference internal" href="#standard-roles">standard role</a>, or add the role to your theme</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">unknown</span> <span class="pre">palette</span> <span class="pre">role</span> <span class="pre">'primaryy'</span></code></p></td>
-<td><p>the palette roles are listed <a class="reference internal" href="#built-in-themes">above</a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">unknown</span> <span class="pre">palette</span> <span class="pre">role</span> <span class="pre">'primaryy';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'primary'?</span></code></p></td>
+<td><p>the palette roles are listed <a class="reference internal" href="#built-in-themes">above</a>; your own colors and <a class="reference internal" href="custom-themes.html#palette-groups"><span class="std std-ref">groups</span></a> are in the theme’s file</p></td>
 </tr>
 </tbody>
 </table>
@@ -1146,7 +1156,7 @@ The <a class="reference internal" href="../reference/theme.html"><span class="st
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

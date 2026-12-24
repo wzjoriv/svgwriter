@@ -531,12 +531,12 @@ A content-sized group without a box still grows by its children's effects.
 ```python
 import svgwriter as svg
 
-def key(label, sizing="visual"):
+def glowing_key(label: str, sizing: svg.types.SizingMode = "visual") -> svg.VStack:
     legend = svg.text(label, font_size=12)
     legend.filter = svg.filters.glow(radius=3)
     return svg.VStack(legend, padding=6, align="center", fill="box", sizing=sizing)
 
-grown, kept = key("A"), key("A", sizing="geometry")
+grown, kept = glowing_key("A"), glowing_key("A", sizing="geometry")
 print(round(grown.bbox.height, 1))                           # 37.4: grown by the glow
 print(round(kept.bbox.height, 1))                            # 25.4: the text and padding only
 
@@ -561,10 +561,10 @@ with `align="baseline"`, as a price and its unit do:
 ```python
 import svgwriter as svg
 
-price = svg.HStack(svg.text("$19", font_size=32, font_weight="bold"),
-                   svg.text("per month", font_size=12).as_role("caption"), gap=6, align="baseline")
-print(price[0].baseline_left.y == price[1].baseline_left.y)
-price
+pricing = svg.HStack(svg.text("$19", font_size=32, font_weight="bold"),
+                     svg.text("per month", font_size=12).as_role("caption"), gap=6, align="baseline")
+print(pricing[0].baseline_left.y == pricing[1].baseline_left.y)
+pricing
 ```
 
 `"baseline"` is for rows only: on a `VStack` it raises a `ValueError` saying to use an `HStack`. A child

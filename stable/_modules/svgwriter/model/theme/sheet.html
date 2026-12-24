@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -500,6 +500,7 @@
     <span class="n">LIGHT_HOSTS</span><span class="p">,</span>
     <span class="n">PAGE_UNIT_RE</span><span class="p">,</span>
     <span class="n">PAINT_PROPERTIES</span><span class="p">,</span>
+    <span class="n">PLAIN_ROLES</span><span class="p">,</span>
     <span class="n">ROLE_ATTRIBUTES</span><span class="p">,</span>
     <span class="n">SHEET_THEME_NAME</span><span class="p">,</span>
     <span class="n">STYLE_ID</span><span class="p">,</span>
@@ -994,7 +995,8 @@
 <span class="sd">    sheet, so a theme that differs from another only in its sizes is found too. Else the current theme, then the</span>
 <span class="sd">    first registered theme that does; otherwise the current theme with the sheet's role styles, named as the sheet</span>
 <span class="sd">    names it (``"document"`` when it does not). A notebook output's sheet counts as well, its ids and classes read</span>
-<span class="sd">    without the output's prefix.</span>
+<span class="sd">    without the output's prefix. The roles writing gives plain content (``ink``, ``lettering``) count as used when</span>
+<span class="sd">    the sheet has them, since a component rebuilt on opening draws its plain text without them.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1031,9 +1033,11 @@
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">css</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="k">if</span> <span class="n">scope</span> <span class="k">else</span> <span class="n">sheet</span><span class="o">.</span><span class="n">css</span>
     <span class="n">named</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SHEET_THEME_KEY</span><span class="p">)</span>
+    <span class="n">plain</span> <span class="o">=</span> <span class="p">{</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">PLAIN_ROLES</span> <span class="k">if</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Theme</span><span class="o">.</span><span class="n">selector</span><span class="p">(</span><span class="n">role</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="se">{{</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">css</span><span class="p">}</span>
     <span class="k">for</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">sheet_families</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">named</span><span class="p">)):</span>
         <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">family</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"light"</span> <span class="k">if</span> <span class="n">family</span><span class="o">.</span><span class="n">is_dark</span> <span class="k">else</span> <span class="s2">"dark"</span><span class="p">)):</span>
-            <span class="n">roles</span> <span class="o">=</span> <span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">scope</span><span class="p">)</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">plain</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">used_roles</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">scope</span><span class="p">))</span>
+            <span class="n">roles</span> <span class="o">=</span> <span class="p">[</span><span class="n">role</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span> <span class="k">if</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">found</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">css</span> <span class="ow">in</span> <span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">roles</span><span class="p">)</span><span class="o">.</span><span class="n">to_css</span><span class="p">(),</span> <span class="n">sheet_css</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">roles</span><span class="p">)):</span>
                 <span class="k">return</span> <span class="n">theme</span>
     <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">ROLE_CLASS_PREFIX</span>
@@ -1189,7 +1193,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

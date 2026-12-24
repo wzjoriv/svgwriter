@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="333" height="169" viewBox="-8.5 -8.5 333 169" version="1.1">
+  <style id="s9b7dc7_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s9b7dc7_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s9b7dc7_role-mockup-screen { fill:#ffffff;stroke:none }</style>
+  <defs>
+    <clipPath id="s9b7dc7_clipPath1">
+      <rect x="8" y="24" width="300" height="120" rx="4"/>
+    </clipPath>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="316" height="152" rx="10" class="s9b7dc7_role-mockup-bezel" style="opacity:0.5" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px" opacity="0.5"/>
+    <g clip-path="url(#s9b7dc7_clipPath1)">
+      <rect x="8" y="24" width="300" height="120" rx="4" class="s9b7dc7_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <g transform="translate(58 24)">
+        <rect x="0" y="0" width="200" height="120" fill="teal"/>
+      </g>
+    </g>
+  </g>
+</svg>

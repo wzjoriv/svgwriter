@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -561,9 +561,9 @@ and shapes you register appear there as well, and editors see each shape’s arg
 <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">callout</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">heart</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">wave</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
-<span class="n">badge</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
-<span class="n">cutout</span> <span class="o">=</span> <span class="n">badge</span> <span class="o">-</span> <span class="n">paths</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">badge</span><span class="p">,</span> <span class="n">cutout</span><span class="p">)</span>
+<span class="n">hexagon</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">cutout</span> <span class="o">=</span> <span class="n">hexagon</span> <span class="o">-</span> <span class="n">paths</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">hexagon</span><span class="p">,</span> <span class="n">cutout</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -634,11 +634,13 @@ registers it under the function’s name (or <code class="docutils literal notra
 that it really returns an element. A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function that owns it,
 built-in shapes included; <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.registry.shape(role=&quot;shape&quot;)</span></code>
 gives the built elements a theme role; <code class="docutils literal notranslate"><span class="pre">role=None</span></code> leaves them unthemed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
     <span class="n">ring</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
     <span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">dot</span><span class="p">)</span>
@@ -652,7 +654,7 @@ gives the built elements a theme role; <code class="docutils literal notranslate
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True g
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function badge at 0x7fa55b06e660&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function badge at 0x7f8dd1d5e840&gt;
 </pre></div>
 </div>
 <p>Follow the conventions of the built-in presets so yours feel the same: position and size as
@@ -2630,7 +2632,7 @@ the crest; sawtooth starts at the trough and ramps up. Defaults to <code class="
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

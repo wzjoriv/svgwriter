@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200.1088" height="41.4882" viewBox="-9.1462 -1.0713 200.1088 41.4882" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.s563f9d_filtered-1{filter:url(#s563f9d_filter1)}</style>
+  <defs>
+    <filter id="s563f9d_filter1" x="-50%" y="-90%" width="200%" height="280%" color-interpolation-filters="sRGB">
+      <feColorMatrix id="s563f9d_feColorMatrix1" in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feOffset id="s563f9d_feOffset1" in="feColorMatrix1-out" dx="-0.531" dy="0" result="feOffset1-out"/>
+      <feColorMatrix id="s563f9d_feColorMatrix2" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="feColorMatrix2-out"/>
+      <feColorMatrix id="s563f9d_feColorMatrix3" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="feColorMatrix3-out"/>
+      <feOffset id="s563f9d_feOffset2" in="feColorMatrix3-out" dx="0.531" dy="0" result="feOffset2-out"/>
+      <feBlend id="s563f9d_feBlend1" in="feOffset1-out" in2="feColorMatrix2-out" mode="screen" result="feBlend1-out"/>
+      <feBlend id="s563f9d_feBlend2" in="feOffset2-out" in2="feBlend1-out" mode="screen" result="feBlend2-out"/>
+      <feGaussianBlur id="s563f9d_feGaussianBlur1" in="feBlend2-out" stdDeviation="1.062" result="feGaussianBlur1-out"/>
+      <feMerge id="s563f9d_feMerge1" result="feMerge1-out">
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="feBlend2-out"/>
+      </feMerge>
+      <feColorMatrix result="feMerge8-out-alpha" in="feMerge1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feFlood id="s563f9d_feFlood1" width="1.062" height="0.531" flood-color="black" flood-opacity="0.3" result="feFlood1-out"/>
+      <feComposite id="s563f9d_feComposite1" width="1.062" height="1.062" in="feFlood1-out" in2="feFlood1-out" operator="over" result="feComposite1-out"/>
+      <feTile id="s563f9d_feTile1" in="feComposite1-out" result="feTile1-out"/>
+      <feComposite id="s563f9d_feComposite2" in="feTile1-out" in2="feMerge8-out-alpha" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feMerge1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" fill="lime" font-size="30" class="s563f9d_filtered-1">GAME OVER</text>
+</svg>

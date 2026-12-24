@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="520" viewBox="0 0 460 520" version="1.1">
+  <style id="s53ea93_svgwriter-theme" type="text/css">.s53ea93_role-lettering { fill:#1f2933 }</style>
+  <rect x="0" y="0" width="460" height="520" rx="16" fill="#f8fafc"/>
+  <text style="font-variation-settings:&quot;wght&quot; 700" font-family="Bahnschrift" font-size="28" transform="translate(17.8125 39.8789)" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 700">Bahnschrift</text>
+  <text fill="#9a3412" font-family="Bahnschrift" font-size="12" transform="translate(19.5898 54.709)">wght 300-700, wdth 75-100</text>
+  <g transform="translate(20 65.1816)">
+    <svg width="420" height="200" viewBox="0 0 420 200">
+      <rect x="0" y="0" width="420" height="200" data-svgwriter-background="true" fill="white"/>
+      <text x="16" y="36" style="font-variation-settings:&quot;wght&quot; 300" font-family="Bahnschrift" font-size="28" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 300">River 300</text>
+      <text x="16" y="72" style="font-variation-settings:&quot;wght&quot; 400" font-family="Bahnschrift" font-size="28" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 400">River 400</text>
+      <text x="16" y="108" style="font-variation-settings:&quot;wght&quot; 500" font-family="Bahnschrift" font-size="28" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 500">River 500</text>
+      <text x="16" y="144" style="font-variation-settings:&quot;wght&quot; 600" font-family="Bahnschrift" font-size="28" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 600">River 600</text>
+      <text x="16" y="180" style="font-variation-settings:&quot;wght&quot; 700" font-family="Bahnschrift" font-size="28" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wght&quot; 700">River 700</text>
+    </svg>
+  </g>
+  <g transform="translate(20 273.1816)">
+    <svg width="420" height="110" viewBox="0 0 420 110">
+      <rect x="0" y="0" width="420" height="110" data-svgwriter-background="true" fill="white"/>
+      <text x="16" y="40" style="font-variation-settings:&quot;wdth&quot; 75, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wdth&quot; 75, &quot;wght&quot; 600">Width 75: the quick brown fox</text>
+      <text x="16" y="84" style="font-variation-settings:&quot;wdth&quot; 100, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" class="s53ea93_role-lettering" fill="#1f2933" font-variation-settings="&quot;wdth&quot; 100, &quot;wght&quot; 600">Width 100: the quick brown fox</text>
+    </svg>
+  </g>
+  <g transform="translate(20 391.1816)">
+    <svg width="420" height="100" viewBox="0 0 420 100">
+      <rect x="0" y="0" width="420" height="100" fill="white"/>
+      <text fill="#7c2d12" font-family="Bahnschrift" font-size="64" transform="translate(110.75 72.7188)"><tspan style="font-variation-settings:&quot;wght&quot; 300" font-variation-settings="&quot;wght&quot; 300">H</tspan><tspan style="font-variation-settings:&quot;wght&quot; 400" font-variation-settings="&quot;wght&quot; 400">E</tspan><tspan style="font-variation-settings:&quot;wght&quot; 500" font-variation-settings="&quot;wght&quot; 500">A</tspan><tspan style="font-variation-settings:&quot;wght&quot; 600" font-variation-settings="&quot;wght&quot; 600">V</tspan><tspan style="font-variation-settings:&quot;wght&quot; 700" font-variation-settings="&quot;wght&quot; 700">Y</tspan></text>
+    </svg>
+  </g>
+</svg>

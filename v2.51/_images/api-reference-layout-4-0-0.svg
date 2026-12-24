@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="197.1225" viewBox="-38 -8 77.1094 76" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s898370_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s898370_role-surface { fill:#f4f6f8;stroke:none }
+.s898370_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <path d="M0 8 A8 8 0 0 1 8 0 L23.1094 0 A8 8 0 0 1 31.1094 8 L31.1094 27.2 A8 8 0 0 1 23.1094 35.2 L8 35.2 A8 8 0 0 1 0 27.2 L0 27.2 L-30 60 L0 17.8672 Z" class="s898370_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;}" svgwriter:hash="ed4d9c08fca24e18">
+      <text><tspan x="0" y="15.1469">Hi</tspan></text>
+    </g>
+  </g>
+</svg>

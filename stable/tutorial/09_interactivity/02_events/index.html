@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -513,7 +513,7 @@ label lets the pointer through (<code class="docutils literal notranslate"><span
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-126.svg"><img alt="Figure 1 of Events" class="align-center" src="../../../_images/03-126.svg" style="width: 260px;" />
+<a class="reference internal image-reference" href="../../../_images/03-125.svg"><img alt="Figure 1 of Events" class="align-center" src="../../../_images/03-125.svg" style="width: 260px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">animate.on(event,</span> <span class="pre">element)</span></code> starts an animation when something happens to <em>element</em>, instead of at a
 time: the lamp brightens when “On” is clicked and dims when “Off” is. Neither needs a script: the saved SVG
@@ -534,7 +534,7 @@ adds bundles of your own.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['hover', 'button', 'highlight']
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['hover', 'button', 'highlight', 'elevate', 'brighten', 'underline', 'halo', 'reveal', 'lift', 'zoom', 'tilt', 'scrub']
 </pre></div>
 </div>
 <p>A picture cannot be clicked, so to check the panel in Python, tell <code class="docutils literal notranslate"><span class="pre">doc.at</span></code> what the viewer did.
@@ -545,7 +545,7 @@ click the lamp is dim; with the pointer resting on “On” the button shows its
           <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="n">on</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="s2">"mousemove"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)]),</span>
           <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="n">on</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]),</span>
           <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="n">on</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">off</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])]</span>
-<span class="nb">print</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"lamp"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">frame</span><span class="p">[</span><span class="s2">"lamp"</span><span class="p">]</span><span class="o">.</span><span class="n">opacity</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">])</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -610,7 +610,7 @@ sliders and buttons beside a drawing.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

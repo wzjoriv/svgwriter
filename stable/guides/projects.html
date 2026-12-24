@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -779,7 +779,8 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <p>Still formats such as PDF and PNG show a page or scene once its animations (and a scene’s clock) have
 ended; <code class="docutils literal notranslate"><span class="pre">png</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">seconds</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">}</span></code> shows the start instead. SVG, GIF and PowerPoint keep the animations.</p>
 <p>Two outputs exist for sets of files. <code class="docutils literal notranslate"><span class="pre">sprite</span></code> writes every page as a <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> of one
-<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.sprite.svg</span></code>, each named by its page’s key, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.sprite.svg</span></code>, each named by its page’s key, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>. The key names only the symbol:
+each page’s own SVG keeps the ids it drew.
 <code class="docutils literal notranslate"><span class="pre">webmanifest</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.webmanifest</span></code>, listing the build’s PNG and SVG files as web app icons, with
 <code class="docutils literal notranslate"><span class="pre">theme_color</span></code> and <code class="docutils literal notranslate"><span class="pre">background_color</span></code> from the theme’s <code class="docutils literal notranslate"><span class="pre">primary</span></code> and <code class="docutils literal notranslate"><span class="pre">background</span></code>; keys in
 <code class="docutils literal notranslate"><span class="pre">[outputs]</span> <span class="pre">webmanifest</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> replace any default.</p>
@@ -1139,7 +1140,7 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

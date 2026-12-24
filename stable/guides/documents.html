@@ -199,7 +199,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -535,11 +535,12 @@ block ends:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sa1a4ab_svgwriter-theme" type="text/css">.sa1a4ab_role-lettering { fill:#1f2933 }</style>
   <a xlink:href="https://example.com">
     <circle cx="30" cy="30" r="20" fill="gold"/>
   </a>
-  <text transform="translate(58.6875 35.4258)">Docs</text>
+  <text transform="translate(58.6875 35.4258)" class="sa1a4ab_role-lettering" fill="#1f2933">Docs</text>
 </svg>
 </div></figure>
 </section>
@@ -569,7 +570,7 @@ unless the call passes its own. Blocks nest and merge with the inner one winning
 the outer ones. Groups, links, definitions (gradients, filters) and elements made with <code class="docutils literal notranslate"><span class="pre">svg.rect(...)</span></code> are left
 alone. <code class="docutils literal notranslate"><span class="pre">svg.types.StyleKeywords</span></code> types a shared style, so a checker verifies its keys:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">look</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StyleKeywords</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="o">**</span><span class="n">look</span><span class="p">):</span>
+<span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="o">**</span><span class="n">look</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>                        <span class="c1"># tomato, black outline</span>
     <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">):</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>                      <span class="c1"># navy, black outline</span>
@@ -1032,13 +1033,14 @@ Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps th
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="sans-serif">
-  <rect id="s6af731_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s819b74_svgwriter-theme" type="text/css">.s819b74_role-lettering { fill:#1f2933 }</style>
+  <rect id="s819b74_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
   <a xlink:href="https://example.com">
-    <text x="10" y="30">Docs</text>
+    <text x="10" y="30" class="s819b74_role-lettering" fill="#1f2933">Docs</text>
   </a>
-  <a xlink:href="#s6af731_rect1">
-    <text x="10" y="70">Jump</text>
+  <a xlink:href="#s819b74_rect1">
+    <text x="10" y="70" class="s819b74_role-lettering" fill="#1f2933">Jump</text>
   </a>
 </svg>
 </div></figure>
@@ -1053,15 +1055,16 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="sans-serif">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sdf900e_svgwriter-theme" type="text/css">.sdf900e_role-lettering { fill:#1f2933 }</style>
   <a xlink:href="https://example.org">
-    <rect id="s58d332_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+    <rect id="sdf900e_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
   </a>
   <a xlink:href="https://example.com">
-    <text x="10" y="30">Docs</text>
+    <text x="10" y="30" class="sdf900e_role-lettering" fill="#1f2933">Docs</text>
   </a>
-  <a xlink:href="#s58d332_rect1">
-    <text x="10" y="70">Jump</text>
+  <a xlink:href="#sdf900e_rect1">
+    <text x="10" y="70" class="sdf900e_role-lettering" fill="#1f2933">Jump</text>
   </a>
   <rect x="10" y="80" width="60" height="15" fill="gold"/>
 </svg>
@@ -1160,7 +1163,7 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

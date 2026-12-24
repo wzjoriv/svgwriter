@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="126.5863" viewBox="-8 -8 88.7932 56.2" version="1.1">
+  <style id="s181782_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s181782_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s181782_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }
+.s181782_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s181782_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <g>
+      <circle cx="8.05" cy="8.05" r="8.05" class="s181782_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="8.05" cy="8.05" r="3.92" class="s181782_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif"/>
+      <text x="23.8" y="12.95" style="font-size:14px" class="s181782_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Monthly</text>
+    </g>
+    <g transform="translate(0 24.1)">
+      <circle cx="8.05" cy="8.05" r="7.55" class="s181782_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+      <text x="23.8" y="12.95" style="font-size:14px" class="s181782_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Yearly</text>
+    </g>
+  </g>
+</svg>

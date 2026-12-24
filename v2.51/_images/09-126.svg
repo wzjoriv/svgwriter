@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="276" viewBox="0 0 812 276" version="1.1">
+  <style id="s32b221_svgwriter-hover" type="text/css">#s32b221_on:hover { fill:#1d4ed8 !important;stroke:#93c5fd !important;stroke-width:3 !important } #s32b221_off:hover { opacity:0.85 !important } #s32b221_on:hover { fill:#1d4ed8 !important;stroke:#93c5fd !important;stroke-width:3 !important } #s32b221_off:hover { opacity:0.85 !important } #s32b221_on:hover { fill:#1d4ed8 !important;stroke:#93c5fd !important;stroke-width:3 !important } #s32b221_off:hover { opacity:0.85 !important } #s32b221_on:hover { fill:#1d4ed8 !important;stroke:#93c5fd !important;stroke-width:3 !important } #s32b221_off:hover { opacity:0.85 !important }</style>
+  <g>
+    <svg x="0" y="0" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+      <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect id="s32b221_on" x="24" y="22" width="96" height="36" rx="10" fill="#2563eb"/>
+      <rect id="s32b221_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+      <circle id="s32b221_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="0.25" transform="translate(190 65)"/>
+    </svg>
+    <svg x="276" y="0" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+      <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect id="s32b221_on" x="24" y="22" width="96" height="36" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
+      <rect id="s32b221_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+      <circle id="s32b221_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="0.25" transform="translate(190 65)"/>
+    </svg>
+    <svg x="552" y="0" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+      <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect id="s32b221_on" x="24" y="22" width="96" height="36" rx="10" fill="#2563eb"/>
+      <rect id="s32b221_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+      <circle id="s32b221_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="1" transform="translate(190 65)"/>
+    </svg>
+    <svg x="0" y="146" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+      <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect id="s32b221_on" x="24" y="22" width="96" height="36" rx="10" fill="#2563eb"/>
+      <rect id="s32b221_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+      <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+      <circle id="s32b221_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="0.25" transform="translate(190 65)"/>
+    </svg>
+  </g>
+</svg>

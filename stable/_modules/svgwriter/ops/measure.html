@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -534,7 +534,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    BBox</span>
-<span class="sd">        The smallest axis-aligned box around the outline.</span>
+<span class="sd">        The smallest axis-aligned box around the outline; :attr:`BBox.empty` at the origin for an empty one.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -542,8 +542,12 @@
 <span class="sd">    &gt;&gt;&gt; box = exact_bbox("M0 0 L10 20")</span>
 <span class="sd">    &gt;&gt;&gt; (box.width, box.height)</span>
 <span class="sd">    (10.0, 20.0)</span>
+<span class="sd">    &gt;&gt;&gt; exact_bbox("").empty</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">_skia_path</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">countPoints</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">BBox</span><span class="o">.</span><span class="n">empty_at</span><span class="p">()</span>
     <span class="n">rect</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">computeTightBounds</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="n">rect</span><span class="o">.</span><span class="n">left</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">top</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">rect</span><span class="o">.</span><span class="n">height</span><span class="p">())</span></div>
 
@@ -1005,7 +1009,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

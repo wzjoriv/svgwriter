@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="265" height="361" viewBox="-12.5 -12.5 265 361" version="1.1" font-family="sans-serif">
+  <style id="svgwriter-theme" type="text/css">.role-card { fill:#ffffff;stroke:#d6d8dc;stroke-width:1px }
+.role-surface { fill:#ffffff;stroke:none }
+.role-line { fill:none;stroke:#0f766e;stroke-width:2px }
+.role-filter-shadow { flood-color:#1e293b;flood-opacity:0.2 }
+.role-text { fill:#1e293b;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }
+.role-title { fill:#0f766e;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:22px;font-weight:700 }
+.role-caption { fill:#565e6c;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.role-fine { font-size:8.5px }</style>
+  <defs>
+    <linearGradient id="linearGradient1" x1="0.25" y1="0.067" x2="0.75" y2="0.933">
+      <stop offset="0" stop-color="#f8eed4"/>
+      <stop offset="0.22" stop-color="#856615"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#c8981f"/>
+      <stop offset="0.72" stop-color="#eed492"/>
+      <stop offset="1" stop-color="#59440e"/>
+    </linearGradient>
+    <linearGradient id="linearGradient2" x1="0.1464" y1="0.1464" x2="0.8536" y2="0.8536">
+      <stop offset="0" stop-color="#4cdbe3"/>
+      <stop offset="0.1667" stop-color="#86caff"/>
+      <stop offset="0.3333" stop-color="#d0b2ff"/>
+      <stop offset="0.5" stop-color="#ffa3cf"/>
+      <stop offset="0.6667" stop-color="#ffa988"/>
+      <stop offset="0.8333" stop-color="#e2c162"/>
+      <stop offset="1" stop-color="#9ad78c"/>
+    </linearGradient>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="feFlood2" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(3 3)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]}],&quot;padding&quot;:15.0,&quot;width&quot;:234.0,&quot;height&quot;:330.0,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient1\&quot; x1=\&quot;0.25\&quot; y1=\&quot;0.067\&quot; x2=\&quot;0.75\&quot; y2=\&quot;0.933\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#f8eed4\&quot;/&gt;&lt;stop offset=\&quot;0.22\&quot; stop-color=\&quot;#856615\&quot;/&gt;&lt;stop offset=\&quot;0.45\&quot; stop-color=\&quot;#ffffff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#c8981f\&quot;/&gt;&lt;stop offset=\&quot;0.72\&quot; stop-color=\&quot;#eed492\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#59440e\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;stroke_width&quot;:7,&quot;corner_radius&quot;:13.0,&quot;shadow&quot;:&quot;card&quot;,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;stroke:url(#linearGradient1);stroke-width:7&quot;}}}" svgwriter:hash="523960f0c622055e">
+    <rect x="0" y="0" width="234" height="330" rx="13" class="role-card role-surface" style="stroke:url(#linearGradient1);stroke-width:7" filter="url(#filter1)"/>
+    <g transform="translate(15 15)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9317d60086fb144e">
+      <text style="fill:#1e293b;font-weight:bold" class="role-title" transform="translate(0 21.3125)">Whale</text>
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <g transform="translate(136.48 3.6548)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,9]},&quot;fill&quot;:{&quot;$color&quot;:[0.48627450980392156,0.22745098039215686,0.9294117647058824,0.14],&quot;name&quot;:null},&quot;corner_radius&quot;:10}" svgwriter:hash="9caba1c729d7a05b">
+        <rect x="0" y="0" width="67.52" height="19.3096" rx="10" fill-opacity="0.14" fill="#7c3aed"/>
+        <g transform="translate(9 3)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b10db44c1c79954d">
+          <g transform="translate(0 1.1548) scale(0.4583)">
+            <rect x="0" y="0" width="24" height="24" fill="none"/>
+            <path d="M2 8 C4.1221 4.6667 4.8779 4.6667 7 8 C9.1221 11.3333 9.8779 11.3333 12 8 C14.1221 4.6667 14.8779 4.6667 17 8 C19.1221 11.3333 19.8779 11.3333 22 8" style="fill:none;stroke:#7c3aed;stroke-linecap:round;stroke-width:2.6" class="role-line"/>
+            <path d="M2 15 C4.1221 11.6667 4.8779 11.6667 7 15 C9.1221 18.3333 9.8779 18.3333 12 15 C14.1221 11.6667 14.8779 11.6667 17 15 C19.1221 18.3333 19.8779 18.3333 22 15" style="fill:none;stroke:#7c3aed;stroke-linecap:round;stroke-width:2.6" class="role-line"/>
+          </g>
+          <text style="fill:#7c3aed;font-weight:600" class="role-caption" transform="translate(15 10.6562)">Ocean</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(15 50.6191)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:204,&quot;height&quot;:130.56,&quot;fill&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient2\&quot; x1=\&quot;0.1464\&quot; y1=\&quot;0.1464\&quot; x2=\&quot;0.8536\&quot; y2=\&quot;0.8536\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#4cdbe3\&quot;/&gt;&lt;stop offset=\&quot;0.1667\&quot; stop-color=\&quot;#86caff\&quot;/&gt;&lt;stop offset=\&quot;0.3333\&quot; stop-color=\&quot;#d0b2ff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#ffa3cf\&quot;/&gt;&lt;stop offset=\&quot;0.6667\&quot; stop-color=\&quot;#ffa988\&quot;/&gt;&lt;stop offset=\&quot;0.8333\&quot; stop-color=\&quot;#e2c162\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#9ad78c\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;opacity&quot;:0.55}}}" svgwriter:hash="9025178e066bf310">
+      <rect x="0" y="0" width="204" height="130.56" rx="10" fill="url(#linearGradient2)" opacity="0.55"/>
+      <g transform="translate(47.1648 10.4448) scale(0.9139)">
+        <rect x="0" y="0" width="120" height="120" fill="none"/>
+        <path d="M73.2311 49.4902 Q74.7997 50.5108 76.2037 51.6427 L96.6594 65.016 Q96.6703 64.9974 96.6815 64.9789 Q96.7578 64.8528 96.848 64.7374 Q96.8752 64.7025 96.9037 64.6686 Q96.9322 64.6347 96.9619 64.6018 Q96.9917 64.569 97.0227 64.5371 Q97.0536 64.5052 97.0859 64.4743 Q97.1181 64.4435 97.1515 64.4137 Q97.185 64.3838 97.2196 64.355 Q97.2543 64.3262 97.2902 64.2984 Q97.326 64.2706 97.3631 64.2439 Q97.5936 63.8165 97.8691 63.3793 Q98.1447 62.9422 98.4627 62.4994 Q98.7807 62.0567 99.138 61.6126 Q99.4953 61.1685 99.8886 60.7275 Q100.2818 60.2864 100.7072 59.8525 Q101.1325 59.4187 101.5859 58.9962 Q102.0392 58.5738 102.5162 58.1668 Q102.9932 57.7599 103.4892 57.3724 Q104.4822 56.5965 105.5223 55.9203 Q106.5624 55.2441 107.6097 54.6935 Q108.657 54.1429 109.6713 53.739 Q110.6856 53.3351 111.6279 53.0934 Q112.5703 52.8517 113.4044 52.7815 Q114.2386 52.7113 114.9326 52.8153 Q115.6266 52.9194 116.1538 53.1936 Q116.6809 53.4678 117.021 53.9017 Q117.3598 54.3367 117.4983 54.9145 Q117.6368 55.4924 117.5699 56.1909 Q117.5029 56.8895 117.233 57.6819 Q116.9631 58.4743 116.5006 59.3302 Q116.0382 60.186 115.4009 61.0725 Q114.7636 61.9589 113.976 62.8419 Q113.1883 63.7249 112.2806 64.5705 Q111.3728 65.4162 110.3798 66.192 Q110.296 66.2575 110.2117 66.3223 Q110.1274 66.3872 110.0427 66.4514 Q109.958 66.5156 109.8729 66.5792 Q109.7877 66.6428 109.7022 66.7057 Q109.6167 66.7686 109.5308 66.8308 Q109.4449 66.893 109.3586 66.9545 Q109.2724 67.016 109.1858 67.0768 Q109.0992 67.1376 109.0124 67.1976 Q109.0994 67.2578 109.1861 67.3187 Q109.2728 67.3795 109.3592 67.4411 Q109.4456 67.5027 109.5317 67.5651 Q109.6177 67.6274 109.7034 67.6904 Q109.7891 67.7534 109.8744 67.8171 Q109.9597 67.8807 110.0445 67.9451 Q110.1294 68.0094 110.2138 68.0744 Q110.2982 68.1394 110.3822 68.205 Q111.2248 68.8633 112.0079 69.5736 Q112.7911 70.284 113.493 71.0267 Q114.195 71.7693 114.7963 72.5238 Q115.3977 73.2783 115.8817 74.0236 Q116.3657 74.7689 116.719 75.4844 Q117.0723 76.1998 117.2851 76.8657 Q117.4979 77.5315 117.5643 78.1293 Q117.6307 78.727 117.5489 79.2401 Q117.5343 79.3312 117.5151 79.4193 Q117.4959 79.5074 117.4721 79.5926 Q117.4482 79.6777 117.4198 79.7597 Q117.3913 79.8417 117.3582 79.9205 Q117.3251 79.9993 117.2875 80.0749 Q117.2499 80.1505 117.2077 80.2228 Q117.1655 80.295 117.1188 80.3639 Q117.0722 80.4328 117.021 80.4983 Q116.9699 80.5637 116.9143 80.6257 Q116.8588 80.6877 116.7989 80.7461 Q116.7389 80.8045 116.6747 80.8593 Q116.6105 80.9141 116.542 80.9652 Q116.4735 81.0164 116.4008 81.0639 Q116.3281 81.1113 116.2513 81.1551 Q116.1745 81.1988 116.0936 81.2387 Q116.0127 81.2787 115.9279 81.3148 Q115.4499 81.5184 114.8538 81.5986 Q114.2578 81.6787 113.5602 81.6334 Q112.8627 81.588 112.083 81.4182 Q111.3033 81.2485 110.463 80.9592 Q109.6228 80.6698 108.7452 80.2689 Q107.8677 79.8679 106.9773 79.3665 Q106.0868 78.865 105.2081 78.277 Q104.3294 77.689 103.4868 77.0307 Q102.9901 76.6426 102.5124 76.235 Q102.0348 75.8275 101.5808 75.4044 Q101.1269 74.9813 100.7011 74.5467 Q100.2752 74.1122 99.8816 73.6705 Q99.488 73.2287 99.1304 72.784 Q98.7728 72.3392 98.4548 71.8959 Q98.1367 71.4525 97.8611 71.0148 Q97.5856 70.577 97.3554 70.1492 Q97.3189 70.1228 97.2836 70.0953 Q97.2484 70.0679 97.2142 70.0395 Q97.1801 70.011 97.1472 69.9816 Q97.1143 69.9521 97.0826 69.9217 Q97.0508 69.8913 97.0203 69.8599 Q97.0175 69.857 97.0148 69.8542 L78.5803 86.2443 Q78.4409 86.3813 78.2992 86.517 Q78.1575 86.6528 78.0135 86.7874 Q77.8695 86.922 77.7232 87.0553 Q77.5769 87.1887 77.4283 87.3208 Q77.2797 87.4529 77.1288 87.5838 Q76.978 87.7146 76.8249 87.8442 Q76.6718 87.9738 76.5165 88.102 Q76.3612 88.2303 76.2037 88.3573 Q74.7997 89.4892 73.231 90.5098 Q71.6624 91.5303 69.947 92.4278 Q68.2317 93.3252 66.3893 94.0893 Q64.5468 94.8535 62.5984 95.4755 Q60.6499 96.0976 58.6177 96.5704 Q56.5855 97.0433 54.4928 97.3616 Q52.4001 97.6799 50.2708 97.84 Q48.1415 98 46 98 Q42.0603 98 38.1964 97.462 Q34.3324 96.924 30.6927 95.8686 Q27.0529 94.8133 23.7772 93.2811 Q20.5015 91.749 17.7157 89.799 Q14.93 87.849 12.7412 85.556 Q10.5525 83.263 9.0448 80.7151 Q7.5372 78.1673 6.7686 75.4625 Q6 72.7578 6 70 Q6 67.2422 6.7686 64.5375 Q7.5372 61.8327 9.0448 59.2849 Q10.5525 56.737 12.7412 54.444 Q14.93 52.151 17.7157 50.201 Q20.5015 48.251 23.7772 46.7188 Q27.0529 45.1867 30.6927 44.1314 Q34.3324 43.076 38.1964 42.538 Q42.0603 42 46 42 Q48.1415 42 50.2708 42.1601 Q52.4001 42.3201 54.4928 42.6384 Q56.5855 42.9567 58.6177 43.4296 Q60.6499 43.9024 62.5984 44.5245 Q64.5468 45.1465 66.3893 45.9107 Q68.2317 46.6748 69.9471 47.5723 Q71.6624 48.4697 73.2311 49.4902 Z" fill="#3b82f6"/>
+        <path d="M13.3414 86.1672 Q15.5913 87.6104 18.1372 88.8011 Q21.4129 90.3333 25.0527 91.3886 Q28.6924 92.444 32.5564 92.982 Q36.4203 93.52 40.36 93.52 Q42.5015 93.52 44.6308 93.3599 Q46.7601 93.1999 48.8528 92.8816 Q50.9455 92.5633 52.9777 92.0904 Q55.0099 91.6176 56.9584 90.9955 Q58.9068 90.3735 60.7493 89.6093 Q62.5917 88.8452 64.307 87.9478 Q66.0224 87.0503 67.591 86.0298 Q69.1597 85.0092 70.5637 83.8773 Q70.7212 83.7503 70.8765 83.622 Q71.0318 83.4938 71.1849 83.3642 Q71.338 83.2346 71.4888 83.1038 Q71.6397 82.9729 71.7883 82.8408 Q71.9369 82.7087 72.0832 82.5753 Q72.2295 82.4419 72.3735 82.3074 Q72.5175 82.1728 72.6592 82.037 Q72.8009 81.9013 72.9403 81.7643 L93.8462 63.1768 L100 67.2 L78.5803 86.2443 Q78.4409 86.3813 78.2992 86.517 Q78.1575 86.6528 78.0135 86.7874 Q77.8695 86.922 77.7232 87.0553 Q77.5769 87.1887 77.4283 87.3208 Q77.2797 87.4529 77.1288 87.5838 Q76.978 87.7146 76.8249 87.8442 Q76.6718 87.9738 76.5165 88.102 Q76.3612 88.2303 76.2037 88.3573 Q74.7997 89.4892 73.231 90.5098 Q71.6624 91.5303 69.947 92.4278 Q68.2317 93.3252 66.3893 94.0893 Q64.5468 94.8535 62.5984 95.4755 Q60.6499 96.0976 58.6177 96.5704 Q56.5855 97.0433 54.4928 97.3616 Q52.4001 97.6799 50.2708 97.84 Q48.1415 98 46 98 Q42.0603 98 38.1964 97.462 Q34.3324 96.924 30.6927 95.8686 Q27.0529 94.8133 23.7772 93.2811 Q20.5015 91.749 17.7157 89.799 Q15.305 88.1115 13.3414 86.1672 Z" fill="#1d4ed8" fill-opacity="0.25"/>
+        <path d="M72.432 91.0157 Q71.0765 91.8511 69.619 92.5975 Q68.1615 93.344 66.6139 93.9955 Q65.0662 94.647 63.441 95.1982 Q61.8158 95.7494 60.1262 96.1958 Q58.4367 96.6423 56.6965 96.9803 Q54.9563 97.3183 53.1797 97.5453 Q51.4031 97.7722 49.6045 97.8861 Q47.8059 98 46 98 Q43.9341 98 41.8792 97.851 Q39.8243 97.702 37.8022 97.4057 Q35.7802 97.1093 33.8125 96.6687 Q31.8448 96.2281 29.9525 95.6479 Q28.0601 95.0677 26.2632 94.3542 Q24.4663 93.6406 22.784 92.8013 Q21.1017 91.962 19.5518 91.0058 Q18.002 90.0496 16.6011 88.9867 Q17.8952 88.5583 19.2901 88.1752 Q20.6851 87.7921 22.1692 87.4576 Q23.6533 87.1231 25.2142 86.84 Q26.7751 86.5568 28.3996 86.3274 Q30.0242 86.098 31.6989 85.9242 Q33.3736 85.7505 35.0843 85.6338 Q36.7951 85.5172 38.5276 85.4586 Q40.2602 85.4 42 85.4 Q44.2081 85.4 46.4014 85.4942 Q48.5947 85.5885 50.7436 85.7757 Q52.8925 85.9628 54.9681 86.2405 Q57.0436 86.5181 59.018 86.8824 Q60.9923 87.2467 62.8388 87.6929 Q64.6853 88.139 66.3791 88.6609 Q68.0729 89.1829 69.5913 89.7735 Q71.1096 90.3642 72.432 91.0157 Z" fill="#bfdbfe"/>
+        <path d="M27.9863 95 Q27.1141 94.692 26.2632 94.3542 Q25.1253 93.9023 24.0334 93.4 L67.9666 93.4 Q67.2991 93.7071 66.6139 93.9955 Q65.34 94.5317 64.0136 95 L27.9863 95 Z" fill="#3b82f6" fill-opacity="0.25"/>
+        <circle cx="26" cy="68.6" r="4" fill="#1e293b"/>
+        <path d="M33.0892 77.7786 Q32.8541 77.8549 32.6162 77.9219 Q32.3783 77.9889 32.138 78.0465 Q31.8977 78.1042 31.6553 78.1523 Q31.4129 78.2005 31.1688 78.2391 Q30.9247 78.2777 30.6792 78.3067 Q30.4338 78.3357 30.1874 78.3551 Q29.941 78.3745 29.6941 78.3842 Q29.4471 78.3939 29.2 78.3939 Q28.4571 78.3939 27.7193 78.3066 Q26.9815 78.2193 26.2591 78.0459 Q25.5368 77.8725 24.8397 77.6154 Q24.1427 77.3583 23.4807 77.0211 Q22.8188 76.6839 22.201 76.2712 Q21.5833 75.8585 21.0183 75.3761 Q20.4533 74.8937 19.9489 74.3482 Q19.4445 73.8028 19.0077 73.2018" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+        <rect x="0" y="0" width="5" height="12.6" rx="2.5" transform="translate(32.8014 28.4201)" fill="#93c5fd"/>
+        <circle cx="28.3014" cy="28.4201" r="5" fill="#93c5fd"/>
+        <circle cx="28.3014" cy="28.4201" r="5" fill="#93c5fd" transform="translate(14)"/>
+      </g>
+    </g>
+    <g transform="translate(15 190.1791)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;gap&quot;:4}" svgwriter:hash="888838f456330955">
+      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2fb206d56cd5d23e">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="704f2f00b61f40a4">
+          <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">speed</text>
+        </g>
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="810640ed804ac4e4">
+          <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
+          <rect x="0" y="0" width="71.4" height="8" rx="4" fill="#7c3aed"/>
+        </g>
+      </g>
+      <g transform="translate(0 18.5195)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="310098991b080459">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="f9176bfaa6fb6fb0">
+          <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">size</text>
+        </g>
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="297acdbbd191184d">
+          <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
+          <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#7c3aed"/>
+        </g>
+      </g>
+      <g transform="translate(0 37.0391)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f3da17667f8267d4">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="4a6b59b09cff044e">
+          <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">smarts</text>
+        </g>
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="c4fe40866b1f95c6">
+          <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
+          <rect x="0" y="0" width="114.24" height="8" rx="4" fill="#7c3aed"/>
+        </g>
+      </g>
+    </g>
+    <rect x="0" y="0" width="204" height="1" fill="#dbe2ea" transform="translate(15 250.7377)"/>
+    <g style="font-style:italic" class="role-caption" transform="translate(15 260.7377)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:204,&quot;text&quot;:&quot;A blue whale's heart weighs about as much as a piano.&quot;,&quot;max_lines&quot;:2,&quot;line_height&quot;:1.4,&quot;text_fill&quot;:&quot;#64748b&quot;}" svgwriter:hash="5a26c8cd783213b1">
+      <text fill="#64748b"><tspan x="0" y="11.7015">A blue whale's heart weighs about as</tspan><tspan x="0" y="27.1015">much as a piano.</tspan></text>
+    </g>
+    <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+    <g transform="translate(15 309.5377)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ce83eace05bdcd31">
+      <text style="letter-spacing:1px;fill:#64748b;font-weight:700" class="role-fine" transform="translate(0 7.6948)">LEGENDARY</text>
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <text style="fill:#64748b;font-weight:600" class="role-fine" transform="translate(182.7292 7.6948)">08/10</text>
+    </g>
+  </g>
+</svg>

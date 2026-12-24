@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="157.0977" height="88.5938" viewBox="0 0 157.0977 88.5938" version="1.1">
-  <style id="s1b19cc_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s1b19cc_role-surface { fill:#f4f6f8;stroke:none }
-.s1b19cc_role-accent { fill:#fbbf24;stroke:none }
-.s1b19cc_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
-.s1b19cc_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="146.0703" height="87.2812" viewBox="0 0 146.0703 87.2812" version="1.1">
+  <style id="sc50f27_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sc50f27_role-surface { fill:#f4f6f8;stroke:none }
+.sc50f27_role-accent { fill:#fbbf24;stroke:none }
+.sc50f27_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
+.sc50f27_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
   <g>
-    <rect x="0" y="0" width="157.0977" height="88.5938" rx="12" class="s1b19cc_role-surface" fill="#f4f6f8" stroke="none"/>
-    <text style="font-size:16px" class="s1b19cc_role-title" transform="translate(16 30.8516)" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="700">Storage</text>
-    <text style="font-size:12px" class="s1b19cc_role-caption" transform="translate(16 53.7637)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">42 GB of 64 GB used</text>
-    <rect x="0" y="0" width="125.0977" height="8" rx="4" class="s1b19cc_role-accent" transform="translate(16 64.5938)" fill="#fbbf24" stroke="none"/>
+    <rect x="0" y="0" width="146.0703" height="87.2812" rx="12" class="sc50f27_role-surface" fill="#f4f6f8" stroke="none"/>
+    <text style="font-size:16px" class="sc50f27_role-title" transform="translate(16 30.4844)" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="700">Storage</text>
+    <text style="font-size:12px" class="sc50f27_role-caption" transform="translate(16 52.7383)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">42 GB of 64 GB used</text>
+    <rect x="0" y="0" width="114.0703" height="8" rx="4" class="sc50f27_role-accent" transform="translate(16 63.2812)" fill="#fbbf24" stroke="none"/>
   </g>
 </svg>

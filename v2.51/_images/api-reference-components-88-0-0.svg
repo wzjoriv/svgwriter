@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="205.624" height="24" viewBox="-8 -8 205.624 24" version="1.1">
+  <style id="sf894f3_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sf894f3_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sf894f3_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.sf894f3_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g>
+    <rect x="0" y="0" width="160" height="8" rx="4" class="sf894f3_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
+    <rect x="0" y="0" width="120" height="8" rx="4" class="sf894f3_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <text x="168" y="7.85" style="font-size:11px" class="sf894f3_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0">75%</text>
+  </g>
+</svg>

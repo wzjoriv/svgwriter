@@ -18,8 +18,8 @@ import svgwriter as svg
 WIDTH, HEIGHT = 300, 184
 NAVY, GOLD, CORAL, TEAL = "#14213d", "#fca311", "#ff6b6b", "#2ec4b6"
 
-doc = svg.Document(WIDTH, HEIGHT)
-doc.rect(0, 0, WIDTH, HEIGHT, rx=16, fill=NAVY)
+doc = svg.Document(WIDTH, HEIGHT, background=NAVY)
+doc.background.rx = 16
 ring = doc.circle(80, 90, 52, fill="none", stroke=GOLD, stroke_width=6, stroke_linecap="round")
 ring.animate.draw(1.2, begin=0.2)
 doc

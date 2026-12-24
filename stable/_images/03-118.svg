@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="320" height="120" viewBox="0 0 320 120" version="1.1">
   <defs>
-    <marker id="s94d5ff_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="saf967c_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10" fill="#334155"/>
     </marker>
-    <marker id="s94d5ff_marker2" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#334155"/>
-    </marker>
-    <marker id="s94d5ff_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <circle cx="5" cy="5" r="5" fill="#334155"/>
-    </marker>
   </defs>
-  <rect x="0" y="0" width="300" height="80" fill="#f8fafc"/>
-  <line x1="20" y1="40" x2="140" y2="40" marker-end="url(#s94d5ff_marker1)" stroke="#334155" stroke-width="2"/>
-  <line x1="160" y1="40" x2="280" y2="40" marker-end="url(#s94d5ff_marker2)" marker-start="url(#s94d5ff_marker3)" stroke="#334155" stroke-width="2"/>
+  <rect x="0" y="0" width="320" height="120" fill="#f8fafc"/>
+  <rect id="saf967c_rect1" x="20" y="40" width="70" height="40" rx="8" fill="#bae6fd"/>
+  <circle id="saf967c_circle1" cx="250" cy="60" r="24" fill="#fde68a"/>
+  <path d="M90 60 L226 60" marker-end="url(#saf967c_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#saf967c_rect1" inkscape:connection-end="#saf967c_circle1"/>
 </svg>

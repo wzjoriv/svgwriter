@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="112.8229" viewBox="-8 -4.3318 156.8627 88.4886" version="1.1">
+  <style id="s738303_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s738303_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s738303_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s738303_role-ui-success-ink { fill:#1a5939;stroke:none;color:#1a5939;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <text x="0" y="13.3" style="font-size:14px" class="s738303_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Revenue</text>
+    <text x="0" y="50.295" style="font-size:30.1px;font-weight:bold" class="s738303_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30.099999999999998" font-weight="bold">$48.2k</text>
+    <g class="s738303_role-ui-success-ink" fill="#1a5939" stroke="none" color="#1a5939" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+      <path d="M0 75.11 L6.65 64.47 L13.3 75.11 Z"/>
+      <text x="18.2" y="76.02" font-size="14" font-weight="bold">+12%</text>
+    </g>
+    <text x="59.2963" y="76.02" style="font-size:14px" class="s738303_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">vs last month</text>
+  </g>
+</svg>

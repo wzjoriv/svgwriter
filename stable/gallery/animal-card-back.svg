@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" id="back" width="264" height="360" viewBox="-12 -12 264 360" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="264" height="360" viewBox="-12 -12 264 360" version="1.1" font-family="sans-serif">
   <defs>
     <clipPath id="clipPath1">
       <rect x="0" y="0" width="240" height="336" rx="16" fill="#1f2a5a"/>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -519,8 +519,8 @@ with an 800-unit document. An image shows itself, like any element.</p>
 <h2>A word filled with a photo<a class="headerlink" href="#a-word-filled-with-a-photo" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">image.pixels</span> <span class="pre">&amp;</span> <span class="pre">shape</span></code> keeps the pixels inside the shape. The shape can be anything you can draw, here bold
 text, centered on the photo, so the city shows only through the letters.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">BOLD</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"font_family"</span><span class="p">:</span> <span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">,</span> <span class="s2">"font_weight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">}</span>
-<span class="n">word</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"TOKYO"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="o">**</span><span class="n">BOLD</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
+<span class="n">word</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"TOKYO"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
 <span class="n">word</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">city</span><span class="o">.</span><span class="n">center</span>
 
 <span class="n">filled</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">)</span>
@@ -537,7 +537,7 @@ text, centered on the photo, so the city shows only through the letters.</p>
 <p><code class="docutils literal notranslate"><span class="pre">-</span></code> cuts the text out of the mountain, and <code class="docutils literal notranslate"><span class="pre">|</span></code> lays what is left over the city, so the city shows through
 the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">mountain</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="n">ROWS</span><span class="p">])</span><span class="o">.</span><span class="n">pixels</span>
-<span class="n">title</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"FUJI"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">210</span><span class="p">,</span> <span class="o">**</span><span class="n">BOLD</span><span class="p">)</span>
+<span class="n">title</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"FUJI"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">210</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
 <span class="n">title</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">city</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>
 <span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">)</span>
 <span class="n">poster</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">((</span><span class="n">sky</span> <span class="o">-</span> <span class="n">title</span><span class="p">)</span> <span class="o">|</span> <span class="n">city</span><span class="o">.</span><span class="n">pixels</span><span class="p">)</span>
@@ -669,7 +669,7 @@ single batch.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

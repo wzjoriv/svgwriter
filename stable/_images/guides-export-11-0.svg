@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="200mm" height="100mm" viewBox="0 0 200 100" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="200mm" height="100mm" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s176912_svgwriter-theme" type="text/css">.s176912_role-lettering { fill:#1f2933 }</style>
   <g inkscape:groupmode="layer" inkscape:label="Cut">
     <rect x="10" y="10" width="300" height="200" fill="none" stroke="red"/>
   </g>
   <g inkscape:groupmode="layer" inkscape:label="Engrave">
-    <text x="40" y="120" font-size="48">Hello</text>
+    <text x="40" y="120" font-size="48" class="s176912_role-lettering" fill="#1f2933">Hello</text>
   </g>
   <g inkscape:groupmode="layer" inkscape:label="Guides" style="display:none" display="none">
     <rect x="0" y="0" width="755" height="377" fill="none" stroke="#ccc"/>

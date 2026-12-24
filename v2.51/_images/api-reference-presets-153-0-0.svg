@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="98.7892" viewBox="-8.7631 -1.8636 92.4548 45.6676" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.sb39bb6_filtered-1{filter:url(#sb39bb6_filter1)}</style>
+  <style id="sb39bb6_svgwriter-theme" type="text/css">.sb39bb6_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="sb39bb6_filter1" x="-0.2755" y="-0.9" width="1.551" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sb39bb6_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
+      <feOffset id="sb39bb6_feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
+      <feFlood id="sb39bb6_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sb39bb6_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sb39bb6_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="sb39bb6_filtered-1">NEW</text>
+</svg>

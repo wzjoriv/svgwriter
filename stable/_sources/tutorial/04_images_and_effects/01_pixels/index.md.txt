@@ -89,7 +89,7 @@ labeled = tile.on_grid(label) | tile
 def row(*results: svg.Pixels) -> svg.Document:
     """Pixel results in a row on a dark strip: the first 12 units in from its corner, each next 12 units right."""
     strip = svg.Document(len(results) * (TILE + 12) + 12, TILE + 24)
-    frame = strip.rect(0, 0, strip.root.width, strip.root.height, fill="#111827")
+    frame = strip.rect(0, 0, strip.view_box.width, strip.view_box.height, fill="#111827")
     previous = None
     for result in results:
         shown = strip.add(svg.Image(result))

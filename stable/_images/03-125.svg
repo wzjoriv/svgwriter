@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" version="1.1">
-  <style id="sf425cf_svgwriter-theme" type="text/css">.sf425cf_role-shape { fill:#0f766e;stroke:none }</style>
-  <g transform="translate(60 60)">
-    <circle cx="0" cy="0" r="20" fill="white" stroke="#2563eb" stroke-width="3.3333"/>
-    <polygon points="0,-10 2.6124,-3.5956 9.5106,-3.0902 4.2269,1.3734 5.8779,8.0902 0,4.4444 -5.8779,8.0902 -4.2269,1.3734 -9.5106,-3.0902 -2.6124,-3.5956" style="fill:#2563eb" class="sf425cf_role-shape" fill="#2563eb" stroke="none"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="130" viewBox="0 0 260 130" version="1.1">
+  <rect x="0" y="0" width="260" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect id="s8e6190_on" x="24" y="22" width="96" height="36" rx="10" fill="#2563eb"/>
+  <rect id="s8e6190_off" x="24" y="72" width="96" height="36" rx="10" fill="#64748b"/>
+  <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(61.4922 45.7305)">On</text>
+  <text pointer-events="none" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(60.8125 95.7305)">Off</text>
+  <circle id="s8e6190_lamp" cx="0" cy="0" r="30" fill="#facc15" stroke="#a16207" stroke-width="2" opacity="0.25" transform="translate(190 65)"/>
 </svg>

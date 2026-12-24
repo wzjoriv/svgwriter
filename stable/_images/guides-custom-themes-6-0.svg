@@ -1,20 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="110" viewBox="0 0 260 110" version="1.1">
-  <style type="text/css">.s30da98_filtered-1{filter:url(#s30da98_filter1)}</style>
-  <style id="s30da98_svgwriter-theme" type="text/css">.s30da98_role-background { fill:#ffffff;stroke:none }
-.s30da98_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
-.s30da98_role-badge { fill:#fbbf24 }</style>
-  <defs>
-    <filter id="s30da98_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s30da98_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
-      <feFlood id="s30da98_feFlood1" flood-color="#fbbf24" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="s30da98_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect x="0" y="0" width="260" height="110" data-svgwriter-background="true" class="s30da98_role-background" fill="#ffffff" stroke="none"/>
-  <text x="20" y="44" class="s30da98_role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Results</text>
-  <circle cx="200" cy="70" r="16" class="s30da98_role-badge s30da98_filtered-1" fill="#fbbf24"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="176.7168" height="103" viewBox="-0.5 -0.5 176.7168 103" version="1.1">
+  <style id="s7b9ba6_svgwriter-theme" type="text/css" svgwriter:sheet-theme="roomy">.s7b9ba6_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
+.s7b9ba6_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+/* theme scopes */
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-scope { fill:#1f2933;color:#1f2933 }
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s7b9ba6_theme-default.s7b9ba6_theme-default.s7b9ba6_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <g>
+    <g class="s7b9ba6_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="162.8594" height="49" rx="12" class="s7b9ba6_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+      <text x="14" y="29.4" xml:space="preserve"><tspan class="s7b9ba6_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">print</tspan><tspan class="s7b9ba6_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan><tspan class="s7b9ba6_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">'rounder'</tspan><tspan class="s7b9ba6_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(0 57)" svgwriter:theme="default" class="s7b9ba6_role-scope s7b9ba6_theme-default" fill="#1f2933" color="#1f2933" svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;print('as before')&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="eca446a3bd319e54">
+    <g class="s7b9ba6_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="175.7168" height="45" rx="6" class="s7b9ba6_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+      <text x="12" y="27.4" xml:space="preserve"><tspan class="s7b9ba6_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">print</tspan><tspan class="s7b9ba6_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan><tspan class="s7b9ba6_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">'as before'</tspan><tspan class="s7b9ba6_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan></text>
+    </g>
+  </g>
 </svg>

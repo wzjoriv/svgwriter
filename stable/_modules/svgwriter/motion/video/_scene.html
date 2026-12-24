@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -541,8 +541,9 @@
 <span class="sd">        :data:`~svgwriter.sizes`); it sets `width` and `height`. Default None.</span>
 <span class="sd">    fps : float</span>
 <span class="sd">        Frames per second. Default 30.0.</span>
-<span class="sd">    duration : float or None</span>
-<span class="sd">        Seconds to render. Default None, the end of the SMIL animations.</span>
+<span class="sd">    duration : float</span>
+<span class="sd">        Seconds to render. Default 0: until the SMIL animations end. A scene may also set it per instance</span>
+<span class="sd">        (``self.duration = 4 / speed`` in ``__init__``).</span>
 <span class="sd">    loop : bool</span>
 <span class="sd">        Repeat forever once baked into SMIL (a saved ``.svg`` or ``.html``, :meth:`bake`, a notebook), for a</span>
 <span class="sd">        scene whose motion ends where it starts. Default False.</span>
@@ -600,7 +601,7 @@
     <span class="n">height</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">SCENE_HEIGHT</span>
     <span class="n">size</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">fps</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_FPS</span>
-    <span class="n">duration</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">loop</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">renderer</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">SCENE_RENDERER</span>
     <span class="n">theme</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -784,7 +785,7 @@
 <span class="sd">        &gt;&gt;&gt; [(f.width, f.height) for f in Blank().frames(fps=2)]</span>
 <span class="sd">        [(8, 6), (8, 6)]</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">document_frames</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span>
+        <span class="k">return</span> <span class="n">document_frames</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
                                <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="p">(),</span> <span class="n">update</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">)</span></div>
 
 
@@ -915,7 +916,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

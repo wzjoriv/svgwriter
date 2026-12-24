@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="140" viewBox="0 0 420 140" version="1.1" font-family="sans-serif">
-  <style id="s8c5c69_svgwriter-theme" type="text/css">.s8c5c69_role-background { fill:#ffffff;stroke:none }
-.s8c5c69_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s8c5c69_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="140" viewBox="0 0 420 140" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s410878_svgwriter-theme" type="text/css">.s410878_role-background { fill:#ffffff;stroke:none }
+.s410878_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s410878_role-lettering { fill:#1f2933 }
+.s410878_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
 /* theme scopes */
-.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
-.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-title { fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
-  <rect x="0" y="0" width="420" height="140" data-svgwriter-background="true" class="s8c5c69_role-background" fill="#ffffff" stroke="none"/>
+.s410878_theme-default-dark.s410878_theme-default-dark.s410878_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.s410878_theme-default-dark.s410878_theme-default-dark.s410878_role-lettering { fill:#e5e7eb }
+.s410878_theme-default-dark.s410878_theme-default-dark.s410878_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s410878_theme-default-dark.s410878_theme-default-dark.s410878_role-title { fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="420" height="140" data-svgwriter-background="true" class="s410878_role-background" fill="#ffffff" stroke="none"/>
   <g>
-    <rect x="16" y="16" width="180" height="108" rx="10" class="s8c5c69_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <text x="32" y="56" class="s8c5c69_role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Day</text>
-    <text x="32" y="96">plain text</text>
+    <rect x="16" y="16" width="180" height="108" rx="10" class="s410878_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text x="32" y="56" class="s410878_role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Day</text>
+    <text x="32" y="96" class="s410878_role-lettering" fill="#1f2933">plain text</text>
   </g>
-  <g svgwriter:color-scheme="dark" class="s8c5c69_role-scope s8c5c69_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
-    <rect x="224" y="16" width="180" height="108" rx="10" class="s8c5c69_role-box s8c5c69_theme-default-dark" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
-    <text x="240" y="56" class="s8c5c69_role-title s8c5c69_theme-default-dark" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Night</text>
-    <text x="240" y="96">plain text</text>
+  <g svgwriter:color-scheme="dark" class="s410878_role-scope s410878_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="224" y="16" width="180" height="108" rx="10" class="s410878_role-box s410878_theme-default-dark" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <text x="240" y="56" class="s410878_role-title s410878_theme-default-dark" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Night</text>
+    <text x="240" y="96" class="s410878_role-lettering s410878_theme-default-dark" fill="#e5e7eb">plain text</text>
   </g>
 </svg>

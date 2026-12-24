@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1441,7 +1441,7 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place, each
 <dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline.</p>
+<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline; <code class="xref py py-attr docutils literal notranslate"><span class="pre">BBox.empty</span></code> at the origin for an empty one.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -1449,6 +1449,8 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place, each
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">exact_bbox</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(10.0, 20.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exact_bbox</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">empty</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2442,8 +2444,10 @@ the first installed family wins.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The characters to outline.</p></li>
 <li><p><strong>role</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A theme role whose font sets the text, as <a class="reference internal" href="#svgwriter.ops.text_width" title="svgwriter.ops.text_width"><code class="xref py py-func docutils literal notranslate"><span class="pre">text_width()</span></code></a> reads it. Defaults to None (no role).</p></li>
-<li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The theme <em>role</em> resolves in. Defaults to None, the theme in effect.</p></li>
-<li><p><strong>font_family</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Family name or comma-separated fallback list. Defaults to None: the role’s, else “sans-serif”.</p></li>
+<li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The theme <em>role</em> resolves in, and whose <code class="docutils literal notranslate"><span class="pre">fonts.family</span></code> sets text without <em>role</em> or <em>font_family</em>.
+Defaults to None, the theme in effect.</p></li>
+<li><p><strong>font_family</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Family name or comma-separated fallback list. Defaults to None: the role’s, else the theme’s
+<code class="docutils literal notranslate"><span class="pre">fonts.family</span></code>, as plain text draws in.</p></li>
 <li><p><strong>font_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Font size in user units. Defaults to None: the role’s, else 16.0.</p></li>
 <li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Baseline position of the anchor point. Defaults to 0.0.</p></li>
 <li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Baseline position of the anchor point. Defaults to 0.0.</p></li>
@@ -2465,10 +2469,7 @@ Defaults to None (none).</p></li>
 <dd class="field-even"><p><em>PathData</em> – The combined outline of all glyphs.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>theme</em> is given without <em>role</em>.</p></li>
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If the theme has no such role.</p></li>
-</ul>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If the theme has no such role.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -2503,8 +2504,10 @@ Defaults to None (none).</p></li>
 <li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The characters to measure.</p></li>
 <li><p><strong>role</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A theme role whose font sets the text (<code class="docutils literal notranslate"><span class="pre">&quot;chart.tick&quot;</span></code>): its family, size, weight and style, and the
 theme’s body text font for what the role leaves unset. Defaults to None (no role).</p></li>
-<li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The theme <em>role</em> resolves in. Defaults to None, the theme in effect (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current()</span></code>).</p></li>
-<li><p><strong>font_family</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Family name or comma-separated fallback list. Defaults to None: the role’s, else “sans-serif”.</p></li>
+<li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The theme <em>role</em> resolves in, and whose <code class="docutils literal notranslate"><span class="pre">fonts.family</span></code> sets text without <em>role</em> or <em>font_family</em>.
+Defaults to None, the theme in effect (<code class="xref py py-meth docutils literal notranslate"><span class="pre">Theme.current()</span></code>).</p></li>
+<li><p><strong>font_family</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Family name or comma-separated fallback list. Defaults to None: the role’s, else the theme’s
+<code class="docutils literal notranslate"><span class="pre">fonts.family</span></code>, as plain text draws in.</p></li>
 <li><p><strong>font_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Font size in user units. Defaults to None: the role’s, else 16.0.</p></li>
 <li><p><strong>font_weight</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>{&quot;normal&quot;</em><em>, </em><em>&quot;bold&quot;}</em><em>, </em><em>optional</em>) – Font weight. Defaults to None: the role’s, else “normal”.</p></li>
 <li><p><strong>font_style</strong> (<em>{&quot;normal&quot;</em><em>, </em><em>&quot;italic&quot;</em><em>, </em><em>&quot;oblique&quot;}</em><em>, </em><em>optional</em>) – Font style; <code class="docutils literal notranslate"><span class="pre">&quot;italic&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;oblique&quot;</span></code> use the slanted face. Defaults to None: the role’s, else
@@ -2524,10 +2527,7 @@ Defaults to None (none).</p></li>
 the same as <code class="docutils literal notranslate"><span class="pre">svg.Text(text,</span> <span class="pre">...)</span></code> with these properties lays out, spacing included.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>theme</em> is given without <em>role</em>.</p></li>
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If the theme has no such role.</p></li>
-</ul>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.ThemeError" title="svgwriter.errors.ThemeError"><strong>ThemeError</strong></a> – If the theme has no such role.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -2547,7 +2547,8 @@ tick font in bold.</p>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AV"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">text_width</span><span class="p">(</span><span class="s2">"AV"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">text_width</span><span class="p">(</span><span class="s2">"office"</span><span class="p">,</span> <span class="n">font_variant_ligatures</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">text_width</span><span class="p">(</span><span class="s2">"office"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text_width</span><span class="p">(</span><span class="s2">"office"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"DejaVu Sans"</span><span class="p">,</span> <span class="n">font_variant_ligatures</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">text_width</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="s2">"office"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"DejaVu Sans"</span><span class="p">)</span>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"a b"</span><span class="p">,</span> <span class="n">letter_spacing</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">word_spacing</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="n">text_width</span><span class="p">(</span><span class="s2">"a b"</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">9.0</span>
@@ -3227,7 +3228,7 @@ the whole files.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -553,8 +553,8 @@ slice meets the rim.</p>
     <span class="k">return</span> <span class="n">CX</span> <span class="o">+</span> <span class="n">R</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">CY</span> <span class="o">+</span> <span class="n">R</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 
 
-<span class="n">pie</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>
-<span class="n">pie</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">pie</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">pie</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">rx</span> <span class="o">=</span> <span class="mi">16</span>
 <span class="n">slices</span> <span class="o">=</span> <span class="n">pie</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
 <span class="n">start</span> <span class="o">=</span> <span class="mf">0.0</span>
 <span class="k">for</span> <span class="n">share</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">SHARES</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
@@ -658,7 +658,7 @@ of the pie, each 18 units under the one before, with its name 8 units to its rig
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

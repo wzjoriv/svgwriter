@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -550,7 +550,7 @@ need more than a line.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">.sprite.svg</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>; opening one gives its first icon, <code class="docutils literal notranslate"><span class="pre">open_all</span></code> every icon (<code class="docutils literal notranslate"><span class="pre">page=</span></code> picks one), each with its <code class="docutils literal notranslate"><span class="pre">id</span></code>; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain <code class="docutils literal notranslate"><span class="pre">.svg</span></code> opens as the SVG sheet</p></td>
+<td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code> or <code class="docutils literal notranslate"><span class="pre">names=</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code>; an id inside a symbol that another symbol already uses is renamed, its references with it; opening one gives its first icon, <code class="docutils literal notranslate"><span class="pre">open_all</span></code> every icon (<code class="docutils literal notranslate"><span class="pre">page=</span></code> picks one), each with its <code class="docutils literal notranslate"><span class="pre">id</span></code>; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain <code class="docutils literal notranslate"><span class="pre">.svg</span></code> opens as the SVG sheet</p></td>
 </tr>
 <tr class="row-odd"><td><p>PNG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code> <code class="docutils literal notranslate"><span class="pre">.apng</span></code></p></td>
@@ -790,11 +790,12 @@ groups and counts it. Here a PNG drops a hover state and a link:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
-  <style id="s695b50_svgwriter-hover" type="text/css">#s695b50_rect1:hover { fill:gold !important }</style>
-  <rect id="s695b50_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="se26da2_svgwriter-hover" type="text/css">#se26da2_rect1:hover { fill:gold !important }</style>
+  <style id="se26da2_svgwriter-theme" type="text/css">.se26da2_role-lettering { fill:#1f2933 }</style>
+  <rect id="se26da2_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
   <a xlink:href="https://example.com" transform="translate(68.8516 34.7476)">
-    <text font-size="14">Docs</text>
+    <text font-size="14" class="se26da2_role-lettering" fill="#1f2933">Docs</text>
   </a>
 </svg>
 </div></figure>
@@ -810,11 +811,12 @@ A loss that is there by design can be named instead, so the warning keeps report
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
-  <style id="s695b50_svgwriter-hover" type="text/css">#s695b50_rect1:hover { fill:gold !important }</style>
-  <rect id="s695b50_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="se26da2_svgwriter-hover" type="text/css">#se26da2_rect1:hover { fill:gold !important }</style>
+  <style id="se26da2_svgwriter-theme" type="text/css">.se26da2_role-lettering { fill:#1f2933 }</style>
+  <rect id="se26da2_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
   <a xlink:href="https://example.com" transform="translate(68.8516 34.7476)">
-    <text font-size="14">Docs</text>
+    <text font-size="14" class="se26da2_role-lettering" fill="#1f2933">Docs</text>
   </a>
 </svg>
 </div></figure>
@@ -918,7 +920,7 @@ names the same per format with <code class="docutils literal notranslate"><span 
 <span class="nb">print</span><span class="p">(</span><span class="n">small</span><span class="p">[:</span><span class="mi">90</span><span class="p">])</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>369 -&gt; 302 characters
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>512 -&gt; 442 characters
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80" versi
 </pre></div>
 </div>
@@ -1053,7 +1055,9 @@ bytes instead), and <code class="docutils literal notranslate"><span class="pre"
 </figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
-(<code class="docutils literal notranslate"><span class="pre">svg.Document.save_all(icons,</span> <span class="pre">&quot;icons.sprite.svg&quot;)</span></code>) holds one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> per drawing, named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>.
+(<code class="docutils literal notranslate"><span class="pre">svg.Document.save_all(icons,</span> <span class="pre">&quot;icons.sprite.svg&quot;)</span></code>) holds one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> per drawing, named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>
+or by <code class="docutils literal notranslate"><span class="pre">names=[&quot;home&quot;,</span> <span class="pre">...]</span></code>. Every id in it is unique: an id inside one icon that a symbol’s name or another
+icon uses becomes <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;-2</span></code>, and the <code class="docutils literal notranslate"><span class="pre">url(#...)</span></code>, <code class="docutils literal notranslate"><span class="pre">href</span></code>, timing and <code class="docutils literal notranslate"><span class="pre">aria-*</span></code> references inside that icon follow.
 Saving one document to a multi-page format writes a single page; the other formats hold one drawing and
 raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a list, naming the formats that take several. <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> reads one page (<code class="docutils literal notranslate"><span class="pre">page=</span></code>,
 <code class="docutils literal notranslate"><span class="pre">slide=</span></code> for PowerPoint, <code class="docutils literal notranslate"><span class="pre">sheet=</span></code> for Excel) and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> reads every page, or wraps a
@@ -1803,7 +1807,7 @@ class line’s every keyword.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

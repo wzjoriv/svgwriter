@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -591,7 +591,7 @@ each part crossfades into the next.</p>
     <span class="n">theme</span> <span class="o">=</span> <span class="n">THEME</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">title_card</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw_title</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagram</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw_diagram</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">outro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw_outro</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
@@ -752,8 +752,7 @@ nothing is copied or encoded until you save one with <code class="docutils liter
 <p><code class="docutils literal notranslate"><span class="pre">doc.video(...)</span></code> places footage that plays: in a browser the saved SVG or HTML page runs it with the
 playback controls asked for, PowerPoint gets it as a movie, and a picture of the page shows the poster,
 the frame at <code class="docutils literal notranslate"><span class="pre">time</span></code>. Here the explainer plays on a page with its title beside it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">220</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">THEME</span><span class="p">)</span>
-<span class="n">page</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">220</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">COLORS</span><span class="o">.</span><span class="n">surface</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">220</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">THEME</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
 <span class="n">player</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">video</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">controls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
 <span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Sine waves"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">110</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">26</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
 <span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A 30-second explainer"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">138</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"subtitle"</span><span class="p">)</span>
@@ -851,7 +850,7 @@ an animated title.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

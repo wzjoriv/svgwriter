@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.50.0</span>
+  <span class="sidebar-versions-label">2.51.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -487,6 +487,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">measured_box</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">WIREFRAME_BOUNDS_DASH</span><span class="p">,</span>
     <span class="n">WIREFRAME_COLOR</span><span class="p">,</span>
@@ -551,7 +552,7 @@
     <span class="n">width</span> <span class="o">=</span> <span class="n">stroke_width</span>
     <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">view</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"viewBox"</span><span class="p">)</span> <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"svg"</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="n">view</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">local_bbox</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">view</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">measured_box</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">local_bbox</span><span class="p">)</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"local_bbox"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">sides</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)]</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[]</span>
         <span class="n">width</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">sides</span><span class="p">)</span> <span class="o">/</span> <span class="n">WIREFRAME_WIDTH_SHARE</span> <span class="k">if</span> <span class="n">sides</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">sides</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">WIREFRAME_WIDTH</span>
     <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">()):</span>
@@ -580,7 +581,7 @@
             <span class="n">element</span><span class="o">.</span><span class="n">style</span> <span class="o">=</span> <span class="n">style</span>
             <span class="n">parent</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">parent</span>
             <span class="k">if</span> <span class="n">bounds</span> <span class="ow">and</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"text"</span> <span class="ow">and</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parent</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_DEFINITIONS</span><span class="p">:</span>
-                <span class="n">found</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="s2">"bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">found</span> <span class="o">=</span> <span class="n">measured_box</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="s2">"bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
                 <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">box</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">stroke</span><span class="p">,</span>
                                <span class="n">stroke_width</span><span class="o">=</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="n">WIREFRAME_BOUNDS_DASH</span><span class="p">)</span>
@@ -632,7 +633,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=43e19987"></script>
+</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
