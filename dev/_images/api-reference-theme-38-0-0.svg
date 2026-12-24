@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1">
-  <style id="se3ce2e_svgwriter-theme" type="text/css">.se3ce2e_role-dot { fill:#b45309;stroke:#99f6e4;stroke-width:1px }</style>
-  <circle cx="5" cy="5" r="2" class="se3ce2e_role-dot" fill="#b45309" stroke="#99f6e4" stroke-width="1px"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40" version="1.1">
+  <style type="text/css">.sd6afa3_filtered-1{filter:url(#sd6afa3_filter1)}</style>
+  <style id="sd6afa3_svgwriter-theme" type="text/css">.sd6afa3_role-title { fill:#eae7dc;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <defs>
+    <filter id="sd6afa3_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sd6afa3_feGaussianBlur1" in="SourceAlpha" stdDeviation="6" result="feGaussianBlur1-out"/>
+      <feFlood id="sd6afa3_feFlood1" flood-color="#eae7dc" flood-opacity="0.22" result="feFlood1-out"/>
+      <feComposite id="sd6afa3_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="5" y="30" class="sd6afa3_role-title sd6afa3_filtered-1" fill="#eae7dc" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Hi</text>
 </svg>

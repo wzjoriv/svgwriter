@@ -72,6 +72,49 @@ doc
 Prefer `replace` on a built-in theme when you want its look with a few changes: a variant saves as the few
 lines it changes, while a theme built directly is [written in full](#theme-files).
 
+## Palette groups
+
+A palette can hold colors of its own next to the standard ones, and group a family of them. In a file, a
+table under `[palette]` is a group: `[palette.tiger]` with `base`, `shade` and `light` gives the colors
+`tiger.base`, `tiger.shade` and `tiger.light`. Groups nest (`[palette.tiger.eye]` gives `tiger.eye.base`).
+The dotted name works wherever a palette name does: `palette["tiger.shade"]`, references and expressions
+(`{palette.tiger.shade}`), and paint names such as a layout's box `stroke` or an interaction's hover
+`fill`. Attributes walk the groups: `palette.tiger` is a `PaletteGroup`, a mapping of the group's colors by
+the names inside it, so `palette.tiger.shade` is one color and a function can take the whole family.
+
+```python
+import svgwriter as svg
+
+cat = svg.Theme.from_toml("""
+[palette.tiger]
+base = "#ff9a2e"
+shade = "=darken({palette.tiger}, 0.08)"
+light = "#ffd8a8"
+
+[roles.tiger]
+fill = "{palette.tiger}"
+stroke = "{palette.tiger.shade}"
+stroke-width = 4
+""")
+tiger = cat.palette.tiger
+print(cat.palette["tiger.light"], tiger.shade, list(tiger))
+doc = svg.Document(160, 80, theme=cat)
+face = doc.circle(40, 40, 30).as_role("tiger")
+doc.circle(0, 0, 14, fill=tiger.light).right_of(face, gap=20)
+doc
+```
+
+A group's own color is its `base`: `palette["tiger"]`, `{palette.tiger}` and the paint name `"tiger"` all give
+`tiger.base`. TOML cannot hold both `tiger = "#ff9a2e"` and a `[palette.tiger]` table, and this way a color can
+grow into a group without renaming anything that uses it. Keys and iteration give the full names
+(`"tiger.base"`); flat names such as `tiger_shade` keep working as before.
+
+In Python a group is a nested mapping, the same as the dotted names: `palette={"tiger": {"base": "#ff9a2e",
+"shade": "#f07f1a"}}`. Variants merge groups key by key, so `replace(palette={"tiger": {"light": "#fff4e6"}})`
+changes one color and keeps the rest; a color given for a group's name sets its `base`, and None for a group's
+name takes the whole group back from the theme it extends (or drops it). Files that `extends` another and
+`[dark.palette.tiger]` tables merge the same way, and `to_toml` writes groups back as `[palette.tiger]` tables.
+
 ## Expressions
 
 An expression starts with `=`, like a spreadsheet formula: `"=readable({palette.primary})"`,
@@ -390,6 +433,12 @@ Roles can be written nested. In a role's mapping, a key whose value is itself a 
 (`man.head` below); every other key is style. `effect`, `path_effect` and a `fill` or `stroke` gradient or
 pattern are style even though their values are mappings.
 
+Five keys are reserved for that reason and cannot name a child role: `effect`, `path-effect` (also spelled
+`path_effect`), `fill` and `stroke`. A table under one of them holds that key's options, so it must name what
+it is: `name` for an effect or a path effect, `gradient` or `pattern` for a paint. A table that names neither
+reads like a child role, and the error says so: `roles.box.fill: this table has no gradient or pattern key, so
+it looks like a child role; ...`. Give such a child another name (`box.fill_area`).
+
 A dotted role inherits from each parent the theme has: `man.head` takes `man`'s style, then its own on top,
 and `man.head.smile` takes both, so the nearest value wins at any depth. A parent written with only child
 roles adds no role of its own. The dotted spelling (`"man.head": {...}`) means the same and inherits the same
@@ -522,10 +571,11 @@ fill = "{palette.primary}"
 fill = "{palette.accent}"
 ```
 
-A file may also hold a `label`, a [`[motion]`](#motion) and a [`[dimensions]`](#dimensions) table and a
-[`dark`](themes.md#light-and-dark) entry, and roles may give
-`effect`, `path-effect`, `fill` and `stroke` as inline tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python element
-cannot be saved).
+A file may also hold a `label`, a [`[motion]`](#motion) and a [`[dimensions]`](#dimensions) table, a
+[`dark`](themes.md#light-and-dark) entry, [palette groups](#palette-groups) and
+[tables of your own](#tables-of-your-own), and roles may give `effect`, `path-effect`, `fill` and `stroke` as
+inline tables (`fill = {gradient = "theme"}`); saving writes them back the same way (a paint given as a Python
+element cannot be saved).
 
 Values are text (colors, CSS, references or `=` expressions), numbers, or color arrays: `[r, g, b]` or
 `[r, g, b, a]`, either all floats from 0 to 1 or all integers from 0 to 255 (a mix is an error). Font
@@ -574,6 +624,49 @@ primary = "#38bdf8"   # sky blue
 print(night.replace(palette={"accent": "{palette.primary}"}).to_toml())
 ```
 
+## Tables of your own
+
+A theme file is a nested table, and it can carry tables the theme does not know: the page size of a project, a
+brand's names, the settings of your own components. Any table besides `[palette]`, `[fonts]`, `[roles]`,
+`[motion]`, `[dimensions]`, `[dark]` and `[light]`, and any top-level key besides `name`, `label` and
+`extends`, is kept as data of your own in `theme.data`. Keys are dotted as references write them, and
+attributes walk the tables, so `[frame] size = "20in"` reads as `theme.data.frame.size` or
+`theme.data["frame.size"]`; `theme.data.frame` is the view of that one table. Keeping them on `theme.data`
+keeps them apart from the theme's own names: a table called `palette`, `keys` or `replace` cannot happen.
+
+Values are text, numbers, `true` or `false`, and lists of them. Text that is a number with a length unit
+(`"20in"`, `"4mm"`, `"1.5em"`) gives an `svg.Length`, usable wherever a length is. References fill in and `=`
+expressions are worked out as in the rest of the file, and roles, dimensions and expressions reference your
+keys by their names, `{frame.size}`, a length counting as its user units:
+
+```python
+import svgwriter as svg
+
+poster = svg.Theme.from_toml("""
+[frame]
+width = "4in"
+height = "={frame.width} / 2"
+title = "Spring sale"
+
+[roles.headline]
+font-size = "={frame.width} / 12"
+fill = "{palette.primary}"
+""")
+frame = poster.data.frame
+print(repr(frame.width), frame.height, poster.style("headline")["font-size"])
+doc = svg.Document(frame.width.to_user_units(), frame.height, theme=poster)
+doc.rect(0, 0, doc.width, doc.height).as_role("box")
+doc.text(frame.title, x=24, y=60).as_role("headline")
+doc
+```
+
+`replace(data={"frame": {"width": "6in"}})` changes keys of a variant, flat or nested, None unsetting a key or a
+whole table; files that `extends` another merge them key by key, both sides of a theme share them (a `[dark]`
+table holds no tables of your own), and `to_toml` writes them back. `theme.keys()` and `theme.explain(key)`
+list them too. A table named close to a known one, such as `[pallete]`, `[role]` or `[dimension]`, is most
+likely a typo, so reading it warns with the name it looks like (`[pallete] is read as a table of your own;
+did you mean 'palette'?`), and `svg.Theme.check` reports it.
+
 ## Font families are checked
 
 When a document is written, the font families its text roles use are checked against registered fonts
@@ -586,9 +679,9 @@ PNG and embedded in PDF; for SVG, `doc.embed_fonts()` writes it into the file (s
 ## Errors and safety
 
 Reading a theme file stops at its first problem. `svg.Theme.check(path)`, or `svgwriter theme check FILE` on
-the command line, reports every problem at once, one line per key: invalid TOML, unknown keys with the closest
-names, values of the wrong kind or out of range with the column of the expression, cycles, and the keys that
-use a broken key:
+the command line, reports every problem at once, one line per key: invalid TOML, unknown keys of a known table
+and tables of your own named like a known one, with the closest names, values of the wrong kind or out of range
+with the column of the expression, cycles, and the keys that use a broken key:
 
 ```python
 import svgwriter as svg
