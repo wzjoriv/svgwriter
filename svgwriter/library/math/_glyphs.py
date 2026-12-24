@@ -133,7 +133,7 @@ def _pieces(node: Any, x: float, y: float) -> list[PlacedGlyph]:
     """The glyphs a Ziamath glyph node draws at *x*, *y*: itself (a composite glyph is one glyph of the font), or the pieces of an assembly."""
     glyph = node.glyph
     font = str(glyph.font.info.filename)
-    color = str(node.style.mathcolor) if node.style.mathcolor else None
+    color = str(node.style.mathcolor) if node.style.mathcolor and str(node.style.mathcolor) != "black" else None
     parts = getattr(glyph, "glyphs", None) if hasattr(glyph, "offsets") else None
     if parts is None:
         if not glyph.operators:

@@ -17,6 +17,8 @@ from ..._internal._constants import (
     DVISVGM,
     ENGINES,
     ENVIRONMENT_RE,
+    EQUATION_ROLE,
+    EQUATION_SIZE,
     ID_REFERENCE_RE,
     LATEX,
     LATEX_SOURCE,
@@ -49,7 +51,7 @@ if TYPE_CHECKING:
 __all__ = ["asciimath", "available_engines", "latex", "mathml"]
 
 
-def latex(source: str, *, display: bool = False, preamble: str = "", engine: str = "auto",
+def latex(source: str, *, display: bool = False, size: float | None = None, preamble: str = "", engine: str = "auto",
           as_text: bool = False) -> Equation:
     r"""A LaTeX formula or snippet as an equation group.
 
@@ -65,6 +67,9 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
         when it already contains ``$`` or ``\begin``.
     display : bool, optional
         Typeset math in display style. Defaults to False.
+    size : float, optional
+        The text size to match, as a text's ``font_size`` in user units: ``size=20`` sits beside
+        ``svg.text(..., font_size=20)``. Defaults to None, size 10.
     preamble : str, optional
         Extra preamble lines (``\usepackage{...}``), TeX only. Defaults to "".
     engine : {"auto", "tex", "ziamath", "mathtext"}, optional
@@ -81,8 +86,9 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     Returns
     -------
     Equation
-        The equation in points with the baseline near y = 0; place it with
-        ``place`` or ``align``. Its ``data-latex`` and ``data-math-size``
+        The equation with the start of its baseline at its origin; place it with ``place`` or
+        ``align``, or on a line of text with ``right_of(label, align="baseline")``. It has the theme
+        role ``text``, so it takes the theme's text color unless given a ``fill``. Its ``data-latex`` and ``data-math-size``
         attributes keep the source and font size, so PowerPoint and Word
         exports write an editable equation instead; a ``<title>`` and an
         ``aria-label`` carry the source for screen readers.
@@ -92,7 +98,8 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     DiagramToolError
         If ``latex`` or ``dvisvgm`` is missing or the source does not compile.
     ValueError
-        For an unknown engine, or ``as_text`` with an engine other than Ziamath.
+        For an unknown engine, ``as_text`` with an engine other than Ziamath, or a `size` that is not
+        positive.
 
     Examples
     --------
@@ -100,7 +107,12 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     >>> formula = svg.math.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", engine="mathtext")
     >>> formula.get("data-latex"), formula.get("aria-label")
     ('\\int_0^1 x^2\\,dx = \\frac{1}{3}', '\\int_0^1 x^2\\,dx = \\frac{1}{3}')
+    >>> label = svg.text("The area is", x=0, y=30, font_size=20)
+    >>> area = svg.math.latex(r"A = \pi r^2", size=20, engine="mathtext").right_of(label, gap=6, align="baseline")
+    >>> area.baseline_left.y == label.baseline_left.y, area.classes
+    (True, ['role-text'])
     """
+    scale = _scale(size)
     if engine not in ENGINES:
         raise ValueError(f"unknown engine {engine!r}; use one of {', '.join(ENGINES)}")
     if as_text and engine not in ("auto", "ziamath"):
@@ -108,14 +120,14 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     environments = sorted(set(ENVIRONMENT_RE.findall(source)))
     chosen = _engine(engine, environments, as_text)
     if chosen == "tex":
-        return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source)
+        return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source, scale)
     if chosen == "ziamath":
         return _remember(_ziamath_group(_ziamath_latex(source, display), as_text=as_text),
-                         LATEX_SOURCE, source, ZIAMATH_SIZE, source)
+                         LATEX_SOURCE, source, ZIAMATH_SIZE, source, scale)
     result = _mathtext(source, display)
     if result is None:
         raise missing("matplotlib", "the mathtext engine", DiagramToolError)
-    return _remember(result, LATEX_SOURCE, source, MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0), source)
+    return _remember(result, LATEX_SOURCE, source, MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0), source, scale)
 
 
 def _handles(engine: str, environments: list[str]) -> bool:
@@ -152,7 +164,7 @@ def _engine(engine: str, environments: list[str], as_text: bool) -> str:
     raise DiagramToolError(f"{shown} is not supported by {tried}; it needs {needed}")
 
 
-def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
+def mathml(source: str, *, display: bool = False, size: float | None = None, as_text: bool = False) -> Equation:
     """A MathML formula as an equation group, typeset by Ziamath.
 
     Parameters
@@ -162,6 +174,8 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
     display : bool, optional
         Typeset in display style (``display="block"``). Defaults to False,
         which keeps the element's own ``display``.
+    size : float, optional
+        The text size to match, as in :func:`latex`. Defaults to None, size 10.
     as_text : bool, optional
         Write real ``<text>`` in the embedded math font instead of outlines,
         as in :func:`latex`. Defaults to False.
@@ -169,8 +183,8 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
     Returns
     -------
     Equation
-        The equation in points with the baseline near y = 0. Its
-        ``data-mathml`` and ``data-math-size`` attributes keep the source and
+        The equation with the start of its baseline at its origin and the theme role ``text``, as
+        from :func:`latex`. Its ``data-mathml`` and ``data-math-size`` attributes keep the source and
         font size for PowerPoint and Word exports; the ``<title>`` and
         ``aria-label`` hold the ``alttext`` attribute when given, else the
         formula's characters.
@@ -180,7 +194,7 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
     ImportError
         If Ziamath is not installed.
     ValueError
-        If *source* is not a ``<math>`` element.
+        If *source* is not a ``<math>`` element, or `size` is not positive.
 
     Examples
     --------
@@ -189,6 +203,7 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
     >>> formula.get("aria-label")
     'x 2'
     """
+    scale = _scale(size)
     try:
         root = ElementTree.fromstring(source.strip())
     except ElementTree.ParseError as error:
@@ -198,7 +213,7 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
     label = root.get("alttext") or " ".join(part.strip() for part in root.itertext() if part.strip())
     if display:
         root.set("display", "block")
-    return _remember(_mathml_group(root, as_text), MATHML_SOURCE, source.strip(), ZIAMATH_SIZE, label)
+    return _remember(_mathml_group(root, as_text), MATHML_SOURCE, source.strip(), ZIAMATH_SIZE, label, scale)
 
 
 def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
@@ -208,7 +223,7 @@ def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
     return _ziamath_group(lambda: ziamath.Math(text, size=ZIAMATH_SIZE), as_text=as_text)
 
 
-def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
+def asciimath(source: str, *, display: bool = False, size: float | None = None, as_text: bool = False) -> Equation:
     """An AsciiMath formula as an equation group, through MathML and Ziamath.
 
     Parameters
@@ -217,6 +232,8 @@ def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> E
         AsciiMath, such as ``"sum_(i=1)^n i^3=((n(n+1))/2)^2"``.
     display : bool, optional
         Typeset in display style. Defaults to False.
+    size : float, optional
+        The text size to match, as in :func:`latex`. Defaults to None, size 10.
     as_text : bool, optional
         Write real ``<text>`` in the embedded math font instead of outlines,
         as in :func:`latex`. Defaults to False.
@@ -224,14 +241,16 @@ def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> E
     Returns
     -------
     Equation
-        The equation in points with the baseline near y = 0. Its
-        ``data-asciimath`` and ``data-math-size`` attributes keep the source and
+        The equation with the start of its baseline at its origin and the theme role ``text``, as
+        from :func:`latex`. Its ``data-asciimath`` and ``data-math-size`` attributes keep the source and
         font size; the ``<title>`` and ``aria-label`` hold the source.
 
     Raises
     ------
     ImportError
         If Ziamath is not installed.
+    ValueError
+        If `size` is not positive.
 
     Examples
     --------
@@ -242,8 +261,9 @@ def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> E
     """
     from ..._internal._math._asciimath import asciimath_to_mathml
 
+    scale = _scale(size)
     root = ElementTree.fromstring(asciimath_to_mathml(source, display=display))
-    return _remember(_mathml_group(root, as_text), ASCIIMATH_SOURCE, source, ZIAMATH_SIZE, source)
+    return _remember(_mathml_group(root, as_text), ASCIIMATH_SOURCE, source, ZIAMATH_SIZE, source, scale)
 
 
 def available_engines() -> tuple[str, ...]:
@@ -271,8 +291,22 @@ def _importable(module: str) -> bool:
         return False
 
 
-def _remember(typeset: Group, key: str, source: str, size: float, label: str) -> Equation:
-    """*typeset* as an equation keeping its source and font size, labeled for screen readers."""
+def _scale(size: float | None) -> float:
+    """The factor from the engines' text size to *size* (None: 1)."""
+    if size is None:
+        return 1.0
+    if not size > 0:
+        raise ValueError(f"size is the text size to match, above 0; got {size!r}")
+    return float(size) / EQUATION_SIZE
+
+
+def _remember(typeset: Group, key: str, source: str, size: float, label: str, scale: float = 1.0) -> Equation:
+    """*typeset* as an equation keeping its source and font size, labeled for screen readers.
+
+    The glyphs are scaled by *scale* about the origin, the start of the baseline, and the equation takes
+    the text role so it follows the theme's text color.
+    """
+    from ..._internal._roles import with_role
     from ...model.elements.structure import Title
     from ._equation import Equation
 
@@ -280,13 +314,15 @@ def _remember(typeset: Group, key: str, source: str, size: float, label: str) ->
     group.attributes.update(typeset.attributes)
     for child in list(typeset):
         typeset.remove(child)
+        if scale != 1.0 and hasattr(child, "scale"):
+            child.scale(scale, about=(0.0, 0.0))
         group.add(child)
     group.set(key, source)
-    group.set(MATH_SIZE, size)
+    group.set(MATH_SIZE, size * scale)
     group.set("role", MATH_ROLE)
     group.set("aria-label", label)
     group.insert(0, Title(label))
-    return group
+    return with_role(group, EQUATION_ROLE, ())
 
 
 def _tex(source: str, display: bool, preamble: str) -> Group:

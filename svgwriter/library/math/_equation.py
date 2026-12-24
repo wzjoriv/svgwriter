@@ -8,7 +8,9 @@ import xml.etree.ElementTree as ElementTree
 from typing import Literal
 
 from ..._internal._constants import ASCIIMATH_SOURCE, LATEX_SOURCE, MATHML_SOURCE
+from ...model.elements import BaselinePoints
 from ...model.elements.structure import Group
+from ...model.transform.matrix import Point
 
 __all__ = ["Equation"]
 
@@ -17,12 +19,14 @@ Notation = Literal["latex", "mathml", "asciimath"]
 _KEYS: dict[str, Notation] = {LATEX_SOURCE: "latex", MATHML_SOURCE: "mathml", ASCIIMATH_SOURCE: "asciimath"}
 
 
-class Equation(Group):
+class Equation(BaselinePoints, Group):
     r"""A typeset formula: a group of glyphs (or math-font text) that keeps its source.
 
     Made by :func:`svgwriter.math.latex`, :func:`~svgwriter.math.mathml` and
     :func:`~svgwriter.math.asciimath`, and opened again from SVG files as
-    itself. Everything a :class:`~svgwriter.Group` does works on it.
+    itself. Everything a :class:`~svgwriter.Group` does works on it, and like text it has a baseline:
+    ``baseline_left``, ``baseline_center`` and ``baseline_right``, the ``"baseline"`` pivot, and
+    ``right_of(label, align="baseline")`` to continue a line of text.
 
     Examples
     --------
@@ -33,6 +37,10 @@ class Equation(Group):
     >>> svg.io.parse(formula.to_string()).notation
     'asciimath'
     """
+
+    def _baseline_point(self) -> Point:
+        """The start of the baseline: the equation's origin, where the engines set it."""
+        return Point(0.0, 0.0)
 
     @property
     def notation(self) -> Notation:

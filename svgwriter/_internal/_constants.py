@@ -412,6 +412,8 @@ __all__ = [
     "XML_NS",
     "ZIAMATH_ENVIRONMENTS",
     "ZIAMATH_SIZE",
+    "EQUATION_ROLE",
+    "EQUATION_SIZE",
 ]
 
 DEFAULT_FPS: Final = 30.0
@@ -840,6 +842,10 @@ LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n
                          r"\begin{{document}}" "\n{body}\n" r"\end{{document}}" "\n")
 ZIAMATH_SIZE: Final = 10.0
 TEX_SIZE: Final = 10.0
+EQUATION_SIZE: Final = 10.0
+"""The text size every engine sets an equation at before ``size=`` scales it."""
+EQUATION_ROLE: Final = "text"
+"""Theme role of an equation, so unstyled formulas take the theme's text color like text does."""
 LATEX_SOURCE: Final = "data-latex"
 MATH_SIZE: Final = "data-math-size"
 MATHML_SOURCE: Final = "data-mathml"
