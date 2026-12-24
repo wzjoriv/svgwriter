@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from numpy.typing import DTypeLike
 
     from ...types import PointLike, PointsLike
+    from ..units.angles import Angle
 else:
     np = lazy_numpy(globals())
 
@@ -90,6 +91,13 @@ class Point(NamedTuple):
     (Point(x=4.0, y=6.0), Point(x=2.0, y=4.0), Point(x=-1.0, y=-2.0))
     >>> abs(Point(3, 4))
     5.0
+
+    As a vector it has a :attr:`length` and an :attr:`angle`, and turns with :meth:`rotate`:
+
+    >>> hub = Point(50, 50)
+    >>> spoke = hub + Point(20, 0).rotate(90)
+    >>> spoke, (spoke - hub).angle.degrees
+    (Point(x=50.0, y=70.0), 90.0)
     """
 
     x: float
@@ -168,6 +176,85 @@ class Point(NamedTuple):
         if length == 0:
             raise ValueError("the origin has no direction to normalize")
         return Point(self.x / length, self.y / length)
+
+    @property
+    def length(self) -> float:
+        """The distance from the origin, as ``abs(point)``; ``abs(b - a)`` is the distance between two points.
+
+        Examples
+        --------
+        >>> from svgwriter.model.transform import Point
+        >>> Point(3, 4).length, (Point(1, 1) - (4, 5)).length
+        (5.0, 5.0)
+        """
+        return abs(self)
+
+    @property
+    def angle(self) -> Angle:
+        """The direction of the vector, as the angle :meth:`rotate` turns by.
+
+        0 points along +x and 90 along +y (down the page, as SVG's y axis points down), so
+        ``Point(r, 0).rotate(v.angle)`` points the same way as *v*.
+
+        Raises
+        ------
+        ValueError
+            If the point is the origin, which points nowhere.
+
+        Examples
+        --------
+        >>> from svgwriter.model.transform import Point
+        >>> Point(0, 5).angle.degrees, Point(-1, -1).angle.degrees
+        (90.0, -135.0)
+        >>> start, end = Point(10, 10), Point(40, 40)
+        >>> (end - start).angle.degrees
+        45.0
+        """
+        from ..units.angles import Angle
+
+        if self.x == 0 and self.y == 0:
+            raise ValueError("the origin has no direction, so no angle")
+        return Angle(math.degrees(math.atan2(self.y, self.x)), "deg")
+
+    def rotate(self, degrees: float | Angle | str, *, about: PointLike = (0.0, 0.0)) -> Point:
+        """The point turned by *degrees* (clockwise on screen) about another point.
+
+        Parameters
+        ----------
+        degrees : float, Angle or str
+            The turn (numbers are degrees); positive turns from +x towards +y, as an element's
+            :meth:`~svgwriter.model.elements.Transformable.rotate` does.
+        about : (float, float), optional
+            The point that stays put. Defaults to the origin, which turns the point as a vector.
+
+        Returns
+        -------
+        Point
+            A new point; points are values and never change.
+
+        Examples
+        --------
+        >>> from svgwriter.model.transform import Point
+        >>> Point(10, 0).rotate(90)
+        Point(x=0.0, y=10.0)
+        >>> Point(60, 50).rotate(180, about=(50, 50))
+        Point(x=40.0, y=50.0)
+        >>> center = Point(100, 100)
+        >>> [center + Point(30, 0).rotate(k * 120) for k in range(3)][1]
+        Point(x=85.0, y=125.98076211353316)
+        """
+        from ..units.angles import Angle
+
+        turn = Angle.from_string(degrees).degrees
+        ox, oy = _pair(about)
+        quarter, rest = divmod(turn, 90.0)
+        if rest == 0:
+            cos, sin = ((1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0))[int(quarter) % 4]
+        else:
+            radians = math.radians(turn)
+            cos, sin = math.cos(radians), math.sin(radians)
+        dx, dy = self.x - ox, self.y - oy
+        return Point(ox + dx * cos - dy * sin, oy + dx * sin + dy * cos)
 
     def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> Any:
         import numpy as np

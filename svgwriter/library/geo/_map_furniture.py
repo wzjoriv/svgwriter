@@ -5,7 +5,7 @@ The furniture of ``svg.geo.Map``: scale bar, north arrow, legend and credit line
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._roles import themed_role
 from ._constants import ATTRIBUTION_ROLE, LEGEND_NAMES, MARKER_ROLE, ROUTE_ROLE
@@ -164,9 +164,9 @@ class FurnitureMixin:
 
     def _place_furniture(self, element: Any, at: str) -> Any:
         from ...model.pathdata import BBox
-        from ...model.theme.theme import Theme
+        from ...model.theme.theme import theme_for
 
-        margin = Theme.current().dimension("map.margin")
+        margin = theme_for(cast("Element", self)).dimension("map.margin")
         self._layer("Furniture").add(element)
         dx = margin if "left" in at else -margin if "right" in at else 0.0
         dy = margin if "top" in at else -margin if "bottom" in at else 0.0
@@ -194,9 +194,9 @@ class FurnitureMixin:
 
     def _align_credit(self, element: Element) -> None:
         from ...model.pathdata import BBox
-        from ...model.theme.theme import Theme
+        from ...model.theme.theme import theme_for
 
-        margin = Theme.current().dimension("map.margin") / 2
+        margin = theme_for(cast("Element", self)).dimension("map.margin") / 2
         element.align(BBox(0, 0, self.projection.width, self.projection.height), "bottom_right", offset=(-margin, -margin))
 
 

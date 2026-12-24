@@ -45,10 +45,11 @@ class _Adding:
         if isinstance(found, _Adding):
             return found
         owner = self.owner
+        from ...theme.theme import build_for
 
         @functools.wraps(found)
         def add(*args: Any, **kwargs: Any) -> Any:
-            return owner._place(found(*args, **kwargs))
+            return owner._place(build_for(owner, found, *args, **kwargs))
 
         if isinstance(found, type):
             add.__signature__ = inspect.signature(found).replace(  # type: ignore[attr-defined]

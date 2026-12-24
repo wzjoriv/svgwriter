@@ -213,11 +213,23 @@ roomy = svg.themes.get("default").replace(name="roomy", dimensions={"radius": 14
                                                                     "chart": {"bar": {"radius": 4}}})
 print(roomy.dimension("code.radius"), roomy.dimensions["code.padding"])
 print(roomy.explain("dimensions.code.radius"))
-with roomy:
-    snippet = svg.Document(240, 60)
-    snippet += svg.CodeBlock("print('rounder')")
+snippet = svg.Document(theme=roomy)
+rounder = snippet.add(svg.CodeBlock("print('rounder')"))
+with svg.themes.get("default"):
+    snippet.add(svg.CodeBlock("print('as before')")).below(rounder, gap=8, align="left")
 snippet
 ```
+
+The sizes come from the theme in effect for each element, by the one rule of
+[Using a theme](themes.md#using-a-theme): an element looks like the nearest theme around it. So a document's theme
+sizes everything in it: `svg.Document(theme=roomy)` draws exactly what a `with roomy:` block around building and
+writing it would. What is closer wins over the document's theme: a `with theme:` block opened after the document
+took its theme, for what is built inside it, and an element's own
+[`theme`](themes.md#part-of-a-drawing-in-another-theme) for its subtree; either also gives them its colors and
+fonts. Outside any document it is the innermost `with theme:` block, else `default`. The same theme gives the
+palette colors that build-time choices read: a layout box's `stroke="primary"` and an effect's default color. A
+component or box made before it joins a document is drawn again in the document's theme as it is added, and again
+when `doc.theme` changes or it moves to another document; one whose drawing you edited by hand keeps it.
 
 ```toml
 [dimensions]
@@ -248,8 +260,7 @@ bold = svg.themes.get("default").replace(roles={
     "title": {"effect": {"name": "long_shadow", "length": 4}},
     "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
-doc = svg.Document(260, 110, theme=bold)
-doc.rect(0, 0, 260, 110).as_role("background")
+doc = svg.Document(260, 110, theme=bold, background=True)
 doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
 doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
@@ -315,8 +326,7 @@ cursive`) and a faint dashed grid.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(420, 260, theme="sketch")
-doc.rect(0, 0, 420, 260).as_role("background")
+doc = svg.Document(420, 260, theme="sketch", background=True)
 for x in range(20, 420, 40):
     doc.line(x, 0, x, 260).as_role("grid")
 doc.text("Hand-drawn plan", x=24, y=40).as_role("title")
@@ -349,8 +359,7 @@ banner = svg.themes.get("default").dark.replace(roles={
     "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
     "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
 })
-doc = svg.Document(260, 120, theme=banner)
-doc.rect(0, 0, 260, 120).as_role("background")
+doc = svg.Document(260, 120, theme=banner, background=True)
 doc.rect(16, 16, 110, 88).as_role("banner")
 doc.rect(140, 16, 104, 88).as_role("panel")
 doc
@@ -370,8 +379,7 @@ when it is written. A gradient made outside any `with theme:` block is dark in a
 import svgwriter as svg
 
 paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
-doc = svg.Document(200, 80, color_scheme="dark")
-doc.rect(0, 0, 200, 80).as_role("background")
+doc = svg.Document(200, 80, color_scheme="dark", background=True)
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
 doc
 ```
@@ -448,7 +456,7 @@ also resolves references against the document theme.
 The `[motion]` table sets what `element.animate` presets use when the caller gives no `duration` or `ease`: `duration`
 (seconds, default 1), `easing` (`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `step-start`,
 `step-end`; default `linear`) and `stagger`, the step of `animate.stagger(...)` (seconds, default 0.2). The theme
-is the element's document theme, else a `with theme:` block's; values a preset is given win.
+is the one in effect for the element, as for [dimensions](#dimensions); values a preset is given win.
 
 ```python
 import svgwriter as svg

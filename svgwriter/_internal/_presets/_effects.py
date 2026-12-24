@@ -136,13 +136,9 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
                 if element.classes:
                     element.inline_style()
 
-            from ...model.theme.theme import remember_effect, theme_probe
+            from ...model.theme.theme import apply_effect
 
-            before = dict(element.attributes)
-            with theme_probe() as themed:
-                apply(element)
-            if themed[0]:
-                remember_effect(element, apply, before)
+            apply_effect(element, apply)
             return element
 
         return effect

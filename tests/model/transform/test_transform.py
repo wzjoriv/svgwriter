@@ -118,6 +118,55 @@ class TestPointArithmetic:
             Point(0, 0).normalize()
 
 
+VECTORS = [(3, 4), (-2, 5), (0, -7), (1e-3, 2e3), (-10, -10)]
+
+
+class TestPointAsVector:
+    @pytest.mark.parametrize("vector", VECTORS)
+    def test_length_angle_and_normalize_agree(self, vector) -> None:
+        p = Point(*vector)
+        assert p.length == abs(p) == pytest.approx(math.hypot(*vector))
+        unit = p.normalize()
+        assert unit.length == pytest.approx(1.0)
+        assert unit.angle.degrees == pytest.approx(p.angle.degrees)
+        assert Point(p.length, 0).rotate(p.angle) == pytest.approx(p)
+
+    @pytest.mark.parametrize("vector", VECTORS)
+    @pytest.mark.parametrize("turn", [0, 30, 90, -90, 180, 270, 405, "0.25turn", "1rad"])
+    def test_rotate_matches_the_rotation_matrix(self, vector, turn) -> None:
+        from svgwriter.model.units import Angle
+
+        degrees = Angle.from_string(turn).degrees
+        about = Point(5, -3)
+        expected = (Matrix.translate(*about) @ Matrix.rotate(degrees) @ Matrix.translate(-5, 3)).map(*vector)
+        assert Point(*vector).rotate(turn, about=about) == pytest.approx(expected)
+        assert Point(*vector).rotate(turn).length == pytest.approx(Point(*vector).length)
+
+    def test_quarter_turns_are_exact(self) -> None:
+        assert Point(10, 0).rotate(90) == (0, 10)
+        assert Point(10, 0).rotate(180) == (-10, 0)
+        assert Point(10, 0).rotate(-90) == (0, -10)
+
+    def test_rotate_turns_clockwise_on_screen_like_elements(self) -> None:
+        import svgwriter as svg
+
+        dot = svg.circle(30, 10, 1).rotate(60, about=(10, 10))
+        assert Point(30, 10).rotate(60, about=(10, 10)) == pytest.approx(dot.center)
+
+    def test_the_origin_has_no_direction(self) -> None:
+        with pytest.raises(ValueError, match="no direction"):
+            Point(0, 0).normalize()
+        with pytest.raises(ValueError, match="no direction"):
+            _ = Point(0, 0).angle
+        assert Point(0, 0).length == 0.0 and Point(0, 0).rotate(45) == (0, 0)
+
+    def test_a_point_stays_a_value(self) -> None:
+        p = Point(1, 0)
+        assert p.rotate(90) is not p and p == (1, 0)
+        with pytest.raises(TypeError, match="angle"):
+            p.rotate((1, 2))  # type: ignore[arg-type]
+
+
 class TestReadableTransformText:
     def test_rotation_pivot_outside_element_uses_its_anchor(self) -> None:
         import svgwriter as svg

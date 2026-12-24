@@ -50,11 +50,14 @@ class Theming:
     @theme.setter
     def theme(self, value: Theme | str) -> None:
         from ..model.theme.sheet import role_rules
-        from ..model.theme.theme import Theme, set_document_theme
+        from ..model.theme.theme import Theme, document_theme, follow_theme, set_document_theme
 
         self._theme = Theme.of(value)
         set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]
+        same = document_theme(self.root) is self._theme  # type: ignore[attr-defined]
         set_document_theme(self.root, self._theme)  # type: ignore[attr-defined]
+        if not same:
+            follow_theme(self.root)  # type: ignore[attr-defined]
 
     @property
     def color_scheme(self) -> str | None:
@@ -93,8 +96,9 @@ class Theming:
     def _prepared(self) -> Generator[None, None, None]:
         from ..model.layout import settle
         from ..model.theme.sheet import applied, role_rules
+        from ..model.theme.theme import block_scopes
 
-        with holding(self.root):
+        with holding(self.root), block_scopes(self.root):  # type: ignore[arg-type]
             refresh_shared(self.root)
             follow_strokes(self.root)
             scheme = self.color_scheme

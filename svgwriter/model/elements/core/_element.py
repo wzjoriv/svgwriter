@@ -21,6 +21,7 @@ from ...._internal._constants import (
 from ...._internal._follow import is_follower, track
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
+from ...._internal._theme_frames import BUILT_IN, built_in
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -163,6 +164,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         fields["attributes"] = Attributes()
         fields["children"] = Children()
         fields["parent"] = None
+        frame = built_in()
+        if frame is not None:
+            fields[BUILT_IN] = frame
         self.attributes: dict[str, AttrValue]
         self.children: list[Child]
         self.parent: Element | None
@@ -230,6 +234,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             return
         if name == "z" and not self._z_attribute:
             raise AttributeError(f"{type(self).__name__} has no 'z'; use .z_index for the drawing order", name=name, obj=self)
+        wrong = _assignment_errors(type(self)).get(name)
+        if wrong is not None:
+            raise AttributeError(wrong, name=name, obj=self)
         key = svg_name(name)
         routed = None if hasattr(type(self), name) else python_property(type(self), key)
         if routed is not None:
@@ -571,6 +578,36 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
 
 @functools.cache
+@functools.cache
+def _assignment_errors(cls: type) -> dict[str, str]:
+    """Why assigning each public name of *cls* that would hide a method or miss a setting is refused.
+
+    A constructor argument stored under another name (``VStack(align=)`` is ``align_items``) names that
+    attribute; a method of the library (``rotate``, a stack's ``align``) is called, not assigned.
+    """
+    import inspect
+
+    errors: dict[str, str] = {}
+    owner = cls.__name__
+    for name in dir(cls):
+        if name.startswith("_") or _shortcut(cls, name):
+            continue
+        member = inspect.getattr_static(cls, name)
+        function = member.__func__ if isinstance(member, (staticmethod, classmethod)) else member
+        if inspect.isfunction(function) and function.__module__.startswith("svgwriter"):
+            known = svg_name(name) in KNOWN_ATTRIBUTES
+            errors[name] = (f"{owner}.{name} is the {name}() method; call it instead of assigning"
+                            + (f", or set the {svg_name(name)!r} attribute with .set({svg_name(name)!r}, value)"
+                               if known else ""))
+    for klass in cls.__mro__:
+        for name, (attribute, _) in klass.__dict__.get("_parameters", {}).items():
+            if attribute == name or attribute.startswith("_"):
+                continue
+            what = f"{owner}.{name} is the {name}() method" if name in errors else f"{owner} has no {name!r} to assign"
+            errors[name] = f"{what}; the {name}= argument is stored as {attribute}: assign {attribute} instead"
+    return errors
+
+
 def _shortcut(cls: type, name: str) -> bool:
     """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
     return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)

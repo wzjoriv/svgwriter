@@ -12,9 +12,9 @@ from ._constants import BOX_ALIGN, POINTS
 from ._layout import Layout
 from ._lengths import is_percent
 from ._measure import _child_bbox, move
+from ._pins import point_name
 from ._sizing import constrain, prepare
 from ._spacer import Spacer
-from ._stack import check_choice
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -44,7 +44,8 @@ class Overlay(Layout):
     align : str, optional
         Where each child sits in the box: ``"top_left"``, ``"top"``, ``"top_right"``,
         ``"left"``, ``"center"``, ``"right"``, ``"bottom_left"``, ``"bottom"`` or
-        ``"bottom_right"`` (hyphens work too). Defaults to ``"center"``.
+        ``"bottom_right"``, or any other :meth:`BBox.point <svgwriter.BBox.point>` name (``"top_center"``;
+        hyphens work too). Defaults to ``"center"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`) and ``<g>`` attributes.
 
@@ -92,7 +93,7 @@ class Overlay(Layout):
 
     @align_items.setter
     def align_items(self, value: str) -> None:
-        self._align = check_choice(value, tuple(POINTS), "align")
+        self._align = point_name(value)
 
     def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
         """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""

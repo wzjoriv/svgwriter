@@ -391,7 +391,10 @@ class TestNamedPoints:
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
         r.place(0, 0, at="top_left")
-        assert r.bbox is not None and r.bbox.top_left == pytest.approx((0, 0))
+        assert r.matrix.map(*r.local_bbox.top_left) == pytest.approx((0, 0))  # type: ignore[union-attr]
+        assert r.bbox is not None and r.bbox == pytest.approx((-2, 0, 2, 4))
+        upright = svg.rect(0, 0, 4, 2).scale(2).place(0, 0, at="top_left")
+        assert upright.bbox.top_left == pytest.approx((0, 0))  # type: ignore[union-attr]
 
     def test_align_edges_stack_and_offset(self):
         a = svg.rect(0, 0, 40, 10)
@@ -532,3 +535,27 @@ def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:
     assert "<path" in str(doc.wireframe())
     stack = svg.HStack(svg.Path(), svg.rect(0, 0, 4, 2), gap=1)
     assert stack.bbox is not None and stack.bbox.width == 4  # nothing to measure takes no slot
+
+
+@pytest.mark.parametrize("factory", [lambda: svg.rect(0, 0, 40, 20), lambda: svg.circle(5, 5, 10),
+                                     lambda: svg.ellipse(0, 0, 30, 10), lambda: svg.text("Fit", font_size=12),
+                                     lambda: svg.group(svg.rect(0, 0, 10, 30), svg.circle(20, 0, 5))])
+@pytest.mark.parametrize("padding", [0, 8, (4, 12), (1, 2, 3, 4)])
+def test_fit_padding_keeps_the_space_clear_inside_the_box(factory, padding):
+    box = svg.BBox(0, 0, 200, 120)
+    plain, padded = factory().fit(box.inset(padding)), factory().fit(box, padding=padding)
+    assert close(padded.bbox, plain.bbox, 1e-6)
+    inner = box.inset(padding)
+    assert inner.left - 1e-6 <= padded.bbox.left and padded.bbox.right <= inner.right + 1e-6
+    assert inner.top - 1e-6 <= padded.bbox.top and padded.bbox.bottom <= inner.bottom + 1e-6
+
+
+def test_fit_takes_a_document_page_and_a_view_box() -> None:
+    doc = svg.Document(200, 100)
+    on_page = doc.rect(0, 0, 10, 10).fit(doc, padding=10)
+    assert on_page.bbox == svg.BBox(60.0, 10.0, 80.0, 80.0)
+    assert svg.rect(0, 0, 10, 10).fit(doc.view_box, padding=10).bbox == on_page.bbox
+    viewport = svg.group(svg.Svg(width=40, height=20))[0].fit(doc, padding=(0, 50))
+    assert viewport.bbox == svg.BBox(50.0, 25.0, 100.0, 50.0)
+    with pytest.raises(TypeError, match="ViewBox, a document"):
+        svg.rect(0, 0, 1, 1).fit("page")  # type: ignore[arg-type]

@@ -100,7 +100,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter._internal._presets._definitions", "svgwriter.model.elements"): 1,
     ("svgwriter._internal._presets._definitions", "svgwriter.model.theme.theme"): 2,
     ("svgwriter._internal._presets._effects", "svgwriter.model.elements.core"): 1,
-    ("svgwriter._internal._presets._effects", "svgwriter.model.theme.theme"): 2,
+    ("svgwriter._internal._presets._effects", "svgwriter.model.theme.theme"): 1,
     ("svgwriter._internal._presets._fonts", "svgwriter.ops.typeface"): 1,
     ("svgwriter._internal._presets._interpolators", "svgwriter.model.attributes.names"): 1,
     ("svgwriter._internal._presets._shapes", "svgwriter.model.elements.core"): 1,

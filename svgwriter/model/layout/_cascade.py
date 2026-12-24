@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._component import CHILD_STATES, component
+from ..._internal._constants import DEFAULT_PRECISION
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import CASCADE_OFFSET, SEED_RANGE, TOLERANCE
@@ -199,7 +200,8 @@ class Cascade(Layout):
         Returns
         -------
         list of float
-            Degrees, clockwise.
+            Degrees, clockwise, to the decimals an SVG file is written with, so a saved cascade
+            reopens to the same digits.
 
         Examples
         --------
@@ -212,9 +214,9 @@ class Cascade(Layout):
         """
         rotate = self._rotate
         if not isinstance(rotate, tuple):
-            return [rotate] * count
+            return [round(rotate, DEFAULT_PRECISION)] * count
         pick = random.Random(self._seed)
-        return [pick.uniform(*rotate) for _ in range(count)]
+        return [round(pick.uniform(*rotate), DEFAULT_PRECISION) for _ in range(count)]
 
     def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
         """Pile the children, each center `offset` past the one before, and return the pile's size.

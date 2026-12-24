@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, TypeGuard
 
 from ..._internal._constants import ANIMATION_TAGS, ELEVATION_ROLES, ROLE_CLASS_PREFIX
+from ..._internal._theme_frames import BOX_THEME, THEMED
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -18,6 +19,7 @@ from ._measure import _child_bbox, move, resize
 
 if TYPE_CHECKING:
     from ...types import PaddingLike, RadiusLike
+    from ..theme.theme import Theme
 from ._layout_size import LayoutSizing
 
 __all__ = ['BOX_MAKERS', 'LayoutBox', 'check_radius', 'check_shadow', 'check_widths', 'single_length', 'style_border', 'style_box']
@@ -80,8 +82,44 @@ class LayoutBox(LayoutSizing):
             self.insert(0, shape)
         elif type(shape) is not kind:
             shape = self._reshape_box(shape, kind)
-        style_box(shape, options)
-        self._build_border()
+        theme = self._paint_theme()
+        style_box(shape, options, theme)
+        self._build_border(theme)
+
+    def _paint_theme(self) -> Theme:
+        """The theme the box paints come from (:func:`~svgwriter.model.theme.theme.theme_for` the layout).
+
+        When the stroke names a palette color or role, the layout remembers the theme, so the box is painted
+        again when the theme in effect for it changes.
+        """
+        from ..theme.theme import theme_for
+
+        theme = theme_for(self)
+        if _names_paint(self._box_options.get("stroke"), theme):
+            vars(self)[BOX_THEME] = theme
+            THEMED[0] = True
+        else:
+            vars(self).pop(BOX_THEME, None)
+        return theme
+
+    def _follow_box(self, theme: Theme) -> None:
+        """Paint the box again in *theme* if it was painted from another one, unless its stroke was edited by hand."""
+        painted = vars(self).get(BOX_THEME)
+        if painted is None or painted is theme or painted == theme:
+            return
+        border = self._border
+        shape = border if border is not None else self.box
+        if shape is not None:
+            probe = Path("M0 0Z")
+            if border is not None:
+                style_border(probe, self._box_options, painted)
+                key = "fill"
+            else:
+                probe.stroke = _stroke_paint(self._box_options, painted)
+                key = "stroke"
+            if str(getattr(probe, key)) != str(getattr(shape, key)):
+                return
+        self._build_box()
 
     def _reshape_box(self, shape: Rect | Path, kind: type[Rect | Path]) -> Rect | Path:
         """Put a *kind* box in place of *shape*, keeping every attribute but its geometry."""
@@ -95,7 +133,7 @@ class LayoutBox(LayoutSizing):
         self.insert(index, fresh)
         return fresh
 
-    def _build_border(self) -> None:
+    def _build_border(self, theme: Theme) -> None:
         options = self._box_options
         border = self._border
         if options.get("stroke") is None or not is_per_side(options.get("stroke_width")):
@@ -108,7 +146,7 @@ class LayoutBox(LayoutSizing):
             self._border_child = border
             index = next(i for i, child in enumerate(self.children) if child is self._box_child)
             self.insert(index + 1, border)
-        style_border(border, options)
+        style_border(border, options, theme)
 
     def _set_box(self, name: str, value: Any) -> None:
         box = {key: item for key, item in self._box_options.items() if key != name}
@@ -271,12 +309,11 @@ BOX_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d"})
 """The box parameters that make a :attr:`Layout.box` (`stroke_width` and `corner_radius` only style one)."""
 
 
-def _is_color(value: str) -> bool:
-    """Whether a box paint string is a color rather than a role; a role wins over a CSS system color."""
+def _is_color(value: str, theme: Theme) -> bool:
+    """Whether a box paint string is a color rather than a role of *theme*; a role wins over a CSS system color."""
     from ..color.color import SYSTEM_COLORS, parse_color
-    from ..theme.theme import Theme
 
-    if value.lower() in SYSTEM_COLORS and value in Theme.current().roles:
+    if value.lower() in SYSTEM_COLORS and value in theme.roles:
         return False
     try:
         parse_color(value)
@@ -322,29 +359,34 @@ def single_length(value: Any) -> Any:
     return value[0] if _is_sequence(value) else value
 
 
-def _stroke_paint(options: dict[str, Any]) -> Any:
-    """The box stroke, with a palette color name or a role name read as that color or the role's stroke."""
-    from ..theme.theme import Theme
+def _names_paint(stroke: Any, theme: Theme) -> TypeGuard[str]:
+    """Whether a box *stroke* is a palette color or role name, read from *theme*."""
+    return isinstance(stroke, str) and not stroke.startswith("url(") and not _is_color(stroke, theme)
 
+
+def _stroke_paint(options: dict[str, Any], theme: Theme) -> Any:
+    """The box stroke, with a palette color name or a role name read as that color or the role's stroke in *theme*."""
     stroke = options.get("stroke")
-    if not isinstance(stroke, str) or _is_color(stroke) or stroke.startswith("url("):
+    if not _names_paint(stroke, theme):
         return stroke
-    theme = Theme.current()
     if stroke in theme.palette:
         return theme.palette[stroke]
     return theme._style_texts().get(stroke, {}).get("stroke", stroke)
 
 
-def style_border(path: Path, options: dict[str, Any]) -> None:
-    """Paint *path*, a box border with a width per side, in the stroke paint of the box *options*."""
-    path.fill = _stroke_paint(options)
+def style_border(path: Path, options: dict[str, Any], theme: Theme) -> None:
+    """Paint *path*, a box border with a width per side, in the stroke paint of the box *options* in *theme*."""
+    path.fill = _stroke_paint(options, theme)
     path.stroke = "none"
 
 
-def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
-    """Give *rect* the roles, paints and corner radius of the box *options*, leaving its other attributes alone."""
+def style_box(rect: Rect | Path, options: dict[str, Any], theme: Theme) -> None:
+    """Give *rect* the roles, paints and corner radius of the box *options*, leaving its other attributes alone.
+
+    Palette color and role names in the stroke are read from *theme*.
+    """
     fill, shadow = options.get("fill"), options.get("shadow")
-    role = fill if isinstance(fill, str) and not _is_color(fill) else None
+    role = fill if isinstance(fill, str) and not _is_color(fill, theme) else None
     kept = [name for name in rect.classes if not name.startswith(ROLE_CLASS_PREFIX)]
     if kept:
         rect.attributes["class"] = " ".join(kept)
@@ -359,7 +401,7 @@ def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
         rect.stroke = "none" if options.get("stroke") is not None else None
         rect.stroke_width = None
     else:
-        rect.stroke = _stroke_paint(options)
+        rect.stroke = _stroke_paint(options, theme)
         rect.stroke_width = single_length(width)
     if isinstance(rect, Rect):
         rect.rx = single_length(options.get("corner_radius"))

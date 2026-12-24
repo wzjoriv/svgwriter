@@ -188,7 +188,7 @@ def test_invalid_names_are_reported():
     with pytest.raises(ValueError, match="space_between"):
         svg.HStack(justify="between")
     with pytest.raises(ValueError, match="stretch"):
-        svg.Grid(columns=2, align="middle")
+        svg.Grid(columns=2, align="upper")  # type: ignore[arg-type]
     with pytest.raises(ValueError):
         svg.VStack(padding=(1, 2, 3))
 

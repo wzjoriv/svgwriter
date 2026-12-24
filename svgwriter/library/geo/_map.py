@@ -297,9 +297,9 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         self._note_roles([role for role, _ in drawn])
         first = drawn[0][0] if drawn else None
         if strokes:
-            from ...model.theme.theme import Theme
+            from ...model.theme.theme import theme_for
 
-            casing = Theme.current().dimension("map.road_casing")
+            casing = theme_for(self).dimension("map.road_casing")
             elements.extend(road_elements(strokes, 1.0 / projection.meters_per_unit, casing))
             self._note_roles([stroke[1] for stroke in strokes])
             first = first or ROAD_ROLES["minor"]

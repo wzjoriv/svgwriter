@@ -45,7 +45,7 @@ A stack's main axis runs along its children; the cross axis runs across them.
 | --- | --- | --- |
 | `gap` | length | space between neighbors |
 | `padding` | length, `(vertical, horizontal)` or `(top, right, bottom, left)` | space inside the edges, as in CSS |
-| `align` | `"start"`, `"center"`, `"end"`, `"stretch"`, `"baseline"` (`HStack` only) | placement across the axis (CSS `align-items`) |
+| `align` | `"start"`, `"center"`, `"end"`, `"stretch"`, `"baseline"` (`HStack` only), or the sides across the axis | placement across the axis (CSS `align-items`) |
 | `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`; the hyphenated CSS spellings work too) |
 | `width`, `height` | length or None | fixed outer size; None fits the content ([Sizing children](#sizing-children)) |
 | `fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow` | see [the box](#the-box-fill-stroke-radius-and-shadow) | the rect behind the children, sized to the stack |
@@ -74,6 +74,22 @@ The arguments are attributes too, and setting one lays the stack out again: `bar
 `bar.padding = 8`. The placement keywords are read back as `align_items` and `justify_content`, because
 `align()` is already every element's method for lining it up with another: write `bar.align_items = "end"`,
 not `bar.align = "end"`.
+
+The sides of an axis say the same as `"start"` and `"end"`: `"left"` and `"right"` across a `VStack` (and
+along an `HStack`, in `justify`), `"top"` and `"bottom"` across an `HStack`. They are stored as `"start"` and
+`"end"`, and `"middle"` or `"centre"` as `"center"`; a side of the wrong axis (`VStack(align="top")`)
+raises an error naming the choices. The same words
+work in `Grid(align=, justify=)`, `TextBlock(align=)` and the placers (`below(card, align="right")`):
+
+```python
+import svgwriter as svg
+
+column = svg.VStack(svg.text("Total", font_size=12), svg.text("1 280", font_size=22),
+                    padding=8, gap=2, align="right", fill="box")
+print(column.align_items)          # end
+column.align_items = "left"
+column
+```
 
 ## Grids
 

@@ -4,17 +4,28 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping
-from contextvars import ContextVar, Token
+from collections.abc import Callable, Generator, Iterable, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
-from ..._internal._constants import ROLE_CLASS_PREFIX
+from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_THEME_KEY
 from ..._internal._generation import bump
 from ..._internal._messages import suggest
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Catalog, Registry
+from ..._internal._theme_frames import (
+    BOX_THEME,
+    BUILDING,
+    BUILT_IN,
+    DRAWING,
+    DRAWN_THEME,
+    FRAMES,
+    THEMED,
+    DocumentTheme,
+    Frame,
+)
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import (
@@ -48,8 +59,10 @@ if TYPE_CHECKING:
     from ._schema import KeySpec
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
-__all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
-           "note_theme_read", "remember_effect", "remember_redraw", "role_font", "role_state", "set_document_scheme", "set_document_theme", "theme_probe"]
+__all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "apply_effect", "block_scopes", "build_for", "check_roles",
+           "document_theme", "drawing", "follow_theme", "motion_defaults", "motion_of", "note_theme_read", "remember_definition", "remember_effect",
+           "remember_redraw", "role_font", "role_state", "scope_theme", "set_document_scheme", "set_document_theme", "styling", "theme_for",
+           "theme_probe"]
 
 
 def _builtin_themes() -> None:
@@ -67,12 +80,10 @@ _NONE: Final = "none"
 _UNSET: Final = object()
 _LINK: Final = "link"
 """The key of a side's source that holds the theme it links to (``dark = "paper"``)."""
-_ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
-_TOKENS: ContextVar[tuple[Token[Theme | None], ...]] = ContextVar("svgwriter_theme_tokens", default=())
 
 
 def active_theme() -> Theme | None:
-    """The theme a ``with theme:`` block made active here, or None outside any.
+    """The theme a ``with theme:`` block made active here (or the component being drawn draws in), or None.
 
     Returns
     -------
@@ -87,7 +98,8 @@ def active_theme() -> Theme | None:
     ...     active_theme() is dark
     True
     """
-    return _ACTIVE.get()
+    frames = FRAMES.get()
+    return frames[-1].theme if frames else None
 
 
 def role_state(role: str) -> tuple[str, str] | None:
@@ -1025,6 +1037,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     def current() -> Theme:
         """The theme in effect: the innermost ``with theme:`` block, else ``"default"``.
 
+        While a component draws or an effect styles an element, it is the theme in effect for that element (see
+        :func:`theme_for`), so a component in a document draws in the document's theme.
+
         Returns
         -------
         Theme
@@ -1040,8 +1055,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         'paper'
         """
         note_theme_read()
-        active = _ACTIVE.get()
-        return active if active is not None else themes.get(DEFAULT_THEME)
+        frames = FRAMES.get()
+        return frames[-1].theme if frames else themes.get(DEFAULT_THEME)
 
     @staticmethod
     def of(theme: Theme | str | None) -> Theme:
@@ -1072,19 +1087,16 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return theme
 
     def __enter__(self) -> Theme:
-        _TOKENS.set((*_TOKENS.get(), _ACTIVE.set(self)))
+        FRAMES.set((*FRAMES.get(), Frame(self)))
         return self
 
     def __exit__(self, kind: type[BaseException] | None, error: BaseException | None, trace: TracebackType | None) -> None:
-        tokens = _TOKENS.get()
-        if not tokens or _ACTIVE.get() is not self:
-            inner = _ACTIVE.get()
+        frames = FRAMES.get()
+        if not frames or frames[-1].theme is not self or frames[-1].drawing:
             raise ThemeError(f"leaving theme {self._name!r} out of order: "
-                             + (f"the innermost active theme is {inner._name!r}; leave it first" if tokens and inner
-                                else "it is not active"))
-        *rest, token = tokens
-        _TOKENS.set(tuple(rest))
-        _ACTIVE.reset(token)
+                             + (f"the innermost active theme is {frames[-1].theme._name!r}; leave it first"
+                                if frames else "it is not active"))
+        FRAMES.set(frames[:-1])
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Theme):
@@ -1151,12 +1163,16 @@ def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyl
     return found  # type: ignore[return-value]
 
 
-def set_document_theme(root: Element, theme: Theme | None) -> None:
-    """Record *theme* as the chosen theme of the document whose root is *root*, so ``as_role`` can check early.
+def set_document_theme(root: Element, theme: Theme, *, chosen: bool = True) -> None:
+    """Record *theme* as the theme of the document whose root is *root*, from now on.
 
-    None records that no theme was chosen (the document fell back to the default), so checks wait.
+    *chosen* False records a fallback (no theme was given, so the document took the theme in effect): the theme
+    still styles the document, but ``as_role`` checks wait for output, since the theme may yet be set. The theme
+    the root already has keeps its place among the ``with`` blocks, so the blocks opened since still win.
     """
-    object.__setattr__(root, DOCUMENT_THEME_KEY, theme)
+    record = root.__dict__.get(DOCUMENT_THEME_KEY)
+    order = record.order if record is not None and record.theme is theme else None
+    object.__setattr__(root, DOCUMENT_THEME_KEY, DocumentTheme(theme, chosen=chosen, order=order))
     bump()
 
 
@@ -1165,9 +1181,234 @@ def set_document_scheme(root: Element, scheme: str | None) -> None:
     root.__dict__[DOCUMENT_SCHEME_KEY] = scheme
 
 
+def scope_theme(element: Element) -> Theme | None:
+    """The theme of the nearest element, *element* included, that has a theme of its own, or None."""
+    node: Element | None = element
+    while node is not None:
+        found = _own_theme(node)
+        if found is not None:
+            return found
+        node = node.parent
+    return None
+
+
+def document_theme(root: Element) -> Theme | None:
+    """The theme of the document whose root is *root*, or None for a tree outside any document."""
+    record = root.__dict__.get(DOCUMENT_THEME_KEY)
+    return None if record is None else record.theme
+
+
+def theme_for(element: Element) -> Theme:
+    """The theme in effect for *element*: the one its sizes, fonts and colors left at None come from.
+
+    The nearest of these wins, walking up from *element*: a theme of its own (:attr:`Element.theme
+    <svgwriter.Element.theme>`) or a ``with theme:`` block it was built in that opened after its document took its
+    theme. Then the document's theme. Outside a document: the theme of the component drawing it, else that of the
+    document a shortcut builds it for, else :meth:`Theme.current`.
+
+    Parameters
+    ----------
+    element : Element
+        The element.
+
+    Returns
+    -------
+    Theme
+        The theme.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import theme_for
+    >>> doc = svg.Document(theme="paper")
+    >>> note = doc.add(svg.TextBlock("hi"))
+    >>> with svg.themes.mono:
+    ...     loud = doc.add(svg.TextBlock("hey"))
+    >>> theme_for(note).name, theme_for(loud).name, theme_for(svg.TextBlock("x")).name
+    ('paper', 'mono', 'default')
+    """
+    note_theme_read()
+    return _theme_for(element)
+
+
+def _theme_for(element: Element) -> Theme:
+    """:func:`theme_for` without counting as a read of the theme."""
+    own = element.root.__dict__.get(DOCUMENT_THEME_KEY)
+    record = own or BUILDING.get()
+    after = 0 if record is None else record.order
+    node: Element | None = element
+    while node is not None:
+        found = _own_theme(node)
+        if found is not None:
+            return found
+        frame = node.__dict__.get(BUILT_IN)
+        if frame is not None and frame.order > after:
+            return frame.theme  # type: ignore[no-any-return]
+        node = node.parent
+    if own is not None:
+        return own.theme  # type: ignore[no-any-return]
+    frames = FRAMES.get()
+    if frames and frames[-1].drawing:
+        return frames[-1].theme
+    if record is not None:
+        return record.theme
+    return Theme.current()
+
+
+@contextmanager
+def drawing(element: Element) -> Generator[Theme, None, None]:
+    """Draw *element* in the theme in effect for it for the block: :meth:`Theme.current` gives that theme.
+
+    When the block read the theme, *element* remembers it, and :func:`follow_theme` draws it again once the theme
+    in effect for it changes.
+    """
+    with styling(element) as theme, theme_probe() as read:
+        yield theme
+    if read[0]:
+        element.__dict__[DRAWN_THEME] = theme
+        THEMED[0] = True
+    else:
+        element.__dict__.pop(DRAWN_THEME, None)
+
+
+@contextmanager
+def styling(element: Element) -> Generator[Theme, None, None]:
+    """Style *element* in the theme in effect for it (:func:`theme_for`) for the block: :meth:`Theme.current` gives
+    that theme, and what the block builds follows it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import styling
+    >>> doc = svg.Document(theme="paper")
+    >>> dot = doc.circle(5, 5, 2)
+    >>> with styling(dot):
+    ...     svg.Theme.current().name
+    'paper'
+    """
+    theme = _theme_for(element)
+    outer = FRAMES.get()
+    FRAMES.set((*outer, Frame(theme, drawing=True)))
+    try:
+        yield theme
+    finally:
+        FRAMES.set(outer)
+
+
+def apply_effect(element: Element, apply: Callable[[Element], None]) -> None:
+    """Run ``apply(element)``, an effect, in the theme in effect for *element* (see :func:`styling`).
+
+    When the effect read the theme, *element* follows a document's theme: the output styles it again from that
+    theme's palette.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.theme import apply_effect
+    >>> doc = svg.Document(theme="dracula")
+    >>> dot = doc.circle(5, 5, 2)
+    >>> apply_effect(dot, lambda element: element.set("fill", svg.Theme.current().palette.primary))
+    >>> dot.fill.hex
+    '#bd93f9'
+    """
+    before = dict(element.attributes)
+    with styling(element) as theme, theme_probe() as themed:
+        apply(element)
+    if themed[0]:
+        remember_effect(element, apply, before, theme.palette)
+
+
+def build_for(owner: Any, make: Callable[..., Any], /, *args: Any, **kwargs: Any) -> Any:
+    """``make(*args, **kwargs)`` for *owner* (a document or an element in one): built in the theme it will join."""
+    token = BUILDING.set(owner.root.__dict__.get(DOCUMENT_THEME_KEY))
+    try:
+        return make(*args, **kwargs)
+    finally:
+        BUILDING.reset(token)
+
+
+def follow_theme(subtree: Element) -> None:
+    """Draw again each component under *subtree* (included) that drew in a theme other than the one now in effect.
+
+    A component whose drawing was edited by hand keeps it. A layout whose box stroke names a palette color or role
+    paints it again from the theme now in effect, unless the stroke was edited by hand.
+    """
+    if not THEMED[0]:
+        return
+    from ..._internal._parts import edited
+
+    top = subtree.root
+    for element in list(subtree.iter()):
+        if element.root is not top:
+            continue
+        if BOX_THEME in element.__dict__:
+            element._follow_box(theme_for(element))  # type: ignore[attr-defined]
+        drawn = element.__dict__.get(DRAWN_THEME)
+        if drawn is None:
+            continue
+        now = theme_for(element)
+        if now is drawn or now == drawn or edited(element):
+            continue
+        redraw = getattr(element, "redraw", None)
+        if callable(redraw):
+            redraw()
+
+
+@contextmanager
+def block_scopes(root: Element) -> Generator[None, None, None]:
+    """Make each ``with theme:`` block inside the document whose root is *root* a theme scope, for the block.
+
+    An element built in a block that opened after the document took its theme, where another theme is in effect
+    around it, takes the block's theme as its own (:attr:`Element.theme <svgwriter.Element.theme>`) until the block
+    ends, so the output styles its roles from it as well. A tree that is not a document's is left alone.
+    """
+    record = root.__dict__.get(DOCUMENT_THEME_KEY)
+    marked: list[tuple[Element, object]] = []
+    if record is not None:
+        from ..elements.core import Element
+
+        after = record.order
+        pending: list[tuple[Element, Theme]] = [(root, record.theme)]
+        while pending:
+            node, around = pending.pop()
+            own = _own_theme(node)
+            if own is not None:
+                around = own
+            else:
+                frame = node.__dict__.get(BUILT_IN)
+                if frame is not None and frame.order > after and frame.theme is not around and frame.theme != around:
+                    stamp = getattr(node.attributes, "stamp", None)
+                    marked.append((node, stamp))
+                    node.attributes[SCOPE_THEME_KEY] = frame.theme
+                    node.attributes.stamp = stamp  # type: ignore[attr-defined]
+                    around = frame.theme
+            pending.extend((child, around) for child in node.children if isinstance(child, Element))
+    if marked:
+        from .scopes import note_scope
+
+        note_scope()
+    try:
+        yield
+    finally:
+        for node, stamp in reversed(marked):
+            node.attributes.pop(SCOPE_THEME_KEY, None)
+            node.attributes.stamp = stamp  # type: ignore[attr-defined]
+
+
+DRAWING[:] = [drawing]
+
+
+def _own_theme(node: Element) -> Theme | None:
+    """The theme *node* sets for its subtree (:attr:`Element.theme`), or None; a name no theme has counts as none."""
+    value = node.attributes.get(SCOPE_THEME_KEY)
+    if value is None or isinstance(value, Theme):
+        return value
+    return THEMES.find(str(value))
+
+
 def _scoped_role(element: Element, role: str) -> bool:
     """Whether a theme scope around *element* (itself included) has *role*, any side of it."""
-    from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+    from ..._internal._constants import SCOPE_SCHEME_KEY
 
     node: Element | None = element
     while node is not None:
@@ -1182,7 +1423,8 @@ def _scoped_role(element: Element, role: str) -> bool:
 
 
 def check_roles(element: Element, roles: Iterable[str]) -> None:
-    """Raise ThemeError for a role the known theme lacks: *element*'s chosen document theme, else a ``with`` theme.
+    """Raise ThemeError for a role the known theme lacks: the one in effect for *element* in a document whose theme
+    was chosen, else a ``with`` theme.
 
     With neither known the check waits for output, where the document theme is.
     """
@@ -1190,7 +1432,9 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
         now = renamed_role(role)
         if now is not None:
             raise ThemeError(f"as_role({role!r}): role {role!r} is now {now!r}")
-    theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or _ACTIVE.get()
+    record = element.root.__dict__.get(DOCUMENT_THEME_KEY)
+    theme = theme_for(element) if record is not None and record.chosen else next(
+        (frame.theme for frame in reversed(FRAMES.get()) if not frame.drawing), None)
     if theme is None:
         return
     for role in roles:

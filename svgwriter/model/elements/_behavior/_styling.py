@@ -235,8 +235,9 @@ class StyleMethods(_Host):
         """The theme this element and everything inside it are drawn in, or None to follow the theme around it.
 
         Assign a :class:`~svgwriter.Theme` or a registered name. Roles inside take this theme's styles (a role it
-        lacks keeps the document theme's), and unstyled content draws in its foreground instead of black. Scopes
-        nest: the nearest one wins. Every output follows it: SVG, the attributes written for notebook viewers,
+        lacks keeps the document theme's), unstyled content draws in its foreground instead of black, and
+        components and layouts inside take the sizes and fonts they leave at None from it. Scopes nest: the
+        nearest one wins. Every output follows it: SVG, the attributes written for notebook viewers,
         images, PDF and office formats, and the file opens with it again.
 
         See Also

@@ -17,7 +17,9 @@ from .._constants import (
     DEFAULT_FONT_SIZE,
     EMOJI_JOINERS,
     EMOJI_MODIFIERS,
+    EMOJI_PRESENTATION,
     EMOJI_PROBE,
+    EMOJI_SCRIPT,
     FONT_CACHE,
     FONT_SIZE_KEYWORDS,
     FONT_WEIGHTS,
@@ -224,24 +226,58 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     16.0
     """
     font = resolve_font(font_family, size, weight, italic, axes)
-    if not char or font.unicharToGlyph(ord(char[0])):
+    if not char:
         return font
-    for family in family_list(font_family)[1:]:
-        face = _listed_face(family, weight_value(weight), italic)
-        if face is not None and sk.Font(face).unicharToGlyph(ord(char[0])):
-            return varied(layout_font(face, size), axes)
+    code = ord(char[0])
     slant = sk.FontStyle.kItalic_Slant if italic else sk.FontStyle.kUpright_Slant
     style = sk.FontStyle(weight_value(weight), NORMAL_WIDTH, slant)
+    if font.unicharToGlyph(code):
+        emoji = _color_emoji(code, style) if _plain_emoji(code, font, font_family) else None
+        return font if emoji is None else varied(layout_font(emoji, size), axes)
+    for family in family_list(font_family)[1:]:
+        face = _listed_face(family, weight_value(weight), italic)
+        if face is not None and sk.Font(face).unicharToGlyph(code):
+            return varied(layout_font(face, size), axes)
+    emoji = _color_emoji(code, style) if _emoji_presentation(code) else None
+    if emoji is not None:
+        return varied(layout_font(emoji, size), axes)
     if scans_fallback():
-        name = _scanned_family(ord(char[0]), weight_value(weight), italic)
+        name = _scanned_family(code, weight_value(weight), italic)
     else:
         family = font.getTypeface().getFamilyName()
         hints = [language] if language else []
-        match = sk.FontMgr.RefDefault().matchFamilyStyleCharacter(family, style, hints, ord(char[0]))
+        match = sk.FontMgr.RefDefault().matchFamilyStyleCharacter(family, style, hints, code)
         name = match.getFamilyName() if match is not None else None
     if name is None:
         return fallback_emoji(char, size) or font
     return varied(layout_font(sk.Typeface(name, style), size), axes)
+
+
+def _plain_emoji(code: int, font: Any, font_family: str) -> bool:
+    """Whether *font*, which the system or a generic family picked, draws the emoji *code* without color.
+
+    A family named in the list keeps its own glyph; only a font nobody asked for by name gives way to the
+    color emoji font, as in browsers (Linux text fonts such as DejaVu Sans have plain smileys).
+    """
+    if not _emoji_presentation(code) or color_font(font.getTypeface()):
+        return False
+    first = family_list(font_family)[:1] or [DEFAULT_FAMILY]
+    return first[0].lower() in GENERIC_FAMILIES or font.getTypeface().getFamilyName().lower() != first[0].lower()
+
+
+def _emoji_presentation(code: int) -> bool:
+    return any(low <= code <= high for low, high in EMOJI_PRESENTATION)
+
+
+def _color_emoji(code: int, style: Any) -> Any:
+    """The installed color emoji typeface that draws *code*, or None."""
+    if scans_fallback():
+        return None
+    match = sk.FontMgr.RefDefault().matchFamilyStyleCharacter("", style, [EMOJI_SCRIPT], code)
+    if match is None:
+        return None
+    typeface = sk.Typeface(match.getFamilyName(), style)    # the match itself cannot be held
+    return typeface if color_font(typeface) and sk.Font(typeface).unicharToGlyph(code) else None
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
