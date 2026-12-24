@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import gc
 import warnings
+from types import SimpleNamespace
 from typing import Any, TypeVar
 
 import numpy as np
@@ -91,6 +93,40 @@ def test_an_animation_reads_as_one_image_per_frame(fmt: str) -> None:
     assert len(one) == 1 and np.allclose(_rgba(one[0]), _rgba(frames[2]), atol=2 / 255)
     with pytest.raises(ValueError, match="frame=9 does not exist"):
         _read(data, fmt, frame=9)
+
+
+@pytest.mark.parametrize("fmt", ["gif", "webp"])
+def test_animation_frames_decode_after_the_memory_is_reused(fmt: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    from svgwriter._internal._codecs import _skia
+
+    data = _moving().export(fmt, fps=4, **ANIMATED[fmt])
+    expected = _skia.skia_frames(data)
+    assert expected is not None
+    backend = _skia.sk
+
+    class Churned:
+        def __init__(self, codec: Any) -> None:
+            self.codec = codec
+
+        def __getattr__(self, name: str) -> Any:
+            return getattr(self.codec, name)
+
+        def getPixels(self, *args: Any) -> Any:  # noqa: N802
+            gc.collect()
+            churn = [backend.Data.MakeWithCopy(b"\xff" * len(data)) for _ in range(64)]
+            del churn
+            return self.codec.getPixels(*args)
+
+    def make_from_data(encoded: Any) -> Any:
+        codec = backend.Codec.MakeFromData(encoded)
+        return None if codec is None else Churned(codec)
+
+    codec = SimpleNamespace(MakeFromData=make_from_data, Options=backend.Codec.Options, Result=backend.Codec.Result)
+    namespace = {name: getattr(backend, name) for name in dir(backend)}
+    monkeypatch.setattr(_skia, "sk", SimpleNamespace(**{**namespace, "Codec": codec}))
+    frames, seconds, plays = _skia.skia_frames(data) or ([], [], -1)
+    assert (seconds, plays) == (expected[1], expected[2])
+    assert all(np.array_equal(got, want) for got, want in zip(frames, expected[0], strict=True))
 
 
 def test_a_gif_animation_round_trips_frame_for_frame() -> None:
