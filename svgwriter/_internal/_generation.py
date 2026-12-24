@@ -14,8 +14,9 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["FROZEN_RULES", "LAYOUT_PASS", "Attributes", "Children", "attributes_stamp", "bump", "frozen_rules",
-           "generation", "id_epoch", "set_generation", "tracked_attributes", "tracked_children"]
+__all__ = ["FROZEN_RULES", "LAYOUT_PASS", "Attributes", "Children", "arranged", "attributes_stamp", "bump",
+           "frozen_rules", "generation", "id_epoch", "moved", "set_generation", "shape_generation", "tracked_attributes",
+           "tracked_children"]
 
 T = TypeVar("T")
 
@@ -23,6 +24,13 @@ _CURRENT: list[object | None] = [None]
 """The current generation, a fresh object made on demand; every change resets it to None.
 
 A write is a single store, and two reads with no change between them get the same object.
+"""
+
+_SHAPES: list[object | None] = [None]
+"""The shape generation, a fresh object made on demand; every change resets it to None except a move.
+
+A move (an element's own transform written through ``matrix``, or a layout recording its arranged size) changes
+no element's own geometry, so the boxes of shapes in their own coordinates stay valid across it.
 """
 
 _IDS: list[object | None] = [None]
@@ -50,7 +58,7 @@ def bump() -> None:
     >>> generation() is before
     False
     """
-    _CURRENT[0] = None
+    _CURRENT[0] = _SHAPES[0] = None
 
 
 def generation() -> object:
@@ -77,6 +85,74 @@ def generation() -> object:
     if current is None:
         current = _CURRENT[0] = object()
     return current
+
+
+def shape_generation() -> object:
+    """The current shape generation; the same object means nothing changed in between but moves.
+
+    Returns
+    -------
+    object
+        A marker compared by identity.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._generation import shape_generation
+    >>> el = svg.rect(0, 0, 1, 1)
+    >>> before = shape_generation()
+    >>> el.translate(5, 0) and shape_generation() is before
+    True
+    >>> el.width = 2
+    >>> shape_generation() is before
+    False
+    """
+    current = _SHAPES[0]
+    if current is None:
+        current = _SHAPES[0] = object()
+    return current
+
+
+def moved(attributes: Attributes, key: str, value: Any) -> None:
+    """Write (or with *value* None, remove) the transform attribute *key*: the generation moves, the shape
+    generation stays.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._generation import Attributes, generation, moved, shape_generation
+    >>> attributes = Attributes(width=1)
+    >>> before, shapes = generation(), shape_generation()
+    >>> moved(attributes, "transform", "translate(1)")
+    >>> generation() is before, shape_generation() is shapes, attributes["transform"]
+    (False, True, 'translate(1)')
+    """
+    if value is None:
+        if key not in attributes:
+            return
+        dict.__delitem__(attributes, key)
+    else:
+        dict.__setitem__(attributes, key, value)
+    _CURRENT[0] = None
+    if type(attributes) is Attributes:
+        attributes.stamp = None
+
+
+def arranged(element: Any, name: str, value: Any) -> None:
+    """Set a layout's arranged field *name* (its size): the generation moves, the shape generation stays,
+    since only layout boxes read it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._generation import arranged, generation, shape_generation
+    >>> stack = svg.VStack()
+    >>> before, shapes = generation(), shape_generation()
+    >>> arranged(stack, "_size", (1.0, 2.0))
+    >>> generation() is before, shape_generation() is shapes
+    (False, True)
+    """
+    object.__setattr__(element, name, value)
+    _CURRENT[0] = None
 
 
 def id_epoch() -> object:
@@ -195,26 +271,26 @@ class Attributes(dict[str, Any]):
 
     def __setitem__(self, key: str, value: Any) -> None:
         dict.__setitem__(self, key, value)
-        _CURRENT[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = self.stamp = None
         if key == "id":
             _IDS[0] = None
 
     def __delitem__(self, key: str) -> None:
         dict.__delitem__(self, key)
-        _CURRENT[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = self.stamp = None
         if key == "id":
             _IDS[0] = None
 
     def __ior__(self, other: Any) -> Attributes:  # type: ignore[override,misc]
         dict.update(self, other)
-        _CURRENT[0] = _IDS[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = self.stamp = None
         return self
 
     def pop(self, key: str, *default: Any) -> Any:  # type: ignore[override]
         if key not in self:
             return dict.pop(self, key, *default)
         value = dict.pop(self, key)
-        _CURRENT[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = self.stamp = None
         if key == "id":
             _IDS[0] = None
         return value
@@ -223,16 +299,16 @@ class Attributes(dict[str, Any]):
         try:
             return dict.popitem(self)
         finally:
-            _CURRENT[0] = _IDS[0] = self.stamp = None
+            _CURRENT[0] = _SHAPES[0] = _IDS[0] = self.stamp = None
 
     def clear(self) -> None:
         dict.clear(self)
-        _CURRENT[0] = _IDS[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = self.stamp = None
 
     def update(self, *args: Any, **kwargs: Any) -> None:
         items = dict(*args, **kwargs)
         dict.update(self, items)
-        _CURRENT[0] = self.stamp = None
+        _CURRENT[0] = _SHAPES[0] = self.stamp = None
         if "id" in items:
             _IDS[0] = None
 
@@ -260,55 +336,55 @@ class Children(list[T]):
 
     def __setitem__(self, index: Any, value: Any) -> None:
         list.__setitem__(self, index, value)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def __delitem__(self, index: SupportsIndex | slice) -> None:
         list.__delitem__(self, index)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def __iadd__(self, other: Iterable[T]) -> Children[T]:  # type: ignore[override,misc]
         list.extend(self, other)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
         return self
 
     def __imul__(self, times: SupportsIndex) -> Children[T]:  # type: ignore[override,misc]
         list.__imul__(self, times)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
         return self
 
     def append(self, value: T) -> None:
         list.append(self, value)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def extend(self, values: Iterable[T]) -> None:
         list.extend(self, values)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def insert(self, index: SupportsIndex, value: T) -> None:
         list.insert(self, index, value)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def remove(self, value: T) -> None:
         list.remove(self, value)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def pop(self, index: SupportsIndex = -1) -> T:
         try:
             return list.pop(self, index)
         finally:
-            _CURRENT[0] = _IDS[0] = None
+            _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def clear(self) -> None:
         list.clear(self)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def sort(self, *args: Any, **kwargs: Any) -> None:
         list.sort(self, *args, **kwargs)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
     def reverse(self) -> None:
         list.reverse(self)
-        _CURRENT[0] = _IDS[0] = None
+        _CURRENT[0] = _SHAPES[0] = _IDS[0] = None
 
 
 def tracked_attributes(value: Any) -> Attributes:

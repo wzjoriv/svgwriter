@@ -9,7 +9,7 @@ from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overload
 
 from ...._internal import _generation
-from ...._internal._boxes import BOXES
+from ...._internal._boxes import BOXES, SHAPE_BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
 from ...._internal._constants import (
     CONNECTOR_LABEL,
@@ -18,7 +18,7 @@ from ...._internal._constants import (
     HOVER_STYLE,
     ISOLATED_LAYERS,
 )
-from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
+from ...._internal._generation import _CURRENT, _IDS, _SHAPES, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes._constants import COMPUTED_MEMO
@@ -224,7 +224,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             elif name == "children" and type(value) is not Children:
                 value = Children(value)
             object.__setattr__(self, name, value)
-            _CURRENT[0] = None
+            _CURRENT[0] = _SHAPES[0] = None
             if name != "parent" and (self.__dict__.get("parent") is not None or self.tag == "svg"):
                 _IDS[0] = None
             return
@@ -237,12 +237,12 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             return
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
-            _CURRENT[0] = None
+            _CURRENT[0] = _SHAPES[0] = None
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             if not type(self).__module__.startswith("svgwriter"):
                 object.__setattr__(self, name, value)  # a field of a user's own subclass (``self.label = ...``)
-                _CURRENT[0] = None
+                _CURRENT[0] = _SHAPES[0] = None
                 return
             raise UnknownAttributeError(type(self).__name__, name, type(self))
         self.set(key, value)
@@ -530,6 +530,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
         duplicate.__dict__.pop(COMPUTED_MEMO, None)
+        duplicate.__dict__.pop(SHAPE_BOXES, None)
         duplicate.__dict__.pop(DRAWN, None)
         duplicate.__dict__.pop("_id_index", None)
         if "_id_counts" in self.__dict__:

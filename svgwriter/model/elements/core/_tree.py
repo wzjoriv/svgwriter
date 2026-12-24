@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
-from ...._internal._generation import _CURRENT
+from ...._internal._generation import _CURRENT, _SHAPES
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 from ._query import id_index, note_ids, write_id
@@ -468,7 +468,7 @@ class TreeEditing(_Host):
         else:
             raise TypeError(f"cannot append {type(child).__name__}")
         _append(self.children, child)  # the tracked list's append, without its extra call
-        _CURRENT[0] = None
+        _CURRENT[0] = _SHAPES[0] = None
         if isinstance(child, Element):
             self._define_references(child)
             for follower in child.__dict__.pop(FOLLOWERS, ()):  # layers isolated before the child had a parent
