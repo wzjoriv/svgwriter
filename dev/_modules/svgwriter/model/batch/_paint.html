@@ -509,10 +509,11 @@
 
 <div class="viewcode-block" id="colormap">
 <a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.colormap">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">:</span> <span class="n">ColormapLike</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Colors for *values* from a colormap, as an ``(..., 3)`` RGB array in ``0..1``.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">:</span> <span class="n">ColormapLike</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Colors for *values* from a colormap, scaled so *vmin* and *vmax* reach its ends.</span>
 
-<span class="sd">    Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.</span>
+<span class="sd">    The same as ``Colormap.at``, a color array of the shape of *values*, with the colormap first stretched</span>
+<span class="sd">    over the data. Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -528,8 +529,9 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    numpy.ndarray</span>
-<span class="sd">        ``values.shape + (3,)`` RGB in ``0..1``.</span>
+<span class="sd">    Color</span>
+<span class="sd">        A color array of the shape of *values*; ``.rgb`` gives the ``values.shape + (3,)`` sRGB channels in</span>
+<span class="sd">        ``0..1`` and ``.hex`` the hex codes.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -538,18 +540,19 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.colors.Colormap : Colors at values of your own units; ``colormap.at(values)`` reads it unscaled.</span>
+<span class="sd">    svgwriter.colors.Colormap.at : Colors at values in the colormap's own units, unscaled.</span>
 <span class="sd">    svgwriter.colors.colormaps : The registered colormaps.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.batch.colormap("viridis", [0, 1]).round(3).tolist()</span>
-<span class="sd">    [[0.267, 0.004, 0.329], [0.992, 0.906, 0.145]]</span>
+<span class="sd">    &gt;&gt;&gt; colors = svg.batch.colormap("viridis", [0, 1])</span>
+<span class="sd">    &gt;&gt;&gt; colors.shape, colors.rgb.round(3).tolist()</span>
+<span class="sd">    ((2,), [[0.267, 0.004, 0.329], [0.992, 0.906, 0.145]])</span>
 <span class="sd">    &gt;&gt;&gt; dots = svg.batch.circles([0, 10, 20], 0, 2, fill=svg.batch.colormap("grays", [0, 5, 10]))</span>
 <span class="sd">    &gt;&gt;&gt; dots.column("fill").tolist()</span>
 <span class="sd">    ['#000000', '#808080', '#ffffff']</span>
-<span class="sd">    &gt;&gt;&gt; svg.batch.colormap(["navy", "gold"], [0, 1]).round(3).tolist()</span>
+<span class="sd">    &gt;&gt;&gt; svg.batch.colormap(["navy", "gold"], [0, 1]).rgb.round(3).tolist()</span>
 <span class="sd">    [[0.0, 0.0, 0.502], [1.0, 0.843, 0.0]]</span>
 <span class="sd">    """</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -557,8 +560,9 @@
     <span class="n">high</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">if</span> <span class="n">vmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">vmax</span><span class="p">)</span>
     <span class="n">source</span> <span class="o">=</span> <span class="n">as_colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">high</span> <span class="o">&lt;=</span> <span class="n">low</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">domain</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">rgb</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">RGB</span><span class="p">))</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">rescale</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">rgb</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">RGB</span><span class="p">)</span></div>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">domain</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">Color</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">end</span><span class="p">),</span> <span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">end</span><span class="p">))))</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">space</span><span class="o">=</span><span class="n">end</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">rescale</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
 
 

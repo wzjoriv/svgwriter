@@ -846,7 +846,7 @@
 
 <div class="viewcode-block" id="Typeface.to_css">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface.to_css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Face</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Face</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``@font-face`` rules, the font files embedded as data URIs or referenced.</span>
 
 <span class="sd">        Parameters</span>
@@ -857,6 +857,9 @@
 <span class="sd">            Embed the files. Defaults to True; False writes ``local(...)`` for</span>
 <span class="sd">            installed faces and ``url(path)`` for file faces, so an SVG kept</span>
 <span class="sd">            next to its fonts stays small.</span>
+<span class="sd">        text : str, optional</span>
+<span class="sd">            Embed only the glyphs these characters need (see :meth:`Face.subset`). Defaults to None,</span>
+<span class="sd">            the whole files.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -870,7 +873,7 @@
 <span class="sd">        &gt;&gt;&gt; sans.to_css([sans.face()]).count("@font-face")</span>
 <span class="sd">        1</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">embed</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">)</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="k">if</span> <span class="n">faces</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">faces</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Typeface.svg_value">

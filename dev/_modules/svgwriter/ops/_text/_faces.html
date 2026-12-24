@@ -506,7 +506,7 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_match</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceStyle</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">,</span> <span class="n">Range</span><span class="p">,</span> <span class="n">axis_tag</span><span class="p">,</span> <span class="n">layout_font</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._font_names</span><span class="w"> </span><span class="kn">import</span> <span class="n">css_family</span><span class="p">,</span> <span class="n">face_count</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._sfnt</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">sfnt_bytes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._sfnt</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_format</span><span class="p">,</span> <span class="n">font_subset</span><span class="p">,</span> <span class="n">sfnt_bytes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -859,9 +859,43 @@
                           <span class="n">font_variation_settings</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">variation</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="Face.subset">
+<a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.ops.Face.subset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The font file cut down to the glyphs *text* needs, for embedding.</span>
+
+<span class="sd">        A system font of a megabyte or more shrinks to a few kilobytes for a title. Both cases of every</span>
+<span class="sd">        character stay (CSS ``text-transform`` still finds its glyphs), and so do the glyphs the font's</span>
+<span class="sd">        substitutions reach from them (ligatures, small caps), the variation axes and the names.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        text : str</span>
+<span class="sd">            Every character the font has to draw; order and repeats do not matter.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bytes</span>
+<span class="sd">            A standalone font file, in the face's own format; the whole file when it cannot be cut.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        data : The whole file.</span>
+<span class="sd">        svgwriter.Document.embed_fonts : Embeds subsets of the faces a document uses.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; face = svg.Typeface("sans-serif").face()</span>
+<span class="sd">        &gt;&gt;&gt; len(face.subset("Hello")) &lt; len(face.data)</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">font_subset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="Face.to_css">
 <a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.ops.Face.to_css">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_css</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""An ``@font-face`` rule for this face.</span>
 
 <span class="sd">        Parameters</span>
@@ -870,6 +904,9 @@
 <span class="sd">            Carry the font file as a data URI. Defaults to True; False writes</span>
 <span class="sd">            ``local('Family Style')`` for an installed face and ``url(path)``</span>
 <span class="sd">            for a file face (in-memory faces are always embedded).</span>
+<span class="sd">        text : str, optional</span>
+<span class="sd">            Embed only the glyphs these characters need (see :meth:`subset`). Defaults to None, the</span>
+<span class="sd">            whole file.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -879,23 +916,26 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Typeface("sans-serif").face().to_css(embed=False).count("local(")</span>
+<span class="sd">        &gt;&gt;&gt; face = svg.Typeface("sans-serif").face()</span>
+<span class="sd">        &gt;&gt;&gt; face.to_css(embed=False).count("local(")</span>
 <span class="sd">        1</span>
+<span class="sd">        &gt;&gt;&gt; len(face.to_css(text="Hi")) &lt; len(face.to_css())</span>
+<span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">family</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\\\</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">"'</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'@font-face </span><span class="se">{{</span><span class="s1"> font-family: "</span><span class="si">{</span><span class="n">family</span><span class="si">}</span><span class="s1">"; src: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="p">(</span><span class="n">embed</span><span class="p">)</span><span class="si">}</span><span class="s1">; '</span>
+        <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s1">'@font-face </span><span class="se">{{</span><span class="s1"> font-family: "</span><span class="si">{</span><span class="n">family</span><span class="si">}</span><span class="s1">"; src: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="p">(</span><span class="n">embed</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="si">}</span><span class="s1">; '</span>
                 <span class="sa">f</span><span class="s2">"font-weight: </span><span class="si">{</span><span class="n">_span</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span><span class="si">}</span><span class="s2">; font-style: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="si">}</span><span class="s2">; "</span>
                 <span class="sa">f</span><span class="s2">"font-stretch: </span><span class="si">{</span><span class="n">_span</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stretch</span><span class="p">,</span><span class="w"> </span><span class="s1">'%'</span><span class="p">)</span><span class="si">}</span><span class="s2">; </span><span class="se">}}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_src</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The ``src`` descriptor: a data URI, a local name or the file's URL."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_src</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">embed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The ``src`` descriptor: a data URI (of the subset *text* needs, when given), a local name or the file's URL."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">embed</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="sa">f</span><span class="s1">'url("</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s1">") format("</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="si">}</span><span class="s1">")'</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">embed</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">blob</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">local</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">family</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">subfamily</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">'"</span><span class="p">)</span>
             <span class="k">return</span> <span class="sa">f</span><span class="s2">"local('</span><span class="si">{</span><span class="n">local</span><span class="si">}</span><span class="s2">')"</span>
-        <span class="n">encoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+        <span class="n">encoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">subset</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s1">'url(data:</span><span class="si">{</span><span class="n">FONT_MIME</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">]</span><span class="si">}</span><span class="s1">;base64,</span><span class="si">{</span><span class="n">encoded</span><span class="si">}</span><span class="s1">) format("</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="si">}</span><span class="s1">")'</span></div>
 
 </pre></div>

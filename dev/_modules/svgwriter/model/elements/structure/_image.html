@@ -890,10 +890,11 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">color</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, as :attr:`Pixels.color`.</span>
+<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` :class:`~svgwriter.Color` in the image's space with their alpha, as :attr:`Pixels.color`.</span>
 
-<span class="sd">        Assign a ``(H, W)`` color in any space to replace the pixels; its alpha replaces theirs when it has</span>
-<span class="sd">        one. Raw numbers come from ``np.asarray(img.color)`` or :meth:`to_array`.</span>
+<span class="sd">        Assign a ``(H, W)`` color in any space to replace the pixels: the image takes its channels and its</span>
+<span class="sd">        space, so ``img.color = img.color.to("oklch")`` looks the same and edits then happen in OKLCH. Its</span>
+<span class="sd">        alpha replaces theirs when it has one. Raw numbers come from ``np.asarray(img.color)`` or :meth:`to_array`.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -911,6 +912,9 @@
 <span class="sd">        &gt;&gt;&gt; img.color = img.color.lighten(1.0)</span>
 <span class="sd">        &gt;&gt;&gt; float(img.to_array().min())</span>
 <span class="sd">        1.0</span>
+<span class="sd">        &gt;&gt;&gt; img.color = img.color.to("oklch")</span>
+<span class="sd">        &gt;&gt;&gt; img.color.space, img.to_array("srgb").round(3).tolist()</span>
+<span class="sd">        ('oklch', [[[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]])</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">color</span>
 
@@ -945,14 +949,20 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Pixel ``(rows, columns)``.</span>
+<span class="w">        </span><span class="sd">"""The pixel grid ``(rows, columns)``, the shape of :attr:`color`.</span>
+
+<span class="sd">        Unlike a numpy array's shape it leaves out the channels: their count depends on the color space</span>
+<span class="sd">        (one for gray, three for RGB, four for CMYK) and alpha is kept apart, so the grid is the one shape</span>
+<span class="sd">        that stays fixed through conversions. :attr:`channels` gives the count and ``to_array().shape``</span>
+<span class="sd">        the full ``(H, W, C)``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Image(np.zeros((2, 3))).shape</span>
-<span class="sd">        (2, 3)</span>
+<span class="sd">        &gt;&gt;&gt; img = svg.Image(np.zeros((2, 3, 3)))</span>
+<span class="sd">        &gt;&gt;&gt; img.shape, img.channels, img.to_array().shape</span>
+<span class="sd">        ((2, 3), 3, (2, 3, 3))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span>
 

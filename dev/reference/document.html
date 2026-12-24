@@ -1301,15 +1301,22 @@ is drawn as outlines. matplotlib hints glyphs differently, so text looks slightl
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.embed_fonts">
-<span class="sig-name descname"><span class="pre">embed_fonts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">typefaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleTag" title="svgwriter.model.elements.structure.StyleTag"><span class="pre">StyleTag</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.embed_fonts" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">embed_fonts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">typefaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><span class="pre">Typeface</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.StyleTag" title="svgwriter.model.elements.structure.StyleTag"><span class="pre">StyleTag</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.embed_fonts" title="Link to this definition">¶</a></dt>
 <dd><p>Add <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rules carrying the used fonts, so the SVG file shows them anywhere.</p>
 <p>Only the faces the text actually uses are written, each once, as base64
-data URIs in a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> at the top of the document. Call it once,
-after the text is in place.</p>
+data URIs in a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> at the top of the document, and each holds only
+the glyphs its text needs: a title in a system font adds kilobytes, not
+the megabytes of the whole file. Call it once, after the text is in place.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>*typefaces</strong> (<a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><em>Typeface</em></a>) – The families to embed. Defaults to every <a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><code class="xref py py-class docutils literal notranslate"><span class="pre">Typeface</span></code></a>
-made in this session.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>*typefaces</strong> (<a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><em>Typeface</em></a>) – The families to embed. Defaults to every <a class="reference internal" href="ops.html#svgwriter.Typeface" title="svgwriter.Typeface"><code class="xref py py-class docutils literal notranslate"><span class="pre">Typeface</span></code></a>
+made in this session.</p></li>
+<li><p><strong>subset</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Cut each font down to the characters of the text set in it (both
+cases, plus what its ligatures and alternates reach; see
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Face.subset()</span></code>). Defaults to True; False embeds whole files, for
+text a script or the reader changes later.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>StyleTag or None</em> – The new <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, or None when no text uses the typefaces.</p>
@@ -1324,12 +1331,17 @@ made in this session.</p>
 </dd>
 </dl>
 </div>
+<p class="rubric">Notes</p>
+<p>The subset comes from HarfBuzz, which svgwriter already uses to shape text, so it needs nothing
+extra. A font it cannot read is embedded whole.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sans</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">sans</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="s2">"@font-face"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">(</span><span class="n">sans</span><span class="p">)</span><span class="o">.</span><span class="n">css</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">(</span><span class="n">sans</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">(</span><span class="n">sans</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">css</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>

@@ -2174,7 +2174,9 @@ so it follows edits: <code class="docutils literal notranslate"><span class="pre
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">BBox.point()</span></code> names), <code class="docutils literal notranslate"><span class="pre">&quot;origin&quot;</span></code> for local <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>, or,
 on text, <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> for the start of its first baseline.
 Assign <code class="docutils literal notranslate"><span class="pre">None</span></code> to go back to the center. The same names work as
-<code class="docutils literal notranslate"><span class="pre">about=</span></code> in every transform method and animation preset.</p>
+<code class="docutils literal notranslate"><span class="pre">about=</span></code> in every transform method and animation preset. On text
+the box is that of the characters shown, so the layer of an isolated
+range (<code class="docutils literal notranslate"><span class="pre">text[a:b].isolate()</span></code>) turns about its own characters.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – On assigning an unknown name; the message lists the valid ones.</p>
@@ -2283,6 +2285,9 @@ the content decides.</p></li>
 already set move into the inline <code class="docutils literal notranslate"><span class="pre">style</span></code> (CSS rules otherwise override attributes), and ones set
 later with <code class="docutils literal notranslate"><span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">update</span></code> or assignment (<code class="docutils literal notranslate"><span class="pre">el.fill</span> <span class="pre">=</span> <span class="pre">...</span></code>) go there too. Only fallbacks that
 library builders write as plain attributes, for viewers without the theme sheet, give way to the role.</p>
+<p>The role a shape builder gives (<code class="docutils literal notranslate"><span class="pre">&quot;box&quot;</span></code> of <code class="docutils literal notranslate"><span class="pre">svg.paths.rounded_rect</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> of
+<code class="docutils literal notranslate"><span class="pre">svg.paths.wave</span></code>, with its <code class="docutils literal notranslate"><span class="pre">fill=&quot;none&quot;</span></code>) is a default: the first <code class="docutils literal notranslate"><span class="pre">as_role</span></code> replaces it, and
+the paint that came with it, so the shape looks like the new role. Roles you give add up.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>*roles</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Role names such as <code class="docutils literal notranslate"><span class="pre">&quot;box&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;title&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;arrow.head&quot;</span></code>.</p>
@@ -2308,6 +2313,12 @@ library builders write as plain attributes, for viewers without the theme sheet,
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"gold"</span>            <span class="c1"># set after the role: still wins</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">]</span>
 <span class="go">'gold'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wave</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">wave</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wave</span><span class="o">.</span><span class="n">classes</span><span class="p">,</span> <span class="n">wave</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+<span class="go">(['role-line'], 'none')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">filled</span> <span class="o">=</span> <span class="n">wave</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">filled</span><span class="o">.</span><span class="n">classes</span><span class="p">,</span> <span class="n">filled</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
+<span class="go">(['role-box'], None)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">+=</span> <span class="n">box</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="s2">".role-box"</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
@@ -2315,8 +2326,10 @@ library builders write as plain attributes, for viewers without the theme sheet,
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-64-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-64-0-0.svg" style="width: 60px;" />
-</a>
+<img alt="What the code above draws" src="../_images/api-reference-layout-64-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-64-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-64-0-2.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
@@ -2326,7 +2339,8 @@ library builders write as plain attributes, for viewers without the theme sheet,
 <dd><p>The point a fraction <em>t</em> of the way along the outline.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1.</p>
+<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1: 0 is where the outline starts, 1 where it
+ends (the same point again on a closed shape). See Notes for where each shape starts.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Point</em> – The position.</p>
@@ -2338,16 +2352,42 @@ library builders write as plain attributes, for viewers without the theme sheet,
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.model.layout.Layout.at_length" title="svgwriter.model.layout.Layout.at_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">at_length</span></code></a></dt><dd><p>The same at a distance along.</p>
+</dd>
 <dt><a class="reference internal" href="#svgwriter.model.layout.Layout.tangent_at" title="svgwriter.model.layout.Layout.tangent_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tangent_at</span></code></a></dt><dd><p>The direction there.</p>
 </dd>
 </dl>
 </div>
+<p class="rubric">Notes</p>
+<p><em>t</em> runs by arc length, the same distance for the same step of <em>t</em>, on every shape; it is not
+an angle. Where it starts and which way it runs, on screen (y pointing down):</p>
+<ul class="simple">
+<li><p>circle and ellipse: t = 0 at the rightmost point <code class="docutils literal notranslate"><span class="pre">(cx</span> <span class="pre">+</span> <span class="pre">rx,</span> <span class="pre">cy)</span></code>, running clockwise, so
+t = 0.25 is the bottom, 0.5 the left and 0.75 the top. On an ellipse, t = 0.125 is an eighth
+of the way round the outline, not the point at 45 degrees.</p></li>
+<li><p>rect: t = 0 at the top-left corner (<code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">+</span> <span class="pre">rx,</span> <span class="pre">y)</span></code> when the corners are rounded), running
+clockwise: along the top edge to the right first.</p></li>
+<li><p>line: from <code class="docutils literal notranslate"><span class="pre">(x1,</span> <span class="pre">y1)</span></code> to <code class="docutils literal notranslate"><span class="pre">(x2,</span> <span class="pre">y2)</span></code>.</p></li>
+<li><p>polyline and polygon: from the first point through the points in order; a polygon then closes
+back to the first.</p></li>
+<li><p>path: from its first <code class="docutils literal notranslate"><span class="pre">M</span></code> along the commands in order, subpath after subpath; the jumps between
+subpaths add no length.</p></li>
+</ul>
+<p>Lengths are measured in parent coordinates, so a transform that stretches the shape changes them.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
 <span class="go">Point(x=2.5, y=0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ring</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ring</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)]</span>  <span class="c1"># right, bottom, left, top</span>
+<span class="go">[(10, 0), (0, 10), (-10, 0), (0, -10)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># along the top edge, rightwards</span>
+<span class="go">Point(x=6.0, y=0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-layout-65-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -3717,7 +3757,7 @@ stretches each axis to the box. Defaults to <code class="docutils literal notran
 <dd><p>The point, direction of travel, normal and angle a fraction <em>t</em> of the way along the outline.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1.</p>
+<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1, as for <a class="reference internal" href="#svgwriter.model.layout.Layout.at" title="svgwriter.model.layout.Layout.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>PathFrame</em> – The point with the unit tangent, the unit normal (to the left of the direction of travel)
@@ -4549,7 +4589,7 @@ it as it was.</p></li>
 ellipses are, it points outwards.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1.</p>
+<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1, as for <a class="reference internal" href="#svgwriter.model.layout.Layout.at" title="svgwriter.model.layout.Layout.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Point</em> – A unit vector.</p>
@@ -5936,8 +5976,10 @@ the start; an open one includes both ends.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Layout.set">
-<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AttrValue</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.layout.Layout.set" title="Link to this definition">¶</a></dt>
-<dd><p>Set one attribute; <code class="docutils literal notranslate"><span class="pre">None</span></code> removes it.</p>
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">/</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AttrValue</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.layout.Layout.set" title="Link to this definition">¶</a></dt>
+<dd><p>Set attributes exactly as given: <code class="docutils literal notranslate"><span class="pre">el.set(&quot;fill&quot;,</span> <span class="pre">&quot;red&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">el.set(fill=&quot;red&quot;,</span> <span class="pre">stroke=None)</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code> removes.</p>
+<p><a class="reference internal" href="#svgwriter.model.layout.Layout.update" title="svgwriter.model.layout.Layout.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> is the forgiving form: it skips <code class="docutils literal notranslate"><span class="pre">None</span></code> values, so optional arguments can be passed
+straight through, while <code class="docutils literal notranslate"><span class="pre">set</span></code> removes what is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>Attributes in other namespaces use Clark notation: <code class="docutils literal notranslate"><span class="pre">&quot;{uri}name&quot;</span></code>.
 Colors with alpha are split into the color and its <code class="docutils literal notranslate"><span class="pre">*-opacity</span></code>
 attribute, and elements are replaced by references to them. A
@@ -5946,14 +5988,15 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The attribute name, Python or SVG spelling.</p></li>
-<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – The new value; None removes the attribute.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – One attribute name, Python or SVG spelling (dashed, or Clark notation for other namespaces).</p></li>
+<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>, </em><em>optional</em>) – Its new value; None removes the attribute. Required with <cite>name</cite>.</p></li>
+<li><p><strong>**attributes</strong> – More attributes in Python spelling; None removes each.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If a length, angle or <cite>~svgwriter.types.Quantity</cite> has the wrong
-    dimension for the attribute (<code class="docutils literal notranslate"><span class="pre">width</span></code> given an area).</p></li>
+    dimension for the attribute (<code class="docutils literal notranslate"><span class="pre">width</span></code> given an area), or <cite>name</cite> is given without a value.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the attribute is unsupported, a color string is not a valid
     color or paint, or a color with alpha is given to an attribute
     without an opacity counterpart.</p></li>
@@ -5973,6 +6016,8 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"stroke-width"</span><span class="p">]</span>
 <span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"stroke-width"</span><span class="p">)</span>
+<span class="go">('red', False)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">styled</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"fill:#ff0000"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">styled</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"blue"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">styled</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"style"</span><span class="p">],</span> <span class="n">styled</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
@@ -6546,7 +6591,8 @@ element’s old one.</p>
 <dd><p>The unit direction of travel a fraction <em>t</em> of the way along the outline.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1.</p>
+<dd class="field-odd"><p><strong>t</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Fraction of the total length, clamped to 0..1; where it starts and which way it runs on each
+shape is in the Notes of <a class="reference internal" href="#svgwriter.model.layout.Layout.at" title="svgwriter.model.layout.Layout.at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">at()</span></code></a>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Point</em> – A unit vector.</p>

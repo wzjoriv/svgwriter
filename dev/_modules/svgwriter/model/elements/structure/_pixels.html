@@ -578,11 +578,12 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">color</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for color math.</span>
+<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` :class:`~svgwriter.Color` in their own space with their alpha, for color math.</span>
 
 <span class="sd">        The color is bound to the pixels: writes through it (``pixels.color[mask] = "red"``,</span>
 <span class="sd">        ``pixels.color[..., 2] = 0``, ``pixels.color.alpha[mask] = 0.5``) edit the pixels. Assign a</span>
-<span class="sd">        ``(H, W)`` color in any space to replace them; its alpha replaces theirs when it has one.</span>
+<span class="sd">        ``(H, W)`` color in any space to replace them: the pixels take its channels and its space, so they</span>
+<span class="sd">        look the same, and its alpha replaces theirs when it has one.</span>
 <span class="sd">        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Gray pixels are</span>
 <span class="sd">        stored as three channels from the first read.</span>
 
@@ -626,7 +627,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pixels.color takes a (H, W) Color, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">replaced</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">has_alpha</span> <span class="k">else</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="n">replaced</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="n">replaced</span><span class="o">.</span><span class="n">_alpha</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">=</span> <span class="n">replaced</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="n">replaced</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">replaced</span><span class="o">.</span><span class="n">_space</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_digest</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@property</span>
@@ -652,14 +653,19 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Pixel ``(rows, columns)``.</span>
+<span class="w">        </span><span class="sd">"""The pixel grid ``(rows, columns)``, the shape of :attr:`color`.</span>
+
+<span class="sd">        Unlike a numpy array's shape it leaves out the channels: their count depends on the color space</span>
+<span class="sd">        (one for gray, three for RGB, four for CMYK) and alpha is kept apart, so the grid is the one shape</span>
+<span class="sd">        that stays fixed through conversions. ``to_array().shape`` is the full ``(H, W, C)``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.zeros((2, 3, 3))).shape</span>
-<span class="sd">        (2, 3)</span>
+<span class="sd">        &gt;&gt;&gt; px = svg.Pixels.from_array(np.zeros((2, 3, 3)))</span>
+<span class="sd">        &gt;&gt;&gt; px.shape, px.color.shape, px.to_array().shape</span>
+<span class="sd">        ((2, 3), (2, 3), (2, 3, 3))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># type: ignore[return-value]</span>
 

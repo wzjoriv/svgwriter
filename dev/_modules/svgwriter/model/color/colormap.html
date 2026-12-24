@@ -825,8 +825,8 @@
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.colormap.unregister("ice")</span>
 <span class="sd">    &gt;&gt;&gt; [color.hex for color in svg.colors.colormaps.colorblind.at([0, 1 / 7, 1])]</span>
 <span class="sd">    ['#e69f00', '#56b4e9', '#000000']</span>
-<span class="sd">    &gt;&gt;&gt; svg.batch.colormap("categories", [0, 1, 2]).shape</span>
-<span class="sd">    (3, 3)</span>
+<span class="sd">    &gt;&gt;&gt; svg.batch.colormap("categories", [0, 1, 2]).hex.tolist()</span>
+<span class="sd">    ['#3a81d7', '#ca9d33', '#808080']</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>

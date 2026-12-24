@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="38.806" viewBox="-13 -13 134 26" version="1.1">
   <g>
-    <circle cx="0" cy="0" r="5" fill="#08306b"/>
-    <circle cx="12" cy="0" r="5" fill="#194b83"/>
-    <circle cx="24" cy="0" r="5" fill="#2e679a"/>
-    <circle cx="36" cy="0" r="5" fill="#4583b2"/>
-    <circle cx="48" cy="0" r="5" fill="#5e9fca"/>
-    <circle cx="60" cy="0" r="5" fill="#7cb6db"/>
-    <circle cx="72" cy="0" r="5" fill="#9dc7e5"/>
-    <circle cx="84" cy="0" r="5" fill="#bcd8ef"/>
-    <circle cx="96" cy="0" r="5" fill="#dae9f7"/>
-    <circle cx="108" cy="0" r="5" fill="#f7fbff"/>
+    <circle cx="0" cy="0" r="5" fill="#08306b" fill-opacity="1"/>
+    <circle cx="12" cy="0" r="5" fill="#194b83" fill-opacity="1"/>
+    <circle cx="24" cy="0" r="5" fill="#2e679a" fill-opacity="1"/>
+    <circle cx="36" cy="0" r="5" fill="#4583b2" fill-opacity="1"/>
+    <circle cx="48" cy="0" r="5" fill="#5e9fca" fill-opacity="1"/>
+    <circle cx="60" cy="0" r="5" fill="#7cb6db" fill-opacity="1"/>
+    <circle cx="72" cy="0" r="5" fill="#9dc7e5" fill-opacity="1"/>
+    <circle cx="84" cy="0" r="5" fill="#bcd8ef" fill-opacity="1"/>
+    <circle cx="96" cy="0" r="5" fill="#dae9f7" fill-opacity="1"/>
+    <circle cx="108" cy="0" r="5" fill="#f7fbff" fill-opacity="1"/>
   </g>
 </svg>

@@ -550,8 +550,8 @@ ancestors, and CSS from <code class="docutils literal notranslate"><span class="
 beside other elements without working out coordinates, place it by its named points: <code class="docutils literal notranslate"><span class="pre">baseline_left</span></code>,
 <code class="docutils literal notranslate"><span class="pre">baseline_center</span></code> and <code class="docutils literal notranslate"><span class="pre">baseline_right</span></code> lie on its baseline, and <code class="docutils literal notranslate"><span class="pre">right_of(...,</span> <span class="pre">align=&quot;baseline&quot;)</span></code> sets two
 texts on one line (<a class="reference internal" href="geometry.html#placing-and-aligning"><span class="std std-ref">Placing and aligning</span></a>). Measurement, outlines and PNG
-output apply all of these; <code class="docutils literal notranslate"><span class="pre">svg.ops.text_width</span></code> measures the plain string, so measure spaced text by its
-<code class="docutils literal notranslate"><span class="pre">bbox</span></code>.</p>
+output apply all of these, and <code class="docutils literal notranslate"><span class="pre">svg.ops.text_width</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.ops.text_outline</span></code> take <code class="docutils literal notranslate"><span class="pre">letter_spacing=</span></code> and
+<code class="docutils literal notranslate"><span class="pre">word_spacing=</span></code> too, so a measured string matches the spaced text drawn.</p>
 </section>
 <section id="titles-headings-and-body-text">
 <h2>Titles, headings and body text<a class="headerlink" href="#titles-headings-and-body-text" title="Link to this heading">¶</a></h2>
@@ -631,7 +631,9 @@ once as a <code class="docutils literal notranslate"><span class="pre">Character
 characters onto a layer of their own, a copy of the text placed just above it that shows only them
 (<code class="docutils literal notranslate"><span class="pre">text[a:b].isolate()</span></code>), so a filter, an animation or a hover style reaches exactly those characters while
 everything stays live text. The same range reuses its layer, and a text that is not in a document yet keeps
-the layer and places it beside itself when it joins one. <code class="docutils literal notranslate"><span class="pre">path_effect</span></code> reshapes the characters’ outlines
+the layer and places it beside itself when it joins one. The layer’s anchor is the middle of the characters
+it shows, so <code class="docutils literal notranslate"><span class="pre">spin</span></code>, <code class="docutils literal notranslate"><span class="pre">grow</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code> and the wipes turn, scale or uncover the range about itself rather than
+about the whole line. <code class="docutils literal notranslate"><span class="pre">path_effect</span></code> reshapes the characters’ outlines
 into a new <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and leaves the text as it is.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">banner</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"into the cold night"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">)</span>
@@ -639,19 +641,19 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 <span class="n">banner</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 <span class="n">line</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">13</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                     <span class="c1"># the same layer, now animated</span>
 <span class="n">line</span><span class="p">[</span><span class="mi">14</span><span class="p">:</span><span class="mi">19</span><span class="p">]</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>        <span class="c1"># only "night" reacts to the pointer</span>
-<span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">bounce</span><span class="p">()</span>               <span class="c1"># a selection animates every run</span>
+<span class="n">line</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>                <span class="c1"># turns about "into", not the line</span>
 <span class="n">scribble</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># a new &lt;path&gt;</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">banner</span><span class="p">,</span> <span class="n">scribble</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="536" height="128.0015" viewBox="0 0 536 128.0015" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s545f1e_filtered-1{filter:url(#s545f1e_filter1)}</style>
-  <style id="s545f1e_svgwriter-hover" type="text/css">#s545f1e_text1:hover { fill:crimson !important }</style>
+  <style type="text/css">.s9649c5_filtered-1{filter:url(#s9649c5_filter1)}</style>
+  <style id="s9649c5_svgwriter-hover" type="text/css">#s9649c5_text1:hover { fill:crimson !important }</style>
   <g>
     <svg x="0" y="0" width="320" height="60" viewBox="0 0 320 60" version="1.1">
       <defs>
-        <linearGradient id="s545f1e_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+        <linearGradient id="s9649c5_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
           <stop offset="0" stop-color="#ffffff"/>
           <stop offset="0.05" stop-color="#f5fcfe"/>
           <stop offset="0.1" stop-color="#eaf9fc"/>
@@ -674,16 +676,16 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
           <stop offset="0.95" stop-color="#005097"/>
           <stop offset="1" stop-color="#023e8a"/>
         </linearGradient>
-        <filter id="s545f1e_filter1" x="0.37" y="-0.7091" width="0.3927" height="2.206" color-interpolation-filters="sRGB">
-          <feGaussianBlur id="s545f1e_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.606" result="feGaussianBlur1-out"/>
-          <feFlood id="s545f1e_feFlood1" flood-color="#bde0fe" flood-opacity="1" result="feFlood1-out"/>
-          <feComposite id="s545f1e_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
-          <feGaussianBlur id="s545f1e_feGaussianBlur2" in="SourceAlpha" stdDeviation="0.964" result="feGaussianBlur2-out"/>
-          <feSpecularLighting id="s545f1e_feSpecularLighting1" in="feGaussianBlur2-out" surfaceScale="0.964" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
+        <filter id="s9649c5_filter1" x="0.37" y="-0.7091" width="0.3927" height="2.206" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s9649c5_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.606" result="feGaussianBlur1-out"/>
+          <feFlood id="s9649c5_feFlood1" flood-color="#bde0fe" flood-opacity="1" result="feFlood1-out"/>
+          <feComposite id="s9649c5_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+          <feGaussianBlur id="s9649c5_feGaussianBlur2" in="SourceAlpha" stdDeviation="0.964" result="feGaussianBlur2-out"/>
+          <feSpecularLighting id="s9649c5_feSpecularLighting1" in="feGaussianBlur2-out" surfaceScale="0.964" lighting-color="white" specularConstant="0.7" specularExponent="24" result="feSpecularLighting1-out">
             <feDistantLight azimuth="150" elevation="35"/>
           </feSpecularLighting>
-          <feComposite id="s545f1e_feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-          <feComposite id="s545f1e_feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
+          <feComposite id="s9649c5_feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+          <feComposite id="s9649c5_feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
           <feMerge>
             <feMergeNode in="feComposite1-out"/>
             <feMergeNode in="feComposite3-out"/>
@@ -691,9 +693,9 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
         </filter>
       </defs>
       <text x="10" y="40" font-size="28"><tspan visibility="hidden">into</tspan> the <tspan visibility="hidden">cold</tspan> <tspan visibility="hidden">night</tspan></text>
-      <text x="10" y="40" font-size="28">into<tspan visibility="hidden"> the cold night</tspan><animateTransform attributeName="transform" values="0 -0;0 -20;0 -0;0 -9;0 -0;0 -3;0 -0" keyTimes="0;0.25;0.5;0.65;0.8;0.9;1" additive="sum" begin="0s" dur="1s" type="translate"/></text>
-      <text id="s545f1e_text1" x="10" y="40" font-size="28"><tspan visibility="hidden">into the cold </tspan>night</text>
-      <text x="10" y="40" font-size="28" fill="url(#s545f1e_linearGradient1) #79c1dd" class="s545f1e_filtered-1"><tspan visibility="hidden">into the </tspan>cold<tspan visibility="hidden"> night</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
+      <text x="10" y="40" font-size="28">into<tspan visibility="hidden"> the cold night</tspan><animateTransform attributeName="transform" from="0 32.9209 29.9922" to="360 32.9209 29.9922" additive="sum" begin="0s" dur="4s" fill="freeze" type="rotate"/></text>
+      <text id="s9649c5_text1" x="10" y="40" font-size="28"><tspan visibility="hidden">into the cold </tspan>night</text>
+      <text x="10" y="40" font-size="28" fill="url(#s9649c5_linearGradient1) #79c1dd" class="s9649c5_filtered-1"><tspan visibility="hidden">into the </tspan>cold<tspan visibility="hidden"> night</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
     </svg>
     <svg x="336" y="0" width="200" height="128.0015" viewBox="3.9458 11.2692 58.2801 37.2997" version="1.1">
       <path d="M12.5151 20.8594 L13.1309 19.2692 L14.0016 20.9141 L13.0762 22.1056 Z M12.6021 38.6728 L12.5244 36.0183 L11.9458 33.3639 L12.3473 30.7094 L12.2013 28.055 L12.5534 25.4005 L13.9788 25.207 L13.6904 27.8615 L13.8511 30.5159 L14.1146 33.1704 L14.8622 35.8248 L14.0334 38.4793 L13.2003 39.4027 Z M26.9471 38.6942 L27.786 36.0826 L27.3648 33.471 L27.5521 30.8594 L27.513 28.1281 L25.2692 26.6054 L22.549 27.4292 L20.7208 29.1738 L20.5727 32.0158 L20.6399 34.6274 L21.4408 37.239 L20.9186 39.8506 L18.4725 39.9987 L18.1455 37.3871 L18.5367 34.7755 L18.0973 32.1639 L18.2636 29.5523 L18.7103 26.824 L18.9561 25.4261 L20.1187 26.3408 L21.6364 26.9078 L23.5121 25.9501 L26.088 25.1035 L28.1114 26.3679 L30.3001 27.6298 L30.0615 30.7224 L30.1903 33.334 L29.8481 35.9456 L29.3147 38.5572 L28.8058 39.1701 Z M38.1586 40.4862 L35.1885 40.5689 L34.8186 37.9546 L33.6672 35.4186 L34.2367 32.8623 L33.793 30.3061 L33.5223 27.7499 L33.0275 26.9027 L33.0773 24.7195 L34.2304 23.6025 L35.5273 21.8779 L36.3939 23.5953 L37.3311 24.8321 L38.7912 25.9733 L37.5896 27.3545 L37.2171 28.3513 L36.421 30.9075 L35.6094 33.4637 L36.5093 36.0199 L37.3709 37.8519 L39.9104 38.6125 Z M54.1504 34.1502 L52.5793 36.3826 L52.67 39.1297 L49.9225 39.4827 L47.3213 40.0951 L44.6127 39.7624 L42.9128 38.1773 L41.5125 36.5001 L41.0506 33.9744 L41.0841 30.9957 L41.3617 28.4136 L42.8859 26.7974 L44.5021 24.698 L47.4996 25.7291 L50.383 25.1002 L52.0176 26.8832 L54.2259 28.5672 L53.9912 31.2144 Z M51.6994 30.9104 L51.1301 28.3052 L48.8203 27.1835 L45.6829 26.2831 L44.3309 28.6751 L43.3755 30.9579 L43.6821 34.1448 L43.5593 36.8673 L45.9802 38.0492 L48.9199 38.3922 L51.1958 36.9143 L52.0152 34.2878 Z"/>
@@ -734,10 +736,12 @@ in <code class="docutils literal notranslate"><span class="pre">theme=</span></c
 with the same font the theme draws them in.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"chart.title"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"chart.title"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"REVENUE"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"chart.title"</span><span class="p">,</span> <span class="n">letter_spacing</span><span class="o">=</span><span class="s2">"0.1em"</span><span class="p">))</span>  <span class="c1"># tracked capitals</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>87.8466796875
 62.9736328125
+105.159375
 </pre></div>
 </div>
 <p>Text takes part in boolean operations (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">-</span> <span class="pre">text</span></code>) and clipping (<code class="docutils literal notranslate"><span class="pre">art.clip(text)</span></code>) through its
@@ -1041,19 +1045,22 @@ clear the cache.</p>
 <h3>Embedding fonts<a class="headerlink" href="#embedding-fonts" title="Link to this heading">¶</a></h3>
 <p>An SVG file names its fonts; viewers without them substitute others. <code class="docutils literal notranslate"><span class="pre">doc.embed_fonts()</span></code> adds a
 <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> with an <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> rule per face the text actually uses, the font file inside as a data URI,
-so browsers draw the file with its own fonts. <code class="docutils literal notranslate"><span class="pre">doc.used_faces()</span></code> lists those faces and
-<code class="docutils literal notranslate"><span class="pre">typeface.to_css()</span></code> gives the rules of a whole family. The whole font file goes in, so the SVG grows by
-the size of each font (about a megabyte for a full system font); <code class="docutils literal notranslate"><span class="pre">typeface.to_css(embed=False)</span></code> refers to the fonts
-instead (<code class="docutils literal notranslate"><span class="pre">local(...)</span></code> for installed faces, the file path for file faces), for SVG kept next to its fonts.</p>
+so browsers draw the file with its own fonts. Each font is cut down to the glyphs its text needs (both
+cases of every character, plus the ligatures and alternates the font reaches from them), so a title in a
+system font adds kilobytes rather than the megabyte of the whole file. <code class="docutils literal notranslate"><span class="pre">subset=False</span></code> embeds whole files,
+for text a script or the reader edits later; <code class="docutils literal notranslate"><span class="pre">face.subset(text)</span></code> gives the cut file itself.
+<code class="docutils literal notranslate"><span class="pre">doc.used_faces()</span></code> lists the faces and <code class="docutils literal notranslate"><span class="pre">typeface.to_css()</span></code> gives the rules of a whole family (<code class="docutils literal notranslate"><span class="pre">text=</span></code>
+subsets it too); <code class="docutils literal notranslate"><span class="pre">typeface.to_css(embed=False)</span></code> refers to the fonts instead (<code class="docutils literal notranslate"><span class="pre">local(...)</span></code> for installed
+faces, the file path for file faces), for SVG kept next to its fonts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Embedded"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">sans</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">face</span><span class="o">.</span><span class="n">family</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">page</span><span class="o">.</span><span class="n">used_faces</span><span class="p">()])</span>   <span class="c1"># the faces the text uses</span>
-<span class="n">page</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">()</span>                                    <span class="c1"># one @font-face rule per face, the file inside</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"@font-face"</span><span class="p">))</span>
+<span class="n">page</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">()</span>                                    <span class="c1"># one @font-face rule per face, just its glyphs</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"@font-face"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mi">100_000</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['Arial']
-1
+1 True
 </pre></div>
 </div>
 <p>Embed only fonts whose license allows it. For output that needs no fonts at all, convert text to
