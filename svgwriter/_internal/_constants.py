@@ -299,7 +299,11 @@ __all__ = [
     "PRESS_DEPTH",
     "PREVIEW_FONT",
     "PRIMITIVE_PREFIX",
-    "PROFILE_CARD_CHARACTERS",
+    "CARD_TEXT",
+    "ELLIPSIS",
+    "SHEET_CARD_KINDS",
+    "SHEET_GAP",
+    "SHEET_LABEL_MIN",
     "PROJECTED_CONTAINERS",
     "PROJECTED_IMAGE_DROPS",
     "PROJECTED_IMAGE_SIDE",
@@ -531,8 +535,8 @@ STROKE: Final = 1.0
 ACCENT: Final = "crimson"
 PREVIEW_FONT: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 LABEL_SIZE: Final = 10.0
-PROFILE_CARD_CHARACTERS: Final = 18
-"""Characters of a profile description shown on its catalog card."""
+CARD_TEXT: Final = 7.5
+"""Font size of the text on a catalog card (an ICC profile's), drawn at full size on the sheet."""
 HEADING_SIZE: Final = 16.0
 EASE_BOX: Final = 100.0
 EASE_PLOT_SAMPLES: Final = 64
@@ -544,6 +548,13 @@ CHIP: Final = 20.0
 SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
+SHEET_GAP: Final = 4.0
+"""Space kept between neighbouring cells of a catalog sheet, so names and cards never touch."""
+SHEET_LABEL_MIN: Final = 0.85
+"""Smallest share of its size a catalog name shrinks to before it breaks onto two lines or is shortened."""
+SHEET_CARD_KINDS: Final = frozenset({"profile"})
+"""Catalog kinds whose sample is a card of text: drawn at full size across the cell instead of scaled down."""
+ELLIPSIS: Final = "\u2026"
 SHEET_LIMIT: Final = 36
 SHEET_TEXT: Final = "text"
 """Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""

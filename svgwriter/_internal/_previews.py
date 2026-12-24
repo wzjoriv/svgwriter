@@ -15,16 +15,17 @@ from typing import Any
 from ._constants import (
     ACCENT,
     ARC_RADIUS,
+    CARD_TEXT,
     CHIP,
     EASE_BOX,
     EASE_PLOT_SAMPLES,
+    ELLIPSIS,
     GHOST,
     HEADING_SIZE,
     LABEL_SIZE,
     OUTLINE,
     PAGE_PREVIEW,
     PREVIEW_FONT,
-    PROFILE_CARD_CHARACTERS,
     RENDERER_3D_LIBRARY,
     RULER_MAX,
     RULER_MIN,
@@ -32,8 +33,11 @@ from ._constants import (
     SAMPLE_FRAME,
     SAMPLE_REACH,
     SAMPLE_SIZE,
+    SHEET_CARD_KINDS,
     SHEET_CELL,
     SHEET_COLUMNS,
+    SHEET_GAP,
+    SHEET_LABEL_MIN,
     SHEET_LIMIT,
     SHEET_SAMPLE,
     SHEET_TEXT,
@@ -477,18 +481,58 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
             _placeholder(cell, x, y)
         elif sample is not None:
             if box is not None and box.width > 0 and box.height > 0:
-                scale = min(SHEET_SAMPLE / box.width, SHEET_SAMPLE / box.height)
+                wide = SHEET_CELL - 2 * SHEET_GAP if registry.kind in SHEET_CARD_KINDS else SHEET_SAMPLE
+                scale = min(wide / box.width, SHEET_SAMPLE / box.height)
+                if registry.kind in SHEET_CARD_KINDS:
+                    scale = min(scale, 1.0)
                 holder = cell.group()
                 holder.add(sample)
                 holder.matrix = _place(x + (SHEET_CELL - box.width * scale) / 2 - box.x * scale,
                                        y + (SHEET_SAMPLE - box.height * scale) / 2 - box.y * scale, scale)
-        _sheet_label(cell, name, x + SHEET_CELL / 2, y + SHEET_SAMPLE + LABEL_SIZE * 1.3, size=LABEL_SIZE * 0.9,
-                     text_anchor="middle")
+        lines, size = fitted_lines(name, LABEL_SIZE * 0.9, SHEET_CELL - SHEET_GAP)
+        for row, line in enumerate(lines):
+            _sheet_label(cell, line, x + SHEET_CELL / 2, y + SHEET_SAMPLE + LABEL_SIZE * 1.3 + row * size * 1.15,
+                         size=size, text_anchor="middle")
     if len(names) > shown:
         rows = math.ceil(shown / SHEET_COLUMNS)
         _label(group, f"... and {len(names) - shown} more", 0, HEADING_SIZE + rows * SHEET_CELL + LABEL_SIZE,
                fill=GHOST)
     return group
+
+
+def fitted_lines(text: str, size: float, width: float) -> tuple[list[str], float]:
+    """*text* set to fit *width* in the preview font: shrunk a little, else on two lines, else shortened with an ellipsis.
+
+    Returns the lines and their font size, which never drops below ``SHEET_LABEL_MIN`` of *size*.
+    """
+    from ..ops._text_ops import text_width
+
+    def measure(line: str, at: float) -> float:
+        return text_width(line, font_family=PREVIEW_FONT, font_size=at)
+
+    smallest = size * SHEET_LABEL_MIN
+    full = measure(text, size)
+    if full <= width:
+        return [text], size
+    if full * SHEET_LABEL_MIN <= width:
+        return [text], size * width / full
+    cuts = [index + 1 for index, char in enumerate(text[:-1]) if char in "-_. /"]
+    lines = [text]
+    if cuts:
+        middle = min(cuts, key=lambda index: abs(index - len(text) / 2))
+        lines = [text[:middle], text[middle:]]
+    widest = max(measure(line, size) for line in lines)
+    fitted = max(smallest, min(size, size * width / widest))
+    return [_shortened(line, fitted, width, measure) for line in lines], fitted
+
+
+def _shortened(line: str, size: float, width: float, measure: Any) -> str:
+    """*line* cut at the end with an ellipsis until it fits *width* at *size*."""
+    if measure(line, size) <= width:
+        return line
+    while len(line) > 1 and measure(line + ELLIPSIS, size) > width:
+        line = line[:-1]
+    return line.rstrip("-_. /") + ELLIPSIS
 
 
 def _sheet_label(parent: Any, text: str, x: float, y: float, size: float, **properties: Any) -> Any:
@@ -581,17 +625,25 @@ def _profile_card(profile: Any) -> Any:
     """A card naming an ICC profile: its description, color space and class, and an RGB profile's gamma."""
     space = str(getattr(profile.color_space, "value", profile.color_space))
     kind = str(getattr(profile.device_class, "value", profile.device_class))
-    lines = [str(profile.description or space)[:PROFILE_CARD_CHARACTERS], f"{space} {kind}"]
+    width = SHEET_CELL - 2 * SHEET_GAP
+    inner = width - CARD_TEXT
+    from ..ops._text_ops import text_width
+
+    def measure(line: str, at: float) -> float:
+        return text_width(line, font_family=PREVIEW_FONT, font_size=at)
+
+    lines = [_shortened(str(profile.description or space), CARD_TEXT, inner, measure), f"{space} {kind}"]
     if space == "RGB" and kind != "link":
         try:
             lines.append(f"gamma {profile.estimate_gamma():.2g}")
         except Exception:  # noqa: BLE001 - a profile without a single gamma just shows less
             pass
     group = _group()
-    group.rect(0, 0, SAMPLE_SIZE * 2, LABEL_SIZE * (len(lines) + 1), rx=LABEL_SIZE / 2, fill="none", stroke=OUTLINE,
+    group.rect(0, 0, width, CARD_TEXT * (1.3 * len(lines) + 1), rx=CARD_TEXT / 2, fill="none", stroke=OUTLINE,
                stroke_width=STROKE)
     for row, text in enumerate(lines):
-        _label(group, text, LABEL_SIZE / 2, LABEL_SIZE * (row + 1.3), size=LABEL_SIZE * 0.8)
+        _label(group, _shortened(text, CARD_TEXT, inner, measure), CARD_TEXT / 2, CARD_TEXT * (1.3 * row + 1.6),
+               size=CARD_TEXT)
     return group
 
 
