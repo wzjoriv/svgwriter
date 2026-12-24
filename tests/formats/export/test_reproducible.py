@@ -1,11 +1,14 @@
+import hashlib
 import io
 import re
 import time
+import warnings
 import zipfile
 
 import pytest
 
 import svgwriter as svg
+from tests.formats.export.formats_drawing import formats_drawing
 
 
 def _document():
@@ -47,3 +50,34 @@ def test_default_stamp_is_1980(fmt):
     pytest.importorskip({"pptx": "pptx", "docx": "docx", "xlsx": "openpyxl"}[fmt])
     archive = zipfile.ZipFile(io.BytesIO(_document().export(fmt)))
     assert {entry.date_time for entry in archive.infolist()} == {(1980, 1, 1, 0, 0, 0)}
+
+
+def _drawing():
+    doc = formats_drawing(formula=False)
+    doc.root.set("width", "105mm")
+    doc.root.set("height", "78.75mm")
+    doc.add(svg.HStack(svg.rect(0, 0, 20, 10, fill="teal"),
+                       svg.Cascade(*[svg.rect(0, 0, 8, 12) for _ in range(3)], rotate=(-9, 9), seed=4), gap=3))
+    doc.add(svg.paths.star(380, 20, 12, 5, fill="gold")).animate.fade_in(duration=1)
+    return doc
+
+
+def _written(doc, fmt):
+    try:
+        data = doc.export(fmt)
+    except ImportError:
+        return None
+    return hashlib.sha256(data.encode() if isinstance(data, str) else data).hexdigest()
+
+
+def test_no_export_changes_what_another_writes():
+    names = [name for name in svg.registry.format.list()
+             if svg.registry.format.get(name).writable and not svg.registry.format.get(name).timed]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
+        alone = {name: _written(_drawing(), name) for name in names}
+        for order in (names, names[::-1]):
+            doc = _drawing()
+            markup = doc.to_string()
+            assert {name: _written(doc, name) for name in order} == alone
+            assert doc.to_string() == markup

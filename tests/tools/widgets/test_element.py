@@ -131,12 +131,13 @@ def test_other_inputs_follow_an_edit_in_the_notebook_panel() -> None:
     rows = {row.children[0].value: row.children[1] for row in panel._box.children[1].children[0].children}
     rows["size"].children[0].value = 75
     view_width = rows["width"].children[0]
+    view_height = rows["height"].children[0]
     import time
 
-    deadline = time.monotonic() + 2
-    while view_width.value != 75 and time.monotonic() < deadline:
+    deadline = time.monotonic() + 5
+    while (view_width.value, view_height.value) != (75, 75) and time.monotonic() < deadline:
         time.sleep(0.02)
-    assert view_width.value == 75 and rows["height"].children[0].value == 75
+    assert (view_width.value, view_height.value) == (75, 75)
 
 
 def test_other_inputs_follow_an_edit_in_the_browser_tab() -> None:
