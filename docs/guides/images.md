@@ -22,6 +22,7 @@ img.alpha = np.clip(1.4 - 2 * np.hypot(x - 0.5, y - 0.5), 0, 1)  # (H, W) broadc
 img.color = img.color.darken(0.2)                                # a (64, 64) Color
 print(img.shape, img.color.shape, img.alpha.shape)
 data = img.encode("png")
+img
 ```
 
 Alpha is any shape that broadcasts against the pixel grid: a row `(W,)` fades left to right, a column
@@ -65,6 +66,7 @@ lch[..., 1] *= 1.8                        # more vivid, same lightness
 vivid = svg.Image(lch, space="oklch")
 gray = vivid.grayscale()                  # one channel, alpha kept
 print(vivid.channels, gray.channels, img.to_array("cmyk", alpha=True).shape)
+svg.show(img, vivid, gray)
 ```
 
 `space="cmyk"` takes four channels with `1` as full ink and reads them as ink on a coated press (the
@@ -103,6 +105,7 @@ alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gi
 ```python
 img.color = img.color.to("oklch").mix("white", 0.3, space="oklch")
 softer = svg.Image(img.color.lighten(0.1))
+svg.show(img, softer)
 ```
 
 ## Color grading with LUTs
@@ -131,6 +134,7 @@ still = svg.Image(np.dstack([u, v * 0.8 + 0.1, 1 - u * 0.7]), 0, 0, 64, 48)
 graded = still.grade("teal-orange.cube")
 subtle = still.grade("teal-orange.cube", amount=0.4)
 print(graded.to_array().shape, graded.x)
+svg.show(still, graded, subtle)
 ```
 
 The look is applied to the sRGB view of the pixels, clipped to `0..1` as a LUT covers that range, and alpha
@@ -154,6 +158,7 @@ plain = badge.expand_pattern()                # tiles clipped to the circle: pla
 view = svg.Document(200, 70)                  # the tile enlarged beside the pattern it makes
 tile.x, tile.y, tile.width, tile.height = 5, 5, 60, 60
 view += [tile, svg.rect(75, 5, 120, 60, fill=again)]
+svg.show(dots, badge, plain, view)
 ```
 
 `expand_pattern()` is for targets without pattern support (plotters, cutters, some editors);
@@ -178,6 +183,7 @@ print(card.shape, svg.Image(badge.rgba()).shape)
 scene = svg.Document(80, 80)                                # the shadow offset behind the photo
 scene.rect(0, 0, 80, 80, fill="#eee")
 scene += [shadow.translate(8, 8), photo.translate(2, 2)]
+scene
 ```
 
 Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document

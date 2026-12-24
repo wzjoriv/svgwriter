@@ -14,6 +14,7 @@ thumb = doc.rasterize(pixels=(64, 64), padding=10)  # exact size, drawing fitted
 wide = doc.rasterize(pixels=400)                  # one int is the longer side: shape (200, 400, 4)
 flat = doc.rasterize(background="white")
 png = doc.export("png", scale=2)
+doc
 ```
 
 Single elements render on their own, over their stroke-inclusive bounds:
@@ -21,6 +22,7 @@ Single elements render on their own, over their stroke-inclusive bounds:
 ```python
 star = svg.paths.star(0, 0, 20, fill="gold", stroke="black")
 print(star.rasterize(scale=2, padding=2).shape)
+star
 ```
 
 ## What the renderer handles

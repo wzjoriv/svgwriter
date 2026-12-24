@@ -14,6 +14,7 @@ title = doc.text("svgwriter", x=88, y=36, font_size=18, text_anchor="middle")
 title[3:].fill = "navy"
 doc += svg.paths.star(0, 0, 10, fill="navy").place(30, 30).rotate(15)
 doc.save("badge.png", scale=3)
+doc
 ```
 
 New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`tutorial/index`; {doc}`development/key-ideas` explains the ideas the API is built on.

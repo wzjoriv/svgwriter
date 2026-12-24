@@ -14,6 +14,7 @@ doc.text("Hello", x=20, y=100)
 
 svg.clipboard.copy(doc)
 # ['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+doc
 ```
 
 ## Copying
@@ -87,6 +88,7 @@ drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ..
 photo = clip.to(svg.Image)                              # PNG, JPEG, TIFF, GIF, a Windows bitmap
 words = clip.to(str)                                    # text
 picture = clip.to(svg.Document, mime="image/png")       # this format only
+svg.show(drawing, photo, picture)
 ```
 
 When nothing on offer converts, the error lists each format and what it can become. A `Clip` is a snapshot:
@@ -114,6 +116,7 @@ the browser takes it. Pasting waits for the page, so await it:
 ```python
 clip = await svg.clipboard.paste_async()
 drawing = clip.to(svg.Document)
+drawing
 ```
 
 The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a "Paste"

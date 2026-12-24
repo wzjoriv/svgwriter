@@ -157,6 +157,7 @@ key = doc.rect(10, 10, 40, 40, rx=6, fill="teal")
 key.animate.on("click").pulse(0.3, repeat=1)            # the key bounces when clicked
 lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
 lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)  # the lamp lights up when the key is clicked
+doc
 ```
 
 A `"hover"` effect undoes itself: it plays while the pointer is over the element and plays back, from
@@ -167,6 +168,7 @@ doc = svg.Document(width=120, height=60)
 card = doc.rect(10, 10, 100, 40, rx=6, fill="teal", opacity=0.6, id="card")
 card.animate.on("hover").tween("opacity", 0.6, 1, duration=0.2)  # brightens on hover, dims again on leave
 card.animate.on("enter").pulse(0.3, repeat=1)           # bounces each time the pointer arrives
+doc
 ```
 
 In SVG the hover is `begin="card.mouseover"` plus a second animation with `begin="card.mouseout"` that
@@ -188,6 +190,7 @@ svg.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start
 key.animate.on("longpress").fade_out(0.5, begin=0.6)
 print(key.children[-1].get("begin").event)           # longpress: your own format can map it
 svg.registry.event.unregister("longpress")
+key
 ```
 
 A misspelled name raises `svg.errors.UnknownNameError` with the closest names. `svg.events.list()` lists the events,
@@ -211,6 +214,7 @@ is over the trigger (`el.interact("button")` takes the name as data):
 ```python
 tip = doc.text("Saves the drawing", x=10, y=58, font_size=8)
 save = doc.rect(10, 10, 40, 30, rx=6, fill="teal").interact.elevate().interact.reveal(tip)
+doc
 ```
 
 Register your own with `@svg.registry.interaction`:
@@ -224,6 +228,7 @@ def nudge(element: svg.Element, *, distance: float = 4) -> None:
 
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
 svg.registry.interaction.unregister("nudge")
+doc
 ```
 
 `svg.interactions.list()` lists the interactions, and packages ship them through the `svgwriter.interaction`
@@ -244,6 +249,7 @@ track = doc.rect(0, 0, 200, 6, rx=3, fill="lightgray").below(ball, gap=24, align
 knob = doc.circle(0, 0, 8, fill="teal").align(track.center_left)
 knob.interact.scrub(track, steps=9)
 doc.save("player.html")  # drag the knob; arrow keys step and Space plays or pauses
+doc
 ```
 
 Each output does what it can. Web pages and notebooks add a small fixed script (you write none) that drags the
@@ -262,6 +268,7 @@ work as for the presets above; see [Animating parameters](components.md#animatin
 ```python
 bars = svg.charts.Bar([1, 4, 2])
 bars.animate.data([3, 2, 4], 0.6, ease="ease-in-out")
+bars
 ```
 
 ## Presets of your own
@@ -290,6 +297,7 @@ row.animate.stagger("rise", step=0.2, height=6)
 stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
 print(svg.registry.animation.list()[-1])
 svg.registry.animation.unregister("rise")
+stage
 ```
 
 An option without a default is one the caller must give, and `**timing` collects the timing a preset only
@@ -342,6 +350,7 @@ race.rect(10, 18, 180, 4, fill="#ddd")                      # the track
 box = race.rect(10, 10, 20, 20, fill="teal")
 box.animate.place(180, 20, duration=1, ease="ease-in-out")
 box.animate.fade_in(0.5, ease=(0.2, 0.9, 0.3, 1.0))         # a custom bézier
+race
 ```
 
 Any Python function from time to progress works too, overshoot included:
@@ -369,6 +378,7 @@ hop = svg.Document(60, 60)
 ball = hop.circle(30, 50, 6, fill="tomato")
 ball.add(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
                         ease=["ease-out", "ease-in"]))     # slows at the top, speeds into the floor
+hop
 ```
 
 ## Playing SMIL
@@ -381,6 +391,7 @@ spline with `keySplines`), `keyPoints` and `additive="sum"`, so frames match wha
 
 ```python
 frame = race.snapshot(0.5)         # the box halfway along
+frame
 ```
 
 Animations started by events play in `doc.snapshot` too once you say what the viewer did: `events=` lists
@@ -396,6 +407,7 @@ lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
 lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)
 lit = doc.snapshot(2.0, events=[((30, 30), "click", 1.0)])   # clicked at 1 s: the lamp is on
 print(lit[1].get("opacity"))
+svg.show(doc, lit)
 ```
 
 Saving keeps the animation where the format can play it: `.svg` and `.svgz` keep the SMIL elements,
@@ -420,6 +432,7 @@ frames = [svg.ops.interpolate(start, end, i / 10) for i in range(11)]
 print(frames[5].tag, frames[5].get("fill"))
 row = svg.Document(600, 100)              # the morph in six steps
 row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
+row
 ```
 
 In an `step` callback this gives morphs and tweens per frame, for instance
@@ -461,6 +474,7 @@ for i in range(9):
     steps.add(svg.ops.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
 svg.registry.interpolator.unregister("weight")
 svg.registry.interpolator.unregister("whole_widths")
+svg.show(thin, thick, steps)
 ```
 
 Packages ship interpolators through the `svgwriter.interpolator` entry-point group (see

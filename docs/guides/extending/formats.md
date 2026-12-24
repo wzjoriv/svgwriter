@@ -5,6 +5,7 @@ import svgwriter as svg
 
 doc = svg.Document(120, 60)
 doc.rect(10, 10, 100, 40, rx=6)
+doc
 ```
 
 ## Formats
@@ -61,6 +62,7 @@ class Sticker:
 
 
 doc.add(Sticker("tomato"))
+doc
 ```
 
 A **converter** covers what `__svgwriter__` cannot: types you don't own (matplotlib figures, PIL images,
@@ -87,6 +89,7 @@ class SwatchConverter(svg.formats.Converter):
 
 doc.add(Swatch("gold"))
 svg.registry.converter.unregister("swatch")
+doc
 ```
 
 `doc.add(obj)` looks in this order: an element is added as it is; an object whose class has

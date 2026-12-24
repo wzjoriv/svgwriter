@@ -14,6 +14,7 @@ doc.add(chart).translate(10, 10)
 doc.save("orders.svg")
 
 chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the new numbers
+doc
 ```
 
 ## The kinds
@@ -52,6 +53,7 @@ charts = [
 board = svg.Grid(*charts, columns=3, gap=16)
 doc = svg.Document(1130, 490)
 doc.add(board).translate(10, 10)
+doc
 ```
 
 ## Data
@@ -97,6 +99,7 @@ import svgwriter as svg
 axis = svg.charts.Axis((0, 87), size=240, label="Count")
 print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20', '40']
 log = svg.charts.Axis((1, 5000), scale="log", side="left", size=160)
+svg.show(axis, log)
 ```
 
 ## Several kinds on one plot
@@ -121,6 +124,7 @@ plot = svg.charts.Plot(
 )
 doc = svg.Document(400, 270)
 doc.add(svg.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(10, 10)
+doc
 ```
 
 A layer's own size is not used. Its axis titles and formats are, unless the plot sets `x_label=`,
@@ -149,6 +153,7 @@ rate = svg.charts.Line({"conversion": [0.021, 0.024, 0.022, 0.03, 0.028, 0.033]}
                        markers=True)
 plot = svg.charts.Plot(orders, rate, right=rate, y_label="Orders", right_label="Conversion",
                        right_format="{:.1%}")
+plot
 ```
 
 `right_range=` fixes its range as `y_range=` does on the left.
@@ -169,6 +174,7 @@ plot = svg.charts.Plot(
     svg.charts.Rule(y=75, label="target"),
     svg.charts.Note("campaign", x="Apr", y=81, offset=(-50, -10)),
 )
+plot
 ```
 
 `offset=` places a note's text relative to its point, in drawing units (above it by default);
@@ -195,6 +201,7 @@ days = [dt.date(2026, 1, 5) + dt.timedelta(weeks=week) for week in range(20)]
 price = 20 + np.cumsum(np.random.default_rng(1).normal(0.3, 1, 20))
 plot = svg.charts.Plot(svg.charts.Line({"price": price}, x=days),
                        svg.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
+plot
 ```
 
 Log axes work in every chart with axes (`value_scale=`, `x_scale=`, `y_scale=`) and in a plot.
@@ -218,6 +225,7 @@ panels = svg.charts.share(*(
 ))
 doc = svg.Document(600, 180)
 doc.add(svg.Grid(*panels, columns=3, gap=10)).translate(10, 10)
+doc
 ```
 
 ## Legends, titles and layouts
@@ -234,6 +242,7 @@ board = svg.VStack(svg.charts.Title("Visits", subtitle="Web and app, 2026"),
                    svg.HStack(line, line.legend(), gap=12, align="center"), gap=10)
 doc = svg.Document(500, 300)
 doc.add(board).translate(16, 16)
+doc
 ```
 
 `legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices.
@@ -259,6 +268,7 @@ board = svg.VStack(svg.HStack(scatter, scatter.colorbar(direction="vertical", si
                    svg.charts.ColorBar(heat, size=260, label="Temperature (°C)"), gap=16)
 doc = svg.Document(480, 340)
 doc.add(board).translate(16, 16)
+doc
 ```
 
 ## Editing a chart
@@ -274,6 +284,7 @@ chart.parts.y_axis.opacity = 0.4        # a quieter axis
 chart.parts.series.translate(0, -2)
 chart.data = [6, 3, 8]                  # redrawn; both edits stay
 chart.parts.reset()                     # back as drawn
+chart
 ```
 
 Other changes (`del chart[0]`, adding a child, editing a child by position) are undone by the next redraw
@@ -282,6 +293,7 @@ and save the chart as plain SVG. To edit freely, take a plain copy, which no lon
 ```python
 flat = chart.plain()
 del flat[0]                             # gone for good: flat is ordinary elements
+flat
 ```
 
 ## Colors, themes and highlight
@@ -310,6 +322,7 @@ doc = svg.Document(380, 240)
 doc.rect(0, 0, 380, 240).as_role("background")
 doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
 doc.theme = svg.themes.get("default").dark      # the same chart, dark
+doc
 ```
 
 ## Many points
@@ -324,6 +337,7 @@ import svgwriter as svg
 rng = np.random.default_rng(0)
 x, y = rng.normal(size=(2, 10_000))
 chart = svg.charts.Scatter(x, y, color=np.hypot(x, y), colormap="plasma")
+chart
 ```
 
 ## Exporting

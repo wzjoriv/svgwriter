@@ -15,6 +15,7 @@ doc = svg.Document(400, 400)
 dots = doc.add(svg.batch.points(x, y, 2, fill=svg.batch.colormap("viridis", np.hypot(x - 200, y - 200)),
                                 opacity=0.6))
 print(len(dots), dots.compact)
+doc
 ```
 
 The output is ordinary SVG: one `<circle>` per point inside a `<g>`, the same markup a loop of
@@ -49,6 +50,7 @@ heights = np.array([12, 30, 22, 41, 18])
 bars = svg.batch.rects(np.arange(5) * 14, 50 - heights, 10, heights, rx=2,
                        fill="steelblue", stroke_width=[0, 0, 2, 0, 0], stroke="black")
 print(bars.item_markup()[2])
+bars
 ```
 
 A value given once goes on the batch's `<g>` when the property is inherited (`fill`, `stroke`,
@@ -74,6 +76,7 @@ temperature = np.linspace(-5, 35, 9)
 swatches = svg.batch.rects(np.arange(9) * 12, 0, 10, 10,
                            fill=svg.batch.colormap("inferno", temperature, vmin=-10, vmax=40))
 print(swatches.column("fill")[:3].tolist())
+swatches
 ```
 
 ## Transforming and restyling
@@ -127,6 +130,7 @@ dots = svg.batch.circles([10, 30, 50], 20, 6, fill="teal")
 dots[1].fill = "tomato"
 dots[1].animate.pulse()
 print(dots.compact, [item.get("fill") for item in dots])
+dots
 ```
 
 `batch.animate` runs any animation preset on every item. Array arguments with one value per item go to

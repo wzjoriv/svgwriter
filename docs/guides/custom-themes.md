@@ -27,6 +27,7 @@ brand = svg.themes.get("default").replace(
 print(brand.style("box"), brand.style("badge"))
 tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15).as_role("badge")
+tag
 ```
 
 A role value may also be a reference, `"{palette.primary}"` or `"{fonts.sizes.title}"`, alone or inside
@@ -76,6 +77,7 @@ brand = svg.themes.get("default").replace(
 print(brand.palette.on_primary.hex, brand.style("badge"))
 tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badge")
+tag
 ```
 
 | Kind | Forms |
@@ -147,6 +149,7 @@ page = svg.Document(size="a6-landscape", theme=fine)
 page.rect(10, 10, 128, 85).as_role("box")
 page.line(20, 52, 128, 52).as_role("line")
 print(fine.style("line")["stroke-width"])
+page
 ```
 
 ### What expressions cannot do
@@ -190,6 +193,7 @@ print(roomy.explain("dimensions.code.radius"))
 with roomy:
     snippet = svg.Document(240, 60)
     snippet += svg.CodeBlock("print('rounder')")
+snippet
 ```
 
 ```toml
@@ -226,6 +230,7 @@ doc.rect(0, 0, 260, 110).as_role("background")
 doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
 doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
+doc
 ```
 
 A filter effect is built once per role and shared by its elements; its shadow color comes from the
@@ -272,6 +277,7 @@ doc = svg.Document(240, 100, theme=wobbly)
 doc.rect(16, 16, 90, 60).as_role("box")
 doc.rect(134, 16, 90, 60).as_role("box")
 doc.line(106, 46, 134, 46).as_role("line")
+doc
 ```
 
 ```toml
@@ -300,6 +306,7 @@ doc.rect(24, 170, 90, 50).as_role("accent")
 doc.polygon([(150, 220), (190, 170), (230, 220)]).as_role("success")
 doc.circle(290, 196, 8).as_role("dot")
 doc.text("a quick caption", x=260, y=240).as_role("caption")
+doc
 ```
 
 `"path_effect": "none"` removes one in a variant; state roles cannot add one. Names and options are checked
@@ -323,6 +330,7 @@ doc = svg.Document(260, 120, theme=banner)
 doc.rect(0, 0, 260, 120).as_role("background")
 doc.rect(16, 16, 110, 88).as_role("banner")
 doc.rect(140, 16, 104, 88).as_role("panel")
+doc
 ```
 
 ```toml
@@ -342,6 +350,7 @@ paint = svg.gradients.theme(angle=90)          # built with the default (light) 
 doc = svg.Document(200, 80, color_scheme="dark")
 doc.rect(0, 0, 200, 80).as_role("background")
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
+doc
 ```
 
 ## Nested roles and inheritance
@@ -372,6 +381,7 @@ doc.line(60, 64, 60, 100).as_role("man")
 found = people.resolve("man.head.smile")      # where each value comes from
 print(found.chain)                            # ('man', 'man.head', 'man.head.smile')
 print(dict(found.origins))                    # {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}
+doc
 ```
 
 Each role's rule in the output holds its whole merged style, so an element needs only its own class and
@@ -399,6 +409,7 @@ ui = svg.themes.get("default").replace(roles={
 doc = svg.Document(200, 70, theme=ui)
 doc.rect(20, 15, 160, 40).as_role("button")
 doc.text("Hover me", x=100, y=40, text_anchor="middle").as_role("label")
+doc
 ```
 
 ```toml
@@ -424,6 +435,7 @@ doc = svg.Document(200, 60, theme=snappy)
 row = doc.group(*(svg.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
 row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
 print(snappy.motion["duration"], row.children[1].children[0].get("begin"))
+doc
 ```
 
 ```toml
@@ -447,6 +459,7 @@ doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")
 print("brand" in svg.themes.list())
 svg.registry.theme.unregister("brand")
+doc
 ```
 
 A package ships themes through the `svgwriter.theme` entry-point group (see
