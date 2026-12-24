@@ -32,8 +32,8 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....types import HiddenFaces, Visibility3D
     from ..camera import Camera
-    from ..view import View3D
     from ..ground import Ground
+    from ..view import View3D
     from ..world import Node
 
 __all__ = ["RenderJob", "RenderResult", "get", "list", "swatches"]

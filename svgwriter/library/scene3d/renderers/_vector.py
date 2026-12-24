@@ -17,9 +17,9 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....types import Point3DLike
     from ..camera import Camera
+    from ..ground import Ground
     from ..render.emit import Face
     from ..view import View3D
-    from ..ground import Ground
     from . import RenderJob, RenderResult
 
 __all__ = ["light_in_world", "render_vector", "shadow_group"]
